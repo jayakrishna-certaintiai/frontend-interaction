@@ -1,38 +1,116 @@
-.App {
-  text-align: center;
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", sans-serif !important;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c5c5c5;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: #f6f6f6;
+}
+::-webkit-scrollbar-corner {
+  background: rgba(0, 0, 0, 0.5);
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #c5c5c5;
+  border-radius: 20px;
+  border: 3px solid #f6f6f6;
+}
+body {
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  background-color: #f8f8f8;
+  color: #404040;
+}
+div {
+  color: #404040;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  font-family: "Montserrat", sans-serif !important;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+a {
+  font-family: "Montserrat", sans-serif !important;
+  text-decoration: none;
+  color: #404040;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+ul {
+  list-style: none;
+}
+ul {
+  list-style: none;
+}
+input,
+textarea,
+select {
+  border: none;
+  color: #000000;
+  font-size: 16px;
+  font-family: Regular;
+  line-height: 20px;
+  width: 100%;
+  background-color: #fff;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+.hover-underline-cursor:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-.App-link {
-  color: #61dafb;
+input[type="number"] {
+  -moz-appearance: textfield;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.MuiTreeItem-iconContainer svg {
+  font-size: 30px !important;
+}
+
+.title {
+  color: #0077b6;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.sub-title {
+  color: #404040;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.body-text {
+  color: #404040;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.ans-text {
+  color: #9f9f9f;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.react-datepicker-popper .react-datepicker__month-container .react-datepicker {
+  z-index: 99 !important;
 }
