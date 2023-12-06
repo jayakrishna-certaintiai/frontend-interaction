@@ -4,6 +4,31 @@ import MailIcon from "@mui/icons-material/Mail";
 import { Typography, Box, Grid, Divider, List, ListItem } from "@mui/material";
 import Heading from "./Heading";
 
+const containerStyle = { height: "100%" };
+const boxStyle = { overflowY: "auto", height: "calc(100% - 48px)" };
+const listStyle = { width: "100%" };
+const listItemBoxStyle = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  px: 2,
+  mt: 1
+};
+const mailIconStyle = { mr: 1, fontSize: "18px", color: "black" };
+const dateTextStyle = { display: "flex", alignItems: "center" };
+const textStyle = {
+  textDecoration: "none",
+  color: "black",
+  fontWeight: 600,
+  fontSize: "15px",
+};
+const spanTextStyle = {
+  color: "#00A398",
+  fontSize: "15px",
+  textDecoration: "underline",
+};
+const contentTextStyle = { fontSize: "15px", color: "#9F9F9F", mt: 1 };
+
 function Activity() {
   const activities = [
     {
@@ -33,121 +58,54 @@ function Activity() {
     // ... add more activities here
   ];
   return (
-    <div style={{ height: "100%" }}>
+    <div style={containerStyle}>
       <Heading title={"Recent Activity"} />
-      <Box sx={{ overflowY: "auto", height: "calc(100% - 48px)" }}>
-        <List sx={{ width: "100%" }}>
+      <Box sx={boxStyle}>
+        <List sx={listStyle}>
           {activities.map((activity, index) => (
             <React.Fragment key={index}>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  px: 2,
-                  mt:1
-                }}
-              >
-                <Typography sx={{ display: "flex", alignItems: "center" }}>
-                  <MailIcon sx={{ mr: 1, fontSize: "18px", color: "black" }} />
+              <Box sx={listItemBoxStyle}>
+                <Typography sx={dateTextStyle}>
+                  <MailIcon sx={mailIconStyle} />
                   Mail
                 </Typography>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ display: "flex", alignItems: "center" }}
-                >
+                <Typography variant="body2" color="text.secondary" sx={dateTextStyle}>
                   {activity.date}
-                  <OpenInNewIcon
-                    sx={{ ml: 1, fontSize: "18px", color: "#9F9F9F" }}
-                  />
+                  <OpenInNewIcon sx={{ ml: 1, fontSize: "18px", color: "#9F9F9F" }} />
                 </Typography>
               </Box>
               <ListItem>
                 <Grid container justifyContent="space-between">
                   <Grid item xs={6}>
-                    <Typography
-                      sx={{
-                        textDecoration: "none",
-                        color: "black",
-                        fontWeight: 600,
-                        fontSize: "15px",
-                      }}
-                    >
-                      Related To :
-                      <Typography
-                        component="span"
-                        sx={{
-                          color: "#00A398",
-                          fontSize: "15px",
-                          textDecoration: "underline",
-                        }}
-                      >
-                        {" "}
-                        TS_Oct23
+                    <Typography sx={{...textStyle, mb:0.5}}>
+                      Related To :{' '}
+                      <Typography component="span" sx={spanTextStyle}>
+                        {activity.relatedTo}
                       </Typography>
                     </Typography>
-                    <Typography
-                      sx={{
-                        color: "black",
-                        fontWeight: 600,
-                        fontSize: "15px",
-                      }}
-                    >
-                      To :
-                      <Typography
-                        component="span"
-                        sx={{
-                          color: "#00A398",
-                          fontSize: "15px",
-                          textDecoration: "underline",
-                        }}
-                      >
-                        {" "}
-                        Prabhu Balakrishnan
+                    <Typography sx={textStyle}>
+                      To :{' '}
+                      <Typography component="span" sx={spanTextStyle}>
+                        {activity.to}
                       </Typography>
                     </Typography>
                   </Grid>
                   <Grid item xs={6} style={{ textAlign: "left" }}>
-                    <Typography
-                      sx={{
-                        color: "black",
-                        fontWeight: 600,
-                        fontSize: "15px",
-                      }}
-                    >
-                      Subject :
+                    <Typography sx={{...textStyle, mb:0.5}}>
+                      Subject :{' '}
                       <Typography component="span" sx={{ fontSize: "15px" }}>
-                        {" "}
-                        Uncertain Hours
+                        {activity.subject}
                       </Typography>
                     </Typography>
-                    <Typography
-                      sx={{
-                        color: "black",
-                        fontWeight: 600,
-                        fontSize: "15px",
-                      }}
-                    >
-                      From :
-                      <Typography
-                        component="span"
-                        sx={{
-                          color: "#00A398",
-                          fontSize: "15px",
-                          textDecoration: "underline",
-                        }}
-                      >
-                        {" "}
-                        Adam Smith
+                    <Typography sx={textStyle}>
+                      From :{' '}
+                      <Typography component="span" sx={spanTextStyle}>
+                        {activity.from}
                       </Typography>
                     </Typography>
                   </Grid>
-                  <Typography
-                    sx={{ fontSize: "15px", color: "#9F9F9F", mt: 1 }}
-                  >
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    Nisi hic repellendus necessitatibus quo tenetur
+                  <Typography sx={contentTextStyle}>
+                    {activity.content}
                   </Typography>
                 </Grid>
               </ListItem>

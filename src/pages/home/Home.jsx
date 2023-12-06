@@ -9,79 +9,92 @@ import Activity from "../../components/Homepage/Activity";
 import Alerts from "../../components/Homepage/Alerts";
 import News from "../../components/Homepage/News";
 
+const paperContainerStyle = {
+  width: "95%",
+  mx: "auto",
+  mt: 3,
+  p: 2,
+  borderRadius: "20px",
+};
+
+const flexBoxStyle = {
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+};
+
+const greetingTextStyle = {
+  color: "#FD5707",
+  display: "inline-flex",
+  fontSize: "33px",
+};
+
+const subTextStyle = {
+  color: "#404040",
+  display: "inline-flex",
+  fontSize: "25px",
+};
+
+const chartPaperStyle = {
+  flex: 1,
+  borderRadius: "20px",
+  height: "250px",
+};
+
+const layoutBoxStyle = {
+  width: "95%",
+  mx: "auto",
+  display: "flex",
+  mt: 3,
+  gap: "20px",
+};
+
+const newsPaperStyle = {
+  height: "300px",
+  overflow: "hidden",
+  borderRadius: "20px",
+  flex: 1,
+};
+
 function Home() {
-  
   return (
     <div>
       <Header />
       <Navbar />
-      <Paper
-        sx={{ width: "95%", mx: "auto", mt: 3, p: 2, borderRadius: "20px" }}
-      >
-        <Box display="flex" flexDirection="row" alignItems="center">
-          <Typography
-            color="#FD5707"
-            sx={{ display: "inline-flex", fontSize: "33px" }}
-          >
+      <Paper sx={paperContainerStyle}>
+        <Box sx={flexBoxStyle}>
+          <Typography sx={greetingTextStyle}>
             Good Morning Prabhu!
           </Typography>
-          <Typography
-            color="#404040"
-            sx={{ display: "inline-flex", fontSize: "25px" }}
-          >
+          <Typography sx={subTextStyle}>
             Kickstart your day with these essentials awaiting your attention:
           </Typography>
         </Box>
         <Notification />
       </Paper>
-      <Box
-        sx={{ width: "95%", mx: "auto", display: "flex", mt: 3, gap: "20px" }}
-      >
-        <Paper sx={{ flex: 1, borderRadius: "20px", height: "250px" }}>
+      <Box sx={layoutBoxStyle}>
+        <Paper sx={chartPaperStyle}>
           <BarChart title={"R&D Expense By Company (in $)"} />
         </Paper>
-        <Paper sx={{ flex: 1, borderRadius: "20px", height: "250px" }}>
+        <Paper sx={chartPaperStyle}>
           <BarChart title={"R&D Expense By Tax Consultant (in $)"} />
         </Paper>
-        <Paper sx={{ flex: 1, borderRadius: "20px", height: "250px" }}>
+        <Paper sx={chartPaperStyle}>
           <DonutChart title={"R&D Claims This Year"} />
         </Paper>
       </Box>
-      <Box
-        sx={{ width: "95%", mx: "auto", display: "flex", mt: 3, gap: "20px" }}
-      >
-        <Paper
-          elevation={3}
-          sx={{
-            height: "300px",
-            overflow: "hidden",
-            flex: 1,
-            borderRadius: "20px",
-          }}
-        >
-         <Activity/> 
+      <Box sx={layoutBoxStyle}>
+        <Paper elevation={3} sx={newsPaperStyle}>
+          <Activity />
         </Paper>
-        <Paper
-          elevation={3}
-          sx={{
-            height: "300px",
-            overflow: "hidden",
-            flex: 1,
-            borderRadius: "20px",
-          }}
-        >
-         <Alerts/>
+        <Paper elevation={3} sx={newsPaperStyle}>
+          <Alerts />
         </Paper>
       </Box>
-      <Box sx={{ width: "95%", mx: "auto", display: "flex", mt: 3, gap: "20px", mb:5 }}>
-          <Paper elevation={3}
-          sx={{
-            height: "300px",
-            overflow: "hidden",
-            borderRadius: "20px",
-          }}>
-            <News/>
-          </Paper>
+      <Box sx={{ ...layoutBoxStyle, mb: 5 }}>
+        <Paper elevation={3} sx={newsPaperStyle}>
+          <News />
+        </Paper>
       </Box>
     </div>
   );

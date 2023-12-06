@@ -3,6 +3,15 @@ import Heading from "./Heading";
 import { Box, Typography,List,Divider } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
+const containerStyle = { height: "100%" };
+const boxStyle = { overflowY: "auto", height: "calc(100% - 48px)" };
+const listStyle = { width: "100%" };
+const listItemBoxStyle = { px: 2, mt: 1 };
+const dateIconBoxStyle = { display: "flex", justifyContent: "space-between" };
+const dateTextStyle = { fontSize: "15px" };
+const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
+const contentTextStyle = { fontSize: "15px", mt: 0.5 };
+
 function Alerts() {
   const alerts = [
     {
@@ -25,19 +34,18 @@ function Alerts() {
     },
   ];
   return (
-    <div style={{ height: "100%" }}>
+    <div style={containerStyle}>
       <Heading title={"Recent Alerts"} />
-
-      <Box sx={{ overflowY: "auto", height: "calc(100% - 48px)" }}>
-        <List sx={{ width: "100%" }}>
+      <Box sx={boxStyle}>
+        <List sx={listStyle}>
           {alerts.map((alert, index) => (
             <React.Fragment key={index}>
-              <Box sx={{ px: 2, mt:1 }}>
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <Typography sx={{fontSize:"15px"}}>{alert.date}</Typography>
-                  <OpenInNewIcon sx={{ ml: 1, fontSize: "18px", color: "#9F9F9F" }}/>
+              <Box sx={listItemBoxStyle}>
+                <Box sx={dateIconBoxStyle}>
+                  <Typography sx={dateTextStyle}>{alert.date}</Typography>
+                  <OpenInNewIcon sx={iconStyle}/>
                 </Box>
-                <Typography sx={{fontSize:"15px",mt:0.5}}>
+                <Typography sx={contentTextStyle}>
                   {alert.content}
                 </Typography>
               </Box>

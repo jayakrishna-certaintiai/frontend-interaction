@@ -8,6 +8,48 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 require('highcharts/modules/exporting')(Highcharts);
 require('highcharts/modules/export-data')(Highcharts);
 
+const headerStyle = {
+  display: 'flex',
+  justifyContent: 'space-between'
+};
+
+const titleStyle = {
+  color: '#404040',
+  fontSize: '13px',
+  ml: 1,
+  mt: 1,
+  alignItems: 'center',
+  display: 'inline-flex',
+  fontWeight: 600
+};
+
+const detailsTextStyle = {
+  color: '#9F9F9F',
+  fontSize: '13px',
+  ml: 1,
+  mt: 1,
+  mr: 0.2,
+  display: 'inline-flex',
+  alignItems: 'center',
+  textDecoration: 'underline',
+  cursor: 'pointer',
+  '&:hover': {
+    color: '#FD5707',
+    '& svg': {
+      backgroundColor: '#FD5707',
+    }
+  }
+};
+
+const chevronRightIconStyle = {
+  backgroundColor: '#9F9F9F',
+  borderRadius: '50%',
+  color: 'white',
+  height: '13px',
+  width: '13px',
+  ml: '4px'
+};
+
 function DonutChart({ title }) {
   const options = {
     chart: {
@@ -73,49 +115,18 @@ function DonutChart({ title }) {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <div style={headerStyle}>
         <Typography
-          sx={{
-            color: '#404040',
-            fontSize: '13px',
-            ml: 1,
-            mt: 1,
-            alignItems: 'center',
-            display: 'inline-flex',
-            fontWeight: 600
-          }}
+          sx={titleStyle}
         >
           {title}
         </Typography>
         <Typography
-          sx={{
-            color: '#9F9F9F',
-            fontSize: '13px',
-            ml: 1,
-            mt: 1,
-            mr: 0.2,
-            display: 'inline-flex',
-            alignItems: 'center',
-            textDecoration: 'underline',
-            cursor: 'pointer',
-            '&:hover': {
-              color: '#FD5707',
-              '& svg': {
-                backgroundColor: '#FD5707',
-              },
-            },
-          }}
+          sx={detailsTextStyle}
         >
           View More Details
           <ChevronRightIcon
-            sx={{
-              backgroundColor: '#9F9F9F',
-              borderRadius: '50%',
-              color: 'white',
-              height: '13px',
-              width: '13px',
-              ml: '4px',
-            }}
+            sx={chevronRightIconStyle}
           />
         </Typography>
       </div>
