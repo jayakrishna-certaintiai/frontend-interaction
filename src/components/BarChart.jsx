@@ -5,6 +5,56 @@ import { Typography } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import NorthIcon from '@mui/icons-material/North';
 
+const headerStyle = {
+  display: 'flex',
+  justifyContent: 'space-between'
+};
+
+const titleStyle = {
+  color: '#404040',
+  fontSize: '13px',
+  ml: 1,
+  mt: 1,
+  alignItems: 'center',
+  display: 'inline-flex',
+  fontWeight: 600
+};
+
+const northIconStyle = {
+  color: '#9F9F9F',
+  fontSize: '15px',
+  '&:hover': {
+    color: '#FD5707',
+  }
+};
+
+const detailsTextStyle = {
+  color: '#9F9F9F',
+  fontSize: '13px',
+  ml: 1,
+  mt: 1,
+  mr: 0.2,
+  display: 'inline-flex',
+  alignItems: 'center',
+  textDecoration: 'underline',
+  cursor: 'pointer',
+  '&:hover': {
+    color: '#FD5707',
+    '& svg': {
+      backgroundColor: '#FD5707',
+    }
+  }
+};
+
+const chevronRightIconStyle = {
+  backgroundColor: '#9F9F9F',
+  borderRadius: '50%',
+  color: 'white',
+  height: '13px',
+  width: '13px',
+  ml: '4px'
+};
+
 function BarChart({ title }) {
   const options = {
     chart: {
@@ -56,59 +106,14 @@ function BarChart({ title }) {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <Typography
-          sx={{
-            color: '#404040',
-            fontSize: '13px',
-            ml: 1,
-            mt: 1,
-            alignItems: 'center',
-            display: 'inline-flex',
-            fontWeight: 600
-          }}
-        >
+      <div style={headerStyle}>
+        <Typography sx={titleStyle}>
           {title}
-          <NorthIcon
-            sx={{
-              color: '#9F9F9F',
-              fontSize: '15px',
-              '&:hover': {
-                color: '#FD5707',
-              },
-            }}
-          />
+          <NorthIcon sx={northIconStyle} />
         </Typography>
-        <Typography
-          sx={{
-            color: '#9F9F9F',
-            fontSize: '13px',
-            ml: 1,
-            mt: 1,
-            mr: 0.2,
-            display: 'inline-flex',
-            alignItems: 'center',
-            textDecoration: 'underline',
-            cursor: 'pointer',
-            '&:hover': {
-              color: '#FD5707',
-              '& svg': {
-                backgroundColor: '#FD5707',
-              },
-            },
-          }}
-        >
+        <Typography sx={detailsTextStyle}>
           View More Details
-          <ChevronRightIcon
-            sx={{
-              backgroundColor: '#9F9F9F',
-              borderRadius: '50%',
-              color: 'white',
-              height: '13px',
-              width: '13px',
-              ml: '4px',
-            }}
-          />
+          <ChevronRightIcon sx={chevronRightIconStyle} />
         </Typography>
       </div>
       <HighchartsReact highcharts={Highcharts} options={options} />

@@ -13,9 +13,13 @@ const Navbar = () => {
     borderRadius:  "20px" ,
     "&:hover" : {backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent", }
   });
+  
+  const appStyle={ backgroundColor: "white" }
+
+  const iconStyle={ width: "20px", height: "20px" }
 
   return (
-    <AppBar position="static" sx={{ backgroundColor: "white" }}>
+    <AppBar position="static" sx={appStyle}>
       <Toolbar>
         {["Home", "Companies", "Projects", "Contacts", "Workflows", "Reports", "Activity", "Timesheets", "Reconciliations", "News", "Documents", "Users"].map((buttonName) => (
           <Button 
@@ -25,7 +29,7 @@ const Navbar = () => {
           >
             {buttonName}
             {["Companies", "Projects", "Contacts", "Workflows", "Reports", "Timesheets", "Documents", "Users"].includes(buttonName) && (
-              <KeyboardArrowDownIcon sx={{ width: "20px", height: "20px" }} />
+              <KeyboardArrowDownIcon sx={iconStyle} />
             )}
           </Button>
         ))}
