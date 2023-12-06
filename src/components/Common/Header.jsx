@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import InputAdornment from "@mui/material/InputAdornment";
 import SearchIcon from "@mui/icons-material/Search";
-import { Box, InputBase, Paper } from "@mui/material";
+import { Box, InputBase,InputAdornment, Paper } from "@mui/material";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import SettingsIcon from "@mui/icons-material/Settings";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";

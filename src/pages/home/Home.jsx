@@ -2,12 +2,12 @@ import React from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import { Paper, Typography, Box } from "@mui/material";
-import Notification from "../../components/Homepage/Notification";
 import BarChart from "../../components/Common/BarChart";
 import DonutChart from "../../components/Homepage/DonutChart";
 import Activity from "../../components/Homepage/Activity";
 import Alerts from "../../components/Homepage/Alerts";
 import News from "../../components/Homepage/News";
+import Notification from "../../components/Notification";
 
 const paperContainerStyle = {
   width: "95%",
@@ -70,7 +70,7 @@ function Home() {
             Kickstart your day with these essentials awaiting your attention:
           </Typography>
         </Box>
-        <Notification />
+        <Notification/>
       </Paper>
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
