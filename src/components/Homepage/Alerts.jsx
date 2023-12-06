@@ -1,7 +1,7 @@
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { Box, Divider, List, Typography } from "@mui/material";
 import React from "react";
 import Heading from "./Heading";
-import { Box, Typography,List,Divider } from "@mui/material";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 const containerStyle = { height: "100%" };
 const boxStyle = { overflowY: "auto", height: "calc(100% - 48px)" };

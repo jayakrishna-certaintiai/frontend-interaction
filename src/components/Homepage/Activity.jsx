@@ -1,7 +1,7 @@
-import React from "react";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import MailIcon from "@mui/icons-material/Mail";
-import { Typography, Box, Grid, Divider, List, ListItem } from "@mui/material";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { Box, Divider, Grid, List, ListItem, Typography } from "@mui/material";
+import React from "react";
 import Heading from "./Heading";
 
 const containerStyle = { height: "100%" };
