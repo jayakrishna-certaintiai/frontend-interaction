@@ -1,83 +1,87 @@
-import React from "react";
-import Chart from "react-apexcharts";
-import { Typography } from "@mui/material";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import React from 'react';
+import Highcharts from 'highcharts';
+import HighchartsReact from 'highcharts-react-official';
+import { Typography } from '@mui/material';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+// import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+
+require('highcharts/modules/exporting')(Highcharts);
+require('highcharts/modules/export-data')(Highcharts);
 
 function DonutChart({ title }) {
   const options = {
-    labels: ["In Progress", "Completed"],
-    colors: ["#FD5707", "#00A398"], // Use colors corresponding to your UI design
-    legend: {
-      show: true,
-      position: "right",
-      horizontalAlign: "center",
-      fontSize: "14px",
-      markers: {
-        width: 10,
-        height: 10,
+    chart: {
+      type: 'pie',
+      options3d: {
+        enabled: true,
+        alpha: 45,
       },
-      formatter: function (seriesName, opts) {
-        return `${seriesName}: ${opts.w.globals.series[opts.seriesIndex]}`;
-      },
+      height: 200, 
+    // width: 400,
     },
-    dataLabels: {
-      enabled: false,
+    exporting: {
+      enabled: false 
+    },
+    title: {
+      text: null, // Custom title handled by Material-UI Typography
     },
     plotOptions: {
       pie: {
-        donut: {
-          size: "65%",
-          labels: {
-            show: true,
-            total: {
-              show: true,
-              label: "Total R&D Claims",
-              formatter: function (w) {
-                // Calculate the total number of claims
-                return w.globals.seriesTotals.reduce((a, b) => {
-                  return a + b;
-                }, 0);
-              },
-            },
-          },
+        innerSize: '65%',
+        depth: 45,
+        dataLabels: {
+          enabled: false,
         },
+        showInLegend: true
       },
+    },
+    series: [{
+      name: 'R&D Claims',
+      data: [
+        { name: 'In Progress', y: 11, color: '#FD5707' },
+        { name: 'Completed', y: 5, color: '#00A398' },
+      ],
+    }],
+    legend: {
+      align: 'right',
+      verticalAlign: 'middle',
+      layout: 'vertical',
+      itemMarginTop: 5,
+      itemMarginBottom: 5,
+      labelFormatter: function () {
+        return `${this.name}: ${this.y}`;
+      }
     },
     tooltip: {
-      y: {
-        formatter: function (value) {
-          return value; // Optionally format tooltip values here
-        },
-      },
+      pointFormat: '{series.name}: <b>{point.y}</b>'
     },
-    responsive: [
-      {
-        breakpoint: 480,
-        options: {
-          chart: {
-            width: 200,
-          },
-          legend: {
-            position: "bottom",
-          },
+    responsive: {
+      rules: [{
+        condition: {
+          maxWidth: 300
         },
-      },
-    ],
+        chartOptions: {
+          legend: {
+            align: 'center',
+            verticalAlign: 'bottom',
+            layout: 'horizontal'
+          }
+        }
+      }]
+    }
   };
-
-  const series = [11, 5]; // Your series data (in progress, completed)
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <Typography
           sx={{
-            color: "#404040",
-            fontSize: "13px",
+            color: '#404040',
+            fontSize: '13px',
             ml: 1,
             mt: 1,
-            alignItems: "center",
-            display: "inline-flex",
+            alignItems: 'center',
+            display: 'inline-flex',
             fontWeight: 600
           }}
         >
@@ -85,19 +89,19 @@ function DonutChart({ title }) {
         </Typography>
         <Typography
           sx={{
-            color: "#9F9F9F",
-            fontSize: "13px",
+            color: '#9F9F9F',
+            fontSize: '13px',
             ml: 1,
             mt: 1,
             mr: 0.2,
-            display: "inline-flex",
-            alignItems: "center",
-            textDecoration: "underline",
-            cursor: "pointer",
-            "&:hover": {
-              color: "#FD5707",
-              "& svg": {
-                backgroundColor: "#FD5707",
+            display: 'inline-flex',
+            alignItems: 'center',
+            textDecoration: 'underline',
+            cursor: 'pointer',
+            '&:hover': {
+              color: '#FD5707',
+              '& svg': {
+                backgroundColor: '#FD5707',
               },
             },
           }}
@@ -105,17 +109,17 @@ function DonutChart({ title }) {
           View More Details
           <ChevronRightIcon
             sx={{
-              backgroundColor: "#9F9F9F",
-              borderRadius: "50%",
-              color: "white",
-              height: "13px",
-              width: "13px",
-              ml: "4px",
+              backgroundColor: '#9F9F9F',
+              borderRadius: '50%',
+              color: 'white',
+              height: '13px',
+              width: '13px',
+              ml: '4px',
             }}
           />
         </Typography>
       </div>
-      <Chart options={options} series={series} type="donut" width="400" />
+      <HighchartsReact highcharts={Highcharts} options={options} />
     </div>
   );
 }

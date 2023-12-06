@@ -1,100 +1,99 @@
-import React from "react";
-import Chart from "react-apexcharts";
-import { Typography } from "@mui/material";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import NorthIcon from "@mui/icons-material/North";
+import React from 'react';
+import Highcharts from 'highcharts';
+import HighchartsReact from 'highcharts-react-official';
+import { Typography } from '@mui/material';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import NorthIcon from '@mui/icons-material/North';
 
 function BarChart({ title }) {
   const options = {
     chart: {
-      type: "bar",
-      height: 250,
-      toolbar: {
-        show: false, 
+      type: 'bar',
+      height: 200,
+      width: 416,
+    },
+    exporting: {
+      enabled: false 
+    },
+    title: {
+      text: '' 
+    },
+    xAxis: {
+      categories: ['Apple Inc.', 'Burlington', 'ABC', 'PQR', 'XYZ'],
+      title: {
+        text: null
+      }
+    },
+    yAxis: {
+      min: 0,
+      title: {
+        text: 'R&D Expense',
+        align: 'high'
       },
+      labels: {
+        overflow: 'justify'
+      }
     },
     plotOptions: {
       bar: {
-        horizontal: true,
-        barHeight: "50%",
-      },
+        dataLabels: {
+          enabled: false
+        }
+      }
     },
-    dataLabels: {
-      enabled: false,
+    legend: {
+      enabled: false
     },
-    xaxis: {
-      categories: ["Apple Inc.", "Burlington", "ABC", "PQR", "XYZ"],
-      position: "top",
+    credits: {
+      enabled: false
     },
-    colors: ["#00A398"],
-    yaxis: {
-      labels: {
-        show: true,
-      },
-    },
-    grid: {
-        show: true,
-        borderColor: "#e0e0e0",
-        position: "back", //default is "back" only
-        xaxis: {
-          lines: {
-            show: true, 
-          },
-        },
-        yaxis: {
-          lines: {
-            show: false,
-          },
-        },
-      },
+    series: [{
+      name: 'R&D Expense',
+      data: [10, 23, 15, 8, 25],
+      color: '#00A398'
+    }]
   };
 
-  const series = [
-    {
-      name: "R&D Expense",
-      data: [10, 23, 15, 8, 25],
-    },
-  ];
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <Typography
           sx={{
-            color: "#404040",
-            fontSize: "13px",
+            color: '#404040',
+            fontSize: '13px',
             ml: 1,
             mt: 1,
-            alignItems: "center",
-            display: "inline-flex",
+            alignItems: 'center',
+            display: 'inline-flex',
             fontWeight: 600
           }}
         >
           {title}
           <NorthIcon
             sx={{
-              color: "#9F9F9F",
-              fontSize: "15px",
-              "&:hover": {
-                  color: "#FD5707",
+              color: '#9F9F9F',
+              fontSize: '15px',
+              '&:hover': {
+                color: '#FD5707',
               },
             }}
           />
         </Typography>
         <Typography
           sx={{
-            color: "#9F9F9F",
-            fontSize: "13px",
+            color: '#9F9F9F',
+            fontSize: '13px',
             ml: 1,
             mt: 1,
             mr: 0.2,
-            display: "inline-flex",
-            alignItems: "center",
-            textDecoration: "underline",
-            cursor: "pointer",
-            "&:hover": {
-              color: "#FD5707",
-              "& svg": {
-                backgroundColor: "#FD5707",
+            display: 'inline-flex',
+            alignItems: 'center',
+            textDecoration: 'underline',
+            cursor: 'pointer',
+            '&:hover': {
+              color: '#FD5707',
+              '& svg': {
+                backgroundColor: '#FD5707',
               },
             },
           }}
@@ -102,17 +101,17 @@ function BarChart({ title }) {
           View More Details
           <ChevronRightIcon
             sx={{
-              backgroundColor: "#9F9F9F",
-              borderRadius: "50%",
-              color: "white",
-              height: "13px",
-              width: "13px",
-              ml: "4px",
+              backgroundColor: '#9F9F9F',
+              borderRadius: '50%',
+              color: 'white',
+              height: '13px',
+              width: '13px',
+              ml: '4px',
             }}
           />
         </Typography>
       </div>
-      <Chart options={options} series={series} type="bar" height={250} />
+      <HighchartsReact highcharts={Highcharts} options={options} />
     </div>
   );
 }
