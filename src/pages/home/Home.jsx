@@ -1,9 +1,9 @@
 import React from "react";
-import Header from "../../components/Header";
-import Navbar from "../../components/Navbar";
+import Header from "../../components/Common/Header";
+import Navbar from "../../components/Common/Navbar";
 import { Paper, Typography, Box } from "@mui/material";
-import Notification from "../../components/Notification";
-import BarChart from "../../components/BarChart";
+import Notification from "../../components/Homepage/Notification";
+import BarChart from "../../components/Common/BarChart";
 import DonutChart from "../../components/Homepage/DonutChart";
 import Activity from "../../components/Homepage/Activity";
 import Alerts from "../../components/Homepage/Alerts";

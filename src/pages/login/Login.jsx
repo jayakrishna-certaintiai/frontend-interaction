@@ -1,6 +1,6 @@
 import React from "react";
 import "./login.css";
-import SignIn from "../../components/SignIn";
+import SignIn from "../../components/Common/SignIn";
 
 const Login = () => {
   return (

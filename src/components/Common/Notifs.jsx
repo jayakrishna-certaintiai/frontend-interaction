@@ -1,0 +1,50 @@
+import React from "react";
+import { Box, Typography } from "@mui/material";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import CancelIcon from "@mui/icons-material/Cancel";
+
+const boxStyle = {
+  whiteSpace: "pre",
+  backgroundColor: "rgba(253, 87, 7, 0.1)",
+  color: "#404040",
+  fontSize: "17px",
+  p: 1,
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+};
+const spanStyle = { display: "flex", alignItems: "center" };
+const iconStyle = {
+  backgroundColor: "#FD5707",
+  borderRadius: "50%",
+  color: "white",
+};
+const cancelIconStyle = {
+  color: "#FD5707",
+  fontSize: "28px",
+  ml: 3,
+};
+
+
+function Notifs() {
+  return (
+    <div>
+      <Box sx={boxStyle}>
+        <Typography sx={{display:"flex", alignItems:"center"}}>
+          18/11/2023 14:23:51{"    "}November 2023 timesheet for project ID
+          PR-000000049 pending.
+          <OpenInNewIcon sx={iconStyle}/>
+        </Typography>
+        <span style={spanStyle}>
+          <ChevronLeftIcon sx={iconStyle} /> 1 of 14{" "}
+          <ChevronRightIcon sx={iconStyle} />
+          <CancelIcon sx={cancelIconStyle} />
+        </span>
+      </Box>
+    </div>
+  );
+}
+
+export default Notifs;
