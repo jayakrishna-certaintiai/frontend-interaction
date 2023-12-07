@@ -4,7 +4,7 @@ import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
 import { Box, Paper } from "@mui/material";
 import BarChart from "../../components/Common/BarChart";
-import TableStack from "../../components/Common/TableStack";
+import CompanyTableStack from "../../components/Companies/CompanyTableStack";
 
 const chartPaperStyle = {
   flex: 1,
@@ -40,7 +40,7 @@ function Companies() {
       <Paper
         sx={{ width: "95%", mx: "auto", mt: 3, borderRadius: "25px", mb: 3 }}
       >
-        <TableStack />
+        <CompanyTableStack/>
       </Paper>
     </div>
   );

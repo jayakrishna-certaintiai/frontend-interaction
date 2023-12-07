@@ -69,7 +69,7 @@ function Header() {
     <>
       <div style={containerStyle}>
         <div style={{ ...divStyle, flex: 1 }}>
-          <img src="assets/certainti.PNG" alt="header" />
+          <img src="/assets/certainti.PNG" alt="header" />
         </div>
         <div style={{ ...divStyle, flex: 3 }}>
           <InputBase

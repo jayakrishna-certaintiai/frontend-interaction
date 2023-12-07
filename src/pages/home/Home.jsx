@@ -7,7 +7,7 @@ import DonutChart from "../../components/Homepage/DonutChart";
 import Activity from "../../components/Homepage/Activity";
 import Alerts from "../../components/Homepage/Alerts";
 import News from "../../components/Homepage/News";
-import Notification from "../../components/Notification";
+import Notification from "../../components/Homepage/Notification";
 
 const paperContainerStyle = {
   width: "95%",
