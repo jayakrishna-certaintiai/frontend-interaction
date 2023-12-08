@@ -2,17 +2,9 @@ import React from "react";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
 import Header from "../../components/Common/Header";
-import {
-  Paper,
-  Box,
-  Typography,
-  InputBase,
-  InputAdornment,
-} from "@mui/material";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { GiPin } from "react-icons/gi";
-import SearchIcon from "@mui/icons-material/Search";
-import { HiFilter } from "react-icons/hi";
+import { Paper, Box } from "@mui/material";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
 
 const data = [
   {
@@ -45,120 +37,12 @@ function CompanyInfo() {
             flex: 1,
             borderRadius: "20px",
             flexDirection: "column",
+            height: "70vh",
+            mb: 3,
           }}
         >
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              mb: 1,
-              p:1
-            }}
-          >
-            <Box sx={{ flexDirection: "column" }}>
-              <Typography
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  fontSize: "17px",
-                  fontWeight: 600,
-                }}
-              >
-                All Companies
-                <KeyboardArrowDownIcon
-                  sx={{ fontSize: "17px", ml: 0.2, mr: 1 }}
-                />
-              </Typography>
-              <Typography sx={{ color: "#9F9F9F", fontSize: "13px" }}>
-                67 items &bull; Updated 3 minutes ago
-              </Typography>
-            </Box>
-            <Box>
-              <GiPin
-                style={{
-                  borderRadius: "50%",
-                  border: "1px solid #00A398",
-                  padding: "5px",
-                  fontSize: "30px",
-                  color: "#00A398",
-                  marginLeft: "8px",
-                }}
-              />
-              <KeyboardArrowDownIcon
-                sx={{
-                  borderRadius: "50%",
-                  border: "1px solid #00A398",
-                  padding: "2px",
-                  fontSize: "30px",
-                  backgroundColor: "#00A398",
-                  color: "white",
-                  ml: 1,
-                }}
-              />
-            </Box>
-          </Box>
-          <Box
-            sx={{ mt: 1, alignItems: "center", display: "flex", mb: 1, p: 1 }}
-          >
-            <InputBase
-              type="text"
-              placeholder="Search..."
-              startAdornment={
-                <InputAdornment position="start">
-                  <SearchIcon
-                    sx={{
-                      color: "#9F9F9F",
-                      ml: "3px",
-                      mr: "-3px",
-                      width: "20px",
-                      height: "20px",
-                    }}
-                  />
-                </InputAdornment>
-              }
-              sx={{
-                borderRadius: "20px",
-                width: "80%",
-                height: "35px",
-                border: "1px solid #9F9F9F",
-                mr: 2,
-              }}
-            />
-            <HiFilter
-              style={{
-                color: "white",
-                borderRadius: "50%",
-                backgroundColor: "#00A398",
-                fontSize: "35px",
-                padding: "5px",
-                marginRight: "16px",
-              }}
-            />
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              p: 1,
-              mb: 2,
-              backgroundColor: "rgba(0, 163, 152, 0.1)",
-            }}
-          >
-            <Typography sx={{ fontWeight: 600 }}>Apple Inc.</Typography>
-            <Box sx={{ justifyContent: "space-between", display: "flex" }}>
-              <span>California</span>
-              <span>(336) 222-7000</span>
-            </Box>
-
-            <Typography sx={{ fontWeight: 600 }}>
-              Burlington Textiles Corp of America
-            </Typography>
-            <Box sx={{ justifyContent: "space-between", display: "flex" }}>
-              <span>Texas</span>
-              <span>(632) 782-2619</span>
-            </Box>
-          </Box>
+          <SearchboxHeader />
+          <CompanySearchboxBody data={data} />
         </Paper>
         <Paper
           elevation={3}
