@@ -5,6 +5,8 @@ import Header from "../../components/Common/Header";
 import { Paper, Box } from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
+import InfoboxHeader from "../../components/Common/InfoboxHeader";
+import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
 
 const data = [
   {
@@ -19,6 +21,18 @@ const data = [
     location: "Texas",
     contact: "(632) 782-2619",
   },
+];
+
+const info = [
+  {
+    primaryContact: "Adam Smith",
+    projects: 12,
+    type: "Parent",
+    industry: "Technology",
+    phone: "(336) 222-7000",
+    employees: 28,
+  },
+  // ... you can add more data objects here
 ];
 
 function CompanyInfo() {
@@ -44,23 +58,31 @@ function CompanyInfo() {
           <SearchboxHeader />
           <CompanySearchboxBody data={data} />
         </Paper>
-        <Paper
-          elevation={3}
-          sx={{ display: "flex", flex: 3, borderRadius: "20px" }}
-        >
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Natus
-          itaque, necessitatibus magnam pariatur aut a saepe earum consequuntur
-          debitis molestias qui sed quae. Quod atque repellendus ab obcaecati
-          dolorem mollitia perspiciatis soluta ipsa laboriosam dolores excepturi
-          pariatur, sit porro iusto doloremque voluptatibus nulla, amet commodi?
-          Quia laborum, pariatur maxime voluptate perspiciatis modi veritatis
-          nemo quasi sapiente eum blanditiis consectetur? Reiciendis, nobis?
-          Nostrum, atque sapiente aliquam delectus quibusdam consectetur eum
-          laudantium obcaecati optio perferendis eos, mollitia similique ratione
-          ducimus. Error at enim ipsum, quisquam sint rem eveniet commodi
-          dolorem voluptas numquam doloremque necessitatibus non laudantium.
-          Aperiam expedita dolorem eius perspiciatis fuga.
-        </Paper>
+        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
+          <Paper
+            elevation={3}
+            sx={{
+              borderRadius: "20px",
+              mb: 3,
+            }}
+          >
+            <InfoboxHeader />
+            <CompanyInfoboxTable info={info} />
+          </Paper>
+          <Box sx={{ display: "flex", gap: "20px" }}>
+            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2, p: 1 }}>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa
+              praesentium consectetur quibusdam sapiente, ex possimus atque,
+              dolor maxime vitae voluptatem velit itaque odio reprehenderit
+              veritatis? Magni vel voluptates officia veniam.
+            </Paper>
+            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 1, p: 1 }}>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam
+              eligendi quam delectus odio ex at, in debitis quisquam repellat?
+              Possimus!
+            </Paper>
+          </Box>
+        </Box>
       </Box>
     </>
   );
