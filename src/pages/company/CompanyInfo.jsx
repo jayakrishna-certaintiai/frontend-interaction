@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useState} from "react";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
 import Header from "../../components/Common/Header";
@@ -7,6 +7,7 @@ import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
+import { Toolbar, Button } from '@mui/material';
 
 const data = [
   {
@@ -35,7 +36,21 @@ const info = [
   // ... you can add more data objects here
 ];
 
+
 function CompanyInfo() {
+  const [selectedButton, setSelectedButton] = useState("Highlights");
+
+  const buttonStyle = (buttonName) => ({
+    textTransform: "capitalize",
+    color: selectedButton === buttonName ? "white" : "#404040",
+    fontSize: "11px",
+    backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent",
+    px:"4px",
+    fontWeight: 600,
+    borderRadius:  "20px" ,
+    "&:hover" : {backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent", }
+  });
+  
   return (
     <>
       <Header />
@@ -51,7 +66,7 @@ function CompanyInfo() {
             flex: 1,
             borderRadius: "20px",
             flexDirection: "column",
-            height: "70vh",
+            height: "100vh",
             mb: 3,
           }}
         >
@@ -70,16 +85,52 @@ function CompanyInfo() {
             <CompanyInfoboxTable info={info} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
-            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2, p: 1 }}>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa
-              praesentium consectetur quibusdam sapiente, ex possimus atque,
-              dolor maxime vitae voluptatem velit itaque odio reprehenderit
-              veritatis? Magni vel voluptates officia veniam.
+            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2,  }}>
+                <Toolbar sx={{flexWrap:"wrap"}}>
+                  {[
+                    "Highlights",
+                    "Details",
+                    "Contacts",
+                    "Projects",
+                    "Workflows",
+                    "Documents",
+                    "Users",
+                    "Configuration"
+                  ].map((buttonName) => (
+                    <Button
+                      key={buttonName}
+                      sx={buttonStyle(buttonName)}
+                      onClick={() => setSelectedButton(buttonName)}
+                    >
+                      {buttonName}
+                    </Button>
+                  ))}
+                </Toolbar>
+              <Box sx={{borderTop:"1px solid #E4E4E4",p:1}}>
+                <Box sx={{mt:2, borderRadius:"20px",border:"1px solid #E4E4E4",p:1,height:"200px"}}>Graph 1</Box>
+                <Box sx={{mt:2, borderRadius:"20px",border:"1px solid #E4E4E4",p:1,height:"200px"}}>Graph 2</Box>
+                <Box sx={{mt:2, borderRadius:"20px",border:"1px solid #E4E4E4",p:1,height:"200px"}}>Graph 3</Box>
+                <Box sx={{mt:2, borderRadius:"20px",border:"1px solid #E4E4E4",p:1,height:"200px"}}>Graph 4</Box>
+              </Box>
             </Paper>
-            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 1, p: 1 }}>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam
-              eligendi quam delectus odio ex at, in debitis quisquam repellat?
-              Possimus!
+            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 1 }}>
+            <Toolbar >
+                  {[
+                    "Alerts",
+                    "Activity",
+                    "Notes",
+                    "History",
+                  ].map((buttonName) => (
+                    <Button
+                      key={buttonName}
+                      sx={buttonStyle(buttonName)}
+                      onClick={() => setSelectedButton(buttonName)}
+                    >
+                      {buttonName}
+                    </Button>
+                  ))}
+                </Toolbar>
+              
             </Paper>
           </Box>
         </Box>

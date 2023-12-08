@@ -7,26 +7,26 @@ import { Typography, Box, Button } from "@mui/material";
 
 const styles = {
   flexBox: {
-    display: "flex", 
-    justifyContent: "space-between"
+    display: "flex",
+    justifyContent: "space-between",
   },
   paddingLeftBox: {
-    p: 1
+    p: 1,
   },
   companyTypography: {
     display: "flex",
     alignItems: "center",
-    fontSize: "17px"
+    fontSize: "17px",
   },
   appleSpan: {
-    fontSize: "17px", 
-    color: "#00A398"
+    fontSize: "17px",
+    color: "#00A398",
   },
   appleIncTypography: {
     display: "flex",
     alignItems: "center",
     fontSize: "33px",
-    fontWeight: 600
+    fontWeight: 600,
   },
   lanIcon: {
     borderRadius: "50%",
@@ -36,20 +36,23 @@ const styles = {
     ml: 2,
     "&:hover": {
       color: "#FD5707",
-      border: "1px solid #FD5707"
-    }
+      border: "1px solid #FD5707",
+    },
   },
   buttonGroup: {
-    display: "flex", 
-    alignItems: "center", 
-    mt: -3, 
-    p: 1
+    display: "flex",
+    alignItems: "center",
+    mt: -3,
+    p: 1,
   },
   buttonStyle: {
     textTransform: "capitalize",
     borderRadius: "20px",
     backgroundColor: "#00A398",
-    mr: 2
+    mr: 2,
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
   },
   goDownloadIcon: {
     color: "white",
@@ -57,8 +60,8 @@ const styles = {
     backgroundColor: "#00A398",
     fontSize: "33px",
     padding: "5px",
-    marginRight: "16px"
-  }
+    marginRight: "16px",
+  },
 };
 
 function InfoboxHeader() {

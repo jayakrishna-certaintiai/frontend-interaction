@@ -62,6 +62,9 @@ const styleConstants = {
       borderRadius: "20px",
       backgroundColor: "#00A398",
       mr: 2,
+      "&:hover":{
+      backgroundColor: "#00A398",
+      }
     },
   };
 
