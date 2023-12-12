@@ -26,16 +26,20 @@ const cancelIconStyle = {
   fontSize: "28px",
   ml: 3,
 };
+const openIconStyle={
+  color: "#FD5707",
+}
+const textStyle={display:"flex", alignItems:"center"}
 
 
-function Notifs() {
+function FloatingNotifications() {
   return (
     <div>
       <Box sx={boxStyle}>
-        <Typography sx={{display:"flex", alignItems:"center"}}>
+        <Typography sx={textStyle}>
           18/11/2023 14:23:51{"    "}November 2023 timesheet for project ID
           PR-000000049 pending.
-          <OpenInNewIcon sx={iconStyle}/>
+          <OpenInNewIcon sx={openIconStyle}/>
         </Typography>
         <span style={spanStyle}>
           <ChevronLeftIcon sx={iconStyle} /> 1 of 14{" "}
@@ -47,4 +51,4 @@ function Notifs() {
   );
 }
 
-export default Notifs;
+export default FloatingNotifications;

@@ -1,0 +1,114 @@
+import React from "react";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { GiPin } from "react-icons/gi";
+import SearchIcon from "@mui/icons-material/Search";
+import { HiFilter } from "react-icons/hi";
+import { Box, Typography, InputBase, InputAdornment } from "@mui/material";
+
+const styles = {
+  headerBox: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    // mb: 1,
+    p: 1,
+  },
+  titleTypography: {
+    display: "flex",
+    alignItems: "center",
+    fontSize: "17px",
+    fontWeight: 600,
+  },
+  subtitleTypography: {
+    color: "#9F9F9F",
+    fontSize: "13px",
+  },
+  pinIcon: {
+    borderRadius: "50%",
+    border: "1px solid #00A398",
+    padding: "5px",
+    fontSize: "30px",
+    color: "#00A398",
+    marginLeft: "8px",
+  },
+  arrowIcon: {
+    borderRadius: "50%",
+    border: "1px solid #00A398",
+    padding: "2px",
+    fontSize: "30px",
+    backgroundColor: "#00A398",
+    color: "white",
+    ml: 1,
+  },
+  searchBox: {
+    // mt: 1,
+    alignItems: "center",
+    display: "flex",
+    p: 1,
+    borderBottom: "1px solid gray",
+  },
+  inputBase: {
+    borderRadius: "20px",
+    width: "80%",
+    height: "35px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIcon: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+  filterIcon: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "35px",
+    padding: "5px",
+    marginRight: "16px",
+  },
+  keyDownIcon: {
+    fontSize: "17px",
+    ml: 0.2,
+    mr: 1,
+  },
+};
+
+function SearchboxHeader() {
+  return (
+    <>
+      <Box sx={styles.headerBox}>
+        <Box sx={{ flexDirection: "column" }}>
+          <Typography sx={styles.titleTypography}>
+            All Companies
+            <KeyboardArrowDownIcon sx={styles.keyDownIcon} />
+          </Typography>
+          <Typography sx={styles.subtitleTypography}>
+            67 items &bull; Updated 3 minutes ago
+          </Typography>
+        </Box>
+        <Box>
+          <GiPin style={styles.pinIcon} />
+          <KeyboardArrowDownIcon sx={styles.arrowIcon} />
+        </Box>
+      </Box>
+      <Box sx={styles.searchBox}>
+        <InputBase
+          type="text"
+          placeholder="Search..."
+          startAdornment={
+            <InputAdornment position="start">
+              <SearchIcon sx={styles.searchIcon} />
+            </InputAdornment>
+          }
+          sx={styles.inputBase}
+        />
+        <HiFilter style={styles.filterIcon} />
+      </Box>
+    </>
+  );
+}
+
+export default SearchboxHeader;
