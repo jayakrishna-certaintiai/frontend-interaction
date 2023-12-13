@@ -1,8 +1,8 @@
 import React, {useState} from "react";
 import { Toolbar, Button } from "@mui/material";
 
-function MainPanelHeader() {
-  const [selectedButton, setSelectedButton] = useState("Highlights");
+function MainPanelHeader({arr, first}) {
+  const [selectedButton, setSelectedButton] = useState(first);
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
@@ -18,16 +18,7 @@ function MainPanelHeader() {
   return (
     <>
       <Toolbar sx={{ flexWrap: "wrap" }}>
-        {[
-          "Highlights",
-          "Details",
-          "Contacts",
-          "Projects",
-          "Workflows",
-          "Documents",
-          "Users",
-          "Configuration",
-        ].map((buttonName) => (
+        {arr.map((buttonName) => (
           <Button
             key={buttonName}
             sx={buttonStyle(buttonName)}

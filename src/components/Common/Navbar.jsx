@@ -12,6 +12,7 @@ const Navbar = () => {
     const buttonName = path.charAt(0).toUpperCase() + path.slice(1); 
     setSelectedButton(buttonName || "Home");
   }, [location]);
+  
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
     color: selectedButton === buttonName ? "white" : "#404040",

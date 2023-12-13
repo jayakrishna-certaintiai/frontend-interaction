@@ -1,5 +1,5 @@
 import React from "react";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 
 const cellStyle = {
@@ -23,8 +23,7 @@ function ProjectsTableBody({ filledRows }) {
           <TableRow key={rowIndex}>
             <TableCell style={cellStyle}>{row.id || ""}</TableCell>
             <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
-              {row.projectName || ""}
-              {/* <Link to="/companies/info">{row.companyName || ""}</Link> */}
+              <Link to="/projects/info">{row.projectName || ""}</Link>
             </TableCell>
             <TableCell style={cellStyle}>{row.projectID || ""}</TableCell>
             <TableCell style={cellStyle}>{row.company || ""}</TableCell>
