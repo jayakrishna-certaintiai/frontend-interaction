@@ -3,7 +3,7 @@ import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box } from '@mui/material';
 
-const MyChart = () => {
+const LineChart = () => {
     const options = {
         title: {
             text: "Expense (in 000s $)",
@@ -64,4 +64,4 @@ const MyChart = () => {
     );
 }
 
-export default MyChart;
+export default LineChart;

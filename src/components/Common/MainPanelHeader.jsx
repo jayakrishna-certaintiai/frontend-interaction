@@ -1,8 +1,13 @@
 import React, {useState} from "react";
 import { Toolbar, Button } from "@mui/material";
 
-function MainPanelHeader({arr, first}) {
+function MainPanelHeader({arr, first,onSelectedChange}) {
   const [selectedButton, setSelectedButton] = useState(first);
+
+  const handleButtonClick = (buttonName) => {
+    setSelectedButton(buttonName);
+    onSelectedChange(buttonName); // Invoke the callback function
+  };
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
@@ -22,7 +27,7 @@ function MainPanelHeader({arr, first}) {
           <Button
             key={buttonName}
             sx={buttonStyle(buttonName)}
-            onClick={() => setSelectedButton(buttonName)}
+            onClick={() => handleButtonClick(buttonName)}
           >
             {buttonName}
           </Button>
