@@ -13,6 +13,7 @@ import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import Financial from "../../components/Projects/Financial";
+import Details from "../../components/Projects/Details";
 
 
 const data = [
@@ -91,6 +92,7 @@ function ProjectsInfo() {
             <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
               <MainPanelHeader arr={arr} first={arr[0]} onSelectedChange={handleSelectedTab}/>
               {selectedTab==="Financial" && <Financial/>}
+              {selectedTab==="Details" && <Details/>}
             </Paper>
             <Paper
               elevation={3}
