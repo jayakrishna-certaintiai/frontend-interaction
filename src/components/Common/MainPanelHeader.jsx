@@ -22,7 +22,7 @@ function MainPanelHeader({arr, first,onSelectedChange}) {
   
   return (
     <>
-      <Toolbar sx={{ flexWrap: "wrap" }}>
+      <Toolbar sx={{ flexWrap: "wrap", justifyContent:"space-evenly" }}>
         {arr.map((buttonName) => (
           <Button
             key={buttonName}
