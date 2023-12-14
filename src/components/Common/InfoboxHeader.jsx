@@ -64,7 +64,7 @@ const styles = {
   },
 };
 
-function InfoboxHeader() {
+function InfoboxHeader({head,page}) {
   return (
     <>
       <Box sx={styles.flexBox}>
@@ -74,8 +74,8 @@ function InfoboxHeader() {
             <span style={styles.appleSpan}>Apple</span>
           </Typography>
           <Typography sx={styles.appleIncTypography}>
-            Apple Inc.
-            <LanIcon sx={styles.lanIcon} />
+            {head}
+            {page==="companies" && <LanIcon sx={styles.lanIcon} />}
           </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>

@@ -1,8 +1,13 @@
 import React, {useState} from "react";
 import { Toolbar, Button } from "@mui/material";
 
-function MainPanelHeader() {
-  const [selectedButton, setSelectedButton] = useState("Highlights");
+function MainPanelHeader({arr, first,onSelectedChange}) {
+  const [selectedButton, setSelectedButton] = useState(first);
+
+  const handleButtonClick = (buttonName) => {
+    setSelectedButton(buttonName);
+    onSelectedChange(buttonName); // Invoke the callback function
+  };
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
@@ -17,21 +22,12 @@ function MainPanelHeader() {
   
   return (
     <>
-      <Toolbar sx={{ flexWrap: "wrap" }}>
-        {[
-          "Highlights",
-          "Details",
-          "Contacts",
-          "Projects",
-          "Workflows",
-          "Documents",
-          "Users",
-          "Configuration",
-        ].map((buttonName) => (
+      <Toolbar sx={{ flexWrap: "wrap", justifyContent:"space-evenly" }}>
+        {arr.map((buttonName) => (
           <Button
             key={buttonName}
             sx={buttonStyle(buttonName)}
-            onClick={() => setSelectedButton(buttonName)}
+            onClick={() => handleButtonClick(buttonName)}
           >
             {buttonName}
           </Button>

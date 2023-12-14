@@ -1,0 +1,110 @@
+import React, {useState} from "react";
+import Header from "../../components/Common/Header";
+import Navbar from "../../components/Common/Navbar";
+import FloatingNotifications from "../../components/Common/FloatingNotifications";
+import {
+  Box,
+  Paper,
+} from "@mui/material";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import ProjectsSearchboxBody from "../../components/Projects/ProjectsSearchboxBody";
+import InfoboxHeader from "../../components/Common/InfoboxHeader";
+import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import SidePanelHeader from "../../components/Common/SidePanelHeader";
+import Financial from "../../components/Projects/Financial";
+import Details from "../../components/Projects/Details";
+
+
+const data = [
+  {
+    id: 1,
+    company: "Apple Inc.",
+    projectID: "PR-000000049",
+    name: "Ezra Carpenter",
+    projectName: "Project 1",
+  },
+];
+
+const info = [
+  {
+    rndHours: "1,440 Hours",
+    rndExpense: "$ 12,638",
+    uncertainHours: 26,
+    company: "Apple Inc.",
+    projectManager: "Ezra Carpenter",
+    accountingYear: "2022",
+  },
+];
+
+const arr = [
+  "Financial",
+  "Details",
+  "Team",
+  "TImesheets",
+  "R&D History",
+  "Documents",
+  "Summary",
+];
+function ProjectsInfo() {
+
+    const [selectedTab, setSelectedTab] = useState("Financial");
+
+  // Callback function to update the selected tab
+  const handleSelectedTab = (tab) => {
+    setSelectedTab(tab);
+  };
+
+  return (
+    <>
+      <Header />
+      <Navbar />
+      <FloatingNotifications />
+      <Box
+        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+      >
+        <Paper
+          elevation={3}
+          sx={{
+            display: "flex",
+            flex: 1,
+            borderRadius: "20px",
+            flexDirection: "column",
+            height: "100vh",
+            mb: 3,
+          }}
+        >
+          <SearchboxHeader />
+          <ProjectsSearchboxBody data={data} />
+        </Paper>
+        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
+          <Paper
+            elevation={3}
+            sx={{
+              borderRadius: "20px",
+              mb: 3,
+            }}
+          >
+            <InfoboxHeader head={"PR-000000049"} />
+            <ProjectsInfoboxTable info={info} />
+          </Paper>
+          <Box sx={{ display: "flex", gap: "20px" }}>
+            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
+              <MainPanelHeader arr={arr} first={arr[0]} onSelectedChange={handleSelectedTab}/>
+              {selectedTab==="Financial" && <Financial/>}
+              {selectedTab==="Details" && <Details/>}
+            </Paper>
+            <Paper
+              elevation={3}
+              sx={{ borderRadius: "20px", flex: 1, height: "70vh" }}
+            >
+              <SidePanelHeader />
+            </Paper>
+          </Box>
+        </Box>
+      </Box>
+    </>
+  );
+}
+
+export default ProjectsInfo;

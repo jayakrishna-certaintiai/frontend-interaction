@@ -1,30 +1,40 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AppBar, Toolbar, Button } from '@mui/material';
+import { Link, useLocation } from 'react-router-dom';
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 const Navbar = () => {
   const [selectedButton, setSelectedButton] = useState("Home");
+  const location = useLocation();
 
+  useEffect(() => {
+    const path = location.pathname.split("/")[1]; 
+    const buttonName = path.charAt(0).toUpperCase() + path.slice(1); 
+    setSelectedButton(buttonName || "Home");
+  }, [location]);
+  
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
     color: selectedButton === buttonName ? "white" : "#404040",
     fontSize: "15px",
     backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent",
-    borderRadius:  "20px" ,
-    "&:hover" : {backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent", }
+    borderRadius: "20px",
+    "&:hover": { backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent" },
   });
-  
-  const appStyle={ backgroundColor: "white" }
 
-  const iconStyle={ width: "20px", height: "20px" }
+  const appStyle = { backgroundColor: "white" };
+
+  const iconStyle = { width: "20px", height: "20px" };
 
   return (
     <AppBar position="static" sx={appStyle}>
       <Toolbar>
-        {["Home", "Companies", "Projects", "Contacts", "Workflows", "Reports", "Activity", "Timesheets", "Reconciliations", "News", "Documents", "Users"].map((buttonName) => (
-          <Button 
+        {["Home", "Companies", "Contacts","Projects",  "Workflows", "Reports", "Activity", "Timesheets", "Reconciliations", "News", "Documents", "Users"].map((buttonName, index) => (
+          <Button
             key={buttonName}
             sx={buttonStyle(buttonName)}
+            component={Link}
+            to={buttonName === "Home" ? '/' : `/${buttonName.toLowerCase()}`}
             onClick={() => setSelectedButton(buttonName)}
           >
             {buttonName}

@@ -37,6 +37,17 @@ const info = [
   // ... you can add more data objects here
 ];
 
+const arr = [
+  "Highlights",
+  "Details",
+  "Contacts",
+  "Projects",
+  "Workflows",
+  "Documents",
+  "Users",
+  "Configuration",
+];
+
 function CompanyInfo() {
   return (
     <>
@@ -68,12 +79,12 @@ function CompanyInfo() {
               mb: 3,
             }}
           >
-            <InfoboxHeader />
+            <InfoboxHeader head={"Apple Inc."} page={"companies"} />
             <CompanyInfoboxTable info={info} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
-              <MainPanelHeader />
+              <MainPanelHeader arr={arr} first={arr[0]}/>
               <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
                 <Box
                   sx={{
