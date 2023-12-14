@@ -40,7 +40,7 @@ function ProjectsTableStack() {
   ];
   return (
     <>
-      <TableIntro />
+      <TableIntro heading={"All Projects"} btnName={"New Project"} page={"project"}/>
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />

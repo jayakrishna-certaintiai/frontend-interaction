@@ -51,7 +51,7 @@ function CompanyTableStack() {
 
   return (
     <>
-      <TableIntro />
+      <TableIntro heading={"All Companies"} btnName={"New Company"} page={"company"}/>
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />

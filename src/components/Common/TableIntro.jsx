@@ -5,6 +5,8 @@ import AddIcon from "@mui/icons-material/Add";
 import { HiFilter } from "react-icons/hi";
 import SearchIcon from "@mui/icons-material/Search";
 import { GoDownload } from "react-icons/go";
+import { GoUpload } from "react-icons/go";
+
 import {
   Box,
   Button,
@@ -66,17 +68,18 @@ const styleConstants = {
       backgroundColor: "#00A398",
       }
     },
+    iconStyle:{fontSize:"17px", marginRight:"3px"}
   };
 
   
-function TableIntro() {
+function TableIntro({heading, btnName, page}) {
 
   return (
     <>
       <Box sx={{ display: "flex" }}>
         <Box sx={{ flex: 1, display: "flex" }}>
           <Typography sx={styleConstants.titleStyle}>
-            All Companies{" "}
+            {heading}{" "}
             <KeyboardArrowDownIcon sx={{ fontSize: "17px", ml: 0.5, mr: 1 }} />
             <GiPin style={styleConstants.pinStyle} />
           </Typography>
@@ -84,7 +87,7 @@ function TableIntro() {
         <Box sx={{ flex: 1 }}></Box>
         <Box sx={{ flex: 2, display: "flex", alignItems: "center" }}>
           <Button variant="contained" sx={styleConstants.newCompanyButtonStyle}>
-            <AddIcon /> New Company
+            {(page==="company" || page==="project") && <AddIcon style={styleConstants.iconStyle}/>} {page==="timesheet" && <GoUpload style={styleConstants.iconStyle}/>} {btnName}
           </Button>
           <InputBase
             type="text"
