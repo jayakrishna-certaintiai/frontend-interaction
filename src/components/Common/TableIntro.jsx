@@ -85,9 +85,9 @@ function TableIntro({heading, btnName, page}) {
           </Typography>
         </Box>
         <Box sx={{ flex: 1 }}></Box>
-        <Box sx={{ flex: 2, display: "flex", alignItems: "center" }}>
+        <Box sx={{ flex: 2, display: "flex", alignItems: "center", justifyContent:"flex-end" }}>
           <Button variant="contained" sx={styleConstants.newCompanyButtonStyle}>
-            {(page==="company" || page==="project") && <AddIcon style={styleConstants.iconStyle}/>} {page==="timesheet" && <GoUpload style={styleConstants.iconStyle}/>} {btnName}
+            {(page==="company" || page==="project" || page==="contact") && <AddIcon style={styleConstants.iconStyle}/>} {page==="timesheet" && <GoUpload style={styleConstants.iconStyle}/>} {btnName}
           </Button>
           <InputBase
             type="text"
