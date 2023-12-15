@@ -23,7 +23,7 @@ function TimesheetTableBody({ filledRows }) {
           <TableRow key={rowIndex}>
             <TableCell style={cellStyle}>{row.id || ""}</TableCell>
             <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/timesheets">{row.timesheetName || ""}</Link>
+              <Link to="/timesheets/details">{row.timesheetName || ""}</Link>
             </TableCell>
             <TableCell style={cellStyle}>{row.month || ""}</TableCell>
             <TableCell style={cellLinkStyle}>{row.project || ""}</TableCell>

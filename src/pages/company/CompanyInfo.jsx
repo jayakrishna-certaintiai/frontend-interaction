@@ -48,6 +48,12 @@ const arr = [
   "Configuration",
 ];
 
+const fieldMapping = {
+  Field0: 'company', 
+  Field1: 'location',
+  Field2: 'contact'
+};
+
 function CompanyInfo() {
   return (
     <>
@@ -68,8 +74,8 @@ function CompanyInfo() {
             mb: 3,
           }}
         >
-          <SearchboxHeader />
-          <CompanySearchboxBody data={data} />
+          <SearchboxHeader type={"All Companies"}/>
+          <CompanySearchboxBody data={data} fieldMapping={fieldMapping}/>
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
           <Paper

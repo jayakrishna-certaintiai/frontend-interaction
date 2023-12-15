@@ -1,20 +1,16 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
-import {
-  Box,
-  Paper,
-} from "@mui/material";
+import { Box, Paper } from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import ProjectsSearchboxBody from "../../components/Projects/ProjectsSearchboxBody";
+import SearchboxBody from "../../components/Common/SearchboxBody";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import Financial from "../../components/Projects/Financial";
 import Details from "../../components/Projects/Details";
-
 
 const data = [
   {
@@ -25,6 +21,13 @@ const data = [
     projectName: "Project 1",
   },
 ];
+
+const fieldMapping = {
+  Field0: "company",
+  Field1: "projectID",
+  Field2: "name",
+  Field3: "projectName",
+};
 
 const info = [
   {
@@ -47,8 +50,7 @@ const arr = [
   "Summary",
 ];
 function ProjectsInfo() {
-
-    const [selectedTab, setSelectedTab] = useState("Financial");
+  const [selectedTab, setSelectedTab] = useState("Financial");
 
   // Callback function to update the selected tab
   const handleSelectedTab = (tab) => {
@@ -74,8 +76,8 @@ function ProjectsInfo() {
             mb: 3,
           }}
         >
-          <SearchboxHeader />
-          <ProjectsSearchboxBody data={data} />
+          <SearchboxHeader type={"All Projects"} />
+          <SearchboxBody data={data} fieldMapping={fieldMapping} />
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
           <Paper
@@ -90,9 +92,13 @@ function ProjectsInfo() {
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
-              <MainPanelHeader arr={arr} first={arr[0]} onSelectedChange={handleSelectedTab}/>
-              {selectedTab==="Financial" && <Financial/>}
-              {selectedTab==="Details" && <Details/>}
+              <MainPanelHeader
+                arr={arr}
+                first={arr[0]}
+                onSelectedChange={handleSelectedTab}
+              />
+              {selectedTab === "Financial" && <Financial />}
+              {selectedTab === "Details" && <Details />}
             </Paper>
             <Paper
               elevation={3}
