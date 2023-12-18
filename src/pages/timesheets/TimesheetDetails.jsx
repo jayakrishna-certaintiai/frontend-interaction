@@ -55,27 +55,41 @@ const tableData = {
   rows: [
     {
       id: 1,
-      companyName: "Apple Inc.",
-      projects: 12,
-      companySite: "California",
-      billingState: "California",
-      type: "Parent",
-      spoc: "Adam Smith",
-      phone: "(336) 222-7000",
-      mail: "adam.smith@apple.com",
+      taskDate: "12/10/2023",
+      taskID: "43568",
+      taskDesc: "Task Description",
+      employee: "Ezra Romero",
+      rndClassification: "R&D",
+      hourlyRate: "$ 70.00",
+      taskEffort: "8.00",
+      totalExpense: "$ 560.00",
+      rndExpense:"$ 560.00"
     },
     {
       id: 2,
-      companyName: "Burlington Textiles Corp of America",
-      projects: 8,
-      companySite: "Texas",
-      billingState: "Texas",
-      type: "Direct",
-      spoc: "Trisha Col",
-      phone: "(632) 782-2619",
-      mail: "col.trisha@btca.com",
+      taskDate: "18/10/2023",
+      taskID: "23568",
+      taskDesc: "Task Description",
+      employee: "Ezra Romero",
+      rndClassification: "Non R&D",
+      hourlyRate: "$ 70.00",
+      taskEffort: "9.00",
+      totalExpense: "$ 630.00",
+      rndExpense:"$ 0.00"
     },
-    // ...add more rows as needed
+    {
+      id: 3,
+      taskDate: "20/10/2023",
+      taskID: "43768",
+      taskDesc: "Task Description",
+      employee: "Ezra Romero",
+      rndClassification: "Uncertain",
+      hourlyRate: "$ 70.00",
+      taskEffort: "8.00",
+      totalExpense: "$ 0.00",
+      rndExpense:"$ 0.00"
+    },
+    
   ],
 };
 
@@ -107,7 +121,7 @@ function TimesheetDetails() {
           <SearchboxHeader type={"All Timesheets"} />
           <SearchboxBody data={data} fieldMapping={fieldMapping} />
         </Paper>
-        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" , overflowX: "hidden"}}>
           <Paper
             elevation={3}
             sx={{
@@ -126,8 +140,8 @@ function TimesheetDetails() {
             }}
           >
             <PanelHeader />
-            <TableContainer>
-              <Table sx={{ width: "100%", borderTop: "1px solid gray" }}>
+            <TableContainer style={{ maxWidth: "100%", overflowX: "auto" }}>
+              <Table>
                 <PanelTableHeader tableData={tableData} />
                 <PanelTableBody filledRows={filledRows} />
               </Table>

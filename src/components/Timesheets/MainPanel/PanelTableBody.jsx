@@ -1,13 +1,12 @@
-import React from 'react'
-import { Link } from "react-router-dom";
+import React from "react";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
-  px:0.5,
-  fontSize: "12px"
+  px: 0.5,
+  fontSize: "14px",
 };
 
 const cellLinkStyle = {
@@ -17,28 +16,28 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function PanelTableBody({filledRows}) {
+function PanelTableBody({ filledRows }) {
   return (
     <>
-        <TableBody>
+      <TableBody>
         {filledRows.map((row, rowIndex) => (
-          <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{row.id || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/companies/info">{row.companyName || ""}</Link>
+          <TableRow key={rowIndex} sx={{backgroundColor: rowIndex===2 ? "rgba(253, 87, 7, 0.1)" : "white"}}>
+            <TableCell sx={cellStyle}>{row.taskDate || ""}</TableCell>
+            <TableCell sx={{ cellStyle }}>{row.taskID || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.taskDesc || ""}</TableCell>
+            <TableCell sx={{ ...cellLinkStyle }}>
+              {row.employee || ""}
             </TableCell>
-            <TableCell sx={cellLinkStyle}>{row.projects || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.companySite || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.billingState || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.type || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row.spoc || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.phone || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.mail || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.rndClassification || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.hourlyRate || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.taskEffort || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.totalExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.rndExpense || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>
     </>
-  )
+  );
 }
 
-export default PanelTableBody
+export default PanelTableBody;

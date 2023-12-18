@@ -23,7 +23,7 @@ function PanelTableHeader({ tableData }) {
               key={index}
               sx={{
                 ...headerCellStyle,
-                textAlign: index === 0 ? "left" : "center",
+                textAlign: index === 1 ? "left" : "center",
               }}
             >
               {column}
