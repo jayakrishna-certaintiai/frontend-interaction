@@ -11,6 +11,7 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import Financial from "../../components/Projects/Financial";
 import Details from "../../components/Projects/Details";
+import Team from "../../components/Projects/Team";
 
 const data = [
   {
@@ -99,6 +100,7 @@ function ProjectsInfo() {
               />
               {selectedTab === "Financial" && <Financial />}
               {selectedTab === "Details" && <Details />}
+              {selectedTab === "Team" && <Team />}
             </Paper>
             <Paper
               elevation={3}
