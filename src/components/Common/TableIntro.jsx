@@ -72,7 +72,7 @@ const styleConstants = {
   };
 
   
-function TableIntro({heading, btnName, page}) {
+function TableIntro({heading, btnName, page, onUploadClick}) {
 
   return (
     <>
@@ -86,7 +86,7 @@ function TableIntro({heading, btnName, page}) {
         </Box>
         <Box sx={{ flex: 1 }}></Box>
         <Box sx={{ flex: 2, display: "flex", alignItems: "center", justifyContent:"flex-end" }}>
-          <Button variant="contained" sx={styleConstants.newCompanyButtonStyle}>
+          <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick}>
             {(page==="company" || page==="project" || page==="contact") && <AddIcon style={styleConstants.iconStyle}/>} {page==="timesheet" && <GoUpload style={styleConstants.iconStyle}/>} {btnName}
           </Button>
           <InputBase
