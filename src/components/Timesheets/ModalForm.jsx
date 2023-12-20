@@ -1,18 +1,108 @@
-import React, { useState } from 'react';
-import { Modal, Button, Select, MenuItem, FormControl, InputLabel, Box, Typography, Paper } from '@mui/material';
+import React, { useState } from "react";
+import {
+  Modal,
+  Button,
+  Select,
+  MenuItem,
+  InputLabel,
+  Box,
+  Typography,
+  Paper,
+} from "@mui/material";
+import { GoUpload } from "react-icons/go";
+
+const styles = {
+  flexBoxItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    px: 2,
+  },
+  label: {
+    color: "#404040",
+    fontSize: "14px",
+    fontWeight: 600,
+  },
+  inputBase: {
+    borderRadius: "20px",
+    height: "40px",
+    border: "1px solid #E4E4E4",
+    pl: 1,
+    width: "200px",
+  },
+  iconStyle: { fontSize: "17px", color: "#00A398" },
+  paperStyle: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 2,
+    boxShadow: 3,
+    borderRadius: "20px",
+    margin: "auto",
+    maxWidth: "90%",
+    width: 700,
+  },
+  titleStyle: {
+    borderBottom: "1px solid #E4E4E4",
+    px: 2.5,
+    textAlign: "left",
+    fontWeight: 600,
+    fontSize: "17px",
+    py: 1,
+  },
+  uploadBoxStyle: {
+    border: "1px dashed #E4E4E4",
+    borderWidth: "2px",
+    ml: 2,
+    mr: 2,
+    borderRadius: "20px",
+    height: "300px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  buttonStyle: {
+    mr: 1,
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#9F9F9F",
+    "&:hover": { backgroundColor: "#9F9F9F" },
+  },
+  uploadButtonStyle: {
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#00A398",
+    "&:hover": { backgroundColor: "#00A398" },
+  },
+  modalStyle: {
+    display: "flex",
+  },
+  innerBox: {
+    display: "flex",
+    alignItems: "center",
+    flexDirection: "column",
+    cursor: "pointer",
+  },
+  buttonBox: {
+    mt: 1,
+    display: "flex",
+    justifyContent: "flex-end",
+    px: 2,
+    mb: 2,
+  },
+};
 
 const ModalForm = ({ open, handleClose, handleSubmit }) => {
   const [file, setFile] = useState(null);
-  const [fileName, setFileName] = useState('');
-  const [month, setMonth] = useState('');
-  const [year, setYear] = useState('');
+  const [fileName, setFileName] = useState("");
+  const [monthYear, setMonthYear] = useState("");
+  const [company, setCompany] = useState("");
+  const [project, setProject] = useState("");
 
   const onFormSubmit = (e) => {
     e.preventDefault();
-    if (file && month && year) {
-      handleSubmit({ file, month, year });
+    if (file && monthYear && company && project) {
+      handleSubmit({ file, monthYear, company, project });
     } else {
-      // Handle error (show error message or indicate missing fields)
+      console.log("error");
     }
   };
 
@@ -26,77 +116,127 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
 
   const handleClearFile = () => {
     setFile(null);
-    setFileName('');
+    setFileName("");
   };
 
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const years = Array.from({ length: 30 }, (_, i) => new Date().getFullYear() - i);
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+  const monthYearOptions = [];
+
+  for (let year = 2020; year <= 2026; year++) {
+    months.forEach((month) => {
+      monthYearOptions.push(`${month} ${year}`);
+    });
+  }
 
   return (
-    <Modal open={open} onClose={handleClose} sx={{display:"flex"}}>
-      <Paper sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 2,
-        padding: 4,
-        boxShadow: 3,
-        borderRadius: 2,
-        margin: 'auto',
-        maxWidth: '90%',
-        width: 400
-      }}>
-        <Typography variant="h6" sx={{ mb: 2 }}>Upload Form</Typography>
-        <form onSubmit={onFormSubmit} style={{display:"flex", flexDirection:"column"}}>
-          <FormControl fullWidth sx={{ mb: 2 }}>
-            <InputLabel>Month</InputLabel>
+    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+      <Paper sx={styles.paperStyle}>
+        <Typography variant="h6" sx={styles.titleStyle}>
+          Upload Timesheet
+        </Typography>
+        <Box sx={styles.flexBoxItem}>
+          <Box>
+            <InputLabel sx={styles.label}>Company</InputLabel>
             <Select
-              value={month}
-              label="Month"
-              onChange={(e) => setMonth(e.target.value)}
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              sx={{ ...styles.inputBase, width: "200px", border: "none" }}
             >
-              {months.map((month, index) => (
-                <MenuItem key={index} value={index + 1}>{month}</MenuItem>
+              <MenuItem value="Apple Inc.">Apple Inc.</MenuItem>
+            </Select>
+          </Box>
+          <Box>
+            <InputLabel sx={styles.label}>Project</InputLabel>
+            <Select
+              value={project}
+              onChange={(e) => setProject(e.target.value)}
+              sx={{ ...styles.inputBase, width: "200px", border: "none" }}
+            >
+              <MenuItem value="PR-000000049">PR-000000049</MenuItem>
+            </Select>
+          </Box>
+          <Box>
+            <InputLabel sx={styles.label}>Month/Year</InputLabel>
+            <Select
+              value={monthYear}
+              onChange={(e) => setMonthYear(e.target.value)}
+              sx={{ ...styles.inputBase, width: "200px", border: "none" }}
+            >
+              {monthYearOptions.map((option, index) => (
+                <MenuItem key={index} value={option}>
+                  {option}
+                </MenuItem>
               ))}
             </Select>
-          </FormControl>
-          <FormControl fullWidth sx={{ mb: 2 }}>
-            <InputLabel>Year</InputLabel>
-            <Select
-              value={year}
-              label="Year"
-              onChange={(e) => setYear(e.target.value)}
-            >
-              {years.map((year) => (
-                <MenuItem key={year} value={year}>{year}</MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-          <Button
-            variant="contained"
-            component="label"
-            sx={{ mb: 2 }}
+          </Box>
+        </Box>
+        <Typography sx={{ px: 2, mb: -2, fontWeight: 600 }}>
+          Upload Timesheet
+        </Typography>
+        <Box sx={styles.uploadBoxStyle}>
+          <Box
+            sx={styles.innerBox}
+            onClick={() => document.getElementById("file-input").click()}
           >
-            {file ? `Change File (${fileName})` : "Upload File"}
             <input
+              id="file-input"
               type="file"
               hidden
               onChange={handleFileChange}
             />
-          </Button>
-          {fileName && (
-            <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-              <Typography variant="body2" sx={{ flexGrow: 1 }}>{fileName}</Typography>
-              <Button color="error" onClick={handleClearFile}>Clear</Button>
-            </Box>
-          )}
+            <GoUpload style={styles.iconStyle} />
+            <Typography sx={{ color: "#00A398" }}>Upload</Typography>
+            <Typography sx={{ color: "#9F9F9F" }}>
+              (Drag and drop your file)
+            </Typography>
+            <Typography sx={{ color: "#9F9F9F" }}>
+              or{" "}
+              <span style={{ color: "#00A398", textDecoration: "underline" }}>
+                select a file
+              </span>{" "}
+              from your computer
+            </Typography>
+            {fileName && (
+              <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+                <Typography variant="body2" sx={{ flexGrow: 1 }}>
+                  {fileName}
+                </Typography>
+                <Button color="error" onClick={handleClearFile}>
+                  Clear
+                </Button>
+              </Box>
+            )}
+          </Box>
+        </Box>
+        <Box sx={styles.buttonBox}>
           <Button
-            type="submit"
             variant="contained"
-            color="primary"
+            sx={styles.buttonStyle}
+            onClick={handleClose}
           >
-            Submit
+            Cancel
           </Button>
-        </form>
+          <Button
+            variant="contained"
+            sx={styles.uploadButtonStyle}
+            onClick={onFormSubmit}
+          >
+            Upload
+          </Button>
+        </Box>
       </Paper>
     </Modal>
   );
