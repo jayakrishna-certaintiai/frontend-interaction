@@ -62,32 +62,31 @@ function Timesheets() {
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = ` http://34.132.79.126:8081/api/v1/timesheets/001/A01/timesheet-upload`;
-    console.log(formData);
+    // console.log(formData);
     const data = {
       timesheet: formData.file,
       month: formData.month,
       year: formData.year,
     };
-    console.log(data);
     try {
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
       });
-      // console.log(response.data.data)
       setTimesheetData(response.data.data);
       handleModalClose();
     } catch (error) {
       console.error("Error uploading timesheet:", error);
-      // Handle errors (e.g., display an error message)
     }
   };
+  
   useEffect(() => {
     if (timesheetData) {
       console.log("Updated timesheetData:", timesheetData);
     }
   }, [timesheetData]);
+
   return (
     <>
       <Header />
