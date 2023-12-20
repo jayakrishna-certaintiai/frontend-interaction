@@ -21,18 +21,21 @@ const styles = {
   }
 };
 
-function CompanySearchboxBody({ data }) {
+function CompanySearchboxBody({ data, fieldMapping }) {
   return (
     <>
       {data.map((item, index) => (
-        <Box
-          sx={styles.itemBox(index)}
-          key={item.id}
-        >
-          <Typography sx={styles.companyTypography}>{item.company}</Typography>
+        <Box sx={styles.itemBox(index)} key={item.id}>
+          <Typography sx={styles.companyTypography}>
+            {item[fieldMapping.Field0] || 'N/A'}
+          </Typography>
           <Box sx={styles.detailBox}>
-            <span style={styles.detailText}>{item.location}</span>
-            <span style={styles.detailText}>{item.contact}</span>
+            <span style={styles.detailText}>
+              {item[fieldMapping.Field1] || 'N/A'}
+            </span>
+            <span style={styles.detailText}>
+              {item[fieldMapping.Field2] || 'N/A'}
+            </span>
           </Box>
         </Box>
       ))}

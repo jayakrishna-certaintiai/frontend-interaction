@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
@@ -7,6 +7,8 @@ import { Table, TableContainer, Paper } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
 import PaginateTable from "../../components/Common/PaginateTable";
 import TimesheetTableBody from "../../components/Timesheets/TimesheetTableBody";
+import ModalForm from "../../components/Timesheets/ModalForm";
+import axios from "axios";
 
 const tableData = {
   columns: [
@@ -42,11 +44,50 @@ const tableData = {
 };
 
 function Timesheets() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [timesheetData, setTimesheetData] = useState(null);
   const filledRows = [
     ...tableData.rows,
     ...Array(15 - tableData.rows.length).fill({}),
   ];
 
+  // const BaseURL = process.env.REACT_APP_Base_URL;
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
+  const handleFormSubmit = async (formData) => {
+    const apiUrl = ` http://34.132.79.126:8081/api/v1/timesheets/001/A01/timesheet-upload`;
+    console.log(formData);
+    const data = {
+      timesheet: formData.file,
+      month: formData.month,
+      year: formData.year,
+    };
+    console.log(data);
+    try {
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      // console.log(response.data.data)
+      setTimesheetData(response.data.data);
+      handleModalClose();
+    } catch (error) {
+      console.error("Error uploading timesheet:", error);
+      // Handle errors (e.g., display an error message)
+    }
+  };
+  useEffect(() => {
+    if (timesheetData) {
+      console.log("Updated timesheetData:", timesheetData);
+    }
+  }, [timesheetData]);
   return (
     <>
       <Header />
@@ -60,13 +101,19 @@ function Timesheets() {
           mt: 3,
           flexDirection: "column",
           borderRadius: "20px",
-          mb:3
+          mb: 3,
         }}
       >
         <TableIntro
           heading={"All Timesheets"}
           btnName={"Upload"}
           page={"timesheet"}
+          onUploadClick={handleUploadClick}
+        />
+        <ModalForm
+          open={modalOpen}
+          handleClose={handleModalClose}
+          handleSubmit={handleFormSubmit}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">

@@ -76,13 +76,13 @@ const styles = {
   },
 };
 
-function SearchboxHeader() {
+function SearchboxHeader({type}) {
   return (
     <>
       <Box sx={styles.headerBox}>
         <Box sx={{ flexDirection: "column" }}>
           <Typography sx={styles.titleTypography}>
-            All Companies
+            {type}
             <KeyboardArrowDownIcon sx={styles.keyDownIcon} />
           </Typography>
           <Typography sx={styles.subtitleTypography}>

@@ -22,24 +22,24 @@ const styles = {
     }
   };
 
-function ProjectsSearchboxBody({data}) {
+function SearchboxBody({data, fieldMapping}) {
   return (
     <>
         {data.map((item, index) => (
         <Box
           sx={styles.itemBox(index)}
-          key={item.id}
+          key={index}
         >
           <Box sx={styles.detailBox}>
-            <span style={styles.projectTypography}>{item.projectID}</span>
-            <span style={styles.detailText}>{item.name}</span>
+            <span style={styles.projectTypography}>{item[fieldMapping.Field1]}</span>
+            <span style={styles.detailText}>{item[fieldMapping.Field2]}</span>
           </Box>
-          <Typography sx={styles.detailText}>{item.projectName}</Typography>
-          <Typography sx={styles.detailText}>{item.company}</Typography>
+          <Typography sx={styles.detailText}>{item[fieldMapping.Field3]}</Typography>
+          <Typography sx={styles.detailText}>{item[fieldMapping.Field0]}</Typography>
         </Box>
       ))}
     </>
   )
 }
 
-export default ProjectsSearchboxBody
+export default SearchboxBody

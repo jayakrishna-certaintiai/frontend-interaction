@@ -8,6 +8,7 @@ import Projects from './pages/projects/Projects';
 import ProjectsInfo from './pages/projects/ProjectsInfo';
 import Timesheets from './pages/timesheets/Timesheets';
 import Contacts from './pages/contacts/Contacts';
+import TimesheetDetails from './pages/timesheets/TimesheetDetails';
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 
@@ -22,6 +23,7 @@ function App() {
       <Route path="/projects" element={<Projects/>}/>
       <Route path="/projects/info" element={<ProjectsInfo />}/>
       <Route path="/timesheets" element={<Timesheets />}/>
+      <Route path="/timesheets/details" element={<TimesheetDetails />}/>
       <Route path="/contacts" element={<Contacts />}/>
     </Routes>
     </>
