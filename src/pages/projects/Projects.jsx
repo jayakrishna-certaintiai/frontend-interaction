@@ -10,7 +10,7 @@ import axios from 'axios';
 const chartPaperStyle = {
     flex: 1,
     borderRadius: "20px",
-    height: "250px",
+    height: "300px",
   };
   
   const layoutBoxStyle = {

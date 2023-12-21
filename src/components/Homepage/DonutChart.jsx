@@ -58,7 +58,7 @@ function DonutChart({ title }) {
         enabled: true,
         alpha: 45,
       },
-      height: 200, 
+      height: 250, 
     // width: 400,
     },
     exporting: {
@@ -110,6 +110,9 @@ function DonutChart({ title }) {
           }
         }
       }]
+    },
+    credits: {
+      enabled: false
     }
   };
 

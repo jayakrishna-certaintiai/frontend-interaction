@@ -95,12 +95,12 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
   const [fileName, setFileName] = useState("");
   const [monthYear, setMonthYear] = useState("");
   const [company, setCompany] = useState("");
-  const [project, setProject] = useState("");
+//   const [project, setProject] = useState("");
 
   const onFormSubmit = (e) => {
     e.preventDefault();
-    if (file && monthYear && company && project) {
-      handleSubmit({ file, monthYear, company, project });
+    if (file && monthYear && company ) {
+      handleSubmit({ file, monthYear, company });
     } else {
       console.log("error");
     }
@@ -141,6 +141,15 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
     });
   }
 
+  const handleFileDrop = (event) => {
+    event.preventDefault();
+    const files = event.dataTransfer.files;
+    if (files && files[0]) {
+      setFile(files[0]);
+      setFileName(files[0].name);
+    }
+  };
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -153,19 +162,9 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
             <Select
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              sx={{ ...styles.inputBase, width: "200px", border: "none" }}
+              sx={{ ...styles.inputBase, width: "300px", border: "none" }}
             >
               <MenuItem value="Apple Inc.">Apple Inc.</MenuItem>
-            </Select>
-          </Box>
-          <Box>
-            <InputLabel sx={styles.label}>Project</InputLabel>
-            <Select
-              value={project}
-              onChange={(e) => setProject(e.target.value)}
-              sx={{ ...styles.inputBase, width: "200px", border: "none" }}
-            >
-              <MenuItem value="PR-000000049">PR-000000049</MenuItem>
             </Select>
           </Box>
           <Box>
@@ -173,7 +172,7 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
             <Select
               value={monthYear}
               onChange={(e) => setMonthYear(e.target.value)}
-              sx={{ ...styles.inputBase, width: "200px", border: "none" }}
+              sx={{ ...styles.inputBase, width: "300px", border: "none" }}
             >
               {monthYearOptions.map((option, index) => (
                 <MenuItem key={index} value={option}>
@@ -186,7 +185,12 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
         <Typography sx={{ px: 2, mb: -2, fontWeight: 600 }}>
           Upload Timesheet
         </Typography>
-        <Box sx={styles.uploadBoxStyle}>
+        <Box
+          sx={styles.uploadBoxStyle}
+          onDragOver={(e) => e.preventDefault()}
+          onDragEnter={(e) => e.preventDefault()}
+          onDrop={handleFileDrop}
+        >
           <Box
             sx={styles.innerBox}
             onClick={() => document.getElementById("file-input").click()}

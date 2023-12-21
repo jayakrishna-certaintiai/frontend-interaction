@@ -14,6 +14,7 @@ const boxStyle = {
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
+  width:"99.5%",
 };
 const spanStyle = { display: "flex", alignItems: "center" };
 const iconStyle = {
@@ -30,11 +31,14 @@ const openIconStyle={
   color: "#FD5707",
 }
 const textStyle={display:"flex", alignItems:"center"}
+const smallBoxStyle={backgroundColor:"#FD5707", width:"0.5%", height:"42px",};
+const mainBox={display:"flex", alignItems:"center"}
 
 
 function FloatingNotifications() {
   return (
-    <div>
+    <Box sx={mainBox}>
+      <Box sx={smallBoxStyle}/>
       <Box sx={boxStyle}>
         <Typography sx={textStyle}>
           18/11/2023 14:23:51{"    "}November 2023 timesheet for project ID
@@ -47,7 +51,7 @@ function FloatingNotifications() {
           <CancelIcon sx={cancelIconStyle} />
         </span>
       </Box>
-    </div>
+    </Box>
   );
 }
 

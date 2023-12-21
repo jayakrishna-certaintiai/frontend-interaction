@@ -13,6 +13,7 @@ const boxStyle = {
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
+  width: "99.5%",
 };
 const spanStyle = { display: "flex", alignItems: "center" };
 const iconStyle = {
@@ -20,6 +21,8 @@ const iconStyle = {
   borderRadius: "50%",
   color: "white",
 };
+const smallBoxStyle={backgroundColor:"#FD5707", width:"0.5%", height:"40px", mt:2};
+const mainBox={display:"flex", alignItems:"center"}
 
 function Notification({ tasks }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -35,9 +38,10 @@ function Notification({ tasks }) {
   };
 
   return (
-    <div>
+    <Box sx={mainBox}>
+      <Box sx={smallBoxStyle}/>
       <Box sx={boxStyle}>
-        {tasks?.[currentIndex]?.timestamp} {tasks?.[currentIndex]?.task}
+        {tasks?.[currentIndex]?.timestamp}{" "} {tasks?.[currentIndex]?.task}
         <span style={spanStyle}>
           <ChevronLeftIcon
             sx={iconStyle}
@@ -52,7 +56,7 @@ function Notification({ tasks }) {
           />
         </span>
       </Box>
-    </div>
+    </Box>
   );
 }
 

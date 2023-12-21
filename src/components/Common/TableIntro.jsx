@@ -72,7 +72,10 @@ const styleConstants = {
   };
 
   
-function TableIntro({heading, btnName, page, onUploadClick}) {
+function TableIntro({ heading, btnName, page, onUploadClick, totalItems, currentPage, itemsPerPage }) {
+
+  const startItem = (currentPage - 1) * itemsPerPage + 1;
+  const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
 
   return (
     <>
@@ -104,7 +107,7 @@ function TableIntro({heading, btnName, page, onUploadClick}) {
         </Box>
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
-        1 - 10 of 67 items &bull; Updated 3 minutes ago
+        {startItem} - {endItem} of {totalItems} items &bull; Updated 3 minutes ago
       </Typography>
     </>
   );
