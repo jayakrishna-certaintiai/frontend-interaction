@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Box } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -21,15 +21,35 @@ const iconStyle = {
   color: "white",
 };
 
-function Notification() {
+function Notification({ tasks }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const handleNext = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % tasks.length);
+  };
+
+  const handlePrevious = () => {
+    setCurrentIndex(
+      (prevIndex) => (prevIndex - 1 + tasks.length) % tasks.length
+    );
+  };
+
   return (
     <div>
       <Box sx={boxStyle}>
-        18/11/2023 14:23:51{"    "}November 2023 timesheet for project ID
-        PR-000000049 pending.
+        {tasks?.[currentIndex]?.timestamp} {tasks?.[currentIndex]?.task}
         <span style={spanStyle}>
-          <ChevronLeftIcon sx={iconStyle} /> 1 of 14{" "}
-          <ChevronRightIcon sx={iconStyle} />
+          <ChevronLeftIcon
+            sx={iconStyle}
+            onClick={handlePrevious}
+            style={{ cursor: "pointer", marginRight:"5px" }}
+          />
+          {currentIndex + 1} of {tasks?.length}
+          <ChevronRightIcon
+            sx={iconStyle}
+            onClick={handleNext}
+            style={{ cursor: "pointer", marginLeft:"5px" }}
+          />
         </span>
       </Box>
     </div>

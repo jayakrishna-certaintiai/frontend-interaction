@@ -15,27 +15,29 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function ProjectsTableBody({ filledRows }) {
+function ProjectsTableBody({ data }) {
   return (
     <>
       <TableBody>
-        {filledRows.map((row, rowIndex) => (
+        {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell style={cellStyle}>{row.id || ""}</TableCell>
+            <TableCell style={cellStyle}>{row.companyId || ""}</TableCell>
             <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/projects/info">{row.projectName || ""}</Link>
             </TableCell>
-            <TableCell style={cellStyle}>{row.projectID || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.company || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.accounting || ""}</TableCell>
+            <TableCell style={cellStyle}>{row.projectId || ""}</TableCell>
+            {/* company */}
+            <TableCell style={cellStyle}>{row.projectName || ""}</TableCell>
+            {/* accounting */}
+            <TableCell style={cellStyle}>{row.projectName || ""}</TableCell>
             <TableCell style={cellStyle}>{row.description || ""}</TableCell>
             <TableCell style={cellLinkStyle}>
               {row.projectManager || ""}
             </TableCell>
-            <TableCell style={cellStyle}>{row.totalExpense || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.rndExpense || ""}</TableCell>
+            <TableCell style={cellStyle}>{row.budget || ""}</TableCell>
+            <TableCell style={cellStyle}>{row.budget || ""}</TableCell>
             <TableCell style={cellStyle}>
-              {row.rndExpenseOverride || ""}
+              {row.budget || ""}
             </TableCell>
           </TableRow>
         ))}
