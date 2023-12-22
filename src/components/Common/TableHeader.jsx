@@ -6,6 +6,7 @@ const headerCellStyle = {
   fontWeight: 600,
   borderRight: "1px solid #ddd",
   whiteSpace: "nowrap",
+  py:1
 };
 
 const headerCheckboxStyle = {

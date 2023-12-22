@@ -21,7 +21,7 @@ function ProjectsTableBody({ data }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell style={cellStyle}>{row.companyId || ""}</TableCell>
+            <TableCell style={cellStyle}>{rowIndex+1 || ""}</TableCell>
             <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/projects/info">{row.projectName || ""}</Link>
             </TableCell>

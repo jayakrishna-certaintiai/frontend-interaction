@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { Table, TableContainer } from "@mui/material";
 import TableIntro from "../Common/TableIntro";
 import TableHeader from "../Common/TableHeader";
-import PaginateTable from "../Common/PaginateTable";
 import ProjectsTableBody from "./ProjectsTableBody";
+import CustomPagination from "../Common/CustomPagination";
 
 const tableData = {
   columns: [
@@ -19,18 +19,53 @@ const tableData = {
   ],
 };
 
-function ProjectsTableStack({data}) {
+function ProjectsTableStack({ data }) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
+
+  const handleChangePage = (newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (items) => {
+    setItemsPerPage(items);
+    setCurrentPage(1); // Reset to first page when items per page changes
+  };
+
+  const currentData = data?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  while (currentData?.length < itemsPerPage) {
+    currentData?.push({}); // Push an empty object or a placeholder object
+  }
 
   return (
     <>
-      <TableIntro heading={"All Projects"} btnName={"New Project"} page={"project"}/>
+      <TableIntro
+        heading={"All Projects"}
+        btnName={"New Project"}
+        page={"project"}
+        data={data}
+        totalItems={data?.length || 0}
+        currentPage={currentPage}
+        itemsPerPage={itemsPerPage}
+      />
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
-          <ProjectsTableBody data={data}/>
+          <ProjectsTableBody data={currentData} />
         </Table>
       </TableContainer>
-      <PaginateTable />
+      <CustomPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        changePage={handleChangePage}
+        changeItemsPerPage={handleChangeItemsPerPage}
+      />
     </>
   );
 }
