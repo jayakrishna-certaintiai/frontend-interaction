@@ -64,6 +64,7 @@ function Timesheets() {
     const apiUrl = ` http://34.132.79.126:8081/api/v1/timesheets/001/A01/timesheet-upload`;
     // console.log(formData);
     const data = {
+      companyId: 1,
       timesheet: formData.file,
       month: formData.month,
       year: formData.year,
@@ -80,7 +81,7 @@ function Timesheets() {
       console.error("Error uploading timesheet:", error);
     }
   };
-  
+
   useEffect(() => {
     if (timesheetData) {
       console.log("Updated timesheetData:", timesheetData);

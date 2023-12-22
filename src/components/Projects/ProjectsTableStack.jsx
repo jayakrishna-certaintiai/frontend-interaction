@@ -4,6 +4,7 @@ import TableIntro from "../Common/TableIntro";
 import TableHeader from "../Common/TableHeader";
 import ProjectsTableBody from "./ProjectsTableBody";
 import CustomPagination from "../Common/CustomPagination";
+import ProjectModal from "./ProjectModal";
 
 const tableData = {
   columns: [
@@ -22,6 +23,7 @@ const tableData = {
 function ProjectsTableStack({ data }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -43,6 +45,14 @@ function ProjectsTableStack({ data }) {
     currentData?.push({}); // Push an empty object or a placeholder object
   }
 
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
   return (
     <>
       <TableIntro
@@ -53,7 +63,9 @@ function ProjectsTableStack({ data }) {
         totalItems={data?.length || 0}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
+        onUploadClick={handleUploadClick}
       />
+      <ProjectModal open={modalOpen} handleClose={handleModalClose} />
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
