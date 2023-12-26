@@ -86,6 +86,19 @@ function Contacts() {
     setModalOpen(false);
   };
 
+  const addContact = async (contactInfo) => {
+    const apiUrl = ` http://34.132.79.126:8081/api/v1/contacts/001/1/create-contact`;
+    console.log("contactInfo:", contactInfo);
+    try {
+      const response = await axios.post(apiUrl, contactInfo);
+      console.log(response.data);
+      // Handle the response or refresh the contact list
+    } catch (error) {
+      console.error(error);
+      // Handle the error
+    }
+  };
+
   return (
     <>
       <Header />
@@ -112,7 +125,7 @@ function Contacts() {
           itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
         />
-        <ContactModal open={modalOpen} handleClose={handleModalClose} />
+        <ContactModal open={modalOpen} handleClose={handleModalClose} onAddContact={addContact} />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />

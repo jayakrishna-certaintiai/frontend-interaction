@@ -45,7 +45,7 @@ const styles = {
     px: 2.5,
     textAlign: "left",
     fontWeight: 600,
-    fontSize: "17px",
+    fontSize: "13px",
     py: 1,
   },
   uploadBoxStyle: {
@@ -95,12 +95,14 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
   const [fileName, setFileName] = useState("");
   const [monthYear, setMonthYear] = useState("");
   const [company, setCompany] = useState("");
-//   const [project, setProject] = useState("");
+  const [month, setMonth] = useState("");
+  const [year, setYear] = useState("");
+  //   const [project, setProject] = useState("");
 
   const onFormSubmit = (e) => {
     e.preventDefault();
-    if (file && monthYear && company ) {
-      handleSubmit({ file, monthYear, company });
+    if (file && year && month && company) {
+      handleSubmit({ file, company, month, year });
     } else {
       console.log("error");
     }
@@ -120,24 +122,24 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
   };
 
   const months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
+    "January",
+    "February",
+    "March",
+    "April",
     "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
   const monthYearOptions = [];
 
   for (let year = 2020; year <= 2026; year++) {
     months.forEach((month) => {
-      monthYearOptions.push(`${month} ${year}`);
+      monthYearOptions.push(`${month.substring(0, 3)} ${year}`);
     });
   }
 
@@ -148,6 +150,20 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
       setFile(files[0]);
       setFileName(files[0].name);
     }
+  };
+
+  const handleMonthYearChange = (event) => {
+    const selectedValue = event.target.value;
+    const [selectedMonth, selectedYear] = selectedValue.split(" ");
+
+    const fullMonthName = months.find((month) =>
+      month.startsWith(selectedMonth)
+    );
+
+    setMonth(fullMonthName);
+    setYear(selectedYear);
+
+    setMonthYear(selectedValue);
   };
 
   return (
@@ -171,7 +187,7 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
             <InputLabel sx={styles.label}>Month/Year</InputLabel>
             <Select
               value={monthYear}
-              onChange={(e) => setMonthYear(e.target.value)}
+              onChange={handleMonthYearChange}
               sx={{ ...styles.inputBase, width: "300px", border: "none" }}
             >
               {monthYearOptions.map((option, index) => (

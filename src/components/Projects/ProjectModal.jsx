@@ -35,7 +35,7 @@ const styles = {
     px: 2.5,
     textAlign: "left",
     fontWeight: 600,
-    fontSize: "17px",
+    fontSize: "13px",
     py: 1,
   },
   buttonStyle: {

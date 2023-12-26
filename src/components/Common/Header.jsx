@@ -38,7 +38,7 @@ const keyboardArrowIconStyle = {
   mb: "2px",
 };
 const boxStyle = {
-  fontSize: "17px",
+  fontSize: "13px",
   p: 1,
   "&:hover": { backgroundColor: "rgba(253, 87, 7, 0.1)" },
   cursor: "pointer",

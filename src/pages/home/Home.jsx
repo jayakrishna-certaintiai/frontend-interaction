@@ -27,13 +27,13 @@ const flexBoxStyle = {
 const greetingTextStyle = {
   color: "#FD5707",
   display: "inline-flex",
-  fontSize: "33px",
+  fontSize: "25px",
 };
 
 const subTextStyle = {
   color: "#404040",
   display: "inline-flex",
-  fontSize: "25px",
+  fontSize: "18px",
 };
 
 const chartPaperStyle = {

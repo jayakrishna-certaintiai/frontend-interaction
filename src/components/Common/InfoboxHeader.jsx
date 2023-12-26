@@ -16,16 +16,16 @@ const styles = {
   companyTypography: {
     display: "flex",
     alignItems: "center",
-    fontSize: "17px",
+    fontSize: "10px",
   },
   appleSpan: {
-    fontSize: "17px",
+    fontSize: "10px",
     color: "#00A398",
   },
   appleIncTypography: {
     display: "flex",
     alignItems: "center",
-    fontSize: "33px",
+    fontSize: "25px",
     fontWeight: 600,
   },
   lanIcon: {

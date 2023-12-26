@@ -15,9 +15,9 @@ const newsItemBoxStyle = {
 const imageBoxStyle = { overflow: "hidden", flexShrink: 0, mr: 2 };
 const imageStyle = { borderRadius: "20px" };
 const newsContentBoxStyle = { flexGrow: 1 };
-const headlineStyle = { fontSize: "25px", fontWeight: 600 };
-const datetimeStyle = { mb: 1, fontSize: "17px" };
-const contentStyle = { fontSize: "17px", color: "#9F9F9F" };
+const headlineStyle = { fontSize: "18px", fontWeight: 600 };
+const datetimeStyle = { mb: 1, fontSize: "13px" };
+const contentStyle = { fontSize: "13px", color: "#9F9F9F" };
 
 function News() {
   const news = [

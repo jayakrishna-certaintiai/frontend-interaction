@@ -17,7 +17,7 @@ const styles = {
     display: "flex"
   },
   detailText: {
-    fontSize: "17px"
+    fontSize: "13px"
   }
 };
 

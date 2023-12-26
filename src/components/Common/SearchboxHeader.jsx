@@ -16,12 +16,12 @@ const styles = {
   titleTypography: {
     display: "flex",
     alignItems: "center",
-    fontSize: "17px",
+    fontSize: "13px",
     fontWeight: 600,
   },
   subtitleTypography: {
     color: "#9F9F9F",
-    fontSize: "13px",
+    fontSize: "10px",
   },
   pinIcon: {
     borderRadius: "50%",
