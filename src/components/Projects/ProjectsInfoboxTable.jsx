@@ -22,14 +22,14 @@ const styles = {
     border: "none",
     paddingBottom: 0,
     fontWeight: 600,
-    fontSize: "13px",
+    fontSize: "10px",
     whiteSpace: "nowrap"
   },
   tableRow: {
     "&:last-child td, &:last-child th": { border: 0 }
   },
   tableCell: {
-    fontSize: "13px",
+    fontSize: "10px",
     whiteSpace: "nowrap"
   },
   iconStyle: {

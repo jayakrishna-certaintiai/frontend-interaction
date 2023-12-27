@@ -62,12 +62,14 @@ function Timesheets() {
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = ` http://34.132.79.126:8081/api/v1/timesheets/001/A01/timesheet-upload`;
-    // console.log(formData);
+    console.log("formData: " , formData);
     const data = {
+      companyId: 1,
       timesheet: formData.file,
       month: formData.month,
       year: formData.year,
     };
+    console.log(data);
     try {
       const response = await axios.post(apiUrl, data, {
         headers: {
@@ -80,7 +82,7 @@ function Timesheets() {
       console.error("Error uploading timesheet:", error);
     }
   };
-  
+
   useEffect(() => {
     if (timesheetData) {
       console.log("Updated timesheetData:", timesheetData);

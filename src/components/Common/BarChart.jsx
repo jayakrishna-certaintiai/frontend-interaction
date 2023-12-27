@@ -13,7 +13,7 @@ function BarChart({ title }) {
     chart: {
       type: "bar",
       height: 250,
-      width: 416,
+      // width: 416,
       plotBackgroundColor: null,
       plotBorderWidth: 1,
       plotBorderColor: "#E4E4E4",
@@ -63,8 +63,13 @@ function BarChart({ title }) {
     ],
   };
 
+  const chartContainerStyle = {
+    width: '100%', // Set width as 100% to make it responsive
+    maxWidth: '600px' // Optional: You can set a max-width if needed
+  };
+
   return (
-    <div>
+    <div style={chartContainerStyle}>
       <div style={headerStyle}>
         <BarChartTitle title={title} />
       </div>

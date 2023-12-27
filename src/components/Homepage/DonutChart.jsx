@@ -15,7 +15,7 @@ const headerStyle = {
 
 const titleStyle = {
   color: '#404040',
-  fontSize: '13px',
+  fontSize: '10px',
   ml: 1,
   mt: 1,
   alignItems: 'center',
@@ -25,7 +25,7 @@ const titleStyle = {
 
 const detailsTextStyle = {
   color: '#9F9F9F',
-  fontSize: '13px',
+  fontSize: '10px',
   ml: 1,
   mt: 1,
   mr: 0.2,

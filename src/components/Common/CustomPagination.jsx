@@ -3,6 +3,48 @@ import { Select, MenuItem, Box, Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 
+const styles = {
+  paginationContainer: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: 1
+  },
+  itemsPerPageContainer: {
+    fontSize: "15px"
+  },
+  itemsPerPageSelect: {
+    border: "none",
+    borderRadius: "20px",
+    width: "80px",
+    textAlign: "center",
+    height: "35px",
+    marginLeft: 1,
+    marginRight: 1
+  },
+  pageNavigationContainer: {
+    display: "flex",
+    alignItems: "center",
+    fontSize: "15px"
+  },
+  chevronIcon: {
+    borderRadius: "50%",
+    backgroundColor: "#404040",
+    color: "white",
+    marginLeft: 1,
+    marginRight: 1
+  },
+  currentPageBox: {
+    padding: 0.5,
+    border: "1px solid #E4E4E4",
+    borderRadius: "20px",
+    width: "50px",
+    textAlign: "center",
+    fontSize: "15px",
+    marginRight: 1
+  }
+};
+
 function CustomPagination({ currentPage, totalPages, changePage, changeItemsPerPage }) {
   const [items, setItems] = useState(10);
 
@@ -16,37 +58,35 @@ function CustomPagination({ currentPage, totalPages, changePage, changeItemsPerP
     if (currentPage < totalPages) changePage(currentPage + 1);
   };
 
-  // Update the onChange handler for items per page
   const handleItemsChange = (e) => {
-    const newItemsPerPage = Number(e.target.value); // Convert to Number if necessary
-    setItems(newItemsPerPage); // Update local state
-    changeItemsPerPage(newItemsPerPage); // Propagate the change to the parent component
+    const newItemsPerPage = Number(e.target.value);
+    setItems(newItemsPerPage);
+    changeItemsPerPage(newItemsPerPage);
   };
 
   return (
-    <Box sx={{display:"flex", justifyContent:"space-between", alignItems:"center", p:1}}>
+    <Box sx={styles.paginationContainer}>
       <Box>
-        <span style={{fontSize:"15px"}}>Showing: </span>
+        <span style={styles.itemsPerPageContainer}>Showing: </span>
         <Select
           value={items}
           onChange={handleItemsChange}
-          //   sx={{ ...styles.inputBase, width: "200px", border: "none" }}
-          sx={{border:"none", borderRadius:"20px", width:"80px", textAlign:"center", height:"35px",ml:1, mr:1}}
+          sx={styles.itemsPerPageSelect}
         >
-          {itemsOnPage.map((options, index) => (
-            <MenuItem value={options} key={index}>
-              {options}
+          {itemsOnPage.map((option, index) => (
+            <MenuItem value={option} key={index}>
+              {option}
             </MenuItem>
           ))}
         </Select>
-        <span style={{fontSize:"15px"}}>Items per page</span>
+        <span style={styles.itemsPerPageContainer}>Items per page</span>
       </Box>
-      <Box sx={{display:"flex", alignItems:"center"}}>
-        <span style={{fontSize:"15px"}}>Page:</span>
-        <ChevronLeftIcon sx={{borderRadius:"50%", backgroundColor:"#404040", color:"white", ml:1, mr:1}} onClick={handlePrevClick}/>
-        <Typography sx={{p:0.5, border:"1px solid gray", borderRadius:"20px", width:"50px", textAlign:"center", fontSize:"15px", mr:1}}>{currentPage}</Typography>
-        <span style={{fontSize:"15px"}}>of {totalPages}</span>
-        <ChevronRightIcon sx={{borderRadius:"50%", backgroundColor:"#404040", color:"white", ml:1}} onClick={handleNextClick}/>
+      <Box sx={styles.pageNavigationContainer}>
+        <span>Page:</span>
+        <ChevronLeftIcon sx={styles.chevronIcon} onClick={handlePrevClick} />
+        <Typography sx={styles.currentPageBox}>{currentPage}</Typography>
+        <span>of {totalPages}</span>
+        <ChevronRightIcon sx={styles.chevronIcon} onClick={handleNextClick} />
       </Box>
     </Box>
   );

@@ -33,7 +33,7 @@ const styles = {
     padding: "5px",
     marginRight: "16px",
   },
-  typography: { fontWeight: 600, fontSize: "13px" },
+  typography: { fontWeight: 600, fontSize: "10px" },
   spanStyle: { fontWeight: 500 },
 };
 

@@ -55,7 +55,7 @@ function SignIn() {
       }}
     >
       <div
-        style={{ fontSize: "33px", fontWeight: "medium", color: "#404040", fontFamily:"Montserrat" }}
+        style={{ fontSize: "25px", fontWeight: "medium", color: "#404040", fontFamily:"Montserrat" }}
       >
         Sign In
       </div>

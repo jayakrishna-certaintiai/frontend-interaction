@@ -9,7 +9,7 @@ const boxStyle = {
   whiteSpace: "pre",
   backgroundColor: "rgba(253, 87, 7, 0.1)",
   color: "#404040",
-  fontSize: "17px",
+  fontSize: "13px",
   p: 1,
   display: "flex",
   justifyContent: "space-between",

@@ -16,25 +16,25 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function ContactsTableBody({ filledRows }) {
+function ContactsTableBody({data }) {
   return (
     <>
         <TableBody>
-        {filledRows.map((row, rowIndex) => (
+        {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell style={cellStyle}>{row.id || ""}</TableCell>
+            <TableCell style={cellStyle}>{rowIndex+1 || ""}</TableCell>
             <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/contacts">{row.name || ""}</Link>
+              <Link to="/contacts">{row?.firstName + " " + row?.lastName || ""}</Link>
             </TableCell>
-            <TableCell style={cellStyle}>{row.title || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.role || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>{row.company || ""}</TableCell>
+            <TableCell style={cellStyle}>{row?.title || ""}</TableCell>
+            <TableCell style={cellStyle}>{row?.role || ""}</TableCell>
+            <TableCell style={cellLinkStyle}>{row?.companyId || ""}</TableCell>
             <TableCell style={cellLinkStyle}>
-              {row.phone || ""}
+              {row?.phone || ""}
             </TableCell>
-            <TableCell style={cellLinkStyle}>{row.emailAddress || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.rndExpense || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.id && <MoreVertIcon sx={{color:"#9F9F9F"}}/>}</TableCell>
+            <TableCell style={cellLinkStyle}>{row.email || ""}</TableCell>
+            <TableCell style={cellStyle}>{"$ 25000" || ""}</TableCell>
+            <TableCell style={cellStyle}>{row?.companyId && <MoreVertIcon sx={{color:"#9F9F9F"}}/>}</TableCell>
           </TableRow>
         ))}
       </TableBody>

@@ -48,14 +48,14 @@ const styleConstants = {
     titleStyle: {
       display: "flex",
       alignItems: "center",
-      fontSize: "33px",
+      fontSize: "25px",
       color: "#404040",
       ml: 2,
       fontWeight: 600,
       mt: 1,
     },
     subTitleStyle: {
-      fontSize: "17px",
+      fontSize: "13px",
       color: "#9F9F9F",
       ml: 2,
     },

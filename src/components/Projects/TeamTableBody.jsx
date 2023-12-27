@@ -8,7 +8,7 @@ const cellStyle = {
     borderRight: "1px solid #ddd",
     textAlign: "center",
     p: 1,
-    fontSize: "13px",
+    fontSize: "10px",
   };
   
   const cellLinkStyle = {

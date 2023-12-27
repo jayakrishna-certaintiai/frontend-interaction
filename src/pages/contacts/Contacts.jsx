@@ -1,12 +1,14 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
 import TableIntro from "../../components/Common/TableIntro";
 import { Table, TableContainer, Paper } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
-import PaginateTable from "../../components/Common/PaginateTable";
 import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
+import axios from "axios";
+import CustomPagination from "../../components/Common/CustomPagination";
+import ContactModal from "../../components/Contacts/ContactModal";
 
 const tableData = {
   columns: [
@@ -35,10 +37,67 @@ const tableData = {
 };
 
 function Contacts() {
-  const filledRows = [
-    ...tableData.rows,
-    ...Array(15 - tableData.rows.length).fill({}),
-  ];
+  const [data, setData] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
+
+  const handleChangePage = (newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (items) => {
+    setItemsPerPage(items);
+    setCurrentPage(1); // Reset to first page when items per page changes
+  };
+
+  const currentData = data?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  while (currentData?.length < itemsPerPage) {
+    currentData?.push({}); // Push an empty object or a placeholder object
+  }
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          "http://34.132.79.126:8081/api/v1/contacts/001/1/get-contacts"
+        );
+        console.log(response.data.data);
+        setData(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
+  const addContact = async (contactInfo) => {
+    const apiUrl = ` http://34.132.79.126:8081/api/v1/contacts/001/1/create-contact`;
+    console.log("contactInfo:", contactInfo);
+    try {
+      const response = await axios.post(apiUrl, contactInfo);
+      console.log(response.data);
+      // Handle the response or refresh the contact list
+    } catch (error) {
+      console.error(error);
+      // Handle the error
+    }
+  };
 
   return (
     <>
@@ -53,21 +112,32 @@ function Contacts() {
           mt: 3,
           flexDirection: "column",
           borderRadius: "20px",
-          mb:3
+          mb: 3,
         }}
       >
         <TableIntro
           heading={"All Contacts"}
           btnName={"New Contact"}
           page={"contact"}
+          data={data}
+          totalItems={data?.length || 0}
+          currentPage={currentPage}
+          itemsPerPage={itemsPerPage}
+          onUploadClick={handleUploadClick}
         />
+        <ContactModal open={modalOpen} handleClose={handleModalClose} onAddContact={addContact} />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <ContactsTableBody filledRows={filledRows} />
+            <ContactsTableBody data={data} />
           </Table>
         </TableContainer>
-        <PaginateTable />
+        <CustomPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+        />
       </Paper>
     </>
   );

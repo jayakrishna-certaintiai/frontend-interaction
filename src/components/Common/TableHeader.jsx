@@ -2,7 +2,7 @@ import React from "react";
 import { TableCell, TableHead, TableRow, Checkbox } from "@mui/material";
 
 const headerCellStyle = {
-  fontSize: "17px",
+  fontSize: "13px",
   fontWeight: 600,
   borderRight: "1px solid #ddd",
   whiteSpace: "nowrap",
