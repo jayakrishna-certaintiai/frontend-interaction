@@ -7,6 +7,8 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
+  fontSize:"13px",
+  py:1
 };
 
 const cellLinkStyle = {
@@ -22,19 +24,19 @@ function ContactsTableBody({data }) {
         <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell style={cellStyle}>{rowIndex+1 || ""}</TableCell>
-            <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/contacts">{row?.firstName + " " + row?.lastName || ""}</Link>
+            <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
+              <Link to="/contacts">{(row?.firstName && row?.lastName) ? row.firstName + " " + row.lastName : ""}</Link>
             </TableCell>
-            <TableCell style={cellStyle}>{row?.title || ""}</TableCell>
-            <TableCell style={cellStyle}>{row?.role || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>{row?.companyId || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>
+            <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.companyId || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>
               {row?.phone || ""}
             </TableCell>
-            <TableCell style={cellLinkStyle}>{row.email || ""}</TableCell>
-            <TableCell style={cellStyle}>{"$ 25000" || ""}</TableCell>
-            <TableCell style={cellStyle}>{row?.companyId && <MoreVertIcon sx={{color:"#9F9F9F"}}/>}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row.email || ""}</TableCell>
+            {<TableCell sx={cellStyle}>{row?.companyId || ""}</TableCell>}
+            <TableCell sx={cellStyle}>{row?.companyId && <MoreVertIcon sx={{color:"#9F9F9F"}}/>}</TableCell>
           </TableRow>
         ))}
       </TableBody>

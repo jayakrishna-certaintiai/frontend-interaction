@@ -3,10 +3,11 @@ import { TableCell, TableHead, TableRow, Checkbox } from "@mui/material";
 
 const headerCellStyle = {
   fontSize: "13px",
-  fontWeight: 600,
+  // fontWeight: 600,
   borderRight: "1px solid #ddd",
   whiteSpace: "nowrap",
-  py:1
+  py:0,
+  textAlign:"center",
 };
 
 const headerCheckboxStyle = {

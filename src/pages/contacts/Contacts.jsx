@@ -39,7 +39,7 @@ const tableData = {
 function Contacts() {
   const [data, setData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [itemsPerPage, setItemsPerPage] = useState(20); 
   const [modalOpen, setModalOpen] = useState(false);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
@@ -50,16 +50,18 @@ function Contacts() {
 
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
-    setCurrentPage(1); // Reset to first page when items per page changes
+    setCurrentPage(1); 
   };
 
-  const currentData = data?.slice(
+  let currentData = data?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
 
+  // Ensuring currentData always has 20 items
+  const placeholderRow = {}; 
   while (currentData?.length < itemsPerPage) {
-    currentData?.push({}); // Push an empty object or a placeholder object
+    currentData.push(placeholderRow); 
   }
 
   useEffect(() => {
@@ -129,7 +131,7 @@ function Contacts() {
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <ContactsTableBody data={data} />
+            <ContactsTableBody data={currentData} />
           </Table>
         </TableContainer>
         <CustomPagination
@@ -137,6 +139,7 @@ function Contacts() {
           totalPages={totalPages}
           changePage={handleChangePage}
           changeItemsPerPage={handleChangeItemsPerPage}
+          minRows={20}
         />
       </Paper>
     </>

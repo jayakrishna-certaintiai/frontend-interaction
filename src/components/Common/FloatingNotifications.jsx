@@ -41,7 +41,7 @@ function FloatingNotifications() {
       <Box sx={smallBoxStyle}/>
       <Box sx={boxStyle}>
         <Typography sx={textStyle}>
-          18/11/2023 14:23:51{"    "}November 2023 timesheet for project ID
+          18/11/2023 14:23:51{"       "}November 2023 timesheet for project ID
           PR-000000049 pending.
           <OpenInNewIcon sx={openIconStyle}/>
         </Typography>
