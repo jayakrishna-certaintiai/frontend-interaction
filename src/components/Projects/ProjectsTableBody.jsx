@@ -6,6 +6,8 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
+  fontSize: "13px",
+  py:1
 };
 
 const cellLinkStyle = {
@@ -21,22 +23,22 @@ function ProjectsTableBody({ data }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell style={cellStyle}>{rowIndex+1 || ""}</TableCell>
-            <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
+            <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/projects/info">{row.projectName || ""}</Link>
             </TableCell>
-            <TableCell style={cellStyle}>{row.projectId || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
             {/* company */}
-            <TableCell style={cellStyle}>{row.projectName || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.projectName || ""}</TableCell>
             {/* accounting */}
-            <TableCell style={cellStyle}>{row.projectName || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.description || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>
+            <TableCell sx={cellStyle}>{row.projectName || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.description || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>
               {row.projectManager || ""}
             </TableCell>
-            <TableCell style={cellStyle}>{row.budget || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.budget || ""}</TableCell>
-            <TableCell style={cellStyle}>
+            <TableCell sx={cellStyle}>{row.budget || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.budget || ""}</TableCell>
+            <TableCell sx={cellStyle}>
               {row.budget || ""}
             </TableCell>
           </TableRow>

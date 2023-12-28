@@ -5,10 +5,10 @@ import FloatingNotifications from "../../components/Common/FloatingNotifications
 import TableIntro from "../../components/Common/TableIntro";
 import { Table, TableContainer, Paper } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
-import PaginateTable from "../../components/Common/PaginateTable";
 import TimesheetTableBody from "../../components/Timesheets/TimesheetTableBody";
 import ModalForm from "../../components/Timesheets/ModalForm";
 import axios from "axios";
+import CustomPagination from "../../components/Common/CustomPagination";
 
 const tableData = {
   columns: [
@@ -39,19 +39,42 @@ const tableData = {
       uncertainHrs: "0",
       reconciledHrs: "26",
     },
-    // ...add more rows as needed
   ],
 };
 
 function Timesheets() {
   const [modalOpen, setModalOpen] = useState(false);
   const [timesheetData, setTimesheetData] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [data, setData] = useState(null);
+
   const filledRows = [
     ...tableData.rows,
-    ...Array(15 - tableData.rows.length).fill({}),
+    ...Array(20 - tableData.rows.length).fill({}),
   ];
 
   // const BaseURL = process.env.REACT_APP_Base_URL;
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
+
+  const handleChangePage = (newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (items) => {
+    setItemsPerPage(items);
+    setCurrentPage(1);
+  };
+
+  const currentData = data?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  while (currentData?.length < itemsPerPage) {
+    currentData?.push({});
+  }
+
   const handleUploadClick = () => {
     setModalOpen(true);
   };
@@ -62,7 +85,7 @@ function Timesheets() {
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = ` http://34.132.79.126:8081/api/v1/timesheets/001/A01/timesheet-upload`;
-    console.log("formData: " , formData);
+    console.log("formData: ", formData);
     const data = {
       companyId: 1,
       timesheet: formData.file,
@@ -82,6 +105,22 @@ function Timesheets() {
       console.error("Error uploading timesheet:", error);
     }
   };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          "http://34.132.79.126:8081/api/v1/timesheets/001/1/timesheet-logs"
+        );
+        console.log(response.data.data);
+        setData(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   useEffect(() => {
     if (timesheetData) {
@@ -109,6 +148,9 @@ function Timesheets() {
           heading={"All Timesheets"}
           btnName={"Upload"}
           page={"timesheet"}
+          totalItems={data?.length || 0}
+          currentPage={currentPage}
+          itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
         />
         <ModalForm
@@ -122,7 +164,13 @@ function Timesheets() {
             <TimesheetTableBody filledRows={filledRows} />
           </Table>
         </TableContainer>
-        <PaginateTable />
+        <CustomPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+          minRows={20}
+        />
       </Paper>
     </>
   );

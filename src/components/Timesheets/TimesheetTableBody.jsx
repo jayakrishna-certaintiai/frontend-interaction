@@ -6,6 +6,8 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
+  fontSize: "13px",
+  py:1
 };
 
 const cellLinkStyle = {
@@ -21,24 +23,24 @@ function TimesheetTableBody({ filledRows }) {
       <TableBody>
         {filledRows.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell style={cellStyle}>{row.id || ""}</TableCell>
-            <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
+            <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/timesheets/details">{row.timesheetName || ""}</Link>
             </TableCell>
-            <TableCell style={cellStyle}>{row.month || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>{row.project || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>{row.company || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>
+            <TableCell sx={cellStyle}>{row.month || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row.project || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row.company || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>
               {row.projectManager || ""}
             </TableCell>
-            <TableCell style={cellStyle}>{row.uploadedOn || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>{row.uploadedBy || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.nonRnD || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.RnD || ""}</TableCell>
-            <TableCell style={{ ...cellStyle, color: "#FD5707" }}>
+            <TableCell sx={cellStyle}>{row.uploadedOn || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row.uploadedBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.nonRnD || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.RnD || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row.uncertainHrs || ""}
             </TableCell>
-            <TableCell style={{ ...cellStyle, color: "#00A398" }}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398" }}>
               {row.reconciledHrs || ""}
             </TableCell>
           </TableRow>

@@ -29,7 +29,7 @@ const Navbar = () => {
   return (
     <AppBar position="static" sx={appStyle}>
       <Toolbar>
-        {["Home", "Companies", "Contacts","Projects",  "Workflows", "Reports", "Activity", "Timesheets", "Reconciliations", "News", "Documents", "Users"].map((buttonName, index) => (
+        {["Home", "Companies", "Contacts","Portfolios","Projects",  "Workflows", "Reports", "Activity", "Timesheets", "Reconciliations", "News", "Documents", "Users"].map((buttonName, index) => (
           <Button
             key={buttonName}
             sx={buttonStyle(buttonName)}
@@ -38,7 +38,7 @@ const Navbar = () => {
             onClick={() => setSelectedButton(buttonName)}
           >
             {buttonName}
-            {["Companies", "Projects", "Contacts", "Workflows", "Reports", "Timesheets", "Documents", "Users"].includes(buttonName) && (
+            {["Companies", "Projects", "Contacts","Portfolios", "Workflows", "Reports", "Timesheets", "Documents", "Users"].includes(buttonName) && (
               <KeyboardArrowDownIcon sx={iconStyle} />
             )}
           </Button>
