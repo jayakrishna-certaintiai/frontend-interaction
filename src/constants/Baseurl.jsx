@@ -1,0 +1,1 @@
+export const BaseURL = `http://${process.env.REACT_APP_Base_URL}:8081`

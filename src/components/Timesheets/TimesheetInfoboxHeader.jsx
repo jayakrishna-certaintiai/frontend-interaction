@@ -1,8 +1,9 @@
-import React from "react";
+import React,{useState} from "react";
 import { GoDownload } from "react-icons/go";
 import { Typography, Box, Button } from "@mui/material";
 import ConstructionIcon from "@mui/icons-material/Construction";
 import { GoUpload } from "react-icons/go";
+import ModalForm from "./ModalForm";
 
 const styles = {
   flexBox: {
@@ -64,6 +65,16 @@ const styles = {
 };
 
 function TimesheetInfoboxHeader({ head }) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <>
       <Box sx={styles.flexBox}>
@@ -87,9 +98,10 @@ function TimesheetInfoboxHeader({ head }) {
           >
             <ConstructionIcon /> Open Reconciliation
           </Button>
-          <Button variant="contained" sx={styles.buttonStyle}>
+          <Button variant="contained" sx={styles.buttonStyle} onClick={openModal}>
             <GoUpload style={{ fontSize: "20px" }} /> Reupload
           </Button>
+          <ModalForm open={isModalOpen} handleClose={handleModalClose}/>
           <GoDownload style={styles.goDownloadIcon} />
         </Box>
       </Box>
