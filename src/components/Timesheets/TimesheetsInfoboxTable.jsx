@@ -48,8 +48,8 @@ function TimesheetInfoboxTable({info}) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {info.map((row) => (
-                <TableRow key={row.primaryContact} sx={styles.tableRow}>
+              {info.map((row,index) => (
+                <TableRow key={index} sx={styles.tableRow}>
                   <TableCell sx={styles.tableCell}>{row.month}</TableCell>
                   <TableCell sx={styles.tableCell}>{row.project}</TableCell>
                   <TableCell sx={styles.tableCell}>{row.company}</TableCell>

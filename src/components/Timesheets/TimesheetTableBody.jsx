@@ -17,24 +17,24 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function TimesheetTableBody({ filledRows }) {
+function TimesheetTableBody({ data }) {
   return (
     <>
       <TableBody>
-        {filledRows.map((row, rowIndex) => (
+        {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/timesheets/details">{row.timesheetName || ""}</Link>
+              <Link to="/timesheets/details">{row?.timesheetId || ""}</Link>
             </TableCell>
-            <TableCell sx={cellStyle}>{row.month || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row.project || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row.company || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.month + " " + row?.year || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row.companyId || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
-              {row.projectManager || ""}
+              {row?.uploadedBy || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row.uploadedOn || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row.uploadedBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.uploadedOn || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.uploadedBy || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.nonRnD || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.RnD || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>

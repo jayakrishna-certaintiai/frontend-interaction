@@ -127,7 +127,7 @@ function Timesheets() {
       console.log("Updated timesheetData:", timesheetData);
     }
   }, [timesheetData]);
-
+console.log(data)
   return (
     <>
       <Header />
@@ -161,7 +161,7 @@ function Timesheets() {
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <TimesheetTableBody filledRows={filledRows} />
+            <TimesheetTableBody data={data} />
           </Table>
         </TableContainer>
         <CustomPagination
