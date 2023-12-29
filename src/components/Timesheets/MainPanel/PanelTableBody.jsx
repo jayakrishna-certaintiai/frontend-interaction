@@ -6,7 +6,7 @@ const cellStyle = {
   borderRight: "1px solid #ddd",
   textAlign: "center",
   px: 0.5,
-  fontSize: "14px",
+  fontSize: "12px",
 };
 
 const cellLinkStyle = {
@@ -23,7 +23,7 @@ function PanelTableBody({ filledRows }) {
         {filledRows.map((row, rowIndex) => (
           <TableRow key={rowIndex} sx={{backgroundColor: rowIndex===2 ? "rgba(253, 87, 7, 0.1)" : "white"}}>
             <TableCell sx={cellStyle}>{row.taskDate || ""}</TableCell>
-            <TableCell sx={{ cellStyle }}>{row.taskID || ""}</TableCell>
+            <TableCell sx={ cellStyle }>{row.taskID || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.taskDesc || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
               {row.employee || ""}

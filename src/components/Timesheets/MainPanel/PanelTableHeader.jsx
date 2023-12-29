@@ -2,11 +2,11 @@ import React from "react";
 import { TableCell, TableHead, TableRow } from "@mui/material";
 
 const headerCellStyle = {
-  fontSize: "14px",
-  fontWeight: 600,
+  fontSize: "12px",
+  // fontWeight: 600,
   borderRight: "1px solid #ddd",
   whiteSpace: "nowrap",
-  px:1
+  px:1, py:0.5, textAlign:"center",
 };
 
 const headerRowStyle = {
@@ -23,7 +23,7 @@ function PanelTableHeader({ tableData }) {
               key={index}
               sx={{
                 ...headerCellStyle,
-                textAlign: index === 1 ? "left" : "center",
+                // textAlign: "center",
               }}
             >
               {column}

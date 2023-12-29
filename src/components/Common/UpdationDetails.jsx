@@ -23,7 +23,7 @@ const styles = {
 function UpdationDetails() {
   return (
     <>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", p:1 }}>
           <Box>
             <Typography sx={styles.updateInfo}>
               Updated 3 minutes ago

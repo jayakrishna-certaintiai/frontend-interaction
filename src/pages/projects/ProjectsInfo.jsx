@@ -12,6 +12,7 @@ import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import Financial from "../../components/Projects/Financial";
 import Details from "../../components/Projects/Details";
 import Team from "../../components/Projects/Team";
+import Timesheet from "../../components/Projects/Timesheet";
 
 const data = [
   {
@@ -45,10 +46,10 @@ const arr = [
   "Financial",
   "Details",
   "Team",
-  "TImesheets",
+  "Timesheets",
   "R&D History",
   "Documents",
-  "Summary",
+  "R&D Override",
 ];
 function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
@@ -101,6 +102,7 @@ function ProjectsInfo() {
               {selectedTab === "Financial" && <Financial />}
               {selectedTab === "Details" && <Details />}
               {selectedTab === "Team" && <Team />}
+              {selectedTab === "Timesheets" && <Timesheet />}
             </Paper>
             <Paper
               elevation={3}

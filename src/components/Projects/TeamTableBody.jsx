@@ -7,8 +7,8 @@ const cellStyle = {
     whiteSpace: "nowrap",
     borderRight: "1px solid #ddd",
     textAlign: "center",
-    p: 1,
-    fontSize: "10px",
+    py: 0.5,
+    fontSize: "12px",
   };
   
   const cellLinkStyle = {
@@ -24,7 +24,7 @@ function TeamTableBody({filledRows}) {
         <TableBody>
               {filledRows.map((row, rowIndex) => (
                 <TableRow key={rowIndex}>
-                  <TableCell sx={cellStyle}>{row.id || ""}</TableCell>
+                  <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
                   <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
                     <Link to="/projects/info">{row.name || ""}</Link>
                   </TableCell>
