@@ -26,8 +26,8 @@ function TimesheetTableBody({ data }) {
             <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/timesheets/details">{row?.timesheetId || ""}</Link>
-            </TableCell>
-            <TableCell sx={cellStyle}>{row?.month + " " + row?.year || ""}</TableCell>
+            </TableCell> 
+            <TableCell sx={cellStyle}>{(row?.month && row?.year) ? row?.month + " " + row?.year : ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row.companyId || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>

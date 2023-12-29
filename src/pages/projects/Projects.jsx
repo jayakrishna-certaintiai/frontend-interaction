@@ -37,47 +37,23 @@ function Projects() {
     return `${month}/${year}`;
   };
 
-  // const obj = {
-  //   "70" : "2023-11-20",
-  //   "0" : "2023-09-10"
-  // }
-
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/projects/001/a0ds/get-projects`
-        );
-        // console.log(response.data.data);
+        const response = await axios.get(`${BaseURL}/api/v1/projects/001/a0ds/get-projects`);
         setData(response.data.data);
-
-        const response1 = await axios.get(
-          "http://34.132.79.126:8081/api/v1/projects/001/1/projects-kpi"
-        );
-        console.log(response1.data.data);
-        // setKpiData(response1.data.data);
+        const response1 = await axios.get(`${BaseURL}/api/v1/projects/001/1/projects-kpi`);
         setProjectIds(response1.data.data?.map((item) => item?.projectId));
-        setRndPercentages(
-          response1.data.data?.map((item) => Number(item?.rndPercentage))
-        );
-        console.log(response1.data.data?.map((item) => item?.ttc));
+        setRndPercentages(response1.data.data?.map((item) => Number(item?.rndPercentage)));
         setTtc(response1.data.data?.map((item) => item?.ttc));
-        setUncertainHours(
-          response1.data.data?.map((item) => Number(item?.uncertainHours))
-        );
+        setUncertainHours(response1.data.data?.map((item) => Number(item?.uncertainHours)));
       } catch (error) {
         console.error(error);
       }
     };
-
+  
     fetchData();
   }, []);
-
-  useEffect(() => {
-    // console.log(convertDateToMonths(ttc[0]));
-    console.log(ttc?.map((item) => convertDateToMonths(item)));
-  }, [ttc]);
-
 
   return (
     <>
