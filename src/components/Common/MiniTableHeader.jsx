@@ -2,24 +2,25 @@ import React from "react";
 import { TableCell, TableHead, TableRow, Checkbox } from "@mui/material";
 
 const headerCellStyle = {
-    fontSize: "12px",
-    // fontWeight: 600,
-    borderRight: "1px solid #ddd",
-    whiteSpace: "nowrap",
-    px: 0.5,
-    py:0
-  };
-  
-  const headerCheckboxStyle = {
-    color: "#00A398",
-    "&.Mui-checked": { color: "#00A398" },
-  };
-  
-  const headerRowStyle = {
-    backgroundColor: "rgba(64, 64, 64, 0.1)",
-  };
+  fontSize: "12px",
+  // fontWeight: 600,
+  borderRight: "1px solid #ddd",
+  whiteSpace: "nowrap",
+  px: 0.5,
+  py: 0,
+  textAlign: "center",
+};
 
-function MiniTableHeader({tableData}) {
+const headerCheckboxStyle = {
+  color: "#00A398",
+  "&.Mui-checked": { color: "#00A398" },
+};
+
+const headerRowStyle = {
+  backgroundColor: "rgba(64, 64, 64, 0.1)",
+};
+
+function MiniTableHeader({ tableData }) {
   return (
     <>
       <TableHead>
@@ -28,13 +29,7 @@ function MiniTableHeader({tableData}) {
             <Checkbox sx={headerCheckboxStyle} />
           </TableCell>
           {tableData.columns.map((column, index) => (
-            <TableCell
-              key={index}
-              sx={{
-                ...headerCellStyle,
-                textAlign: "center",
-              }}
-            >
+            <TableCell key={index} sx={headerCellStyle}>
               {column}
             </TableCell>
           ))}
