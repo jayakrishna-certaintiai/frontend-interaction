@@ -9,9 +9,11 @@ import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
-import Financial from "../../components/Projects/Financial";
-import Details from "../../components/Projects/Details";
-import Team from "../../components/Projects/Team";
+// import Financial from "../../components/Projects/Financial";
+// import Details from "../../components/Projects/Details";
+// import Team from "../../components/Projects/Team";
+import Timesheet from "../../components/Projects/Timesheet";
+// import Documents from "../../components/Projects/Documents";
 
 const data = [
   {
@@ -45,10 +47,10 @@ const arr = [
   "Financial",
   "Details",
   "Team",
-  "TImesheets",
+  "Timesheets",
   "R&D History",
   "Documents",
-  "Summary",
+  "R&D Override",
 ];
 function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
@@ -98,9 +100,11 @@ function ProjectsInfo() {
                 first={arr[0]}
                 onSelectedChange={handleSelectedTab}
               />
-              {selectedTab === "Financial" && <Financial />}
-              {selectedTab === "Details" && <Details />}
-              {selectedTab === "Team" && <Team />}
+              {/* {selectedTab === "Financial" && <Financial />}
+              {selectedTab === "Details" && <Details />} */}
+              {/* {selectedTab === "Team" && <Team />} */}
+              {selectedTab === "Timesheets" && <Timesheet />}
+              {/* {selectedTab === "Documents" && <Documents />} */}
             </Paper>
             <Paper
               elevation={3}
