@@ -69,7 +69,7 @@ function Header() {
     <>
       <div style={containerStyle}>
         <div style={{ ...divStyle, flex: 1 }}>
-          <img src="/assets/certainti.png" alt="header" width={"219px"} height={"50px"}/>
+        <img src="https://drive.google.com/uc?id=1VHLo8k2-m76jOhGDoHZ-YfrcFciyqcZW" alt="header" width="219px" height="50px"/>
         </div>
         <div style={{ ...divStyle, flex: 3 }}>
           <InputBase
