@@ -1,14 +1,23 @@
-import React from "react";
+import React, {useState, useEffect} from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import BarChartTitle from "./BarChartTitle";
+import { createObjectFromArray } from "../../utils/helper/DiffBwDays";
 
 const headerStyle = {
   display: "flex",
   justifyContent: "space-between",
 };
 
-function BarChart({ title }) {
+function BarChart({ title, categories, data, dataType, labels }) {
+  
+  const [labelObj, setLabelObj] = useState(null);
+
+  useEffect(() => {
+    // console.log("data:",data, "labels:",labels)
+    setLabelObj(createObjectFromArray(data,labels))
+  }, [data,labels])
+  
   const options = {
     chart: {
       type: "bar",
@@ -25,7 +34,7 @@ function BarChart({ title }) {
       text: "",
     },
     xAxis: {
-      categories: ["Apple Inc.", "Burlington", "ABC", "PQR", "XYZ"],
+      categories: categories,
       title: {
         text: null,
       },
@@ -33,10 +42,20 @@ function BarChart({ title }) {
     yAxis: {
       min: 0,
       title: {
-        text: "R&D Expense",
+        text: null,
         align: "high",
       },
       labels: {
+        formatter: function () {
+          if (dataType === 'percentage') {
+            return this.value + '%';
+          }else if(dataType === 'datetime'){
+            // console.log(this.value);
+            return labelObj?.[this.value];
+          } else {
+            return this.value;
+          }
+        },
         overflow: "justify",
       },
       opposite: true,
@@ -56,11 +75,22 @@ function BarChart({ title }) {
     },
     series: [
       {
-        name: "R&D Expense",
-        data: [10, 23, 15, 8, 25],
+        name: title,
+        data: data,
         color: "#00A398",
       },
     ],
+    tooltip: {
+      formatter: function () {
+        if (dataType === 'percentage') {
+          return this.x + ': ' + this.y + '%';
+        } else if (dataType === 'datetime'){
+          return (this.x + ': ' +labelObj[this.y])
+        }else {
+          return this.x + ': ' + this.y;
+        }
+      }
+    },
   };
 
   const chartContainerStyle = {

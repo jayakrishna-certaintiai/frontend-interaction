@@ -9,6 +9,7 @@ import TimesheetTableBody from "../../components/Timesheets/TimesheetTableBody";
 import ModalForm from "../../components/Timesheets/ModalForm";
 import axios from "axios";
 import CustomPagination from "../../components/Common/CustomPagination";
+import { BaseURL } from "../../constants/Baseurl";
 
 const tableData = {
   columns: [
@@ -49,12 +50,6 @@ function Timesheets() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [data, setData] = useState(null);
 
-  const filledRows = [
-    ...tableData.rows,
-    ...Array(20 - tableData.rows.length).fill({}),
-  ];
-
-  // const BaseURL = process.env.REACT_APP_Base_URL;
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -71,8 +66,9 @@ function Timesheets() {
     currentPage * itemsPerPage
   );
 
+  const placeholderRow = {}; 
   while (currentData?.length < itemsPerPage) {
-    currentData?.push({});
+    currentData.push(placeholderRow); 
   }
 
   const handleUploadClick = () => {
@@ -84,33 +80,49 @@ function Timesheets() {
   };
 
   const handleFormSubmit = async (formData) => {
-    const apiUrl = ` http://34.132.79.126:8081/api/v1/timesheets/001/A01/timesheet-upload`;
-    console.log("formData: ", formData);
+    const apiUrl = `${BaseURL}/api/v1/timesheets/001/A01/timesheet-upload`;
     const data = {
-      companyId: 1,
-      timesheet: formData.file,
-      month: formData.month,
-      year: formData.year,
+        companyId: 1,
+        timesheet: formData.file,
+        month: formData.month,
+        year: formData.year,
     };
-    console.log(data);
+
+    // Create optimisticData with a similar structure to your actual data
+    const optimisticData = {
+        ...data,
+        id: new Date().getTime(), // Temporary unique ID
+    };
+
     try {
-      const response = await axios.post(apiUrl, data, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-      setTimesheetData(response.data.data);
-      handleModalClose();
+        // Optimistically add the new entry to your data
+        setData(prevData => [...prevData, optimisticData]);
+
+        const response = await axios.post(apiUrl, data, {
+            headers: {
+                "Content-Type": "multipart/form-data",
+            },
+        });
+        setTimesheetData(response.data.data);
+
+        // Update data with the response from the server
+        setData(prevData => prevData.map(item => item.id === optimisticData.id ? response.data.data : item));
+
+        handleModalClose();
     } catch (error) {
-      console.error("Error uploading timesheet:", error);
+        console.error("Error uploading timesheet:", error);
+
+        // Revert optimistic update in case of an error
+        setData(prevData => prevData.filter(item => item.id !== optimisticData.id));
     }
-  };
+};
+
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          "http://34.132.79.126:8081/api/v1/timesheets/001/1/timesheet-logs"
+          `${BaseURL}/api/v1/timesheets/001/1/timesheet-logs`
         );
         console.log(response.data.data);
         setData(response.data.data);
@@ -127,7 +139,7 @@ function Timesheets() {
       console.log("Updated timesheetData:", timesheetData);
     }
   }, [timesheetData]);
-
+  
   return (
     <>
       <Header />
@@ -161,7 +173,7 @@ function Timesheets() {
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <TimesheetTableBody filledRows={filledRows} />
+            <TimesheetTableBody data={currentData} />
           </Table>
         </TableContainer>
         <CustomPagination
