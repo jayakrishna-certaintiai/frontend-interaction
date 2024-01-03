@@ -9,13 +9,13 @@ const styles = {
     boxStyle: { display: "flex", justifyContent: "space-between" }
   };
 
-function UpdationDetails2() {
+function UpdationDetails2({items}) {
   return (
     <>
         <Box sx={styles.boxStyle}>
           <Box>
             <Typography sx={styles.updateInfo}>
-              12 items &bull; Updated 3 minutes ago
+              {items && `${items} items \u2022`} Updated 3 minutes ago
             </Typography>
             <Typography sx={styles.updateInfo}>
               Updated by: Prabhu Balakrishnan
