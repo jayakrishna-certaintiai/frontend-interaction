@@ -62,65 +62,106 @@ const rows = [
   },
 ];
 const headerCellStyle = {
-    fontSize: "12px",
-    borderRight: "1px solid rgba(64, 64, 64, 0.3)",
-    whiteSpace: "nowrap",
-    px: 0.5,
-    py: 0,
-    textAlign: "center",
-    borderBottom:"1px solid rgba(64, 64, 64, 0.1)"
-  };
+  fontSize: "12px",
+  borderRight: "1px solid rgba(64, 64, 64, 0.3)",
+  whiteSpace: "nowrap",
+  px: 0.5,
+  py: 0,
+  textAlign: "center",
+  borderBottom: "1px solid rgba(64, 64, 64, 0.1)",
+};
 
 export default function RnDHistory() {
   return (
     <>
-    <Box sx={{ml:1, mb:1}}>
-    <UpdationDetails2/>
-    </Box>
-        <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 650 }} aria-label="R&D table">
-        <TableHead>
-          <TableRow sx={{backgroundColor:"rgba(64, 64, 64, 0.2)"}}>
-            <TableCell sx={headerCellStyle}>Timestamp</TableCell>
-            <TableCell align="left" colSpan={2} sx={headerCellStyle}>
-              Non R&D Hours
-            </TableCell>
-            <TableCell align="left" colSpan={2} sx={headerCellStyle}>
-              R&D Hours
-            </TableCell>
-            <TableCell align="left" sx={headerCellStyle}>Source</TableCell>
-            <TableCell sx={headerCellStyle}></TableCell>
-          </TableRow>
-          <TableRow sx={{backgroundColor:"rgba(64, 64, 64, 0.1)"}}>
-            <TableCell sx={headerCellStyle}></TableCell>
-            <TableCell align="center" sx={headerCellStyle}>Adjustment</TableCell>
-            <TableCell align="center" sx={headerCellStyle}>Cumulative</TableCell>
-            <TableCell align="center" sx={headerCellStyle}>Adjustment</TableCell>
-            <TableCell align="center" sx={headerCellStyle}>Cumulative</TableCell>
-            <TableCell sx={headerCellStyle}></TableCell>
-            <TableCell sx={headerCellStyle}></TableCell>
-          </TableRow>
-        </TableHead>
-
-        <TableBody>
-          {rows.map((row, index) => (
-            <TableRow
-              key={index}
-            >
-              <TableCell component="th" scope="row" sx={headerCellStyle}>
-                {row.timestamp}
+      <Box sx={{ ml: 1, mb: 1 }}>
+        <UpdationDetails2 />
+      </Box>
+      <TableContainer component={Paper}>
+        <Table sx={{ minWidth: 650 }} aria-label="R&D table">
+          <TableHead>
+            <TableRow sx={{ backgroundColor: "rgba(64, 64, 64, 0.2)" }}>
+              <TableCell sx={headerCellStyle}>Timestamp</TableCell>
+              <TableCell align="left" colSpan={2} sx={headerCellStyle}>
+                Non R&D Hours
               </TableCell>
-              <TableCell align="center" sx={{...headerCellStyle, color: row.nonRnDAdjustment>0 ? "green" : "red"}}>{row.nonRnDAdjustment}</TableCell>
-              <TableCell align="center" sx={headerCellStyle}>{row.nonRnDCumulative}</TableCell>
-              <TableCell align="center" sx={{...headerCellStyle, color: row.rndAdjustment>0 ? "green" : "red"}}>{row.rndAdjustment}</TableCell>
-              <TableCell align="center" sx={headerCellStyle}>{row.rndCumulative}</TableCell>
-              <TableCell align="center" sx={{...headerCellStyle, color:"#00A398", textDecoration:"underline"}}>{row.source}</TableCell>
-              <TableCell align="center" sx={headerCellStyle}><OpenInNewIcon sx={{fontSize:"20px", color:"#9F9F9F", mt:0.5}}/></TableCell>
+              <TableCell align="left" colSpan={2} sx={headerCellStyle}>
+                R&D Hours
+              </TableCell>
+              <TableCell align="left" sx={headerCellStyle}>
+                Source
+              </TableCell>
+              <TableCell sx={headerCellStyle}></TableCell>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>   
+            <TableRow sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
+              <TableCell sx={headerCellStyle}></TableCell>
+              <TableCell align="center" sx={headerCellStyle}>
+                Adjustment
+              </TableCell>
+              <TableCell align="center" sx={headerCellStyle}>
+                Cumulative
+              </TableCell>
+              <TableCell align="center" sx={headerCellStyle}>
+                Adjustment
+              </TableCell>
+              <TableCell align="center" sx={headerCellStyle}>
+                Cumulative
+              </TableCell>
+              <TableCell sx={headerCellStyle}></TableCell>
+              <TableCell sx={headerCellStyle}></TableCell>
+            </TableRow>
+          </TableHead>
+
+          <TableBody>
+            {rows.map((row, index) => (
+              <TableRow key={index}>
+                <TableCell component="th" scope="row" sx={headerCellStyle}>
+                  {row.timestamp}
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{
+                    ...headerCellStyle,
+                    color: row.nonRnDAdjustment > 0 ? "green" : "red",
+                  }}
+                >
+                  {row.nonRnDAdjustment}
+                </TableCell>
+                <TableCell align="center" sx={headerCellStyle}>
+                  {row.nonRnDCumulative}
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{
+                    ...headerCellStyle,
+                    color: row.rndAdjustment > 0 ? "green" : "red",
+                  }}
+                >
+                  {row.rndAdjustment}
+                </TableCell>
+                <TableCell align="center" sx={headerCellStyle}>
+                  {row.rndCumulative}
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{
+                    ...headerCellStyle,
+                    color: "#00A398",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {row.source}
+                </TableCell>
+                <TableCell align="center" sx={headerCellStyle}>
+                  <OpenInNewIcon
+                    sx={{ fontSize: "20px", color: "#9F9F9F", mt: 0.5 }}
+                  />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </>
   );
 }

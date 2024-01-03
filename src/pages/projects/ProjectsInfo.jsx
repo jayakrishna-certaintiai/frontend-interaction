@@ -91,7 +91,7 @@ function ProjectsInfo() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={"PR-000000049"} />
+            <InfoboxHeader head={"PR-000000049"} page={"projects"}/>
             <ProjectsInfoboxTable info={info} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>

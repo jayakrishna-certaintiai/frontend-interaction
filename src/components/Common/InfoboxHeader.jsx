@@ -79,6 +79,9 @@ function InfoboxHeader({head,page}) {
           </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
+          {page==="projects" && <Button variant="contained" sx={styles.buttonStyle}>
+            Summary
+          </Button>}
           <Button variant="contained" sx={styles.buttonStyle}>
             <AddIcon /> New Contact
           </Button>
