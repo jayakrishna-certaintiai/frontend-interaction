@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from "react";
+import React, {useContext} from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import { Paper, Typography, Box } from "@mui/material";
@@ -8,7 +8,7 @@ import Activity from "../../components/Homepage/Activity";
 // import Alerts from "../../components/Homepage/Alerts";
 // import News from "../../components/Homepage/News";
 import Notification from "../../components/Homepage/Notification";
-import axios from "axios";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const paperContainerStyle = {
   width: "95%",
@@ -59,25 +59,7 @@ const newsPaperStyle = {
 
 function Home() {
 
-  const [data, setData] = useState(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          "http://34.132.79.126:8081/api/v1/home/002/welcome-alerts"
-        );
-        // console.log(response.data.data);
-        setData(response.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  // console.log("data:", data)
+  const { notifData } = useContext(NotificationContext);
 
   return (
     <div>
@@ -87,14 +69,14 @@ function Home() {
         <Box sx={flexBoxStyle}>
           <Typography sx={greetingTextStyle}>
             {/* Good Morning Prabhu! */}
-            {data?.message}
+            {notifData?.message}
           </Typography>
           <Typography sx={subTextStyle}>
             {/* Kickstart your day with these essentials awaiting your attention: */}
             {/* {data?.message} */}
           </Typography>
         </Box>
-        <Notification tasks={data?.tasks}/>
+        <Notification tasks={notifData?.tasks}/>
       </Paper>
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>

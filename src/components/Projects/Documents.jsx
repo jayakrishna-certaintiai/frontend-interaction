@@ -62,7 +62,7 @@ function Documents() {
       </Box>
       <Box>
         <TableContainer
-          sx={{ width: "100%", maxWidth: "620px", overflowX: "auto" }}
+          sx={{ width: "100%", maxWidth: "46vw", overflowX: "auto" }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <MiniTableHeader tableData={tableData} />

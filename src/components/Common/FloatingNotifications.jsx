@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -14,40 +14,58 @@ const boxStyle = {
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
-  width:"99.5%",
+  width: "99.5%",
 };
 const spanStyle = { display: "flex", alignItems: "center" };
 const iconStyle = {
   backgroundColor: "#FD5707",
   borderRadius: "50%",
   color: "white",
+  cursor:"pointer"
 };
 const cancelIconStyle = {
   color: "#FD5707",
   fontSize: "28px",
   ml: 3,
 };
-const openIconStyle={
+const openIconStyle = {
   color: "#FD5707",
-}
-const textStyle={display:"flex", alignItems:"center"}
-const smallBoxStyle={backgroundColor:"#FD5707", width:"0.5%", height:"42px",};
-const mainBox={display:"flex", alignItems:"center"}
+};
+const textStyle = { display: "flex", alignItems: "center" };
+const smallBoxStyle = {
+  backgroundColor: "#FD5707",
+  width: "0.5%",
+  height: "42px",
+};
+const mainBox = { display: "flex", alignItems: "center" };
 
+function FloatingNotifications({ tasks }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-function FloatingNotifications() {
+  const handleNext = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % tasks?.length);
+  };
+
+  const handlePrevious = () => {
+    setCurrentIndex(
+      (prevIndex) => (prevIndex - 1 + tasks?.length) % tasks?.length
+    );
+  };
+
   return (
     <Box sx={mainBox}>
-      <Box sx={smallBoxStyle}/>
+      <Box sx={smallBoxStyle} />
       <Box sx={boxStyle}>
         <Typography sx={textStyle}>
-          18/11/2023 14:23:51{"       "}November 2023 timesheet for project ID
-          PR-000000049 pending.
-          <OpenInNewIcon sx={openIconStyle}/>
+          {tasks?.[currentIndex]?.timestamp}
+          {"       "}
+          {tasks?.[currentIndex]?.task}
+          <OpenInNewIcon sx={openIconStyle} />
         </Typography>
         <span style={spanStyle}>
-          <ChevronLeftIcon sx={iconStyle} /> 1 of 14{" "}
-          <ChevronRightIcon sx={iconStyle} />
+          <ChevronLeftIcon sx={{...iconStyle, mr:1}} onClick={handlePrevious} />{" "}
+          {currentIndex + 1} of {tasks?.length}{" "}
+          <ChevronRightIcon sx={{...iconStyle, ml:1}} onClick={handleNext} />
           <CancelIcon sx={cancelIconStyle} />
         </span>
       </Box>

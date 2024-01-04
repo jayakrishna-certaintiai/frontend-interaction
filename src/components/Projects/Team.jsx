@@ -53,7 +53,7 @@ function Team() {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 />
+          <UpdationDetails2 items={12}/>
           <Button
             sx={{
               textTransform: "capitalize",
@@ -73,7 +73,7 @@ function Team() {
       </Box>
       <Box>
         <TableContainer
-          sx={{ width: "100%", maxWidth: "620px", overflowX: "auto" }}
+          sx={{ width: "100%", maxWidth: "46vw", overflowX: "auto" }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <MiniTableHeader tableData={tableData} />

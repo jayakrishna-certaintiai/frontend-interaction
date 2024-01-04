@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect,useContext } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
@@ -10,6 +10,7 @@ import ModalForm from "../../components/Timesheets/ModalForm";
 import axios from "axios";
 import CustomPagination from "../../components/Common/CustomPagination";
 import { BaseURL } from "../../constants/Baseurl";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const tableData = {
   columns: [
@@ -49,6 +50,8 @@ function Timesheets() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [data, setData] = useState(null);
+
+  const { notifData } = useContext(NotificationContext);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -144,7 +147,7 @@ function Timesheets() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications />
+      <FloatingNotifications tasks={notifData?.tasks}/>
       <Paper
         sx={{
           display: "flex",

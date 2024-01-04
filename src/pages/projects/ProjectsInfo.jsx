@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useContext } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
@@ -11,8 +11,10 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
 // import Financial from "../../components/Projects/Financial";
 // import Details from "../../components/Projects/Details";
-// import Team from "../../components/Projects/Team";
+import Team from "../../components/Projects/Team";
 import Timesheet from "../../components/Projects/Timesheet";
+import { NotificationContext } from "../../context/NotificationContext";
+// import RnDHistory from "../../components/Projects/RnDHistory";
 // import Documents from "../../components/Projects/Documents";
 
 const data = [
@@ -55,7 +57,8 @@ const arr = [
 function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
 
-  // Callback function to update the selected tab
+  const { notifData } = useContext(NotificationContext);
+
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
@@ -64,7 +67,7 @@ function ProjectsInfo() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications />
+      <FloatingNotifications tasks={notifData?.tasks}/>
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >
@@ -90,7 +93,7 @@ function ProjectsInfo() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={"PR-000000049"} />
+            <InfoboxHeader head={"PR-000000049"} page={"projects"}/>
             <ProjectsInfoboxTable info={info} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
@@ -102,9 +105,10 @@ function ProjectsInfo() {
               />
               {/* {selectedTab === "Financial" && <Financial />}
               {selectedTab === "Details" && <Details />} */}
-              {/* {selectedTab === "Team" && <Team />} */}
+              {selectedTab === "Team" && <Team />}
               {selectedTab === "Timesheets" && <Timesheet />}
-              {/* {selectedTab === "Documents" && <Documents />} */}
+              {/* {selectedTab === "R&D History" && <RnDHistory />}
+              {selectedTab === "Documents" && <Documents />} */}
             </Paper>
             <Paper
               elevation={3}
