@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, {useContext, useEffect, useState} from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
@@ -11,22 +11,14 @@ import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
 import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 import { NotificationContext } from "../../context/NotificationContext";
-
-const data = [
-  {
-    id: 1,
-    company: "Apple Inc.",
-    projectID: "PR-000000049",
-    timesheetName: "TS_Oct23",
-    month: "Oct 2023",
-  },
-];
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const fieldMapping = {
-  Field0: "company",
-  Field1: "timesheetName",
-  Field2: "month",
-  Field3: "projectID",
+  Field0: "companyId",
+  Field1: "timesheetId",
+  // Field2: "month",
+  // Field3: "projectID",
 };
 
 const info = [
@@ -95,12 +87,32 @@ const tableData = {
 };
 
 function TimesheetDetails() {
+  const [Tsdata, setTsData] = useState(null);
+
   const filledRows = [
     ...tableData.rows,
     ...Array(10 - tableData.rows.length).fill({}),
   ];
 
   const { notifData } = useContext(NotificationContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/timesheets/001/1/timesheet-logs`
+        );
+        console.log(response.data.data);
+        setTsData(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // console.log("data: " ,Tsdata);
 
   return (
     <>
@@ -122,7 +134,7 @@ function TimesheetDetails() {
           }}
         >
           <SearchboxHeader type={"All Timesheets"} />
-          <SearchboxBody data={data} fieldMapping={fieldMapping} />
+          <SearchboxBody data={Tsdata} fieldMapping={fieldMapping} />
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" , overflowX: "hidden"}}>
           <Paper

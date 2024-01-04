@@ -10,6 +10,7 @@ import Timesheets from "./pages/timesheets/Timesheets";
 import Contacts from "./pages/contacts/Contacts";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import { NotificationProvider } from "./context/NotificationContext";
+import ContactDetails from "./pages/contacts/ContactDetails";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
         <Route path="/timesheets" element={<Timesheets />} />
         <Route path="/timesheets/details" element={<TimesheetDetails />} />
         <Route path="/contacts" element={<Contacts />} />
+        <Route path="/contacts/info" element={<ContactDetails />} />
       </Routes>
     </NotificationProvider>
   );

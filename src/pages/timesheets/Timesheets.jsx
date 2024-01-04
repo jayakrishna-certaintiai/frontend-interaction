@@ -16,7 +16,7 @@ const tableData = {
   columns: [
     "Timesheet Name",
     "Month",
-    "Project",
+    // "Project",
     "Company",
     "Project Manager",
     "Uploaded On",

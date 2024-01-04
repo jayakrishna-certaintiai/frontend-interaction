@@ -28,7 +28,7 @@ function TimesheetTableBody({ data }) {
               <Link to="/timesheets/details">{row?.timesheetId || ""}</Link>
             </TableCell> 
             <TableCell sx={cellStyle}>{(row?.month && row?.year) ? row?.month + " " + row?.year : ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell>
+            {/* <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell> */}
             <TableCell sx={cellLinkStyle}>{row.companyId || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
               {row?.uploadedBy || ""}
