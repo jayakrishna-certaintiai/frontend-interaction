@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
@@ -8,6 +8,7 @@ import ProjectsTableStack from "../../components/Projects/ProjectsTableStack";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { DiffBwDays } from "../../utils/helper/DiffBwDays";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const chartPaperStyle = {
   flex: 1,
@@ -37,6 +38,8 @@ function Projects() {
     return `${month}/${year}`;
   };
 
+  const { notifData } = useContext(NotificationContext);
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -59,7 +62,7 @@ function Projects() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications />
+      <FloatingNotifications tasks={notifData?.tasks}/>
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart

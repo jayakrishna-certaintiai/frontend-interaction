@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useContext} from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
@@ -10,6 +10,7 @@ import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfobox
 import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
 import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const data = [
   {
@@ -99,11 +100,13 @@ function TimesheetDetails() {
     ...Array(10 - tableData.rows.length).fill({}),
   ];
 
+  const { notifData } = useContext(NotificationContext);
+
   return (
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications />
+      <FloatingNotifications tasks={notifData?.tasks}/>
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >

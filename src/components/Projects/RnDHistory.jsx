@@ -1,14 +1,16 @@
 import React from "react";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import UpdationDetails2 from "../Common/UpdationDetails2";
-import { Box } from "@mui/material";
+import {
+  Box,
+  TableRow,
+  Paper,
+  TableContainer,
+  TableCell,
+  TableBody,
+  Table,
+} from "@mui/material";
+import RnDHistoryTableHead from "./RnDHistoryTableHead";
 
 // Dummy data to populate the table
 const rows = [
@@ -79,39 +81,7 @@ export default function RnDHistory() {
       </Box>
       <TableContainer component={Paper}>
         <Table sx={{ minWidth: 650 }} aria-label="R&D table">
-          <TableHead>
-            <TableRow sx={{ backgroundColor: "rgba(64, 64, 64, 0.2)" }}>
-              <TableCell sx={headerCellStyle}>Timestamp</TableCell>
-              <TableCell align="left" colSpan={2} sx={headerCellStyle}>
-                Non R&D Hours
-              </TableCell>
-              <TableCell align="left" colSpan={2} sx={headerCellStyle}>
-                R&D Hours
-              </TableCell>
-              <TableCell align="left" sx={headerCellStyle}>
-                Source
-              </TableCell>
-              <TableCell sx={headerCellStyle}></TableCell>
-            </TableRow>
-            <TableRow sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
-              <TableCell sx={headerCellStyle}></TableCell>
-              <TableCell align="center" sx={headerCellStyle}>
-                Adjustment
-              </TableCell>
-              <TableCell align="center" sx={headerCellStyle}>
-                Cumulative
-              </TableCell>
-              <TableCell align="center" sx={headerCellStyle}>
-                Adjustment
-              </TableCell>
-              <TableCell align="center" sx={headerCellStyle}>
-                Cumulative
-              </TableCell>
-              <TableCell sx={headerCellStyle}></TableCell>
-              <TableCell sx={headerCellStyle}></TableCell>
-            </TableRow>
-          </TableHead>
-
+          <RnDHistoryTableHead />
           <TableBody>
             {rows.map((row, index) => (
               <TableRow key={index}>

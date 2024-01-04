@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
@@ -9,6 +9,7 @@ import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
 import axios from "axios";
 import CustomPagination from "../../components/Common/CustomPagination";
 import ContactModal from "../../components/Contacts/ContactModal";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const tableData = {
   columns: [
@@ -64,6 +65,8 @@ function Contacts() {
     currentData.push(placeholderRow); 
   }
 
+  const { notifData } = useContext(NotificationContext);
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -105,7 +108,7 @@ function Contacts() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications />
+      <FloatingNotifications tasks={notifData?.tasks}/>
       <Paper
         sx={{
           display: "flex",
