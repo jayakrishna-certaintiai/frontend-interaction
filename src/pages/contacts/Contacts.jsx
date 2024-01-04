@@ -10,6 +10,7 @@ import axios from "axios";
 import CustomPagination from "../../components/Common/CustomPagination";
 import ContactModal from "../../components/Contacts/ContactModal";
 import { NotificationContext } from "../../context/NotificationContext";
+import { BaseURL } from "../../constants/Baseurl";
 
 const tableData = {
   columns: [
@@ -71,9 +72,9 @@ function Contacts() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          "http://34.132.79.126:8081/api/v1/contacts/001/1/get-contacts"
+          `${BaseURL}/api/v1/contacts/001/1/get-contacts`
         );
-        console.log(response.data.data);
+        // console.log(response.data.data);
         setData(response.data.data);
       } catch (error) {
         console.error(error);
@@ -92,8 +93,8 @@ function Contacts() {
   };
 
   const addContact = async (contactInfo) => {
-    const apiUrl = ` http://34.132.79.126:8081/api/v1/contacts/001/1/create-contact`;
-    console.log("contactInfo:", contactInfo);
+    const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
+    // console.log("contactInfo:", contactInfo);
     try {
       const response = await axios.post(apiUrl, contactInfo);
       console.log(response.data);

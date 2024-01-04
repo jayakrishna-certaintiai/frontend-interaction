@@ -84,6 +84,7 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
+  sectionStyle:{ fontWeight: 600, px: 2, cursor:"pointer" }
 };
 
 const ContactModal = ({ open, handleClose, onAddContact }) => {
@@ -125,7 +126,7 @@ const ContactModal = ({ open, handleClose, onAddContact }) => {
         </Typography>
 
         <Box sx={styles.flexBox}>
-          <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
+          <Typography sx={styles.sectionStyle}>General</Typography>
           <Box sx={styles.flexBoxItem}>
             <Box>
               <InputLabel sx={styles.label}>First Name</InputLabel>
@@ -195,7 +196,7 @@ const ContactModal = ({ open, handleClose, onAddContact }) => {
         {/* Contact */}
         <Box sx={styles.flexBox}>
           <Typography
-            sx={{ fontWeight: 600, px: 2 }}
+            sx={styles.sectionStyle}
             onClick={() => setDetailsVisible(!detailsVisible)}
           >
             <ExpandMoreIcon
@@ -279,7 +280,7 @@ const ContactModal = ({ open, handleClose, onAddContact }) => {
         {/* Additional Details */}
         <Box sx={{ ...styles.flexBox, border: "none" }}>
           <Typography
-            sx={{ fontWeight: 600, px: 2 }}
+            sx={styles.sectionStyle}
             onClick={() => setDetailsVisible2(!detailsVisible2)}
           >
             <ExpandMoreIcon

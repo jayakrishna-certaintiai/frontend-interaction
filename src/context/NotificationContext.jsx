@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import { BaseURL } from '../constants/Baseurl';
 
 export const NotificationContext = createContext();
 
@@ -9,7 +10,7 @@ export const NotificationProvider = ({ children }) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get("http://34.132.79.126:8081/api/v1/home/002/welcome-alerts");
+        const response = await axios.get(`${BaseURL}/api/v1/home/002/welcome-alerts`);
         setNotifData(response.data.data);
       } catch (error) {
         console.error(error);

@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import LanIcon from "@mui/icons-material/Lan";
 import { GoDownload } from "react-icons/go";
 import AddIcon from "@mui/icons-material/Add";
 import { Typography, Box, Button } from "@mui/material";
+import ContactModal from "../Contacts/ContactModal";
+import AddNoteModal from "../Projects/AddNoteModal";
 
 const styles = {
   flexBox: {
@@ -64,7 +66,18 @@ const styles = {
   },
 };
 
-function InfoboxHeader({head,page}) {
+function InfoboxHeader({ head, page }) {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [noteModal, setNoteModal] = useState(false);
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
+  const handleNoteModalClose = () => {
+    setNoteModal(false);
+  };
+
   return (
     <>
       <Box sx={styles.flexBox}>
@@ -75,19 +88,27 @@ function InfoboxHeader({head,page}) {
           </Typography>
           <Typography sx={styles.appleIncTypography}>
             {head}
-            {page==="companies" && <LanIcon sx={styles.lanIcon} />}
+            {page === "companies" && <LanIcon sx={styles.lanIcon} />}
           </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
-          {page==="projects" && <Button variant="contained" sx={styles.buttonStyle}>
-            Summary
-          </Button>}
-          <Button variant="contained" sx={styles.buttonStyle}>
+          {page === "projects" && (
+            <Button variant="contained" sx={styles.buttonStyle}>
+              Summary
+            </Button>
+          )}
+          <Button
+            variant="contained"
+            sx={styles.buttonStyle}
+            onClick={() => setModalOpen(!modalOpen)}
+          >
             <AddIcon /> New Contact
           </Button>
-          <Button variant="contained" sx={styles.buttonStyle}>
+          <ContactModal open={modalOpen} handleClose={handleModalClose} />
+          <Button variant="contained" sx={styles.buttonStyle} onClick={() => setNoteModal(!noteModal)}>
             <AddIcon /> New Note
           </Button>
+          <AddNoteModal open={noteModal} handleClose={handleNoteModalClose}/>
           <GoDownload style={styles.goDownloadIcon} />
         </Box>
       </Box>
