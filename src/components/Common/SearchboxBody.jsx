@@ -1,45 +1,70 @@
-import React from 'react'
+import React, { useState } from "react";
 import { Box, Typography } from "@mui/material";
 
 const styles = {
-    itemBox: (index) => ({
-      display: "flex",
-      flexDirection: "column",
-      p: 1,
-      backgroundColor: index === 0 ? "rgba(0, 163, 152, 0.1)" : "white",
-      borderBottom: "1px solid #E4E4E4"
-    }),
-    projectTypography: {
-      fontWeight: 600,
-      fontSize:"15px"
-    },
-    detailBox: {
-      justifyContent: "space-between",
-      display: "flex"
-    },
-    detailText: {
-      fontSize: "15px"
-    }
+  itemBox: (isSelected) => ({
+    display: "flex",
+    flexDirection: "column",
+    p: 1,
+    backgroundColor: isSelected ? "rgba(0, 163, 152, 0.1)" : "white",
+    borderBottom: "1px solid #E4E4E4",
+    cursor: "pointer"
+  }),
+  projectTypography: {
+    fontWeight: 600,
+    fontSize: "15px",
+  },
+  detailBox: {
+    justifyContent: "space-between",
+    display: "flex",
+  },
+  detailText: {
+    fontSize: "15px",
+  },
+};
+
+function SearchboxBody({ data, fieldMapping }) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const handleSelect = (index) => {
+    setSelectedIndex(index);
   };
 
-function SearchboxBody({data, fieldMapping}) {
   return (
     <>
-        {data.map((item, index) => (
+      {data?.map((item, index) => (
         <Box
-          sx={styles.itemBox(index)}
+          sx={styles.itemBox(selectedIndex === index)}
           key={index}
+          onClick={() => handleSelect(index)}
         >
           <Box sx={styles.detailBox}>
-            <span style={styles.projectTypography}>{item[fieldMapping.Field1]}</span>
-            <span style={styles.detailText}>{item[fieldMapping.Field2]}</span>
+            <span style={styles.projectTypography}>
+              {item[fieldMapping.Field1]}
+            </span>
+            {fieldMapping.Field2 && (
+              <span style={styles.detailText}>{item[fieldMapping.Field2]}</span>
+            )}
+            {!fieldMapping.Field2 && (
+              <span style={styles.detailText}>
+                {item?.month && item?.year
+                  ? item?.month?.substring(0, 3) + " " + item?.year
+                  : ""}
+              </span>
+            )}
           </Box>
-          <Typography sx={styles.detailText}>{item[fieldMapping.Field3]}</Typography>
-          <Typography sx={styles.detailText}>{item[fieldMapping.Field0]}</Typography>
+          {fieldMapping.Field3 && (
+            <Typography sx={styles.detailText}>
+              {item[fieldMapping.Field3]}
+            </Typography>
+          )}
+          <Typography sx={styles.detailText}>
+            {item[fieldMapping.Field0]}
+          </Typography>
         </Box>
       ))}
     </>
-  )
+  );
 }
 
-export default SearchboxBody
+export default SearchboxBody;

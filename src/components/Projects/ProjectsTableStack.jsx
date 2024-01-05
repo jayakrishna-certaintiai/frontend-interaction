@@ -66,7 +66,11 @@ function ProjectsTableStack({ data }) {
         onUploadClick={handleUploadClick}
       />
       <ProjectModal open={modalOpen} handleClose={handleModalClose} />
-      <TableContainer>
+      <TableContainer sx={{scrollbarWidth: "none", 
+            msOverflowStyle: "none", 
+            "&::-webkit-scrollbar": {
+              display: "none",
+            },}}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           <ProjectsTableBody data={currentData} />

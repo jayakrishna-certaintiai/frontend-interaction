@@ -26,7 +26,7 @@ function ContactsTableBody({data }) {
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/contacts">{(row?.firstName && row?.lastName) ? row.firstName + " " + row.lastName : ""}</Link>
+              <Link to="/contacts/info">{(row?.firstName && row?.lastName) ? row.firstName + " " + row.lastName : ""}</Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>

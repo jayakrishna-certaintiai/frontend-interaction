@@ -27,7 +27,8 @@ const styles = {
     "&:last-child td, &:last-child th": { border: 0 }
   },
   tableCell: {
-    fontSize: "13px"
+    fontSize: "13px",
+    width:"25%"
   }
 };
 
@@ -40,9 +41,7 @@ function TimesheetInfoboxTable({info}) {
             <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Month</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Project</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Company</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Project Manager</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Uploaded On</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Uploaded By</TableCell>
               </TableRow>
@@ -51,11 +50,9 @@ function TimesheetInfoboxTable({info}) {
               {info.map((row,index) => (
                 <TableRow key={index} sx={styles.tableRow}>
                   <TableCell sx={styles.tableCell}>{row.month}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.project}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.company}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.projectManager}</TableCell>
+                  <TableCell sx={{...styles.tableCell, color:"#00A398", textDecoration:"underline"}}>{row.company}</TableCell>
                   <TableCell sx={styles.tableCell}>{row.uploadedOn}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.uploadedBy}</TableCell>
+                  <TableCell sx={{...styles.tableCell, color:"#00A398", textDecoration:"underline"}}>{row.uploadedBy}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

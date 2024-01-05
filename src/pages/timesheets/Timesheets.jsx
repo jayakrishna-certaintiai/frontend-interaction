@@ -16,7 +16,7 @@ const tableData = {
   columns: [
     "Timesheet Name",
     "Month",
-    "Project",
+    // "Project",
     "Company",
     "Project Manager",
     "Uploaded On",
@@ -173,7 +173,11 @@ function Timesheets() {
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
         />
-        <TableContainer>
+        <TableContainer sx={{scrollbarWidth: "none", 
+            msOverflowStyle: "none", 
+            "&::-webkit-scrollbar": {
+              display: "none",
+            },}}>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
             <TimesheetTableBody data={currentData} />
