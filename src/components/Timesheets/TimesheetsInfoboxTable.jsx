@@ -1,21 +1,21 @@
 import React from "react";
 import {
-    Box,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
+  Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
 } from "@mui/material";
 
 const styles = {
   boxStyle: {
-    p: 1, 
-    borderTop: "1px solid #E4E4E4"
+    p: 1,
+    borderTop: "1px solid #E4E4E4",
   },
   tableStyle: {
-    minWidth: 650
+    minWidth: 650,
   },
   tableHeadCell: {
     border: "none",
@@ -24,18 +24,18 @@ const styles = {
     fontSize: "13px",
   },
   tableRow: {
-    "&:last-child td, &:last-child th": { border: 0 }
+    "&:last-child td, &:last-child th": { border: 0 },
   },
   tableCell: {
     fontSize: "13px",
-    width:"25%"
-  }
+    width: "25%",
+  },
 };
 
-function TimesheetInfoboxTable({info}) {
+function TimesheetInfoboxTable({ info }) {
   return (
     <>
-        <Box sx={styles.boxStyle}>
+      <Box sx={styles.boxStyle}>
         <TableContainer>
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
@@ -47,20 +47,36 @@ function TimesheetInfoboxTable({info}) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {info.map((row,index) => (
-                <TableRow key={index} sx={styles.tableRow}>
-                  <TableCell sx={styles.tableCell}>{row.month}</TableCell>
-                  <TableCell sx={{...styles.tableCell, color:"#00A398", textDecoration:"underline"}}>{row.company}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.uploadedOn}</TableCell>
-                  <TableCell sx={{...styles.tableCell, color:"#00A398", textDecoration:"underline"}}>{row.uploadedBy}</TableCell>
-                </TableRow>
-              ))}
+              <TableRow sx={styles.tableRow}>
+                <TableCell sx={styles.tableCell}>
+                  {info?.month?.substring(0, 3) + " " + info?.year}
+                </TableCell>
+                <TableCell
+                  sx={{
+                    ...styles.tableCell,
+                    color: "#00A398",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {info?.companyId}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>{info?.uploadedOn}</TableCell>
+                <TableCell
+                  sx={{
+                    ...styles.tableCell,
+                    color: "#00A398",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {info?.uploadedBy}
+                </TableCell>
+              </TableRow>
             </TableBody>
           </Table>
         </TableContainer>
       </Box>
     </>
-  )
+  );
 }
 
-export default TimesheetInfoboxTable
+export default TimesheetInfoboxTable;

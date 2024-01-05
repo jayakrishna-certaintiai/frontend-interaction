@@ -26,17 +26,6 @@ const fieldMapping = {
   Field3: "projectName",
 };
 
-const info = [
-  {
-    rndHours: "1,440 Hours",
-    rndExpense: "$ 12,638",
-    uncertainHours: 26,
-    company: "Apple Inc.",
-    projectManager: "Ezra Carpenter",
-    accountingYear: "2022",
-  },
-];
-
 const arr = [
   "Financial",
   "Details",
@@ -49,6 +38,7 @@ const arr = [
 function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
   const [projectsData, setProjectsData] = useState(null);
+  const [data, setData] = useState(null);
   const { notifData } = useContext(NotificationContext);
 
   const handleSelectedTab = (tab) => {
@@ -69,6 +59,11 @@ function ProjectsInfo() {
 
     fetchData();
   }, []);
+
+  const handleSelectedItem = (selectedItemData) => {
+    console.log("Selected Item Data:", selectedItemData);
+    setData(selectedItemData);
+  };
 
   return (
     <>
@@ -97,7 +92,7 @@ function ProjectsInfo() {
           }}
         >
           <SearchboxHeader type={"All Projects"} />
-          <SearchboxBody data={projectsData} fieldMapping={fieldMapping} />
+          <SearchboxBody data={projectsData} fieldMapping={fieldMapping} onItemSelected={handleSelectedItem}/>
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
           <Paper
@@ -107,8 +102,8 @@ function ProjectsInfo() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={"PR-000000049"} page={"projects"} />
-            <ProjectsInfoboxTable info={info} />
+            <InfoboxHeader head={data?.projectId} page={"projects"} />
+            <ProjectsInfoboxTable info={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
