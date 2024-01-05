@@ -34,7 +34,7 @@ function Projects() {
 
   const convertDateToMonths = (dateString) => {
     const [year, month] = dateString.split("-").map(Number);
-    console.log(year, month);
+    // console.log(year, month);
     return `${month}/${year}`;
   };
 

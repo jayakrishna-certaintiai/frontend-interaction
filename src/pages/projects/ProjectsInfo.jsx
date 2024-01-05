@@ -1,4 +1,4 @@
-import React, { useState,useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
@@ -14,23 +14,15 @@ import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import Team from "../../components/Projects/Team";
 import Timesheet from "../../components/Projects/Timesheet";
 import { NotificationContext } from "../../context/NotificationContext";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 // import RnDHistory from "../../components/Projects/RnDHistory";
 // import Documents from "../../components/Projects/Documents";
 
-const data = [
-  {
-    id: 1,
-    company: "Apple Inc.",
-    projectID: "PR-000000049",
-    name: "Ezra Carpenter",
-    projectName: "Project 1",
-  },
-];
-
 const fieldMapping = {
-  Field0: "company",
-  Field1: "projectID",
-  Field2: "name",
+  Field0: "companyId",
+  Field1: "projectId",
+  Field2: "projectManager",
   Field3: "projectName",
 };
 
@@ -56,18 +48,33 @@ const arr = [
 ];
 function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
-
+  const [projectsData, setProjectsData] = useState(null);
   const { notifData } = useContext(NotificationContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
 
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/projects/001/a0ds/get-projects`
+        );
+        setProjectsData(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications tasks={notifData?.tasks}/>
+      <FloatingNotifications tasks={notifData?.tasks} />
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >
@@ -80,10 +87,17 @@ function ProjectsInfo() {
             flexDirection: "column",
             height: "100vh",
             mb: 3,
+            overflowY: "auto",
+            overflowX: "hidden",
+            scrollbarWidth: "none", 
+            msOverflowStyle: "none", 
+            "&::-webkit-scrollbar": {
+              display: "none",
+            },
           }}
         >
           <SearchboxHeader type={"All Projects"} />
-          <SearchboxBody data={data} fieldMapping={fieldMapping} />
+          <SearchboxBody data={projectsData} fieldMapping={fieldMapping} />
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
           <Paper
@@ -93,7 +107,7 @@ function ProjectsInfo() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={"PR-000000049"} page={"projects"}/>
+            <InfoboxHeader head={"PR-000000049"} page={"projects"} />
             <ProjectsInfoboxTable info={info} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>

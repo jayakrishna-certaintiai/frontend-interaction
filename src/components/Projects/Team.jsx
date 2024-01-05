@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Button,Table, TableContainer } from "@mui/material";
+import { Box, Button, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
@@ -34,8 +34,6 @@ const tableData = {
   ],
 };
 
-
-
 function Team() {
   const filledRows = [
     ...tableData.rows,
@@ -53,7 +51,7 @@ function Team() {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={12}/>
+          <UpdationDetails2 items={12} />
           <Button
             sx={{
               textTransform: "capitalize",
@@ -73,11 +71,20 @@ function Team() {
       </Box>
       <Box>
         <TableContainer
-          sx={{ width: "100%", maxWidth: "46vw", overflowX: "auto" }}
+          sx={{
+            width: "100%",
+            maxWidth: "46vw",
+            overflowX: "auto",
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+            "&::-webkit-scrollbar": {
+              display: "none",
+            },
+          }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <TeamTableBody filledRows={filledRows}/>
+            <TeamTableBody filledRows={filledRows} />
           </Table>
         </TableContainer>
       </Box>

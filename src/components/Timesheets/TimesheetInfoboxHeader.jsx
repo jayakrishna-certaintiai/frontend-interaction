@@ -1,8 +1,7 @@
 import React,{useState} from "react";
-import { GoDownload } from "react-icons/go";
+import { GoDownload, GoUpload } from "react-icons/go";
 import { Typography, Box, Button } from "@mui/material";
-import ConstructionIcon from "@mui/icons-material/Construction";
-import { GoUpload } from "react-icons/go";
+// import ConstructionIcon from "@mui/icons-material/Construction";
 import ModalForm from "./ModalForm";
 
 const styles = {
@@ -86,7 +85,7 @@ function TimesheetInfoboxHeader({ head }) {
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
-          <Button
+          {/* <Button
             variant="contained"
             sx={{
               ...styles.buttonStyle,
@@ -97,7 +96,7 @@ function TimesheetInfoboxHeader({ head }) {
             }}
           >
             <ConstructionIcon /> Open Reconciliation
-          </Button>
+          </Button> */}
           <Button variant="contained" sx={styles.buttonStyle} onClick={openModal}>
             <GoUpload style={{ fontSize: "20px" }} /> Reupload
           </Button>

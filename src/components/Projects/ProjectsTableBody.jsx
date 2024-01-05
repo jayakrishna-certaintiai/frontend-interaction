@@ -29,7 +29,7 @@ function ProjectsTableBody({ data }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
             {/* company */}
-            <TableCell sx={cellStyle}>{row.projectName || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.companyId || ""}</TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row.projectName || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.description || ""}</TableCell>
