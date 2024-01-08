@@ -127,7 +127,7 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
               />
               {/* {selectedTab === "Financial" && <Financial />} */}
-              {selectedTab === "Details" && <Details />}
+              {/* {selectedTab === "Details" && <Details />} */}
               {selectedTab === "Team" && <Team data={teamData}/>}
               {selectedTab === "Timesheets" && <Timesheet data={timesheetData}/>}
               {/* {selectedTab === "R&D History" && <RnDHistory />}
