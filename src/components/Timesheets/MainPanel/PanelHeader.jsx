@@ -37,7 +37,7 @@ const styles = {
   spanStyle: { fontWeight: 500 },
 };
 
-function PanelHeader() {
+function PanelHeader({data}) {
   return (
     <>
       <Box
@@ -48,14 +48,14 @@ function PanelHeader() {
         }}
       >
         <Typography sx={styles.typography}>
-          Non R&D Hours : <span style={styles.spanStyle}>1321</span>
+          Non R&D Hours : <span style={styles.spanStyle}>{data?.[1]?.totalTaskEffort}</span>
         </Typography>
         <Typography sx={styles.typography}>
-          R&D Hours : <span style={styles.spanStyle}>285</span>
+          R&D Hours : <span style={styles.spanStyle}>{data?.[0]?.totalTaskEffort}</span>
         </Typography>
         <Typography sx={styles.typography}>
           Uncertain Hours :{" "}
-          <span style={{ ...styles.spanStyle, color: "#FD5707" }}>0</span>
+          <span style={{ ...styles.spanStyle, color: "#FD5707" }}>{data?.[2]?.totalTaskEffort}</span>
         </Typography>
         <Typography sx={styles.typography}>
           Reconciled Hours :{" "}
