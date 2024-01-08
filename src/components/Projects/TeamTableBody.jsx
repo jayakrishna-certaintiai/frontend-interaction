@@ -19,27 +19,29 @@ const cellStyle = {
   };
 
 function TeamTableBody({filledRows}) {
+  const rows = Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+
   return (
     <>
         <TableBody>
-              {filledRows.map((row, rowIndex) => (
+              {rows?.map((row, rowIndex) => (
                 <TableRow key={rowIndex}>
                   <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
                   <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-                    <Link to="/projects/info">{row.name || ""}</Link>
+                    <Link to="/projects/info">{(row?.contactFirstName && row?.contactLastName) ? row.contactFirstName + " " + row.contactLastName : ""}</Link>
                   </TableCell>
-                  <TableCell sx={cellStyle}>{row.title || ""}</TableCell>
-                  <TableCell sx={cellStyle}>{row.role || ""}</TableCell>
-                  <TableCell sx={cellStyle}>{row.company || ""}</TableCell>
-                  <TableCell sx={cellStyle}>{row.status || ""}</TableCell>
+                  <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
+                  <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
+                  <TableCell sx={cellStyle}>{row?.name || ""}</TableCell>
+                  <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                   <TableCell sx={cellStyle}>
-                    {row.startDate || ""}
+                    {row?.startDate || ""}
                   </TableCell>
-                  <TableCell sx={cellStyle}>{row.endDate || ""}</TableCell>
-                  <TableCell sx={cellStyle}>{row.phone || ""}</TableCell>
-                  <TableCell sx={cellStyle}>{row.email || ""}</TableCell>
+                  <TableCell sx={cellStyle}>{row?.EndDate || ""}</TableCell>
+                  <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
+                  <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
                   <TableCell sx={cellStyle}>
-                    {row.id && <MoreVertIcon sx={{ color: "#9F9F9F" }} />}
+                    {row?.name && <MoreVertIcon sx={{ color: "#9F9F9F" }} />}
                   </TableCell>
                 </TableRow>
               ))}

@@ -10,7 +10,7 @@ import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
 // import Financial from "../../components/Projects/Financial";
-// import Details from "../../components/Projects/Details";
+import Details from "../../components/Projects/Details";
 import Team from "../../components/Projects/Team";
 import Timesheet from "../../components/Projects/Timesheet";
 import { NotificationContext } from "../../context/NotificationContext";
@@ -39,6 +39,9 @@ function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
   const [projectsData, setProjectsData] = useState(null);
   const [data, setData] = useState(null);
+  const [teamData, setTeamData] = useState(null);
+  const [timesheetData, setTimesheetData] = useState(null);
+
   const { notifData } = useContext(NotificationContext);
 
   const handleSelectedTab = (tab) => {
@@ -52,6 +55,17 @@ function ProjectsInfo() {
           `${BaseURL}/api/v1/projects/001/a0ds/get-projects`
         );
         setProjectsData(response.data.data);
+
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/projects/001/1/PR00000234/get-team-members`
+        );
+        setTeamData(response1.data.data);
+
+        const response2 = await axios.get(
+          `${BaseURL}/api/v1/projects/001/1/PR00000234/get-timesheets-by-project`
+        );
+        // console.log(response2.data.data)
+        setTimesheetData(response2.data.data);
       } catch (error) {
         console.error(error);
       }
@@ -61,7 +75,7 @@ function ProjectsInfo() {
   }, []);
 
   const handleSelectedItem = (selectedItemData) => {
-    console.log("Selected Item Data:", selectedItemData);
+    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
 
@@ -112,10 +126,10 @@ function ProjectsInfo() {
                 first={arr[0]}
                 onSelectedChange={handleSelectedTab}
               />
-              {/* {selectedTab === "Financial" && <Financial />}
-              {selectedTab === "Details" && <Details />} */}
-              {selectedTab === "Team" && <Team />}
-              {selectedTab === "Timesheets" && <Timesheet />}
+              {/* {selectedTab === "Financial" && <Financial />} */}
+              {selectedTab === "Details" && <Details />}
+              {selectedTab === "Team" && <Team data={teamData}/>}
+              {selectedTab === "Timesheets" && <Timesheet data={timesheetData}/>}
               {/* {selectedTab === "R&D History" && <RnDHistory />}
               {selectedTab === "Documents" && <Documents />} */}
             </Paper>

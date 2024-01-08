@@ -69,11 +69,7 @@ const tableData = {
   ],
 };
 
-function Timesheet() {
-  const filledRows = [
-    ...tableData.rows,
-    ...Array(10 - tableData.rows.length).fill({}),
-  ];
+function Timesheet({data}) {
 
   return (
     <>
@@ -102,7 +98,7 @@ function Timesheet() {
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <PanelTableHeader tableData={tableData} />
-            <MiniTimesheetTableBody filledRows={filledRows} />
+            <MiniTimesheetTableBody filledRows={data} />
           </Table>
         </TableContainer>
       </Box>
