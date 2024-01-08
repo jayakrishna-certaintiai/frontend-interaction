@@ -17,22 +17,23 @@ const cellLinkStyle = {
 };
 
 function PanelTableBody({ filledRows }) {
+  const rows = Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
   return (
     <>
       <TableBody>
-        {filledRows.map((row, rowIndex) => (
+        {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex} sx={{backgroundColor: rowIndex===2 ? "rgba(253, 87, 7, 0.1)" : "white"}}>
-            <TableCell sx={cellStyle}>{row.taskDate || ""}</TableCell>
-            <TableCell sx={ cellStyle }>{row.taskID || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.taskDesc || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.taskDate || ""}</TableCell>
+            <TableCell sx={ cellStyle }>{row?.taskId || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.taskDescription || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
-              {row.employee || ""}
+              {row?.employee || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row.rndClassification || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.hourlyRate || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.taskEffort || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.totalExpense || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.rndExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.taskClassification || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.taskHourlyRate || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.taskEffort || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.taskTotalExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.RnDExpense || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

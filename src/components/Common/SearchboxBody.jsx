@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 
 const styles = {
@@ -23,11 +23,21 @@ const styles = {
   },
 };
 
-function SearchboxBody({ data, fieldMapping }) {
+function SearchboxBody({ data, fieldMapping, onItemSelected }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => {
+    // Call onItemSelected with the first item's data when the component mounts or data changes
+    if (data && data.length > 0 && onItemSelected) {
+      onItemSelected(data?.[selectedIndex]);
+    }
+  }, [data, selectedIndex, onItemSelected]);
 
   const handleSelect = (index) => {
     setSelectedIndex(index);
+    if(onItemSelected) {
+      onItemSelected(data?.[index]);
+    }
   };
 
   return (
