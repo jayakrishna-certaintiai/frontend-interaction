@@ -76,10 +76,7 @@ const tableData = {
 function TimesheetDetails() {
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
-  const filledRows = [
-    ...tableData.rows,
-    ...Array(10 - tableData.rows.length).fill({}),
-  ];
+  const [timesheetData, setTimesheetData] = useState(null);
 
   const { notifData } = useContext(NotificationContext);
 
@@ -89,7 +86,6 @@ function TimesheetDetails() {
         const response = await axios.get(
           `${BaseURL}/api/v1/timesheets/001/1/timesheet-logs`
         );
-        console.log(response.data.data);
         setTsData(response.data.data);
       } catch (error) {
         console.error(error);
@@ -99,11 +95,19 @@ function TimesheetDetails() {
     fetchData();
   }, []);
 
-  const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
-    setData(selectedItemData);
+  const handleSelectedItem = async (selectedItemData) => {
+    if (selectedItemData.timesheetId !== data?.timesheetId) {
+      setData(selectedItemData);
+      const apiUrl = `${BaseURL}/api/v1/timesheets/001/1/${selectedItemData.timesheetId}/get-timesheet-details`;
+      try {
+        const response = await axios.get(apiUrl);
+        setTimesheetData(response.data);
+      } catch (error) {
+        console.error("Error:", error.message);
+      }
+    }
   };
-  // console.log("data: " ,Tsdata);
+  
 
   return (
     <>
@@ -156,11 +160,11 @@ function TimesheetDetails() {
               mb: 3,
             }}
           >
-            <PanelHeader />
+            <PanelHeader data={timesheetData?.data?.cumulativeHrsClassification}/>
             <TableContainer style={{ maxWidth: "100%", overflowX: "auto" }}>
               <Table>
                 <PanelTableHeader tableData={tableData} />
-                <PanelTableBody filledRows={filledRows} />
+                <PanelTableBody filledRows={timesheetData?.data?.tasks} />
               </Table>
             </TableContainer>
           </Paper>
