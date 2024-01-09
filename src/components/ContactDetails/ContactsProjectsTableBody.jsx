@@ -17,7 +17,7 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function ContactsTableBody({ filledRows }) {
+function ContactsProjectsTableBody({ filledRows }) {
   const rows = Array.from(
     { length: 10 },
     (_, index) => filledRows?.[index] || null
@@ -44,4 +44,4 @@ function ContactsTableBody({ filledRows }) {
   );
 }
 
-export default ContactsTableBody;
+export default ContactsProjectsTableBody;

@@ -12,6 +12,7 @@ import { NotificationContext } from '../../context/NotificationContext'
 import ContactInfoboxTable from '../../components/ContactDetails/ContactInfoboxTable'
 import DetailsTab from '../../components/ContactDetails/DetailsTab'
 import ProjectsTab from '../../components/ContactDetails/ProjectsTab'
+import RndExpenseTab from '../../components/ContactDetails/RndExpenseTab'
 
 const arr = [
   "Details",
@@ -96,6 +97,7 @@ function ContactDetails() {
               />
               {selectedTab === "Details" && <DetailsTab />}
               {selectedTab === "Projects" && <ProjectsTab />}
+              {selectedTab === "R&D Expense" && <RndExpenseTab />}
             </Paper>
             <Paper
               elevation={3}

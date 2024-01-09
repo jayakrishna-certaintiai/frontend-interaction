@@ -3,8 +3,7 @@ import { Box, Button, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
-import ContactsTableBody from "./ContactsTableBody";
-// import TeamTableBody from "./TeamTableBody";
+import ContactsProjectsTableBody from "./ContactsProjectsTableBody";
 
 const tableData = {
   columns: [
@@ -69,8 +68,7 @@ function ProjectsTab() {
         >
           <Table aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <ContactsTableBody filledRows={tableData.rows}/>
-            {/* <TeamTableBody filledRows={data} /> */}
+            <ContactsProjectsTableBody filledRows={tableData.rows}/>
           </Table>
         </TableContainer>
       </Box>
