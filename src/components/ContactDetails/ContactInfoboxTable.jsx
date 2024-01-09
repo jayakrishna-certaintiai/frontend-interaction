@@ -48,9 +48,7 @@ function ContactInfoboxTable() {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>
-                  Finance Head
-                </TableCell>
+                <TableCell sx={styles.tableCell}>Finance Head</TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -60,7 +58,15 @@ function ContactInfoboxTable() {
                 >
                   Apple Inc.
                 </TableCell>
-                <TableCell sx={styles.tableCell}>(336) 222-7000</TableCell>
+                <TableCell
+                  sx={{
+                    ...styles.tableCell,
+                    color: "#00A398",
+                    textDecoration: "underline",
+                  }}
+                >
+                  (336) 222-7000
+                </TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,

@@ -11,6 +11,7 @@ import SearchboxBody from '../../components/Common/SearchboxBody'
 import { NotificationContext } from '../../context/NotificationContext'
 import ContactInfoboxTable from '../../components/ContactDetails/ContactInfoboxTable'
 import DetailsTab from '../../components/ContactDetails/DetailsTab'
+import ProjectsTab from '../../components/ContactDetails/ProjectsTab'
 
 const arr = [
   "Details",
@@ -94,6 +95,7 @@ function ContactDetails() {
                 page={"contact-details"}
               />
               {selectedTab === "Details" && <DetailsTab />}
+              {selectedTab === "Projects" && <ProjectsTab />}
             </Paper>
             <Paper
               elevation={3}
