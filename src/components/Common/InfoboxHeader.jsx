@@ -6,6 +6,8 @@ import AddIcon from "@mui/icons-material/Add";
 import { Typography, Box, Button } from "@mui/material";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
 
 const styles = {
   flexBox: {
@@ -78,6 +80,19 @@ function InfoboxHeader({ head, page }) {
     setNoteModal(false);
   };
 
+  const addContact = async (contactInfo) => {
+    const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
+    // console.log("contactInfo:", contactInfo);
+    try {
+      const response = await axios.post(apiUrl, contactInfo);
+      console.log(response.data);
+      // Handle the response or refresh the contact list
+    } catch (error) {
+      console.error(error);
+      // Handle the error
+    }
+  };
+
   return (
     <>
       <Box sx={styles.flexBox}>
@@ -104,7 +119,7 @@ function InfoboxHeader({ head, page }) {
           >
             <AddIcon /> New Contact
           </Button>
-          <ContactModal open={modalOpen} handleClose={handleModalClose} />
+          <ContactModal open={modalOpen} handleClose={handleModalClose} onAddContact={addContact}/>
           <Button variant="contained" sx={styles.buttonStyle} onClick={() => setNoteModal(!noteModal)}>
             <AddIcon /> New Note
           </Button>

@@ -34,11 +34,7 @@ const tableData = {
   ],
 };
 
-function Team() {
-  const filledRows = [
-    ...tableData.rows,
-    ...Array(10 - tableData.rows.length).fill({}),
-  ];
+function Team({data}) {
 
   return (
     <>
@@ -84,7 +80,7 @@ function Team() {
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <TeamTableBody filledRows={filledRows} />
+            <TeamTableBody filledRows={data} />
           </Table>
         </TableContainer>
       </Box>
