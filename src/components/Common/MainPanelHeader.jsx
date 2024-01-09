@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import { Toolbar, Button } from "@mui/material";
 
-function MainPanelHeader({arr, first,onSelectedChange}) {
+function MainPanelHeader({arr, first,onSelectedChange,page}) {
   const [selectedButton, setSelectedButton] = useState(first);
 
   const handleButtonClick = (buttonName) => {
@@ -22,7 +22,7 @@ function MainPanelHeader({arr, first,onSelectedChange}) {
   
   return (
     <>
-      <Toolbar sx={{ flexWrap: "wrap", justifyContent:"space-evenly" }}>
+      <Toolbar sx={{ flexWrap: "wrap", justifyContent:page==="contact-details" ? "none" : "space-evenly", gap:page==="contact-details" ? "10px" : "0px"}}>
         {arr.map((buttonName) => (
           <Button
             key={buttonName}

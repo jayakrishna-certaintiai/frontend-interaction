@@ -1,0 +1,283 @@
+import React, {useState} from 'react'
+import {
+    // Button,
+    InputBase,
+    InputLabel,
+    Box,
+    TextField,
+    Typography,
+  } from "@mui/material";
+  import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import UpdationDetails from '../Common/UpdationDetails';
+  
+  const styles = {
+    paperStyle: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 2,
+      boxShadow: 3,
+      borderRadius: "20px",
+      margin: "auto",
+      maxWidth: "90%",
+      width: 700,
+    },
+    titleStyle: {
+      borderBottom: "1px solid #E4E4E4",
+      px: 2.5,
+      textAlign: "left",
+      fontWeight: 600,
+      fontSize: "13px",
+      py: 1,
+    },
+    buttonStyle: {
+      mr: 1,
+      borderRadius: "20px",
+      textTransform: "capitalize",
+      backgroundColor: "#9F9F9F",
+      "&:hover": { backgroundColor: "#9F9F9F" },
+    },
+    uploadButtonStyle: {
+      borderRadius: "20px",
+      textTransform: "capitalize",
+      backgroundColor: "#00A398",
+      "&:hover": { backgroundColor: "#00A398" },
+    },
+    modalStyle: {
+      display: "flex",
+    },
+    buttonBox: {
+      mt: 1,
+      display: "flex",
+      justifyContent: "flex-end",
+      px: 2,
+      mb: 2,
+    },
+    flexBox: {
+      display: "flex",
+      flexDirection: "column",
+      borderBottom: "1px solid #E4E4E4",
+    },
+    flexBoxItem: {
+      display: "flex",
+      justifyContent: "space-between",
+      mt: 1,
+      gap: 2,
+      px: 1,
+    },
+    label: {
+      color: "#404040",
+      fontSize: "14px",
+    },
+    inputBase: {
+      borderRadius: "20px",
+      height: "40px",
+      border: "1px solid #E4E4E4",
+      pl: 1,
+      mb: 0.5,
+    },
+    expandMoreIcon: {
+      borderRadius: "50%",
+      fontSize: "15px",
+      backgroundColor: "#404040",
+      color: "white",
+      mr: 1,
+      transition: "transform 0.3s ease",
+    },
+    sectionStyle:{ fontWeight: 600, px: 1, cursor:"pointer" }
+  };
+
+function DetailsTab() {
+    const [detailsVisible, setDetailsVisible] = useState(false);
+    const [detailsVisible2, setDetailsVisible2] = useState(false);
+
+  return (
+    <Box sx={{px:1}}>
+        <UpdationDetails/>
+        <Box sx={styles.flexBox}>
+          <Typography sx={styles.sectionStyle}>General</Typography>
+          <Box sx={styles.flexBoxItem}>
+            <Box>
+              <InputLabel sx={styles.label}>First Name</InputLabel>
+              <InputBase
+                name="firstName"
+                type="text"
+                sx={styles.inputBase}
+              />
+            </Box>
+            <Box>
+              <InputLabel sx={styles.label}>Last Name</InputLabel>
+              <InputBase
+                sx={styles.inputBase}
+                name="lastName"
+                type="text"
+              />
+            </Box>
+            <Box>
+              <InputLabel sx={styles.label}>Email Address</InputLabel>
+              <InputBase
+                type="email"
+                sx={styles.inputBase}
+                name="email"
+              />
+            </Box>
+          </Box>
+          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+            <Box>
+              <InputLabel sx={styles.label}>Company</InputLabel>
+              <InputBase
+                type="text"
+                sx={styles.inputBase}
+                name="companyId"
+              />
+            </Box>
+            <Box>
+              <InputLabel sx={styles.label}>Title</InputLabel>
+              <InputBase
+                type="text"
+                sx={styles.inputBase}
+                name="title"
+              />
+            </Box>
+            <Box>
+              <InputLabel sx={styles.label}>Language</InputLabel>
+              <InputBase
+                type="text"
+                sx={styles.inputBase}
+                name="language"
+              />
+            </Box>
+          </Box>
+        </Box>
+
+        {/* Contact */}
+        <Box sx={styles.flexBox}>
+          <Typography
+            sx={styles.sectionStyle}
+            onClick={() => setDetailsVisible(!detailsVisible)}
+          >
+            <ExpandMoreIcon
+              sx={{
+                ...styles.expandMoreIcon,
+                transform: detailsVisible ? "rotate(180deg)" : "rotate(0deg)",
+              }}
+            />
+            Contact
+          </Typography>
+          {detailsVisible && (
+            <>
+              <Box sx={styles.flexBoxItem}>
+                <Box>
+                  <InputLabel sx={styles.label}>Phone</InputLabel>
+                  <InputBase
+                    type="tel"
+                    sx={styles.inputBase}
+                    name="phone"
+                    
+                  />
+                </Box>
+                <Box>
+                  <InputLabel sx={styles.label}>Address Line</InputLabel>
+                  <InputBase
+                    type="text"
+                    sx={styles.inputBase}
+                    name="address"
+                    
+                  />
+                </Box>
+                <Box>
+                  <InputLabel sx={styles.label}>City</InputLabel>
+                  <InputBase
+                    type="text"
+                    sx={styles.inputBase}
+                    name="city"
+                    
+                  />
+                </Box>
+              </Box>
+              <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+                <Box>
+                  <InputLabel sx={styles.label}>State</InputLabel>
+                  <InputBase
+                    type="text"
+                    sx={styles.inputBase}
+                    name="state"
+                    
+                  />
+                </Box>
+                <Box>
+                  <InputLabel sx={styles.label}>Country</InputLabel>
+                  <InputBase
+                    type="text"
+                    sx={styles.inputBase}
+                    name="country"
+                   
+                  />
+                </Box>
+                <Box>
+                  <InputLabel sx={styles.label}>Zip Code</InputLabel>
+                  <InputBase
+                    type="text"
+                    sx={styles.inputBase}
+                    name="zipCode"
+                    
+                  />
+                </Box>
+              </Box>
+            </>
+          )}
+        </Box>
+
+        {/* Additional Details */}
+        <Box sx={{ ...styles.flexBox, border: "none" }}>
+          <Typography
+            sx={styles.sectionStyle}
+            onClick={() => setDetailsVisible2(!detailsVisible2)}
+          >
+            <ExpandMoreIcon
+              sx={{
+                ...styles.expandMoreIcon,
+                transform: detailsVisible2 ? "rotate(180deg)" : "rotate(0deg)",
+              }}
+            />
+            Additional Details
+          </Typography>
+          {detailsVisible2 && (
+            <Box sx={{ px: 2, mt: 1 }}>
+              <InputLabel sx={styles.label}>Description</InputLabel>
+              <TextField
+                multiline
+                rows={1}
+                sx={{ width: "100%" }}
+                InputProps={{
+                  style: {
+                    borderRadius: "20px",
+                  },
+                }}
+                name="description"
+                
+              />
+            </Box>
+          )}
+        </Box>
+
+        {/* <Box sx={styles.buttonBox}>
+          <Button
+            variant="contained"
+            sx={styles.buttonStyle}
+            // onClick={handleClose}
+          >
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            sx={styles.uploadButtonStyle}
+            // onClick={handleAddContact}
+          >
+            Add Contact
+          </Button>
+        </Box> */}
+      </Box>
+  )
+}
+
+export default DetailsTab
