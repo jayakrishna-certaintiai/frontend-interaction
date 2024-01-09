@@ -13,6 +13,7 @@ import ContactInfoboxTable from '../../components/ContactDetails/ContactInfoboxT
 import DetailsTab from '../../components/ContactDetails/DetailsTab'
 import ProjectsTab from '../../components/ContactDetails/ProjectsTab'
 import RndExpenseTab from '../../components/ContactDetails/RndExpenseTab'
+import Salary from '../../components/ContactDetails/Salary'
 
 const arr = [
   "Details",
@@ -98,6 +99,7 @@ function ContactDetails() {
               {selectedTab === "Details" && <DetailsTab />}
               {selectedTab === "Projects" && <ProjectsTab />}
               {selectedTab === "R&D Expense" && <RndExpenseTab />}
+              {selectedTab === "Salary" && <Salary />}
             </Paper>
             <Paper
               elevation={3}
