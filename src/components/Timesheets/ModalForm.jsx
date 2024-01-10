@@ -101,12 +101,15 @@ const ModalForm = ({ open, handleClose, handleSubmit, type, data }) => {
 
   const onFormSubmit = (e) => {
     e.preventDefault();
-    if (file && year && month && company) {
+    if (type === "upload" && file && year && month && company) {
       handleSubmit({ file, company, month, year });
+    } else if (type === "reupload" && file) {
+      handleSubmit({ file, company: data?.companyId, month: data?.month, year: data?.year });
     } else {
       console.log("error");
     }
   };
+  
 
   const handleFileChange = (event) => {
     const selectedFile = event.target.files[0];
@@ -166,6 +169,7 @@ const ModalForm = ({ open, handleClose, handleSubmit, type, data }) => {
     setMonthYear(selectedValue);
   };
 
+  console.log(data)
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
