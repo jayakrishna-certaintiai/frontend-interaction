@@ -63,7 +63,7 @@ const styles = {
   },
 };
 
-function TimesheetInfoboxHeader({ head }) {
+function TimesheetInfoboxHeader({ head, data }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => {
@@ -100,7 +100,7 @@ function TimesheetInfoboxHeader({ head }) {
           <Button variant="contained" sx={styles.buttonStyle} onClick={openModal}>
             <GoUpload style={{ fontSize: "20px" }} /> Reupload
           </Button>
-          <ModalForm open={isModalOpen} handleClose={handleModalClose}/>
+          <ModalForm open={isModalOpen} handleClose={handleModalClose} type={"reupload"} data={data}/>
           <GoDownload style={styles.goDownloadIcon} />
         </Box>
       </Box>

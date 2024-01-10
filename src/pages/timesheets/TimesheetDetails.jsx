@@ -77,6 +77,8 @@ function TimesheetDetails() {
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
+  const [searchInput, setSearchInput] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
   const { notifData } = useContext(NotificationContext);
 
@@ -107,8 +109,25 @@ function TimesheetDetails() {
       }
     }
   };
-  
 
+  const handleSearchInput = (input) => {
+    setSearchInput(input);
+  };
+
+  useEffect(() => {
+    if (timesheetData && timesheetData.data && timesheetData.data.tasks) {
+      const filteredData = timesheetData.data.tasks.filter(
+        (task) =>
+          task.taskDescription
+            .toLowerCase()
+            .includes(searchInput.toLowerCase()) ||
+          task.employee.toLowerCase().includes(searchInput.toLowerCase())
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [timesheetData, searchInput]);
+console.log(data)
   return (
     <>
       <Header />
@@ -150,7 +169,7 @@ function TimesheetDetails() {
               mb: 3,
             }}
           >
-            <TimesheetInfoboxHeader head={data?.timesheetId} />
+            <TimesheetInfoboxHeader head={data?.timesheetId} data={data}/>
             <TimesheetInfoboxTable info={data} />
           </Paper>
           <Paper
@@ -160,11 +179,14 @@ function TimesheetDetails() {
               mb: 3,
             }}
           >
-            <PanelHeader data={timesheetData?.data?.cumulativeHrsClassification}/>
+            <PanelHeader
+              data={timesheetData?.data?.cumulativeHrsClassification}
+              onSearchInput={handleSearchInput}
+            />
             <TableContainer style={{ maxWidth: "100%", overflowX: "auto" }}>
               <Table>
                 <PanelTableHeader tableData={tableData} />
-                <PanelTableBody filledRows={timesheetData?.data?.tasks} />
+                <PanelTableBody filledRows={filteredRows} />
               </Table>
             </TableContainer>
           </Paper>

@@ -90,7 +90,7 @@ const styles = {
   },
 };
 
-const ModalForm = ({ open, handleClose, handleSubmit }) => {
+const ModalForm = ({ open, handleClose, handleSubmit, type, data }) => {
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState("");
   const [monthYear, setMonthYear] = useState("");
@@ -176,25 +176,41 @@ const ModalForm = ({ open, handleClose, handleSubmit }) => {
           <Box>
             <InputLabel sx={styles.label}>Company</InputLabel>
             <Select
-              value={company}
+              value={type === "reupload" ? data?.companyId : company}
               onChange={(e) => setCompany(e.target.value)}
-              sx={{ ...styles.inputBase, width: "300px", border: "none" }}
+              sx={{
+                ...styles.inputBase,
+                width: "300px",
+                border: "none",
+              }}
+              disabled={type === "reupload"}
             >
-              <MenuItem value="Apple Inc.">Apple Inc.</MenuItem>
+              {type === "upload" && (
+                <MenuItem value="Apple Inc.">Apple Inc.</MenuItem>
+              )}
+              {type === "reupload" && (
+                <MenuItem value={data?.companyId}>{data?.companyId}</MenuItem>
+              )}
             </Select>
           </Box>
+
           <Box>
             <InputLabel sx={styles.label}>Month/Year</InputLabel>
             <Select
-              value={monthYear}
+              value={type === "reupload" ? data?.month : monthYear}
               onChange={handleMonthYearChange}
               sx={{ ...styles.inputBase, width: "300px", border: "none" }}
+              disabled={type === "reupload"}
             >
-              {monthYearOptions.map((option, index) => (
-                <MenuItem key={index} value={option}>
-                  {option}
-                </MenuItem>
-              ))}
+              {type === "upload" &&
+                monthYearOptions.map((option, index) => (
+                  <MenuItem key={index} value={option}>
+                    {option}
+                  </MenuItem>
+                ))}
+              {type === "reupload" && (
+                <MenuItem value={data?.month}>{data?.month?.substring(0,3) + " " + data?.year}</MenuItem>
+              )}
             </Select>
           </Box>
         </Box>

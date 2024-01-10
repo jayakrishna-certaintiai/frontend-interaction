@@ -172,6 +172,7 @@ function Timesheets() {
           open={modalOpen}
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
+          type={"upload"}
         />
         <TableContainer sx={{scrollbarWidth: "none", 
             msOverflowStyle: "none", 
