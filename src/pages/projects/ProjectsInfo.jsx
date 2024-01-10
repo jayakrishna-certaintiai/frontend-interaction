@@ -41,7 +41,8 @@ function ProjectsInfo() {
   const [data, setData] = useState(null);
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
-
+  const [details, setDetails] = useState(null);
+  
   const { notifData } = useContext(NotificationContext);
 
   const handleSelectedTab = (tab) => {
@@ -64,8 +65,13 @@ function ProjectsInfo() {
         const response2 = await axios.get(
           `${BaseURL}/api/v1/projects/001/1/PR00000234/get-timesheets-by-project`
         );
-        // console.log(response2.data.data)
         setTimesheetData(response2.data.data);
+
+        const response3 = await axios.get(
+          `${BaseURL}/api/v1/projects/001/1/PR00000234/project-details`
+        );
+        // console.log(response3.data.data)
+        setDetails(response3.data.data);
       } catch (error) {
         console.error(error);
       }
@@ -98,15 +104,19 @@ function ProjectsInfo() {
             mb: 3,
             overflowY: "auto",
             overflowX: "hidden",
-            scrollbarWidth: "none", 
-            msOverflowStyle: "none", 
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
             "&::-webkit-scrollbar": {
               display: "none",
             },
           }}
         >
           <SearchboxHeader type={"All Projects"} />
-          <SearchboxBody data={projectsData} fieldMapping={fieldMapping} onItemSelected={handleSelectedItem}/>
+          <SearchboxBody
+            data={projectsData}
+            fieldMapping={fieldMapping}
+            onItemSelected={handleSelectedItem}
+          />
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
           <Paper
@@ -127,9 +137,11 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
               />
               {/* {selectedTab === "Financial" && <Financial />} */}
-              {selectedTab === "Details" && <Details />}
-              {selectedTab === "Team" && <Team data={teamData}/>}
-              {selectedTab === "Timesheets" && <Timesheet data={timesheetData}/>}
+              {selectedTab === "Details" && <Details data={details}/>}
+              {selectedTab === "Team" && <Team data={teamData} />}
+              {selectedTab === "Timesheets" && (
+                <Timesheet data={timesheetData} />
+              )}
               {/* {selectedTab === "R&D History" && <RnDHistory />}
               {selectedTab === "Documents" && <Documents />} */}
             </Paper>
