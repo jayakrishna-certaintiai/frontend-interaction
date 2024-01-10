@@ -181,7 +181,7 @@ function Timesheets() {
             },}}>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <TimesheetTableBody data={currentData} />
+            <TimesheetTableBody data={currentData} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
           </Table>
         </TableContainer>
         <CustomPagination
