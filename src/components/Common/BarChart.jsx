@@ -38,6 +38,9 @@ function BarChart({ title, categories, data, dataType, labels }) {
       title: {
         text: null,
       },
+      labels:{
+        rotation: 0,
+      }
     },
     yAxis: {
       min: 0,
@@ -46,6 +49,7 @@ function BarChart({ title, categories, data, dataType, labels }) {
         align: "high",
       },
       labels: {
+        rotation: 0,
         formatter: function () {
           if (dataType === 'percentage') {
             return this.value + '%';
