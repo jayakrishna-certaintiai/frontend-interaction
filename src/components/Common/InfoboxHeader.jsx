@@ -112,18 +112,39 @@ function InfoboxHeader({ head, page }) {
               Summary
             </Button>
           )}
-          <Button
-            variant="contained"
-            sx={styles.buttonStyle}
-            onClick={() => setModalOpen(!modalOpen)}
-          >
-            <AddIcon /> New Contact
-          </Button>
-          <ContactModal open={modalOpen} handleClose={handleModalClose} onAddContact={addContact}/>
-          <Button variant="contained" sx={styles.buttonStyle} onClick={() => setNoteModal(!noteModal)}>
-            <AddIcon /> New Note
-          </Button>
-          <AddNoteModal open={noteModal} handleClose={handleNoteModalClose}/>
+          {(page === "projects" || page === "companies") && (
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              onClick={() => setModalOpen(!modalOpen)}
+            >
+              <AddIcon /> New Contact
+            </Button>
+          )}
+          <ContactModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            onAddContact={addContact}
+          />
+          {(page === "projects" || page === "companies") && (
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              onClick={() => setNoteModal(!noteModal)}
+            >
+              <AddIcon /> New Note
+            </Button>
+          )}
+          <AddNoteModal open={noteModal} handleClose={handleNoteModalClose} />
+          {page === "contacts" && (
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              // onClick={() => setNoteModal(!noteModal)}
+            >
+              <AddIcon /> New Activity
+            </Button>
+          )}
           <GoDownload style={styles.goDownloadIcon} />
         </Box>
       </Box>
