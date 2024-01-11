@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Table, TableContainer } from "@mui/material";
 import TableIntro from "../Common/TableIntro";
 import TableHeader from "../Common/TableHeader";
@@ -24,8 +24,10 @@ function ProjectsTableStack({ data }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
-  const totalPages = Math.ceil(data?.length / itemsPerPage);
+  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -36,7 +38,7 @@ function ProjectsTableStack({ data }) {
     setCurrentPage(1); // Reset to first page when items per page changes
   };
 
-  const currentData = data?.slice(
+  const currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -53,6 +55,29 @@ function ProjectsTableStack({ data }) {
     setModalOpen(false);
   };
 
+  const handleSearch = (input) => {
+    setSearch(input);
+    console.log(search)
+  };
+
+  useEffect(() => {
+    if (data) {
+      const filteredData = data.filter(
+        (task) =>
+          task.projectName
+            .toLowerCase()
+            .includes(search.toLowerCase()) ||
+          task.projectId.toLowerCase().includes(search.toLowerCase()) ||
+          task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task.description.toLowerCase().includes(search.toLowerCase()) ||
+          task.companyId.toString().includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }
+    
+  }, [data, search]);
   return (
     <>
       <TableIntro
@@ -60,10 +85,11 @@ function ProjectsTableStack({ data }) {
         btnName={"New Project"}
         page={"project"}
         data={data}
-        totalItems={data?.length || 0}
+        totalItems={filteredRows?.length || 0}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
+        onSearch={handleSearch}
       />
       <ProjectModal open={modalOpen} handleClose={handleModalClose} />
       <TableContainer sx={{scrollbarWidth: "none", 

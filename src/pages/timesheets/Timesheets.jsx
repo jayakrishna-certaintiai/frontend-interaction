@@ -54,7 +54,7 @@ function Timesheets() {
 
   const { notifData } = useContext(NotificationContext);
 
-  const totalPages = Math.ceil(data?.length / itemsPerPage);
+  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -157,6 +157,7 @@ function Timesheets() {
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
+      setCurrentPage(1);
     }
     
   }, [data, search]);
@@ -182,7 +183,7 @@ function Timesheets() {
           heading={"All Timesheets"}
           btnName={"Upload"}
           page={"timesheet"}
-          totalItems={data?.length || 0}
+          totalItems={filteredRows?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
