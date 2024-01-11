@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import BarChartTitle from "./BarChartTitle";
@@ -10,14 +10,33 @@ const headerStyle = {
 };
 
 function BarChart({ title, categories, data, dataType, labels }) {
-  
   const [labelObj, setLabelObj] = useState(null);
+  const [ascending, setAscending] = useState(true);
 
   useEffect(() => {
     // console.log("data:",data, "labels:",labels)
-    setLabelObj(createObjectFromArray(data,labels))
-  }, [data,labels])
-  
+    setLabelObj(createObjectFromArray(data, labels));
+  }, [data, labels]);
+
+  const categoryToDataMap = {};
+  categories?.forEach((category, index) => {
+    categoryToDataMap[category] = data[index];
+  });
+
+  const categoryDataPairs = Object.entries(categoryToDataMap).map(
+    ([category, value]) => ({
+      category,
+      value,
+    })
+  );
+
+  categoryDataPairs.sort((a, b) =>
+    ascending ? a.value - b.value : b.value - a.value
+  );
+
+  const sortedCategories = categoryDataPairs.map((pair) => pair.category);
+  const sortedData = categoryDataPairs.map((pair) => pair.value);
+
   const options = {
     chart: {
       type: "bar",
@@ -34,13 +53,13 @@ function BarChart({ title, categories, data, dataType, labels }) {
       text: "",
     },
     xAxis: {
-      categories: categories,
+      categories: sortedCategories,
       title: {
         text: null,
       },
-      labels:{
+      labels: {
         rotation: 0,
-      }
+      },
     },
     yAxis: {
       min: 0,
@@ -51,9 +70,9 @@ function BarChart({ title, categories, data, dataType, labels }) {
       labels: {
         rotation: 0,
         formatter: function () {
-          if (dataType === 'percentage') {
-            return this.value + '%';
-          }else if(dataType === 'datetime'){
+          if (dataType === "percentage") {
+            return this.value + "%";
+          } else if (dataType === "datetime") {
             // console.log(this.value);
             return labelObj?.[this.value];
           } else {
@@ -80,32 +99,36 @@ function BarChart({ title, categories, data, dataType, labels }) {
     series: [
       {
         name: title,
-        data: data,
+        data: sortedData,
         color: "#00A398",
       },
     ],
     tooltip: {
       formatter: function () {
-        if (dataType === 'percentage') {
-          return this.x + ': ' + this.y + '%';
-        } else if (dataType === 'datetime'){
-          return (this.x + ': ' +labelObj[this.y])
-        }else {
-          return this.x + ': ' + this.y;
+        if (dataType === "percentage") {
+          return this.x + ": " + this.y + "%";
+        } else if (dataType === "datetime") {
+          return this.x + ": " + labelObj[this.y];
+        } else {
+          return this.x + ": " + this.y;
         }
-      }
+      },
     },
   };
 
   const chartContainerStyle = {
-    width: '100%', // Set width as 100% to make it responsive
-    maxWidth: '600px' // Optional: You can set a max-width if needed
+    width: "100%", // Set width as 100% to make it responsive
+    maxWidth: "600px", // Optional: You can set a max-width if needed
   };
 
   return (
     <div style={chartContainerStyle}>
       <div style={headerStyle}>
-        <BarChartTitle title={title} />
+        <BarChartTitle
+          title={title}
+          onSortClick={() => setAscending(!ascending)}
+          ascending={ascending}
+        />
       </div>
       <HighchartsReact highcharts={Highcharts} options={options} />
     </div>

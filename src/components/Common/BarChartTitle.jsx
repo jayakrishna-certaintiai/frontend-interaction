@@ -13,14 +13,6 @@ const titleStyle = {
   fontWeight: 600,
 };
 
-const northIconStyle = {
-  color: "#9F9F9F",
-  fontSize: "15px",
-  "&:hover": {
-    color: "#FD5707",
-  },
-};
-
 const detailsTextStyle = {
   color: "#9F9F9F",
   fontSize: "10px",
@@ -48,12 +40,22 @@ const chevronRightIconStyle = {
   ml: "4px",
 };
 
-function BarChartTitle({ title }) {
+function BarChartTitle({ title, onSortClick, ascending }) {
+  const northIconStyle = {
+    fontSize: "15px",
+    transform: ascending ? "rotate(180deg)" : "rotate(0deg)",
+    "&:hover": {
+      transform: ascending ? "rotate(180deg)" : "rotate(0deg)",
+      color: "#FD5707",
+    },
+    color:"#9F9F9F",
+  };
+
   return (
     <>
       <Typography sx={titleStyle}>
         {title}
-        <NorthIcon sx={northIconStyle} />
+        <NorthIcon sx={northIconStyle} onClick={onSortClick}/>
       </Typography>
       <Typography sx={detailsTextStyle}>
         View More Details
