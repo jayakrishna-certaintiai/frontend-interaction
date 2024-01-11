@@ -135,7 +135,7 @@ function Contacts() {
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <ContactsTableBody data={currentData} />
+            <ContactsTableBody data={currentData} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
           </Table>
         </TableContainer>
         <CustomPagination

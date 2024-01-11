@@ -37,7 +37,11 @@ const styles = {
   spanStyle: { fontWeight: 500 },
 };
 
-function PanelHeader({data}) {
+function PanelHeader({ data, onSearchInput }) {
+  const handleSearchInputChange = (event) => {
+    onSearchInput(event.target.value);
+  };
+
   return (
     <>
       <Box
@@ -48,14 +52,18 @@ function PanelHeader({data}) {
         }}
       >
         <Typography sx={styles.typography}>
-          Non R&D Hours : <span style={styles.spanStyle}>{data?.[1]?.totalTaskEffort}</span>
+          Non R&D Hours :{" "}
+          <span style={styles.spanStyle}>{data?.[1]?.totalTaskEffort}</span>
         </Typography>
         <Typography sx={styles.typography}>
-          R&D Hours : <span style={styles.spanStyle}>{data?.[0]?.totalTaskEffort}</span>
+          R&D Hours :{" "}
+          <span style={styles.spanStyle}>{data?.[0]?.totalTaskEffort}</span>
         </Typography>
         <Typography sx={styles.typography}>
           Uncertain Hours :{" "}
-          <span style={{ ...styles.spanStyle, color: "#FD5707" }}>{data?.[2]?.totalTaskEffort}</span>
+          <span style={{ ...styles.spanStyle, color: "#FD5707" }}>
+            {data?.[2]?.totalTaskEffort}
+          </span>
         </Typography>
         <Typography sx={styles.typography}>
           Reconciled Hours :{" "}
@@ -65,6 +73,8 @@ function PanelHeader({data}) {
           <InputBase
             type="text"
             placeholder="Search..."
+            // value={searchInput}
+            onChange={handleSearchInputChange}
             startAdornment={
               <InputAdornment position="start">
                 <SearchIcon sx={styles.searchIcon} />

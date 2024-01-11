@@ -73,7 +73,7 @@ function ProjectsTableStack({ data }) {
             },}}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
-          <ProjectsTableBody data={currentData} />
+          <ProjectsTableBody data={currentData} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
         </Table>
       </TableContainer>
       <CustomPagination

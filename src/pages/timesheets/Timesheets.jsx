@@ -18,7 +18,6 @@ const tableData = {
     "Month",
     // "Project",
     "Company",
-    "Project Manager",
     "Uploaded On",
     "Uploaded By",
     "Non R&D Hours",
@@ -172,6 +171,7 @@ function Timesheets() {
           open={modalOpen}
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
+          type={"upload"}
         />
         <TableContainer sx={{scrollbarWidth: "none", 
             msOverflowStyle: "none", 
@@ -180,7 +180,7 @@ function Timesheets() {
             },}}>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <TimesheetTableBody data={currentData} />
+            <TimesheetTableBody data={currentData} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
           </Table>
         </TableContainer>
         <CustomPagination
