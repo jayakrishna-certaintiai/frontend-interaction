@@ -11,6 +11,7 @@ import Contacts from "./pages/contacts/Contacts";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import { NotificationProvider } from "./context/NotificationContext";
 import ContactDetails from "./pages/contacts/ContactDetails";
+import ComingSoon from "./pages/filler/ComingSoon";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -19,7 +20,7 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />}></Route>
         <Route path="/" element={<Home />}></Route>
-        {/* <Route path="/companies" element={<Companies />}></Route> */}
+        <Route path="/companies" element={<ComingSoon />}></Route>
         <Route path="/companies/info" element={<CompanyInfo />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/info" element={<ProjectsInfo />} />
@@ -27,6 +28,14 @@ function App() {
         <Route path="/timesheets/details" element={<TimesheetDetails />} />
         <Route path="/contacts" element={<Contacts />} />
         <Route path="/contacts/info" element={<ContactDetails />} />
+        <Route path="/portfolios" element={<ComingSoon />} />
+        <Route path="/workflows" element={<ComingSoon />} />
+        <Route path="/activity" element={<ComingSoon />} />
+        <Route path="/reports" element={<ComingSoon />} />
+        <Route path="/reconciliations" element={<ComingSoon />} />
+        <Route path="/news" element={<ComingSoon />} />
+        <Route path="/documents" element={<ComingSoon />} />
+        <Route path="/users" element={<ComingSoon />} />
       </Routes>
     </NotificationProvider>
   );
