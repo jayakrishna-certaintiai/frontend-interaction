@@ -42,6 +42,8 @@ function ProjectsInfo() {
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   const [details, setDetails] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
   
   const { notifData } = useContext(NotificationContext);
 
@@ -85,6 +87,28 @@ function ProjectsInfo() {
     setData(selectedItemData);
   };
 
+  const handleSearch = (input) => {
+    setSearch(input);
+    console.log(search)
+  };
+
+  useEffect(() => {
+    if (projectsData) {
+      const filteredData = projectsData.filter(
+        (task) =>
+          task.projectId
+            .toLowerCase()
+            .includes(search.toLowerCase()) ||
+          task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task.projectName.toLowerCase().includes(search.toLowerCase()) ||
+          task.companyId.toString().includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+    
+  }, [projectsData, search]);
+
   return (
     <>
       <Header />
@@ -108,12 +132,12 @@ function ProjectsInfo() {
             msOverflowStyle: "none",
             "&::-webkit-scrollbar": {
               display: "none",
-            },
+            }, 
           }}
         >
-          <SearchboxHeader type={"All Projects"} />
+          <SearchboxHeader type={"All Projects"} onSearch={handleSearch}/>
           <SearchboxBody
-            data={projectsData}
+            data={filteredRows}
             fieldMapping={fieldMapping}
             onItemSelected={handleSelectedItem}
           />
