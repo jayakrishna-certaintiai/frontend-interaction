@@ -2,6 +2,7 @@ import React from "react";
 import { Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import NorthIcon from "@mui/icons-material/North";
+import { Link } from "react-router-dom";
 
 const titleStyle = {
   color: "#404040",
@@ -57,10 +58,12 @@ function BarChartTitle({ title, onSortClick, ascending }) {
         {title}
         <NorthIcon sx={northIconStyle} onClick={onSortClick}/>
       </Typography>
+      <Link to="/reports">
       <Typography sx={detailsTextStyle}>
         View More Details
         <ChevronRightIcon sx={chevronRightIconStyle} />
       </Typography>
+      </Link>
     </>
   );
 }

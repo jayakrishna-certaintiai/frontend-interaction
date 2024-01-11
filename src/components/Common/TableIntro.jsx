@@ -18,6 +18,7 @@ import {
   ListItemText,
   InputAdornment,
 } from "@mui/material";
+import FilterPanel from "./FilterPanel";
 
 const styleConstants = {
   pinStyle: {
@@ -84,13 +85,22 @@ function TableIntro({
   totalItems,
   currentPage,
   itemsPerPage,
-  onSearch
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+  const handleFilterClick = () => {
+    setFilterPanelOpen(!filterPanelOpen); 
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false); 
+  };
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -103,10 +113,6 @@ function TableIntro({
     setSelectedItem(selectedItem);
     console.log("Selected Item:", selectedItem);
     handleClose();
-  };
-
-  const handleSearchInputChange = (event) => {
-    onSearch(event.target.value);
   };
 
   return (
@@ -173,7 +179,6 @@ function TableIntro({
           <InputBase
             type="text"
             placeholder="Search..."
-            onChange={handleSearchInputChange}
             startAdornment={
               <InputAdornment position="start">
                 <SearchIcon sx={styleConstants.searchIconStyle} />
@@ -186,9 +191,11 @@ function TableIntro({
               ...styleConstants.filterDownloadStyle,
               marginRight: "16px",
             }}
+            onClick={handleFilterClick}
           />
           <GoDownload style={styleConstants.filterDownloadStyle} />
         </Box>
+        {filterPanelOpen && <FilterPanel handleClose={handleFilterClose} open={filterPanelOpen}/>}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
         {startItem} - {endItem} of {totalItems} items &bull; Updated 3 minutes
