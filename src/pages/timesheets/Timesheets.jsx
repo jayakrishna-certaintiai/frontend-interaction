@@ -49,6 +49,8 @@ function Timesheets() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [data, setData] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
   const { notifData } = useContext(NotificationContext);
 
@@ -63,7 +65,7 @@ function Timesheets() {
     setCurrentPage(1);
   };
 
-  const currentData = data?.slice(
+  const currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -126,7 +128,7 @@ function Timesheets() {
         const response = await axios.get(
           `${BaseURL}/api/v1/timesheets/001/1/timesheet-logs`
         );
-        console.log(response.data.data);
+        // console.log(response.data.data);
         setData(response.data.data);
       } catch (error) {
         console.error(error);
@@ -136,11 +138,29 @@ function Timesheets() {
     fetchData();
   }, []);
 
+  const handleSearch = (input) => {
+    setSearch(input);
+    console.log(timesheetData)
+    // console.log(search)
+  };
+
   useEffect(() => {
-    if (timesheetData) {
-      console.log("Updated timesheetData:", timesheetData);
+    if (data) {
+      const filteredData = data.filter(
+        (task) =>
+          task.timesheetId
+            .toLowerCase()
+            .includes(search.toLowerCase()) ||
+          task.uploadedBy.toLowerCase().includes(search.toLowerCase()) ||
+          // task.taskClassification.toLowerCase().includes(searchInput.toLowerCase()) ||
+          task.companyId.toString().includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
     }
-  }, [timesheetData]);
+    
+  }, [data, search]);
+  // console.log("currentData:", filteredRows)
   
   return (
     <>
@@ -166,6 +186,7 @@ function Timesheets() {
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
+          onSearch={handleSearch}
         />
         <ModalForm
           open={modalOpen}

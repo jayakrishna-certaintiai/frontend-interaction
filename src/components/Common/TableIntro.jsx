@@ -84,6 +84,7 @@ function TableIntro({
   totalItems,
   currentPage,
   itemsPerPage,
+  onSearch
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -102,6 +103,10 @@ function TableIntro({
     setSelectedItem(selectedItem);
     console.log("Selected Item:", selectedItem);
     handleClose();
+  };
+
+  const handleSearchInputChange = (event) => {
+    onSearch(event.target.value);
   };
 
   return (
@@ -168,6 +173,7 @@ function TableIntro({
           <InputBase
             type="text"
             placeholder="Search..."
+            onChange={handleSearchInputChange}
             startAdornment={
               <InputAdornment position="start">
                 <SearchIcon sx={styleConstants.searchIconStyle} />
