@@ -112,7 +112,7 @@ function InfoboxHeader({ head, page }) {
               Summary
             </Button>
           )}
-          {(page === "projects" || page === "companies") && (
+          {( page === "companies") && (
             <Button
               variant="contained"
               sx={styles.buttonStyle}

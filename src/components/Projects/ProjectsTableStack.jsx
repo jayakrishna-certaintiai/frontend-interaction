@@ -11,12 +11,12 @@ const tableData = {
     "Project Name",
     "Project ID",
     "Company",
-    "Accounting",
+    "Portfolio",
+    "Accounting Year",
     "Description",
     "Project Manager",
     "Total Expense",
     "R&D Expense",
-    "R&D Expense Override",
   ],
 };
 

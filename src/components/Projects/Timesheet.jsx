@@ -15,7 +15,6 @@ const tableData = {
     "R&D Expense",
     "Uncertain Hours",
     "Reconciled Hours",
-    "",
   ],
   rows: [
     {
