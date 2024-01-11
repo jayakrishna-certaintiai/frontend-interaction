@@ -76,7 +76,11 @@ const styles = {
   },
 };
 
-function SearchboxHeader({type}) {
+function SearchboxHeader({type, onSearch}) {
+  const handleSearchInputChange = (event) => {
+    onSearch(event.target.value);
+  };
+
   return (
     <>
       <Box sx={styles.headerBox}>
@@ -98,6 +102,7 @@ function SearchboxHeader({type}) {
         <InputBase
           type="text"
           placeholder="Search..."
+          onChange={handleSearchInputChange}
           startAdornment={
             <InputAdornment position="start">
               <SearchIcon sx={styles.searchIcon} />

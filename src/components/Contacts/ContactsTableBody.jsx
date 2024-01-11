@@ -18,13 +18,13 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function ContactsTableBody({data }) {
+function ContactsTableBody({data,  currentPage, itemsPerPage }) {
   return (
     <>
         <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
+            <TableCell sx={cellStyle}>{(currentPage - 1) * itemsPerPage + rowIndex + 1|| ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/contacts/info">{(row?.firstName && row?.lastName) ? row.firstName + " " + row.lastName : ""}</Link>
             </TableCell>

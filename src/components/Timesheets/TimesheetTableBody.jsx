@@ -7,7 +7,7 @@ const cellStyle = {
   borderRight: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  py:1
+  py: 1,
 };
 
 const cellLinkStyle = {
@@ -17,22 +17,23 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function TimesheetTableBody({ data }) {
+function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
   return (
     <>
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
+            </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/timesheets/details">{row?.timesheetId || ""}</Link>
-            </TableCell> 
-            <TableCell sx={cellStyle}>{(row?.month && row?.year) ? row?.month + " " + row?.year : ""}</TableCell>
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.month && row?.year ? row?.month + " " + row?.year : ""}
+            </TableCell>
             {/* <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell> */}
             <TableCell sx={cellLinkStyle}>{row.companyId || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>
-              {row?.uploadedBy || ""}
-            </TableCell>
             <TableCell sx={cellStyle}>{row?.uploadedOn || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.uploadedBy || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.nonRnD || ""}</TableCell>

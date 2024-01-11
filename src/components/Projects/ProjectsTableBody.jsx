@@ -17,13 +17,13 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function ProjectsTableBody({ data }) {
+function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
   return (
     <>
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
+            <TableCell sx={cellStyle}>{(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/projects/info">{row.projectName || ""}</Link>
             </TableCell>

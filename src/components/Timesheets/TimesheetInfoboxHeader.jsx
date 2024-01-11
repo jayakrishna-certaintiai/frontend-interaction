@@ -1,8 +1,10 @@
-import React,{useState} from "react";
+import React, { useState } from "react";
 import { GoDownload, GoUpload } from "react-icons/go";
 import { Typography, Box, Button } from "@mui/material";
 // import ConstructionIcon from "@mui/icons-material/Construction";
 import ModalForm from "./ModalForm";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const styles = {
   flexBox: {
@@ -63,15 +65,41 @@ const styles = {
   },
 };
 
-function TimesheetInfoboxHeader({ head }) {
+function TimesheetInfoboxHeader({ head, data }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   const openModal = () => {
     setIsModalOpen(true);
   };
 
   const handleModalClose = () => {
     setIsModalOpen(false);
+  };
+
+  const handleFormSubmit = async (formData) => {
+    const apiUrl = `${BaseURL}/api/v1/timesheets/001/1/${head}/timesheet-reupload`;
+    const data = {
+      companyId: 1,
+      timesheet: formData.file,
+    };
+
+    try {
+      
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      console.log(response)
+
+      handleModalClose();
+    } catch (error) {
+      console.error("Error uploading timesheet:", error);
+
+      // Revert optimistic update in case of an error
+      // setTsData((prevData) =>
+      //   prevData.filter((item) => item.id !== optimisticData.id)
+      // );
+    }
   };
 
   return (
@@ -97,10 +125,20 @@ function TimesheetInfoboxHeader({ head }) {
           >
             <ConstructionIcon /> Open Reconciliation
           </Button> */}
-          <Button variant="contained" sx={styles.buttonStyle} onClick={openModal}>
+          <Button
+            variant="contained"
+            sx={styles.buttonStyle}
+            onClick={openModal}
+          >
             <GoUpload style={{ fontSize: "20px" }} /> Reupload
           </Button>
-          <ModalForm open={isModalOpen} handleClose={handleModalClose}/>
+          <ModalForm
+            open={isModalOpen}
+            handleClose={handleModalClose}
+            type={"reupload"}
+            data={data}
+            handleSubmit={handleFormSubmit}
+          />
           <GoDownload style={styles.goDownloadIcon} />
         </Box>
       </Box>
