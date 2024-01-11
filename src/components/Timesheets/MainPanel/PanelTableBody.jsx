@@ -22,7 +22,7 @@ function PanelTableBody({ filledRows }) {
     <>
       <TableBody>
         {rows?.map((row, rowIndex) => (
-          <TableRow key={rowIndex} sx={{backgroundColor: rowIndex===2 ? "rgba(253, 87, 7, 0.1)" : "white"}}>
+          <TableRow key={rowIndex} sx={{backgroundColor: row?.taskClassification==="Uncertain" ? "rgba(253, 87, 7, 0.1)" : "white"}}>
             <TableCell sx={cellStyle}>{row?.taskDate || ""}</TableCell>
             <TableCell sx={ cellStyle }>{row?.taskId || ""}</TableCell>
             <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.taskDescription || ""}</TableCell>

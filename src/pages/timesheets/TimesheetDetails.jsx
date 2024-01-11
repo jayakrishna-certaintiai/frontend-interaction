@@ -78,7 +78,9 @@ function TimesheetDetails() {
   const [data, setData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [filteredData, setFilteredData] = useState([]);
 
   const { notifData } = useContext(NotificationContext);
 
@@ -114,6 +116,10 @@ function TimesheetDetails() {
     setSearchInput(input);
   };
 
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
+
   useEffect(() => {
     if (timesheetData && timesheetData.data && timesheetData.data.tasks) {
       const filteredData = timesheetData.data.tasks.filter(
@@ -121,13 +127,26 @@ function TimesheetDetails() {
           task.taskDescription
             .toLowerCase()
             .includes(searchInput.toLowerCase()) ||
-          task.employee.toLowerCase().includes(searchInput.toLowerCase())
+          task.employee.toLowerCase().includes(searchInput.toLowerCase()) ||
+          task.taskClassification.toLowerCase().includes(searchInput.toLowerCase()) ||
+          task.taskId.toString().includes(searchInput)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
     }
-  }, [timesheetData, searchInput]);
-console.log(data)
+    if (Tsdata) {
+      const filteredData = Tsdata.filter(
+        (task) =>
+          task.timesheetId
+            .toLowerCase()
+            .includes(search.toLowerCase()) ||
+          task.companyId.toString().includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredData(filteredData);
+    }
+    
+  }, [timesheetData, searchInput, Tsdata, search]);
   return (
     <>
       <Header />
@@ -147,9 +166,9 @@ console.log(data)
             mb: 3,
           }}
         >
-          <SearchboxHeader type={"All Timesheets"} />
+          <SearchboxHeader type={"All Timesheets"} onSearch={handleSearch}/>
           <SearchboxBody
-            data={Tsdata}
+            data={filteredData}
             fieldMapping={fieldMapping}
             onItemSelected={handleSelectedItem}
           />
