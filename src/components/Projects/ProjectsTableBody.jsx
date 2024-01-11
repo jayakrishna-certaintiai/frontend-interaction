@@ -7,7 +7,7 @@ const cellStyle = {
   borderRight: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  py:1
+  py: 1,
 };
 
 const cellLinkStyle = {
@@ -29,18 +29,18 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
             {/* company */}
-            <TableCell sx={cellStyle}>{row.companyId || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row.companyId || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>Rogers</TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row.projectName || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.description || ""}</TableCell>
+
             <TableCell sx={cellLinkStyle}>
-              {row.projectManager || ""}
+              <Link to="/contacts/info">{row.projectManager || ""}</Link>
             </TableCell>
+
             <TableCell sx={cellStyle}>{row.budget || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.budget || ""}</TableCell>
-            <TableCell sx={cellStyle}>
-              {row.budget || ""}
-            </TableCell>
           </TableRow>
         ))}
       </TableBody>

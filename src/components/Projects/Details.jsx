@@ -50,7 +50,7 @@ const styles = {
   },
 };
 
-function Details() {
+function Details({ data }) {
   const [visibility, setVisibility] = useState({
     contact: false,
     additionalDetails: false,
@@ -63,6 +63,7 @@ function Details() {
       [key]: !prevState[key],
     }));
   };
+  console.log(data);
   return (
     <>
       <Box sx={styles.mainBox}>
@@ -74,43 +75,88 @@ function Details() {
         <Box sx={styles.flexBoxItem}>
           <Box>
             <InputLabel sx={styles.label}>Project Name</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.projectName || ""}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Project ID</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.projectId || ""}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Status</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.status || ""}
+              disabled
+            />
           </Box>
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
           <Box>
             <InputLabel sx={styles.label}>Company</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.companyId || ""}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Portfolio</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.projectId || ""}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Project Manager</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.projectManager || ""}
+              disabled
+            />
           </Box>
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
           <Box>
             <InputLabel sx={styles.label}>Project Type</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.description || ""}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Industry</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.projectName || ""}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Accounting Year</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={data?.startDate || ""}
+              disabled
+            />
           </Box>
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -118,7 +164,12 @@ function Details() {
             <InputLabel sx={styles.label}>
               Employee Blended Rate Per Hour
             </InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={10 || ""}
+              disabled
+            />
           </Box>
         </Box>
       </Box>
@@ -135,36 +186,66 @@ function Details() {
               transform: visibility.contact ? "rotate(180deg)" : "rotate(0deg)",
             }}
           />
-          Contact
+          Project Timeline
         </Typography>
         {visibility.contact && (
           <>
             <Box sx={styles.flexBoxItem}>
               <Box>
                 <InputLabel sx={styles.label}>Kickoff</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
+                <InputBase
+                  type="text"
+                  sx={styles.inputBase}
+                  value={10 || ""}
+                  disabled
+                />
               </Box>
               <Box>
                 <InputLabel sx={styles.label}>Deadline</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
+                <InputBase
+                  type="text"
+                  sx={styles.inputBase}
+                  value={10 || ""}
+                  disabled
+                />
               </Box>
               <Box>
                 <InputLabel sx={styles.label}>Planned Duration</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
+                <InputBase
+                  type="text"
+                  sx={styles.inputBase}
+                  value={10 || ""}
+                  disabled
+                />
               </Box>
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <Box>
                 <InputLabel sx={styles.label}>Actual Start Date</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
+                <InputBase
+                  type="text"
+                  sx={styles.inputBase}
+                  value={data?.startDate || ""}
+                  disabled
+                />
               </Box>
               <Box>
                 <InputLabel sx={styles.label}>Actual End Date</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
+                <InputBase
+                  type="text"
+                  sx={styles.inputBase}
+                  value={data?.endDate || ""}
+                  disabled
+                />
               </Box>
               <Box>
                 <InputLabel sx={styles.label}>Actual Duration</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
+                <InputBase
+                  type="text"
+                  sx={styles.inputBase}
+                  value={0 || ""}
+                  disabled
+                />
               </Box>
             </Box>
           </>
@@ -172,6 +253,7 @@ function Details() {
       </Box>
 
       {/* Additional Details */}
+
       <Box sx={{ ...styles.flexBox }}>
         <Typography
           sx={styles.textStyle}
@@ -199,6 +281,8 @@ function Details() {
                   borderRadius: "20px",
                 },
               }}
+              value={data?.description || ""}
+              disabled
             />
             <InputLabel sx={styles.label}>Nature of Project</InputLabel>
             <TextField
@@ -210,6 +294,8 @@ function Details() {
                   borderRadius: "20px",
                 },
               }}
+              value={data?.status || ""}
+              disabled
             />
             <InputLabel sx={styles.label}>Technologies to be used</InputLabel>
             <TextField
@@ -221,6 +307,8 @@ function Details() {
                   borderRadius: "20px",
                 },
               }}
+              value={data?.notes || ""}
+              disabled
             />
             <InputLabel sx={styles.label}>Accomplishment Criteria</InputLabel>
             <TextField
@@ -232,6 +320,8 @@ function Details() {
                   borderRadius: "20px",
                 },
               }}
+              value={"N/A" || ""}
+              disabled
             />
           </Box>
         )}

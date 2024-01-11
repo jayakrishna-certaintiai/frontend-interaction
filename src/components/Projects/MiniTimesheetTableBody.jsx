@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { TableBody, TableRow, TableCell } from "@mui/material";
-import { GoUpload } from "react-icons/go";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -10,6 +9,7 @@ const cellStyle = {
   py: 0.5,
   fontSize: "12px",
   color: "#404040",
+  height: "30px",
 };
 
 const cellLinkStyle = {
@@ -80,14 +80,6 @@ function MiniTimesheetTableBody({ filledRows }) {
               {row?.timesheetReconciledHours !== undefined
                 ? row.timesheetReconciledHours
                 : ""}
-            </TableCell>
-
-            <TableCell sx={cellStyle}>
-              <GoUpload
-                sx={{
-                  color: "#9F9F9F",
-                }}
-              />
             </TableCell>
           </TableRow>
         ))}
