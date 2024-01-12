@@ -6,7 +6,7 @@ import { HiFilter } from "react-icons/hi";
 import SearchIcon from "@mui/icons-material/Search";
 import { GoDownload } from "react-icons/go";
 import { GoUpload } from "react-icons/go";
-
+import FilterPanel from "./FilterPanel";
 import {
   Box,
   Button,
@@ -18,7 +18,6 @@ import {
   ListItemText,
   InputAdornment,
 } from "@mui/material";
-import FilterPanel from "./FilterPanel";
 
 const styleConstants = {
   pinStyle: {
@@ -85,6 +84,7 @@ function TableIntro({
   totalItems,
   currentPage,
   itemsPerPage,
+  onSearch
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -113,6 +113,10 @@ function TableIntro({
     setSelectedItem(selectedItem);
     console.log("Selected Item:", selectedItem);
     handleClose();
+  };
+
+  const handleSearchInputChange = (event) => {
+    onSearch(event.target.value);
   };
 
   return (
@@ -179,6 +183,7 @@ function TableIntro({
           <InputBase
             type="text"
             placeholder="Search..."
+            onChange={handleSearchInputChange}
             startAdornment={
               <InputAdornment position="start">
                 <SearchIcon sx={styleConstants.searchIconStyle} />
