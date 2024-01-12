@@ -1,28 +1,106 @@
 import React, { useState } from "react";
 import {
   Drawer,
-  Select,
-  MenuItem,
-  Slider,
-  Button,
-  FormControl,
   InputLabel,
   Typography,
   Box,
-  OutlinedInput,
 } from "@mui/material";
+import CompanySelector from "../FilterComponents/CompanySelector";
+import PortfolioSelector from "../FilterComponents/PortfolioSelector";
+import AccYearSelector from "../FilterComponents/AccYearSelector";
+import SliderInput from "../FilterComponents/SliderInput";
+import ActionButton from "../FilterComponents/ActionButton";
 
-const drawerStyle = {
-  borderRadius: "20px",
+const styles = {
+  drawerPaper: {
+    "& .MuiDrawer-paper": {
+      borderRadius: "20px 0px 0px 20px",
+    },
+  },
+  label: {
+    ml: 1,
+    fontWeight: 500,
+    color: "#404040",
+    fontSize: "13px",
+  },
+  formControl: {
+    m: 1,
+    minWidth: 120,
+    borderRadius: "20px",
+  },
+  select: {
+    borderRadius: "20px",
+    height: "30px",
+    width: "240px",
+    // marginLeft: "7px",
+  },
+  slider: {
+    color: "#b9e4c9",
+    "& .MuiSlider-thumb": {
+      height: "14px",
+      width: "14px",
+      backgroundColor: "#FFFFFF",
+      border: "2px solid #00A398",
+      "&:focus, &:hover, &.Mui-active": {
+        boxShadow: "inherit",
+      },
+    },
+    "& .MuiSlider-track": {
+      height: "16px",
+      borderRadius: "4px",
+      backgroundColor: "#00A398",
+    },
+    "& .MuiSlider-rail": {
+      height: "16px",
+      borderRadius: "10px",
+      opacity: 0.5,
+      backgroundColor: "#E4E4E4",
+    },
+  },
+  valueBox: {
+    borderRadius: "20px",
+    border: "1px solid #E4E4E4",
+    width: "84px",
+    height: "30px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    color: "#404040",
+  },
+  button: {
+    width: "60px",
+    height: "30px",
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    fontWeight: "500",
+    fontSize: "13px",
+    color: "white",
+    marginRight: "8px",
+  },
+  title: {
+    p: 1,
+    borderBottom: "1px solid #E4E4E4",
+    mb: 2,
+    fontSize: "13px",
+    fontWeight: "500",
+  },
+  valueBoxStyle: { display: "flex", mx: 1, justifyContent: "space-between", mb:2 },
 };
 
 function FilterPanel({ handleClose, open }) {
   const [company, setCompany] = useState("");
   const [portfolio, setPortfolio] = useState("");
   const [accYear, setAccYear] = useState("");
-  const [month, setMonth] = useState("");
-  const [nonRnDHours, setNonRnDHours] = useState([0, 1000]);
-  // ... other state initializations
+  const [rndValue, setRndValue] = useState([20, 37]);
+  const [totalExpense, setTotalExpense] = useState([10, 87]);
+
+  const handleChange = (event, newValue) => {
+    setRndValue(newValue);
+  };
+
+  const handleTotalExpenseChange = (event, newValue) => {
+    setTotalExpense(newValue);
+  };
 
   const handleCompanyChange = (event) => {
     setCompany(event.target.value);
@@ -36,105 +114,87 @@ function FilterPanel({ handleClose, open }) {
     setAccYear(event.target.value);
   };
 
-  // ... other handlers
-
   return (
-    <Drawer anchor="right" open={open} onClose={handleClose} sx={drawerStyle}>
-      <Typography sx={{ p: 1, borderBottom: "1px solid gray", mb: 2 }}>
-        Project Filters
-      </Typography>
+    <Drawer
+      anchor="right"
+      open={open}
+      onClose={handleClose}
+      sx={styles.drawerPaper}
+    >
+      <Typography sx={styles.title}>Project Filters</Typography>
       <Box
         sx={{
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "space-between",
+          height: "100%",
         }}
       >
-        <InputLabel sx={{ ml: 1 }}>Company</InputLabel>
-        <FormControl
-          variant="outlined"
-          sx={{ m: 1, minWidth: 120, borderRadius: "20px" }}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+          }}
         >
-          <Select
-            id="company-select-outlined"
-            value={company}
-            onChange={handleCompanyChange}
-            displayEmpty
-            renderValue={
-              company !== ""
-                ? undefined
-                : () => <span style={{ color: "grey" }}>Select Company</span>
-            }
-            sx={{ borderRadius: "20px", paddingY: "4px" }}
-            MenuProps={{
-              style: {
-                marginLeft: "7px",
-              },
-            }}
-          >
-            <MenuItem value={"Company1"}>Company 1</MenuItem>
-            <MenuItem value={"Company2"}>Company 2</MenuItem>
-            <MenuItem value={"Company3"}>Company 3</MenuItem>
-          </Select>
-        </FormControl>
+          <CompanySelector
+            company={company}
+            handleCompanyChange={handleCompanyChange}
+          />
+          <PortfolioSelector
+            portfolio={portfolio}
+            handlePortfolioChange={handlePortfolioChange}
+          />
+          <AccYearSelector
+            accYear={accYear}
+            handleAccYearChange={handleAccYearChange}
+          />
 
-        <InputLabel sx={{ ml: 1 }}>Portfolio</InputLabel>
-        <FormControl
-          variant="outlined"
-          sx={{ m: 1, minWidth: 120, borderRadius: "20px" }}
-        >
-          <Select
-            id="portfolio-select-outlined"
-            value={portfolio}
-            onChange={handlePortfolioChange}
-            displayEmpty
-            renderValue={
-              portfolio !== ""
-                ? undefined
-                : () => <span style={{ color: "grey" }}>Select Portfolio</span>
-            }
-            sx={{ borderRadius: "20px", paddingY: "4px" }}
-            MenuProps={{
-              style: {
-                marginLeft: "7px",
-              },
-            }}
-          >
-            <MenuItem value={"Rogers"}>Rogers</MenuItem>
-          </Select>
-        </FormControl>
+          <InputLabel sx={{ ...styles.label, mb: -1 }}>
+            Total Expense
+          </InputLabel>
+          <SliderInput
+            min={0}
+            max={213}
+            value={totalExpense}
+            onChange={handleTotalExpenseChange}
+          />
+          <Box sx={{ display: "flex", mx: 1, justifyContent: "space-between" }}>
+            <Box sx={styles.valueBox}>{totalExpense[0]}</Box>
+            <Box sx={styles.valueBox}>{totalExpense[1]}</Box>
+          </Box>
 
-        <InputLabel sx={{ ml: 1 }}>Accounting Year</InputLabel>
-        <FormControl
-          variant="outlined"
-          sx={{ m: 1, minWidth: 120, borderRadius: "4px" }}
-        >
-          <Select
-            id="accYear-select-outlined"
-            value={accYear}
-            onChange={handleAccYearChange}
-            displayEmpty
-            renderValue={
-              accYear !== ""
-                ? undefined
-                : () => (
-                    <span style={{ color: "grey" }}>
-                      Select Accounting Year
-                    </span>
-                  )
-            }
-            sx={{ borderRadius: "20px", paddingY: "4px" }}
-            MenuProps={{
-              style: {
-                marginLeft: "7px",
-              },
+          <InputLabel sx={{ ...styles.label, mb: -1, mt: 0.5 }}>
+            R&D Expense
+          </InputLabel>
+          <SliderInput
+            min={11}
+            max={213}
+            value={rndValue}
+            onChange={handleChange}
+          />
+          <Box sx={styles.valueBoxStyle}>
+            <Box sx={styles.valueBox}>{rndValue[0]}</Box>
+            <Box sx={styles.valueBox}>{rndValue[1]}</Box>
+          </Box>
+        </Box>
+
+        <Box sx={styles.valueBoxStyle}>
+          <Box sx={{ flex: 1 }}>
+            <ActionButton label="Clear" color="#FD5707" />
+          </Box>
+          <Box
+            sx={{
+              flex: 2,
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: "10px",
             }}
           >
-            <MenuItem value={"2022"}>2022</MenuItem>
-            <MenuItem value={"2022"}>2023</MenuItem>
-            <MenuItem value={"2022"}>2024</MenuItem>
-          </Select>
-        </FormControl>
+            <ActionButton label="Cancel" color="#9F9F9F" />
+            <ActionButton label="Apply" color="#00A398" />
+          </Box>
+        </Box>
       </Box>
     </Drawer>
   );
