@@ -2,6 +2,7 @@ import React from "react";
 import { Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import NorthIcon from "@mui/icons-material/North";
+import { Link } from "react-router-dom";
 
 const titleStyle = {
   color: "#404040",
@@ -11,14 +12,6 @@ const titleStyle = {
   alignItems: "center",
   display: "inline-flex",
   fontWeight: 600,
-};
-
-const northIconStyle = {
-  color: "#9F9F9F",
-  fontSize: "15px",
-  "&:hover": {
-    color: "#FD5707",
-  },
 };
 
 const detailsTextStyle = {
@@ -48,17 +41,29 @@ const chevronRightIconStyle = {
   ml: "4px",
 };
 
-function BarChartTitle({ title }) {
+function BarChartTitle({ title, onSortClick, ascending }) {
+  const northIconStyle = {
+    fontSize: "15px",
+    transform: ascending ? "rotate(180deg)" : "rotate(0deg)",
+    "&:hover": {
+      transform: ascending ? "rotate(180deg)" : "rotate(0deg)",
+      color: "#FD5707",
+    },
+    color:"#9F9F9F",
+  };
+
   return (
     <>
       <Typography sx={titleStyle}>
         {title}
-        <NorthIcon sx={northIconStyle} />
+        <NorthIcon sx={northIconStyle} onClick={onSortClick}/>
       </Typography>
+      <Link to="/reports">
       <Typography sx={detailsTextStyle}>
         View More Details
         <ChevronRightIcon sx={chevronRightIconStyle} />
       </Typography>
+      </Link>
     </>
   );
 }

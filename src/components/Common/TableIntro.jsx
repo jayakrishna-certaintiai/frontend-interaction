@@ -18,6 +18,7 @@ import {
   ListItemText,
   InputAdornment,
 } from "@mui/material";
+import FilterPanel from "./FilterPanel";
 
 const styleConstants = {
   pinStyle: {
@@ -90,6 +91,16 @@ function TableIntro({
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+  const handleFilterClick = () => {
+    setFilterPanelOpen(!filterPanelOpen); 
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false); 
+  };
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -180,9 +191,11 @@ function TableIntro({
               ...styleConstants.filterDownloadStyle,
               marginRight: "16px",
             }}
+            onClick={handleFilterClick}
           />
           <GoDownload style={styleConstants.filterDownloadStyle} />
         </Box>
+        {filterPanelOpen && <FilterPanel handleClose={handleFilterClose} open={filterPanelOpen}/>}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
         {startItem} - {endItem} of {totalItems} items &bull; Updated 3 minutes

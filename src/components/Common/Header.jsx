@@ -30,7 +30,7 @@ const inputStyle = {
   height: "40px",
   border: "1px solid #9F9F9F",
 };
-const iconStyle = { "&:hover": { color: "#FD5707" }, cursor: "pointer" };
+const iconStyle = { "&:hover": { color: "#FD5707" }, cursor: "pointer", color:"#404040" };
 const keyboardArrowIconStyle = {
   width: "20px",
   height: "20px",
@@ -42,6 +42,7 @@ const boxStyle = {
   p: 1,
   "&:hover": { backgroundColor: "rgba(253, 87, 7, 0.1)" },
   cursor: "pointer",
+  color:"#404040"
 };
 const paperStyle = {
   position: "absolute",
@@ -57,7 +58,7 @@ const paperStyle = {
   p: 1,
   justifyContent: "space-between",
 };
-const iconStyle2 = { mb: -0.5, width: "20px", height: "20px" };
+const iconStyle2 = { mb: -0.5, width: "20px", height: "20px", color:"#404040" };
 function Header() {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
 
