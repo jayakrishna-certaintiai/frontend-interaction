@@ -12,6 +12,7 @@ import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import { NotificationProvider } from "./context/NotificationContext";
 import ContactDetails from "./pages/contacts/ContactDetails";
 import ComingSoon from "./pages/filler/ComingSoon";
+import PageNotFound from "./pages/filler/PageNotFound";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -36,6 +37,7 @@ function App() {
         <Route path="/news" element={<ComingSoon />} />
         <Route path="/documents" element={<ComingSoon />} />
         <Route path="/users" element={<ComingSoon />} />
+        <Route path="/*" element={<PageNotFound />} />
       </Routes>
     </NotificationProvider>
   );
