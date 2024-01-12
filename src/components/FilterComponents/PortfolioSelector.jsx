@@ -3,13 +3,12 @@ import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 
 const styles = {
   label: {
-    ml: 1,
     fontWeight: 500,
     color: "#404040",
     fontSize: "13px",
   },
   formControl: {
-    m: 1,
+    my: 1,
     minWidth: 120,
     borderRadius: "20px",
   },
@@ -23,7 +22,7 @@ const styles = {
 
 const PortfolioSelector = ({ portfolio, handlePortfolioChange }) => (
   <>
-    <InputLabel sx={{ ...styles.label, mb: -0.5 }}>Portfolio</InputLabel>
+    <InputLabel sx={{ ...styles.label }}>Portfolio</InputLabel>
     <FormControl variant="outlined" sx={styles.formControl}>
       <Select
         id="portfolio-select-outlined"

@@ -18,7 +18,6 @@ const styles = {
     },
   },
   label: {
-    ml: 1,
     fontWeight: 500,
     color: "#404040",
     fontSize: "13px",
@@ -78,13 +77,12 @@ const styles = {
     marginRight: "8px",
   },
   title: {
-    p: 1,
+    p: 2,
     borderBottom: "1px solid #E4E4E4",
-    mb: 2,
     fontSize: "13px",
     fontWeight: "500",
   },
-  valueBoxStyle: { display: "flex", mx: 1, justifyContent: "space-between", mb:2 },
+  valueBoxStyle: { display: "flex", justifyContent: "space-between"},
 };
 
 function FilterPanel({ handleClose, open }) {
@@ -135,6 +133,7 @@ function FilterPanel({ handleClose, open }) {
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
+            p:2
           }}
         >
           <CompanySelector
@@ -150,7 +149,7 @@ function FilterPanel({ handleClose, open }) {
             handleAccYearChange={handleAccYearChange}
           />
 
-          <InputLabel sx={{ ...styles.label, mb: -1 }}>
+          <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
             Total Expense
           </InputLabel>
           <SliderInput
@@ -159,12 +158,12 @@ function FilterPanel({ handleClose, open }) {
             value={totalExpense}
             onChange={handleTotalExpenseChange}
           />
-          <Box sx={{ display: "flex", mx: 1, justifyContent: "space-between" }}>
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Box sx={styles.valueBox}>{totalExpense[0]}</Box>
             <Box sx={styles.valueBox}>{totalExpense[1]}</Box>
           </Box>
 
-          <InputLabel sx={{ ...styles.label, mb: -1, mt: 0.5 }}>
+          <InputLabel sx={{ ...styles.label, mb: -0.5, mt: 0.5 }}>
             R&D Expense
           </InputLabel>
           <SliderInput
@@ -179,7 +178,7 @@ function FilterPanel({ handleClose, open }) {
           </Box>
         </Box>
 
-        <Box sx={styles.valueBoxStyle}>
+        <Box sx={{...styles.valueBoxStyle, p:2}}>
           <Box sx={{ flex: 1 }}>
             <ActionButton label="Clear" color="#FD5707" />
           </Box>

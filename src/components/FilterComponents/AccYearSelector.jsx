@@ -3,13 +3,12 @@ import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 
 const styles = {
   label: {
-    ml: 1,
     fontWeight: 500,
     color: "#404040",
     fontSize: "13px",
   },
   formControl: {
-    m: 1,
+    my: 1,
     minWidth: 120,
     borderRadius: "20px",
   },
@@ -23,7 +22,7 @@ const styles = {
 
 const AccYearSelector = ({ accYear, handleAccYearChange }) => (
   <>
-    <InputLabel sx={{ ...styles.label, mb: -0.5 }}>Accounting Year</InputLabel>
+    <InputLabel sx={{ ...styles.label}}>Accounting Year</InputLabel>
     <FormControl variant="outlined" sx={styles.formControl}>
       <Select
         id="accYear-select-outlined"
