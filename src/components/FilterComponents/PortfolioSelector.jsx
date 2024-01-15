@@ -39,11 +39,6 @@ const PortfolioSelector = ({ portfolio, handlePortfolioChange }) => (
               )
         }
         sx={styles.select}
-        MenuProps={{
-          style: {
-            marginLeft: "7px",
-          },
-        }}
       >
         <MenuItem value={"Rogers"}>Rogers</MenuItem>
       </Select>

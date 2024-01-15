@@ -200,7 +200,7 @@ function TableIntro({
           />
           <GoDownload style={styleConstants.filterDownloadStyle} />
         </Box>
-        {filterPanelOpen && <FilterPanel handleClose={handleFilterClose} open={filterPanelOpen}/>}
+        {filterPanelOpen && <FilterPanel handleClose={handleFilterClose} open={filterPanelOpen} page={"projects"}/>}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
         {startItem} - {endItem} of {totalItems} items &bull; Updated 3 minutes
