@@ -1,15 +1,11 @@
 import React, { useState } from "react";
-import {
-  Drawer,
-  InputLabel,
-  Typography,
-  Box,
-} from "@mui/material";
+import { Drawer, InputLabel, Typography, Box } from "@mui/material";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
 import SliderInput from "../FilterComponents/SliderInput";
 import ActionButton from "../FilterComponents/ActionButton";
+import TitleSelector from "../FilterComponents/TitleSelector";
 
 const styles = {
   drawerPaper: {
@@ -81,14 +77,16 @@ const styles = {
     borderBottom: "1px solid #E4E4E4",
     fontSize: "13px",
     fontWeight: "500",
+    textTransform: "capitalize",
   },
-  valueBoxStyle: { display: "flex", justifyContent: "space-between"},
+  valueBoxStyle: { display: "flex", justifyContent: "space-between" },
 };
 
-function FilterPanel({ handleClose, open }) {
+function FilterPanel({ handleClose, open, page }) {
   const [company, setCompany] = useState("");
   const [portfolio, setPortfolio] = useState("");
   const [accYear, setAccYear] = useState("");
+  const [title, setTitle] = useState("");
   const [rndValue, setRndValue] = useState([20, 37]);
   const [totalExpense, setTotalExpense] = useState([10, 87]);
 
@@ -112,6 +110,10 @@ function FilterPanel({ handleClose, open }) {
     setAccYear(event.target.value);
   };
 
+  const handleTitleChange = (event) => {
+    setTitle(event.target.value);
+  };
+
   return (
     <Drawer
       anchor="right"
@@ -119,7 +121,7 @@ function FilterPanel({ handleClose, open }) {
       onClose={handleClose}
       sx={styles.drawerPaper}
     >
-      <Typography sx={styles.title}>Project Filters</Typography>
+      <Typography sx={styles.title}>{page} Filters</Typography>
       <Box
         sx={{
           display: "flex",
@@ -133,52 +135,61 @@ function FilterPanel({ handleClose, open }) {
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            p:2
+            p: 2,
           }}
         >
           <CompanySelector
             company={company}
             handleCompanyChange={handleCompanyChange}
           />
-          <PortfolioSelector
-            portfolio={portfolio}
-            handlePortfolioChange={handlePortfolioChange}
-          />
-          <AccYearSelector
-            accYear={accYear}
-            handleAccYearChange={handleAccYearChange}
-          />
+          {page === "project" && (
+            <PortfolioSelector
+              portfolio={portfolio}
+              handlePortfolioChange={handlePortfolioChange}
+            />
+          )}
+          {page === "project" && (
+            <AccYearSelector
+              accYear={accYear}
+              handleAccYearChange={handleAccYearChange}
+            />
+          )}
+          {page==="contact" && <TitleSelector title={title} handleTitleChange={handleTitleChange}/>}
 
-          <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
-            Total Expense
-          </InputLabel>
-          <SliderInput
-            min={0}
-            max={213}
-            value={totalExpense}
-            onChange={handleTotalExpenseChange}
-          />
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Box sx={styles.valueBox}>{totalExpense[0]}</Box>
-            <Box sx={styles.valueBox}>{totalExpense[1]}</Box>
-          </Box>
+          {page==="project" && (
+            <>
+              <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
+                Total Expense
+              </InputLabel>
+              <SliderInput
+                min={0}
+                max={213}
+                value={totalExpense}
+                onChange={handleTotalExpenseChange}
+              />
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Box sx={styles.valueBox}>{totalExpense[0]}</Box>
+                <Box sx={styles.valueBox}>{totalExpense[1]}</Box>
+              </Box>
 
-          <InputLabel sx={{ ...styles.label, mb: -0.5, mt: 0.5 }}>
-            R&D Expense
-          </InputLabel>
-          <SliderInput
-            min={11}
-            max={213}
-            value={rndValue}
-            onChange={handleChange}
-          />
-          <Box sx={styles.valueBoxStyle}>
-            <Box sx={styles.valueBox}>{rndValue[0]}</Box>
-            <Box sx={styles.valueBox}>{rndValue[1]}</Box>
-          </Box>
+              <InputLabel sx={{ ...styles.label, mb: -0.5, mt: 0.5 }}>
+                R&D Expense
+              </InputLabel>
+              <SliderInput
+                min={11}
+                max={213}
+                value={rndValue}
+                onChange={handleChange}
+              />
+              <Box sx={styles.valueBoxStyle}>
+                <Box sx={styles.valueBox}>{rndValue[0]}</Box>
+                <Box sx={styles.valueBox}>{rndValue[1]}</Box>
+              </Box>
+            </>)
+          }
         </Box>
 
-        <Box sx={{...styles.valueBoxStyle, p:2}}>
+        <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
             <ActionButton label="Clear" color="#FD5707" />
           </Box>
