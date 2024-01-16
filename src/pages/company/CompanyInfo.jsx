@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState, useContext} from "react";
 import Navbar from "../../components/Common/Navbar";
 import FloatingNotifications from "../../components/Common/FloatingNotifications";
 import Header from "../../components/Common/Header";
@@ -9,6 +9,11 @@ import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
+import { NotificationContext } from "../../context/NotificationContext";
+import Highlights from "../../components/CompanyDetails/Highlights";
+import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
+import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
+import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
 
 const data = [
   {
@@ -27,12 +32,12 @@ const data = [
 
 const info = [
   {
+    companyId:"564678912",
     primaryContact: "Adam Smith",
     projects: 12,
     type: "Parent",
     industry: "Technology",
-    phone: "(336) 222-7000",
-    employees: 28,
+    contacts: 28,
   },
   // ... you can add more data objects here
 ];
@@ -55,11 +60,19 @@ const fieldMapping = {
 };
 
 function CompanyInfo() {
+  const [selectedTab, setSelectedTab] = useState("Highlights");
+
+  const { notifData } = useContext(NotificationContext);
+
+  const handleSelectedTab = (tab) => {
+    setSelectedTab(tab);
+  };
+
   return (
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications />
+      <FloatingNotifications tasks={notifData?.tasks}/>
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >
@@ -90,53 +103,12 @@ function CompanyInfo() {
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
-              <MainPanelHeader arr={arr} first={arr[0]}/>
-              <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
-                <Box
-                  sx={{
-                    mt: 2,
-                    borderRadius: "20px",
-                    border: "1px solid #E4E4E4",
-                    p: 1,
-                    height: "200px",
-                  }}
-                >
-                  Graph 1
-                </Box>
-                <Box
-                  sx={{
-                    mt: 2,
-                    borderRadius: "20px",
-                    border: "1px solid #E4E4E4",
-                    p: 1,
-                    height: "200px",
-                  }}
-                >
-                  Graph 2
-                </Box>
-                <Box
-                  sx={{
-                    mt: 2,
-                    borderRadius: "20px",
-                    border: "1px solid #E4E4E4",
-                    p: 1,
-                    height: "200px",
-                  }}
-                >
-                  Graph 3
-                </Box>
-                <Box
-                  sx={{
-                    mt: 2,
-                    borderRadius: "20px",
-                    border: "1px solid #E4E4E4",
-                    p: 1,
-                    height: "200px",
-                  }}
-                >
-                  Graph 4
-                </Box>
-              </Box>
+              <MainPanelHeader arr={arr} first={arr[0]} onSelectedChange={handleSelectedTab}/>
+              {/* {selectedTab === "Highlights" && <Highlights />}
+              {selectedTab === "Details" && <CompanyDetails />}
+              {selectedTab === "Contacts" && <CompanyContacts />}
+              {selectedTab === "Projects" && <CompanyProjects />} */}
+              
             </Paper>
             <Paper
               elevation={3}

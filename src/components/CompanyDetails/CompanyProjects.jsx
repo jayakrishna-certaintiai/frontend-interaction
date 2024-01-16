@@ -1,0 +1,88 @@
+import React from "react";
+import { Box, Button, Table, TableContainer } from "@mui/material";
+import UpdationDetails2 from "../Common/UpdationDetails2";
+import AddIcon from "@mui/icons-material/Add";
+import MiniTableHeader from "../Common/MiniTableHeader";
+import CompanyProjectsTableBody from "./CompanyProjectsTableBody";
+
+const tableData = {
+  columns: [
+    "Project Name",
+    "Project ID",
+    "Portfolio",
+    "Accounting Year",
+    "Description",
+    "Project Manager",
+    "Total Expense",
+    "R&D Expense"
+  ],
+  rows: [
+    {
+      id: 1,
+      projectName: "Project 1",
+      projectId: "PR-000000049",
+      portfolio: "Rogers",
+      accYear: "2022",
+      description:"CDU",
+      projectManager: "Ezra Romero",
+      totalExpense:"$ 15,555.00",
+      rndExpense:"$ 5,149.00"
+    },
+  ],
+};
+
+function CompanyProjects() {
+
+  return (
+    <>
+      <Box
+        sx={{
+          borderTop: "1px solid #E4E4E4",
+          p: 1,
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <UpdationDetails2 items={12} />
+          <Button
+            sx={{
+              textTransform: "capitalize",
+              borderRadius: "20px",
+              backgroundColor: "#00A398",
+              color: "white",
+              mr: 2,
+              "&:hover": {
+                backgroundColor: "#00A398",
+              },
+            }}
+          >
+            <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
+            New Project
+          </Button>
+        </Box>
+      </Box>
+      <Box>
+        <TableContainer
+          sx={{
+            width: "100%",
+            maxWidth: "46vw",
+            overflowX: "auto",
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+            "&::-webkit-scrollbar": {
+              display: "none",
+            },
+          }}
+        >
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <MiniTableHeader tableData={tableData} />
+            <CompanyProjectsTableBody filledRows={tableData.rows}/>
+          </Table>
+        </TableContainer>
+      </Box>
+    </>
+  );
+}
+
+export default CompanyProjects;

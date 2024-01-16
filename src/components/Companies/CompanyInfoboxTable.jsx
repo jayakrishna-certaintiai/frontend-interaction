@@ -39,23 +39,23 @@ function CompanyInfoboxTable({ info }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
+                <TableCell sx={styles.tableHeadCell}>Company ID</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Projects</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Industry</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Phone</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Employees</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Contacts</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {info.map((row) => (
                 <TableRow key={row.primaryContact} sx={styles.tableRow}>
+                  <TableCell sx={styles.tableCell}>{row.companyId}</TableCell>
                   <TableCell sx={styles.tableCell}>{row.primaryContact}</TableCell>
                   <TableCell sx={styles.tableCell}>{row.projects}</TableCell>
                   <TableCell sx={styles.tableCell}>{row.type}</TableCell>
                   <TableCell sx={styles.tableCell}>{row.industry}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.phone}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.employees}</TableCell>
+                  <TableCell sx={styles.tableCell}>{row.contacts}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
