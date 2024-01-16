@@ -48,6 +48,7 @@ const styleConstants = {
     fontSize: "28px",
     padding: "5px",
     marginRight: "16px",
+    cursor:"pointer",
   },
   titleStyle: {
     display: "flex",
@@ -200,7 +201,7 @@ function TableIntro({
           />
           <GoDownload style={styleConstants.filterDownloadStyle} />
         </Box>
-        {filterPanelOpen && <FilterPanel handleClose={handleFilterClose} open={filterPanelOpen}/>}
+        {filterPanelOpen && <FilterPanel handleClose={handleFilterClose} open={filterPanelOpen} page={page}/>}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
         {startItem} - {endItem} of {totalItems} items &bull; Updated 3 minutes

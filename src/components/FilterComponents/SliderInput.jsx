@@ -1,5 +1,5 @@
 import React from "react";
-import { Slider, FormControl } from "@mui/material";
+import { Slider, FormControl, Box, InputLabel } from "@mui/material";
 
 function valuetext(value) {
   return `${value}`;
@@ -29,19 +29,42 @@ const styles = {
       backgroundColor: "#E4E4E4",
     },
   },
+  label: {
+    fontWeight: 500,
+    color: "#404040",
+    fontSize: "13px",
+    mb:-0.5
+  },
+  valueBox: {
+    borderRadius: "20px",
+    border: "1px solid #E4E4E4",
+    width: "84px",
+    height: "30px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    color: "#404040",
+  },
 };
 
-const SliderInput = ({ min, max, value, onChange }) => (
-  <FormControl sx={{ m: 1, minWidth: 120 }}>
-    <Slider
-      min={min}
-      max={max}
-      value={value}
-      onChange={onChange}
-      getAriaValueText={valuetext}
-      sx={styles.slider}
-    />
-  </FormControl>
+const SliderInput = ({ min, max, value, onChange, label }) => (
+  <>
+    <InputLabel sx={styles.label}>{label}</InputLabel>
+    <FormControl sx={{ m: 1, minWidth: 120 }}>
+      <Slider
+        min={min}
+        max={max}
+        value={value}
+        onChange={onChange}
+        getAriaValueText={valuetext}
+        sx={styles.slider}
+      />
+    </FormControl>
+    <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+      <Box sx={styles.valueBox}>{value[0]}</Box>
+      <Box sx={styles.valueBox}>{value[1]}</Box>
+    </Box>
+  </>
 );
 
 export default SliderInput;

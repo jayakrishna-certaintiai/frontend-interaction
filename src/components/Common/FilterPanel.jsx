@@ -1,15 +1,12 @@
 import React, { useState } from "react";
-import {
-  Drawer,
-  InputLabel,
-  Typography,
-  Box,
-} from "@mui/material";
+import { Drawer, Typography, Box } from "@mui/material";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
 import SliderInput from "../FilterComponents/SliderInput";
 import ActionButton from "../FilterComponents/ActionButton";
+import TitleSelector from "../FilterComponents/TitleSelector";
+import MonthSelector from "../FilterComponents/MonthSelector";
 
 const styles = {
   drawerPaper: {
@@ -81,37 +78,34 @@ const styles = {
     borderBottom: "1px solid #E4E4E4",
     fontSize: "13px",
     fontWeight: "500",
+    textTransform: "capitalize",
   },
-  valueBoxStyle: { display: "flex", justifyContent: "space-between"},
+  valueBoxStyle: { display: "flex", justifyContent: "space-between" },
 };
 
-function FilterPanel({ handleClose, open }) {
-  const [company, setCompany] = useState("");
-  const [portfolio, setPortfolio] = useState("");
-  const [accYear, setAccYear] = useState("");
-  const [rndValue, setRndValue] = useState([20, 37]);
-  const [totalExpense, setTotalExpense] = useState([10, 87]);
+const initialState = {
+  company: "",
+  portfolio: "",
+  accYear: "",
+  title: "",
+  month: "",
+  rndValue: [20, 37],
+  totalExpense: [10, 87],
+  nonRndHours: [0, 1000000],
+  rndHours: [53, 524],
+  uncertainHours: [11, 213],
+  reconciledHours: [50, 150],
+};
 
-  const handleChange = (event, newValue) => {
-    setRndValue(newValue);
+function FilterPanel({ handleClose, open, page }) {
+  const [filters, setFilters] = useState(initialState);
+
+  const handleFilterChange = (field) => (event, newValue) => {
+    const value = newValue ?? event.target.value;
+    // console.log(`Changing ${field} to:`, value);
+    setFilters((prev) => ({ ...prev, [field]: value }));
   };
-
-  const handleTotalExpenseChange = (event, newValue) => {
-    setTotalExpense(newValue);
-  };
-
-  const handleCompanyChange = (event) => {
-    setCompany(event.target.value);
-  };
-
-  const handlePortfolioChange = (event) => {
-    setPortfolio(event.target.value);
-  };
-
-  const handleAccYearChange = (event) => {
-    setAccYear(event.target.value);
-  };
-
+  // console.log(filters.month.props)
   return (
     <Drawer
       anchor="right"
@@ -119,7 +113,7 @@ function FilterPanel({ handleClose, open }) {
       onClose={handleClose}
       sx={styles.drawerPaper}
     >
-      <Typography sx={styles.title}>Project Filters</Typography>
+      <Typography sx={styles.title}>{page} Filters</Typography>
       <Box
         sx={{
           display: "flex",
@@ -133,52 +127,96 @@ function FilterPanel({ handleClose, open }) {
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            p:2
+            p: 2,
           }}
         >
           <CompanySelector
-            company={company}
-            handleCompanyChange={handleCompanyChange}
+            company={filters.company?.props?.value}
+            handleCompanyChange={handleFilterChange("company")}
           />
-          <PortfolioSelector
-            portfolio={portfolio}
-            handlePortfolioChange={handlePortfolioChange}
-          />
-          <AccYearSelector
-            accYear={accYear}
-            handleAccYearChange={handleAccYearChange}
-          />
+          {page === "project" && (
+            <PortfolioSelector
+              portfolio={filters.portfolio?.props?.value}
+              handlePortfolioChange={handleFilterChange("portfolio")}
+            />
+          )}
+          {page === "project" && (
+            <AccYearSelector
+              accYear={filters.accYear?.props?.value}
+              handleAccYearChange={handleFilterChange("accYear")}
+            />
+          )}
+          {/* {page === "contact" && (
+            <TitleSelector
+              title={filters.title?.props?.value}
+              handleTitleChange={handleFilterChange("title")}
+            />
+          )} */}
+          {/* {page === "timesheet" && (
+            <MonthSelector
+              month={filters.month?.props?.value}
+              handleMonthChange={handleFilterChange("month")}
+            />
+          )} */}
 
-          <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
-            Total Expense
-          </InputLabel>
-          <SliderInput
-            min={0}
-            max={213}
-            value={totalExpense}
-            onChange={handleTotalExpenseChange}
-          />
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Box sx={styles.valueBox}>{totalExpense[0]}</Box>
-            <Box sx={styles.valueBox}>{totalExpense[1]}</Box>
-          </Box>
+          {page === "project" && (
+            <>
+              <SliderInput
+                label="Total Expense"
+                min={0}
+                max={213}
+                value={filters.totalExpense}
+                onChange={handleFilterChange("totalExpense")}
+              />
 
-          <InputLabel sx={{ ...styles.label, mb: -0.5, mt: 0.5 }}>
-            R&D Expense
-          </InputLabel>
-          <SliderInput
-            min={11}
-            max={213}
-            value={rndValue}
-            onChange={handleChange}
-          />
-          <Box sx={styles.valueBoxStyle}>
-            <Box sx={styles.valueBox}>{rndValue[0]}</Box>
-            <Box sx={styles.valueBox}>{rndValue[1]}</Box>
-          </Box>
+              <SliderInput
+                label="R&D Expense"
+                min={11}
+                max={213}
+                value={filters.rndValue}
+                onChange={handleFilterChange("rndValue")}
+              />
+            </>
+          )}
+
+          {/* {page === "timesheet" && (
+            <>
+              <SliderInput
+                label="Non R&D Hours"
+                min={0}
+                max={1000000}
+                value={filters.nonRndHours}
+                onChange={handleFilterChange("nonRndHours")}
+              />
+
+              <SliderInput
+                label="R&D Hours"
+                min={0}
+                max={1000}
+                value={filters.rndHours}
+                onChange={handleFilterChange("rndHours")}
+              />
+
+              <SliderInput
+                label="Uncertain Hours"
+                min={0}
+                max={500}
+                value={filters.uncertainHours}
+                onChange={handleFilterChange("uncertainHours")}
+              />
+
+              <SliderInput
+                label="Reconciled Hours"
+                min={0}
+                max={250}
+                value={filters.reconciledHours}
+                onChange={handleFilterChange("reconciledHours")}
+              />
+            </>
+          )} */}
         </Box>
 
-        <Box sx={{...styles.valueBoxStyle, p:2}}>
+        <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
             <ActionButton label="Clear" color="#FD5707" />
           </Box>

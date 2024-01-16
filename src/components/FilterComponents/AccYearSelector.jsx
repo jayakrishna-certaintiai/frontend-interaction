@@ -39,11 +39,6 @@ const AccYearSelector = ({ accYear, handleAccYearChange }) => (
               )
         }
         sx={styles.select}
-        MenuProps={{
-          style: {
-            marginLeft: "7px",
-          },
-        }}
       >
         <MenuItem value={"2022"}>2022</MenuItem>
         <MenuItem value={"2022"}>2023</MenuItem>

@@ -40,11 +40,6 @@ const CompanySelector = ({ company, handleCompanyChange }) => (
               )
         }
         sx={styles.select}
-        MenuProps={{
-          style: {
-            marginLeft: "7px",
-          },
-        }}
       >
         <MenuItem value={"Company1"}>Company 1</MenuItem>
         <MenuItem value={"Company2"}>Company 2</MenuItem>

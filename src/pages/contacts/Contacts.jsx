@@ -43,6 +43,8 @@ function Contacts() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20); 
   const [modalOpen, setModalOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -55,7 +57,7 @@ function Contacts() {
     setCurrentPage(1); 
   };
 
-  let currentData = data?.slice(
+  let currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -98,13 +100,34 @@ function Contacts() {
     try {
       const response = await axios.post(apiUrl, contactInfo);
       console.log(response.data);
-      // Handle the response or refresh the contact list
     } catch (error) {
       console.error(error);
-      // Handle the error
     }
   };
 
+  const handleSearch = (input) => {
+    setSearch(input);
+    // console.log(search)
+  };
+
+  useEffect(() => {
+    if (data) {
+      const filteredData = data.filter(
+        (task) =>
+          task.firstName
+            .toLowerCase()
+            .includes(search.toLowerCase()) ||
+          task.lastName.toLowerCase().includes(search.toLowerCase()) ||
+          task.title.toLowerCase().includes(search.toLowerCase()) ||
+          task.email.toLowerCase().includes(search.toLowerCase()) ||
+          task.companyId.toString().includes(search)
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }  
+  }, [data, search]);
+
+// console.log("data:", data);
   return (
     <>
       <Header />
@@ -118,7 +141,7 @@ function Contacts() {
           mt: 3,
           flexDirection: "column",
           borderRadius: "20px",
-          mb: 3,
+          mb: 3, 
         }}
       >
         <TableIntro
@@ -126,10 +149,11 @@ function Contacts() {
           btnName={"New Contact"}
           page={"contact"}
           data={data}
-          totalItems={data?.length || 0}
+          totalItems={filteredRows?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
+          onSearch={handleSearch}
         />
         <ContactModal open={modalOpen} handleClose={handleModalClose} onAddContact={addContact} />
         <TableContainer>
