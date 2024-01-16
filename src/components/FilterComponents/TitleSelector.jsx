@@ -30,7 +30,7 @@ const TitleSelector = ({ title, handleTitleChange }) => (
         onChange={handleTitleChange}
         displayEmpty
         renderValue={
-            title !== ""
+            title !== undefined
             ? undefined
             : () => (
                 <span style={{ color: "#9F9F9F", fontSize: "13px" }}>

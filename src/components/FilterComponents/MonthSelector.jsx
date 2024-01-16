@@ -30,7 +30,7 @@ const MonthSelector = ({ month, handleMonthChange }) => (
         onChange={handleMonthChange}
         displayEmpty
         renderValue={
-            month !== ""
+            month !== undefined
             ? undefined
             : () => (
                 <span style={{ color: "#9F9F9F", fontSize: "13px" }}>
