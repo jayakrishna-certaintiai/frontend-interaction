@@ -146,18 +146,18 @@ function FilterPanel({ handleClose, open, page }) {
               handleAccYearChange={handleFilterChange("accYear")}
             />
           )}
-          {page === "contact" && (
+          {/* {page === "contact" && (
             <TitleSelector
               title={filters.title?.props?.value}
               handleTitleChange={handleFilterChange("title")}
             />
-          )}
-          {page === "timesheet" && (
+          )} */}
+          {/* {page === "timesheet" && (
             <MonthSelector
               month={filters.month?.props?.value}
               handleMonthChange={handleFilterChange("month")}
             />
-          )}
+          )} */}
 
           {page === "project" && (
             <>
@@ -179,7 +179,7 @@ function FilterPanel({ handleClose, open, page }) {
             </>
           )}
 
-          {page === "timesheet" && (
+          {/* {page === "timesheet" && (
             <>
               <SliderInput
                 label="Non R&D Hours"
@@ -213,7 +213,7 @@ function FilterPanel({ handleClose, open, page }) {
                 onChange={handleFilterChange("reconciledHours")}
               />
             </>
-          )}
+          )} */}
         </Box>
 
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
