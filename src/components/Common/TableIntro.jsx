@@ -48,6 +48,7 @@ const styleConstants = {
     fontSize: "28px",
     padding: "5px",
     marginRight: "16px",
+    cursor:"pointer",
   },
   titleStyle: {
     display: "flex",
