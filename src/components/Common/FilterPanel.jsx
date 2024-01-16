@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Drawer, InputLabel, Typography, Box } from "@mui/material";
+import { Drawer, Typography, Box } from "@mui/material";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
@@ -83,63 +83,29 @@ const styles = {
   valueBoxStyle: { display: "flex", justifyContent: "space-between" },
 };
 
+const initialState = {
+  company: "",
+  portfolio: "",
+  accYear: "",
+  title: "",
+  month: "",
+  rndValue: [20, 37],
+  totalExpense: [10, 87],
+  nonRndHours: [0, 1000000],
+  rndHours: [53, 524],
+  uncertainHours: [11, 213],
+  reconciledHours: [50, 150],
+};
+
 function FilterPanel({ handleClose, open, page }) {
-  const [company, setCompany] = useState("");
-  const [portfolio, setPortfolio] = useState("");
-  const [accYear, setAccYear] = useState("");
-  const [title, setTitle] = useState("");
-  const [month, setMonth] = useState("");
-  const [rndValue, setRndValue] = useState([20, 37]);
-  const [totalExpense, setTotalExpense] = useState([10, 87]);
-  const [nonRndHours, setNonRndHours] = useState([0, 1000000]);
-  const [rndHours, setRndHours] = useState([53, 524]);
-  const [uncertainHours, setUncertainHours] = useState([11, 213]);
-  const [reconciledHours, setReconciledHours] = useState([50, 150]);
+  const [filters, setFilters] = useState(initialState);
 
-  const handleRndExpenseChange = (event, newValue) => {
-    setRndValue(newValue);
+  const handleFilterChange = (field) => (event, newValue) => {
+    const value = newValue ?? event.target.value;
+    // console.log(`Changing ${field} to:`, value);
+    setFilters((prev) => ({ ...prev, [field]: value }));
   };
-
-  const handleTotalExpenseChange = (event, newValue) => {
-    setTotalExpense(newValue);
-  };
-
-  const handleNonRndHoursChange = (event, newValue) => {
-    setNonRndHours(newValue);
-  };
-
-  const handleRndHoursChange = (event, newValue) => {
-    setRndHours(newValue);
-  };
-
-  const handleUncertainChange = (event, newValue) => {
-    setUncertainHours(newValue);
-  };
-
-  const handleReconciledChange = (event, newValue) => {
-    setReconciledHours(newValue);
-  };
-
-  const handleCompanyChange = (event) => {
-    setCompany(event.target.value);
-  };
-
-  const handlePortfolioChange = (event) => {
-    setPortfolio(event.target.value);
-  };
-
-  const handleAccYearChange = (event) => {
-    setAccYear(event.target.value);
-  };
-
-  const handleTitleChange = (event) => {
-    setTitle(event.target.value);
-  };
-
-  const handleMonthChange = (event) => {
-    setMonth(event.target.value);
-  };
-
+  // console.log(filters.month.props)
   return (
     <Drawer
       anchor="right"
@@ -165,125 +131,89 @@ function FilterPanel({ handleClose, open, page }) {
           }}
         >
           <CompanySelector
-            company={company}
-            handleCompanyChange={handleCompanyChange}
+            company={filters.company?.props?.value}
+            handleCompanyChange={handleFilterChange("company")}
           />
           {page === "project" && (
             <PortfolioSelector
-              portfolio={portfolio}
-              handlePortfolioChange={handlePortfolioChange}
+              portfolio={filters.portfolio?.props?.value}
+              handlePortfolioChange={handleFilterChange("portfolio")}
             />
           )}
           {page === "project" && (
             <AccYearSelector
-              accYear={accYear}
-              handleAccYearChange={handleAccYearChange}
+              accYear={filters.accYear?.props?.value}
+              handleAccYearChange={handleFilterChange("accYear")}
             />
           )}
           {page === "contact" && (
             <TitleSelector
-              title={title}
-              handleTitleChange={handleTitleChange}
+              title={filters.title?.props?.value}
+              handleTitleChange={handleFilterChange("title")}
             />
           )}
           {page === "timesheet" && (
             <MonthSelector
-              month={month}
-              handleMonthChange={handleMonthChange}
+              month={filters.month?.props?.value}
+              handleMonthChange={handleFilterChange("month")}
             />
           )}
 
           {page === "project" && (
             <>
-              <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
-                Total Expense
-              </InputLabel>
               <SliderInput
+                label="Total Expense"
                 min={0}
                 max={213}
-                value={totalExpense}
-                onChange={handleTotalExpenseChange}
+                value={filters.totalExpense}
+                onChange={handleFilterChange("totalExpense")}
               />
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Box sx={styles.valueBox}>{totalExpense[0]}</Box>
-                <Box sx={styles.valueBox}>{totalExpense[1]}</Box>
-              </Box>
 
-              <InputLabel sx={{ ...styles.label, mb: -0.5, mt: 0.5 }}>
-                R&D Expense
-              </InputLabel>
               <SliderInput
+                label="R&D Expense"
                 min={11}
                 max={213}
-                value={rndValue}
-                onChange={handleRndExpenseChange}
+                value={filters.rndValue}
+                onChange={handleFilterChange("rndValue")}
               />
-              <Box sx={styles.valueBoxStyle}>
-                <Box sx={styles.valueBox}>{rndValue[0]}</Box>
-                <Box sx={styles.valueBox}>{rndValue[1]}</Box>
-              </Box>
             </>
           )}
 
-          {page==="timesheet" &&
+          {page === "timesheet" && (
             <>
-              <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
-                Non R&D Hours
-              </InputLabel>
               <SliderInput
+                label="Non R&D Hours"
                 min={0}
                 max={1000000}
-                value={nonRndHours}
-                onChange={handleNonRndHoursChange}
+                value={filters.nonRndHours}
+                onChange={handleFilterChange("nonRndHours")}
               />
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Box sx={styles.valueBox}>{nonRndHours[0]}</Box>
-                <Box sx={styles.valueBox}>{nonRndHours[1]}</Box>
-              </Box>
 
-              <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
-                R&D Hours
-              </InputLabel>
               <SliderInput
+                label="R&D Hours"
                 min={0}
                 max={1000}
-                value={rndHours}
-                onChange={handleRndHoursChange}
+                value={filters.rndHours}
+                onChange={handleFilterChange("rndHours")}
               />
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Box sx={styles.valueBox}>{rndHours[0]}</Box>
-                <Box sx={styles.valueBox}>{rndHours[1]}</Box>
-              </Box>
 
-              <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
-                Uncertain Hours
-              </InputLabel>
               <SliderInput
+                label="Uncertain Hours"
                 min={0}
                 max={500}
-                value={uncertainHours}
-                onChange={handleUncertainChange}
+                value={filters.uncertainHours}
+                onChange={handleFilterChange("uncertainHours")}
               />
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Box sx={styles.valueBox}>{uncertainHours[0]}</Box>
-                <Box sx={styles.valueBox}>{uncertainHours[1]}</Box>
-              </Box>
 
-              <InputLabel sx={{ ...styles.label, mb: -0.5 }}>
-                Reconciled Hours
-              </InputLabel>
               <SliderInput
+                label="Reconciled Hours"
                 min={0}
                 max={250}
-                value={reconciledHours}
-                onChange={handleReconciledChange}
+                value={filters.reconciledHours}
+                onChange={handleFilterChange("reconciledHours")}
               />
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Box sx={styles.valueBox}>{reconciledHours[0]}</Box>
-                <Box sx={styles.valueBox}>{reconciledHours[1]}</Box>
-              </Box>
             </>
-          }
+          )}
         </Box>
 
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
