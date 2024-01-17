@@ -29,7 +29,6 @@ function ContactsTableBody({data,  currentPage, itemsPerPage }) {
               <Link to="/contacts/info">{(row?.firstName && row?.lastName) ? row.firstName + " " + row.lastName : ""}</Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.companyId || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
               {row?.phone || ""}

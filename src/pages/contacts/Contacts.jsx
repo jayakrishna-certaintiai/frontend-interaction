@@ -16,7 +16,6 @@ const tableData = {
   columns: [
     "Name",
     "Title",
-    "Role",
     "Company",
     "Phone",
     "Email Address",
