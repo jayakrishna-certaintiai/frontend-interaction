@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -34,7 +35,7 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             {/* <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell> */}
             <TableCell sx={cellLinkStyle}>{row.companyId || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.uploadedOn || ""}</TableCell>
+            <TableCell sx={cellStyle}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.uploadedBy || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.nonRnD || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.RnD || ""}</TableCell>

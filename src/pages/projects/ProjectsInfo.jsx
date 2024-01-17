@@ -45,7 +45,7 @@ function ProjectsInfo() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -113,7 +113,7 @@ function ProjectsInfo() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications tasks={notifData?.tasks} />
+      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks} />}
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >

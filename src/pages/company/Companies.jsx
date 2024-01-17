@@ -25,13 +25,13 @@ const categories=["Apple","Burlington", "Mahindra", "Toyota", "MIcrosoft"]
 const data = [50, 45, 33,76,63]
 
 function Companies() {
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   return (
     <div>
       <Header />
       <Navbar />
-      <FloatingNotifications tasks={notifData?.tasks}/>
+      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks}/>}
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart title={"R&D Expense Cumulated (in $)"} data={data} categories={categories}/>

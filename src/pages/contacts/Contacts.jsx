@@ -67,7 +67,7 @@ function Contacts() {
     currentData.push(placeholderRow); 
   }
 
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -131,7 +131,7 @@ function Contacts() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications tasks={notifData?.tasks}/>
+      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks}/>}
       <Paper
         sx={{
           display: "flex",

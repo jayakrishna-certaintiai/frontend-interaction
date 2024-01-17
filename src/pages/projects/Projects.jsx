@@ -38,7 +38,7 @@ function Projects() {
     return `${month}/${year}`;
   };
 
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -57,12 +57,12 @@ function Projects() {
   
     fetchData();
   }, []);
-console.log(projectIds, rndPercentages)
+// console.log(projectIds, rndPercentages)
   return (
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications tasks={notifData?.tasks}/>
+      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks}/>}
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart
