@@ -25,7 +25,7 @@ const Login = () => {
               alignItems: "center",
             }}
           >
-           <img src="https://drive.google.com/uc?id=1VHLo8k2-m76jOhGDoHZ-YfrcFciyqcZW" alt="logo" width={"350px"} height={"80px"} />
+           <img src="https://res.cloudinary.com/db84fd6qo/image/upload/v1704948376/certainti_gqvq2g.png" alt="logo" width={"250px"} height={"60px"} />
           </div>
         </div>
         <div

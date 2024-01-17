@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useState, useEffect} from 'react'
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import {
   FormControl,
@@ -20,8 +20,45 @@ const validationSchema = yup.object({
       .required("Password is required"),
   });
 
+  const styles = {
+    container: {
+      display: "flex",
+      flexDirection: "column",
+    },
+    title: {
+      fontSize: "25px",
+      fontWeight: 500,
+      color: "#404040",
+    },
+    error: {
+      color: "red",
+    },
+    formBtn: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginTop: "20px",
+    },
+    forgotPassword: {
+      textDecoration: "underline",
+      fontSize: "13px",
+      fontWeight: 500,
+      color: "#00A398",
+      cursor: "pointer",
+    },
+    signInButton: {
+      color: "white",
+      backgroundColor: "#00A398",
+      borderRadius: "20px",
+      height: "30px",
+      width: "70px",
+      border: "none",
+    },
+  };
+
 function SignIn() {
     const [showPassword, setShowPassword] = useState(false);
+    const [password, setPassword] = useState("");
 
     const formik = useFormik({
         initialValues: {
@@ -47,15 +84,21 @@ function SignIn() {
         event.preventDefault();
       };
 
+      useEffect(() => {
+        setPassword(formik.values.Password);
+      }, [formik.values.Password]);
+    
+      const handlePasswordChange = (e) => {
+        setPassword(e.target.value);
+        formik.setFieldValue("Password", e.target.value);
+      };
+
   return (
     <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-      }}
+      style={styles.container}
     >
       <div
-        style={{ fontSize: "25px", fontWeight: "medium", color: "#404040", fontFamily:"Montserrat" }}
+        style={styles.title}
       >
         Sign In
       </div>
@@ -90,8 +133,8 @@ function SignIn() {
               placeholder="enter password"
               name="Password"
               className="input-border"
-              value={formik.values.Password}
-              onChange={formik.handleChange}
+              value={password}
+              onChange={handlePasswordChange}
               variant="standard"
               endAdornment={
                 <InputAdornment position="end">
@@ -105,17 +148,19 @@ function SignIn() {
                   </IconButton>
                 </InputAdornment>
               }
+              key={showPassword ? 'visible' : 'hidden'}
             />
             {formik.touched.Password && Boolean(formik.errors.Password) ? (
-              <p style={{ color: "red" }}>
+              <p style={styles.error}>
                 {formik.touched.Password && formik.errors.Password}
               </p>
             ) : null}
           </FormControl>
         </div>
         
-        <div className="form-btn">
-          <input type="submit" value="Sign In" className="btn" />
+        <div className="form-btn" style={styles.formBtn}>
+          <p style={styles.forgotPassword}>Forgot Password</p>
+          <button style={styles.signInButton}>Sign In</button>
         </div>
       </form>
     </div>

@@ -8,6 +8,7 @@ import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
+import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 
 const styles = {
   flexBox: {
@@ -104,6 +105,7 @@ function InfoboxHeader({ head, page }) {
           <Typography sx={styles.appleIncTypography}>
             {head}
             {page === "companies" && <LanIcon sx={styles.lanIcon} />}
+            {page === "companies" && <BusinessCenterIcon sx={styles.lanIcon} />}
           </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
