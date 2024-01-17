@@ -21,32 +21,35 @@ const styles = {
   },
 };
 
-const CompanySelector = ({ company, handleCompanyChange }) => (
-  <>
-    <InputLabel sx={{ ...styles.label }}>Company</InputLabel>
-    <FormControl variant="outlined" sx={styles.formControl}>
-      <Select
-        id="company-select-outlined"
-        value={company}
-        onChange={handleCompanyChange}
-        displayEmpty
-        renderValue={
-          company !== ""
-            ? undefined
-            : () => (
-                <span style={{ color: "#9F9F9F", fontSize: "13px" }}>
-                  Select Company
-                </span>
-              )
-        }
-        sx={styles.select}
-      >
-        <MenuItem value={"Company1"}>Company 1</MenuItem>
-        <MenuItem value={"Company2"}>Company 2</MenuItem>
-        <MenuItem value={"Company3"}>Company 3</MenuItem>
-      </Select>
-    </FormControl>
-  </>
-);
+function CompanySelector({ company, handleCompanyChange }) {
+  console.log(company);
+  return (
+    <>
+      <InputLabel sx={{ ...styles.label }}>Company</InputLabel>
+      <FormControl variant="outlined" sx={styles.formControl}>
+        <Select
+          id="company-select-outlined"
+          value={company}
+          onChange={handleCompanyChange}
+          displayEmpty
+          renderValue={
+            company !== undefined
+              ? undefined
+              : () => (
+                  <span style={{ color: "#9F9F9F", fontSize: "13px" }}>
+                    Select Company
+                  </span>
+                )
+          }
+          sx={styles.select}
+        >
+          <MenuItem value={"Company1"}>Company 1</MenuItem>
+          <MenuItem value={"Company2"}>Company 2</MenuItem>
+          <MenuItem value={"Company3"}>Company 3</MenuItem>
+        </Select>
+      </FormControl>
+    </>
+  );
+}
 
 export default CompanySelector;

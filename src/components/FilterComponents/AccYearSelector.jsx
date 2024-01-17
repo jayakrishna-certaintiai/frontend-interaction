@@ -30,7 +30,7 @@ const AccYearSelector = ({ accYear, handleAccYearChange }) => (
         onChange={handleAccYearChange}
         displayEmpty
         renderValue={
-          accYear !== ""
+          accYear !== undefined
             ? undefined
             : () => (
                 <span style={{ color: "#9F9F9F", fontSize: "13px" }}>

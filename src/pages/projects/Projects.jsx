@@ -57,7 +57,7 @@ function Projects() {
   
     fetchData();
   }, []);
-
+console.log(projectIds, rndPercentages)
   return (
     <>
       <Header />

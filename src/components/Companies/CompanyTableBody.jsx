@@ -6,6 +6,8 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
+  fontSize: "13px",
+  py: 1,
 };
 
 const cellLinkStyle = {
@@ -15,23 +17,23 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function CompanyTableBody({ filledRows }) {
+function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
   return (
     <>
-      <TableBody>
+      <TableBody> 
         {filledRows.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell style={cellStyle}>{row.id || ""}</TableCell>
-            <TableCell style={{ ...cellLinkStyle, textAlign: "left" }}>
+            <TableCell sx={cellStyle}>{(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}</TableCell>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/companies/info">{row.companyName || ""}</Link>
             </TableCell>
-            <TableCell style={cellLinkStyle}>{row.projects || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.companySite || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.billingState || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.type || ""}</TableCell>
-            <TableCell style={cellLinkStyle}>{row.spoc || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.phone || ""}</TableCell>
-            <TableCell style={cellStyle}>{row.mail || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row.projects || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.companySite || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.billingState || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.type || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row.spoc || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.phone || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.mail || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

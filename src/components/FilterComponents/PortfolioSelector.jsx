@@ -30,7 +30,7 @@ const PortfolioSelector = ({ portfolio, handlePortfolioChange }) => (
         onChange={handlePortfolioChange}
         displayEmpty
         renderValue={
-          portfolio !== ""
+          portfolio !== undefined
             ? undefined
             : () => (
                 <span style={{ color: "#9F9F9F", fontSize: "13px" }}>
