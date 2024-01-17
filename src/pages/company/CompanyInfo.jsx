@@ -14,6 +14,10 @@ import Highlights from "../../components/CompanyDetails/Highlights";
 import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
 import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
 import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
+import CompanyWorkflows from "../../components/CompanyDetails/CompanyWorkflows";
+import Documents from "../../components/Projects/Documents";
+import CompanyUsers from "../../components/CompanyDetails/CompanyUsers";
+import Configuration from "../../components/CompanyDetails/Configuration";
 
 const data = [
   {
@@ -107,7 +111,11 @@ function CompanyInfo() {
               {/* {selectedTab === "Highlights" && <Highlights />}
               {selectedTab === "Details" && <CompanyDetails />}
               {selectedTab === "Contacts" && <CompanyContacts />}
-              {selectedTab === "Projects" && <CompanyProjects />} */}
+              {selectedTab === "Projects" && <CompanyProjects />}
+              {selectedTab === "Workflows" && <CompanyWorkflows />} */}
+              {/* {selectedTab === "Documents" && <Documents />} */}
+              {/* {selectedTab === "Users" && <CompanyUsers />}
+              {selectedTab === "Configuration" && <Configuration />} */}
               
             </Paper>
             <Paper
