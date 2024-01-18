@@ -1,21 +1,21 @@
 import React from "react";
 import {
-    Box,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
+  Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
 } from "@mui/material";
 
 const styles = {
   boxStyle: {
-    p: 1, 
-    borderTop: "1px solid #E4E4E4"
+    p: 1,
+    borderTop: "1px solid #E4E4E4",
   },
   tableStyle: {
-    minWidth: 650
+    minWidth: 650,
   },
   tableHeadCell: {
     border: "none",
@@ -24,11 +24,11 @@ const styles = {
     fontSize: "13px",
   },
   tableRow: {
-    "&:last-child td, &:last-child th": { border: 0 }
+    "&:last-child td, &:last-child th": { border: 0 },
   },
   tableCell: {
-    fontSize: "13px"
-  }
+    fontSize: "13px",
+  },
 };
 
 function CompanyInfoboxTable({ info }) {
@@ -48,16 +48,20 @@ function CompanyInfoboxTable({ info }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {info.map((row) => (
-                <TableRow key={row.primaryContact} sx={styles.tableRow}>
-                  <TableCell sx={styles.tableCell}>{row.companyId}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.primaryContact}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.projects}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.type}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.industry}</TableCell>
-                  <TableCell sx={styles.tableCell}>{row.contacts}</TableCell>
-                </TableRow>
-              ))}
+              <TableRow sx={styles.tableRow}>
+                <TableCell sx={styles.tableCell}>{info?.companyId}</TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.primaryContact}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.projectsCount}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>{info?.companyType}</TableCell>
+                <TableCell sx={styles.tableCell}>{info?.industry}</TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.portfoliosCount}
+                </TableCell>
+              </TableRow>
             </TableBody>
           </Table>
         </TableContainer>

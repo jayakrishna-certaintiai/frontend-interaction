@@ -32,12 +32,12 @@ function CompanyProjectsTableBody({ filledRows }) {
               {row?.projectName}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle}}>{row?.portfolio || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.accYear || ""}</TableCell>
+            <TableCell sx={{ ...cellLinkStyle}}>{row?.projectPortfolio || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.projectManager || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.totalExpense || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.TotalExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.RnDExpenseCumulative || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>
