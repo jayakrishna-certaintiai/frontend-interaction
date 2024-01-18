@@ -25,22 +25,22 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/projects/info">{row.projectName || ""}</Link>
+              <Link to="/projects/info">{row?.projectName || ""}</Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
             {/* company */}
-            <TableCell sx={cellLinkStyle}>{row.companyId || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>Rogers</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.companyId || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.projectPortfolio || ""}</TableCell>
             {/* accounting */}
-            <TableCell sx={cellStyle}>{row.projectName || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.description || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
 
             <TableCell sx={cellLinkStyle}>
-              <Link to="/contacts/info">{row.projectManager || ""}</Link>
+              <Link to="/contacts/info">{row?.projectManager || "N/A"}</Link>
             </TableCell>
 
-            <TableCell sx={cellStyle}>{row.budget || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.budget || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.TotalExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.RnDExpenseCumulative || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>
