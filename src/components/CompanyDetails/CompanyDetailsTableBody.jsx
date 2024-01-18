@@ -30,9 +30,9 @@ function CompanyDetailsTableBody({ filledRows }) {
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle}}>
-              {row?.name}
+              {(row?.firstName && row?.lastName) ? row?.firstName + " " + row?.lastName : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
             <TableCell sx={cellStyle}>

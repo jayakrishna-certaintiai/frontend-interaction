@@ -1,9 +1,10 @@
-import React from "react";
+import React, {useState} from "react";
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
+import ContactModal from "../Contacts/ContactModal";
 
 const tableData = {
   columns: [
@@ -24,7 +25,12 @@ const tableData = {
   ],
 };
 
-function CompanyContacts() {
+function CompanyContacts({data}) {
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
 
   return (
     <>
@@ -37,7 +43,7 @@ function CompanyContacts() {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={12} />
+          <UpdationDetails2 items={data?.length} />
           <Button
             sx={{
               textTransform: "capitalize",
@@ -48,11 +54,13 @@ function CompanyContacts() {
               "&:hover": {
                 backgroundColor: "#00A398",
               },
-            }}
+            }} 
+            onClick={() => setModalOpen(!modalOpen)}
           >
             <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
             New Contact
           </Button>
+        <ContactModal open={modalOpen} handleClose={handleModalClose} />
         </Box>
       </Box>
       <Box>
@@ -64,7 +72,7 @@ function CompanyContacts() {
         >
           <Table aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <CompanyDetailsTableBody filledRows={tableData.rows}/>
+            <CompanyDetailsTableBody filledRows={data}/>
           </Table>
         </TableContainer>
       </Box>
