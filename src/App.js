@@ -13,7 +13,7 @@ import ContactDetails from "./pages/contacts/ContactDetails";
 import ComingSoon from "./pages/filler/ComingSoon";
 import PageNotFound from "./pages/filler/PageNotFound";
 import Reconciliations from "./pages/reconciliations/Reconciliations";
-import ProtectedRoute from "./utils/protectedRoute/ProtectedRoute";
+import ProtectedRoute from "./components/Routes/ProtectedRoute";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
