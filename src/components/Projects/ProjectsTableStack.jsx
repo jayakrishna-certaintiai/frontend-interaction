@@ -68,7 +68,7 @@ function ProjectsTableStack({ data }) {
             .toLowerCase()
             .includes(search.toLowerCase()) ||
           task.projectId.toLowerCase().includes(search.toLowerCase()) ||
-          task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task.description.toLowerCase().includes(search.toLowerCase()) ||
           task.companyId.toString().includes(search)
         // Add more conditions as needed
