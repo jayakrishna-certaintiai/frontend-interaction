@@ -6,6 +6,7 @@ export const NotificationContext = createContext();
 
 export const NotificationProvider = ({ children }) => {
   const [notifData, setNotifData] = useState(null);
+  const [isNotificationVisible, setNotificationVisible] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -20,8 +21,23 @@ export const NotificationProvider = ({ children }) => {
     fetchData();
   }, []);
 
+  const hideNotification = () => {
+    setNotificationVisible(false);
+  };
+
+  const showNotification = () => {
+    setNotificationVisible(true);
+  };
+
+  const contextValue = {
+    notifData,
+    isNotificationVisible,
+    hideNotification,
+    showNotification
+  };
+
   return (
-    <NotificationContext.Provider value={{ notifData }}>
+    <NotificationContext.Provider value={contextValue}>
       {children}
     </NotificationContext.Provider>
   );

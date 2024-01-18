@@ -66,7 +66,7 @@ const fieldMapping = {
 function CompanyInfo() {
   const [selectedTab, setSelectedTab] = useState("Highlights");
 
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -76,7 +76,7 @@ function CompanyInfo() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications tasks={notifData?.tasks}/>
+      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks}/>}
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >
@@ -108,11 +108,11 @@ function CompanyInfo() {
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
               <MainPanelHeader arr={arr} first={arr[0]} onSelectedChange={handleSelectedTab}/>
-              {/* {selectedTab === "Highlights" && <Highlights />}
+              {/* {selectedTab === "Highlights" && <Highlights />} */}
               {selectedTab === "Details" && <CompanyDetails />}
               {selectedTab === "Contacts" && <CompanyContacts />}
               {selectedTab === "Projects" && <CompanyProjects />}
-              {selectedTab === "Workflows" && <CompanyWorkflows />} */}
+              {/* {selectedTab === "Workflows" && <CompanyWorkflows />} */}
               {/* {selectedTab === "Documents" && <Documents />} */}
               {/* {selectedTab === "Users" && <CompanyUsers />}
               {selectedTab === "Configuration" && <Configuration />} */}

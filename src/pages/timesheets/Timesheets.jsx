@@ -52,7 +52,7 @@ function Timesheets() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
 
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -167,7 +167,7 @@ function Timesheets() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications tasks={notifData?.tasks}/>
+      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks}/>}
       <Paper
         sx={{
           display: "flex",

@@ -82,7 +82,7 @@ function TimesheetDetails() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
 
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -151,7 +151,7 @@ function TimesheetDetails() {
     <>
       <Header />
       <Navbar />
-      <FloatingNotifications tasks={notifData?.tasks} />
+      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks} />}
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >

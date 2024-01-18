@@ -8,6 +8,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const styles = {
   boxStyle: {
@@ -60,7 +61,7 @@ function TimesheetInfoboxTable({ info }) {
                 >
                   {info?.companyId}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{info?.uploadedOn}</TableCell>
+                <TableCell sx={styles.tableCell}>{FormatDatetime(info?.uploadedOn)}</TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
