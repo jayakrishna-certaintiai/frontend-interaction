@@ -8,6 +8,10 @@ import {
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as yup from "yup";
+import { BaseURL } from '../../constants/Baseurl';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthProvider';
 
 const validationSchema = yup.object({
     Email: yup.string("Enter your email").required("Email is required"),
@@ -59,6 +63,9 @@ const validationSchema = yup.object({
 function SignIn() {
     const [showPassword, setShowPassword] = useState(false);
     const [password, setPassword] = useState("");
+    const [loginError, setLoginError] = useState(null);
+    const { login } = useAuth();
+    const navigate = useNavigate();
 
     const formik = useFormik({
         initialValues: {
@@ -72,9 +79,25 @@ function SignIn() {
         },
       });
 
-      const handleFormSubmit = (val) => {
-        console.log(val)
+      const handleFormSubmit = async (values) => {
+        try {
+          // Make a POST request to your login API
+          // console.log("values:", values);
+          const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
+            email: values.Email,
+            password: values.Password,
+          });
+    
+          console.log("Login successful", response.data);
+          login(); 
+          navigate('/')
+
+        } catch (error) {
+          console.error("Login error", error.response?.data || "Something went wrong");
+          setLoginError("Invalid username or password"); 
+        }
       };
+    
 
       const handleClickShowPassword = () => {
         setShowPassword(!showPassword);
@@ -162,6 +185,7 @@ function SignIn() {
           <p style={styles.forgotPassword}>Forgot Password</p>
           <button style={styles.signInButton}>Sign In</button>
         </div>
+        {loginError && <p style={styles.error}>{loginError}</p>}
       </form>
     </div>
   )
