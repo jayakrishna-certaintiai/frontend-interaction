@@ -21,19 +21,20 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
   return (
     <>
       <TableBody> 
-        {filledRows.map((row, rowIndex) => (
+        {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/companies/info">{row.companyName || ""}</Link>
+              <Link to="/companies/info">{row?.companyName || ""}</Link>
             </TableCell>
-            <TableCell sx={cellLinkStyle}>{row.projects || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.companySite || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.billingState || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.type || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row.spoc || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.phone || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.mail || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.companyId || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.projectsCount || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.portfoliosCount || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.billingAddress || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.companyType || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.primaryContact || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

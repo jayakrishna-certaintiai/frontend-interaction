@@ -9,13 +9,14 @@ import CompanyModal from "./CompanyModal";
 const tableData = {
   columns: [
     "Company Name",
+    "Company ID",
     "Projects",
-    "Company Site",
-    "Billing State/Province",
+    "Portfolios",
+    "Location",
     "Type",
-    "SPOC",
+    "Primary Contact",
     "Phone",
-    "Mail",
+    "Email Address",
   ],
   rows: [
     {
@@ -44,12 +45,12 @@ const tableData = {
   ],
 };
 
-function CompanyTableStack() {
+function CompanyTableStack({data}) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const totalPages = Math.ceil(tableData?.rows?.length / itemsPerPage);
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -60,7 +61,7 @@ function CompanyTableStack() {
     // setCurrentPage(1); 
   };
 
-  const currentData = tableData?.rows?.slice(
+  const currentData = data?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -85,7 +86,7 @@ function CompanyTableStack() {
         page={"company"}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
-        totalItems={tableData?.rows?.length || 0}
+        totalItems={data?.length || 0}
         onUploadClick={handleUploadClick}
       />
       <CompanyModal open={modalOpen} handleClose={handleModalClose} />
