@@ -27,9 +27,9 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/companies/info">{row?.companyName || ""}</Link>
             </TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.companyId || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.companyId || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.projectsCount || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.portfoliosCount || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.portfoliosCount || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.billingAddress || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.companyType || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.primaryContact || ""}</TableCell>

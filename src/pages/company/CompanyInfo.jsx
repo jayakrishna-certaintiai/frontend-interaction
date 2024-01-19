@@ -115,6 +115,8 @@ function CompanyInfo() {
             flexDirection: "column",
             height: "100vh",
             mb: 3,
+            overflowY: "auto",
+            overflowX: "hidden",
           }}
         >
           <SearchboxHeader type={"All Companies"} data={companyData} />
