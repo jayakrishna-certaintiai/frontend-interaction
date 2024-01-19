@@ -32,8 +32,9 @@ function ContactsProjectsTableBody({ filledRows }) {
             <TableCell sx={{ ...cellLinkStyle}}>
               {row?.projectId}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.startDate || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.endDate || ""}</TableCell>
             <TableCell sx={cellStyle}>
               <MoreVertIcon sx={{ color: "#9F9F9F" }} />
             </TableCell>

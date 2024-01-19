@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { TableBody, TableRow, TableCell } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -40,13 +41,13 @@ function TeamTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.name || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.startDate || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.EndDate || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.status || ""}</TableCell>
+            <TableCell sx={cellStyle}>{FormatDatetime(row?.startDate) || ""}</TableCell>
+            <TableCell sx={cellStyle}>{FormatDatetime(row?.EndDate) || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.name && <MoreVertIcon sx={{ color: "#9F9F9F" }} />}
+              {row?.contactFirstName && <MoreVertIcon sx={{ color: "#9F9F9F" }} />}
             </TableCell>
           </TableRow>
         ))}

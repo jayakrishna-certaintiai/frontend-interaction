@@ -25,6 +25,7 @@ const tableData = {
   columns: [
     "Task Date",
     "Task ID",
+    "Project ID",
     "Task Description",
     "Employee",
     "R&D Classification",
@@ -128,7 +129,9 @@ function TimesheetDetails() {
             .toLowerCase()
             .includes(searchInput.toLowerCase()) ||
           task.employee.toLowerCase().includes(searchInput.toLowerCase()) ||
-          task.taskClassification.toLowerCase().includes(searchInput.toLowerCase()) ||
+          task.taskClassification
+            .toLowerCase()
+            .includes(searchInput.toLowerCase()) ||
           task.taskId.toString().includes(searchInput)
         // Add more conditions as needed
       );
@@ -137,21 +140,20 @@ function TimesheetDetails() {
     if (Tsdata) {
       const filteredData = Tsdata.filter(
         (task) =>
-          task.timesheetId
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
+          task.timesheetId.toLowerCase().includes(search.toLowerCase()) ||
           task.companyId.toString().includes(search)
         // Add more conditions as needed
       );
       setFilteredData(filteredData);
     }
-    
   }, [timesheetData, searchInput, Tsdata, search]);
   return (
     <>
       <Header />
       <Navbar />
-      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks} />}
+      {isNotificationVisible && (
+        <FloatingNotifications tasks={notifData?.tasks} />
+      )}
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >
@@ -164,9 +166,11 @@ function TimesheetDetails() {
             flexDirection: "column",
             height: "100vh",
             mb: 3,
+            overflowY: "auto",
+            overflowX: "hidden",
           }}
         >
-          <SearchboxHeader type={"All Timesheets"} onSearch={handleSearch}/>
+          <SearchboxHeader type={"All Timesheets"} onSearch={handleSearch} />
           <SearchboxBody
             data={filteredData}
             fieldMapping={fieldMapping}
@@ -188,7 +192,7 @@ function TimesheetDetails() {
               mb: 3,
             }}
           >
-            <TimesheetInfoboxHeader head={data?.timesheetId} data={data}/>
+            <TimesheetInfoboxHeader head={data?.timesheetId} data={data} />
             <TimesheetInfoboxTable info={data} />
           </Paper>
           <Paper
@@ -202,7 +206,17 @@ function TimesheetDetails() {
               data={timesheetData?.data?.cumulativeHrsClassification}
               onSearchInput={handleSearchInput}
             />
-            <TableContainer style={{ maxWidth: "100%", overflowX: "auto" }}>
+            <TableContainer
+              sx={{
+                maxWidth: "100%",
+                overflowX: "auto",
+                scrollbarWidth: "none", // For Firefox
+                msOverflowStyle: "none", // For Internet Explorer 10+
+                "&::-webkit-scrollbar": {
+                  display: "none", // For WebKit browsers like Chrome and Safari
+                },
+              }}
+            >
               <Table>
                 <PanelTableHeader tableData={tableData} />
                 <PanelTableBody filledRows={filteredRows} />

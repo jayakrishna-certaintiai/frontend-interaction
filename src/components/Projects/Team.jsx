@@ -47,7 +47,7 @@ function Team({data}) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={12} />
+          <UpdationDetails2 items={data?.length} />
           <Button
             sx={{
               textTransform: "capitalize",
@@ -69,7 +69,7 @@ function Team({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "46vw",
+            maxWidth: "46.7vw",
             overflowX: "auto",
             scrollbarWidth: "none",
             msOverflowStyle: "none",

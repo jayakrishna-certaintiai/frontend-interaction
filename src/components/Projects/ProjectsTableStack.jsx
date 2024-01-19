@@ -62,7 +62,7 @@ function ProjectsTableStack({ data }) {
 
   useEffect(() => {
     if (data) {
-      const filteredData = data.filter(
+      const filteredData = data?.filter(
         (task) =>
           task.projectName
             .toLowerCase()
@@ -70,7 +70,8 @@ function ProjectsTableStack({ data }) {
           task.projectId.toLowerCase().includes(search.toLowerCase()) ||
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task.description.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyId.toString().includes(search)
+          task.companyId.toString().includes(search) ||
+          task.accountingYear.toString().includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);

@@ -23,7 +23,7 @@ const styles = {
   },
 };
 
-function SearchboxBody({ data, fieldMapping, onItemSelected }) {
+function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   useEffect(() => {
@@ -49,12 +49,13 @@ function SearchboxBody({ data, fieldMapping, onItemSelected }) {
           onClick={() => handleSelect(index)}
         >
           <Box sx={styles.detailBox}>
-            <span style={styles.projectTypography}>
-              {item[fieldMapping.Field1]}
-            </span>
+            {fieldMapping.Field1 && <span style={styles.projectTypography}>
+            {item[fieldMapping.Field1] + (item?.lastName ? " " + item.lastName : "")}
+            </span>}
             {fieldMapping.Field2 && (
               <span style={styles.detailText}>{item[fieldMapping.Field2]}</span>
             )}
+            {/* {page==="project" && <span style={styles.detailText}>Field N/A</span>} */}
             {!fieldMapping.Field2 && (
               <span style={styles.detailText}>
                 {item?.month && item?.year

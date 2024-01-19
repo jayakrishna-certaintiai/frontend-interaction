@@ -19,7 +19,6 @@ const tableData = {
     "Company",
     "Phone",
     "Email Address",
-    "R&D Expense",
     "",
   ],
   rows: [
@@ -94,15 +93,22 @@ function Contacts() {
   };
 
   const addContact = async (contactInfo) => {
+    const newContact = { ...contactInfo, id: Date.now() }; 
+    const updatedData = [...data, newContact];
+  
+    setData(updatedData); 
+  
     const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
-    // console.log("contactInfo:", contactInfo);
     try {
       const response = await axios.post(apiUrl, contactInfo);
       console.log(response.data);
+  
     } catch (error) {
       console.error(error);
+      setData(data);
     }
   };
+  
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -117,7 +123,7 @@ function Contacts() {
             .toLowerCase()
             .includes(search.toLowerCase()) ||
           task.lastName.toLowerCase().includes(search.toLowerCase()) ||
-          task.title.toLowerCase().includes(search.toLowerCase()) ||
+          // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
           task.email.toLowerCase().includes(search.toLowerCase()) ||
           task.companyId.toString().includes(search)
       );
