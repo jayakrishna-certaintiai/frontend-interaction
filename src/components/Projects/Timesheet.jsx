@@ -10,7 +10,7 @@ const tableData = {
     "Status",
     "Timesheet",
     "Uploaded On",
-    "No. of Uploads",
+    "Reconciliation ID",
     "R&D Hours",
     "R&D Expense",
     "Uncertain Hours",
@@ -80,13 +80,13 @@ function Timesheet({data}) {
           flexDirection: "column",
         }}
       >
-        <UpdationDetails2 items={12} />
+        <UpdationDetails2 items={data?.length} />
       </Box>
       <Box>
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "46vw",
+            maxWidth: "46.7vw",
             overflowX: "auto",
             scrollbarWidth: "none",
             msOverflowStyle: "none",

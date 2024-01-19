@@ -13,6 +13,7 @@ const styles = {
       color: "white",
       textTransform: "capitalize",
       height: "30px",
+      '&:hover':{backgroundColor:"#00A398"}
     },
     editIcon: {
       fontSize: "20px",

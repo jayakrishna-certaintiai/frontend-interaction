@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AddIcon from "@mui/icons-material/Add";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const styles = {
   mainBox: {
@@ -63,7 +64,7 @@ function Details({ data }) {
       [key]: !prevState[key],
     }));
   };
-  console.log(data);
+
   return (
     <>
       <Box sx={styles.mainBox}>
@@ -78,7 +79,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.projectName || ""}
+              value={data?.overview?.projectName || ""}
               disabled
             />
           </Box>
@@ -87,7 +88,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.projectId || ""}
+              value={data?.overview?.projectId || ""}
               disabled
             />
           </Box>
@@ -96,7 +97,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.status || ""}
+              value={data?.overview?.status || ""}
               disabled
             />
           </Box>
@@ -107,7 +108,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.companyId || ""}
+              value={data?.overview?.companyId || ""}
               disabled
             />
           </Box>
@@ -116,7 +117,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.projectId || ""}
+              value={data?.overview?.projectPortfolio || ""}
               disabled
             />
           </Box>
@@ -125,7 +126,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.projectManager || ""}
+              value={data?.overview?.projectManager || ""}
               disabled
             />
           </Box>
@@ -136,7 +137,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.description || ""}
+              value={data?.overview?.projectType || ""}
               disabled
             />
           </Box>
@@ -145,7 +146,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.projectName || ""}
+              value={data?.overview?.projectsIndustry || ""}
               disabled
             />
           </Box>
@@ -154,7 +155,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.startDate || ""}
+              value={data?.overview?.accountingYear || ""}
               disabled
             />
           </Box>
@@ -167,7 +168,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={10 || ""}
+              value={data?.overview?.EmpBlendedRatePerHour || ""}
               disabled
             />
           </Box>
@@ -214,7 +215,7 @@ function Details({ data }) {
                 <InputBase
                   type="text"
                   sx={styles.inputBase}
-                  value={10 || ""}
+                  value={data?.overview?.plannedDuration || ""}
                   disabled
                 />
               </Box>
@@ -225,7 +226,7 @@ function Details({ data }) {
                 <InputBase
                   type="text"
                   sx={styles.inputBase}
-                  value={data?.startDate || ""}
+                  value={FormatDatetime(data?.overview?.actualStartDate) || ""}
                   disabled
                 />
               </Box>
@@ -234,7 +235,7 @@ function Details({ data }) {
                 <InputBase
                   type="text"
                   sx={styles.inputBase}
-                  value={data?.endDate || ""}
+                  value={FormatDatetime(data?.overview?.actualEndDate) || ""}
                   disabled
                 />
               </Box>
@@ -243,7 +244,7 @@ function Details({ data }) {
                 <InputBase
                   type="text"
                   sx={styles.inputBase}
-                  value={0 || ""}
+                  value={data?.overview?.actualDuration || ""}
                   disabled
                 />
               </Box>
@@ -281,7 +282,7 @@ function Details({ data }) {
                   borderRadius: "20px",
                 },
               }}
-              value={data?.description || ""}
+              value={data?.overview?.description || ""}
               disabled
             />
             <InputLabel sx={styles.label}>Nature of Project</InputLabel>
@@ -294,7 +295,7 @@ function Details({ data }) {
                   borderRadius: "20px",
                 },
               }}
-              value={data?.status || ""}
+              value={data?.overview?.natureofProject || ""}
               disabled
             />
             <InputLabel sx={styles.label}>Technologies to be used</InputLabel>
@@ -307,7 +308,7 @@ function Details({ data }) {
                   borderRadius: "20px",
                 },
               }}
-              value={data?.notes || ""}
+              value={data?.overview?.techStack || ""}
               disabled
             />
             <InputLabel sx={styles.label}>Accomplishment Criteria</InputLabel>
@@ -320,7 +321,7 @@ function Details({ data }) {
                   borderRadius: "20px",
                 },
               }}
-              value={"N/A" || ""}
+              value={data?.overview?.successCriteria || ""}
               disabled
             />
           </Box>
@@ -358,48 +359,25 @@ function Details({ data }) {
         </Box>
         {visibility.milestones && (
           <>
-            <Box sx={styles.flexBoxItem}>
-              <Box>
-                <InputLabel sx={styles.label}>Milestone Name</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
+            {data?.milestones?.map((item, index) => (
+              <Box sx={styles.flexBoxItem} key={index}>
+                <Box>
+                  <InputLabel sx={styles.label}>Milestone Name</InputLabel>
+                  <InputBase type="text" sx={styles.inputBase} value={item?.milestoneName || ""}
+                  disabled/>
+                </Box>
+                <Box>
+                  <InputLabel sx={styles.label}>Start Date</InputLabel>
+                  <InputBase type="text" sx={styles.inputBase} value={FormatDatetime(item?.startDate) || ""}
+                  disabled/>
+                </Box>
+                <Box>
+                  <InputLabel sx={styles.label}>End Date</InputLabel>
+                  <InputBase type="text" sx={styles.inputBase} value={FormatDatetime(item?.endDate) || ""}
+                  disabled/>
+                </Box>
               </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Start Date</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>End Date</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-            </Box>
-            <Box sx={styles.flexBoxItem}>
-              <Box>
-                <InputLabel sx={styles.label}>Milestone Name</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Start Date</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>End Date</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-            </Box>
-            <Box sx={styles.flexBoxItem}>
-              <Box>
-                <InputLabel sx={styles.label}>Milestone Name</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Start Date</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>End Date</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-            </Box>
+            ))}
           </>
         )}
       </Box>

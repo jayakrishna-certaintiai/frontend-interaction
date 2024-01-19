@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { TableBody, TableRow, TableCell } from "@mui/material";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -51,31 +52,19 @@ function MiniTimesheetTableBody({ filledRows }) {
             <TableCell sx={{ ...cellLinkStyle }}>
               {row?.timeSheetId || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.uploadedOn || ""}</TableCell>
+            <TableCell sx={cellStyle}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.uploads || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.timesheetRnDHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
             <TableCell
-              sx={{
-                ...cellStyle,
-                color:
-                  row?.timesheetUncertainHours !== 0 ? "#FD5707" : "#404040",
-                textDecoration:
-                  row?.timesheetUncertainHours !== 0 ? "underline" : "none",
-              }}
+               sx={cellStyle}
             >
               {row?.timesheetUncertainHours !== undefined
                 ? row.timesheetUncertainHours
                 : ""}
             </TableCell>
             <TableCell
-              sx={{
-                ...cellStyle,
-                color:
-                  row?.timesheetReconciledHours !== 0 ? "#00A398" : "#404040",
-                textDecoration:
-                  row?.timesheetReconciledHours !== 0 ? "underline" : "none",
-              }}
+              sx={cellStyle}
             >
               {row?.timesheetReconciledHours !== undefined
                 ? row.timesheetReconciledHours

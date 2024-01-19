@@ -8,22 +8,25 @@ import ContactsProjectsTableBody from "./ContactsProjectsTableBody";
 const tableData = {
   columns: [
     "Project ID",
-    "Title",
     "Role",
+    "Start Date",
+    "End Date",
     "",
   ],
   rows: [
     {
       id: 1,
       projectId: "PR-000000049",
-      title: "Finance Head",
       role: "Finance Head",
+      startDate: Date.now(),
+      endDate: Date.now()
     },
     {
       id: 2,
       projectId: "PR-000000048",
-      title: "Finance Head",
       role: "Finance Head",
+      startDate: Date.now(),
+      endDate: Date.now()
     },
   ],
 };
