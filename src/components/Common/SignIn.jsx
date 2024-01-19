@@ -57,6 +57,7 @@ const validationSchema = yup.object({
       height: "30px",
       width: "70px",
       border: "none",
+      cursor: "pointer",
     },
   };
 

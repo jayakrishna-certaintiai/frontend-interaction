@@ -3,12 +3,27 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import LanIcon from "@mui/icons-material/Lan";
 import { GoDownload } from "react-icons/go";
 import AddIcon from "@mui/icons-material/Add";
-import { Typography, Box, Button } from "@mui/material";
+import { Typography, Box, Button, Tooltip } from "@mui/material";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
-import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
+import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+
+const theme = createTheme({
+  components: {
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: {
+          backgroundColor: "white",
+          color: "black",
+          border: "1px solid black",
+        },
+      },
+    },
+  },
+});
 
 const styles = {
   flexBox: {
@@ -38,6 +53,7 @@ const styles = {
     border: "1px solid black",
     padding: "5px",
     fontSize: "30px",
+    cursor:"pointer",
     ml: 2,
     "&:hover": {
       color: "#FD5707",
@@ -104,8 +120,19 @@ function InfoboxHeader({ head, page }) {
           </Typography>
           <Typography sx={styles.appleIncTypography}>
             {head}
-            {page === "companies" && <LanIcon sx={styles.lanIcon} />}
-            {page === "companies" && <BusinessCenterIcon sx={styles.lanIcon} />}
+            <ThemeProvider theme={theme}>
+              {page === "companies" && (
+                <Tooltip title="Hierarchy">
+                  <LanIcon sx={styles.lanIcon} />
+                </Tooltip>
+              )}
+
+              {page === "companies" && (
+                <Tooltip title="Portfolio">
+                  <BusinessCenterIcon sx={styles.lanIcon} />
+                </Tooltip>
+              )}
+            </ThemeProvider>
           </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
@@ -114,7 +141,7 @@ function InfoboxHeader({ head, page }) {
               Summary
             </Button>
           )}
-          {( page === "companies") && (
+          {page === "companies" && (
             <Button
               variant="contained"
               sx={styles.buttonStyle}
