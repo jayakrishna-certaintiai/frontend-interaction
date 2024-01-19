@@ -128,7 +128,7 @@ function TimesheetDetails() {
           task.taskDescription
             .toLowerCase()
             .includes(searchInput.toLowerCase()) ||
-          task.employee.toLowerCase().includes(searchInput.toLowerCase()) ||
+          // task.employee.toLowerCase().includes(searchInput.toLowerCase()) ||
           task.taskClassification
             .toLowerCase()
             .includes(searchInput.toLowerCase()) ||
