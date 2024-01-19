@@ -22,7 +22,7 @@ const arr = ["Details", "Projects", "R&D Expense", "Salary"];
 const fieldMapping = {
   Field0: "companyId",
   Field1: "firstName",
-  Field2: "phone",
+  Field2: "phone", 
   Field3: "employeeTitle",
 };
 
@@ -30,6 +30,9 @@ function ContactDetails() {
   const [selectedTab, setSelectedTab] = useState("Details");
   const [data, setData] = useState(null);
   const [contactData, setContactData] = useState(null);
+  const [contactDetails, setContactDetails] = useState(null);
+  const [contactProjects, setContactProjects] = useState(null);
+  const [contactSalary, setContactSalary] = useState(null);
   const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   const handleSelectedItem = (selectedItemData) => {
@@ -41,6 +44,8 @@ function ContactDetails() {
     setSelectedTab(tab);
   };
 
+  const contactId= data?.contactId
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -49,13 +54,37 @@ function ContactDetails() {
         );
         console.log(response.data.data);
         setContactData(response.data.data);
+
+        if(contactId){
+          const response1 = await axios.get(
+            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
+          );
+          // console.log(response1.data.data)
+          setContactDetails(response1.data.data);
+
+          const response2 = await axios.get(
+            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`
+          );
+          // console.log(response2.data.data)
+          setContactProjects(response2.data.data);
+
+          const response3 = await axios.get(
+            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`
+          );
+          // console.log(response3.data.data)
+          setContactSalary(response3.data.data);
+        }else{
+          console.error("contactId not available in data object");
+        }
       } catch (error) {
         console.error(error);
       }
     };
 
     fetchData();
-  }, []);
+  }, [contactId]);
+  // console.log(contactId)
+// console.log(contactDetails, contactProjects, contactSalary)
 
   return (
     <>
@@ -107,10 +136,10 @@ function ContactDetails() {
                 onSelectedChange={handleSelectedTab}
                 page={"contact-details"}
               />
-              {selectedTab === "Details" && <DetailsTab />}
-              {selectedTab === "Projects" && <ProjectsTab />}
+              {selectedTab === "Details" && <DetailsTab data={contactDetails}/>}
+              {selectedTab === "Projects" && <ProjectsTab data={contactProjects}/>}
               {selectedTab === "R&D Expense" && <RndExpenseTab />}
-              {selectedTab === "Salary" && <Salary />}
+              {selectedTab === "Salary" && <Salary data={contactSalary}/>}
             </Paper>
             <Paper
               elevation={3}

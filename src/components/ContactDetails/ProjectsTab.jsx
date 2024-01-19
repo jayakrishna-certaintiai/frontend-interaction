@@ -31,7 +31,7 @@ const tableData = {
   ],
 };
 
-function ProjectsTab() {
+function ProjectsTab({data}) {
 
   return (
     <>
@@ -44,7 +44,7 @@ function ProjectsTab() {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={4} />
+          <UpdationDetails2 items={data?.length} />
           <Button
             sx={{
               textTransform: "capitalize",
@@ -71,7 +71,7 @@ function ProjectsTab() {
         >
           <Table aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <ContactsProjectsTableBody filledRows={tableData.rows}/>
+            <ContactsProjectsTableBody filledRows={data}/>
           </Table>
         </TableContainer>
       </Box>

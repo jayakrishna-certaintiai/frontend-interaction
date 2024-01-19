@@ -86,7 +86,7 @@ const styles = {
   sectionStyle: { fontWeight: 600, px: 1, cursor: "pointer" },
 };
 
-function DetailsTab() {
+function DetailsTab({data}) {
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [detailsVisible2, setDetailsVisible2] = useState(false);
 
@@ -98,29 +98,29 @@ function DetailsTab() {
         <Box sx={styles.flexBoxItem}>
           <Box>
             <InputLabel sx={styles.label}>First Name</InputLabel>
-            <InputBase name="firstName" type="text" sx={styles.inputBase} />
+            <InputBase name="firstName" type="text" sx={styles.inputBase} value={data?.firstName || ""} disabled/>
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Last Name</InputLabel>
-            <InputBase sx={styles.inputBase} name="lastName" type="text" />
+            <InputBase sx={styles.inputBase} name="lastName" type="text" value={data?.lastName || ""} disabled/>
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Email Address</InputLabel>
-            <InputBase type="email" sx={styles.inputBase} name="email" />
+            <InputBase type="email" sx={styles.inputBase} name="email" value={data?.email || ""} disabled/>
           </Box>
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
           <Box>
             <InputLabel sx={styles.label}>Company</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} name="companyId" />
+            <InputBase type="text" sx={styles.inputBase} name="companyId" value={data?.companyId || ""} disabled/>
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Title</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} name="title" />
+            <InputBase type="text" sx={styles.inputBase} name="title" value={data?.employeeTitle || ""} disabled/>
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Language</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} name="language" />
+            <InputBase type="text" sx={styles.inputBase} name="language" value={data?.language || ""} disabled/>
           </Box>
         </Box>
       </Box>
@@ -144,29 +144,29 @@ function DetailsTab() {
             <Box sx={styles.flexBoxItem}>
               <Box>
                 <InputLabel sx={styles.label}>Phone</InputLabel>
-                <InputBase type="tel" sx={styles.inputBase} name="phone" />
+                <InputBase type="tel" sx={styles.inputBase} name="phone" value={data?.phone || ""} disabled/>
               </Box>
               <Box>
                 <InputLabel sx={styles.label}>Address Line</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="address" />
+                <InputBase type="text" sx={styles.inputBase} name="address" value={data?.address || ""} disabled/>
               </Box>
               <Box>
                 <InputLabel sx={styles.label}>City</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="city" />
+                <InputBase type="text" sx={styles.inputBase} name="city" value={data?.city || ""} disabled/>
               </Box>
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <Box>
                 <InputLabel sx={styles.label}>State</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="state" />
+                <InputBase type="text" sx={styles.inputBase} name="state" value={data?.state || ""} disabled/>
               </Box>
               <Box>
                 <InputLabel sx={styles.label}>Country</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="country" />
+                <InputBase type="text" sx={styles.inputBase} name="country" value={data?.country || ""} disabled/>
               </Box>
               <Box>
                 <InputLabel sx={styles.label}>Zip Code</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="zipCode" />
+                <InputBase type="text" sx={styles.inputBase} name="zipCode" value={data?.zipcode || ""} disabled/>
               </Box>
             </Box>
           </>
@@ -200,6 +200,8 @@ function DetailsTab() {
                 },
               }}
               name="description"
+              value={data?.description || ""}
+              disabled
             />
           </Box>
         )}
