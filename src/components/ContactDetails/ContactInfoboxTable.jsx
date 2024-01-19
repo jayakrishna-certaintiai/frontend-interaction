@@ -32,7 +32,7 @@ const styles = {
   },
 };
 
-function ContactInfoboxTable() {
+function ContactInfoboxTable({data}) {
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -48,7 +48,7 @@ function ContactInfoboxTable() {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>Finance Head</TableCell>
+                <TableCell sx={styles.tableCell}>{data?.employeeTitle}</TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -56,7 +56,7 @@ function ContactInfoboxTable() {
                     textDecoration: "underline",
                   }}
                 >
-                  Apple Inc.
+                  {data?.companyId}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -65,7 +65,7 @@ function ContactInfoboxTable() {
                     textDecoration: "underline",
                   }}
                 >
-                  (336) 222-7000
+                  {data?.phone}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -74,7 +74,7 @@ function ContactInfoboxTable() {
                     textDecoration: "underline",
                   }}
                 >
-                  adam.smith@apple.com
+                  {data?.email}
                 </TableCell>
               </TableRow>
             </TableBody>

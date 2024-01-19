@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const styles = {
   boxStyle: {
@@ -72,9 +73,9 @@ function ProjectsInfoboxTable({ info }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>{"1440 Hours"}</TableCell>
+                <TableCell sx={styles.tableCell}>{info?.RnDHoursCumulative}</TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {`$` + info?.budget}
+                  {info?.RnDExpenseCumulative ? (`$` + info?.RnDExpenseCumulative) : ""}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -83,13 +84,13 @@ function ProjectsInfoboxTable({ info }) {
                     textDecoration: "underline",
                   }}
                 >
-                  {"26"}
+                  {info?.uncertainHoursCumulative}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>{info?.companyId}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.projectManager}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{info?.startDate}</TableCell>
+                <TableCell sx={styles.tableCell}>{FormatDatetime(info?.startDate)}</TableCell>
               </TableRow>
             </TableBody>
           </Table>

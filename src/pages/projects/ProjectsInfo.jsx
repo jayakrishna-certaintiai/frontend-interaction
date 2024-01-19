@@ -21,7 +21,7 @@ import axios from "axios";
 
 const fieldMapping = {
   Field0: "companyId",
-  Field1: "projectId",
+  // Field1: "projectId",
   Field2: "projectManager",
   Field3: "projectName",
 };
@@ -51,6 +51,13 @@ function ProjectsInfo() {
     setSelectedTab(tab);
   };
 
+  const handleSelectedItem = (selectedItemData) => {
+    // console.log("Selected Item Data:", selectedItemData);
+    setData(selectedItemData);
+  };
+
+  const projectId = data?.projectId
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -59,33 +66,32 @@ function ProjectsInfo() {
         );
         setProjectsData(response.data.data);
 
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/projects/001/1/PR00000234/get-team-members`
-        );
-        setTeamData(response1.data.data);
-
-        const response2 = await axios.get(
-          `${BaseURL}/api/v1/projects/001/1/PR00000234/get-timesheets-by-project`
-        );
-        setTimesheetData(response2.data.data);
-
-        const response3 = await axios.get(
-          `${BaseURL}/api/v1/projects/001/1/PR00000234/project-details`
-        );
-        // console.log(response3.data.data)
-        setDetails(response3.data.data);
+        if(projectId){
+          const response1 = await axios.get(
+            `${BaseURL}/api/v1/projects/001/1/${projectId}/get-team-members`
+          );
+          setTeamData(response1.data.data);
+  
+          const response2 = await axios.get(
+            `${BaseURL}/api/v1/projects/001/1/${projectId}/get-timesheets-by-project`
+          );
+          setTimesheetData(response2.data.data);
+  
+          const response3 = await axios.get(
+            `${BaseURL}/api/v1/projects/001/1/${projectId}/project-details`
+          );
+          // console.log(response3.data.data)
+          setDetails(response3.data.data);
+        }else{
+          console.error("projectId not available in data object");
+        }
       } catch (error) {
         console.error(error);
       }
     };
 
     fetchData();
-  }, []);
-
-  const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
-    setData(selectedItemData);
-  };
+  }, [projectId]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -96,10 +102,7 @@ function ProjectsInfo() {
     if (projectsData) {
       const filteredData = projectsData.filter(
         (task) =>
-          task.projectId
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
-          task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task.projectName.toLowerCase().includes(search.toLowerCase()) ||
           task.companyId.toString().includes(search)
         // Add more conditions as needed
@@ -121,7 +124,8 @@ function ProjectsInfo() {
           elevation={3}
           sx={{
             display: "flex",
-            flex: 1,
+            // flex: 1,
+            width: "30%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
@@ -135,7 +139,7 @@ function ProjectsInfo() {
             }, 
           }}
         >
-          <SearchboxHeader type={"All Projects"} onSearch={handleSearch}/>
+          <SearchboxHeader type={"All Projects"} onSearch={handleSearch} data={filteredRows}/>
           <SearchboxBody
             data={filteredRows}
             fieldMapping={fieldMapping}
@@ -150,7 +154,7 @@ function ProjectsInfo() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={data?.projectId} page={"projects"} />
+            <InfoboxHeader head={data?.projectName} page={"projects"} />
             <ProjectsInfoboxTable info={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
