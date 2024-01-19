@@ -6,6 +6,7 @@ import {
   Box,
 } from "@mui/material";
 import UpdationDetails from "../Common/UpdationDetails";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const styles = {
   flexBox: {
@@ -32,8 +33,8 @@ const styles = {
   },
 };
 
-function Salary() {
-  
+function Salary({data}) {
+
   return (
     <Box sx={{ px: 1, borderTop: "1px solid #E4E4E4", }}>
       <UpdationDetails />
@@ -41,15 +42,15 @@ function Salary() {
         <Box sx={styles.flexBoxItem}>
           <Box>
             <InputLabel sx={styles.label}>Annual Salary</InputLabel>
-            <InputBase name="firstName" type="text" sx={styles.inputBase} />
+            <InputBase name="firstName" type="text" sx={styles.inputBase} value={data?.annualRate || ""} disabled/>
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Hourly Rate</InputLabel>
-            <InputBase sx={styles.inputBase} name="lastName" type="text" />
+            <InputBase sx={styles.inputBase} name="lastName" type="text" value={data?.HourlyRate || ""} disabled/>
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Effective Date</InputLabel>
-            <InputBase type="email" sx={styles.inputBase} name="email" />
+            <InputBase type="email" sx={styles.inputBase} name="email" value={FormatDatetime(data?.startDate) || ""} disabled/>
           </Box>
         </Box>
       </Box>
