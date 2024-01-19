@@ -32,7 +32,7 @@ function ContactsProjectsTableBody({ filledRows }) {
             <TableCell sx={{ ...cellLinkStyle}}>
               {row?.projectId}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.startDate || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.endDate || ""}</TableCell>
             <TableCell sx={cellStyle}>
