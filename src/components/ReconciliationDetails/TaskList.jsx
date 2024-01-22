@@ -1,10 +1,4 @@
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@mui/material";
+import { Box, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import React from "react";
 
 const headerCellStyle = {
@@ -28,11 +22,17 @@ const cellStyle = {
   height: "30px",
 };
 
+const tableContainerStyle = {
+  borderRadius: "20px",
+  overflow: "auto",
+  border: "1px solid #ddd",
+};
+
 function TaskList({ columns, data }) {
   const rows = Array.from({ length: 10 }, (_, index) => data?.[index] || null);
 
   return (
-    <>
+    <Box sx={tableContainerStyle}>
       <Table>
         <TableHead>
           <TableRow sx={headerRowStyle}>
@@ -68,7 +68,7 @@ function TaskList({ columns, data }) {
           ))}
         </TableBody>
       </Table>
-    </>
+    </Box>
   );
 }
 
