@@ -1,7 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
+import React, { useEffect, useState } from "react";
 import { Box, Paper, Table, TableContainer } from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
@@ -10,7 +7,6 @@ import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfobox
 import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
 import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
-import { NotificationContext } from "../../context/NotificationContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 
@@ -83,8 +79,6 @@ function TimesheetDetails() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
 
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
-
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -149,11 +143,6 @@ function TimesheetDetails() {
   }, [timesheetData, searchInput, Tsdata, search]);
   return (
     <>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && (
-        <FloatingNotifications tasks={notifData?.tasks} />
-      )}
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >

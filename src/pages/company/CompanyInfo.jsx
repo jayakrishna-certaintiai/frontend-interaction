@@ -1,7 +1,4 @@
-import React, { useState, useContext, useEffect } from "react";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
-import Header from "../../components/Common/Header";
+import React, { useState, useEffect } from "react";
 import { Paper, Box } from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
@@ -9,7 +6,6 @@ import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
-import { NotificationContext } from "../../context/NotificationContext";
 // import Highlights from "../../components/CompanyDetails/Highlights";
 import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
 import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
@@ -45,7 +41,6 @@ function CompanyInfo() {
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -98,11 +93,6 @@ function CompanyInfo() {
 
   return (
     <>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && (
-        <FloatingNotifications tasks={notifData?.tasks} />
-      )}
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >

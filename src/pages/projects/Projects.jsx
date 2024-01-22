@@ -1,14 +1,10 @@
-import React, { useState, useEffect, useContext } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
+import React, { useState, useEffect, } from "react";
 import { Box, Paper } from "@mui/material";
 import BarChart from "../../components/Common/BarChart";
 import ProjectsTableStack from "../../components/Projects/ProjectsTableStack";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { DiffBwDays } from "../../utils/helper/DiffBwDays";
-import { NotificationContext } from "../../context/NotificationContext";
 
 const chartPaperStyle = {
   flex: 1,
@@ -38,8 +34,6 @@ function Projects() {
     return `${month}/${year}`;
   };
 
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
-
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -60,9 +54,6 @@ function Projects() {
 // console.log(projectIds, rndPercentages)
   return (
     <>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks}/>}
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart

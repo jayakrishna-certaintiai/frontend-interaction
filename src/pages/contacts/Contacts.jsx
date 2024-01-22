@@ -1,7 +1,4 @@
-import React, { useState, useEffect, useContext } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
+import React, { useState, useEffect, } from "react";
 import TableIntro from "../../components/Common/TableIntro";
 import { Table, TableContainer, Paper } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
@@ -9,7 +6,6 @@ import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
 import axios from "axios";
 import CustomPagination from "../../components/Common/CustomPagination";
 import ContactModal from "../../components/Contacts/ContactModal";
-import { NotificationContext } from "../../context/NotificationContext";
 import { BaseURL } from "../../constants/Baseurl";
 
 const tableData = {
@@ -65,8 +61,6 @@ function Contacts() {
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow); 
   }
-
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -135,9 +129,6 @@ function Contacts() {
 // console.log("data:", data);
   return (
     <>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks}/>}
       <Paper
         sx={{
           display: "flex",

@@ -1,7 +1,4 @@
-import React, { useState, useContext, useEffect } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
+import React, { useState, useEffect } from "react";
 import { Box, Paper } from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
@@ -13,7 +10,6 @@ import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import Details from "../../components/Projects/Details";
 import Team from "../../components/Projects/Team";
 import Timesheet from "../../components/Projects/Timesheet";
-import { NotificationContext } from "../../context/NotificationContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 // import RnDHistory from "../../components/Projects/RnDHistory";
@@ -45,8 +41,6 @@ function ProjectsInfo() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
-
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
@@ -114,9 +108,6 @@ function ProjectsInfo() {
 
   return (
     <>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks} />}
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >
