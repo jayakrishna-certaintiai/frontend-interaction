@@ -157,7 +157,7 @@ function TableIntro({
             </Box>
           </Popover>
         </Box>
-        <Box sx={{ flex: 1 }}></Box>
+        {!(page==="reconciliation") && <Box sx={{ flex: 1 }}></Box>}
         <Box
           sx={{
             flex: 2,
@@ -166,7 +166,7 @@ function TableIntro({
             justifyContent: "flex-end",
           }}
         >
-          <Button
+          {!(page==="reconciliation") && <Button
             variant="contained"
             sx={styleConstants.newCompanyButtonStyle}
             onClick={onUploadClick}
@@ -180,7 +180,7 @@ function TableIntro({
               <GoUpload style={styleConstants.iconStyle} />
             )}{" "}
             {btnName}
-          </Button>
+          </Button>}
           <InputBase
             type="text"
             placeholder="Search..."
