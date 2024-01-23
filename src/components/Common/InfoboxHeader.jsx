@@ -174,6 +174,15 @@ function InfoboxHeader({ head, page }) {
               <AddIcon /> New Activity
             </Button>
           )}
+          {page === "reconciliations" && (
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              // onClick={() => setNoteModal(!noteModal)}
+            >
+              <AddIcon /> New Interaction
+            </Button>
+          )}
           <GoDownload style={styles.goDownloadIcon} />
         </Box>
       </Box>

@@ -1,0 +1,184 @@
+import { Box, Paper, Typography } from "@mui/material";
+import React, { useState } from "react";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import SearchboxBody from "../../components/Common/SearchboxBody";
+import InfoboxHeader from "../../components/Common/InfoboxHeader";
+import ReconciliationInfoboxTable from "../../components/ReconciliationDetails/ReconciliationInfoboxTable";
+import TaskHoursClassification from "../../components/ReconciliationDetails/TaskHoursClassification";
+import TaskList from "../../components/ReconciliationDetails/TaskList";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import Reconcile from "../../components/ReconciliationDetails/Reconcile";
+
+const fieldMapping = {
+  Field0: "info",
+  Field1: "reconciliationId",
+  Field2: "time",
+  Field3: "timesheetId",
+};
+
+const data = [
+  {
+    info: "PR-000000049, Apple Inc.",
+    reconciliationId: "WR-0007564",
+    time: "26 hours",
+    timesheetId: "TS_Oct23",
+  },
+  {
+    info: "PR-000000050, Burlington Corp.",
+    reconciliationId: "WR-0006483",
+    time: "47 hours",
+    timesheetId: "TS_Oct23",
+  },
+];
+
+const columnsTable1 = [
+  "Non R&D Hours",
+  "R&D Hours",
+  "R&D Expense",
+  "Uncertain Hours",
+];
+
+const columnsTable2 = [
+  "Task Date",
+  "Employee",
+  "Task Description",
+  "Task Hours",
+];
+
+const tableData = [
+  {
+    taskDate: "20/10/2023",
+    employee: "Ezra Carpenter",
+    description: "Lorem ipsum dolor sit amet",
+    taskHours: "8.00",
+  },
+];
+
+const arr = ["Reconcile", "Past Revisions", "Interactions"];
+
+function ReconciliationDetails() {
+  const [selectedTab, setSelectedTab] = useState("Reconcile");
+
+  const handleSelectedTab = (tab) => {
+    setSelectedTab(tab);
+  };
+
+  return (
+    <>
+      <Box
+        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+      >
+        <Paper
+          elevation={3}
+          sx={{
+            display: "flex",
+            flex: 1,
+            borderRadius: "20px",
+            flexDirection: "column",
+            height: "100vh",
+            mb: 3,
+            overflowY: "auto",
+            overflowX: "hidden",
+          }}
+        >
+          <SearchboxHeader type={"Open Reconciliations"} data={data} />
+          <SearchboxBody
+            data={data}
+            fieldMapping={fieldMapping}
+            // onItemSelected={handleSelectedItem}
+          />
+        </Paper>
+        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
+          <Paper
+            elevation={3}
+            sx={{
+              borderRadius: "20px",
+              mb: 3,
+            }}
+          >
+            <InfoboxHeader head={"WR-0007564"} page={"reconciliations"} />
+            <ReconciliationInfoboxTable />
+          </Paper>
+          <Box sx={{ display: "flex", gap: "20px" }}>
+            <Paper
+              elevation={3}
+              sx={{
+                borderRadius: "20px",
+                flex: 1,
+                p: 1,
+                height: "35vw",
+                overflowY: "auto",
+                scrollbarWidth: "none", // For Firefox
+                msOverflowStyle: "none", // For Internet Explorer 10+
+                "&::-webkit-scrollbar": {
+                  display: "none", // For WebKit browsers like Chrome and Safari
+                },
+              }}
+            >
+              <Typography
+                sx={{
+                  color: "#404040",
+                  fontSize: "13px",
+                  fontWeight: "500",
+                  mb: "7px",
+                }}
+              >
+                Timesheet Task Hours Classification
+              </Typography>
+              <TaskHoursClassification columns={columnsTable1} />
+              <Typography
+                sx={{
+                  color: "#404040",
+                  fontSize: "13px",
+                  fontWeight: "500",
+                  mb: "7px",
+                  mt: "7px",
+                }}
+              >
+                Timesheet Task Summary (for Uncertain Hours)
+              </Typography>
+              <Typography
+                sx={{
+                  color: "#404040",
+                  fontSize: "13px",
+                  fontWeight: "400",
+                  mb: "7px",
+                }}
+              >
+                Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem
+                ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum
+                dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit
+                amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem
+                ipsum dolor sit amet lorem ipsum dolor sit amet.
+              </Typography>
+              <Typography
+                sx={{
+                  color: "#404040",
+                  fontSize: "13px",
+                  fontWeight: "500",
+                  mb: "7px",
+                  mt: "7px",
+                }}
+              >
+                Timesheet Tasks List (for Uncertain Hours)
+              </Typography>
+              <TaskList columns={columnsTable2} data={tableData} />
+            </Paper>
+            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 1}}>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet a nemo, quisquam perspiciatis aperiam at libero nisi atque nesciunt optio?
+              {/* <MainPanelHeader
+                arr={arr}
+                first={arr[0]}
+                onSelectedChange={handleSelectedTab}
+                page={"reconciliation"}
+              />
+              {selectedTab === "Reconcile" && <Reconcile />} */}
+            </Paper>
+          </Box>
+        </Box>
+      </Box>
+    </>
+  );
+}
+
+export default ReconciliationDetails;

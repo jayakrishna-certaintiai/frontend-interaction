@@ -1,8 +1,4 @@
-import React, { useContext, useState } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
-import { NotificationContext } from "../../context/NotificationContext";
+import React, { useState } from "react";
 import { Paper, Table, TableContainer } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
 import TableIntro from "../../components/Common/TableIntro";
@@ -45,8 +41,6 @@ function Reconciliations() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
 
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
-
   const totalPages = Math.ceil(tableData?.rows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -70,11 +64,6 @@ function Reconciliations() {
 
   return (
     <>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && (
-        <FloatingNotifications tasks={notifData?.tasks} />
-      )}
       <Paper
         sx={{
           display: "flex",

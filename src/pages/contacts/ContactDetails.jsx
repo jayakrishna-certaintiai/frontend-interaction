@@ -1,14 +1,10 @@
-import React, { useState, useContext, useEffect } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
+import React, { useState, useEffect } from "react";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import { Box, Paper } from "@mui/material";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
-import { NotificationContext } from "../../context/NotificationContext";
 import ContactInfoboxTable from "../../components/ContactDetails/ContactInfoboxTable";
 import DetailsTab from "../../components/ContactDetails/DetailsTab";
 import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
@@ -33,7 +29,6 @@ function ContactDetails() {
   const [contactDetails, setContactDetails] = useState(null);
   const [contactProjects, setContactProjects] = useState(null);
   const [contactSalary, setContactSalary] = useState(null);
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   const handleSelectedItem = (selectedItemData) => {
     // console.log("Selected Item Data:", selectedItemData);
@@ -88,11 +83,6 @@ function ContactDetails() {
 
   return (
     <>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && (
-        <FloatingNotifications tasks={notifData?.tasks} />
-      )}
       <Box
         sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
       >

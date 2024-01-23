@@ -22,7 +22,7 @@ function MainPanelHeader({arr, first,onSelectedChange,page}) {
   
   return (
     <>
-      <Toolbar sx={{ flexWrap: "wrap", justifyContent:page==="contact-details" ? "none" : "space-evenly", gap:page==="contact-details" ? "10px" : "0px"}}>
+      <Toolbar sx={{ flexWrap: "wrap", justifyContent:((page==="contact-details") || (page==="reconciliation")) ? "flex-start" : "space-evenly", gap:((page==="contact-details") || (page==="reconciliation")) ? "10px" : "0px"}}>
         {arr.map((buttonName) => (
           <Button
             key={buttonName}
