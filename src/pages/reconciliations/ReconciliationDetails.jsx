@@ -9,6 +9,7 @@ import TaskList from "../../components/ReconciliationDetails/TaskList";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import Reconcile from "../../components/ReconciliationDetails/Reconcile";
 import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
+import Interactions from "../../components/ReconciliationDetails/Interactions";
 
 const fieldMapping = {
   Field0: "info",
@@ -200,6 +201,7 @@ function ReconciliationDetails() {
               />
               {selectedTab === "Reconcile" && <Reconcile />}
               {selectedTab === "Past Revisions" && <PastRevisions columns={columnsTable3} data={tableData2}/>}
+              {selectedTab === "Interactions" && <Interactions />}
             </Paper>
           </Box>
         </Box>
