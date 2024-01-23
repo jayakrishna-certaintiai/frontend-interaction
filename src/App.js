@@ -62,15 +62,15 @@ function App() {
           </ProtectedRoute>
         }
       />
-      <Route
-        path="/companies"
-        element={
-          <ProtectedRoute>
-            <Companies />
-          </ProtectedRoute>
-        }
-      ></Route>
       <Route path="/" element={<Wrapper />}>
+        <Route
+          path="/companies"
+          element={
+            <ProtectedRoute>
+              <Companies />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/companies/info"
           element={

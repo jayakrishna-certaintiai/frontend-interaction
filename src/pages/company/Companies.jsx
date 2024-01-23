@@ -1,11 +1,7 @@
-import React, { useContext, useEffect, useState } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
+import React, { useEffect, useState } from "react";
 import { Box, Paper } from "@mui/material";
 import BarChart from "../../components/Common/BarChart";
 import CompanyTableStack from "../../components/Companies/CompanyTableStack";
-import { NotificationContext } from "../../context/NotificationContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { DiffBwDays } from "../../utils/helper/DiffBwDays";
@@ -30,7 +26,6 @@ function Companies() {
   const [rndExpenses, setRndExpenses] = useState(null);
   const [upcomingClaims, setUpcomingClaims] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   const convertDateToMonths = (dateString) => {
     const [year, month] = dateString.split("-").map(Number);
@@ -72,11 +67,6 @@ function Companies() {
   // console.log(companies, rndExpenses, upcomingClaims, uncertainHrs)
   return (
     <div>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && (
-        <FloatingNotifications tasks={notifData?.tasks} />
-      )}
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart
