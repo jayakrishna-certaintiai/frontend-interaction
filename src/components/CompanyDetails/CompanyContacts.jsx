@@ -67,12 +67,13 @@ function CompanyContacts({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            
+            maxWidth: "46vw",
+            overflowX: "auto",
           }}
         >
           <Table aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <CompanyDetailsTableBody filledRows={data}/>
+            <CompanyDetailsTableBody filledRows={data}/> 
           </Table>
         </TableContainer>
       </Box>

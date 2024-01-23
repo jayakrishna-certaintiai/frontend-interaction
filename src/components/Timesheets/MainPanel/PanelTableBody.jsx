@@ -27,7 +27,6 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>{FormatDatetime(row?.taskDate) || ""}</TableCell>
             <TableCell sx={ cellStyle }>{row?.taskId || ""}</TableCell>
             <TableCell sx={ cellStyle }>{row?.projectId || ""}</TableCell>
-            <TableCell sx={ cellStyle }>{row?.projectManager || ""}</TableCell>
             <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.taskDescription || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
               {row?.employee || ""}

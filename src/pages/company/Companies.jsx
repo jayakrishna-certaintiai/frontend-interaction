@@ -24,9 +24,6 @@ const layoutBoxStyle = {
   gap: "20px",
 };
 
-const categories = ["Apple", "Burlington", "Mahindra", "Toyota", "MIcrosoft"];
-const kpiData = [50, 45, 33, 76, 63];
-
 function Companies() {
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
