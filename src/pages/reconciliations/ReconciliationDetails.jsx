@@ -165,13 +165,14 @@ function ReconciliationDetails() {
               <TaskList columns={columnsTable2} data={tableData} />
             </Paper>
             <Paper elevation={3} sx={{ borderRadius: "20px", flex: 1}}>
-              <MainPanelHeader
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet a nemo, quisquam perspiciatis aperiam at libero nisi atque nesciunt optio?
+              {/* <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
                 onSelectedChange={handleSelectedTab}
                 page={"reconciliation"}
               />
-              {selectedTab === "Reconcile" && <Reconcile />}
+              {selectedTab === "Reconcile" && <Reconcile />} */}
             </Paper>
           </Box>
         </Box>
