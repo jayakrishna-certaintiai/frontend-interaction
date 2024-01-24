@@ -1,0 +1,90 @@
+import React, { useState } from "react";
+import {
+  Checkbox,
+  IconButton,
+  TableBody,
+  TableCell,
+  TableRow,
+} from "@mui/material";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import StarIcon from "@mui/icons-material/Star";
+import StarOutlineIcon from "@mui/icons-material/StarOutline";
+
+const cellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "center",
+  fontSize: "13px",
+  py: 1,
+};
+
+const cellLinkStyle = {
+  ...cellStyle,
+  color: "#00A398",
+  textDecoration: "underline",
+  cursor: "pointer",
+};
+
+const headerCheckboxStyle = {
+  color: "#00A398",
+  "&.Mui-checked": { color: "#00A398" },
+};
+
+function ActivityTabTableBody({ data, tab }) {
+  const [isStarred, setStarred] = useState(false);
+
+  const handleStarClick = () => {
+    setStarred(!isStarred);
+  };
+
+  return (
+    <>
+      <TableBody>
+        {data?.map((row, rowIndex) => (
+          <TableRow key={rowIndex}>
+            <TableCell sx={cellStyle}>
+              <Checkbox sx={headerCheckboxStyle} />
+              <IconButton onClick={handleStarClick}>
+                {isStarred ? (
+                  <StarIcon sx={{ color: "#FD5707" }} />
+                ) : (
+                  <StarOutlineIcon sx={{ color: "#FD5707" }} />
+                )}
+              </IconButton>
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {row?.timestamp || ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>{row?.type || ""}</TableCell>
+            {(tab === "Activity" || tab === "Interactions") && (
+              <>
+                <TableCell sx={cellLinkStyle}>{row?.to || ""}</TableCell>
+                <TableCell sx={cellLinkStyle}>{row?.from || ""}</TableCell>
+              </>
+            )}
+            {tab === "Tasks" && (
+              <>
+                <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+                <TableCell sx={cellLinkStyle}>{row?.assignee || ""}</TableCell>
+                <TableCell sx={cellLinkStyle}>{row?.assigner || ""}</TableCell>
+              </>
+            )}
+            <TableCell sx={cellLinkStyle}>{row?.relatedTo || ""}</TableCell>
+            {tab === "Interactions" && (
+              <TableCell sx={cellLinkStyle}>{row?.project || ""}</TableCell>
+            )}
+            <TableCell sx={cellStyle}>{row.subject || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.body || ""}</TableCell>
+            <TableCell align="center" sx={cellStyle}>
+              <OpenInNewIcon
+                sx={{ fontSize: "20px", color: "#9F9F9F", mt: 0.5 }}
+              />
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </>
+  );
+}
+
+export default ActivityTabTableBody;

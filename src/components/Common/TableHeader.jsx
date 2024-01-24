@@ -19,12 +19,12 @@ const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
 };
 
-function TableHeader({ tableData }) {
+function TableHeader({ tableData, page }) {
   return (
     <>
       <TableHead>
         <TableRow sx={headerRowStyle}>
-          <TableCell sx={headerCellStyle}>
+          <TableCell sx={{...headerCellStyle, textAlign: page==="activity" ? "left" : "center"}}>
             <Checkbox sx={headerCheckboxStyle} />
           </TableCell>
           {tableData.columns.map((column, index) => (

@@ -4,7 +4,7 @@ import Navbar from "../../components/Common/Navbar";
 import { Paper, Typography, Box } from "@mui/material";
 import BarChart from "../../components/Common/BarChart";
 import DonutChart from "../../components/Homepage/DonutChart";
-import Activity from "../../components/Homepage/Activity";
+import ActivitySection from "../../components/Homepage/ActivitySection";
 // import Alerts from "../../components/Homepage/Alerts";
 // import News from "../../components/Homepage/News";
 import Notification from "../../components/Homepage/Notification";
@@ -91,7 +91,7 @@ function Home() {
       </Box>
       <Box sx={layoutBoxStyle}>
         <Paper elevation={3} sx={newsPaperStyle}>
-          <Activity />
+          <ActivitySection />
         </Paper>
         <Paper elevation={3} sx={newsPaperStyle}>
           {/* <Alerts /> */}
