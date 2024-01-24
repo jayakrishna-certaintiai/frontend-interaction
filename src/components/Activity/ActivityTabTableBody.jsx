@@ -15,7 +15,7 @@ const cellStyle = {
   borderRight: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  py: 1,
+  py: 0,
 };
 
 const cellLinkStyle = {
@@ -31,10 +31,12 @@ const headerCheckboxStyle = {
 };
 
 function ActivityTabTableBody({ data, tab }) {
-  const [isStarred, setStarred] = useState(false);
+  const [starredRows, setStarredRows] = useState([]);
 
-  const handleStarClick = () => {
-    setStarred(!isStarred);
+  const handleStarClick = (rowIndex) => {
+    const updatedStarredRows = [...starredRows];
+    updatedStarredRows[rowIndex] = !updatedStarredRows[rowIndex];
+    setStarredRows(updatedStarredRows);
   };
 
   return (
@@ -44,8 +46,8 @@ function ActivityTabTableBody({ data, tab }) {
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
               <Checkbox sx={headerCheckboxStyle} />
-              <IconButton onClick={handleStarClick}>
-                {isStarred ? (
+              <IconButton onClick={() => handleStarClick(rowIndex)}>
+                {starredRows[rowIndex] ? (
                   <StarIcon sx={{ color: "#FD5707" }} />
                 ) : (
                   <StarOutlineIcon sx={{ color: "#FD5707" }} />
@@ -77,7 +79,12 @@ function ActivityTabTableBody({ data, tab }) {
             <TableCell sx={cellStyle}>{row?.body || ""}</TableCell>
             <TableCell align="center" sx={cellStyle}>
               <OpenInNewIcon
-                sx={{ fontSize: "20px", color: "#9F9F9F", mt: 0.5 }}
+                sx={{
+                  fontSize: "20px",
+                  color: "#9F9F9F",
+                  mt: 0.5,
+                  "&:hover": { color: "#FD5707" },
+                }}
               />
             </TableCell>
           </TableRow>
