@@ -8,6 +8,8 @@ import TaskHoursClassification from "../../components/ReconciliationDetails/Task
 import TaskList from "../../components/ReconciliationDetails/TaskList";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import Reconcile from "../../components/ReconciliationDetails/Reconcile";
+import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
+import Interactions from "../../components/ReconciliationDetails/Interactions";
 
 const fieldMapping = {
   Field0: "info",
@@ -45,12 +47,28 @@ const columnsTable2 = [
   "Task Hours",
 ];
 
-const tableData = [
+const columnsTable3 = [
+  "Timestamp",
+  "Modified By",
+  "R&D Hours",
+  "R&D Task Description", 
+];
+
+const tableData1 = [
   {
     taskDate: "20/10/2023",
     employee: "Ezra Carpenter",
     description: "Lorem ipsum dolor sit amet",
     taskHours: "8.00",
+  },
+];
+
+const tableData2 = [
+  {
+    timestamp: "12/11/2023 14:35:23",
+    modifiedBy: "Prabhu Balakrishnan",
+    taskDescription: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore blanditiis eaque dignissimos.",
+    rndHours: "20",
   },
 ];
 
@@ -72,7 +90,7 @@ function ReconciliationDetails() {
           elevation={3}
           sx={{
             display: "flex",
-            flex: 1,
+            width:"23%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
@@ -88,7 +106,7 @@ function ReconciliationDetails() {
             // onItemSelected={handleSelectedItem}
           />
         </Paper>
-        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width:"77%", display: "flex", flexDirection: "column" }}>
           <Paper
             elevation={3}
             sx={{
@@ -105,7 +123,7 @@ function ReconciliationDetails() {
               sx={{
                 borderRadius: "20px",
                 flex: 1,
-                p: 1,
+                p: 1.5,
                 height: "35vw",
                 overflowY: "auto",
                 scrollbarWidth: "none", // For Firefox
@@ -162,17 +180,28 @@ function ReconciliationDetails() {
               >
                 Timesheet Tasks List (for Uncertain Hours)
               </Typography>
-              <TaskList columns={columnsTable2} data={tableData} />
+              <TaskList columns={columnsTable2} data={tableData1} />
             </Paper>
-            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 1}}>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet a nemo, quisquam perspiciatis aperiam at libero nisi atque nesciunt optio?
-              {/* <MainPanelHeader
+            <Paper elevation={3} sx={{
+                borderRadius: "20px",
+                flex: 1,
+                height: "35vw",
+                overflowX: "auto",
+                scrollbarWidth: "none", // For Firefox
+                msOverflowStyle: "none", // For Internet Explorer 10+
+                "&::-webkit-scrollbar": {
+                  display: "none", // For WebKit browsers like Chrome and Safari
+                },
+              }}>
+              <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
                 onSelectedChange={handleSelectedTab}
                 page={"reconciliation"}
               />
-              {selectedTab === "Reconcile" && <Reconcile />} */}
+              {selectedTab === "Reconcile" && <Reconcile />}
+              {selectedTab === "Past Revisions" && <PastRevisions columns={columnsTable3} data={tableData2}/>}
+              {selectedTab === "Interactions" && <Interactions />}
             </Paper>
           </Box>
         </Box>

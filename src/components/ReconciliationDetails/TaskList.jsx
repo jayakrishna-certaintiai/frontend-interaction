@@ -56,14 +56,14 @@ function TaskList({ columns, data }) {
         <TableBody>
           {rows?.map((item, index) => (
             <TableRow key={index}>
-              <TableCell sx={{ ...cellStyle, borderLeft: "1px solid #ddd" }}>
+              <TableCell sx={cellStyle}>
                 {item?.taskDate || ""}
               </TableCell>
               <TableCell sx={cellStyle}>{item?.employee || ""}</TableCell>
-              <TableCell sx={{ ...cellStyle }}>
+              <TableCell sx={cellStyle}>
                 {item?.description || ""}
               </TableCell>
-              <TableCell sx={cellStyle}>{item?.taskHours || ""}</TableCell>
+              <TableCell sx={{...cellStyle, borderRight:"none"}}>{item?.taskHours || ""}</TableCell>
             </TableRow>
           ))}
         </TableBody>
