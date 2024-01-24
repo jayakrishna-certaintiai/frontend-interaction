@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Paper, Table, TableContainer } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
 import TableIntro from "../../components/Common/TableIntro";
 import ReconciliationTableBody from "../../components/Reconciliations/ReconciliationTableBody";
 import CustomPagination from "../../components/Common/CustomPagination";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const tableData = {
   columns: [
@@ -40,6 +42,7 @@ const tableData = {
 function Reconciliations() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [data, setData] = useState(null);
 
   const totalPages = Math.ceil(tableData?.rows?.length / itemsPerPage);
 
@@ -52,7 +55,7 @@ function Reconciliations() {
     setCurrentPage(1);
   };
 
-  const currentData = tableData?.rows?.slice(
+  const currentData = data?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -61,6 +64,22 @@ function Reconciliations() {
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow);
   }
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/reconciliations/001/1/get-reconciliations`
+        );
+        // console.log(response.data.data);
+        setData(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <>
@@ -85,13 +104,13 @@ function Reconciliations() {
           // onSearch={handleSearch}
         />
         <TableContainer
-          // sx={{
-          //   scrollbarWidth: "none",
-          //   msOverflowStyle: "none",
-          //   "&::-webkit-scrollbar": {
-          //     display: "none",
-          //   },
-          // }}
+        // sx={{
+        //   scrollbarWidth: "none",
+        //   msOverflowStyle: "none",
+        //   "&::-webkit-scrollbar": {
+        //     display: "none",
+        //   },
+        // }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />

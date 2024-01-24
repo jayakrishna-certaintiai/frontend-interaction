@@ -28,17 +28,17 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <Link to="/reconciliations/details">
-                {row?.reconciliationId || ""}
+                {row?.reconcileId || ""}
               </Link>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.revisions || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.timesheet || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.reconcileRevision || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.timesheetId || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.month || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.project || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row.company || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.projectManager || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.nonRnD || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.RnD || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.reconcileNonRnDHoursOverride || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.reconcileRnDHoursOverride || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row.uncertainHrs || ""}
             </TableCell>

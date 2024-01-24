@@ -150,12 +150,12 @@ function Activity() {
                 <ActivityTabTableBody data={currentData} tab={"Interactions"}/>
               </>
             )}
-            {/* {selectedTab === "Tasks" && (
+            {selectedTab === "Tasks" && (
               <>
                 <TableHeader tableData={tableData3} page={"activity"} />
                 <ActivityTabTableBody data={currentData} tab={"Tasks"}/>
               </>
-            )} */}
+            )}
           </Table>
         </TableContainer>
       </Paper>
