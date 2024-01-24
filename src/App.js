@@ -16,6 +16,7 @@ import Reconciliations from "./pages/reconciliations/Reconciliations";
 import ProtectedRoute from "./components/Routes/ProtectedRoute";
 import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails";
 import Wrapper from "./components/Common/Wrapper";
+import Activity from "./pages/activity/Activity";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -40,14 +41,6 @@ function App() {
       />
       <Route
         path="/workflows"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/activity"
         element={
           <ProtectedRoute>
             <ComingSoon />
@@ -140,6 +133,14 @@ function App() {
           element={
             <ProtectedRoute>
               <ReconciliationDetails />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/activity"
+          element={
+            <ProtectedRoute>
+              <Activity />
             </ProtectedRoute>
           }
         />

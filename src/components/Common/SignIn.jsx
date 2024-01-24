@@ -84,8 +84,6 @@ function SignIn() {
         try {
           // Make a POST request to your login API
           // console.log("values:", values);
-          login(); 
-          navigate('/')
           const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
             email: values.Email,
             password: values.Password,

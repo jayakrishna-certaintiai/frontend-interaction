@@ -1,7 +1,7 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { Toolbar, Button } from "@mui/material";
 
-function MainPanelHeader({arr, first,onSelectedChange,page}) {
+function MainPanelHeader({ arr, first, onSelectedChange, page }) {
   const [selectedButton, setSelectedButton] = useState(first);
 
   const handleButtonClick = (buttonName) => {
@@ -14,15 +14,34 @@ function MainPanelHeader({arr, first,onSelectedChange,page}) {
     color: selectedButton === buttonName ? "white" : "#404040",
     fontSize: "11px",
     backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent",
-    px:"4px",
+    px: "4px",
     fontWeight: 600,
-    borderRadius:  "20px" ,
-    "&:hover" : {backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent", }
+    borderRadius: "20px",
+    "&:hover": {
+      backgroundColor:
+        selectedButton === buttonName ? "#03A69B" : "transparent",
+    },
   });
-  
+
   return (
     <>
-      <Toolbar sx={{ flexWrap: "wrap", justifyContent:((page==="contact-details") || (page==="reconciliation")) ? "flex-start" : "space-evenly", gap:((page==="contact-details") || (page==="reconciliation")) ? "10px" : "0px"}}>
+      <Toolbar
+        sx={{
+          flexWrap: "wrap",
+          justifyContent:
+            page === "contact-details" ||
+            page === "reconciliation" ||
+            page === "activity"
+              ? "flex-start"
+              : "space-evenly",
+          gap:
+            page === "contact-details" ||
+            page === "reconciliation" ||
+            page === "activity"
+              ? "10px"
+              : "0px",
+        }}
+      >
         {arr.map((buttonName) => (
           <Button
             key={buttonName}

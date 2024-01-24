@@ -29,7 +29,7 @@ const spanTextStyle = {
 };
 const contentTextStyle = { fontSize: "15px", color: "#9F9F9F", mt: 1 };
 
-function Activity() {
+function ActivitySection() {
   const activities = [
     {
       relatedTo: "TS_Oct23",
@@ -118,4 +118,4 @@ function Activity() {
   );
 }
 
-export default Activity;
+export default ActivitySection;
