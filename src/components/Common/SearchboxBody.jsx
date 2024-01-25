@@ -8,7 +8,7 @@ const styles = {
     p: 1,
     backgroundColor: isSelected ? "rgba(0, 163, 152, 0.1)" : "white",
     borderBottom: "1px solid #E4E4E4",
-    cursor: "pointer"
+    cursor: "pointer",
   }),
   projectTypography: {
     fontWeight: 600,
@@ -35,7 +35,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
 
   const handleSelect = (index) => {
     setSelectedIndex(index);
-    if(onItemSelected) {
+    if (onItemSelected) {
       onItemSelected(data?.[index]);
     }
   };
@@ -49,11 +49,17 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           onClick={() => handleSelect(index)}
         >
           <Box sx={styles.detailBox}>
-            {fieldMapping.Field1 && <span style={styles.projectTypography}>
-            {item[fieldMapping.Field1] + (item?.lastName ? " " + item.lastName : "")}
-            </span>}
+            {fieldMapping.Field1 && (
+              <span style={styles.projectTypography}>
+                {item[fieldMapping.Field1] +
+                  (item?.lastName ? " " + item.lastName : "")}
+              </span>
+            )}
             {fieldMapping.Field2 && (
-              <span style={styles.detailText}>{item[fieldMapping.Field2]}</span>
+              <span style={styles.detailText}>
+                {item[fieldMapping.Field2] +
+                  (page === "reconciliation" ? " hours" : "")}
+              </span>
             )}
             {/* {page==="project" && <span style={styles.detailText}>Field N/A</span>} */}
             {!fieldMapping.Field2 && (
