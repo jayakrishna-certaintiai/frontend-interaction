@@ -8,6 +8,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
+import { Link } from "react-router-dom";
 
 const styles = {
   boxStyle: {
@@ -41,7 +42,7 @@ const styles = {
   },
 };
 
-function ReconciliationInfoboxTable({data}) {
+function ReconciliationInfoboxTable({ data }) {
   // console.log("data:", data);
   return (
     <>
@@ -71,7 +72,9 @@ function ReconciliationInfoboxTable({data}) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>{data?.[0]?.reconcileStatus}</TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {data?.[0]?.reconcileStatus}
+                </TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -80,7 +83,9 @@ function ReconciliationInfoboxTable({data}) {
                 >
                   {data?.[0]?.timesheetUncertainHours}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{data?.[0]?.reconcileRevision}</TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {data?.[0]?.reconcileRevision}
+                </TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -89,9 +94,15 @@ function ReconciliationInfoboxTable({data}) {
                     cursor: "pointer",
                   }}
                 >
-                  {data?.[0]?.timesheetId}
+                  <Link to="/timesheets/details">{data?.[0]?.timesheetId}</Link>
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{data?.[0]?.timesheetMonth?.substring(0,3) + " " + data?.[0]?.timesheetYear}</TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {data?.[0]?.timesheetMonth && data?.[0]?.timesheetYear
+                    ? data?.[0]?.timesheetMonth?.substring(0, 3) +
+                      " " +
+                      data?.[0]?.timesheetYear
+                    : ""}
+                </TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,

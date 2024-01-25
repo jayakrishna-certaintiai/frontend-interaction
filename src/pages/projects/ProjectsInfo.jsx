@@ -123,11 +123,11 @@ function ProjectsInfo() {
             mb: 3,
             overflowY: "auto",
             overflowX: "hidden",
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-            "&::-webkit-scrollbar": {
-              display: "none",
-            }, 
+            // scrollbarWidth: "none",
+            // msOverflowStyle: "none",
+            // "&::-webkit-scrollbar": {
+            //   display: "none",
+            // }, 
           }}
         >
           <SearchboxHeader type={"All Projects"} onSearch={handleSearch} data={filteredRows}/>
@@ -135,6 +135,7 @@ function ProjectsInfo() {
             data={filteredRows}
             fieldMapping={fieldMapping}
             onItemSelected={handleSelectedItem}
+            page={"project"}
           />
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>

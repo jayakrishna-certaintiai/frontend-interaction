@@ -24,11 +24,11 @@ const styles = {
     width: 700,
     maxHeight: "90vh",
     overflowY: "auto",
-    scrollbarWidth: "none", // For Firefox
-    msOverflowStyle: "none", // For Internet Explorer 10+
-    "&::-webkit-scrollbar": {
-      display: "none", // For WebKit browsers like Chrome and Safari
-    },
+    // scrollbarWidth: "none", // For Firefox
+    // msOverflowStyle: "none", // For Internet Explorer 10+
+    // "&::-webkit-scrollbar": {
+    //   display: "none", // For WebKit browsers like Chrome and Safari
+    // },
   },
   titleStyle: {
     borderBottom: "1px solid #E4E4E4",

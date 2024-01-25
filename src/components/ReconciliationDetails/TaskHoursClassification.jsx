@@ -32,11 +32,11 @@ const tableContainerStyle = {
   borderRadius: "20px",
   overflowX: "auto",
   border: "1px solid #ddd",
-  scrollbarWidth: "none", // For Firefox
-  msOverflowStyle: "none", // For Internet Explorer 10+
-  "&::-webkit-scrollbar": {
-    display: "none", // For WebKit browsers like Chrome and Safari
-  },
+  // scrollbarWidth: "none", // For Firefox
+  // msOverflowStyle: "none", // For Internet Explorer 10+
+  // "&::-webkit-scrollbar": {
+  //   display: "none", // For WebKit browsers like Chrome and Safari
+  // },
 };
 
 function TaskHoursClassification({ columns, data }) {

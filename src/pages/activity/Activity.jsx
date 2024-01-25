@@ -104,7 +104,7 @@ const tableData3 = {
 };
 
 function Activity() {
-  const [selectedTab, setSelectedTab] = useState("Activity");
+  const [selectedTab, setSelectedTab] = useState("Interactions");
   const [data, setData] = useState(null);
   const currentData = tableData1?.rows;
 
@@ -148,16 +148,9 @@ function Activity() {
       >
         <ActivityTableIntro onSelectedTab={handleSelectedTab} tab={selectedTab}/>
         <TableContainer
-          sx={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-            "&::-webkit-scrollbar": {
-              display: "none",
-            },
-          }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            {selectedTab === "Activity" && (
+            {selectedTab === "System Activity" && (
               <>
                 <TableHeader tableData={tableData1} page={"activity"} />
                 <ActivityTabTableBody data={currentData} tab={"Activity"}/>

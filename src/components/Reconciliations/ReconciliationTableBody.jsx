@@ -32,11 +32,11 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
               </Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.reconcileRevision || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.timesheetId || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/timesheets/details">{row?.timesheetId || ""}</Link></TableCell>
             <TableCell sx={cellStyle}>{row?.month || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.project || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row.company || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.projectManager || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/projects/info">{row?.project || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row.company || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="contacts/info">{row?.projectManager || ""}</Link></TableCell>
             <TableCell sx={cellStyle}>{row.reconcileNonRnDHoursOverride || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.reconcileRnDHoursOverride || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>

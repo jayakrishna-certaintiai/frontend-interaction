@@ -17,15 +17,11 @@ function ComingSoon() {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          height: "100vh",
-          backgroundColor: "black",
+          height: "70vh",
+          backgroundColor: "white",
         }}
       >
-        <img
-          src="https://res.cloudinary.com/db84fd6qo/image/upload/v1705494439/Red_and_Orange_Abstract_Rocket_Launching_Logo_1_1_hcyhdh.png"
-          alt="Launching Soon"
-          width={"600px"}
-        />
+        <p style={{color:"orange", fontSize:"73px", fontWeight:600}}>CoM!Ng $o0n</p>
       </div>
     </>
   );

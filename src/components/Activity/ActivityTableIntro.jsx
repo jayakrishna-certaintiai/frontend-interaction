@@ -6,7 +6,7 @@ import { HiFilter } from "react-icons/hi";
 import SearchIcon from "@mui/icons-material/Search";
 import { GoDownload } from "react-icons/go";
 
-const arr = ["Activity", "Interactions", "Tasks"];
+const arr = ["System Activity", "Interactions", "Tasks"];
 
 const styleConstants = {
   pinStyle: {
@@ -84,7 +84,7 @@ function ActivityTableIntro({ onSelectedTab, tab }) {
       >
         <MainPanelHeader
           arr={arr}
-          first={arr[0]}
+          first={arr[1]}
           onSelectedChange={handleSelectedTab}
           page={"activity"}
         />
@@ -96,7 +96,7 @@ function ActivityTableIntro({ onSelectedTab, tab }) {
           }}
         >
           <Button variant="contained" sx={styleConstants.newCompanyButtonStyle}>
-            {<AddIcon style={styleConstants.iconStyle} />} New {tab}
+            {<AddIcon style={styleConstants.iconStyle} />} New {tab ==="System Activity" ? "Activity" : tab}
           </Button>
           <InputBase
             type="text"

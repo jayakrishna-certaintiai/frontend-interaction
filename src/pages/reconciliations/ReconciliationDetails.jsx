@@ -58,6 +58,7 @@ function ReconciliationDetails() {
   const [reconciliationData, setReconciliationData] = useState(null);
   const [data, setData] = useState(null);
   const [overviewData, setOverviewData] = useState(null);
+  const [tableData, setTableData] = useState(null);
   // const overviewDataRef = useRef(null);
 
   const handleSelectedTab = (tab) => {
@@ -83,6 +84,7 @@ function ReconciliationDetails() {
         if (reconcileId) {
           const response1 = await axios.get(`${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/get-overview`);
           setOverviewData(response1.data.data.data)
+          setTableData(response1.data.data.uncertainTasks)
         }
       } catch (error) {
         console.error(error);
@@ -178,11 +180,7 @@ function ReconciliationDetails() {
                   mb: "7px",
                 }}
               >
-                Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem
-                ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum
-                dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit
-                amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem
-                ipsum dolor sit amet lorem ipsum dolor sit amet.
+                {overviewData?.[0]?.timesheetSummary}
               </Typography>
               <Typography
                 sx={{
@@ -195,7 +193,7 @@ function ReconciliationDetails() {
               >
                 Timesheet Tasks List (for Uncertain Hours)
               </Typography>
-              <TaskList columns={columnsTable2} data={overviewData} />
+              <TaskList columns={columnsTable2} data={tableData} />
             </Paper>
             <Paper
               elevation={3}
@@ -204,11 +202,11 @@ function ReconciliationDetails() {
                 flex: 1,
                 height: "35vw",
                 overflowX: "auto",
-                scrollbarWidth: "none", // For Firefox
-                msOverflowStyle: "none", // For Internet Explorer 10+
-                "&::-webkit-scrollbar": {
-                  display: "none", // For WebKit browsers like Chrome and Safari
-                },
+                // scrollbarWidth: "none", // For Firefox
+                // msOverflowStyle: "none", // For Internet Explorer 10+
+                // "&::-webkit-scrollbar": {
+                //   display: "none", // For WebKit browsers like Chrome and Safari
+                // },
               }}
             >
               <MainPanelHeader

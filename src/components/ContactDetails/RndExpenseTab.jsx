@@ -69,11 +69,11 @@ function RndExpenseTab() {
             width: "100%",
             maxWidth: "46vw",
             overflowX: "auto",
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-            "&::-webkit-scrollbar": {
-              display: "none",
-            },
+            // scrollbarWidth: "none",
+            // msOverflowStyle: "none",
+            // "&::-webkit-scrollbar": {
+            //   display: "none",
+            // },
           }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">

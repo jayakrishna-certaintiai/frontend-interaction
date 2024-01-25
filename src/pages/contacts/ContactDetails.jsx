@@ -97,11 +97,11 @@ function ContactDetails() {
             mb: 3,
             overflowY: "auto",
             overflowX: "hidden",
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-            "&::-webkit-scrollbar": {
-              display: "none",
-            },
+            // scrollbarWidth: "none",
+            // msOverflowStyle: "none",
+            // "&::-webkit-scrollbar": {
+            //   display: "none",
+            // },
           }}
         >
           <SearchboxHeader type={"All Contacts"} data={contactData}/>
