@@ -199,11 +199,6 @@ function TimesheetDetails() {
               sx={{
                 maxWidth: "100%",
                 overflowX: "auto",
-                scrollbarWidth: "none", // For Firefox
-                msOverflowStyle: "none", // For Internet Explorer 10+
-                "&::-webkit-scrollbar": {
-                  display: "none", // For WebKit browsers like Chrome and Safari
-                },
               }}
             >
               <Table>

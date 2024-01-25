@@ -57,16 +57,14 @@ function ProjectsTableStack({ data }) {
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(search)
+    console.log(search);
   };
 
   useEffect(() => {
     if (data) {
       const filteredData = data?.filter(
         (task) =>
-          task?.projectName
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase()) ||
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -77,7 +75,6 @@ function ProjectsTableStack({ data }) {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-    
   }, [data, search]);
   return (
     <>
@@ -93,14 +90,22 @@ function ProjectsTableStack({ data }) {
         onSearch={handleSearch}
       />
       <ProjectModal open={modalOpen} handleClose={handleModalClose} />
-      <TableContainer sx={{scrollbarWidth: "none", 
-            msOverflowStyle: "none", 
-            "&::-webkit-scrollbar": {
-              display: "none",
-            },}}>
+      <TableContainer
+        // sx={{
+        //   scrollbarWidth: "none",
+        //   msOverflowStyle: "none",
+        //   "&::-webkit-scrollbar": {
+        //     display: "none",
+        //   },
+        // }}
+      >
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
-          <ProjectsTableBody data={currentData} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
+          <ProjectsTableBody
+            data={currentData}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+          />
         </Table>
       </TableContainer>
       <CustomPagination

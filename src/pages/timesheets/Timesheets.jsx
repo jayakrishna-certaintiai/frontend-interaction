@@ -64,9 +64,9 @@ function Timesheets() {
     currentPage * itemsPerPage
   );
 
-  const placeholderRow = {}; 
+  const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
-    currentData.push(placeholderRow); 
+    currentData.push(placeholderRow);
   }
 
   const handleUploadClick = () => {
@@ -80,41 +80,46 @@ function Timesheets() {
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/001/A01/timesheet-upload`;
     const data = {
-        companyId: 1,
-        timesheet: formData.file,
-        month: formData.month,
-        year: formData.year,
+      companyId: 1,
+      timesheet: formData.file,
+      month: formData.month,
+      year: formData.year,
     };
 
     // Create optimisticData with a similar structure to your actual data
     const optimisticData = {
-        ...data,
-        id: new Date().getTime(), // Temporary unique ID
+      ...data,
+      id: new Date().getTime(), // Temporary unique ID
     };
 
     try {
-        // Optimistically add the new entry to your data
-        setData(prevData => [...prevData, optimisticData]);
+      // Optimistically add the new entry to your data
+      setData((prevData) => [...prevData, optimisticData]);
 
-        const response = await axios.post(apiUrl, data, {
-            headers: {
-                "Content-Type": "multipart/form-data",
-            },
-        });
-        setTimesheetData(response.data.data);
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      setTimesheetData(response.data.data);
 
-        // Update data with the response from the server
-        setData(prevData => prevData.map(item => item.id === optimisticData.id ? response.data.data : item));
+      // Update data with the response from the server
+      setData((prevData) =>
+        prevData.map((item) =>
+          item.id === optimisticData.id ? response.data.data : item
+        )
+      );
 
-        handleModalClose();
+      handleModalClose();
     } catch (error) {
-        console.error("Error uploading timesheet:", error);
+      console.error("Error uploading timesheet:", error);
 
-        // Revert optimistic update in case of an error
-        setData(prevData => prevData.filter(item => item.id !== optimisticData.id));
+      // Revert optimistic update in case of an error
+      setData((prevData) =>
+        prevData.filter((item) => item.id !== optimisticData.id)
+      );
     }
-};
-
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -134,7 +139,7 @@ function Timesheets() {
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(timesheetData)
+    console.log(timesheetData);
     // console.log(search)
   };
 
@@ -142,9 +147,7 @@ function Timesheets() {
     if (data) {
       const filteredData = data?.filter(
         (task) =>
-          task?.timesheetId
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase()) ||
+          task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.taskClassification.toLowerCase().includes(searchInput.toLowerCase()) ||
           task?.companyId?.toString()?.includes(search)
@@ -153,10 +156,9 @@ function Timesheets() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-    
   }, [data, search]);
   // console.log("currentData:", filteredRows)
-  
+
   return (
     <>
       <Paper
@@ -186,14 +188,22 @@ function Timesheets() {
           handleSubmit={handleFormSubmit}
           type={"upload"}
         />
-        <TableContainer sx={{scrollbarWidth: "none", 
-            msOverflowStyle: "none", 
-            "&::-webkit-scrollbar": {
-              display: "none",
-            },}}>
+        <TableContainer
+          // sx={{
+          //   scrollbarWidth: "none",
+          //   msOverflowStyle: "none",
+          //   "&::-webkit-scrollbar": {
+          //     display: "none",
+          //   },
+          // }}
+        >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <TimesheetTableBody data={currentData} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
+            <TimesheetTableBody
+              data={currentData}
+              currentPage={currentPage}
+              itemsPerPage={itemsPerPage}
+            />
           </Table>
         </TableContainer>
         <CustomPagination

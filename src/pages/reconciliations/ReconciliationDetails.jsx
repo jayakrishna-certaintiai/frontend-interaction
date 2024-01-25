@@ -204,11 +204,11 @@ function ReconciliationDetails() {
                 flex: 1,
                 height: "35vw",
                 overflowX: "auto",
-                scrollbarWidth: "none", // For Firefox
-                msOverflowStyle: "none", // For Internet Explorer 10+
-                "&::-webkit-scrollbar": {
-                  display: "none", // For WebKit browsers like Chrome and Safari
-                },
+                // scrollbarWidth: "none", // For Firefox
+                // msOverflowStyle: "none", // For Internet Explorer 10+
+                // "&::-webkit-scrollbar": {
+                //   display: "none", // For WebKit browsers like Chrome and Safari
+                // },
               }}
             >
               <MainPanelHeader

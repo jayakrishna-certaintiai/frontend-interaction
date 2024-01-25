@@ -35,11 +35,11 @@ const contentTextStyle = { fontSize: "13px", color: "#9F9F9F", mt: 1 };
 const scrollableContainerStyle = {
   height: "30vw", 
   overflowY: "auto",
-  scrollbarWidth: "none", 
-  msOverflowStyle: "none", 
-  "&::-webkit-scrollbar": {
-    display: "none", 
-  },
+  // scrollbarWidth: "none", 
+  // msOverflowStyle: "none", 
+  // "&::-webkit-scrollbar": {
+  //   display: "none", 
+  // },
   borderTop: "1px solid #E4E4E4",
 };
 const filterIcon = {
