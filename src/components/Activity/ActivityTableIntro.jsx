@@ -63,12 +63,12 @@ const styleConstants = {
       backgroundColor: "#00A398",
     },
     height: "40px",
-    width: "180px",
+    width: "200px",
   },
   iconStyle: { fontSize: "17px", marginRight: "3px" },
 };
 
-function ActivityTableIntro({ onSelectedTab }) {
+function ActivityTableIntro({ onSelectedTab, tab }) {
   const handleSelectedTab = (tab) => {
     onSelectedTab(tab);
   };
@@ -96,7 +96,7 @@ function ActivityTableIntro({ onSelectedTab }) {
           }}
         >
           <Button variant="contained" sx={styleConstants.newCompanyButtonStyle}>
-            {<AddIcon style={styleConstants.iconStyle} />} New Activity
+            {<AddIcon style={styleConstants.iconStyle} />} New {tab}
           </Button>
           <InputBase
             type="text"

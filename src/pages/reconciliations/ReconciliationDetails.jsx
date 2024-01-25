@@ -1,5 +1,5 @@
 import { Box, Paper, Typography } from "@mui/material";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
@@ -10,28 +10,15 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import Reconcile from "../../components/ReconciliationDetails/Reconcile";
 import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
 import Interactions from "../../components/ReconciliationDetails/Interactions";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const fieldMapping = {
-  Field0: "info",
-  Field1: "reconciliationId",
-  Field2: "time",
+  Field0: "reconcileSummary",
+  Field1: "reconcileId",
+  Field2: "reconcileRnDHoursOverride",
   Field3: "timesheetId",
 };
-
-const data = [
-  {
-    info: "PR-000000049, Apple Inc.",
-    reconciliationId: "WR-0007564",
-    time: "26 hours",
-    timesheetId: "TS_Oct23",
-  },
-  {
-    info: "PR-000000050, Burlington Corp.",
-    reconciliationId: "WR-0006483",
-    time: "47 hours",
-    timesheetId: "TS_Oct23",
-  },
-];
 
 const columnsTable1 = [
   "Non R&D Hours",
@@ -51,23 +38,15 @@ const columnsTable3 = [
   "Timestamp",
   "Modified By",
   "R&D Hours",
-  "R&D Task Description", 
-];
-
-const tableData1 = [
-  {
-    taskDate: "20/10/2023",
-    employee: "Ezra Carpenter",
-    description: "Lorem ipsum dolor sit amet",
-    taskHours: "8.00",
-  },
+  "R&D Task Description",
 ];
 
 const tableData2 = [
   {
     timestamp: "12/11/2023 14:35:23",
     modifiedBy: "Prabhu Balakrishnan",
-    taskDescription: "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore blanditiis eaque dignissimos.",
+    taskDescription:
+      "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore blanditiis eaque dignissimos.",
     rndHours: "20",
   },
 ];
@@ -76,10 +55,42 @@ const arr = ["Reconcile", "Past Revisions", "Interactions"];
 
 function ReconciliationDetails() {
   const [selectedTab, setSelectedTab] = useState("Reconcile");
+  const [reconciliationData, setReconciliationData] = useState(null);
+  const [data, setData] = useState(null);
+  const [overviewData, setOverviewData] = useState(null);
+  // const overviewDataRef = useRef(null);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
+
+  const handleSelectedItem = (selectedItemData) => {
+    // console.log("Selected Item Data:", selectedItemData);
+    setData(selectedItemData);
+  };
+
+  const reconcileId = data?.reconcileId;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/reconciliations/001/1/get-reconciliations`
+        );
+        // console.log(response.data.data);
+        setReconciliationData(response.data.data);
+
+        if (reconcileId) {
+          const response1 = await axios.get(`${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/get-overview`);
+          setOverviewData(response1.data.data.data)
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, [reconcileId]);
 
   return (
     <>
@@ -90,7 +101,7 @@ function ReconciliationDetails() {
           elevation={3}
           sx={{
             display: "flex",
-            width:"23%",
+            width: "23%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
@@ -99,14 +110,18 @@ function ReconciliationDetails() {
             overflowX: "hidden",
           }}
         >
-          <SearchboxHeader type={"Open Reconciliations"} data={data} />
+          <SearchboxHeader
+            type={"Open Reconciliations"}
+            data={reconciliationData}
+          />
           <SearchboxBody
-            data={data}
+            data={reconciliationData}
             fieldMapping={fieldMapping}
-            // onItemSelected={handleSelectedItem}
+            onItemSelected={handleSelectedItem}
+            page={"reconciliation"}
           />
         </Paper>
-        <Box sx={{ width:"77%", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
             elevation={3}
             sx={{
@@ -115,7 +130,7 @@ function ReconciliationDetails() {
             }}
           >
             <InfoboxHeader head={"WR-0007564"} page={"reconciliations"} />
-            <ReconciliationInfoboxTable />
+            <ReconciliationInfoboxTable data={overviewData}/>
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper
@@ -143,7 +158,7 @@ function ReconciliationDetails() {
               >
                 Timesheet Task Hours Classification
               </Typography>
-              <TaskHoursClassification columns={columnsTable1} />
+              <TaskHoursClassification columns={columnsTable1} data={overviewData}/>
               <Typography
                 sx={{
                   color: "#404040",
@@ -180,9 +195,11 @@ function ReconciliationDetails() {
               >
                 Timesheet Tasks List (for Uncertain Hours)
               </Typography>
-              <TaskList columns={columnsTable2} data={tableData1} />
+              <TaskList columns={columnsTable2} data={overviewData} />
             </Paper>
-            <Paper elevation={3} sx={{
+            <Paper
+              elevation={3}
+              sx={{
                 borderRadius: "20px",
                 flex: 1,
                 height: "35vw",
@@ -192,7 +209,8 @@ function ReconciliationDetails() {
                 "&::-webkit-scrollbar": {
                   display: "none", // For WebKit browsers like Chrome and Safari
                 },
-              }}>
+              }}
+            >
               <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
@@ -200,7 +218,9 @@ function ReconciliationDetails() {
                 page={"reconciliation"}
               />
               {selectedTab === "Reconcile" && <Reconcile />}
-              {selectedTab === "Past Revisions" && <PastRevisions columns={columnsTable3} data={tableData2}/>}
+              {selectedTab === "Past Revisions" && (
+                <PastRevisions columns={columnsTable3} data={tableData2} />
+              )}
               {selectedTab === "Interactions" && <Interactions />}
             </Paper>
           </Box>
