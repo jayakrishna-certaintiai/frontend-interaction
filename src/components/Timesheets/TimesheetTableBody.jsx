@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
 
@@ -19,6 +19,13 @@ const cellLinkStyle = {
 };
 
 function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
+  const navigate = useNavigate();
+
+  const handleTimesheetClick = (timesheetId) => {
+    navigate(
+      `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
+    );
+  };
   return (
     <>
       <TableBody>
@@ -28,15 +35,23 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/timesheets/details">{row?.timesheetId || ""}</Link>
+              <span onClick={() => handleTimesheetClick(row?.timesheetId)}>
+                {row?.timesheetId || ""}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.month && row?.year ? row?.month + " " + row?.year : ""}
             </TableCell>
             {/* <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell> */}
-            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row.companyId || ""}</Link></TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/contacts/info">{row?.uploadedBy || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/companies/info">{row.companyId || ""}</Link>
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {FormatDatetime(row?.uploadedOn) || ""}
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/contacts/info">{row?.uploadedBy || ""}</Link>
+            </TableCell>
             <TableCell sx={cellStyle}>{row.nonRnD || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.RnD || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>

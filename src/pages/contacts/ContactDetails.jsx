@@ -105,7 +105,7 @@ function ContactDetails() {
           }}
         >
           <SearchboxHeader type={"All Contacts"} data={contactData}/>
-          <SearchboxBody data={contactData} fieldMapping={fieldMapping} onItemSelected={handleSelectedItem}/>
+          <SearchboxBody data={contactData} fieldMapping={fieldMapping} onItemSelected={handleSelectedItem} page={"contact"}/>
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
           <Paper

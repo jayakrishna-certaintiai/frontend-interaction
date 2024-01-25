@@ -164,6 +164,7 @@ function TimesheetDetails() {
             data={filteredData}
             fieldMapping={fieldMapping}
             onItemSelected={handleSelectedItem}
+            page={"timesheet"}
           />
         </Paper>
         <Box

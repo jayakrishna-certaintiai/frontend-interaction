@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 
 const cellStyle = {
@@ -18,29 +18,47 @@ const cellLinkStyle = {
 };
 
 function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
+  const navigate = useNavigate();
+
+  const handleProjectClick = (projectId) => {
+    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
+  };
+
   return (
     <>
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
+            </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/projects/info">{row?.projectName || ""}</Link>
+              <span onClick={() => handleProjectClick(row?.projectId)}>
+                {row?.projectName || ""}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
             {/* company */}
-            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row?.companyId || ""}</Link></TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/portfolios">{row?.projectPortfolio || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/companies/info">{row?.companyId || ""}</Link>
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/portfolios">{row?.projectPortfolio || ""}</Link>
+            </TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.description || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
+              {row?.description || ""}
+            </TableCell>
 
             <TableCell sx={cellLinkStyle}>
               <Link to="/contacts/info">{row?.projectManager || ""}</Link>
             </TableCell>
 
             <TableCell sx={cellStyle}>{row?.TotalExpense || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.RnDExpenseCumulative || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.RnDExpenseCumulative || ""}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

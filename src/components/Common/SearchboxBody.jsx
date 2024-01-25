@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
+import { useSearchParams } from "react-router-dom";
 
 const styles = {
   itemBox: (isSelected) => ({
@@ -25,6 +26,33 @@ const styles = {
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [searchParams] = useSearchParams();
+  const contactId = searchParams.get("contactId");
+  const projectId = searchParams.get("projectId");
+  const timesheetId = searchParams.get("timesheetId");
+  const reconciliationId = searchParams.get("reconciliationId");
+  
+  useEffect(() => {
+    if (data && data?.length > 0) {
+      let index = -1;
+
+      if (page === "contact") {
+        index = data?.findIndex(item => item?.contactId === contactId);
+      } else if (page === "project") {
+        index = data?.findIndex(item => item?.projectId === projectId);
+      } else if (page === "timesheet") {
+        index = data?.findIndex(item => item?.timesheetId === timesheetId);
+      } else if (page === "reconciliations") {
+        index = data?.findIndex(item => item?.reconcileId === reconciliationId);
+      }
+
+      setSelectedIndex(index !== -1 ? index : 0);
+
+      if (onItemSelected) {
+        onItemSelected(data?.[index !== -1 ? index : 0]);
+      }
+    }
+  }, [data, contactId, projectId, timesheetId, reconciliationId, onItemSelected, page]);
 
   useEffect(() => {
     // Call onItemSelected with the first item's data when the component mounts or data changes

@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 
 const cellStyle = {
@@ -18,6 +18,15 @@ const cellLinkStyle = {
 };
 
 function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
+  const navigate = useNavigate();
+
+  const handleReconciliationClick = (reconciliationId) => {
+    navigate(
+      `/reconciliations/details?reconciliationId=${encodeURIComponent(
+        reconciliationId
+      )}`
+    );
+  };
   return (
     <>
       <TableBody>
@@ -27,18 +36,30 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/reconciliations/details">
+              <span onClick={() => handleReconciliationClick(row?.reconcileId)}>
                 {row?.reconcileId || ""}
-              </Link>
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.reconcileRevision || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/timesheets/details">{row?.timesheetId || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/timesheets/details">{row?.timesheetId || ""}</Link>
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.month || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/projects/info">{row?.project || ""}</Link></TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row.company || ""}</Link></TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="contacts/info">{row?.projectManager || ""}</Link></TableCell>
-            <TableCell sx={cellStyle}>{row.reconcileNonRnDHoursOverride || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.reconcileRnDHoursOverride || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/projects/info">{row?.project || ""}</Link>
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/companies/info">{row.company || ""}</Link>
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="contacts/info">{row?.projectManager || ""}</Link>
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {row.reconcileNonRnDHoursOverride || ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {row.reconcileRnDHoursOverride || ""}
+            </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row.uncertainHrs || ""}
             </TableCell>

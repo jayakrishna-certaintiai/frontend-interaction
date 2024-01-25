@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
+import { useSearchParams } from "react-router-dom";
 
 const styles = {
   itemBox: (isSelected) => ({
@@ -25,12 +26,20 @@ const styles = {
 function CompanySearchboxBody({ data, fieldMapping, onItemSelected }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
+  const [searchParams] = useSearchParams();
+  const clientId = searchParams.get("clientId");
+  // console.log("clientId: " , data);
   useEffect(() => {
-    // Call onItemSelected with the first item's data when the component mounts or data changes
-    if (data && data.length > 0 && onItemSelected) {
-      onItemSelected(data?.[selectedIndex]);
+    if (data && data?.length > 0) {
+      const index = data?.findIndex(item => item?.companyId === clientId);
+      
+      setSelectedIndex(index !== -1 ? index : 0);
+
+      if (onItemSelected) {
+        onItemSelected(data?.[index !== -1 ? index : 0]);
+      }
     }
-  }, [data, selectedIndex, onItemSelected]);
+  }, [data, clientId, onItemSelected]);
 
   const handleSelect = (index) => {
     setSelectedIndex(index);
