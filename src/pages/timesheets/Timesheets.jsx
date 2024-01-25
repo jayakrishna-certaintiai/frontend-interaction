@@ -140,14 +140,14 @@ function Timesheets() {
 
   useEffect(() => {
     if (data) {
-      const filteredData = data.filter(
+      const filteredData = data?.filter(
         (task) =>
-          task.timesheetId
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
-          task.uploadedBy.toLowerCase().includes(search.toLowerCase()) ||
+          task?.timesheetId
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+          task.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.taskClassification.toLowerCase().includes(searchInput.toLowerCase()) ||
-          task.companyId.toString().includes(search)
+          task?.companyId?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);

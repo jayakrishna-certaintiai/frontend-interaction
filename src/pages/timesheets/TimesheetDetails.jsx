@@ -116,26 +116,26 @@ function TimesheetDetails() {
   };
 
   useEffect(() => {
-    if (timesheetData && timesheetData.data && timesheetData.data.tasks) {
-      const filteredData = timesheetData.data.tasks.filter(
+    if (timesheetData && timesheetData?.data && timesheetData?.data?.tasks) {
+      const filteredData = timesheetData?.data?.tasks?.filter(
         (task) =>
-          task.taskDescription
-            .toLowerCase()
-            .includes(searchInput.toLowerCase()) ||
+          task?.taskDescription
+            ?.toLowerCase()
+            ?.includes(searchInput?.toLowerCase()) ||
           // task.employee.toLowerCase().includes(searchInput.toLowerCase()) ||
-          task.taskClassification
-            .toLowerCase()
-            .includes(searchInput.toLowerCase()) ||
-          task.taskId.toString().includes(searchInput)
+          task?.taskClassification
+            ?.toLowerCase()
+            ?.includes(searchInput?.toLowerCase()) ||
+          task?.taskId?.toString()?.includes(searchInput)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
     }
     if (Tsdata) {
-      const filteredData = Tsdata.filter(
+      const filteredData = Tsdata?.filter(
         (task) =>
-          task.timesheetId.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyId.toString().includes(search)
+          task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredData(filteredData);
