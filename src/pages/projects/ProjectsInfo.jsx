@@ -135,6 +135,7 @@ function ProjectsInfo() {
             data={filteredRows}
             fieldMapping={fieldMapping}
             onItemSelected={handleSelectedItem}
+            page={"project"}
           />
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>

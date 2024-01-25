@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@mui/material";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
+import { Link } from "react-router-dom";
 
 const styles = {
   boxStyle: {
@@ -59,7 +60,7 @@ function TimesheetInfoboxTable({ info }) {
                     textDecoration: "underline",
                   }}
                 >
-                  {info?.companyId}
+                  <Link to="/companies/info">{info?.companyId}</Link>
                 </TableCell>
                 <TableCell sx={styles.tableCell}>{FormatDatetime(info?.uploadedOn)}</TableCell>
                 <TableCell
@@ -69,7 +70,7 @@ function TimesheetInfoboxTable({ info }) {
                     textDecoration: "underline",
                   }}
                 >
-                  {info?.uploadedBy}
+                  <Link to="/contacts/info">{info?.uploadedBy}</Link>
                 </TableCell>
               </TableRow>
             </TableBody>

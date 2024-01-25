@@ -29,14 +29,14 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
             {/* company */}
-            <TableCell sx={cellLinkStyle}>{row?.companyId || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.projectPortfolio || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row?.companyId || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/portfolios">{row?.projectPortfolio || ""}</Link></TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.description || ""}</TableCell>
 
             <TableCell sx={cellLinkStyle}>
-              <Link to="/contacts/info">{row?.projectManager || "N/A"}</Link>
+              <Link to="/contacts/info">{row?.projectManager || ""}</Link>
             </TableCell>
 
             <TableCell sx={cellStyle}>{row?.TotalExpense || ""}</TableCell>

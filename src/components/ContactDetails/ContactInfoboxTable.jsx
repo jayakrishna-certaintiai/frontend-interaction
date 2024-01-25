@@ -8,6 +8,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
+import { Link } from "react-router-dom";
 
 const styles = {
   boxStyle: {
@@ -56,7 +57,7 @@ function ContactInfoboxTable({data}) {
                     textDecoration: "underline",
                   }}
                 >
-                  {data?.companyId}
+                  <Link to="/companies/info">{data?.companyId}</Link>
                 </TableCell>
                 <TableCell
                   sx={{

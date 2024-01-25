@@ -49,7 +49,7 @@ function Reconcile() {
           mt: 1,
         }}
       >
-        Distribute Uncertain Hours: <span style={{ color: "#FD5707" }}>26</span>
+        Distribute Uncertain Hours: <span style={{ color: "#FD5707" }}>20.00</span>
       </Typography>
       <Box
         sx={{ display: "flex", px: 3, mt: 1, justifyContent: "space-between" }}

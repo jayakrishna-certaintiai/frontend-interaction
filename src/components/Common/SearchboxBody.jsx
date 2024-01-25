@@ -55,13 +55,13 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
                   (item?.lastName ? " " + item.lastName : "")}
               </span>
             )}
-            {fieldMapping.Field2 && (
+            {!(page==="project") && fieldMapping.Field2 && (
               <span style={styles.detailText}>
                 {item[fieldMapping.Field2] +
                   (page === "reconciliation" ? " hours" : "")}
               </span>
             )}
-            {/* {page==="project" && <span style={styles.detailText}>Field N/A</span>} */}
+            {page==="project" && <span style={styles.detailText}>{""}</span>}
             {!fieldMapping.Field2 && (
               <span style={styles.detailText}>
                 {item?.month && item?.year
