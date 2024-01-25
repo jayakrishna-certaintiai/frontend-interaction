@@ -127,7 +127,7 @@ function Activity() {
           mb: 3,
         }}
       >
-        <ActivityTableIntro onSelectedTab={handleSelectedTab} />
+        <ActivityTableIntro onSelectedTab={handleSelectedTab} tab={selectedTab}/>
         <TableContainer
           sx={{
             scrollbarWidth: "none",
