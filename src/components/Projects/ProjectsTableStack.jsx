@@ -64,14 +64,14 @@ function ProjectsTableStack({ data }) {
     if (data) {
       const filteredData = data?.filter(
         (task) =>
-          task.projectName
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
-          task.projectId.toLowerCase().includes(search.toLowerCase()) ||
+          task?.projectName
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+          task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
-          task.description.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyId.toString().includes(search) ||
-          task.accountingYear.toString().includes(search)
+          task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toString()?.includes(search) ||
+          task?.accountingYear?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);

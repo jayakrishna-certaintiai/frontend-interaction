@@ -111,15 +111,15 @@ function Contacts() {
 
   useEffect(() => {
     if (data) {
-      const filteredData = data.filter(
+      const filteredData = data?.filter(
         (task) =>
-          task.firstName
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
-          task.lastName.toLowerCase().includes(search.toLowerCase()) ||
+          task?.firstName
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+          task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
-          task.email.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyId.toString().includes(search)
+          task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toString()?.includes(search)
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

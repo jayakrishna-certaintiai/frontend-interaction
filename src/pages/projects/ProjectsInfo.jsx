@@ -94,11 +94,11 @@ function ProjectsInfo() {
 
   useEffect(() => {
     if (projectsData) {
-      const filteredData = projectsData.filter(
+      const filteredData = projectsData?.filter(
         (task) =>
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
-          task.projectName.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyId.toString().includes(search)
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
