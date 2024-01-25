@@ -9,6 +9,7 @@ import {
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import StarIcon from "@mui/icons-material/Star";
 import StarOutlineIcon from "@mui/icons-material/StarOutline";
+import FormatDatetime from "../../utils/helper/FormatDatetime.jsx"
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -55,13 +56,13 @@ function ActivityTabTableBody({ data, tab }) {
               </IconButton>
             </TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {row?.timestamp || ""}
+              {FormatDatetime(row?.interactionTime) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.type || ""}</TableCell>
+            <TableCell sx={{...cellStyle,textTransform:"capitalize"}}>{row?.interactionActivityType || ""}</TableCell>
             {(tab === "Activity" || tab === "Interactions") && (
               <>
-                <TableCell sx={cellLinkStyle}>{row?.to || ""}</TableCell>
-                <TableCell sx={cellLinkStyle}>{row?.from || ""}</TableCell>
+                <TableCell sx={cellLinkStyle}>{row?.interactionTo || ""}</TableCell>
+                <TableCell sx={cellLinkStyle}>{row?.interactionFrom || ""}</TableCell>
               </>
             )}
             {tab === "Tasks" && (
@@ -75,8 +76,8 @@ function ActivityTabTableBody({ data, tab }) {
             {tab === "Interactions" && (
               <TableCell sx={cellLinkStyle}>{row?.project || ""}</TableCell>
             )}
-            <TableCell sx={cellStyle}>{row.subject || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.body || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.interactionSubject || ""}</TableCell>
+            <TableCell sx={{...cellStyle,textTransform:"capitalize"}}>{row?.interactionDesc || ""}</TableCell>
             <TableCell align="center" sx={cellStyle}>
               <OpenInNewIcon
                 sx={{

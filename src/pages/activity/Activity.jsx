@@ -1,8 +1,10 @@
 import { Paper, Table, TableContainer } from "@mui/material";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ActivityTableIntro from "../../components/Activity/ActivityTableIntro";
 import TableHeader from "../../components/Common/TableHeader";
 import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const tableData1 = {
   columns: [
@@ -18,59 +20,59 @@ const tableData1 = {
   rows: [
     {
       id: 1,
-      timestamp: "29/10/2023 12:45:34",
-      type: "Email",
+      interactionTime: "2024-01-23T01:40:06.000Z",
+      interactionActivityType: "Email",
       status:"Pending",
-      to: "Prabhu Balakrishnan",
-      from: "Adam Smith",
+      interactionTo: "Prabhu Balakrishnan",
+      interactionFrom: "Adam Smith",
       assignee: "Prabhu Balakrishnan",
       assigner: "Adam Smith",
       relatedTo: "Contact - Adam Smith",
       project: "PR-000000049",
-      subject: "Information Pending",
-      body: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
+      interactionSubject: "Information Pending",
+      interactionDesc: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
     },
     {
       id: 2,
-      timestamp: "29/10/2023 12:45:53",
-      type: "Meeting",
+      interactionTime: "2024-01-24T04:24:09.000Z",
+      interactionActivityType: "Meeting",
       status:"Pending",
-      to: "Adam Smith",
-      from: "Prabhu Balakrishnan",
+      interactionTo: "Adam Smith",
+      interactionFrom: "Prabhu Balakrishnan",
       assignee: "Adam Smith",
       assigner: "Prabhu Balakrishnan",
       relatedTo: "Document",
       project: "PR-000000049",
-      subject: "Document POC",
-      body: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
+      interactionSubject: "Document POC",
+      interactionDesc: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
     },
     {
       id: 3,
-      timestamp: "29/10/2023 11:04:03",
-      type: "Call",
+      interactionTime: "2024-01-24T07:46:44.000Z",
+      interactionActivityType: "Call",
       status:"Pending",
-      to: "Adam Smith",
-      from: "Prabhu Balakrishnan",
+      interactionTo: "Adam Smith",
+      interactionFrom: "Prabhu Balakrishnan",
       assignee: "Adam Smith",
       assigner: "Prabhu Balakrishnan",
       relatedTo: "Apple Inc.",
       project: "PR-000000049",
-      subject: "Information Pending",
-      body: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
+      interactionSubject: "Information Pending",
+      interactionDesc: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
     },
     {
       id: 4,
-      timestamp: "28/10/2023 16:51:23",
-      type: "Email",
+      interactionTime: "2024-01-25T02:22:34.000Z",
+      interactionActivityType: "Email",
       status:"Pending",
-      to: "Adam Smith",
-      from: "Prabhu Balakrishnan",
+      interactionTo: "Adam Smith",
+      interactionFrom: "Prabhu Balakrishnan",
       assignee: "Adam Smith",
       assigner: "Prabhu Balakrishnan",
       relatedTo: "Contact - Adam Smith",
       project: "PR-000000049",
-      subject: "Information Pending",
-      body: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
+      interactionSubject: "Information Pending",
+      interactionDesc: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
     },
   ],
 };
@@ -103,6 +105,7 @@ const tableData3 = {
 
 function Activity() {
   const [selectedTab, setSelectedTab] = useState("Activity");
+  const [data, setData] = useState(null);
   const currentData = tableData1?.rows;
 
   const placeholderRow = {};
@@ -110,9 +113,25 @@ function Activity() {
     currentData.push(placeholderRow);
   }
 
-  const handleSelectedTab = (tab) => {
+  const handleSelectedTab = (tab) => { 
     setSelectedTab(tab);
   };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/interactions/001/1/get-interactions`
+        );
+        // console.log(response.data.data);
+        setData(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <>
@@ -147,7 +166,7 @@ function Activity() {
             {selectedTab === "Interactions" && (
               <>
                 <TableHeader tableData={tableData2} page={"activity"} />
-                <ActivityTabTableBody data={currentData} tab={"Interactions"}/>
+                <ActivityTabTableBody data={data} tab={"Interactions"}/>
               </>
             )}
             {/* {selectedTab === "Tasks" && (
