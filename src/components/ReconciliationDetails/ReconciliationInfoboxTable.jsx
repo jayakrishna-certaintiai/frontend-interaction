@@ -30,6 +30,7 @@ const styles = {
   tableCell: {
     fontSize: "13px",
     whiteSpace: "nowrap",
+    textTransform: "capitalize",
   },
   iconStyle: {
     backgroundColor: "#FD5707",
@@ -40,7 +41,8 @@ const styles = {
   },
 };
 
-function ReconciliationInfoboxTable() {
+function ReconciliationInfoboxTable({data}) {
+  // console.log("data:", data);
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -69,16 +71,16 @@ function ReconciliationInfoboxTable() {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>Open</TableCell>
+                <TableCell sx={styles.tableCell}>{data?.[0]?.reconcileStatus}</TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
                     color: "#FD5707",
                   }}
                 >
-                  26
+                  {data?.[0]?.timesheetUncertainHours}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>0</TableCell>
+                <TableCell sx={styles.tableCell}>{data?.[0]?.reconcileRevision}</TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -87,9 +89,9 @@ function ReconciliationInfoboxTable() {
                     cursor: "pointer",
                   }}
                 >
-                  TS_Oct23
+                  {data?.[0]?.timesheetId}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>October 2023</TableCell>
+                <TableCell sx={styles.tableCell}>{data?.[0]?.timesheetMonth?.substring(0,3) + " " + data?.[0]?.timesheetYear}</TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -98,17 +100,7 @@ function ReconciliationInfoboxTable() {
                     cursor: "pointer",
                   }}
                 >
-                  Project 1
-                </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  Apple Inc.
+                  {data?.[0]?.projectId}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -118,7 +110,17 @@ function ReconciliationInfoboxTable() {
                     cursor: "pointer",
                   }}
                 >
-                  Ezra Carpenter
+                  {data?.[0]?.company || ""}
+                </TableCell>
+                <TableCell
+                  sx={{
+                    ...styles.tableCell,
+                    color: "#00A398",
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                  }}
+                >
+                  {data?.[0]?.projectManager || ""}
                 </TableCell>
               </TableRow>
             </TableBody>

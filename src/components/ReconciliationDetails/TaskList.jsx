@@ -36,7 +36,7 @@ function TaskList({ columns, data }) {
       <Table>
         <TableHead>
           <TableRow sx={headerRowStyle}>
-            {columns.map((column, index) => (
+            {columns?.map((column, index) => (
               <TableCell
                 key={index}
                 sx={{
@@ -57,13 +57,13 @@ function TaskList({ columns, data }) {
           {rows?.map((item, index) => (
             <TableRow key={index}>
               <TableCell sx={cellStyle}>
-                {item?.taskDate || ""}
+                {item?.[0]?.taskDate || ""}
               </TableCell>
-              <TableCell sx={cellStyle}>{item?.employee || ""}</TableCell>
+              <TableCell sx={cellStyle}>{item?.[0]?.teamMemberId || ""}</TableCell>
               <TableCell sx={cellStyle}>
-                {item?.description || ""}
+                {item?.[0]?.taskDescription || ""}
               </TableCell>
-              <TableCell sx={{...cellStyle, borderRight:"none"}}>{item?.taskHours || ""}</TableCell>
+              <TableCell sx={{...cellStyle, borderRight:"none"}}>{item?.[0]?.taskEffort || ""}</TableCell>
             </TableRow>
           ))}
         </TableBody>

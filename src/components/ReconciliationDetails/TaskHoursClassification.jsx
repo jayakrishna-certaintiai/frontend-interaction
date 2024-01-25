@@ -39,7 +39,7 @@ const tableContainerStyle = {
   },
 };
 
-function TaskHoursClassification({ columns }) {
+function TaskHoursClassification({ columns, data }) {
   return (
     <Box sx={tableContainerStyle}>
       <Table>
@@ -54,10 +54,10 @@ function TaskHoursClassification({ columns }) {
         </TableHead>
         <TableBody>
           <TableRow>
-            <TableCell sx={cellStyle}>{1321 || ""}</TableCell>
-            <TableCell sx={cellStyle}>{285 || ""}</TableCell>
-            <TableCell sx={cellStyle}>{"$1300" || ""}</TableCell>
-            <TableCell sx={cellStyle}>{26 || ""}</TableCell>
+            <TableCell sx={cellStyle}>{data?.[0]?.reconcileNonRnDHoursOverride || ""}</TableCell>
+            <TableCell sx={cellStyle}>{data?.[0]?.reconcileRnDHoursOverride || ""}</TableCell>
+            <TableCell sx={cellStyle}>{"$ " + data?.[0]?.reconcileNonRnDHoursOverride || ""}</TableCell>
+            <TableCell sx={cellStyle}>{data?.[0]?.timesheetUncertainHours || ""}</TableCell>
           </TableRow>
         </TableBody>
       </Table>
