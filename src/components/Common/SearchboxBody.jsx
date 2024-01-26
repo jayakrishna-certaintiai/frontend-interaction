@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 
@@ -25,47 +25,45 @@ const styles = {
 };
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
   const [searchParams] = useSearchParams();
   const contactId = searchParams.get("contactId");
   const projectId = searchParams.get("projectId");
   const timesheetId = searchParams.get("timesheetId");
   const reconciliationId = searchParams.get("reconciliationId");
   
-  useEffect(() => {
+  const initialIndex = useMemo(() => {
     if (data && data?.length > 0) {
-      let index = -1;
-
-      if (page === "contact") {
-        index = data?.findIndex(item => item?.contactId === contactId);
-      } else if (page === "project") {
-        index = data?.findIndex(item => item?.projectId === projectId);
-      } else if (page === "timesheet") {
-        index = data?.findIndex(item => item?.timesheetId === timesheetId);
-      } else if (page === "reconciliations") {
-        index = data?.findIndex(item => item?.reconcileId === reconciliationId);
-      }
-
-      setSelectedIndex(index !== -1 ? index : 0);
-
-      if (onItemSelected) {
-        onItemSelected(data?.[index !== -1 ? index : 0]);
+      switch (page) {
+        case "contact":
+          return data?.findIndex(item => item?.contactId === contactId) || 0;
+        case "project":
+          return data?.findIndex(item => item?.projectId === projectId) || 0;
+        case "timesheet":
+          return data?.findIndex(item => item?.timesheetId === timesheetId) || 0;
+        case "reconciliations":
+          return data?.findIndex(item => item?.reconcileId === reconciliationId) || 0;
+        default:
+          return 0;
       }
     }
-  }, [data, contactId, projectId, timesheetId, reconciliationId, onItemSelected, page]);
+    return 0;
+  }, [data, contactId, projectId, timesheetId, reconciliationId, page]);
+
+  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
 
   useEffect(() => {
-    // Call onItemSelected with the first item's data when the component mounts or data changes
-    if (data && data.length > 0 && onItemSelected) {
-      onItemSelected(data?.[selectedIndex]);
-    }
-  }, [data, selectedIndex, onItemSelected]);
+    setSelectedIndex(initialIndex);
+  }, [initialIndex]);
 
+  useEffect(() => {
+    if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
+      onItemSelected(data[selectedIndex]);
+    }
+  }, [selectedIndex, onItemSelected, data]);
+
+  // Handler for selection
   const handleSelect = (index) => {
     setSelectedIndex(index);
-    if (onItemSelected) {
-      onItemSelected(data?.[index]);
-    }
   };
 
   return (
