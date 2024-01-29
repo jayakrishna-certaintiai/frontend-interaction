@@ -26,6 +26,11 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
       `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
     );
   };
+
+  const handleCompanyClick = (companyId) => {
+    navigate(`/companies/info?clientId=${encodeURIComponent(companyId)}`);
+  };
+
   return (
     <>
       <TableBody>
@@ -43,9 +48,17 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
               {row?.month && row?.year ? row?.month + " " + row?.year : ""}
             </TableCell>
             {/* <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell> */}
-            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row.companyName || ""}</Link></TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/contacts/info">{row?.uploadedBy || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <span onClick={() => handleCompanyClick(row?.companyId)}>
+                {row?.companyName || ""}
+              </span>
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {FormatDatetime(row?.uploadedOn) || ""}
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/contacts/info">{row?.uploadedBy || ""}</Link>
+            </TableCell>
             <TableCell sx={cellStyle}>{row.nonRnD || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.RnD || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>

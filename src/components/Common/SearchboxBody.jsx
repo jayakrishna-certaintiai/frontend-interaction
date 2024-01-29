@@ -77,8 +77,8 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           <Box sx={styles.detailBox}>
             {fieldMapping.Field1 && (
               <span style={styles.projectTypography}>
-                {item[fieldMapping.Field1] +
-                  (item?.lastName ? " " + item.lastName : "")}
+                {item[fieldMapping.Field1]?.substring(0,15) +
+                  (page==="reconciliation" ? "..." : (item?.lastName ? " " + item.lastName : ""))}
               </span>
             )}
             {!(page==="project") && fieldMapping.Field2 && (
