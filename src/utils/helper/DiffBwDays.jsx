@@ -10,7 +10,7 @@ export const DiffBwDays = (dates) => {
 
   // Find the minimum date
   const minDate = new Date(Math.min(...dateObjects));
-  minDate.setDate(minDate.getDate() - 7);
+  // minDate.setDate(minDate.getDate() - 7);
 
   // Calculate the differences against the minimum date
   const differences = dateObjects.map(

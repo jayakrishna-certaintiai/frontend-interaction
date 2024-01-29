@@ -86,7 +86,7 @@ function ProjectsInfoboxTable({ info }) {
                 >
                   {info?.uncertainHoursCumulative}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{info?.companyId}</TableCell>
+                <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.projectManager}
                 </TableCell>

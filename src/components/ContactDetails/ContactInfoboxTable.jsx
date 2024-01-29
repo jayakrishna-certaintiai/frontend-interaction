@@ -57,7 +57,7 @@ function ContactInfoboxTable({data}) {
                     textDecoration: "underline",
                   }}
                 >
-                  <Link to="/companies/info">{data?.companyId}</Link>
+                  <Link to="/companies/info">{data?.companyName}</Link>
                 </TableCell>
                 <TableCell
                   sx={{

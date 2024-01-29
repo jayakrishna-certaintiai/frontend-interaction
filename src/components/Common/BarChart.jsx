@@ -12,10 +12,11 @@ const headerStyle = {
 function BarChart({ title, categories, data, dataType, labels }) {
   const [labelObj, setLabelObj] = useState(null);
   const [ascending, setAscending] = useState(true);
-
+console.log("labels:", labels);
   useEffect(() => {
     // console.log("data:",data, "labels:",labels)
     setLabelObj(createObjectFromArray(data, labels));
+    console.log("log:",data, labels)
   }, [data, labels]);
 
   const categoryToDataMap = {};

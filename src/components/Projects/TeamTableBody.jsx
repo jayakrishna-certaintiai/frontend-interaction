@@ -40,12 +40,12 @@ function TeamTableBody({ filledRows }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.name || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.companyName || ""}</TableCell>
             <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{FormatDatetime(row?.startDate) || ""}</TableCell>
             <TableCell sx={cellStyle}>{FormatDatetime(row?.EndDate) || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.contactEmail || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.contactFirstName && <MoreVertIcon sx={{ color: "#9F9F9F" }} />}
             </TableCell>
