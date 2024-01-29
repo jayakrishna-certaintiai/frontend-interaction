@@ -72,7 +72,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
-              <Link to="/companies/info">{row?.companyId || ""}</Link>{" "}
+              <Link to="/companies/info">{row?.companyName || ""}</Link>{" "}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.email || ""}</TableCell>

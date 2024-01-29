@@ -16,7 +16,7 @@ import axios from "axios";
 // import Documents from "../../components/Projects/Documents";
 
 const fieldMapping = {
-  Field0: "companyId",
+  Field0: "companyName",
   // Field1: "projectId",
   Field2: "projectManager",
   Field3: "projectName",

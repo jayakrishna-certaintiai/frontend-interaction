@@ -16,7 +16,7 @@ import axios from "axios";
 const arr = ["Details", "Projects", "R&D Expense", "Salary"];
 
 const fieldMapping = {
-  Field0: "companyId",
+  Field0: "companyName",
   Field1: "firstName",
   Field2: "phone", 
   Field3: "employeeTitle",
