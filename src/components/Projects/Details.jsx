@@ -108,7 +108,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.companyId || ""}
+              value={data?.overview?.companyName || ""}
               disabled
             />
           </Box>

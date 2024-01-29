@@ -86,7 +86,7 @@ function Timesheet({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "46.7vw",
+            maxWidth: "47vw",
             overflowX: "auto",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",

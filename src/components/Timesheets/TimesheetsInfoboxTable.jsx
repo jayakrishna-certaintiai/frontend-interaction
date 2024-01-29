@@ -60,7 +60,7 @@ function TimesheetInfoboxTable({ info }) {
                     textDecoration: "underline",
                   }}
                 >
-                  <Link to="/companies/info">{info?.companyId}</Link>
+                  <Link to="/companies/info">{info?.companyName}</Link>
                 </TableCell>
                 <TableCell sx={styles.tableCell}>{FormatDatetime(info?.uploadedOn)}</TableCell>
                 <TableCell

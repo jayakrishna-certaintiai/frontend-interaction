@@ -112,7 +112,7 @@ function DetailsTab({data}) {
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
           <Box>
             <InputLabel sx={styles.label}>Company</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} name="companyId" value={data?.companyId || ""} disabled/>
+            <InputBase type="text" sx={styles.inputBase} name="companyId" value={data?.companyName || ""} disabled/>
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Title</InputLabel>

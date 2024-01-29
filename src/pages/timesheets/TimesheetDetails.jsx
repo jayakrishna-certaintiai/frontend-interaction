@@ -11,7 +11,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 
 const fieldMapping = {
-  Field0: "companyId",
+  Field0: "companyName",
   Field1: "timesheetId",
   // Field2: "month",
   // Field3: "projectID",

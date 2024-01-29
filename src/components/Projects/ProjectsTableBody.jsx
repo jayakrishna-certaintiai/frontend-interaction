@@ -29,7 +29,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
             {/* company */}
-            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row?.companyId || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row?.companyName || ""}</Link></TableCell>
             <TableCell sx={cellLinkStyle}><Link to="/portfolios">{row?.projectPortfolio || ""}</Link></TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
