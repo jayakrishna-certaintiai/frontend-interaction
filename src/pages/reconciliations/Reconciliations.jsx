@@ -44,7 +44,7 @@ function Reconciliations() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [data, setData] = useState(null);
 
-  const totalPages = Math.ceil(tableData?.rows?.length / itemsPerPage);
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -97,7 +97,7 @@ function Reconciliations() {
         <TableIntro
           heading={"Open Reconciliations"}
           page={"reconciliation"}
-          totalItems={tableData?.rows?.length || 0}
+          totalItems={data?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           // onUploadClick={handleUploadClick}
