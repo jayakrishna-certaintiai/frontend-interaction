@@ -34,9 +34,9 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>{row?.reconcileRevision || ""}</TableCell>
             <TableCell sx={cellLinkStyle}><Link to="/timesheets/details">{row?.timesheetId || ""}</Link></TableCell>
             <TableCell sx={cellStyle}>{row?.month || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/projects/info">{row?.project || ""}</Link></TableCell>
+            {/* <TableCell sx={cellLinkStyle}><Link to="/projects/info">{row?.project || ""}</Link></TableCell> */}
             <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row.company || ""}</Link></TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="contacts/info">{row?.projectManager || ""}</Link></TableCell>
+            {/* <TableCell sx={cellLinkStyle}><Link to="contacts/info">{row?.projectManager || ""}</Link></TableCell> */}
             <TableCell sx={cellStyle}>{row.reconcileNonRnDHoursOverride || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.reconcileRnDHoursOverride || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>

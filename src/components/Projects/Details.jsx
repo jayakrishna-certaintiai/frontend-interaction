@@ -64,7 +64,6 @@ function Details({ data }) {
       [key]: !prevState[key],
     }));
   };
-
   return (
     <>
       <Box sx={styles.mainBox}>
@@ -79,7 +78,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.projectName || ""}
+              value={data?.overview?.[0]?.projectName || ""}
               disabled
             />
           </Box>
@@ -88,7 +87,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.projectId || ""}
+              value={data?.overview?.[0]?.projectId || ""}
               disabled
             />
           </Box>
@@ -97,7 +96,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.status || ""}
+              value={data?.overview?.[0]?.status || ""}
               disabled
             />
           </Box>
@@ -108,7 +107,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.companyName || ""}
+              value={data?.overview?.[0]?.companyName || ""}
               disabled
             />
           </Box>
@@ -117,7 +116,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.projectPortfolio || ""}
+              value={data?.overview?.[0]?.projectPortfolio || ""}
               disabled
             />
           </Box>
@@ -126,7 +125,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.projectManager || ""}
+              value={data?.overview?.[0]?.projectManager || ""}
               disabled
             />
           </Box>
@@ -137,7 +136,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.projectType || ""}
+              value={data?.overview?.[0]?.projectType || ""}
               disabled
             />
           </Box>
@@ -146,7 +145,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.projectsIndustry || ""}
+              value={data?.overview?.[0]?.projectsIndustry || ""}
               disabled
             />
           </Box>
@@ -155,7 +154,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.accountingYear || ""}
+              value={data?.overview?.[0]?.accountingYear || ""}
               disabled
             />
           </Box>
@@ -168,7 +167,7 @@ function Details({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={data?.overview?.EmpBlendedRatePerHour || ""}
+              value={data?.overview?.[0]?.EmpBlendedRatePerHour || ""}
               disabled
             />
           </Box>
@@ -215,7 +214,7 @@ function Details({ data }) {
                 <InputBase
                   type="text"
                   sx={styles.inputBase}
-                  value={data?.overview?.plannedDuration || ""}
+                  value={data?.overview?.[0]?.plannedDuration || ""}
                   disabled
                 />
               </Box>
@@ -226,7 +225,7 @@ function Details({ data }) {
                 <InputBase
                   type="text"
                   sx={styles.inputBase}
-                  value={FormatDatetime(data?.overview?.actualStartDate) || ""}
+                  value={FormatDatetime(data?.overview?.[0]?.actualStartDate) || ""}
                   disabled
                 />
               </Box>
@@ -235,7 +234,7 @@ function Details({ data }) {
                 <InputBase
                   type="text"
                   sx={styles.inputBase}
-                  value={FormatDatetime(data?.overview?.actualEndDate) || ""}
+                  value={FormatDatetime(data?.overview?.[0]?.actualEndDate) || ""}
                   disabled
                 />
               </Box>
@@ -244,7 +243,7 @@ function Details({ data }) {
                 <InputBase
                   type="text"
                   sx={styles.inputBase}
-                  value={data?.overview?.actualDuration || ""}
+                  value={data?.overview?.[0]?.actualDuration || ""}
                   disabled
                 />
               </Box>
@@ -282,7 +281,7 @@ function Details({ data }) {
                   borderRadius: "20px",
                 },
               }}
-              value={data?.overview?.description || ""}
+              value={data?.overview?.[0]?.description || ""}
               disabled
             />
             <InputLabel sx={styles.label}>Nature of Project</InputLabel>
@@ -295,7 +294,7 @@ function Details({ data }) {
                   borderRadius: "20px",
                 },
               }}
-              value={data?.overview?.natureofProject || ""}
+              value={data?.overview?.[0]?.natureofProject || ""}
               disabled
             />
             <InputLabel sx={styles.label}>Technologies to be used</InputLabel>
@@ -308,7 +307,7 @@ function Details({ data }) {
                   borderRadius: "20px",
                 },
               }}
-              value={data?.overview?.techStack || ""}
+              value={data?.overview?.[0]?.techStack || ""}
               disabled
             />
             <InputLabel sx={styles.label}>Accomplishment Criteria</InputLabel>
@@ -321,7 +320,7 @@ function Details({ data }) {
                   borderRadius: "20px",
                 },
               }}
-              value={data?.overview?.successCriteria || ""}
+              value={data?.overview?.[0]?.successCriteria || ""}
               disabled
             />
           </Box>

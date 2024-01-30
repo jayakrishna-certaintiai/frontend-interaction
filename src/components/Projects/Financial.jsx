@@ -1,12 +1,13 @@
 import React from "react";
-import { Box, InputBase, InputLabel} from "@mui/material";
+import { Box, InputBase, InputLabel } from "@mui/material";
 import LineChart from "../Common/LineChart";
 import UpdationDetails from "../Common/UpdationDetails";
 
 const styles = {
   label: {
     color: "#404040",
-    fontSize: "14px",
+    fontSize: "13px",
+    fontWeight: 500,
   },
   inputBase: {
     borderRadius: "20px",
@@ -17,7 +18,7 @@ const styles = {
   },
 };
 
-function Financial() {
+function Financial({ data }) {
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
@@ -28,22 +29,43 @@ function Financial() {
             justifyContent: "space-between",
             mt: 1,
             gap: 2,
+            px: 1,
           }}
         >
           <Box>
             <InputLabel sx={styles.label}>Total Budget</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={`$ ${data?.[0]?.TotalExpense || ""}`}
+              disabled
+              // startAdornment={
+              //   <InputAdornment position="start">$</InputAdornment>
+              // }
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Total Expenses Cumulated</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={`$ ${data?.[0]?.projectRnDExpense || ""}`}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>R&D Expenses Cumulated</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} />
+            <InputBase
+              type="text"
+              sx={styles.inputBase}
+              value={`$ ${data?.[0]?.TotalExpense || ""}`}
+              disabled
+            />
           </Box>
         </Box>
-        <LineChart />
+        <Box sx={{ px: 1 }}>
+          <LineChart />
+        </Box>
       </Box>
     </>
   );
