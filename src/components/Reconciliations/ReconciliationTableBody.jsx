@@ -67,7 +67,7 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
               </span>
             </TableCell> */}
             <TableCell sx={cellLinkStyle}>
-              <Link to="/companies/info">{row?.company || ""}</Link>
+              <Link to="/companies/info">{row?.companyName || ""}</Link>
             </TableCell>
             {/* <TableCell sx={cellLinkStyle}>
               <Link to="contacts/info">{row?.projectManager || ""}</Link>

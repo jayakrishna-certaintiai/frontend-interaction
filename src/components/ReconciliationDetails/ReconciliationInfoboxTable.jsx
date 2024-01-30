@@ -137,7 +137,7 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  {data?.[0]?.company || ""}
+                  {data?.[0]?.companyName || ""}
                 </TableCell>
                 <TableCell
                   sx={{
