@@ -131,7 +131,7 @@ function ReconciliationDetails() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={"WR-0007564"} page={"reconciliations"} />
+            <InfoboxHeader head={data?.reconcileId} page={"reconciliations"} />
             <ReconciliationInfoboxTable data={overviewData}/>
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
