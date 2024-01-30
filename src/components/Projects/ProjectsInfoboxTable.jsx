@@ -42,7 +42,11 @@ const styles = {
   },
 };
 
-function ProjectsInfoboxTable({ info }) {
+function ProjectsInfoboxTable({ info, onSelectedChange }) {
+  const handleClick = (tab) => {
+    console.log(tab);
+    onSelectedChange(tab);
+  };
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -62,7 +66,9 @@ function ProjectsInfoboxTable({ info }) {
                     color: "#FD5707",
                     display: "flex",
                     alignItems: "center",
+                    cursor: "pointer",
                   }}
+                  onClick={() => handleClick("Timesheets")}
                 >
                   Uncertain Hours <ChevronRightIcon sx={styles.iconStyle} />
                 </TableCell>
@@ -73,15 +79,20 @@ function ProjectsInfoboxTable({ info }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>{info?.RnDHoursCumulative}</TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.RnDExpenseCumulative ? (`$` + info?.RnDExpenseCumulative) : ""}
+                  {info?.RnDHoursCumulative}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.RnDExpenseCumulative
+                    ? `$` + info?.RnDExpenseCumulative
+                    : ""}
                 </TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
                     color: "#FD5707",
                     textDecoration: "underline",
+                    cursor: "pointer",
                   }}
                 >
                   {info?.uncertainHoursCumulative}
@@ -90,7 +101,9 @@ function ProjectsInfoboxTable({ info }) {
                 <TableCell sx={styles.tableCell}>
                   {info?.projectManager}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{FormatDatetime(info?.startDate)}</TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {FormatDatetime(info?.startDate)}
+                </TableCell>
               </TableRow>
             </TableBody>
           </Table>

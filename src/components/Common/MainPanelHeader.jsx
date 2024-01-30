@@ -1,13 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Toolbar, Button } from "@mui/material";
 
-function MainPanelHeader({ arr, first, onSelectedChange, page }) {
-  const [selectedButton, setSelectedButton] = useState(first);
+function MainPanelHeader({ arr, first, onSelectedChange, page, selectedTab }) {
+  const [selectedButton, setSelectedButton] = useState(selectedTab || first);
 
   const handleButtonClick = (buttonName) => {
     setSelectedButton(buttonName);
     onSelectedChange(buttonName); // Invoke the callback function
   };
+
+  useEffect(() => {
+    if (!selectedTab) {
+      setSelectedButton(first);
+    } else {
+      setSelectedButton(selectedTab);
+    }
+  }, [selectedTab, first]);
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",

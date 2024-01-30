@@ -157,7 +157,7 @@ function ProjectsInfo() {
             }}
           >
             <InfoboxHeader head={data?.projectName} page={"projects"} />
-            <ProjectsInfoboxTable info={data} />
+            <ProjectsInfoboxTable info={data} onSelectedChange={handleSelectedTab}/>
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
@@ -165,6 +165,7 @@ function ProjectsInfo() {
                 arr={arr}
                 first={arr[0]}
                 onSelectedChange={handleSelectedTab}
+                selectedTab={selectedTab}
               />
               {selectedTab === "Financial" && <Financial data={financials} />}
               {selectedTab === "Details" && <Details data={details} />}

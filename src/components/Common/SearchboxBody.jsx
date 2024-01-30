@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
+import { useSearchParams } from "react-router-dom";
 
 const styles = {
   itemBox: (isSelected) => ({
@@ -24,20 +25,45 @@ const styles = {
 };
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [searchParams] = useSearchParams();
+  const contactId = searchParams.get("contactId");
+  const projectId = searchParams.get("projectId");
+  const timesheetId = searchParams.get("timesheetId");
+  const reconciliationId = searchParams.get("reconciliationId");
+  
+  const initialIndex = useMemo(() => {
+    if (data && data?.length > 0) {
+      switch (page) {
+        case "contact":
+          return data?.findIndex(item => item?.contactId === contactId) || 0;
+        case "project":
+          return data?.findIndex(item => item?.projectId === projectId) || 0;
+        case "timesheet":
+          return data?.findIndex(item => item?.timesheetId === timesheetId) || 0;
+        case "reconciliations":
+          return data?.findIndex(item => item?.reconcileId === reconciliationId) || 0;
+        default:
+          return 0;
+      }
+    }
+    return 0;
+  }, [data, contactId, projectId, timesheetId, reconciliationId, page]);
+
+  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
 
   useEffect(() => {
-    // Call onItemSelected with the first item's data when the component mounts or data changes
-    if (data && data.length > 0 && onItemSelected) {
-      onItemSelected(data?.[selectedIndex]);
-    }
-  }, [data, selectedIndex, onItemSelected]);
+    setSelectedIndex(initialIndex);
+  }, [initialIndex]);
 
+  useEffect(() => {
+    if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
+      onItemSelected(data[selectedIndex]);
+    }
+  }, [selectedIndex, onItemSelected, data]);
+
+  // Handler for selection
   const handleSelect = (index) => {
     setSelectedIndex(index);
-    if (onItemSelected) {
-      onItemSelected(data?.[index]);
-    }
   };
 
   return (
@@ -51,8 +77,8 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           <Box sx={styles.detailBox}>
             {fieldMapping.Field1 && (
               <span style={styles.projectTypography}>
-                {item[fieldMapping.Field1] +
-                  (item?.lastName ? " " + item.lastName : "")}
+                {item[fieldMapping.Field1]?.substring(0,15) +
+                  (page==="reconciliation" ? "..." : (item?.lastName ? " " + item.lastName : ""))}
               </span>
             )}
             {!(page==="project") && fieldMapping.Field2 && (

@@ -159,11 +159,12 @@ function TimesheetDetails() {
             overflowX: "hidden",
           }}
         >
-          <SearchboxHeader type={"All Timesheets"} onSearch={handleSearch} />
+          <SearchboxHeader type={"All Timesheets"} onSearch={handleSearch} data={Tsdata}/>
           <SearchboxBody
             data={filteredData}
             fieldMapping={fieldMapping}
             onItemSelected={handleSelectedItem}
+            page={"timesheet"}
           />
         </Paper>
         <Box
