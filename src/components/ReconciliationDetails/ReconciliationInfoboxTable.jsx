@@ -8,7 +8,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const styles = {
   boxStyle: {
@@ -44,6 +44,18 @@ const styles = {
 
 function ReconciliationInfoboxTable({ data }) {
   // console.log("data:", data);
+  const navigate = useNavigate();
+
+  const handleTimesheetClick = (timesheetId) => {
+    navigate(
+      `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
+    );
+  };
+
+  const handleProjectClick = (projectId) => {
+    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
+  };
+
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -94,7 +106,9 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  <Link to="/timesheets/details">{data?.[0]?.timesheetId}</Link>
+                  <span onClick={() => handleTimesheetClick(data?.[0]?.timesheetId)}>
+                    {data?.[0]?.timesheetId}
+                  </span>
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {data?.[0]?.timesheetMonth && data?.[0]?.timesheetYear
@@ -111,7 +125,9 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  {data?.[0]?.projectId}
+                  <span onClick={() => handleProjectClick(data?.[0]?.projectId)}>
+                    {data?.[0]?.projectId}
+                  </span>
                 </TableCell>
                 <TableCell
                   sx={{

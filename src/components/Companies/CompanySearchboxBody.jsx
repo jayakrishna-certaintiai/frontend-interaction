@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
+import { useSearchParams } from "react-router-dom";
 
 const styles = {
   itemBox: (isSelected) => ({
@@ -23,20 +24,33 @@ const styles = {
 };
 
 function CompanySearchboxBody({ data, fieldMapping, onItemSelected }) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [searchParams] = useSearchParams();
+  const clientId = searchParams.get("clientId");
 
-  useEffect(() => {
-    // Call onItemSelected with the first item's data when the component mounts or data changes
-    if (data && data.length > 0 && onItemSelected) {
-      onItemSelected(data?.[selectedIndex]);
+  // Use useMemo for initial index
+  const initialIndex = useMemo(() => {
+    if (data && data?.length > 0) {
+      return data?.findIndex(item => item?.companyId === clientId) || 0;
     }
-  }, [data, selectedIndex, onItemSelected]);
+    return 0;
+  }, [data, clientId]);
+
+  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+
+  // Update selectedIndex when initialIndex changes
+  useEffect(() => {
+    setSelectedIndex(initialIndex);
+  }, [initialIndex]);
+
+  // Handle initial and updated selections
+  useEffect(() => {
+    if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
+      onItemSelected(data[selectedIndex]);
+    }
+  }, [selectedIndex, onItemSelected, data]);
 
   const handleSelect = (index) => {
     setSelectedIndex(index);
-    if (onItemSelected) {
-      onItemSelected(data?.[index]);
-    }
   };
 
   return (
@@ -48,14 +62,14 @@ function CompanySearchboxBody({ data, fieldMapping, onItemSelected }) {
           onClick={() => handleSelect(index)}
         >
           <Typography sx={styles.companyTypography}>
-            {item?.[fieldMapping.Field0] || "N/A"}
+            {item[fieldMapping.Field0] || "N/A"}
           </Typography>
           <Box sx={styles.detailBox}>
             <span style={styles.detailText}>
-              {item?.[fieldMapping.Field1] || "N/A"}
+              {item[fieldMapping.Field1] || "N/A"}
             </span>
             <span style={styles.detailText}>
-              {item?.[fieldMapping.Field2] || "N/A"}
+              {item[fieldMapping.Field2] || "N/A"}
             </span>
           </Box>
         </Box>

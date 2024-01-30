@@ -1,8 +1,15 @@
-import React, {useState} from "react";
-import { Link } from "react-router-dom";
-import { TableBody, TableCell, TableRow, IconButton, Menu,MenuItem  } from "@mui/material";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  TableBody,
+  TableCell,
+  TableRow,
+  IconButton,
+  Menu,
+  MenuItem,
+} from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
+import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import ContactDeleteModal from "./ContactDeleteModal";
 
 const cellStyle = {
@@ -20,7 +27,11 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-const menuitemStyle = {mx:0.5, fontSize:"15px", '&:hover':{backgroundColor:"rgba(253, 87, 7, 0.1)"}}
+const menuitemStyle = {
+  mx: 0.5,
+  fontSize: "15px",
+  "&:hover": { backgroundColor: "rgba(253, 87, 7, 0.1)" },
+};
 
 function ContactsTableBody({ data, currentPage, itemsPerPage }) {
   const [anchorEl, setAnchorEl] = useState(null);
@@ -38,6 +49,16 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
     setModalOpen(false);
   };
 
+  const navigate = useNavigate();
+
+  const handleContactClick = (companyId) => {
+    navigate(`/contacts/info?contactId=${encodeURIComponent(companyId)}`);
+  };
+
+  const handleCompanyClick = (companyId) => {
+    navigate(`/companies/info?clientId=${encodeURIComponent(companyId)}`);
+  };
+
   return (
     <>
       <TableBody>
@@ -47,22 +68,27 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/contacts/info">
+              <span onClick={() => handleContactClick(row?.contactId)}>
                 {row?.firstName && row?.lastName
                   ? row.firstName + " " + row.lastName
                   : ""}
-              </Link>
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
-              <Link to="/companies/info">{row?.companyName || ""}</Link>{" "}
+              <span onClick={() => handleCompanyClick(row?.companyId)}>
+                {row?.companyName || ""}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.email || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.companyId && (
                 <>
-                  <IconButton onClick={(e) => handleClick(e, row.companyId)} sx={{padding:0}}>
+                  <IconButton
+                    onClick={(e) => handleClick(e, row.companyId)}
+                    sx={{ padding: 0 }}
+                  >
                     <MoreVertIcon sx={{ color: "#9F9F9F" }} />
                   </IconButton>
                   <Menu
@@ -70,9 +96,21 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
                     open={Boolean(anchorEl)}
                     onClose={handleClose}
                   >
-                    <MenuItem onClick={() => { setModalOpen(!modalOpen); handleClose(); }} sx={menuitemStyle}><DeleteForeverIcon sx={{fontSize:"23px", mr:0.5}}/>Delete</MenuItem>
+                    <MenuItem
+                      onClick={() => {
+                        setModalOpen(!modalOpen);
+                        handleClose();
+                      }}
+                      sx={menuitemStyle}
+                    >
+                      <DeleteForeverIcon sx={{ fontSize: "23px", mr: 0.5 }} />
+                      Delete
+                    </MenuItem>
                   </Menu>
-                  <ContactDeleteModal open={modalOpen} handleClose={handleModalClose}/>
+                  <ContactDeleteModal
+                    open={modalOpen}
+                    handleClose={handleModalClose}
+                  />
                 </>
               )}
             </TableCell>
