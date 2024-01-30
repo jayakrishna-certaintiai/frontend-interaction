@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 
 const cellStyle = {
@@ -38,11 +38,11 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
               </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.companyId || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.projectsCount || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.portfoliosCount || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/projects">{row?.projectsCount || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/portfolios">{row?.portfoliosCount || ""}</Link></TableCell>
             <TableCell sx={cellStyle}>{row?.billingAddress || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.companyType || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.primaryContact || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}><Link to="/contacts/info">{row?.primaryContact || ""}</Link></TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
           </TableRow>

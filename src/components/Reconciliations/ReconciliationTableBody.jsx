@@ -34,9 +34,9 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
     );
   };
 
-  const handleProjectClick = (projectId) => {
-    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
-  };
+  // const handleProjectClick = (projectId) => {
+  //   navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
+  // };
   return (
     <>
       <TableBody>
