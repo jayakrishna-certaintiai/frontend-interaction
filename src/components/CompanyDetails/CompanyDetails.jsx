@@ -9,7 +9,8 @@ const styles = {
   },
   label: {
     color: "#404040",
-    fontSize: "14px",
+    fontSize: "13px",
+    fontWeight: 500
   },
   inputBase: {
     borderRadius: "20px",

@@ -6,7 +6,7 @@ import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
-// import Financial from "../../components/Projects/Financial";
+import Financial from "../../components/Projects/Financial";
 import Details from "../../components/Projects/Details";
 import Team from "../../components/Projects/Team";
 import Timesheet from "../../components/Projects/Timesheet";
@@ -38,19 +38,21 @@ function ProjectsInfo() {
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   const [details, setDetails] = useState(null);
+  const [financials, setFinancials] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  
+
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
+    console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
 
-  const projectId = data?.projectId
+  const projectId = data?.projectId;
+  const companyId = data?.companyId;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -60,23 +62,28 @@ function ProjectsInfo() {
         );
         setProjectsData(response.data.data);
 
-        if(projectId){
+        if (projectId && companyId) {
           const response1 = await axios.get(
-            `${BaseURL}/api/v1/projects/001/1/${projectId}/get-team-members`
+            `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-team-members`
           );
           setTeamData(response1.data.data);
-  
+
           const response2 = await axios.get(
-            `${BaseURL}/api/v1/projects/001/1/${projectId}/get-timesheets-by-project`
+            `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-timesheets-by-project`
           );
           setTimesheetData(response2.data.data);
-  
+
           const response3 = await axios.get(
-            `${BaseURL}/api/v1/projects/001/1/${projectId}/project-details`
+            `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/project-details`
           );
-          // console.log(response3.data.data)
           setDetails(response3.data.data);
-        }else{
+
+          const response4 = await axios.get(
+            `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-project-financials`
+          );
+          // console.log(response4.data.data)
+          setFinancials(response4.data.data);
+        } else {
           console.error("projectId not available in data object");
         }
       } catch (error) {
@@ -85,11 +92,11 @@ function ProjectsInfo() {
     };
 
     fetchData();
-  }, [projectId]);
+  }, [projectId, companyId]);
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(search)
+    console.log(search);
   };
 
   useEffect(() => {
@@ -103,7 +110,6 @@ function ProjectsInfo() {
       );
       setFilteredRows(filteredData);
     }
-    
   }, [projectsData, search]);
 
   return (
@@ -127,10 +133,14 @@ function ProjectsInfo() {
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
             //   display: "none",
-            // }, 
+            // },
           }}
         >
-          <SearchboxHeader type={"All Projects"} onSearch={handleSearch} data={filteredRows}/>
+          <SearchboxHeader
+            type={"All Projects"}
+            onSearch={handleSearch}
+            data={filteredRows}
+          />
           <SearchboxBody
             data={filteredRows}
             fieldMapping={fieldMapping}
@@ -157,8 +167,8 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
-              {/* {selectedTab === "Financial" && <Financial />} */}
-              {selectedTab === "Details" && <Details data={details}/>}
+              {selectedTab === "Financial" && <Financial data={financials} />}
+              {selectedTab === "Details" && <Details data={details} />}
               {selectedTab === "Team" && <Team data={teamData} />}
               {selectedTab === "Timesheets" && (
                 <Timesheet data={timesheetData} />

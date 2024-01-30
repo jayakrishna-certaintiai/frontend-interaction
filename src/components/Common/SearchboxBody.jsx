@@ -98,11 +98,11 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           </Box>
           {fieldMapping.Field3 && (
             <Typography sx={styles.detailText}>
-              {item[fieldMapping.Field3]}
+              {item[fieldMapping.Field3] || ""}
             </Typography>
           )}
           <Typography sx={styles.detailText}>
-            {item[fieldMapping.Field0]}
+            {item[fieldMapping.Field0] || ""}
           </Typography>
         </Box>
       ))}

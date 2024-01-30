@@ -6,7 +6,7 @@ import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
-// import Highlights from "../../components/CompanyDetails/Highlights";
+import Highlights from "../../components/CompanyDetails/Highlights";
 import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
 import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
 import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
@@ -41,6 +41,11 @@ function CompanyInfo() {
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
+  const [companyHighlights, setCompanyHighlights] = useState(null);
+  const [totalBudget, setTotalBudget] = useState(null);
+  const [totalExpense, setTotalExpense] = useState(null);
+  const [rndExpense, setRndExpense] = useState(null);
+  const [date, setDate] = useState(null);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -50,7 +55,7 @@ function CompanyInfo() {
     // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
-  const companyId = data?.companyId; 
+  const companyId = data?.companyId;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -66,20 +71,42 @@ function CompanyInfo() {
           const response1 = await axios.get(
             `${BaseURL}/api/v1/company/001/${companyId}/get-company-details`
           );
-          // console.log(response1.data.data)
           setCompanyDetails(response1.data.data);
 
           const response2 = await axios.get(
             `${BaseURL}/api/v1/company/001/${companyId}/get-contacts-by-company`
           );
-          // console.log(response2.data.data)
           setCompanyContacts(response2.data.data);
 
           const response3 = await axios.get(
             `${BaseURL}/api/v1/company/001/${companyId}/get-projects-by-company`
           );
-          // console.log(response3.data.data)
           setCompanyProjects(response3.data.data);
+
+          const response4 = await axios.get(
+            `${BaseURL}/api/v1/company/001/${companyId}/get-highlights`
+          );
+          console.log(response4.data.data);
+          setCompanyHighlights(response4.data.data);
+
+          if (response4.data.data && response4.data.data.kpi) {
+            setTotalBudget(
+              response4.data.data?.kpi?.map((item) => item?.totalBudget)
+            );
+            setTotalExpense(
+              response4.data.data?.kpi?.map((item) => item?.totalExpense)
+            );
+            setRndExpense(
+              response4.data.data?.kpi?.map(
+                (item) => item?.rndExpenseCumulative
+              )
+            );
+            setDate(
+              response4.data.data.kpi.map(
+                (item) => `${item.month}/${item.year}`
+              )
+            );
+          }
         } else {
           console.error("companyId not available in data object");
         }
@@ -91,6 +118,44 @@ function CompanyInfo() {
     fetchData();
   }, [companyId]);
 
+  const processData = (dates, totalBudgets, totalExpenses, rndExpenses) => {
+    // Step 1: Combine the arrays into a single array of objects
+    const combinedArray = dates?.map((date, index) => ({
+      date: date,
+      totalBudget: totalBudgets[index],
+      totalExpense: totalExpenses[index],
+      rndExpense: rndExpenses[index],
+    }));
+  
+    // Step 2: Convert the date strings into Date objects for sorting
+    combinedArray?.forEach(item => {
+      const [month, year] = item?.date?.split('/');
+      item.sortableDate = new Date(year, month - 1);
+    });
+  
+    // Step 3: Sort the combined array based on the sortableDate
+    combinedArray?.sort((a, b) => a?.sortableDate - b?.sortableDate);
+  
+    // Step 4: Separate the combined array back into individual arrays
+    const sortedDates = combinedArray?.map(item => `${item?.sortableDate?.getMonth() + 1}/${item?.sortableDate?.getFullYear()}`);
+    const sortedTotalBudgets = combinedArray?.map(item => item?.totalBudget);
+    const sortedTotalExpenses = combinedArray?.map(item => item?.totalExpense);
+    const sortedRndExpenses = combinedArray?.map(item => item?.rndExpense);
+  
+    return {
+      sortedDates,
+      sortedTotalBudgets,
+      sortedTotalExpenses,
+      sortedRndExpenses
+    };
+  };
+  
+  // Call the function with the arrays
+  const sortedData = processData(date, totalBudget, totalExpense, rndExpense);
+  
+  // Update the state or use the sorted data
+  console.log(sortedData);
+  
   return (
     <>
       <Box
@@ -134,10 +199,24 @@ function CompanyInfo() {
                 first={arr[0]}
                 onSelectedChange={handleSelectedTab}
               />
-              {/* {selectedTab === "Highlights" && <Highlights />} */}
-              {selectedTab === "Details" && <CompanyDetails data={companyDetails}/>}
-              {selectedTab === "Contacts" && <CompanyContacts data={companyContacts}/>}
-              {selectedTab === "Projects" && <CompanyProjects data={companyProjects}/>}
+              {selectedTab === "Highlights" && (
+                <Highlights
+                  data={companyHighlights}
+                  totalBudget={sortedData?.sortedTotalBudgets}
+                  totalExpense={sortedData?.sortedTotalExpenses}
+                  rndExpense={sortedData?.sortedRndExpenses}
+                  date={sortedData?.sortedDates}
+                />
+              )}
+              {selectedTab === "Details" && (
+                <CompanyDetails data={companyDetails} />
+              )}
+              {selectedTab === "Contacts" && (
+                <CompanyContacts data={companyContacts} />
+              )}
+              {selectedTab === "Projects" && (
+                <CompanyProjects data={companyProjects} />
+              )}
               {/* {selectedTab === "Workflows" && <CompanyWorkflows />} */}
               {/* {selectedTab === "Documents" && <Documents />} */}
               {/* {selectedTab === "Users" && <CompanyUsers />}
