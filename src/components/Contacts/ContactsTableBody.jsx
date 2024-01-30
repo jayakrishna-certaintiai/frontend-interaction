@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   TableBody,
   TableCell,
@@ -55,6 +55,10 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
     navigate(`/contacts/info?contactId=${encodeURIComponent(companyId)}`);
   };
 
+  const handleCompanyClick = (companyId) => {
+    navigate(`/companies/info?clientId=${encodeURIComponent(companyId)}`);
+  };
+
   return (
     <>
       <TableBody>
@@ -72,7 +76,9 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
-              <Link to="/companies/info">{row?.companyName || ""}</Link>{" "}
+              <span onClick={() => handleCompanyClick(row?.companyId)}>
+                {row?.companyName || ""}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={cellStyle}>{row.email || ""}</TableCell>

@@ -24,6 +24,10 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
     navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
   };
 
+  const handleCompanyClick = (companyId) => {
+    navigate(`/companies/info?clientId=${encodeURIComponent(companyId)}`);
+  };
+
   return (
     <>
       <TableBody>
@@ -39,8 +43,14 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
             {/* company */}
-            <TableCell sx={cellLinkStyle}><Link to="/companies/info">{row?.companyName || ""}</Link></TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/portfolios">{row?.projectPortfolio || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <span onClick={() => handleCompanyClick(row?.companyId)}>
+                {row?.companyName || ""}
+              </span>
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/portfolios">{row?.projectPortfolio || ""}</Link>
+            </TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
