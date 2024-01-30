@@ -40,7 +40,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           return data?.findIndex(item => item?.projectId === projectId) || 0;
         case "timesheet":
           return data?.findIndex(item => item?.timesheetId === timesheetId) || 0;
-        case "reconciliations":
+        case "reconciliation":
           return data?.findIndex(item => item?.reconcileId === reconciliationId) || 0;
         default:
           return 0;
