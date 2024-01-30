@@ -56,29 +56,33 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
                 {row?.timesheetId}
               </span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.month || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.timesheetMonth && row?.timesheetYear
+                ? row?.timesheetMonth + "/" + row?.timesheetYear
+                : ""}
+            </TableCell>
             {/* <TableCell sx={cellLinkStyle}>
               <span onClick={() => handleProjectClick(row?.project)}>
                 {row?.project}
               </span>
             </TableCell> */}
             <TableCell sx={cellLinkStyle}>
-              <Link to="/companies/info">{row.company || ""}</Link>
+              <Link to="/companies/info">{row?.company || ""}</Link>
             </TableCell>
             {/* <TableCell sx={cellLinkStyle}>
               <Link to="contacts/info">{row?.projectManager || ""}</Link>
             </TableCell> */}
             <TableCell sx={cellStyle}>
-              {row.reconcileNonRnDHoursOverride || ""}
+              {row?.reconcileNonRnDHoursOverride || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row.reconcileRnDHoursOverride || ""}
+              {row?.reconcileRnDHoursOverride || ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
-              {row.uncertainHrs || ""}
+              {row?.timesheetUncertainHours || ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398" }}>
-              {row.reconciledHrs || ""}
+              {row?.timesheetReconciledHours || ""}
             </TableCell>
           </TableRow>
         ))}

@@ -113,7 +113,7 @@ function ReconciliationInfoboxTable({ data }) {
                 <TableCell sx={styles.tableCell}>
                   {data?.[0]?.timesheetMonth && data?.[0]?.timesheetYear
                     ? data?.[0]?.timesheetMonth?.substring(0, 3) +
-                      " " +
+                      "/" +
                       data?.[0]?.timesheetYear
                     : ""}
                 </TableCell>
