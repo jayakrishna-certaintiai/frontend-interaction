@@ -57,7 +57,7 @@ function App() {
       />
       <Route path="/" element={<Wrapper />}>
         <Route
-          path="/companies"
+          path="/clients"
           element={
             <ProtectedRoute>
               <Companies />
@@ -65,7 +65,7 @@ function App() {
           }
         />
         <Route
-          path="/companies/info"
+          path="/clients/info"
           element={
             <ProtectedRoute>
               <CompanyInfo />
@@ -121,7 +121,7 @@ function App() {
           }
         />
         <Route
-          path="/reconciliations"
+          path="/workbench"
           element={
             <ProtectedRoute>
               <Reconciliations />
@@ -129,7 +129,7 @@ function App() {
           }
         />
         <Route
-          path="/reconciliations/details"
+          path="/workbench/details"
           element={
             <ProtectedRoute>
               <ReconciliationDetails />

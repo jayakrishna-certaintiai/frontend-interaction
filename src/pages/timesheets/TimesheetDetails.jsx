@@ -20,7 +20,6 @@ const fieldMapping = {
 const tableData = {
   columns: [
     "Task Date",
-    "Task ID",
     "Project ID",
     "Task Description",
     "Employee",
@@ -29,6 +28,11 @@ const tableData = {
     "Task Effort",
     "Total Expense",
     "R&D Expense",
+    "Created By",
+    "Created Time",
+    "Modified By",
+    "Modified Time",
+    "Task ID",
   ],
   rows: [
     {
@@ -141,6 +145,8 @@ function TimesheetDetails() {
       setFilteredData(filteredData);
     }
   }, [timesheetData, searchInput, Tsdata, search]);
+
+  console.log("timesheet:", timesheetData);
   return (
     <>
       <Box
@@ -150,26 +156,37 @@ function TimesheetDetails() {
           elevation={3}
           sx={{
             display: "flex",
-            flex: 1,
+            // flex: 1,
+            width: "23%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
             mb: 3,
-            overflowY: "auto",
-            overflowX: "hidden",
+            overflowY: "hidden", // Set overflow to hidden for the main container
           }}
         >
-          <SearchboxHeader type={"All Timesheets"} onSearch={handleSearch} data={Tsdata}/>
-          <SearchboxBody
-            data={filteredData}
-            fieldMapping={fieldMapping}
-            onItemSelected={handleSelectedItem}
-            page={"timesheet"}
+          <SearchboxHeader
+            type={"All Timesheets"}
+            onSearch={handleSearch}
+            data={Tsdata}
           />
+          <Box
+            sx={{
+              overflowY: "auto",
+            }}
+          >
+            <SearchboxBody
+              data={filteredData}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              page={"timesheet"}
+            />
+          </Box>
         </Paper>
+
         <Box
           sx={{
-            flex: 3,
+            width: "77%",
             display: "flex",
             flexDirection: "column",
             overflowX: "hidden",
@@ -185,24 +202,13 @@ function TimesheetDetails() {
             <TimesheetInfoboxHeader head={data?.timesheetId} data={data} />
             <TimesheetInfoboxTable info={data} />
           </Paper>
-          <Paper
-            elevation={3}
-            sx={{
-              borderRadius: "20px",
-              mb: 3,
-            }}
-          >
+          <Paper elevation={3} sx={{ borderRadius: "20px 20px 3px 3px", mb: 3 }}>
             <PanelHeader
               data={timesheetData?.data?.cumulativeHrsClassification}
               onSearchInput={handleSearchInput}
             />
-            <TableContainer
-              sx={{
-                maxWidth: "100%",
-                overflowX: "auto",
-              }}
-            >
-              <Table>
+            <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
+              <Table stickyHeader aria-label="sticky table">
                 <PanelTableHeader tableData={tableData} />
                 <PanelTableBody filledRows={filteredRows} />
               </Table>

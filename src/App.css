@@ -12,19 +12,19 @@
 }
 
 *::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 3px;
+  height: 3px;
 }
 *::-webkit-scrollbar-track {
-  background: #f6f6f6;
-}
+  background: rgba(197, 197, 197, 0.1);
+} 
 ::-webkit-scrollbar-corner {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0);
 }
 *::-webkit-scrollbar-thumb {
   background-color: #c5c5c5;
   border-radius: 20px;
-  border: 3px solid #f6f6f6;
+  /* border: 3px solid #f6f6f6; */
 }
 body {
   font-family: "Montserrat", sans-serif !important;

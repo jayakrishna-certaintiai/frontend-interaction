@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
-import { Box, InputBase,InputAdornment, Paper } from "@mui/material";
+import { Box, InputBase, InputAdornment, Paper } from "@mui/material";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import SettingsIcon from "@mui/icons-material/Settings";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
@@ -30,7 +30,11 @@ const inputStyle = {
   height: "40px",
   border: "1px solid #9F9F9F",
 };
-const iconStyle = { "&:hover": { color: "#FD5707" }, cursor: "pointer", color:"#404040" };
+const iconStyle = {
+  "&:hover": { color: "#FD5707" },
+  cursor: "pointer",
+  color: "#404040",
+};
 const keyboardArrowIconStyle = {
   width: "20px",
   height: "20px",
@@ -42,7 +46,7 @@ const boxStyle = {
   p: 1,
   "&:hover": { backgroundColor: "rgba(253, 87, 7, 0.1)" },
   cursor: "pointer",
-  color:"#404040"
+  color: "#404040",
 };
 const paperStyle = {
   position: "absolute",
@@ -58,7 +62,12 @@ const paperStyle = {
   p: 1,
   justifyContent: "space-between",
 };
-const iconStyle2 = { mb: -0.5, width: "20px", height: "20px", color:"#404040" };
+const iconStyle2 = {
+  mb: -0.5,
+  width: "20px",
+  height: "20px",
+  color: "#404040",
+};
 function Header() {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
 
@@ -69,8 +78,13 @@ function Header() {
   return (
     <>
       <div style={containerStyle}>
-        <div style={{ ...divStyle, flex: 1 }}>
-        <img src="https://res.cloudinary.com/db84fd6qo/image/upload/v1704948376/certainti_gqvq2g.png" alt="header" width="219px" height="50px"/>
+        <div style={{ ...divStyle, flex: 1, display:"flex", justifyContent:"flex-start", marginLeft:"20px" }}>
+          <img
+            src="https://res.cloudinary.com/db84fd6qo/image/upload/v1704948376/certainti_gqvq2g.png"
+            alt="header"
+            width="219px"
+            height="50px"
+          />
         </div>
         <div style={{ ...divStyle, flex: 3 }}>
           <InputBase
