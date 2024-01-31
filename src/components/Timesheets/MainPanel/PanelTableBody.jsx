@@ -18,24 +18,46 @@ const cellLinkStyle = {
 };
 
 function PanelTableBody({ filledRows }) {
-  const rows = Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+  const rows =
+    filledRows?.length > 10
+      ? filledRows
+      : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+
   return (
     <>
       <TableBody>
         {rows?.map((row, rowIndex) => (
-          <TableRow key={rowIndex} sx={{backgroundColor: row?.taskClassification==="Uncertain" ? "rgba(253, 87, 7, 0.1)" : "white"}}>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.taskDate) || ""}</TableCell>
-            <TableCell sx={ cellStyle }>{row?.taskId || ""}</TableCell>
-            <TableCell sx={ cellStyle }>{row?.projectId || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.taskDescription || ""}</TableCell>
+          <TableRow
+            key={rowIndex}
+            sx={{
+              backgroundColor:
+                row?.taskClassification === "Uncertain"
+                  ? "rgba(253, 87, 7, 0.1)"
+                  : "white",
+            }}
+          >
+            <TableCell sx={cellStyle}>
+              {FormatDatetime(row?.taskDate) || ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
+              {row?.taskDescription || ""}
+            </TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
               {row?.employee || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.taskClassification || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.taskClassification || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.taskHourlyRate || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.taskEffort || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.taskTotalExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.RnDExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{FormatDatetime(row?.createdTime) || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.modifiedBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{FormatDatetime(row?.modifiedTime) || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.taskId || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

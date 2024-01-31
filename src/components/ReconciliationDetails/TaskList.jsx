@@ -7,6 +7,7 @@ const headerCellStyle = {
   whiteSpace: "nowrap",
   py: 0.5,
   textAlign: "left",
+  backgroundColor: "#ececec",
 };
 
 const headerRowStyle = {
@@ -26,14 +27,15 @@ const tableContainerStyle = {
   borderRadius: "20px",
   overflow: "auto",
   border: "1px solid #ddd",
+  height:"50vh"
 };
 
 function TaskList({ columns, data }) {
-  const rows = Array.from({ length: 10 }, (_, index) => data?.[index] || null);
+  const rows = data?.length > 10  ?  data : Array.from({ length: 10 }, (_, index) => data?.[index] || null);
 
   return (
     <Box sx={tableContainerStyle}>
-      <Table>
+      <Table stickyHeader>
         <TableHead>
           <TableRow sx={headerRowStyle}>
             {columns?.map((column, index) => (

@@ -37,7 +37,7 @@ const styles = {
   },
 };
 
-function Reconcile() {
+function Reconcile({data}) {
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
       <Typography
@@ -49,7 +49,7 @@ function Reconcile() {
           mt: 1,
         }}
       >
-        Distribute Uncertain Hours: <span style={{ color: "#FD5707" }}>20.00</span>
+        Distribute Uncertain Hours: <span style={{ color: "#FD5707" }}>{data}</span>
       </Typography>
       <Box
         sx={{ display: "flex", px: 3, mt: 1, justifyContent: "space-between" }}

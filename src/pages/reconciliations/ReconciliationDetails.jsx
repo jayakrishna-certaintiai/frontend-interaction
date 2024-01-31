@@ -82,9 +82,11 @@ function ReconciliationDetails() {
         setReconciliationData(response.data.data);
 
         if (reconcileId) {
-          const response1 = await axios.get(`${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/get-overview`);
-          setOverviewData(response1.data.data.data)
-          setTableData(response1.data.data.uncertainTasks)
+          const response1 = await axios.get(
+            `${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/get-overview`
+          );
+          setOverviewData(response1.data.data.data);
+          setTableData(response1.data.data.uncertainTasks);
         }
       } catch (error) {
         console.error(error);
@@ -108,20 +110,25 @@ function ReconciliationDetails() {
             flexDirection: "column",
             height: "100vh",
             mb: 3,
-            overflowY: "auto",
-            overflowX: "hidden",
+            overflowY: "hidden",
           }}
         >
           <SearchboxHeader
             type={"Open Reconciliations"}
             data={reconciliationData}
           />
-          <SearchboxBody
-            data={reconciliationData}
-            fieldMapping={fieldMapping}
-            onItemSelected={handleSelectedItem}
-            page={"reconciliation"}
-          />
+          <Box
+            sx={{
+              overflowY: "auto",
+            }}
+          >
+            <SearchboxBody
+              data={reconciliationData}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              page={"reconciliation"}
+            />
+          </Box>
         </Paper>
         <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
@@ -132,7 +139,7 @@ function ReconciliationDetails() {
             }}
           >
             <InfoboxHeader head={data?.reconcileId} page={"reconciliations"} />
-            <ReconciliationInfoboxTable data={overviewData}/>
+            <ReconciliationInfoboxTable data={overviewData} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper
@@ -160,7 +167,10 @@ function ReconciliationDetails() {
               >
                 Timesheet Task Hours Classification
               </Typography>
-              <TaskHoursClassification columns={columnsTable1} data={overviewData}/>
+              <TaskHoursClassification
+                columns={columnsTable1}
+                data={overviewData}
+              />
               <Typography
                 sx={{
                   color: "#404040",
@@ -215,7 +225,7 @@ function ReconciliationDetails() {
                 onSelectedChange={handleSelectedTab}
                 page={"reconciliation"}
               />
-              {selectedTab === "Reconcile" && <Reconcile />}
+              {selectedTab === "Reconcile" && <Reconcile data={overviewData?.[0]?.timesheetUncertainHours}/>}
               {selectedTab === "Past Revisions" && (
                 <PastRevisions columns={columnsTable3} data={tableData2} />
               )}
