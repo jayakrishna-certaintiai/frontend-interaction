@@ -69,7 +69,7 @@ function Team({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "47vw",
+            maxWidth: "47.3vw",
             overflowX: "auto",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",

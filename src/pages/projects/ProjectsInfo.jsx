@@ -122,13 +122,12 @@ function ProjectsInfo() {
           sx={{
             display: "flex",
             // flex: 1,
-            width: "30%",
+            width: "23%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
             mb: 3,
-            overflowY: "auto",
-            overflowX: "hidden",
+            overflowY: "hidden",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -141,14 +140,16 @@ function ProjectsInfo() {
             onSearch={handleSearch}
             data={filteredRows}
           />
-          <SearchboxBody
-            data={filteredRows}
-            fieldMapping={fieldMapping}
-            onItemSelected={handleSelectedItem}
-            page={"project"}
-          />
+          <Box sx={{ overflowY: "auto" }}>
+            <SearchboxBody
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              page={"project"}
+            />
+          </Box>
         </Paper>
-        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
             elevation={3}
             sx={{
@@ -157,10 +158,13 @@ function ProjectsInfo() {
             }}
           >
             <InfoboxHeader head={data?.projectName} page={"projects"} />
-            <ProjectsInfoboxTable info={data} onSelectedChange={handleSelectedTab}/>
+            <ProjectsInfoboxTable
+              info={data}
+              onSelectedChange={handleSelectedTab}
+            />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
-            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
+            <Paper elevation={3} sx={{ borderRadius: "20px", width: "66%" }}>
               <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
@@ -178,7 +182,7 @@ function ProjectsInfo() {
             </Paper>
             <Paper
               elevation={3}
-              sx={{ borderRadius: "20px", flex: 1, height: "70vh" }}
+              sx={{ borderRadius: "20px", width: "34%", height: "70vh" }}
             >
               <SidePanelHeader />
             </Paper>

@@ -1,6 +1,7 @@
 import React from "react";
 import { TableBody, TableRow, TableCell } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { useNavigate } from "react-router";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -18,10 +19,16 @@ const cellLinkStyle = {
 };
 
 function ContactsProjectsTableBody({ filledRows }) {
-  const rows = Array.from(
-    { length: 10 },
-    (_, index) => filledRows?.[index] || null
-  );
+  const rows =
+    filledRows?.length > 10
+      ? filledRows
+      : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+
+  const navigate = useNavigate();
+
+  const handleProjectClick = (projectId) => {
+    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
+  };
 
   return (
     <>
@@ -29,8 +36,10 @@ function ContactsProjectsTableBody({ filledRows }) {
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle}}>
-              {row?.projectId}
+            <TableCell sx={{ ...cellLinkStyle }}>
+              <span onClick={() => handleProjectClick(row?.projectId)}>
+                {row?.projectId || ""}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.startDate || ""}</TableCell>

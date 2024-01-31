@@ -1,6 +1,7 @@
 import React from "react";
 import { TableBody, TableRow, TableCell } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { useNavigate } from "react-router";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -18,19 +19,28 @@ const cellLinkStyle = {
 };
 
 function CompanyDetailsTableBody({ filledRows }) {
-  const rows = Array.from(
-    { length: 10 },
-    (_, index) => filledRows?.[index] || null
-  );
+  const rows =
+    filledRows?.length > 10
+      ? filledRows
+      : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
 
+  const navigate = useNavigate();
+
+  const handleContactClick = (companyId) => {
+    navigate(`/contacts/info?contactId=${encodeURIComponent(companyId)}`);
+  };
   return (
     <>
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle}}>
-              {(row?.firstName && row?.lastName) ? row?.firstName + " " + row?.lastName : ""}
+            <TableCell sx={{ ...cellLinkStyle }}>
+              <span onClick={() => handleContactClick(row?.contactId)}>
+                {row?.firstName && row?.lastName
+                  ? row?.firstName + " " + row?.lastName
+                  : ""}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>

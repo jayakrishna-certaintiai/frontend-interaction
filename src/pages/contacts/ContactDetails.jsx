@@ -18,7 +18,7 @@ const arr = ["Details", "Projects", "R&D Expense", "Salary"];
 const fieldMapping = {
   Field0: "companyName",
   Field1: "firstName",
-  Field2: "phone", 
+  Field2: "phone",
   Field3: "employeeTitle",
 };
 
@@ -39,7 +39,7 @@ function ContactDetails() {
     setSelectedTab(tab);
   };
 
-  const contactId= data?.contactId
+  const contactId = data?.contactId;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -50,7 +50,7 @@ function ContactDetails() {
         console.log(response.data.data);
         setContactData(response.data.data);
 
-        if(contactId){
+        if (contactId) {
           const response1 = await axios.get(
             `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
           );
@@ -68,7 +68,7 @@ function ContactDetails() {
           );
           // console.log(response3.data.data)
           setContactSalary(response3.data.data);
-        }else{
+        } else {
           console.error("contactId not available in data object");
         }
       } catch (error) {
@@ -79,7 +79,7 @@ function ContactDetails() {
     fetchData();
   }, [contactId]);
   // console.log(contactId)
-// console.log(contactDetails, contactProjects, contactSalary)
+  // console.log(contactDetails, contactProjects, contactSalary)
 
   return (
     <>
@@ -90,13 +90,12 @@ function ContactDetails() {
           elevation={3}
           sx={{
             display: "flex",
-            flex: 1,
+            width:"23%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
             mb: 3,
-            overflowY: "auto",
-            overflowX: "hidden",
+            overflowY: "hidden",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -104,10 +103,17 @@ function ContactDetails() {
             // },
           }}
         >
-          <SearchboxHeader type={"All Contacts"} data={contactData}/>
-          <SearchboxBody data={contactData} fieldMapping={fieldMapping} onItemSelected={handleSelectedItem} page={"contact"}/>
+          <SearchboxHeader type={"All Contacts"} data={contactData} />
+          <Box sx={{ overflowY: "auto" }}>
+            <SearchboxBody
+              data={contactData}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              page={"contact"}
+            />
+          </Box>
         </Paper>
-        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width:"77%", display: "flex", flexDirection: "column" }}>
           <Paper
             elevation={3}
             sx={{
@@ -115,25 +121,32 @@ function ContactDetails() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={data?.firstName + " " + data?.lastName} page={"contacts"} />
-            <ContactInfoboxTable data={data}/>
+            <InfoboxHeader
+              head={data?.firstName + " " + data?.lastName}
+              page={"contacts"}
+            />
+            <ContactInfoboxTable data={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
-            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
+            <Paper elevation={3} sx={{ borderRadius: "20px", width:"66%" }}>
               <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
                 onSelectedChange={handleSelectedTab}
                 page={"contact-details"}
               />
-              {selectedTab === "Details" && <DetailsTab data={contactDetails}/>}
-              {selectedTab === "Projects" && <ProjectsTab data={contactProjects}/>}
+              {selectedTab === "Details" && (
+                <DetailsTab data={contactDetails} />
+              )}
+              {selectedTab === "Projects" && (
+                <ProjectsTab data={contactProjects} />
+              )}
               {selectedTab === "R&D Expense" && <RndExpenseTab />}
-              {selectedTab === "Salary" && <Salary data={contactSalary}/>}
+              {selectedTab === "Salary" && <Salary data={contactSalary} />}
             </Paper>
             <Paper
               elevation={3}
-              sx={{ borderRadius: "20px", flex: 1, height: "70vh" }}
+              sx={{ borderRadius: "20px", width:"34%", height: "70vh" }}
             >
               <SidePanelHeader />
             </Paper>
