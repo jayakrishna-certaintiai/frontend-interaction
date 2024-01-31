@@ -178,7 +178,7 @@ const ModalForm = ({ open, handleClose, handleSubmit, type, data }) => {
         </Typography>
         <Box sx={styles.flexBoxItem}>
           <Box>
-            <InputLabel sx={styles.label}>Company</InputLabel>
+            <InputLabel sx={styles.label}>Client</InputLabel>
             <Select
               value={type === "reupload" ? data?.companyId : company}
               onChange={(e) => setCompany(e.target.value)}

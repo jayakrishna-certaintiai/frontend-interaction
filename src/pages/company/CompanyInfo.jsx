@@ -16,6 +16,7 @@ import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
 // import Configuration from "../../components/CompanyDetails/Configuration";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import ComingSoonTab from "../../components/Common/ComingSoonTab";
 
 const arr = [
   "Highlights",
@@ -126,36 +127,43 @@ function CompanyInfo() {
       totalExpense: totalExpenses[index],
       rndExpense: rndExpenses[index],
     }));
-  
+
     // Step 2: Convert the date strings into Date objects for sorting
-    combinedArray?.forEach(item => {
-      const [month, year] = item?.date?.split('/');
+    combinedArray?.forEach((item) => {
+      const [month, year] = item?.date?.split("/");
       item.sortableDate = new Date(year, month - 1);
     });
-  
+
     // Step 3: Sort the combined array based on the sortableDate
     combinedArray?.sort((a, b) => a?.sortableDate - b?.sortableDate);
-  
+
     // Step 4: Separate the combined array back into individual arrays
-    const sortedDates = combinedArray?.map(item => `${item?.sortableDate?.getMonth() + 1}/${item?.sortableDate?.getFullYear()}`);
-    const sortedTotalBudgets = combinedArray?.map(item => item?.totalBudget);
-    const sortedTotalExpenses = combinedArray?.map(item => item?.totalExpense);
-    const sortedRndExpenses = combinedArray?.map(item => item?.rndExpense);
-  
+    const sortedDates = combinedArray?.map(
+      (item) =>
+        `${
+          item?.sortableDate?.getMonth() + 1
+        }/${item?.sortableDate?.getFullYear()}`
+    );
+    const sortedTotalBudgets = combinedArray?.map((item) => item?.totalBudget);
+    const sortedTotalExpenses = combinedArray?.map(
+      (item) => item?.totalExpense
+    );
+    const sortedRndExpenses = combinedArray?.map((item) => item?.rndExpense);
+
     return {
       sortedDates,
       sortedTotalBudgets,
       sortedTotalExpenses,
-      sortedRndExpenses
+      sortedRndExpenses,
     };
   };
-  
+
   // Call the function with the arrays
   const sortedData = processData(date, totalBudget, totalExpense, rndExpense);
-  
+
   // Update the state or use the sorted data
   console.log(sortedData);
-  
+
   return (
     <>
       <Box
@@ -170,16 +178,17 @@ function CompanyInfo() {
             flexDirection: "column",
             height: "100vh",
             mb: 3,
-            overflowY: "auto",
-            overflowX: "hidden",
+            overflowY: "hidden",
           }}
         >
           <SearchboxHeader type={"All Clients"} data={companyData} />
-          <CompanySearchboxBody
-            data={companyData}
-            fieldMapping={fieldMapping}
-            onItemSelected={handleSelectedItem}
-          />
+          <Box sx={{ overflowY: "auto" }}>
+            <CompanySearchboxBody
+              data={companyData}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+            />
+          </Box>
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
           <Paper
@@ -217,6 +226,10 @@ function CompanyInfo() {
               {selectedTab === "Projects" && (
                 <CompanyProjects data={companyProjects} />
               )}
+              {selectedTab === "Workflows" && <ComingSoonTab />}
+              {selectedTab === "Documents" && <ComingSoonTab />}
+              {selectedTab === "Users" && <ComingSoonTab />}
+              {selectedTab === "Configuration" && <ComingSoonTab />}
               {/* {selectedTab === "Workflows" && <CompanyWorkflows />} */}
               {/* {selectedTab === "Documents" && <Documents />} */}
               {/* {selectedTab === "Users" && <CompanyUsers />}

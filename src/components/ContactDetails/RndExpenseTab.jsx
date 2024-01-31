@@ -67,7 +67,7 @@ function RndExpenseTab() {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "46vw",
+            maxWidth: "47vw",
             overflowX: "auto",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",

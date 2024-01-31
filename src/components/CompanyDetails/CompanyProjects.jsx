@@ -32,7 +32,7 @@ const tableData = {
   ],
 };
 
-function CompanyProjects({data}) {
+function CompanyProjects({ data }) {
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
@@ -74,8 +74,9 @@ function CompanyProjects({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "46vw",
-            overflowX: "auto",
+            maxWidth: "47vw",
+            maxHeight: "52vh",
+            overflow: "auto",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -83,7 +84,7 @@ function CompanyProjects({data}) {
             // },
           }}
         >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <Table sx={{ minWidth: 650 }} stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <CompanyProjectsTableBody filledRows={data} />
           </Table>

@@ -133,7 +133,7 @@ const ProjectModal = ({ open, handleClose }) => {
           </Box>
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <Box>
-              <InputLabel sx={styles.label}>Company</InputLabel>
+              <InputLabel sx={styles.label}>Client</InputLabel>
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
             <Box>

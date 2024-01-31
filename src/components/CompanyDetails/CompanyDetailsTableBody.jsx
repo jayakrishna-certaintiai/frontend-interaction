@@ -35,7 +35,7 @@ function CompanyDetailsTableBody({ filledRows }) {
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle }}>
+            <TableCell sx={{ ...cellLinkStyle, textAlign:"left" }}>
               <span onClick={() => handleContactClick(row?.contactId)}>
                 {row?.firstName && row?.lastName
                   ? row?.firstName + " " + row?.lastName

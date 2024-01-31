@@ -9,12 +9,12 @@ import axios from "axios";
 
 const tableData = {
   columns: [
-    "Reconciliation ID",
+    "Workbench ID",
     "Revisions",
     "Timesheet",
     "Month",
     // "Project",
-    "Company",
+    "Client",
     // "Project Manager",
     "Non R&D Hours",
     "R&D Hours",

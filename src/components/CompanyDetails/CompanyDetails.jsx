@@ -37,15 +37,15 @@ function CompanyDetails({ data }) {
           <Typography sx={{ fontWeight: 600 }}>General</Typography>
         </Grid>
         <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Company Name</InputLabel>
+          <InputLabel sx={styles.label}>Client Name</InputLabel>
           <InputBase type="text" sx={styles.inputBase} value={data?.companyName || ""} disabled />
         </Grid>
         <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Company ID</InputLabel>
+          <InputLabel sx={styles.label}>Client ID</InputLabel>
           <InputBase type="text" sx={styles.inputBase} value={data?.companyId || ""} disabled />
         </Grid>
         <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Parent Company</InputLabel>
+          <InputLabel sx={styles.label}>Parent Client</InputLabel>
           <InputBase type="text" sx={styles.inputBase} value={data?.parentCompanyId || ""} disabled />
         </Grid>
 

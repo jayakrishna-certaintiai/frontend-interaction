@@ -49,7 +49,7 @@ function ContactInfoboxTable({ data }) {
             <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Title</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Company</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Client</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Phone</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Email Address</TableCell>
               </TableRow>
