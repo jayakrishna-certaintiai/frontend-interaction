@@ -95,7 +95,7 @@ function Reconciliations() {
         }}
       >
         <TableIntro
-          heading={"Open Reconciliations"}
+          heading={"Open Workbench"}
           page={"reconciliation"}
           totalItems={data?.length || 0}
           currentPage={currentPage}

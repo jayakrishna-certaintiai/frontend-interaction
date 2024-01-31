@@ -129,7 +129,7 @@ function App() {
           }
         />
         <Route
-          path="/reconciliations/details"
+          path="/workbench/details"
           element={
             <ProtectedRoute>
               <ReconciliationDetails />

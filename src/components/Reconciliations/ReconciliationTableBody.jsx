@@ -22,7 +22,7 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
 
   const handleReconciliationClick = (reconciliationId) => {
     navigate(
-      `/reconciliations/details?reconciliationId=${encodeURIComponent(
+      `/workbench/details?reconciliationId=${encodeURIComponent(
         reconciliationId
       )}`
     );

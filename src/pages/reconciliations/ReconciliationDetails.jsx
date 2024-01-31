@@ -114,7 +114,7 @@ function ReconciliationDetails() {
           }}
         >
           <SearchboxHeader
-            type={"Open Reconciliations"}
+            type={"Open Workbench"}
             data={reconciliationData}
           />
           <Box
