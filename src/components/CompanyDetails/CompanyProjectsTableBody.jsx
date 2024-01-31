@@ -1,5 +1,6 @@
 import React from "react";
 import { TableBody, TableRow, TableCell } from "@mui/material";
+import { useNavigate } from "react-router";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -17,10 +18,16 @@ const cellLinkStyle = {
 };
 
 function CompanyProjectsTableBody({ filledRows }) {
-  const rows = Array.from(
-    { length: 10 },
-    (_, index) => filledRows?.[index] || null
-  );
+  const rows =
+    filledRows?.length > 10
+      ? filledRows
+      : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+
+  const navigate = useNavigate();
+
+  const handleProjectClick = (projectId) => {
+    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
+  };
 
   return (
     <>
@@ -28,16 +35,22 @@ function CompanyProjectsTableBody({ filledRows }) {
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle}}>
-              {row?.projectName}
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
+              <span onClick={() => handleProjectClick(row?.projectId)}>
+                {row?.projectName || ""}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle}}>{row?.projectPortfolio || ""}</TableCell>
+            <TableCell sx={{ ...cellLinkStyle }}>
+              {row?.projectPortfolio || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.TotalExpense || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.RnDExpenseCumulative || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.RnDExpenseCumulative || ""}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

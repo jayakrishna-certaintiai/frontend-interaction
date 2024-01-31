@@ -72,7 +72,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                 >
                   Uncertain Hours <ChevronRightIcon sx={styles.iconStyle} />
                 </TableCell>
-                <TableCell sx={styles.tableHeadCell}>Company</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Client</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project Manager</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Accounting Year</TableCell>
               </TableRow>

@@ -36,7 +36,7 @@ function ContactsProjectsTableBody({ filledRows }) {
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle }}>
+            <TableCell sx={{ ...cellLinkStyle, textAlign:"left" }}>
               <span onClick={() => handleProjectClick(row?.projectId)}>
                 {row?.projectId || ""}
               </span>

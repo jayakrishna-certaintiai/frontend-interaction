@@ -12,7 +12,7 @@ const tableData = {
   columns: [
     "Name",
     "Title",
-    "Company",
+    "Client",
     "Phone",
     "Email Address",
     "",

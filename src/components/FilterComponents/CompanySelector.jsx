@@ -25,7 +25,7 @@ function CompanySelector({ company, handleCompanyChange }) {
   console.log(company);
   return (
     <>
-      <InputLabel sx={{ ...styles.label }}>Company</InputLabel>
+      <InputLabel sx={{ ...styles.label }}>Client</InputLabel>
       <FormControl variant="outlined" sx={styles.formControl}>
         <Select
           id="company-select-outlined"

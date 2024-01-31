@@ -104,15 +104,15 @@ const CompanyModal = ({ open, handleClose }) => {
           <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
           <Box sx={styles.flexBoxItem}>
             <Box>
-              <InputLabel sx={styles.label}>Company Name</InputLabel>
+              <InputLabel sx={styles.label}>Client Name</InputLabel>
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Company ID</InputLabel>
+              <InputLabel sx={styles.label}>Client ID</InputLabel>
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Parent Company</InputLabel>
+              <InputLabel sx={styles.label}>Parent Client</InputLabel>
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
           </Box>

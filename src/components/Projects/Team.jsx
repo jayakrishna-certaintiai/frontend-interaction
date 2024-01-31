@@ -10,7 +10,7 @@ const tableData = {
     "Name",
     "Title",
     "Role",
-    "Company",
+    "Client",
     "Status",
     "Start Date",
     "End Date",

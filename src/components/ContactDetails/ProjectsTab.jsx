@@ -66,7 +66,7 @@ function ProjectsTab({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            
+            maxWidth: "47vw",
           }}
         >
           <Table aria-label="simple table">

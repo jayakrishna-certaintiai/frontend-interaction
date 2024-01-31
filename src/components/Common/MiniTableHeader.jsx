@@ -9,6 +9,7 @@ const headerCellStyle = {
   px: 0.5,
   py: 0,
   textAlign: "center",
+  backgroundColor:"#ececec",
 };
 
 const headerCheckboxStyle = {

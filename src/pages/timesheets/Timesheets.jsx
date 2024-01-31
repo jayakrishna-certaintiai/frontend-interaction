@@ -13,7 +13,7 @@ const tableData = {
     "Timesheet Name",
     "Month",
     // "Project",
-    "Company",
+    "Client",
     "Uploaded On",
     "Uploaded By",
     "Non R&D Hours",

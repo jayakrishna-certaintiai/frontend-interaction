@@ -78,7 +78,7 @@ function ReconciliationInfoboxTable({ data }) {
                 <TableCell sx={styles.tableHeadCell}>Timesheet</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Month</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Company</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Client</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project Manager</TableCell>
               </TableRow>
             </TableHead>
