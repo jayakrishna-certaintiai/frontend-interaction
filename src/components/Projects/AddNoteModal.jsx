@@ -88,7 +88,7 @@ const AddNoteModal = ({ open, handleClose }) => {
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Typography variant="h6" sx={styles.titleStyle}>
-          Add New Contact
+          Add New Note
         </Typography>
         <textarea
           rows={7}
