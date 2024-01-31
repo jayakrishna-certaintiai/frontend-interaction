@@ -21,7 +21,7 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
   const navigate = useNavigate();
 
   const handleCompanyClick = (companyId) => {
-    navigate(`/companies/info?clientId=${encodeURIComponent(companyId)}`);
+    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
   };
 
   return (

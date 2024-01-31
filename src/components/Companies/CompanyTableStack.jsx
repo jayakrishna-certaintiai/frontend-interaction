@@ -8,8 +8,8 @@ import CompanyModal from "./CompanyModal";
 
 const tableData = {
   columns: [
-    "Company Name",
-    "Company ID",
+    "Client Name",
+    "Client ID",
     "Projects",
     "Portfolios",
     "Location",
@@ -81,8 +81,8 @@ function CompanyTableStack({data}) {
   return (
     <>
       <TableIntro
-        heading={"All Companies"}
-        btnName={"New Company"}
+        heading={"All Clients"}
+        btnName={"New Client"}
         page={"company"}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}

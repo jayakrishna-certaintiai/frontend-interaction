@@ -39,7 +39,7 @@ function CompanyInfoboxTable({ info }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Company ID</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Client ID</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Projects</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Type</TableCell>

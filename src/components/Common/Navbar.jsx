@@ -29,7 +29,7 @@ const Navbar = () => {
   return (
     <AppBar position="static" sx={appStyle}>
       <Toolbar>
-        {["Home", "Companies", "Contacts","Portfolios","Projects",  "Workflows", "Reports", "Activity", "Timesheets", "Reconciliations", "News", "Documents", "Users"].map((buttonName, index) => (
+        {["Home", "Clients", "Contacts","Portfolios","Projects",  "Workflows", "Reports", "Activity", "Timesheets", "Workbench", "News", "Documents", "Users"].map((buttonName, index) => (
           <Button
             key={buttonName}
             sx={buttonStyle(buttonName)}

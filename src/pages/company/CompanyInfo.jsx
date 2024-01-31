@@ -174,7 +174,7 @@ function CompanyInfo() {
             overflowX: "hidden",
           }}
         >
-          <SearchboxHeader type={"All Companies"} data={companyData} />
+          <SearchboxHeader type={"All Clients"} data={companyData} />
           <CompanySearchboxBody
             data={companyData}
             fieldMapping={fieldMapping}

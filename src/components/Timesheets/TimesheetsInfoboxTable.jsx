@@ -38,7 +38,7 @@ function TimesheetInfoboxTable({ info }) {
   const navigate = useNavigate();
 
   const handleCompanyClick = (companyId) => {
-    navigate(`/companies/info?clientId=${encodeURIComponent(companyId)}`);
+    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
   };
 
   return (

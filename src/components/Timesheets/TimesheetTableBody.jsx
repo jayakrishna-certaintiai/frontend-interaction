@@ -28,7 +28,7 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
   };
 
   const handleCompanyClick = (companyId) => {
-    navigate(`/companies/info?clientId=${encodeURIComponent(companyId)}`);
+    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
   };
 
   return (
