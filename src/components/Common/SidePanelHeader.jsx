@@ -31,6 +31,19 @@ function SidePanelHeader() {
           </Button>
         ))}
       </Toolbar>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "50vh",
+          backgroundColor: "white",
+        }}
+      >
+        <p style={{ color: "orange", fontSize: "34px", fontWeight: 600 }}>
+          CoM!Ng $o0n
+        </p>
+      </div>
     </>
   );
 }

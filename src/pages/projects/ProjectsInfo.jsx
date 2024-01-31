@@ -12,6 +12,7 @@ import Team from "../../components/Projects/Team";
 import Timesheet from "../../components/Projects/Timesheet";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import ComingSoonTab from "../../components/Common/ComingSoonTab";
 // import RnDHistory from "../../components/Projects/RnDHistory";
 // import Documents from "../../components/Projects/Documents";
 
@@ -177,6 +178,10 @@ function ProjectsInfo() {
               {selectedTab === "Timesheets" && (
                 <Timesheet data={timesheetData} />
               )}
+              {selectedTab === "R&D History" && <ComingSoonTab />}
+              {selectedTab === "Documents" && <ComingSoonTab />}
+              {selectedTab === "R&D Override" && <ComingSoonTab />}
+
               {/* {selectedTab === "R&D History" && <RnDHistory />}
               {selectedTab === "Documents" && <Documents />} */}
             </Paper>

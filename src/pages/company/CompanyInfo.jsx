@@ -16,6 +16,7 @@ import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
 // import Configuration from "../../components/CompanyDetails/Configuration";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import ComingSoonTab from "../../components/Common/ComingSoonTab";
 
 const arr = [
   "Highlights",
@@ -225,6 +226,10 @@ function CompanyInfo() {
               {selectedTab === "Projects" && (
                 <CompanyProjects data={companyProjects} />
               )}
+              {selectedTab === "Workflows" && <ComingSoonTab />}
+              {selectedTab === "Documents" && <ComingSoonTab />}
+              {selectedTab === "Users" && <ComingSoonTab />}
+              {selectedTab === "Configuration" && <ComingSoonTab />}
               {/* {selectedTab === "Workflows" && <CompanyWorkflows />} */}
               {/* {selectedTab === "Documents" && <Documents />} */}
               {/* {selectedTab === "Users" && <CompanyUsers />}
