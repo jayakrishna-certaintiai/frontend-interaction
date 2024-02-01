@@ -5,6 +5,7 @@ import CompanyTableStack from "../../components/Companies/CompanyTableStack";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { DiffBwDays } from "../../utils/helper/DiffBwDays";
+import { ConvertDateToMonths } from "../../utils/helper/ConvertDateToMonths";
 
 const chartPaperStyle = {
   flex: 1,
@@ -27,44 +28,51 @@ function Companies() {
   const [upcomingClaims, setUpcomingClaims] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
 
-  const convertDateToMonths = (dateString) => {
-    const [year, month] = dateString.split("-").map(Number);
-    // console.log(year, month);
-    return `${month}/${year}`;
-  };
-
   useEffect(() => {
     const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/company/001/get-company-list`
-        );
-        // console.log(response.data.data);
-        setData(response.data.data);
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/company/001/1/get-company-kpi`
-        );
-        console.log(response1.data.data);
-        setCompanies(response1.data.data?.map((item) => item?.companyName));
-        setRndExpenses(
-          response1.data.data?.map((item) =>
-            Number(item?.rndExpensesCumulative)
-          )
-        );
-        setUpcomingClaims(
-          response1.data.data?.map((item) => item?.upcomingClaims)
-        );
-        setUncertainHrs(
-          response1.data.data?.map((item) => Number(item?.uncertainRnDHours))
-        );
-      } catch (error) {
-        console.error(error);
+      // Check if data is cached
+      const cachedData = localStorage.getItem("companyData");
+      if (cachedData) {
+        const parsedData = JSON.parse(cachedData);
+        setData(parsedData.data);
+        setCompanies(parsedData.companies);
+        setRndExpenses(parsedData.rndExpenses);
+        setUpcomingClaims(parsedData.upcomingClaims);
+        setUncertainHrs(parsedData.uncertainHrs);
+      } else {
+        try {
+          // Fetch data since it's not cached
+          const response = await axios.get(`${BaseURL}/api/v1/company/001/get-company-list`);
+          setData(response.data.data);
+
+          const response1 = await axios.get(`${BaseURL}/api/v1/company/001/1/get-company-kpi`);
+          const companiesData = response1.data.data?.map((item) => item?.companyName);
+          const rndExpensesData = response1.data.data?.map((item) => Number(item?.rndExpensesCumulative));
+          const upcomingClaimsData = response1.data.data?.map((item) => item?.upcomingClaims);
+          const uncertainHrsData = response1.data.data?.map((item) => Number(item?.uncertainRnDHours));
+
+          setCompanies(companiesData);
+          setRndExpenses(rndExpensesData);
+          setUpcomingClaims(upcomingClaimsData);
+          setUncertainHrs(uncertainHrsData);
+
+          // Cache the fetched data
+          localStorage.setItem("companyData", JSON.stringify({
+            data: response.data.data,
+            companies: companiesData,
+            rndExpenses: rndExpensesData,
+            upcomingClaims: upcomingClaimsData,
+            uncertainHrs: uncertainHrsData
+          }));
+        } catch (error) {
+          console.error(error);
+        }
       }
     };
 
     fetchData();
   }, []);
-  // console.log(companies, rndExpenses, upcomingClaims, uncertainHrs)
+
   return (
     <div>
       <Box sx={layoutBoxStyle}>
@@ -80,7 +88,7 @@ function Companies() {
             title={"Upcoming Claims"}
             data={DiffBwDays(upcomingClaims)}
             categories={companies}
-            labels={upcomingClaims?.map((item) => convertDateToMonths(item))}
+            labels={upcomingClaims?.map((item) => ConvertDateToMonths(item))}
             dataType={"datetime"}
           />
         </Paper>
@@ -102,3 +110,5 @@ function Companies() {
 }
 
 export default Companies;
+
+

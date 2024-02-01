@@ -5,6 +5,7 @@ import ProjectsTableStack from "../../components/Projects/ProjectsTableStack";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { DiffBwDays } from "../../utils/helper/DiffBwDays";
+import { ConvertDateToMonths } from "../../utils/helper/ConvertDateToMonths";
 
 const chartPaperStyle = {
   flex: 1,
@@ -28,11 +29,6 @@ function Projects() {
   const [ttc, setTtc] = useState(null);
   const [uncertainHours, setUncertainHours] = useState(null);
 
-  const convertDateToMonths = (dateString) => {
-    const [year, month] = dateString.split("-").map(Number);
-    // console.log(year, month);
-    return `${month}/${year}`;
-  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -68,7 +64,7 @@ function Projects() {
             title={"Upcoming Project TTC"}
             categories={projectIds}
             data={DiffBwDays(ttc)}
-            labels={ttc?.map((item) => convertDateToMonths(item))}
+            labels={ttc?.map((item) => ConvertDateToMonths(item))}
             dataType={"datetime"}
           />
         </Paper>
