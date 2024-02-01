@@ -48,7 +48,7 @@ function ProjectsInfo() {
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    console.log("Selected Item Data:", selectedItemData);
+    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
 
