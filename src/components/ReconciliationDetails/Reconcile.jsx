@@ -1,5 +1,5 @@
 import { Box, Button, InputBase, InputLabel, Typography } from "@mui/material";
-import React from "react";
+import React, {useState} from "react";
 
 const styles = {
   label: {
@@ -37,7 +37,31 @@ const styles = {
   },
 };
 
-function Reconcile({data}) {
+function Reconcile({data, handleSubmit}) {
+  const [rndHours, setRndHours] = useState("");
+  const [nonRndHours, setNonRndHours] = useState("");
+  const [description, setDescription] = useState("");
+
+  const onFormSubmit = async (e) => {
+    e.preventDefault();
+  
+    try {
+      if (rndHours && nonRndHours && description) {
+        await handleSubmit({ rndHours, nonRndHours, description });
+  
+        console.log("Form submitted successfully");
+        setRndHours("");
+        setNonRndHours("");
+        setDescription("");
+      } else {
+        console.log("Form fields are not filled");
+      }
+    } catch (error) {
+      console.error("Error during form submission:", error);
+    }
+  };
+  
+
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
       <Typography
@@ -56,11 +80,11 @@ function Reconcile({data}) {
       >
         <Box>
           <InputLabel sx={styles.label}>No. of R&D Hours</InputLabel>
-          <InputBase type="text" sx={styles.inputBase} />
+          <InputBase type="text" value={rndHours} sx={styles.inputBase} onChange={(e) => setRndHours(e.target.value)}/>
         </Box>
         <Box>
           <InputLabel sx={styles.label}>No. of Non R&D Hours</InputLabel>
-          <InputBase type="text" sx={styles.inputBase} />
+          <InputBase type="text" value={nonRndHours} sx={styles.inputBase} onChange={(e) => setNonRndHours(e.target.value)}/>
         </Box>
       </Box>
       <Box sx={{ px: 3, mt: 1 }}>
@@ -69,18 +93,20 @@ function Reconcile({data}) {
           name="task-description"
           id="rnd-task-desc"
           rows="10"
+          value={description}
           style={{
             border: "1px solid #E4E4E4",
             borderRadius: "20px",
             padding: "8px",
           }}
+          onChange={(e) => setDescription(e.target.value)}
         ></textarea>
       </Box>
       <Box sx={styles.buttonBox}>
         <Button variant="contained" sx={styles.buttonStyle}>
           Cancel
         </Button>
-        <Button variant="contained" sx={styles.uploadButtonStyle}>
+        <Button variant="contained" sx={styles.uploadButtonStyle} onClick={onFormSubmit}>
           Reconcile
         </Button>
       </Box>

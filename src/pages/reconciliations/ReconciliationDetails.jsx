@@ -96,6 +96,23 @@ function ReconciliationDetails() {
     fetchData();
   }, [reconcileId]);
 
+  const handleSubmit = async (formData) => {
+    const apiUrl = `${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/reconcile-hours`;
+    const data = {
+      rndHours: parseFloat(formData.rndHours),
+      routineHours: parseFloat(formData.nonRndHours),
+      uncertainHours:
+        parseFloat(formData.rndHours) + parseFloat(formData.nonRndHours),
+      rndTaskDescription: formData.description,
+    };
+    try {
+      const response = await axios.post(apiUrl, data);
+      console.log("Hours reconciled:", response);
+    } catch (error) {
+      console.error("Error reconciling data:", error);
+    }
+  };
+
   return (
     <>
       <Box
@@ -113,10 +130,7 @@ function ReconciliationDetails() {
             overflowY: "hidden",
           }}
         >
-          <SearchboxHeader
-            type={"Open Workbench"}
-            data={reconciliationData}
-          />
+          <SearchboxHeader type={"Open Workbench"} data={reconciliationData} />
           <Box
             sx={{
               overflowY: "auto",
@@ -225,7 +239,12 @@ function ReconciliationDetails() {
                 onSelectedChange={handleSelectedTab}
                 page={"reconciliation"}
               />
-              {selectedTab === "Reconcile" && <Reconcile data={overviewData?.[0]?.timesheetUncertainHours}/>}
+              {selectedTab === "Reconcile" && (
+                <Reconcile
+                  data={overviewData?.[0]?.timesheetUncertainHours}
+                  handleSubmit={handleSubmit}
+                />
+              )}
               {selectedTab === "Past Revisions" && (
                 <PastRevisions columns={columnsTable3} data={tableData2} />
               )}
