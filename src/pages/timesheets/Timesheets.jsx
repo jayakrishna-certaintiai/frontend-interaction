@@ -47,7 +47,7 @@ function Timesheets() {
   const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [clients, setClients] = useState(null);
+  const [clientsData, setClientsData] = useState(null);
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -81,7 +81,7 @@ function Timesheets() {
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/001/A01/timesheet-upload`;
     const data = {
-      companyId: 1,
+      companyId: formData.company,
       timesheet: formData.file,
       month: formData.month,
       year: formData.year,
@@ -134,10 +134,8 @@ function Timesheets() {
         const response1 = await axios.get(
           `${BaseURL}/api/v1/company/001/get-company-list`
         );
-        const clientsData = response1.data.data?.map(
-          (item) => item?.companyName
-        );
-        setClients(clientsData);
+
+        setClientsData(response1.data.data);
       } catch (error) {
         console.error(error);
       }
@@ -199,7 +197,7 @@ function Timesheets() {
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
           type={"upload"}
-          clients={clients}
+          clients={clientsData}
         />
         <TableContainer
         // sx={{
