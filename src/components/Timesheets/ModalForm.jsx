@@ -90,7 +90,7 @@ const styles = {
   },
 };
 
-const ModalForm = ({ open, handleClose, handleSubmit, type, data }) => {
+const ModalForm = ({ open, handleClose, handleSubmit, type, data, clients }) => {
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState("");
   const [monthYear, setMonthYear] = useState("");
@@ -169,7 +169,6 @@ const ModalForm = ({ open, handleClose, handleSubmit, type, data }) => {
     setMonthYear(selectedValue);
   };
 
-  console.log(data)
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -190,7 +189,9 @@ const ModalForm = ({ open, handleClose, handleSubmit, type, data }) => {
               disabled={type === "reupload"}
             >
               {type === "upload" && (
-                <MenuItem value="Apple Inc.">Apple Inc.</MenuItem>
+                clients?.map((client) =>(
+                  <MenuItem value={client} key={client}>{client}</MenuItem>
+                ))
               )}
               {type === "reupload" && (
                 <MenuItem value={data?.companyId}>{data?.companyId}</MenuItem>

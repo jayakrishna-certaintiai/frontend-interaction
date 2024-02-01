@@ -47,6 +47,7 @@ function Timesheets() {
   const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [clients, setClients] = useState(null);
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -129,6 +130,14 @@ function Timesheets() {
         );
         // console.log(response.data.data);
         setData(response.data.data);
+
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/company/001/get-company-list`
+        );
+        const clientsData = response1.data.data?.map(
+          (item) => item?.companyName
+        );
+        setClients(clientsData);
       } catch (error) {
         console.error(error);
       }
@@ -148,9 +157,12 @@ function Timesheets() {
       const filteredData = data?.filter(
         (task) =>
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          // task.taskClassification.toLowerCase().includes(searchInput.toLowerCase()) ||
-          task?.companyId?.toString()?.includes(search)
+          task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          `${task?.month} ${task?.year}`
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase())
+        // task?.companyId?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
@@ -187,15 +199,16 @@ function Timesheets() {
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
           type={"upload"}
+          clients={clients}
         />
         <TableContainer
-          // sx={{
-          //   scrollbarWidth: "none",
-          //   msOverflowStyle: "none",
-          //   "&::-webkit-scrollbar": {
-          //     display: "none",
-          //   },
-          // }}
+        // sx={{
+        //   scrollbarWidth: "none",
+        //   msOverflowStyle: "none",
+        //   "&::-webkit-scrollbar": {
+        //     display: "none",
+        //   },
+        // }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />

@@ -162,7 +162,7 @@ function CompanyInfo() {
   const sortedData = processData(date, totalBudget, totalExpense, rndExpense);
 
   // Update the state or use the sorted data
-  console.log(sortedData);
+  // console.log(sortedData);
 
   return (
     <>
