@@ -1,5 +1,6 @@
 import { Box, Button, InputBase, InputLabel, Typography } from "@mui/material";
-import React, {useState} from "react";
+import React, { useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
   label: {
@@ -37,30 +38,41 @@ const styles = {
   },
 };
 
-function Reconcile({data, handleSubmit}) {
+function Reconcile({ data, handleSubmit }) {
   const [rndHours, setRndHours] = useState("");
   const [nonRndHours, setNonRndHours] = useState("");
   const [description, setDescription] = useState("");
 
   const onFormSubmit = async (e) => {
     e.preventDefault();
-  
+
     try {
-      if (rndHours && nonRndHours && description) {
+      if (rndHours.trim() !== "" && nonRndHours.trim() !== "" && description.trim() !== "") {
         await handleSubmit({ rndHours, nonRndHours, description });
-  
-        console.log("Form submitted successfully");
+
+        // Show success toast
+        toast.promise(
+          handleSubmit({ rndHours, nonRndHours, description }),
+          {
+            loading: "Submitting...",
+            success: "Form submitted successfully",
+            error: "Failed to submit form",
+          }
+        );
+
+        // Clear form fields
         setRndHours("");
         setNonRndHours("");
         setDescription("");
       } else {
-        console.log("Form fields are not filled");
+        // Show error toast for missing fields
+        toast.error("All fields are required");
       }
     } catch (error) {
-      console.error("Error during form submission:", error);
+      // Show error toast for submission failure
+      toast.error("Failed to submit form");
     }
   };
-  
 
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
@@ -73,18 +85,29 @@ function Reconcile({data, handleSubmit}) {
           mt: 1,
         }}
       >
-        Distribute Uncertain Hours: <span style={{ color: "#FD5707" }}>{data}</span>
+        Distribute Uncertain Hours:{" "}
+        <span style={{ color: "#FD5707" }}>{data}</span>
       </Typography>
       <Box
         sx={{ display: "flex", px: 3, mt: 1, justifyContent: "space-between" }}
       >
         <Box>
           <InputLabel sx={styles.label}>No. of R&D Hours</InputLabel>
-          <InputBase type="text" value={rndHours} sx={styles.inputBase} onChange={(e) => setRndHours(e.target.value)}/>
+          <InputBase
+            type="number"
+            value={rndHours}
+            sx={styles.inputBase}
+            onChange={(e) => setRndHours(e.target.value)}
+          />
         </Box>
         <Box>
           <InputLabel sx={styles.label}>No. of Non R&D Hours</InputLabel>
-          <InputBase type="text" value={nonRndHours} sx={styles.inputBase} onChange={(e) => setNonRndHours(e.target.value)}/>
+          <InputBase
+            type="number"
+            value={nonRndHours}
+            sx={styles.inputBase}
+            onChange={(e) => setNonRndHours(e.target.value)}
+          />
         </Box>
       </Box>
       <Box sx={{ px: 3, mt: 1 }}>
@@ -106,9 +129,14 @@ function Reconcile({data, handleSubmit}) {
         <Button variant="contained" sx={styles.buttonStyle}>
           Cancel
         </Button>
-        <Button variant="contained" sx={styles.uploadButtonStyle} onClick={onFormSubmit}>
+        <Button
+          variant="contained"
+          sx={styles.uploadButtonStyle}
+          onClick={onFormSubmit}
+        >
           Reconcile
         </Button>
+        <Toaster/>
       </Box>
     </Box>
   );
