@@ -3,18 +3,35 @@ import React, { createContext, useContext, useState } from 'react';
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [authState, setAuthState] = useState({
+    isLoggedIn: false,
+    userInfo: null,
+    tokens: null,
+    rolesInfo: null,
+  });
 
-  const login = () => {
-    setIsLoggedIn(true);
+  const login = ({ rolesInfo, userInfo, tokens }) => {
+    setAuthState({
+      isLoggedIn: true,
+      userInfo,
+      tokens,
+      rolesInfo,
+    });
+    // Optionally, store userInfo, tokens, and rolesInfo in localStorage or sessionStorage
   };
 
   const logout = () => {
-    setIsLoggedIn(false);
+    setAuthState({
+      isLoggedIn: false,
+      userInfo: null,
+      tokens: null,
+      rolesInfo: null,
+    });
+    // Optionally, clear userInfo, tokens, and rolesInfo from localStorage or sessionStorage
   };
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, login, logout }}>
+    <AuthContext.Provider value={{ ...authState, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

@@ -47,6 +47,8 @@ function CompanyInfo() {
   const [totalExpense, setTotalExpense] = useState(null);
   const [rndExpense, setRndExpense] = useState(null);
   const [date, setDate] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -161,8 +163,24 @@ function CompanyInfo() {
   // Call the function with the arrays
   const sortedData = processData(date, totalBudget, totalExpense, rndExpense);
 
-  // Update the state or use the sorted data
-  // console.log(sortedData);
+  const handleSearch = (input) => {
+    setSearch(input);
+    console.log(search);
+  };
+
+  useEffect(() => {
+    if (companyData) {
+      const filteredData = companyData?.filter(
+        (task) =>
+          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.primaryContact?.toLowerCase()?.includes(search?.toLowerCase()) 
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [companyData, search]);
 
   return (
     <>
@@ -181,10 +199,14 @@ function CompanyInfo() {
             overflowY: "hidden",
           }}
         >
-          <SearchboxHeader type={"All Clients"} data={companyData} />
+          <SearchboxHeader
+            type={"All Clients"}
+            onSearch={handleSearch}
+            data={filteredRows}
+          />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody
-              data={companyData}
+              data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
             />
