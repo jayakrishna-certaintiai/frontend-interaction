@@ -59,6 +59,8 @@ function ReconciliationDetails() {
   const [data, setData] = useState(null);
   const [overviewData, setOverviewData] = useState(null);
   const [tableData, setTableData] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
   // const overviewDataRef = useRef(null);
 
   const handleSelectedTab = (tab) => {
@@ -113,6 +115,26 @@ function ReconciliationDetails() {
     }
   };
 
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
+
+  useEffect(() => {
+    if (reconciliationData) {
+      const filteredData = reconciliationData?.filter(
+        (task) =>
+          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task?.reconcileId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.reconcileRnDHoursOverride?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectId?.toLowerCase()?.includes(search?.toLowerCase())
+          // task?.companyId?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [reconciliationData, search]);
+
   return (
     <>
       <Box
@@ -130,14 +152,14 @@ function ReconciliationDetails() {
             overflowY: "hidden",
           }}
         >
-          <SearchboxHeader type={"Open Workbench"} data={reconciliationData} />
+          <SearchboxHeader type={"Open Workbench"} data={filteredRows} onSearch={handleSearch}/>
           <Box
             sx={{
               overflowY: "auto",
             }}
           >
             <SearchboxBody
-              data={reconciliationData}
+              data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
               page={"reconciliation"}

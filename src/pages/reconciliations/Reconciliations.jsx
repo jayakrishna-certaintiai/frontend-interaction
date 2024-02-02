@@ -43,6 +43,8 @@ function Reconciliations() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [data, setData] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -55,10 +57,10 @@ function Reconciliations() {
     setCurrentPage(1);
   };
 
-  const currentData = data?.slice(
+  const currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
-  );
+  ); 
 
   const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
@@ -81,6 +83,29 @@ function Reconciliations() {
     fetchData();
   }, []);
 
+  const handleSearch = (input) => {
+    setSearch(input);
+    // console.log(search)
+  };
+
+  useEffect(() => {
+    if (data) {
+      const filteredData = data?.filter(
+        (task) =>
+          task?.reconcileId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          `${task?.timesheetMonth} ${task?.timesheetYear}`
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+        task?.reconcileRevision?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }
+  }, [data, search]);
+
   return (
     <>
       <Paper
@@ -97,11 +122,11 @@ function Reconciliations() {
         <TableIntro
           heading={"Open Workbench"}
           page={"reconciliation"}
-          totalItems={data?.length || 0}
+          totalItems={filteredRows?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           // onUploadClick={handleUploadClick}
-          // onSearch={handleSearch}
+          onSearch={handleSearch}
         />
         <TableContainer
         // sx={{

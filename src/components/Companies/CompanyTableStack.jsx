@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Table, TableContainer } from "@mui/material";
 import TableIntro from "../Common/TableIntro";
 import TableHeader from "../Common/TableHeader";
@@ -49,6 +49,8 @@ function CompanyTableStack({data}) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -61,7 +63,7 @@ function CompanyTableStack({data}) {
     // setCurrentPage(1); 
   };
 
-  const currentData = data?.slice(
+  const currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -78,6 +80,29 @@ function CompanyTableStack({data}) {
     setModalOpen(false);
   };
 
+  const handleSearch = (input) => {
+    setSearch(input);
+    // console.log(search)
+  };
+
+  useEffect(() => {
+    if (data) {
+      const filteredData = data?.filter(
+        (task) =>
+          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.primaryContact?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) 
+        // task?.reconcileRevision?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }
+  }, [data, search]);
+
   return (
     <>
       <TableIntro
@@ -86,8 +111,9 @@ function CompanyTableStack({data}) {
         page={"company"}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
-        totalItems={data?.length || 0}
+        totalItems={filteredRows?.length || 0}
         onUploadClick={handleUploadClick}
+        onSearch={handleSearch}
       />
       <CompanyModal open={modalOpen} handleClose={handleModalClose} />
       <TableContainer>
