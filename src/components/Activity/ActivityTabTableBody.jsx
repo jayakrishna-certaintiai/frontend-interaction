@@ -5,11 +5,12 @@ import {
   TableBody,
   TableCell,
   TableRow,
+  Tooltip
 } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import StarIcon from "@mui/icons-material/Star";
 import StarOutlineIcon from "@mui/icons-material/StarOutline";
-import FormatDatetime from "../../utils/helper/FormatDatetime.jsx"
+import FormatDatetime from "../../utils/helper/FormatDatetime.jsx";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -58,11 +59,17 @@ function ActivityTabTableBody({ data, tab }) {
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {FormatDatetime(row?.interactionTime) || ""}
             </TableCell>
-            <TableCell sx={{...cellStyle,textTransform:"capitalize"}}>{row?.interactionActivityType || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
+              {row?.interactionActivityType || ""}
+            </TableCell>
             {(tab === "Activity" || tab === "Interactions") && (
               <>
-                <TableCell sx={cellLinkStyle}>{row?.interactionTo || ""}</TableCell>
-                <TableCell sx={cellLinkStyle}>{row?.interactionFrom || ""}</TableCell>
+                <TableCell sx={cellLinkStyle}>
+                  {row?.interactionTo || ""}
+                </TableCell>
+                <TableCell sx={cellLinkStyle}>
+                  {row?.interactionFrom || ""}
+                </TableCell>
               </>
             )}
             {tab === "Tasks" && (
@@ -76,8 +83,24 @@ function ActivityTabTableBody({ data, tab }) {
             {tab === "Interactions" && (
               <TableCell sx={cellLinkStyle}>{row?.project || ""}</TableCell>
             )}
-            <TableCell sx={cellStyle}>{row.interactionSubject || ""}</TableCell>
-            <TableCell sx={{...cellStyle,textTransform:"capitalize"}}>{row?.interactionDesc || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.interactionSubject || ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
+              {row?.interactionDesc || ""}
+            </TableCell>
+            {tab === "Interactions" && (<TableCell sx={cellLinkStyle}>
+              {row?.interactionID ? (
+                <Tooltip title={row?.interactionID}>
+                  <span>
+                    {row?.interactionID.substring(0, 15)}
+                    {row?.interactionID.length > 15 && "..."}
+                  </span>
+                </Tooltip>
+              ) : (
+                ""
+              )}
+            </TableCell>)}
             <TableCell align="center" sx={cellStyle}>
               <OpenInNewIcon
                 sx={{

@@ -69,9 +69,13 @@ const styleConstants = {
   iconStyle: { fontSize: "17px", marginRight: "3px" },
 };
 
-function ActivityTableIntro({ onSelectedTab, tab }) {
+function ActivityTableIntro({ onSelectedTab, tab, onSearch }) {
   const handleSelectedTab = (tab) => {
     onSelectedTab(tab);
+  };
+
+  const handleSearchInputChange = (event) => {
+    onSearch(event.target.value);
   };
 
   return (
@@ -97,11 +101,13 @@ function ActivityTableIntro({ onSelectedTab, tab }) {
           }}
         >
           <Button variant="contained" sx={styleConstants.newCompanyButtonStyle}>
-            {<AddIcon style={styleConstants.iconStyle} />} New {tab ==="System Activity" ? "Activity" : tab}
+            {<AddIcon style={styleConstants.iconStyle} />} New{" "}
+            {tab === "System Activity" ? "Activity" : tab}
           </Button>
           <InputBase
             type="text"
             placeholder="Search..."
+            onChange={handleSearchInputChange}
             startAdornment={
               <InputAdornment position="start">
                 <SearchIcon sx={styleConstants.searchIconStyle} />

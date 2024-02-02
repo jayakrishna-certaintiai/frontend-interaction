@@ -22,7 +22,7 @@ const tableData1 = {
       id: 1,
       interactionTime: "2024-01-23T01:40:06.000Z",
       interactionActivityType: "Email",
-      status:"Pending",
+      status: "Pending",
       interactionTo: "Prabhu Balakrishnan",
       interactionFrom: "Adam Smith",
       assignee: "Prabhu Balakrishnan",
@@ -30,13 +30,14 @@ const tableData1 = {
       relatedTo: "Contact - Adam Smith",
       project: "PR-000000049",
       interactionSubject: "Information Pending",
-      interactionDesc: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
+      interactionDesc:
+        "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
     },
     {
       id: 2,
       interactionTime: "2024-01-24T04:24:09.000Z",
       interactionActivityType: "Meeting",
-      status:"Pending",
+      status: "Pending",
       interactionTo: "Adam Smith",
       interactionFrom: "Prabhu Balakrishnan",
       assignee: "Adam Smith",
@@ -44,13 +45,14 @@ const tableData1 = {
       relatedTo: "Document",
       project: "PR-000000049",
       interactionSubject: "Document POC",
-      interactionDesc: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
+      interactionDesc:
+        "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
     },
     {
       id: 3,
       interactionTime: "2024-01-24T07:46:44.000Z",
       interactionActivityType: "Call",
-      status:"Pending",
+      status: "Pending",
       interactionTo: "Adam Smith",
       interactionFrom: "Prabhu Balakrishnan",
       assignee: "Adam Smith",
@@ -58,13 +60,14 @@ const tableData1 = {
       relatedTo: "Apple Inc.",
       project: "PR-000000049",
       interactionSubject: "Information Pending",
-      interactionDesc: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
+      interactionDesc:
+        "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
     },
     {
       id: 4,
       interactionTime: "2024-01-25T02:22:34.000Z",
       interactionActivityType: "Email",
-      status:"Pending",
+      status: "Pending",
       interactionTo: "Adam Smith",
       interactionFrom: "Prabhu Balakrishnan",
       assignee: "Adam Smith",
@@ -72,7 +75,8 @@ const tableData1 = {
       relatedTo: "Contact - Adam Smith",
       project: "PR-000000049",
       interactionSubject: "Information Pending",
-      interactionDesc: "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
+      interactionDesc:
+        "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
     },
   ],
 };
@@ -86,6 +90,7 @@ const tableData2 = {
     "Project",
     "Subject",
     "Body",
+    "Interaction ID",
     "",
   ],
 };
@@ -106,6 +111,9 @@ const tableData3 = {
 function Activity() {
   const [selectedTab, setSelectedTab] = useState("Interactions");
   const [data, setData] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+
   const currentData = tableData1?.rows;
 
   const placeholderRow = {};
@@ -113,7 +121,7 @@ function Activity() {
     currentData.push(placeholderRow);
   }
 
-  const handleSelectedTab = (tab) => { 
+  const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
 
@@ -133,6 +141,34 @@ function Activity() {
     fetchData();
   }, []);
 
+  const handleSearch = (input) => {
+    setSearch(input);
+    // console.log(search)
+  };
+
+  useEffect(() => {
+    if (data) {
+      const filteredData = data?.filter(
+        (task) =>
+          task?.interactionID?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.interactionActivityType
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+          task?.interactionSubject
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+          task?.interactionTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.interactionFrom
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+          task?.interactionDesc?.toLowerCase()?.includes(search?.toLowerCase())
+        // task?.reconcileRevision?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [data, search]);
+
   return (
     <>
       <Paper
@@ -146,26 +182,32 @@ function Activity() {
           mb: 3,
         }}
       >
-        <ActivityTableIntro onSelectedTab={handleSelectedTab} tab={selectedTab}/>
-        <TableContainer
-        >
+        <ActivityTableIntro
+          onSelectedTab={handleSelectedTab}
+          tab={selectedTab}
+          onSearch={handleSearch}
+        />
+        <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             {selectedTab === "System Activity" && (
               <>
                 <TableHeader tableData={tableData1} page={"activity"} />
-                <ActivityTabTableBody data={currentData} tab={"Activity"}/>
+                <ActivityTabTableBody data={currentData} tab={"Activity"} />
               </>
             )}
             {selectedTab === "Interactions" && (
               <>
                 <TableHeader tableData={tableData2} page={"activity"} />
-                <ActivityTabTableBody data={data} tab={"Interactions"}/>
+                <ActivityTabTableBody
+                  data={filteredRows}
+                  tab={"Interactions"}
+                />
               </>
             )}
             {selectedTab === "Tasks" && (
               <>
                 <TableHeader tableData={tableData3} page={"activity"} />
-                <ActivityTabTableBody data={currentData} tab={"Tasks"}/>
+                <ActivityTabTableBody data={currentData} tab={"Tasks"} />
               </>
             )}
           </Table>
