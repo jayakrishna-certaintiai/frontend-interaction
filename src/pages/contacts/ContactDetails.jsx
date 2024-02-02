@@ -29,6 +29,8 @@ function ContactDetails() {
   const [contactDetails, setContactDetails] = useState(null);
   const [contactProjects, setContactProjects] = useState(null);
   const [contactSalary, setContactSalary] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
   const handleSelectedItem = (selectedItemData) => {
     // console.log("Selected Item Data:", selectedItemData);
@@ -47,7 +49,7 @@ function ContactDetails() {
         const response = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/get-contacts`
         );
-        console.log(response.data.data);
+        // console.log(response.data.data);
         setContactData(response.data.data);
 
         if (contactId) {
@@ -81,6 +83,28 @@ function ContactDetails() {
   // console.log(contactId)
   // console.log(contactDetails, contactProjects, contactSalary)
 
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
+
+  useEffect(() => {
+    if (contactData) {
+      const filteredData = contactData?.filter(
+        (task) =>
+          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task?.employeeTitle?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          `${task?.firstName} ${task?.lastName}`
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase())
+          // task?.companyId?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [contactData, search]);
+
   return (
     <>
       <Box
@@ -103,10 +127,10 @@ function ContactDetails() {
             // },
           }}
         >
-          <SearchboxHeader type={"All Contacts"} data={contactData} />
+          <SearchboxHeader type={"All Contacts"} data={filteredRows} onSearch={handleSearch}/>
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
-              data={contactData}
+              data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
               page={"contact"}

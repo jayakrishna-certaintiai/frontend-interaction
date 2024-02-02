@@ -59,6 +59,8 @@ function ReconciliationDetails() {
   const [data, setData] = useState(null);
   const [overviewData, setOverviewData] = useState(null);
   const [tableData, setTableData] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
   // const overviewDataRef = useRef(null);
 
   const handleSelectedTab = (tab) => {
@@ -96,6 +98,43 @@ function ReconciliationDetails() {
     fetchData();
   }, [reconcileId]);
 
+  const handleSubmit = async (formData) => {
+    const apiUrl = `${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/reconcile-hours`;
+    const data = {
+      rndHours: parseFloat(formData.rndHours),
+      routineHours: parseFloat(formData.nonRndHours),
+      uncertainHours:
+        parseFloat(formData.rndHours) + parseFloat(formData.nonRndHours),
+      rndTaskDescription: formData.description,
+    };
+    try {
+      const response = await axios.post(apiUrl, data);
+      console.log("Hours reconciled:", response);
+    } catch (error) {
+      console.error("Error reconciling data:", error);
+    }
+  };
+
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
+
+  useEffect(() => {
+    if (reconciliationData) {
+      const filteredData = reconciliationData?.filter(
+        (task) =>
+          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task?.reconcileId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.reconcileRnDHoursOverride?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectId?.toLowerCase()?.includes(search?.toLowerCase())
+          // task?.companyId?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [reconciliationData, search]);
+
   return (
     <>
       <Box
@@ -113,17 +152,14 @@ function ReconciliationDetails() {
             overflowY: "hidden",
           }}
         >
-          <SearchboxHeader
-            type={"Open Workbench"}
-            data={reconciliationData}
-          />
+          <SearchboxHeader type={"Open Workbench"} data={filteredRows} onSearch={handleSearch}/>
           <Box
             sx={{
               overflowY: "auto",
             }}
           >
             <SearchboxBody
-              data={reconciliationData}
+              data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
               page={"reconciliation"}
@@ -225,7 +261,12 @@ function ReconciliationDetails() {
                 onSelectedChange={handleSelectedTab}
                 page={"reconciliation"}
               />
-              {selectedTab === "Reconcile" && <Reconcile data={overviewData?.[0]?.timesheetUncertainHours}/>}
+              {selectedTab === "Reconcile" && (
+                <Reconcile
+                  data={overviewData?.[0]?.timesheetUncertainHours}
+                  handleSubmit={handleSubmit}
+                />
+              )}
               {selectedTab === "Past Revisions" && (
                 <PastRevisions columns={columnsTable3} data={tableData2} />
               )}
