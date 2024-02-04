@@ -7,6 +7,7 @@ import axios from "axios";
 import CustomPagination from "../../components/Common/CustomPagination";
 import ContactModal from "../../components/Contacts/ContactModal";
 import { BaseURL } from "../../constants/Baseurl";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData = {
   columns: [
@@ -39,6 +40,7 @@ function Contacts() {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -126,7 +128,11 @@ function Contacts() {
     }  
   }, [data, search]);
 
-// console.log("data:", data);
+  useEffect(() => {
+    const timeDifference = updateTimeDifference(data);
+    setLatestUpdateTime(timeDifference);
+  }, [data]);
+
   return (
     <>
       <Paper
@@ -150,6 +156,7 @@ function Contacts() {
           itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
+          latestUpdateTime={latestUpdateTime}
         />
         <ContactModal open={modalOpen} handleClose={handleModalClose} onAddContact={addContact} />
         <TableContainer>

@@ -7,6 +7,7 @@ import ModalForm from "../../components/Timesheets/ModalForm";
 import axios from "axios";
 import CustomPagination from "../../components/Common/CustomPagination";
 import { BaseURL } from "../../constants/Baseurl";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData = {
   columns: [
@@ -48,6 +49,7 @@ function Timesheets() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [clientsData, setClientsData] = useState(null);
+  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -167,7 +169,11 @@ function Timesheets() {
       setCurrentPage(1);
     }
   }, [data, search]);
-  // console.log("currentData:", filteredRows)
+
+  useEffect(() => {
+    const timeDifference = updateTimeDifference(data, "uploadedOn");
+    setLatestUpdateTime(timeDifference);
+  }, [data]);
 
   return (
     <>
@@ -191,6 +197,7 @@ function Timesheets() {
           itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
+          latestUpdateTime={latestUpdateTime}
         />
         <ModalForm
           open={modalOpen}

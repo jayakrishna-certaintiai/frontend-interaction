@@ -17,6 +17,7 @@ import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import ComingSoonTab from "../../components/Common/ComingSoonTab";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const arr = [
   "Highlights",
@@ -49,6 +50,7 @@ function CompanyInfo() {
   const [date, setDate] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -182,6 +184,11 @@ function CompanyInfo() {
     }
   }, [companyData, search]);
 
+  useEffect(() => {
+    const timeDifference = updateTimeDifference(companyData, "createdTime");
+    setLatestUpdateTime(timeDifference);
+  }, [companyData]);
+
   return (
     <>
       <Box
@@ -203,6 +210,7 @@ function CompanyInfo() {
             type={"All Clients"}
             onSearch={handleSearch}
             data={filteredRows}
+            latestUpdateTime={latestUpdateTime}
           />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody

@@ -6,6 +6,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { DiffBwDays } from "../../utils/helper/DiffBwDays";
 import { ConvertDateToMonths } from "../../utils/helper/ConvertDateToMonths";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
   flex: 1,
@@ -27,6 +28,7 @@ function Companies() {
   const [rndExpenses, setRndExpenses] = useState(null);
   const [upcomingClaims, setUpcomingClaims] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
+  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -73,6 +75,11 @@ function Companies() {
     fetchData();
   }, []);
 
+  useEffect(() => {
+    const timeDifference = updateTimeDifference(data, "createdTime");
+    setLatestUpdateTime(timeDifference);
+  }, [data]);
+
   return (
     <div>
       <Box sx={layoutBoxStyle}>
@@ -103,7 +110,7 @@ function Companies() {
       <Paper
         sx={{ width: "95%", mx: "auto", mt: 3, borderRadius: "25px", mb: 3 }}
       >
-        <CompanyTableStack data={data} />
+        <CompanyTableStack data={data} latestUpdateTime={latestUpdateTime}/>
       </Paper>
     </div>
   );

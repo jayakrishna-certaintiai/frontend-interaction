@@ -9,6 +9,7 @@ import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHe
 import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -82,6 +83,7 @@ function TimesheetDetails() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -99,9 +101,9 @@ function TimesheetDetails() {
   }, []);
 
   const handleSelectedItem = async (selectedItemData) => {
-    if (selectedItemData.timesheetId !== data?.timesheetId) {
+    if (selectedItemData?.timesheetId !== data?.timesheetId) {
       setData(selectedItemData);
-      const apiUrl = `${BaseURL}/api/v1/timesheets/001/1/${selectedItemData.timesheetId}/get-timesheet-details`;
+      const apiUrl = `${BaseURL}/api/v1/timesheets/001/1/${selectedItemData?.timesheetId}/get-timesheet-details`;
       try {
         const response = await axios.get(apiUrl);
         setTimesheetData(response.data);
@@ -146,7 +148,11 @@ function TimesheetDetails() {
     }
   }, [timesheetData, searchInput, Tsdata, search]);
 
-  console.log("timesheet:", timesheetData);
+  useEffect(() => {
+    const timeDifference = updateTimeDifference(Tsdata, "uploadedOn");
+    setLatestUpdateTime(timeDifference);
+  }, [Tsdata]);
+
   return (
     <>
       <Box
@@ -169,6 +175,7 @@ function TimesheetDetails() {
             type={"All Timesheets"}
             onSearch={handleSearch}
             data={Tsdata}
+            latestUpdateTime={latestUpdateTime}
           />
           <Box
             sx={{
