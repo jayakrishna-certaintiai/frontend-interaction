@@ -8,7 +8,7 @@ const styles = {
     flexDirection: "column",
     borderBottom: "1px solid #E4E4E4",
     px: 2,
-    pb:2
+    pb: 2,
   },
   flexBoxItem: {
     display: "flex",
@@ -27,7 +27,7 @@ function BasicDetails({ data, editMode, editedValues, handleEditChange }) {
   return (
     <Box sx={styles.flexBox}>
       <Typography sx={styles.textStyle}>Basic Details</Typography>
-      <Box sx={{display:"flex", flexDirection:"column"}}>
+      <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
             label="Project Name"
@@ -114,6 +114,26 @@ function BasicDetails({ data, editMode, editedValues, handleEditChange }) {
             }
             onChange={(e) => handleEditChange("accountingYear", e.target.value)}
             disabled={!editMode}
+          />
+        </Box>
+        <Box sx={styles.flexBoxItem}>
+          <EditableInput
+            label="Employee Blended Rate Per Hour"
+            value={
+              editMode
+                ? editedValues.EmpBlendedRatePerHour
+                : data?.overview?.[0]?.EmpBlendedRatePerHour || ""
+            }
+            onChange={(e) =>
+              handleEditChange("EmpBlendedRatePerHour", e.target.value)
+            }
+            disabled={!editMode}
+          />
+          <EditableInput
+            display="none"
+          />
+          <EditableInput
+            display="none"
           />
         </Box>
       </Box>

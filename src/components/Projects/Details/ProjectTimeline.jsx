@@ -63,7 +63,8 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
                   : FormatDatetime(data?.overview?.[0]?.kickoffDate) || ""
               }
               onChange={(e) => handleEditChange("kickoffDate", e.target.value)}
-              disabled={!editMode}
+              disabled
+            //   disabled={!editMode}
             />
             <EditableInput
               label="Deadline Date"
@@ -73,7 +74,8 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
                   : FormatDatetime(data?.overview?.[0]?.deadlineDate) || ""
               }
               onChange={(e) => handleEditChange("deadlineDate", e.target.value)}
-              disabled={!editMode}
+              disabled
+            //   disabled={!editMode}
             />
             <EditableInput
               label="Planned Duration"

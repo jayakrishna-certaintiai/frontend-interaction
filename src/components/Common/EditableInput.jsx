@@ -16,9 +16,9 @@ const styles = {
   boxStyle: {display:"flex", flexDirection:"column"}
 };
 
-function EditableInput({ label, value, onChange, disabled }) {
+function EditableInput({ label, value, onChange, disabled, display }) {
   return (
-    <Box sx={styles.boxStyle}>
+    <Box sx={{ ...styles.boxStyle, display: display || 'auto' }}>
       <InputLabel sx={styles.label}>{label}</InputLabel>
       <InputBase
         type="text"

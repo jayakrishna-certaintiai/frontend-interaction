@@ -50,22 +50,22 @@ const styles = {
 function Details({ data }) {
   const [editMode, setEditMode] = useState(false);
   const [editedValues, setEditedValues] = useState({
-    projectName: "",
-    status: "",
-    projectPortfolio: "",
-    projectManager: "",
-    projectType: "",
-    projectsIndustry: "",
-    accountingYear: "",
-    natureofProject: "",
-    EmpBlendedRatePerHour: "",
-    plannedDuration: "",
-    actualStartDate: "",
-    actualEndDate: "",
-    actualDuration: "",
-    successCriteria: "",
-    techStack: "",
-    description: "",
+    projectName: data?.overview?.[0]?.projectName || "",
+    status: data?.overview?.[0]?.status || "",
+    projectPortfolio: data?.overview?.[0]?.projectPortfolio || "",
+    projectManager: data?.overview?.[0]?.projectManager || "",
+    projectType: data?.overview?.[0]?.projectType || "",
+    projectsIndustry: data?.overview?.[0]?.projectsIndustry || "",
+    accountingYear: data?.overview?.[0]?.accountingYear || "",
+    natureofProject: data?.overview?.[0]?.natureofProject || "",
+    EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || "",
+    plannedDuration: data?.overview?.[0]?.plannedDuration || "",
+    actualStartDate: data?.overview?.[0]?.actualStartDate || "",
+    actualEndDate: data?.overview?.[0]?.actualEndDate || "",
+    actualDuration: data?.overview?.[0]?.actualDuration || "",
+    successCriteria: data?.overview?.[0]?.successCriteria || "",
+    techStack: data?.overview?.[0]?.techStack || "",
+    description: data?.overview?.[0]?.description || "",
   });
 
   const handleEditChange = (field, value) => {
