@@ -26,28 +26,15 @@ const styles = {
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [searchParams] = useSearchParams();
-  const contactId = searchParams.get("contactId");
-  const projectId = searchParams.get("projectId");
-  const timesheetId = searchParams.get("timesheetId");
-  const reconciliationId = searchParams.get("reconciliationId");
-  
+  const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]); // Dynamically get the ID based on the page
+
   const initialIndex = useMemo(() => {
-    if (data && data?.length > 0) {
-      switch (page) {
-        case "contact":
-          return data?.findIndex(item => item?.contactId === contactId) || 0;
-        case "project":
-          return data?.findIndex(item => item?.projectId === projectId) || 0;
-        case "timesheet":
-          return data?.findIndex(item => item?.timesheetId === timesheetId) || 0;
-        case "reconciliation":
-          return data?.findIndex(item => item?.reconcileId === reconciliationId) || 0;
-        default:
-          return 0;
-      }
+    if (!data || data?.length === 0) return -1; 
+    if (specificId) {
+      return data?.findIndex(item => item[`${page}Id`] === specificId);
     }
-    return 0;
-  }, [data, contactId, projectId, timesheetId, reconciliationId, page]);
+    return 0; 
+  }, [data, specificId, page]);
 
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
 
@@ -56,15 +43,25 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   }, [initialIndex]);
 
   useEffect(() => {
-    if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
-      onItemSelected(data[selectedIndex]);
+    if (data && data?.length > 0) {
+        if (specificId) {
+            const newIndex = data?.findIndex(item => item[`${page}Id`] === specificId);
+            setSelectedIndex(newIndex >= 0 ? newIndex : 0);
+        } else {
+            setSelectedIndex(0); 
+        }
     }
-  }, [selectedIndex, onItemSelected, data]);
+}, [data, specificId, page]);
 
-  // Handler for selection
   const handleSelect = (index) => {
     setSelectedIndex(index);
   };
+
+  useEffect(() => {
+    if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
+      onItemSelected(data[selectedIndex]);
+    }
+  }, [selectedIndex, data, onItemSelected]);
 
   return (
     <>

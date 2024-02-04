@@ -27,31 +27,26 @@ function CompanySearchboxBody({ data, fieldMapping, onItemSelected }) {
   const [searchParams] = useSearchParams();
   const clientId = searchParams.get("clientId");
 
-  // Use useMemo for initial index
+  // Calculate the initial index with useMemo
   const initialIndex = useMemo(() => {
-    if (data && data?.length > 0) {
-      return data?.findIndex(item => item?.companyId === clientId) || 0;
-    }
-    return 0;
+    return data?.findIndex(item => item?.companyId === clientId) ?? 0;
   }, [data, clientId]);
 
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
 
-  // Update selectedIndex when initialIndex changes
   useEffect(() => {
     setSelectedIndex(initialIndex);
   }, [initialIndex]);
 
-  // Handle initial and updated selections
+  const handleSelect = (index) => {
+    setSelectedIndex(index);
+  };
+
   useEffect(() => {
     if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
       onItemSelected(data[selectedIndex]);
     }
   }, [selectedIndex, onItemSelected, data]);
-
-  const handleSelect = (index) => {
-    setSelectedIndex(index);
-  };
 
   return (
     <>
