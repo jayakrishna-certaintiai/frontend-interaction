@@ -140,7 +140,10 @@ function Details({ data }) {
         editedValues={editedValues}
         handleEditChange={handleEditChange}
       />
-      <Milestones milestones={data?.milestones} onSaveMilestones={handleSaveMilestones}/>
+      <Milestones
+        milestones={data?.milestones}
+        onSaveMilestones={handleSaveMilestones}
+      />
     </>
   );
 }
