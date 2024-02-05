@@ -26,23 +26,25 @@ const styles = {
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate(); // Use useNavigate for navigating
+  const navigate = useNavigate();
   const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]);
 
   const handleSelect = (index) => {
-    const selectedId = data[index][`${page}Id`]; 
+    const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
+    const selectedId = data[index][idKey];
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.set(page + "Id", selectedId);
-    navigate(`?${newSearchParams.toString()}`, { replace: true }); 
-    setSelectedIndex(index); 
+    navigate(`?${newSearchParams.toString()}`, { replace: true });
+    setSelectedIndex(index);
   };
 
   const initialIndex = useMemo(() => {
-    if (!data || data?.length === 0) return -1; 
+    if (!data || data?.length === 0) return -1;
+    const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
     if (specificId) {
-      return data?.findIndex(item => item[`${page}Id`] === specificId);
+      return data.findIndex(item => item[idKey] === specificId);
     }
-    return 0; 
+    return 0;
   }, [data, specificId, page]);
 
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
@@ -52,18 +54,19 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   }, [initialIndex]);
 
   useEffect(() => {
-    if (data && data?.length > 0) {
-        if (specificId) {
-            const newIndex = data?.findIndex(item => item[`${page}Id`] === specificId);
-            setSelectedIndex(newIndex >= 0 ? newIndex : 0);
-        } else {
-            setSelectedIndex(0); 
-        }
+    if (data && data.length > 0) {
+      if (specificId) {
+        const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
+        const newIndex = data.findIndex(item => item[idKey] === specificId);
+        setSelectedIndex(newIndex >= 0 ? newIndex : 0);
+      } else {
+        setSelectedIndex(0);
+      }
     }
-}, [data, specificId, page]);
+  }, [data, specificId, page]);
 
   useEffect(() => {
-    if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
+    if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
       onItemSelected(data[selectedIndex]);
     }
   }, [selectedIndex, data, onItemSelected]);
@@ -80,13 +83,13 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
             {fieldMapping.Field1 && (
               <span style={styles.projectTypography}>
                 {item[fieldMapping.Field1]?.substring(0,15) +
-                  (page==="reconciliation" ? "..." : (item?.lastName ? " " + item.lastName : ""))}
+                  (page==="workbench" ? "..." : (item?.lastName ? " " + item.lastName : ""))}
               </span>
             )}
             {!(page==="project") && fieldMapping.Field2 && (
               <span style={styles.detailText}>
                 {item[fieldMapping.Field2] +
-                  (page === "reconciliation" ? " hours" : "")}
+                  (page === "workbench" ? " hours" : "")}
               </span>
             )}
             {page==="project" && <span style={styles.detailText}>{""}</span>}
