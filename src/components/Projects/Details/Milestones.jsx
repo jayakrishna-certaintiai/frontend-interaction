@@ -1,14 +1,8 @@
-import React, { useState } from "react";
-import {
-  Box,
-  Button,
-  InputBase,
-  InputLabel,
-  Typography,
-} from "@mui/material";
+import React, { useState, useEffect } from "react";
+import { Box, Button, InputBase, InputLabel, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
-import FormatDatetime from "../../../utils/helper/FormatDatetime";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import SaveIcon from "@mui/icons-material/Save";
 
 const styles = {
   flexBox: {
@@ -16,7 +10,7 @@ const styles = {
     flexDirection: "column",
     borderBottom: "1px solid #E4E4E4",
     px: 2,
-    mt:1
+    mt: 1,
   },
   flexBoxItem: {
     display: "flex",
@@ -35,6 +29,7 @@ const styles = {
     border: "1px solid #E4E4E4",
     pl: 1,
     mb: 0.5,
+    width:"200px"
   },
   textStyle: {
     fontWeight: 600,
@@ -52,24 +47,75 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
+  saveButton: {
+    borderRadius: "20px",
+    backgroundColor: "#00A398",
+    color: "white",
+    textTransform: "capitalize",
+    height: "30px",
+    "&:hover": { backgroundColor: "#00A398" },
+  },
+};
+const formatDate = (date) => {
+  if (!date) return '';
+  const d = new Date(date);
+  let month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+  
+  if (month.length < 2) month = '0' + month;
+  if (day.length < 2) day = '0' + day;
+
+  return [year, month, day].join('-');
 };
 
-function Milestones({ milestones: initialMilestones }) {
-    const [visibility, setVisibility] = useState(false);
-    const [addedMilestones, setAddedMilestones] = useState([]);
-  
-    const toggleVisibility = () => {
-      setVisibility(!visibility);
+function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
+  const [visibility, setVisibility] = useState(false);
+  const [milestones, setMilestones] = useState([]);
+  const [isEditable, setIsEditable] = useState(false);
+
+  useEffect(() => {
+    // Initialize the milestones state with the formatted initialMilestones
+    const formattedMilestones = initialMilestones.map(milestone => ({
+      ...milestone,
+      startDate: formatDate(milestone.startDate),
+      endDate: formatDate(milestone.endDate)
+    }));
+    setMilestones(formattedMilestones);
+  }, [initialMilestones]); 
+
+  const [showSaveButton, setShowSaveButton] = useState(false);
+
+  const toggleVisibility = () => {
+    setVisibility(!visibility);
+  };
+
+  const onAddMilestoneClick = () => {
+    setIsEditable(true);
+    setShowSaveButton(true);
+    const newMilestone = {
+      milestoneName: "",
+      startDate: "",
+      endDate: "",
     };
-  
-    const onAddMilestoneClick = () => {
-      const newMilestone = {
-        milestoneName: "",
-        startDate: "",
-        endDate: "",
-      };
-      setAddedMilestones(addedMilestones => [...addedMilestones, newMilestone]);
-    };
+    setMilestones([...milestones, newMilestone]);
+  };
+
+  const handleMilestoneChange = (index, field, value) => {
+    const updatedMilestones = milestones.map((milestone, i) => {
+      if (i === index) {
+        return { ...milestone, [field]: field.includes('Date') ? formatDate(value) : value };
+      }
+      return milestone;
+    });
+    setMilestones(updatedMilestones);
+  };
+
+  const onSaveClick = async () => {
+    await onSaveMilestones(milestones);
+    setIsEditable(false); 
+    setShowSaveButton(false);
+  };
 
   return (
     <Box sx={styles.flexBox}>
@@ -81,64 +127,76 @@ function Milestones({ milestones: initialMilestones }) {
         }}
       >
         <Typography sx={styles.textStyle} onClick={toggleVisibility}>
-            <ExpandMoreIcon
-              sx={{
-                ...styles.expandMoreIcon,
-                transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
-              }}
-            />
+          <ExpandMoreIcon
+            sx={{
+              ...styles.expandMoreIcon,
+              transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
+            }}
+          />
           Milestones
         </Typography>
         {visibility && (
-          <Button
-            sx={styles.addButton}
-            startIcon={<AddIcon />}
-            onClick={onAddMilestoneClick}
-          >
-            Add Milestone
-          </Button>
+          <Box>
+            <Button
+              sx={styles.addButton}
+              startIcon={<AddIcon />}
+              onClick={onAddMilestoneClick}
+            >
+              Add Milestone
+            </Button>
+            {showSaveButton && (
+              <Button
+                sx={styles.saveButton}
+                startIcon={<SaveIcon />}
+                onClick={onSaveClick}
+              >
+                Save
+              </Button>
+            )}
+          </Box>
         )}
       </Box>
-      {visibility && (
-        <>
-        {initialMilestones?.concat(addedMilestones)?.map((milestone, index) => (
-            <Box sx={styles.flexBoxItem} key={index}>
-              <Box>
-                <InputLabel sx={styles.label}>Milestone Name</InputLabel>
-                <InputBase
-                  type="text"
-                  sx={styles.inputBase}
-                  value={milestone?.milestoneName || ""}
-                  disabled={index < initialMilestones?.length} 
-                />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Start Date</InputLabel>
-                <InputBase
-                  type="text"
-                  sx={styles.inputBase}
-                  value={milestone?.startDate ? FormatDatetime(milestone?.startDate) : ""}
-                  disabled={index < initialMilestones?.length} 
-                />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>End Date</InputLabel>
-                <InputBase
-                  type="text"
-                  sx={styles.inputBase}
-                  value={milestone?.endDate ? FormatDatetime(milestone?.endDate) : ""}
-                  disabled={index < initialMilestones?.length} 
-                />
-              </Box>
+      {visibility &&
+        milestones.map((milestone, index) => (
+          <Box sx={styles.flexBoxItem} key={index}>
+            <Box>
+              <InputLabel sx={styles.label}>Milestone Name</InputLabel>
+              <InputBase
+                type="text"
+                sx={styles.inputBase}
+                value={milestone.milestoneName}
+                onChange={(e) =>
+                  handleMilestoneChange(index, "milestoneName", e.target.value)
+                }
+                disabled={!isEditable} 
+              />
             </Box>
-          ))}
-          {initialMilestones?.length === 0 && addedMilestones?.length === 0 && (
-            <Typography sx={{ fontSize: "13px", mt: 1, px: 1 }}>
-              No milestones added.
-            </Typography>
-          )}
-        </>
-      )}
+            <Box>
+              <InputLabel sx={styles.label}>Start Date</InputLabel>
+              <InputBase
+                type="date"
+                sx={styles.inputBase}
+                value={milestone.startDate}
+                onChange={(e) =>
+                  handleMilestoneChange(index, "startDate", e.target.value)
+                }
+                disabled={!isEditable} 
+              />
+            </Box>
+            <Box>
+              <InputLabel sx={styles.label}>End Date</InputLabel>
+              <InputBase
+                type="date"
+                sx={styles.inputBase}
+                value={milestone.endDate}
+                onChange={(e) =>
+                  handleMilestoneChange(index, "endDate", e.target.value)
+                }
+                disabled={!isEditable} 
+              />
+            </Box>
+          </Box>
+        ))}
     </Box>
   );
 }

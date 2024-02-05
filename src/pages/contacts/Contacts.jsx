@@ -1,4 +1,4 @@
-import React, { useState, useEffect, } from "react";
+import React, { useState, useEffect } from "react";
 import TableIntro from "../../components/Common/TableIntro";
 import { Table, TableContainer, Paper } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
@@ -10,14 +10,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData = {
-  columns: [
-    "Name",
-    "Title",
-    "Client",
-    "Phone",
-    "Email Address",
-    "",
-  ],
+  columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
   rows: [
     {
       id: 1,
@@ -36,11 +29,13 @@ const tableData = {
 function Contacts() {
   const [data, setData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(20); 
+  const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
+  const [clientsData, setClientsData] = useState(null);
+  // const [dummy, setDummy] = useState(null);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -50,7 +45,7 @@ function Contacts() {
 
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
-    setCurrentPage(1); 
+    setCurrentPage(1);
   };
 
   let currentData = filteredRows?.slice(
@@ -59,9 +54,9 @@ function Contacts() {
   );
 
   // Ensuring currentData always has 20 items
-  const placeholderRow = {}; 
+  const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
-    currentData.push(placeholderRow); 
+    currentData.push(placeholderRow);
   }
 
   useEffect(() => {
@@ -72,6 +67,12 @@ function Contacts() {
         );
         // console.log(response.data.data);
         setData(response.data.data);
+
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/company/001/get-company-list`
+        );
+
+        setClientsData(response1.data.data);
       } catch (error) {
         console.error(error);
       }
@@ -89,22 +90,25 @@ function Contacts() {
   };
 
   const addContact = async (contactInfo) => {
-    const newContact = { ...contactInfo, id: Date.now() }; 
-    const updatedData = [...data, newContact];
-  
-    setData(updatedData); 
-  
+    const optimisticUpdateId = Date.now(); // Unique ID for the optimistic update
+    const newContact = { ...contactInfo, id: optimisticUpdateId };
+    // setDummy(contactInfo)
+    const employeeTitle = contactInfo?.title;
+    // Optimistically add the new contact to the UI
+    setData((prevData) => [...prevData, newContact]);
+
     const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
     try {
       const response = await axios.post(apiUrl, contactInfo);
       console.log(response.data);
-  
     } catch (error) {
       console.error(error);
-      setData(data);
+
+      setData((prevData) =>
+        prevData?.filter((contact) => contact?.id !== optimisticUpdateId)
+      );
     }
   };
-  
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -115,9 +119,7 @@ function Contacts() {
     if (data) {
       const filteredData = data?.filter(
         (task) =>
-          task?.firstName
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase()) ||
+          task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
           task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -125,11 +127,11 @@ function Contacts() {
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
-    }  
+    }
   }, [data, search]);
 
   useEffect(() => {
-    const timeDifference = updateTimeDifference(data);
+    const timeDifference = updateTimeDifference(data, "modifiedTime");
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
@@ -143,7 +145,7 @@ function Contacts() {
           mt: 3,
           flexDirection: "column",
           borderRadius: "20px",
-          mb: 3, 
+          mb: 3,
         }}
       >
         <TableIntro
@@ -158,11 +160,20 @@ function Contacts() {
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime}
         />
-        <ContactModal open={modalOpen} handleClose={handleModalClose} onAddContact={addContact} />
+        <ContactModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+          onAddContact={addContact}
+          clients={clientsData}
+        />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
-            <ContactsTableBody data={currentData} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
+            <ContactsTableBody
+              data={currentData}
+              currentPage={currentPage}
+              itemsPerPage={itemsPerPage}
+            />
           </Table>
         </TableContainer>
         <CustomPagination
