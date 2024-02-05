@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 const styles = {
   itemBox: (isSelected) => ({
@@ -26,7 +26,16 @@ const styles = {
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [searchParams] = useSearchParams();
-  const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]); // Dynamically get the ID based on the page
+  const navigate = useNavigate(); // Use useNavigate for navigating
+  const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]);
+
+  const handleSelect = (index) => {
+    const selectedId = data[index][`${page}Id`]; 
+    const newSearchParams = new URLSearchParams(searchParams);
+    newSearchParams.set(page + "Id", selectedId);
+    navigate(`?${newSearchParams.toString()}`, { replace: true }); 
+    setSelectedIndex(index); 
+  };
 
   const initialIndex = useMemo(() => {
     if (!data || data?.length === 0) return -1; 
@@ -52,10 +61,6 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
         }
     }
 }, [data, specificId, page]);
-
-  const handleSelect = (index) => {
-    setSelectedIndex(index);
-  };
 
   useEffect(() => {
     if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
