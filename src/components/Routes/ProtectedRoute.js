@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthProvider';
 
 const ProtectedRoute = ({ children }) => {
   const { isLoggedIn } = useAuth();
+  console.log('ProtectedRoute - isLoggedIn:', isLoggedIn);
 
   return isLoggedIn ? children : <Navigate to="/login" replace />;
 };
