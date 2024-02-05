@@ -45,7 +45,7 @@ const tableData = {
   ],
 };
 
-function CompanyTableStack({data}) {
+function CompanyTableStack({data, latestUpdateTime}) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
@@ -114,6 +114,7 @@ function CompanyTableStack({data}) {
         totalItems={filteredRows?.length || 0}
         onUploadClick={handleUploadClick}
         onSearch={handleSearch}
+        latestUpdateTime={latestUpdateTime}
       />
       <CompanyModal open={modalOpen} handleClose={handleModalClose} />
       <TableContainer>

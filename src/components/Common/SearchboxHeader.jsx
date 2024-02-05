@@ -76,7 +76,7 @@ const styles = {
   },
 };
 
-function SearchboxHeader({type, onSearch, data}) {
+function SearchboxHeader({type, onSearch, data, latestUpdateTime}) {
   const handleSearchInputChange = (event) => {
     onSearch(event.target.value);
   };
@@ -90,7 +90,7 @@ function SearchboxHeader({type, onSearch, data}) {
             <KeyboardArrowDownIcon sx={styles.keyDownIcon} />
           </Typography>
           <Typography sx={styles.subtitleTypography}>
-            {data?.length} items &bull; Updated 3 minutes ago
+            {data?.length} items &bull; Updated {latestUpdateTime}
           </Typography>
         </Box>
         <Box>

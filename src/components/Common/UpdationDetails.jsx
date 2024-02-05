@@ -21,7 +21,7 @@ const styles = {
     },
   };
 
-function UpdationDetails() {
+function UpdationDetails({handleEditClick}) {
   return (
     <>
         <Box sx={{ display: "flex", justifyContent: "space-between", p:1 }}>
@@ -36,6 +36,7 @@ function UpdationDetails() {
           <Button
             variant="contained"
             sx={styles.editButton}
+            onClick={handleEditClick}
           >
             <EditIcon sx={styles.editIcon} />
             Edit

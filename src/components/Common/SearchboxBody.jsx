@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 const styles = {
   itemBox: (isSelected) => ({
@@ -26,28 +26,26 @@ const styles = {
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [searchParams] = useSearchParams();
-  const contactId = searchParams.get("contactId");
-  const projectId = searchParams.get("projectId");
-  const timesheetId = searchParams.get("timesheetId");
-  const reconciliationId = searchParams.get("reconciliationId");
-  
+  const navigate = useNavigate();
+  const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]);
+
+  const handleSelect = (index) => {
+    const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
+    const selectedId = data[index][idKey];
+    const newSearchParams = new URLSearchParams(searchParams);
+    newSearchParams.set(page + "Id", selectedId);
+    navigate(`?${newSearchParams.toString()}`, { replace: true });
+    setSelectedIndex(index);
+  };
+
   const initialIndex = useMemo(() => {
-    if (data && data?.length > 0) {
-      switch (page) {
-        case "contact":
-          return data?.findIndex(item => item?.contactId === contactId) || 0;
-        case "project":
-          return data?.findIndex(item => item?.projectId === projectId) || 0;
-        case "timesheet":
-          return data?.findIndex(item => item?.timesheetId === timesheetId) || 0;
-        case "reconciliation":
-          return data?.findIndex(item => item?.reconcileId === reconciliationId) || 0;
-        default:
-          return 0;
-      }
+    if (!data || data?.length === 0) return -1;
+    const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
+    if (specificId) {
+      return data.findIndex(item => item[idKey] === specificId);
     }
     return 0;
-  }, [data, contactId, projectId, timesheetId, reconciliationId, page]);
+  }, [data, specificId, page]);
 
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
 
@@ -56,15 +54,22 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   }, [initialIndex]);
 
   useEffect(() => {
+    if (data && data.length > 0) {
+      if (specificId) {
+        const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
+        const newIndex = data.findIndex(item => item[idKey] === specificId);
+        setSelectedIndex(newIndex >= 0 ? newIndex : 0);
+      } else {
+        setSelectedIndex(0);
+      }
+    }
+  }, [data, specificId, page]);
+
+  useEffect(() => {
     if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
       onItemSelected(data[selectedIndex]);
     }
-  }, [selectedIndex, onItemSelected, data]);
-
-  // Handler for selection
-  const handleSelect = (index) => {
-    setSelectedIndex(index);
-  };
+  }, [selectedIndex, data, onItemSelected]);
 
   return (
     <>
@@ -78,13 +83,13 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
             {fieldMapping.Field1 && (
               <span style={styles.projectTypography}>
                 {item[fieldMapping.Field1]?.substring(0,15) +
-                  (page==="reconciliation" ? "..." : (item?.lastName ? " " + item.lastName : ""))}
+                  (page==="workbench" ? "..." : (item?.lastName ? " " + item.lastName : ""))}
               </span>
             )}
             {!(page==="project") && fieldMapping.Field2 && (
               <span style={styles.detailText}>
                 {item[fieldMapping.Field2] +
-                  (page === "reconciliation" ? " hours" : "")}
+                  (page === "workbench" ? " hours" : "")}
               </span>
             )}
             {page==="project" && <span style={styles.detailText}>{""}</span>}

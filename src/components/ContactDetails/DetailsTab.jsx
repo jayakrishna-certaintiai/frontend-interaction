@@ -174,7 +174,7 @@ function DetailsTab({data}) {
       </Box>
 
       {/* Additional Details */}
-      <Box sx={{ ...styles.flexBox, border: "none" }}>
+      <Box sx={{ ...styles.flexBox, border: "none", mb:2 }}>
         <Typography
           sx={styles.sectionStyle}
           onClick={() => setDetailsVisible2(!detailsVisible2)}

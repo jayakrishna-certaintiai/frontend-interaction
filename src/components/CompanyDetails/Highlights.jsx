@@ -66,41 +66,6 @@ function Highlights({ data, totalExpense, totalBudget, rndExpense, date }) {
             date={date}
           />
         </Box>
-        <Box sx={{ px: 1 }}>
-          <Box
-            sx={{
-              mt: 2,
-              borderRadius: "20px",
-              border: "1px solid #E4E4E4",
-              p: 1,
-              height: "200px",
-            }}
-          >
-            Graph 2
-          </Box>
-          <Box
-            sx={{
-              mt: 2,
-              borderRadius: "20px",
-              border: "1px solid #E4E4E4",
-              p: 1,
-              height: "200px",
-            }}
-          >
-            Graph 3
-          </Box>
-          <Box
-            sx={{
-              mt: 2,
-              borderRadius: "20px",
-              border: "1px solid #E4E4E4",
-              p: 1,
-              height: "200px",
-            }}
-          >
-            Graph 4
-          </Box>
-        </Box>
       </Box>
     </>
   );

@@ -85,7 +85,8 @@ function TableIntro({
   totalItems,
   currentPage,
   itemsPerPage,
-  onSearch
+  onSearch,
+  latestUpdateTime
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -204,8 +205,7 @@ function TableIntro({
         {filterPanelOpen && <FilterPanel handleClose={handleFilterClose} open={filterPanelOpen} page={page}/>}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
-        {startItem} - {endItem} of {totalItems} items &bull; Updated 3 minutes
-        ago
+        {startItem} - {endItem} of {totalItems} items &bull; Updated {latestUpdateTime}
       </Typography>
     </>
   );

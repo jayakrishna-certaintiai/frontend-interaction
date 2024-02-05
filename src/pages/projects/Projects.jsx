@@ -1,4 +1,4 @@
-import React, { useState, useEffect, } from "react";
+import React, { useState, useEffect } from "react";
 import { Box, Paper } from "@mui/material";
 import BarChart from "../../components/Common/BarChart";
 import ProjectsTableStack from "../../components/Projects/ProjectsTableStack";
@@ -6,6 +6,7 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { DiffBwDays } from "../../utils/helper/DiffBwDays";
 import { ConvertDateToMonths } from "../../utils/helper/ConvertDateToMonths";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
   flex: 1,
@@ -28,26 +29,39 @@ function Projects() {
   const [rndPercentages, setRndPercentages] = useState(null);
   const [ttc, setTtc] = useState(null);
   const [uncertainHours, setUncertainHours] = useState(null);
-
+  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(`${BaseURL}/api/v1/projects/001/a0ds/get-projects`);
+        const response = await axios.get(
+          `${BaseURL}/api/v1/projects/001/a0ds/get-projects`
+        );
         setData(response.data.data);
-        const response1 = await axios.get(`${BaseURL}/api/v1/projects/001/1/projects-kpi`);
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/projects/001/1/projects-kpi`
+        );
         setProjectIds(response1.data.data?.map((item) => item?.projectId));
-        setRndPercentages(response1.data.data?.map((item) => Number(item?.rndPercentage)));
+        setRndPercentages(
+          response1.data.data?.map((item) => Number(item?.rndPercentage))
+        );
         setTtc(response1.data.data?.map((item) => item?.ttc));
-        setUncertainHours(response1.data.data?.map((item) => Number(item?.uncertainHours)));
+        setUncertainHours(
+          response1.data.data?.map((item) => Number(item?.uncertainHours))
+        );
       } catch (error) {
         console.error(error);
       }
     };
-  
+
     fetchData();
   }, []);
-// console.log(projectIds, rndPercentages)
+  // console.log(projectIds, rndPercentages)
+  useEffect(() => {
+    const timeDifference = updateTimeDifference(data);
+    setLatestUpdateTime(timeDifference);
+  }, [data]);
+
   return (
     <>
       <Box sx={layoutBoxStyle}>
@@ -79,7 +93,7 @@ function Projects() {
       <Paper
         sx={{ width: "95%", mx: "auto", mt: 3, borderRadius: "25px", mb: 3 }}
       >
-        <ProjectsTableStack data={data} />
+        <ProjectsTableStack data={data} latestUpdateTime={latestUpdateTime}/>
       </Paper>
     </>
   );

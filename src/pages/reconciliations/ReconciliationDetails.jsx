@@ -162,7 +162,7 @@ function ReconciliationDetails() {
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-              page={"reconciliation"}
+              page={"workbench"}
             />
           </Box>
         </Paper>

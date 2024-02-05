@@ -151,7 +151,7 @@ function ContactDetails() {
             />
             <ContactInfoboxTable data={data} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px" }}>
+          <Box sx={{ display: "flex", gap: "20px", mb:2 }}>
             <Paper elevation={3} sx={{ borderRadius: "20px", width:"66%" }}>
               <MainPanelHeader
                 arr={arr}
