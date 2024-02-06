@@ -97,10 +97,27 @@ function Details({ data }) {
     }
   };
 
+  // Inside the Details component
+  const handleSaveMilestones = async (newMilestones) => {
+    // Loop through newMilestones and post each to the API
+    for (const milestone of newMilestones) {
+      try {
+        const response = await axios.post(
+          `${BaseURL}/api/v1/projects/001/${data?.overview?.[0]?.companyId}/${data?.overview?.[0]?.projectId}/add-new-milestone`,
+          milestone,
+          { headers: { "Content-Type": "application/json" } } // Assuming JSON content type
+        );
+        console.log("Milestone added successfully:", response.data);
+      } catch (error) {
+        console.error("Error adding milestone:", error);
+      }
+    }
+  };
+
   return (
     <>
       <Box sx={styles.mainBox}>
-        <UpdationDetails handleEditClick={handleEditClick} />
+        <UpdationDetails handleEditClick={handleEditClick} edit={editMode} />
       </Box>
 
       <BasicDetails
@@ -123,7 +140,10 @@ function Details({ data }) {
         editedValues={editedValues}
         handleEditChange={handleEditChange}
       />
-      <Milestones milestones={data?.milestones} />
+      <Milestones
+        milestones={data?.milestones}
+        onSaveMilestones={handleSaveMilestones}
+      />
     </>
   );
 }

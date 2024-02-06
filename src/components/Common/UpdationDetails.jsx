@@ -1,6 +1,7 @@
 import React from 'react'
 import { Box, Button, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
+import SaveIcon from '@mui/icons-material/Save';
 
 const styles = {
     updateInfo: {
@@ -21,7 +22,7 @@ const styles = {
     },
   };
 
-function UpdationDetails({handleEditClick}) {
+function UpdationDetails({handleEditClick, edit}) {
   return (
     <>
         <Box sx={{ display: "flex", justifyContent: "space-between", p:1 }}>
@@ -38,8 +39,9 @@ function UpdationDetails({handleEditClick}) {
             sx={styles.editButton}
             onClick={handleEditClick}
           >
-            <EditIcon sx={styles.editIcon} />
-            Edit
+            {!edit && <EditIcon sx={styles.editIcon} />}
+            {edit && <SaveIcon sx={styles.editIcon} />}
+            {edit ? "Save" : "Edit"}
           </Button>
         </Box>
     </>

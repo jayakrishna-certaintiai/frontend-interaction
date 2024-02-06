@@ -9,6 +9,8 @@ import {
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import UpdationDetails from "../Common/UpdationDetails";
+import GeneralDetails from "./DetailsTab/GeneralDetails";
+import ContactSection from "./DetailsTab/ContactSection";
 
 const styles = {
   paperStyle: {
@@ -83,46 +85,28 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
-  sectionStyle: { fontWeight: 600, px: 1, cursor: "pointer" },
+  sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
-function DetailsTab({data}) {
+function DetailsTab({ data }) {
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [detailsVisible2, setDetailsVisible2] = useState(false);
+  const [editMode, setEditMode] = useState(false);
+
+  const handleEditClick = async () => {
+    if (editMode) {
+      setEditMode(false);
+    } else {
+      // Toggle the edit mode
+      setEditMode(true);
+    }
+  };
 
   return (
-    <Box sx={{ px: 1, borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails />
+    <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
+      <UpdationDetails edit={editMode} handleEditClick={handleEditClick}/>
       <Box sx={styles.flexBox}>
-        <Typography sx={styles.sectionStyle}>General</Typography>
-        <Box sx={styles.flexBoxItem}>
-          <Box>
-            <InputLabel sx={styles.label}>First Name</InputLabel>
-            <InputBase name="firstName" type="text" sx={styles.inputBase} value={data?.firstName || ""} disabled/>
-          </Box>
-          <Box>
-            <InputLabel sx={styles.label}>Last Name</InputLabel>
-            <InputBase sx={styles.inputBase} name="lastName" type="text" value={data?.lastName || ""} disabled/>
-          </Box>
-          <Box>
-            <InputLabel sx={styles.label}>Email Address</InputLabel>
-            <InputBase type="email" sx={styles.inputBase} name="email" value={data?.email || ""} disabled/>
-          </Box>
-        </Box>
-        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-          <Box>
-            <InputLabel sx={styles.label}>Client</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} name="companyId" value={data?.companyName || ""} disabled/>
-          </Box>
-          <Box>
-            <InputLabel sx={styles.label}>Title</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} name="title" value={data?.employeeTitle || ""} disabled/>
-          </Box>
-          <Box>
-            <InputLabel sx={styles.label}>Language</InputLabel>
-            <InputBase type="text" sx={styles.inputBase} name="language" value={data?.language || ""} disabled/>
-          </Box>
-        </Box>
+        <GeneralDetails data={data} />
       </Box>
 
       {/* Contact */}
@@ -141,40 +125,13 @@ function DetailsTab({data}) {
         </Typography>
         {detailsVisible && (
           <>
-            <Box sx={styles.flexBoxItem}>
-              <Box>
-                <InputLabel sx={styles.label}>Phone</InputLabel>
-                <InputBase type="tel" sx={styles.inputBase} name="phone" value={data?.phone || ""} disabled/>
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Address Line</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="address" value={data?.address || ""} disabled/>
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>City</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="city" value={data?.city || ""} disabled/>
-              </Box>
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <Box>
-                <InputLabel sx={styles.label}>State</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="state" value={data?.state || ""} disabled/>
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Country</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="country" value={data?.country || ""} disabled/>
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Zip Code</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} name="zipCode" value={data?.zipcode || ""} disabled/>
-              </Box>
-            </Box>
+            <ContactSection data={data} />
           </>
         )}
       </Box>
 
       {/* Additional Details */}
-      <Box sx={{ ...styles.flexBox, border: "none", mb:2 }}>
+      <Box sx={{ ...styles.flexBox, border: "none", mb: 2 }}>
         <Typography
           sx={styles.sectionStyle}
           onClick={() => setDetailsVisible2(!detailsVisible2)}

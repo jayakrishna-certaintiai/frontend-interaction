@@ -12,6 +12,7 @@ import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const arr = ["Details", "Projects", "R&D Expense", "Salary"];
 
@@ -31,6 +32,7 @@ function ContactDetails() {
   const [contactSalary, setContactSalary] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const handleSelectedItem = (selectedItemData) => {
     // console.log("Selected Item Data:", selectedItemData);
@@ -98,12 +100,17 @@ function ContactDetails() {
           `${task?.firstName} ${task?.lastName}`
             ?.toLowerCase()
             ?.includes(search?.toLowerCase())
-          // task?.companyId?.toString()?.includes(search)
+        // task?.companyId?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
     }
   }, [contactData, search]);
+
+  useEffect(() => {
+    const timeDifference = updateTimeDifference(contactData, "modifiedTime");
+    setLatestUpdateTime(timeDifference);
+  }, [contactData]);
 
   return (
     <>
@@ -114,7 +121,7 @@ function ContactDetails() {
           elevation={3}
           sx={{
             display: "flex",
-            width:"23%",
+            width: "23%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
@@ -127,7 +134,12 @@ function ContactDetails() {
             // },
           }}
         >
-          <SearchboxHeader type={"All Contacts"} data={filteredRows} onSearch={handleSearch}/>
+          <SearchboxHeader
+            type={"All Contacts"}
+            data={filteredRows}
+            onSearch={handleSearch}
+            latestUpdateTime={latestUpdateTime}
+          />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
               data={filteredRows}
@@ -137,7 +149,7 @@ function ContactDetails() {
             />
           </Box>
         </Paper>
-        <Box sx={{ width:"77%", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
             elevation={3}
             sx={{
@@ -151,8 +163,8 @@ function ContactDetails() {
             />
             <ContactInfoboxTable data={data} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px", mb:2 }}>
-            <Paper elevation={3} sx={{ borderRadius: "20px", width:"66%" }}>
+          <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
+            <Paper elevation={3} sx={{ borderRadius: "20px", width: "66%" }}>
               <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
@@ -170,7 +182,7 @@ function ContactDetails() {
             </Paper>
             <Paper
               elevation={3}
-              sx={{ borderRadius: "20px", width:"34%", height: "70vh" }}
+              sx={{ borderRadius: "20px", width: "34%", height: "70vh" }}
             >
               <SidePanelHeader />
             </Paper>
