@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import moment from "moment";
 
 const styles = {
   boxStyle: {
@@ -34,12 +35,6 @@ const styles = {
 };
 
 function ActivityInfoboxTable({ data }) {
-  const navigate = useNavigate();
-
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
-  };
-
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -57,8 +52,15 @@ function ActivityInfoboxTable({ data }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>
-                  {data?.employeeTitle}
+                <TableCell
+                  sx={{
+                    ...styles.tableCell,
+                    color: "#00A398",
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                  }}
+                >
+                  {data?.interactionSubject}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -68,9 +70,7 @@ function ActivityInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  <span onClick={() => handleCompanyClick(data?.companyId)}>
-                    {data?.companyName || ""}
-                  </span>
+                  {data?.relatedTo || ""}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -79,7 +79,7 @@ function ActivityInfoboxTable({ data }) {
                     textDecoration: "underline",
                   }}
                 >
-                  {data?.phone}
+                  {data?.project}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -88,7 +88,13 @@ function ActivityInfoboxTable({ data }) {
                     textDecoration: "underline",
                   }}
                 >
-                  {data?.email}
+                  {data?.companyId}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {moment(data?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {moment(data?.createdBy)?.format("DD/MM/YYYY HH:mm:ss")}
                 </TableCell>
               </TableRow>
             </TableBody>

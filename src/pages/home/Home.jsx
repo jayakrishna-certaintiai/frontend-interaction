@@ -1,4 +1,4 @@
-import React, {useContext, useState, useEffect} from "react";
+import React, { useContext, useState, useEffect } from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import { Paper, Typography, Box } from "@mui/material";
@@ -60,10 +60,58 @@ const newsPaperStyle = {
 };
 
 function Home() {
-
   const { notifData } = useContext(NotificationContext);
   const [data, setData] = useState(null);
-  
+  const [companies, setCompanies] = useState(null);
+  const [rndExpenses, setRndExpenses] = useState(null);
+  const [uncertainHrs, setUncertainHrs] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      // Check if data is cached
+      const cachedData = localStorage.getItem("homeData");
+      if (cachedData) {
+        const parsedData = JSON.parse(cachedData);
+        setCompanies(parsedData.companies);
+        setRndExpenses(parsedData.rndExpenses);
+        setUncertainHrs(parsedData.uncertainHrs);
+      } else {
+        try {
+          const response1 = await axios.get(
+            `${BaseURL}/api/v1/home/275f37fec11411eebf180242ac110002/get-kpis`
+          );
+          const companiesData = response1.data.data?.rndPercent?.map(
+            (item) => item?.companyName
+          );
+          const rndExpensesData = response1.data.data?.rndPercent?.map((item) =>
+            Number(item?.percentageRnD)
+          );
+          const uncertainHrsData = response1.data.data?.hoursPercent?.map(
+            (item) => Number(item?.percentageRnDHours)
+          );
+
+          setCompanies(companiesData);
+          setRndExpenses(rndExpensesData);
+          setUncertainHrs(uncertainHrsData);
+
+          // Cache the fetched data
+          localStorage.setItem(
+            "homeData",
+            JSON.stringify({
+              companies: companiesData,
+              rndExpenses: rndExpensesData,
+              uncertainHrs: uncertainHrsData,
+            })
+          );
+        } catch (error) {
+          console.error(error);
+        }
+      }
+    };
+
+    fetchData();
+  }, []);
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -94,14 +142,24 @@ function Home() {
             {/* {data?.message} */}
           </Typography>
         </Box>
-        <Notification tasks={notifData?.tasks}/>
+        <Notification tasks={notifData?.tasks} />
       </Paper>
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
-          <BarChart title={"R&D Expense By Company (in $)"} />
+          <BarChart
+            title={"R&D Expense By Company (in %)"}
+            data={rndExpenses}
+            categories={companies}
+            redirect={false}
+          />
         </Paper>
         <Paper sx={chartPaperStyle}>
-          <BarChart title={"R&D Expense By Tax Consultant (in $)"} />
+          <BarChart
+            title={"Total uncertain hours (in %)"}
+            data={uncertainHrs}
+            categories={companies}
+            redirect={false}
+          />
         </Paper>
         <Paper sx={chartPaperStyle}>
           <DonutChart title={"R&D Claims This Year"} />
@@ -109,10 +167,10 @@ function Home() {
       </Box>
       <Box sx={layoutBoxStyle}>
         <Paper elevation={3} sx={newsPaperStyle}>
-          <ActivitySection data={data}/>
+          <ActivitySection data={data} />
         </Paper>
         <Paper elevation={3} sx={newsPaperStyle}>
-          <Alerts data={notifData?.tasks}/>
+          <Alerts data={notifData?.tasks} />
         </Paper>
       </Box>
       {/* <Box sx={{ ...layoutBoxStyle, mb: 5 }}>

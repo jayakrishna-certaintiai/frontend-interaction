@@ -89,21 +89,7 @@ const tableData2 = {
     "Related To",
     "Project",
     "Subject",
-    "Body",
     "Interaction ID",
-    "",
-  ],
-};
-const tableData3 = {
-  columns: [
-    "Timestamp",
-    "Type",
-    "Status",
-    "Assignee",
-    "Assigner",
-    "Related To",
-    "Subject",
-    "Body",
     "",
   ],
 };
@@ -189,27 +175,8 @@ function Activity() {
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            {selectedTab === "System Activity" && (
-              <>
-                <TableHeader tableData={tableData1} page={"activity"} />
-                <ActivityTabTableBody data={currentData} tab={"Activity"} />
-              </>
-            )}
-            {selectedTab === "Interactions" && (
-              <>
-                <TableHeader tableData={tableData2} page={"activity"} />
-                <ActivityTabTableBody
-                  data={filteredRows}
-                  tab={"Interactions"}
-                />
-              </>
-            )}
-            {selectedTab === "Tasks" && (
-              <>
-                <TableHeader tableData={tableData3} page={"activity"} />
-                <ActivityTabTableBody data={currentData} tab={"Tasks"} />
-              </>
-            )}
+            <TableHeader tableData={tableData2} page={"activity"} />
+            <ActivityTabTableBody data={filteredRows} tab={"Interactions"} />
           </Table>
         </TableContainer>
       </Paper>

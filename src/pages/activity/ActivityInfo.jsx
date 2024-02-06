@@ -15,19 +15,40 @@ import ActivityInfoHeader from "../../components/Activity/ActivityInfoHeader";
 const arr = ["Interaction", "Event", "Task"];
 
 const fieldMapping = {
-  Field0: "companyName",
-  Field1: "firstName",
-  Field2: "phone",
-  Field3: "employeeTitle",
+  Field0: "interactionSubject",
+  Field1: "interactionID",
+  Field2: "companyId",
+  Field3: "companyName",
+};
+
+const obj = {
+  interactionID:
+    "AAMkADk5Y2UxYTdjLWUxNzYtNDA3MS05Mzc4LWE1NzNmN2VhMzE1ZQBGAAAAAAADJMSc0UrESKAS1-u316dMBwBKjFfBgKliQpCbZy8yHgATAAAAAAEJAABKjFfBgKliQpCbZy8yHgATAACnd3HXAAA=",
+  companyId: "Series([], Name: companyId, dtype: object)",
+  interactionTo: "['mukesh.kumar@algo8.ai']",
+  interactionFrom: "demo@algo8.ai",
+  interactionTime: "2024-02-01T18:43:27.000Z",
+  interactionCategory: "Followup",
+  interactionActivityType: "Interactions",
+  interactionSubject: "B&W Lilac IT-132",
+  interactionDesc:
+    "dear mukesh kumar,  \n  \n\nyour recent timesheet submission requires additional information to help us\nascertain r&d hours for your activity. for canada it would need to be sr&ed\nand the rest of the globe it would be r&d\n\nto help us meet sr&ed tax requirements, please reply to this email and share:\n\n  * brief description elaborating on the specific technical aspects of the activity\n  * any uncertainties or challenges encountered. explain how problem-solving, experimentation, or research was necessary to address the identified issues.\n\n **information required for**  \n  \ncategory| value  \n---|---  \ntimesheet period| april 1st - june 30th  \nproject description| b&w lilac it  \nproject task description| app and infra support  \ntimesheet efforts| 132  \n  \n  \n **please copy the table below and reply**  \n  \ntype of work| allocate hours| description of work done  \n---|---|---  \nr&d| |  \nroutine| |  \n  \n  \nthank you for your attention to this matter.  \n  \nregards,  \nsystem administrator  \n  \n\n",
+  relatedTo: "Interactions",
+  relationId: "relationID",
+  status: "Active",
+  statusTime: "2024-02-06T11:48:58.000Z",
+  createdBy: "demo@algo8.ai",
+  createdTime: "2024-02-06T11:48:58.000Z",
+  modifiedBy: "demo@algo8.ai",
+  modifiedTime: "2024-02-06T11:48:58.000Z",
+  sysModTime: "2024-02-06T11:48:58.000Z",
 };
 
 function ActivityInfo() {
-  const [selectedTab, setSelectedTab] = useState("Details");
+  const [selectedTab, setSelectedTab] = useState("Interaction");
   const [data, setData] = useState(null);
-  const [contactData, setContactData] = useState(null);
-  const [contactDetails, setContactDetails] = useState(null);
-  const [contactProjects, setContactProjects] = useState(null);
-  const [contactSalary, setContactSalary] = useState(null);
+  const [ActivityData, setActivityData] = useState(null);
+  const [InteractionData, setInteractionData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
 
@@ -40,35 +61,23 @@ function ActivityInfo() {
     setSelectedTab(tab);
   };
 
-  const contactId = data?.contactId;
+  const contactId = data?.interactionID;
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/get-contacts`
+          `${BaseURL}/api/v1/interactions/001/1/get-interactions`
         );
         // console.log(response.data.data);
-        setContactData(response.data.data);
+        setActivityData(response.data.data);
 
         if (contactId) {
-          const response1 = await axios.get(
-            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
-          );
-          // console.log(response1.data.data)
-          setContactDetails(response1.data.data);
-
           const response2 = await axios.get(
-            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`
+            `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${contactId}`
           );
-          // console.log(response2.data.data)
-          setContactProjects(response2.data.data);
-
-          const response3 = await axios.get(
-            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`
-          );
-          // console.log(response3.data.data)
-          setContactSalary(response3.data.data);
+          console.log(response2.data.data)
+          setInteractionData(response2.data.data);
         } else {
           console.error("contactId not available in data object");
         }
@@ -87,8 +96,8 @@ function ActivityInfo() {
   };
 
   useEffect(() => {
-    if (contactData) {
-      const filteredData = contactData?.filter(
+    if (ActivityData) {
+      const filteredData = ActivityData?.filter(
         (task) =>
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.employeeTitle?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -102,7 +111,7 @@ function ActivityInfo() {
       );
       setFilteredRows(filteredData);
     }
-  }, [contactData, search]);
+  }, [ActivityData, search]);
 
   return (
     <>

@@ -48,7 +48,7 @@ function ActivityTabTableBody({ data, tab }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
-              <Checkbox sx={headerCheckboxStyle} />
+              {/* <Checkbox sx={headerCheckboxStyle} /> */}
               <IconButton onClick={() => handleStarClick(rowIndex)}>
                 {starredRows[rowIndex] ? (
                   <StarIcon sx={{ color: "#FD5707" }} />
@@ -80,16 +80,18 @@ function ActivityTabTableBody({ data, tab }) {
                 <TableCell sx={cellLinkStyle}>{row?.assigner || ""}</TableCell>
               </>
             )}
-            <TableCell sx={cellLinkStyle}>{row?.relatedTo || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/activity/info">{row?.relatedTo || ""}</Link>
+            </TableCell>
             {tab === "Interactions" && (
               <TableCell sx={cellLinkStyle}>{row?.project || ""}</TableCell>
             )}
             <TableCell sx={cellStyle}>
               {row?.interactionSubject || ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
+            {/* <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
               {row?.interactionDesc || ""}
-            </TableCell>
+            </TableCell> */}
             {tab === "Interactions" && (
               <TableCell sx={cellLinkStyle}>
                 <Link to="/activity/info">
