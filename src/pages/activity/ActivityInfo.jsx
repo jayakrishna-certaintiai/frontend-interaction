@@ -17,35 +17,6 @@ const fieldMapping = {
   Field2: "status",
   Field3: "relatedTo",
 };
-const obj = {
-  interactionID:
-    "AAMkADk5Y2UxYTdjLWUxNzYtNDA3MS05Mzc4LWE1NzNmN2VhMzE1ZQBGAAAAAAADJMSc0UrESKAS1-u316dMBwBKjFfBgKliQpCbZy8yHgATAAAAAAEJAABKjFfBgKliQpCbZy8yHgATAACqVYylAAA=",
-  conversationId:
-    "AAQkADk5Y2UxYTdjLWUxNzYtNDA3MS05Mzc4LWE1NzNmN2VhMzE1ZQAQANYkAdU3iYNKvanD3q3J9ho=",
-  companyId: "101",
-  interactionTo: "['mukesh.kumar@algo8.ai']",
-  interactionFrom: "demo@algo8.ai",
-  EmailSenderName: "Demo Algo8",
-  ccRecipients: "['gurpreet.singh@algo8.ai']",
-  interactionTime: "2024-02-06T17:11:56.000Z",
-  interactionCategory: "Followup",
-  interactionActivityType: "Interactions",
-  interactionSubject: "AMAT EPS Project OB-88",
-  interactionDesc:
-    "dear mukesh kumar,  \n  \n\nyour recent timesheet submission requires additional information to help us\nascertain r&d hours for your activity. for canada it would need to be sr&ed\nand the rest of the globe it would be r&d\n\nto help us meet sr&ed tax requirements, please reply to this email and share:\n\n  * brief description elaborating on the specific technical aspects of the activity\n  * any uncertainties or challenges encountered. explain how problem-solving, experimentation, or research was necessary to address the identified issues.\n\n **information required for**  \n  \ncategory| value  \n---|---  \ntimesheet period| january 5th - january 19th  \nproject name| amat eps project ob  \nproject task description| support  \ntimesheet efforts| 88  \n  \n  \n **please copy the table below and reply**  \n  \ntype of work| allocate hours| description of work done  \n---|---|---  \nr&d| |  \nroutine| |  \n  \n  \nthank you for your attention to this matter.  \n  \nregards,  \nsystem administrator  \n  \n\n",
-  relatedTo: "Interactions",
-  relationId: "relationID",
-  status: "Active",
-  statusTime: "2024-02-06T18:46:45.000Z",
-  createdBy: "demo@algo8.ai",
-  createdTime: "2024-02-06T18:46:45.000Z",
-  modifiedBy: "demo@algo8.ai",
-  modifiedTime: "2024-02-06T18:46:45.000Z",
-  sysModTime: "2024-02-06T18:46:45.000Z",
-  EmailSent: 0,
-  updatetimeStamp: "2024-02-06T18:46:45.000Z",
-  companyName: null,
-};
 
 function ActivityInfo() {
   const [selectedTab, setSelectedTab] = useState("Interaction");
@@ -185,7 +156,7 @@ function ActivityInfo() {
                     margin: "0px 10px",
                   }}
                 >
-                  {InteractionData.map((item, index) => {
+                  {InteractionData?.map((item, index) => {
                     return (
                       <div
                         key={item}
