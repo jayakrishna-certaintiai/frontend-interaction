@@ -1,0 +1,237 @@
+import { Box, Paper } from "@mui/material";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import ActivityInfoboxTable from "../../components/Activity/ActivityInfoBoxTable";
+import ActivityInfoHeader from "../../components/Activity/ActivityInfoHeader";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import SearchboxBody from "../../components/Common/SearchboxBody";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import { BaseURL } from "../../constants/Baseurl";
+import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
+
+const arr = ["Interaction", "Event", "Task"];
+
+const fieldMapping = {
+  Field0: "interactionCategory",
+  Field1: "interactionSubject",
+  Field2: "status",
+  Field3: "relatedTo",
+};
+
+function ActivityInfo() {
+  const [selectedTab, setSelectedTab] = useState("Interaction");
+  const [data, setData] = useState(null);
+  const [ActivityData, setActivityData] = useState(null);
+  const [InteractionData, setInteractionData] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+
+  const handleSelectedItem = (selectedItemData) => {
+    // console.log("Selected Item Data:", selectedItemData);
+    setData(selectedItemData);
+  };
+
+  const handleSelectedTab = (tab) => {
+    setSelectedTab(tab);
+  };
+
+  const activityId = data?.interactionID;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/interactions/001/1/get-interactions`
+        );
+        // console.log(response.data.data);
+        setActivityData(response.data.data);
+
+        // if (activityId) {
+        //   const response2 = await axios.get(
+        //     `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${activityId}`
+        //   );
+        //   console.log(response2.data.data);
+        //   setInteractionData(response2.data.data);
+        // } else {
+        //   console.error("interactionID not available in data object");
+        // }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // const response = await axios.get(
+        //   `${BaseURL}/api/v1/interactions/001/1/get-interactions`
+        // );
+        // // console.log(response.data.data);
+        // setActivityData(response.data.data);
+
+        if (activityId) {
+          const response2 = await axios.get(
+            `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${activityId}`
+          );
+          console.log(response2.data.data);
+          setInteractionData(response2.data.data);
+        } else {
+          console.error("interactionID not available in data object");
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, [data]);
+  // console.log(activityId)
+  // console.log(contactDetails, contactProjects, contactSalary)
+
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
+
+  useEffect(() => {
+    if (ActivityData) {
+      const filteredData = ActivityData?.filter(
+        (task) =>
+          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task?.interactionSubject
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+          task?.interactionID?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toString()?.includes(search) ||
+          task?.status?.toString()?.includes(search) ||
+          task?.relatedTo?.toString()?.includes(search)
+        // Add more conditions as needed relatedTo
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [ActivityData, search]);
+
+  return (
+    <>
+      <Box
+        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+      >
+        <Paper
+          elevation={3}
+          sx={{
+            display: "flex",
+            width: "23%",
+            borderRadius: "20px",
+            flexDirection: "column",
+            height: "100vh",
+            mb: 3,
+            overflowY: "hidden",
+            // scrollbarWidth: "none",
+            // msOverflowStyle: "none",
+            // "&::-webkit-scrollbar": {
+            //   display: "none",
+            // },
+          }}
+        >
+          <SearchboxHeader
+            type={"All Activity"}
+            data={filteredRows}
+            onSearch={handleSearch}
+          />
+          <Box sx={{ overflowY: "auto" }}>
+            <SearchboxBody
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              page={"contact"}
+            />
+          </Box>
+        </Paper>
+        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
+          <Paper
+            elevation={3}
+            sx={{
+              borderRadius: "20px",
+              mb: 3,
+            }}
+          >
+            <ActivityInfoHeader
+              head={
+                data?.interactionSubject || "Uncertain Hours Reconciliation"
+              }
+            />
+            <ActivityInfoboxTable data={data} />
+          </Paper>
+          <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
+            <Paper elevation={3} sx={{ borderRadius: "20px", width: "100%" }}>
+              <MainPanelHeader
+                arr={arr}
+                first={arr[0]}
+                onSelectedChange={handleSelectedTab}
+                page={"contact-details"}
+              />
+              {selectedTab === "Interaction" && (
+                <div
+                  style={{
+                    maxHeight: "62vh",
+                    overflowY: "scroll",
+                    margin: "0px 10px",
+                  }}
+                >
+                  {InteractionData?.map((item, index) => {
+                    return (
+                      <div
+                        key={item}
+                        style={{
+                          padding: "10px",
+                          marginBottom: "10px",
+                          borderRadius: "10px",
+                          backgroundColor: index % 2 ? "#E5F7F5" : "#e4e4e4",
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <div className="body-text">
+                            To : {}
+                            {JSON.parse(
+                              item?.interactionTo?.replace(/'/g, '"')
+                            )?.join(" ")}
+                          </div>
+                          <div className="body-text">
+                            {getDateWithTime(item?.interactionTime)}
+                          </div>
+                        </div>
+                        <div className="body-text">
+                          CC:{" "}
+                          {JSON.parse(
+                            item?.ccRecipients?.replace(/'/g, '"')
+                          )?.join(" ")}
+                        </div>
+                        <div
+                          className="body-text"
+                          style={{ marginBottom: "10px" }}
+                        >
+                          Subject: {item?.interactionSubject}
+                        </div>
+                        <div className="body-text">{item?.interactionDesc}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </Paper>
+          </Box>
+        </Box>
+      </Box>
+    </>
+  );
+}
+
+export default ActivityInfo;

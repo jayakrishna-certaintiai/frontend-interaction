@@ -5,12 +5,14 @@ import {
   TableBody,
   TableCell,
   TableRow,
-  Tooltip
+  Tooltip,
 } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import StarIcon from "@mui/icons-material/Star";
 import StarOutlineIcon from "@mui/icons-material/StarOutline";
 import FormatDatetime from "../../utils/helper/FormatDatetime.jsx";
+import { Link } from "react-router-dom";
+import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference.jsx";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -47,7 +49,6 @@ function ActivityTabTableBody({ data, tab }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
-              <Checkbox sx={headerCheckboxStyle} />
               <IconButton onClick={() => handleStarClick(rowIndex)}>
                 {starredRows[rowIndex] ? (
                   <StarIcon sx={{ color: "#FD5707" }} />
@@ -59,48 +60,31 @@ function ActivityTabTableBody({ data, tab }) {
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {FormatDatetime(row?.interactionTime) || ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
-              {row?.interactionActivityType || ""}
+            <TableCell sx={{ ...cellLinkStyle, textTransform: "capitalize" }}>
+              <Link to="/activity/info">{row?.interactionSubject || ""}</Link>
             </TableCell>
-            {(tab === "Activity" || tab === "Interactions") && (
-              <>
-                <TableCell sx={cellLinkStyle}>
-                  {row?.interactionTo || ""}
-                </TableCell>
-                <TableCell sx={cellLinkStyle}>
-                  {row?.interactionFrom || ""}
-                </TableCell>
-              </>
-            )}
-            {tab === "Tasks" && (
-              <>
-                <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
-                <TableCell sx={cellLinkStyle}>{row?.assignee || ""}</TableCell>
-                <TableCell sx={cellLinkStyle}>{row?.assigner || ""}</TableCell>
-              </>
-            )}
-            <TableCell sx={cellLinkStyle}>{row?.relatedTo || ""}</TableCell>
-            {tab === "Interactions" && (
-              <TableCell sx={cellLinkStyle}>{row?.project || ""}</TableCell>
-            )}
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/activity/info">
+                {row?.interactionID ? (
+                  <Tooltip title={row?.interactionID}>
+                    <span>
+                      {row?.interactionID.substring(0, 12)}
+                      {row?.interactionID.length > 12 && "..."}
+                    </span>
+                  </Tooltip>
+                ) : (
+                  ""
+                )}
+              </Link>
+            </TableCell>
+            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.project || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.companyName || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.interactionSubject || ""}
+              {getDateWithTime(row?.createdTime)}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
-              {row?.interactionDesc || ""}
-            </TableCell>
-            {tab === "Interactions" && (<TableCell sx={cellLinkStyle}>
-              {row?.interactionID ? (
-                <Tooltip title={row?.interactionID}>
-                  <span>
-                    {row?.interactionID.substring(0, 15)}
-                    {row?.interactionID.length > 15 && "..."}
-                  </span>
-                </Tooltip>
-              ) : (
-                ""
-              )}
-            </TableCell>)}
+            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
             <TableCell align="center" sx={cellStyle}>
               <OpenInNewIcon
                 sx={{

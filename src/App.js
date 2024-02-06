@@ -17,6 +17,7 @@ import ProtectedRoute from "./components/Routes/ProtectedRoute";
 import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails";
 import Wrapper from "./components/Common/Wrapper";
 import Activity from "./pages/activity/Activity";
+import ActivityInfo from "./pages/activity/ActivityInfo";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -141,6 +142,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Activity />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/activity/info"
+          element={
+            <ProtectedRoute>
+              <ActivityInfo />
             </ProtectedRoute>
           }
         />

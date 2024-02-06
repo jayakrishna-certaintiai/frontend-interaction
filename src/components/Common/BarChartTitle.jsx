@@ -41,7 +41,7 @@ const chevronRightIconStyle = {
   ml: "4px",
 };
 
-function BarChartTitle({ title, onSortClick, ascending }) {
+function BarChartTitle({ title, onSortClick, ascending, redirect }) {
   const northIconStyle = {
     fontSize: "15px",
     transform: ascending ? "rotate(180deg)" : "rotate(0deg)",
@@ -49,21 +49,23 @@ function BarChartTitle({ title, onSortClick, ascending }) {
       transform: ascending ? "rotate(180deg)" : "rotate(0deg)",
       color: "#FD5707",
     },
-    color:"#9F9F9F",
+    color: "#9F9F9F",
   };
 
   return (
     <>
       <Typography sx={titleStyle}>
         {title}
-        <NorthIcon sx={northIconStyle} onClick={onSortClick}/>
+        <NorthIcon sx={northIconStyle} onClick={onSortClick} />
       </Typography>
-      <Link to="/reports">
-      <Typography sx={detailsTextStyle}>
-        View More Details
-        <ChevronRightIcon sx={chevronRightIconStyle} />
-      </Typography>
-      </Link>
+      {redirect && (
+        <Link to="/reports">
+          <Typography sx={detailsTextStyle}>
+            View More Details
+            <ChevronRightIcon sx={chevronRightIconStyle} />
+          </Typography>
+        </Link>
+      )}
     </>
   );
 }

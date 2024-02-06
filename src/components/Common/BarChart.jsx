@@ -9,10 +9,17 @@ const headerStyle = {
   justifyContent: "space-between",
 };
 
-function BarChart({ title, categories, data, dataType, labels }) {
+function BarChart({
+  title,
+  categories,
+  data,
+  dataType,
+  labels,
+  redirect = true,
+}) {
   const [labelObj, setLabelObj] = useState(null);
   const [ascending, setAscending] = useState(true);
-// console.log("labels:", labels);
+  // console.log("labels:", labels);
   useEffect(() => {
     // console.log("data:",data, "labels:",labels)
     setLabelObj(createObjectFromArray(data, labels));
@@ -129,6 +136,7 @@ function BarChart({ title, categories, data, dataType, labels }) {
           title={title}
           onSortClick={() => setAscending(!ascending)}
           ascending={ascending}
+          redirect={redirect}
         />
       </div>
       <HighchartsReact highcharts={Highcharts} options={options} />

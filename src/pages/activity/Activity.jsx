@@ -5,6 +5,7 @@ import TableHeader from "../../components/Common/TableHeader";
 import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import TableIntro from "../../components/Common/TableIntro";
 
 const tableData1 = {
   columns: [
@@ -83,27 +84,14 @@ const tableData1 = {
 const tableData2 = {
   columns: [
     "Timestamp",
-    "Type",
-    "To",
-    "From",
+    "Activity Name",
+    "Activity ID",
+    "Status",
     "Related To",
     "Project",
-    "Subject",
-    "Body",
-    "Interaction ID",
-    "",
-  ],
-};
-const tableData3 = {
-  columns: [
-    "Timestamp",
-    "Type",
-    "Status",
-    "Assignee",
-    "Assigner",
-    "Related To",
-    "Subject",
-    "Body",
+    "Company",
+    "Started On",
+    "Started By",
     "",
   ],
 };
@@ -114,7 +102,37 @@ function Activity() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
 
-  const currentData = tableData1?.rows;
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
+
+  const handleChangePage = (newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (items) => {
+    setItemsPerPage(items);
+    // setCurrentPage(1);
+  };
+
+  const currentData = filteredRows?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  while (currentData?.length < itemsPerPage) {
+    currentData?.push({}); // Push an empty object or a placeholder object
+  }
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
 
   const placeholderRow = {};
   while (currentData?.length < 15) {
@@ -182,34 +200,21 @@ function Activity() {
           mb: 3,
         }}
       >
-        <ActivityTableIntro
-          onSelectedTab={handleSelectedTab}
-          tab={selectedTab}
+        <TableIntro
+          heading={"All Activity"}
+          btnName={"New Activity"}
+          page={"activity"}
+          currentPage={currentPage}
+          itemsPerPage={itemsPerPage}
+          totalItems={filteredRows?.length || 0}
+          onUploadClick={handleUploadClick}
           onSearch={handleSearch}
+          // latestUpdateTime={latestUpdateTime}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            {selectedTab === "System Activity" && (
-              <>
-                <TableHeader tableData={tableData1} page={"activity"} />
-                <ActivityTabTableBody data={currentData} tab={"Activity"} />
-              </>
-            )}
-            {selectedTab === "Interactions" && (
-              <>
-                <TableHeader tableData={tableData2} page={"activity"} />
-                <ActivityTabTableBody
-                  data={filteredRows}
-                  tab={"Interactions"}
-                />
-              </>
-            )}
-            {selectedTab === "Tasks" && (
-              <>
-                <TableHeader tableData={tableData3} page={"activity"} />
-                <ActivityTabTableBody data={currentData} tab={"Tasks"} />
-              </>
-            )}
+            <TableHeader tableData={tableData2} page={"activity"} />
+            <ActivityTabTableBody data={filteredRows} tab={"Interactions"} />
           </Table>
         </TableContainer>
       </Paper>
