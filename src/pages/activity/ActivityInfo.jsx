@@ -7,42 +7,44 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import { BaseURL } from "../../constants/Baseurl";
+import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
 
 const arr = ["Interaction", "Event", "Task"];
 
 const fieldMapping = {
-  Field0: "interactionSubject",
-  Field1: "interactionID",
-  Field2: "companyId",
-  Field3: "companyName",
+  Field0: "interactionCategory",
+  Field1: "interactionSubject",
+  Field2: "status",
+  Field3: "relatedTo",
 };
-
-const textStyle = {
-  fontSize: "10px",
-  fontWeight: "600",
-};
-
 const obj = {
   interactionID:
-    "AAMkADk5Y2UxYTdjLWUxNzYtNDA3MS05Mzc4LWE1NzNmN2VhMzE1ZQBGAAAAAAADJMSc0UrESKAS1-u316dMBwBKjFfBgKliQpCbZy8yHgATAAAAAAEJAABKjFfBgKliQpCbZy8yHgATAACnd3HXAAA=",
-  companyId: "Series([], Name: companyId, dtype: object)",
+    "AAMkADk5Y2UxYTdjLWUxNzYtNDA3MS05Mzc4LWE1NzNmN2VhMzE1ZQBGAAAAAAADJMSc0UrESKAS1-u316dMBwBKjFfBgKliQpCbZy8yHgATAAAAAAEJAABKjFfBgKliQpCbZy8yHgATAACqVYylAAA=",
+  conversationId:
+    "AAQkADk5Y2UxYTdjLWUxNzYtNDA3MS05Mzc4LWE1NzNmN2VhMzE1ZQAQANYkAdU3iYNKvanD3q3J9ho=",
+  companyId: "101",
   interactionTo: "['mukesh.kumar@algo8.ai']",
   interactionFrom: "demo@algo8.ai",
-  interactionTime: "2024-02-01T18:43:27.000Z",
+  EmailSenderName: "Demo Algo8",
+  ccRecipients: "['gurpreet.singh@algo8.ai']",
+  interactionTime: "2024-02-06T17:11:56.000Z",
   interactionCategory: "Followup",
   interactionActivityType: "Interactions",
-  interactionSubject: "B&W Lilac IT-132",
+  interactionSubject: "AMAT EPS Project OB-88",
   interactionDesc:
-    "dear mukesh kumar,  \n  \n\nyour recent timesheet submission requires additional information to help us\nascertain r&d hours for your activity. for canada it would need to be sr&ed\nand the rest of the globe it would be r&d\n\nto help us meet sr&ed tax requirements, please reply to this email and share:\n\n  * brief description elaborating on the specific technical aspects of the activity\n  * any uncertainties or challenges encountered. explain how problem-solving, experimentation, or research was necessary to address the identified issues.\n\n **information required for**  \n  \ncategory| value  \n---|---  \ntimesheet period| april 1st - june 30th  \nproject description| b&w lilac it  \nproject task description| app and infra support  \ntimesheet efforts| 132  \n  \n  \n **please copy the table below and reply**  \n  \ntype of work| allocate hours| description of work done  \n---|---|---  \nr&d| |  \nroutine| |  \n  \n  \nthank you for your attention to this matter.  \n  \nregards,  \nsystem administrator  \n  \n\n",
+    "dear mukesh kumar,  \n  \n\nyour recent timesheet submission requires additional information to help us\nascertain r&d hours for your activity. for canada it would need to be sr&ed\nand the rest of the globe it would be r&d\n\nto help us meet sr&ed tax requirements, please reply to this email and share:\n\n  * brief description elaborating on the specific technical aspects of the activity\n  * any uncertainties or challenges encountered. explain how problem-solving, experimentation, or research was necessary to address the identified issues.\n\n **information required for**  \n  \ncategory| value  \n---|---  \ntimesheet period| january 5th - january 19th  \nproject name| amat eps project ob  \nproject task description| support  \ntimesheet efforts| 88  \n  \n  \n **please copy the table below and reply**  \n  \ntype of work| allocate hours| description of work done  \n---|---|---  \nr&d| |  \nroutine| |  \n  \n  \nthank you for your attention to this matter.  \n  \nregards,  \nsystem administrator  \n  \n\n",
   relatedTo: "Interactions",
   relationId: "relationID",
   status: "Active",
-  statusTime: "2024-02-06T11:48:58.000Z",
+  statusTime: "2024-02-06T18:46:45.000Z",
   createdBy: "demo@algo8.ai",
-  createdTime: "2024-02-06T11:48:58.000Z",
+  createdTime: "2024-02-06T18:46:45.000Z",
   modifiedBy: "demo@algo8.ai",
-  modifiedTime: "2024-02-06T11:48:58.000Z",
-  sysModTime: "2024-02-06T11:48:58.000Z",
+  modifiedTime: "2024-02-06T18:46:45.000Z",
+  sysModTime: "2024-02-06T18:46:45.000Z",
+  EmailSent: 0,
+  updatetimeStamp: "2024-02-06T18:46:45.000Z",
+  companyName: null,
 };
 
 function ActivityInfo() {
@@ -160,7 +162,11 @@ function ActivityInfo() {
               mb: 3,
             }}
           >
-            <ActivityInfoHeader head={data?.interactionSubject || "Uncertain Hours Reconciliation"} />
+            <ActivityInfoHeader
+              head={
+                data?.interactionSubject || "Uncertain Hours Reconciliation"
+              }
+            />
             <ActivityInfoboxTable data={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
@@ -179,7 +185,7 @@ function ActivityInfo() {
                     margin: "0px 10px",
                   }}
                 >
-                  {[1, 2, 3, 4].map((item, index) => {
+                  {InteractionData.map((item, index) => {
                     return (
                       <div
                         key={item}
@@ -196,40 +202,29 @@ function ActivityInfo() {
                             justifyContent: "space-between",
                           }}
                         >
-                          <div className="body-text">To : Adam Smith</div>
-                          <div className="body-text">29/10/2023 12:45:34</div>
+                          <div className="body-text">
+                            To : {}
+                            {JSON.parse(
+                              item?.interactionTo?.replace(/'/g, '"')
+                            )?.join(" ")}
+                          </div>
+                          <div className="body-text">
+                            {getDateWithTime(item?.interactionTime)}
+                          </div>
                         </div>
-                        <div className="body-text">CC: Certainti.ai</div>
+                        <div className="body-text">
+                          CC:{" "}
+                          {JSON.parse(
+                            item?.ccRecipients?.replace(/'/g, '"')
+                          )?.join(" ")}
+                        </div>
                         <div
                           className="body-text"
                           style={{ marginBottom: "10px" }}
                         >
-                          Subject: Re: Lorem Ipsum Dolor Sit Amet
+                          Subject: {item?.interactionSubject}
                         </div>
-                        <div className="body-text">
-                          Lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
-                          lorem ipsum dolor sit amet.
-                        </div>
+                        <div className="body-text">{item?.interactionDesc}</div>
                       </div>
                     );
                   })}

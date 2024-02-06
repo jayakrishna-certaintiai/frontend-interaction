@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Box,
   Table,
@@ -8,8 +7,8 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import { useNavigate } from "react-router-dom";
-import moment from "moment";
+import React from "react";
+import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
 
 const styles = {
   boxStyle: {
@@ -91,11 +90,9 @@ function ActivityInfoboxTable({ data }) {
                   {data?.companyId}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {moment(data?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")}
+                  {getDateWithTime(data?.createdTime)}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {moment(data?.createdBy)?.format("DD/MM/YYYY HH:mm:ss")}
-                </TableCell>
+                <TableCell sx={styles.tableCell}>{data?.createdBy}</TableCell>
               </TableRow>
             </TableBody>
           </Table>
