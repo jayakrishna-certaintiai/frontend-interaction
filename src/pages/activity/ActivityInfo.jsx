@@ -35,7 +35,7 @@ function ActivityInfo() {
     setSelectedTab(tab);
   };
 
-  const contactId = data?.interactionID;
+  const activityId = data?.interactionID;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -46,9 +46,35 @@ function ActivityInfo() {
         // console.log(response.data.data);
         setActivityData(response.data.data);
 
-        if (contactId) {
+        // if (activityId) {
+        //   const response2 = await axios.get(
+        //     `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${activityId}`
+        //   );
+        //   console.log(response2.data.data);
+        //   setInteractionData(response2.data.data);
+        // } else {
+        //   console.error("interactionID not available in data object");
+        // }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // const response = await axios.get(
+        //   `${BaseURL}/api/v1/interactions/001/1/get-interactions`
+        // );
+        // // console.log(response.data.data);
+        // setActivityData(response.data.data);
+
+        if (activityId) {
           const response2 = await axios.get(
-            `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${contactId}`
+            `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${activityId}`
           );
           console.log(response2.data.data);
           setInteractionData(response2.data.data);
@@ -61,8 +87,8 @@ function ActivityInfo() {
     };
 
     fetchData();
-  }, [contactId]);
-  // console.log(contactId)
+  }, [data]);
+  // console.log(activityId)
   // console.log(contactDetails, contactProjects, contactSalary)
 
   const handleSearch = (input) => {
@@ -79,11 +105,10 @@ function ActivityInfo() {
             ?.includes(search?.toLowerCase()) ||
           task?.interactionID?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          `${task?.firstName} ${task?.lastName}`
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toString()?.includes(search)
-        // Add more conditions as needed
+          task?.companyId?.toString()?.includes(search) ||
+          task?.status?.toString()?.includes(search) ||
+          task?.relatedTo?.toString()?.includes(search)
+        // Add more conditions as needed relatedTo
       );
       setFilteredRows(filteredData);
     }
@@ -151,7 +176,7 @@ function ActivityInfo() {
               {selectedTab === "Interaction" && (
                 <div
                   style={{
-                    maxHeight: "40vh",
+                    maxHeight: "62vh",
                     overflowY: "scroll",
                     margin: "0px 10px",
                   }}
