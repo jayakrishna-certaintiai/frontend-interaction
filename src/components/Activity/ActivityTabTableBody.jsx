@@ -5,12 +5,13 @@ import {
   TableBody,
   TableCell,
   TableRow,
-  Tooltip
+  Tooltip,
 } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import StarIcon from "@mui/icons-material/Star";
 import StarOutlineIcon from "@mui/icons-material/StarOutline";
 import FormatDatetime from "../../utils/helper/FormatDatetime.jsx";
+import { Link } from "react-router-dom";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -89,18 +90,22 @@ function ActivityTabTableBody({ data, tab }) {
             <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
               {row?.interactionDesc || ""}
             </TableCell>
-            {tab === "Interactions" && (<TableCell sx={cellLinkStyle}>
-              {row?.interactionID ? (
-                <Tooltip title={row?.interactionID}>
-                  <span>
-                    {row?.interactionID.substring(0, 15)}
-                    {row?.interactionID.length > 15 && "..."}
-                  </span>
-                </Tooltip>
-              ) : (
-                ""
-              )}
-            </TableCell>)}
+            {tab === "Interactions" && (
+              <TableCell sx={cellLinkStyle}>
+                <Link to="/activity/info">
+                  {row?.interactionID ? (
+                    <Tooltip title={row?.interactionID}>
+                      <span>
+                        {row?.interactionID.substring(0, 15)}
+                        {row?.interactionID.length > 15 && "..."}
+                      </span>
+                    </Tooltip>
+                  ) : (
+                    ""
+                  )}
+                </Link>
+              </TableCell>
+            )}
             <TableCell align="center" sx={cellStyle}>
               <OpenInNewIcon
                 sx={{

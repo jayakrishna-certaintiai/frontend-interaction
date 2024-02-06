@@ -1,0 +1,171 @@
+import { Box, Paper } from "@mui/material";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import ActivityInfoboxTable from "../../components/Activity/ActivityInfoBoxTable";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import SearchboxBody from "../../components/Common/SearchboxBody";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import DetailsTab from "../../components/ContactDetails/DetailsTab";
+import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
+import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
+import Salary from "../../components/ContactDetails/Salary";
+import { BaseURL } from "../../constants/Baseurl";
+import ActivityInfoHeader from "../../components/Activity/ActivityInfoHeader";
+
+const arr = ["Interaction", "Event", "Task"];
+
+const fieldMapping = {
+  Field0: "companyName",
+  Field1: "firstName",
+  Field2: "phone",
+  Field3: "employeeTitle",
+};
+
+function ActivityInfo() {
+  const [selectedTab, setSelectedTab] = useState("Details");
+  const [data, setData] = useState(null);
+  const [contactData, setContactData] = useState(null);
+  const [contactDetails, setContactDetails] = useState(null);
+  const [contactProjects, setContactProjects] = useState(null);
+  const [contactSalary, setContactSalary] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+
+  const handleSelectedItem = (selectedItemData) => {
+    // console.log("Selected Item Data:", selectedItemData);
+    setData(selectedItemData);
+  };
+
+  const handleSelectedTab = (tab) => {
+    setSelectedTab(tab);
+  };
+
+  const contactId = data?.contactId;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/contacts/001/1/get-contacts`
+        );
+        // console.log(response.data.data);
+        setContactData(response.data.data);
+
+        if (contactId) {
+          const response1 = await axios.get(
+            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
+          );
+          // console.log(response1.data.data)
+          setContactDetails(response1.data.data);
+
+          const response2 = await axios.get(
+            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`
+          );
+          // console.log(response2.data.data)
+          setContactProjects(response2.data.data);
+
+          const response3 = await axios.get(
+            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`
+          );
+          // console.log(response3.data.data)
+          setContactSalary(response3.data.data);
+        } else {
+          console.error("contactId not available in data object");
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, [contactId]);
+  // console.log(contactId)
+  // console.log(contactDetails, contactProjects, contactSalary)
+
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
+
+  useEffect(() => {
+    if (contactData) {
+      const filteredData = contactData?.filter(
+        (task) =>
+          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task?.employeeTitle?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          `${task?.firstName} ${task?.lastName}`
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase())
+        // task?.companyId?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [contactData, search]);
+
+  return (
+    <>
+      <Box
+        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+      >
+        <Paper
+          elevation={3}
+          sx={{
+            display: "flex",
+            width: "23%",
+            borderRadius: "20px",
+            flexDirection: "column",
+            height: "100vh",
+            mb: 3,
+            overflowY: "hidden",
+            // scrollbarWidth: "none",
+            // msOverflowStyle: "none",
+            // "&::-webkit-scrollbar": {
+            //   display: "none",
+            // },
+          }}
+        >
+          <SearchboxHeader
+            type={"All Activity"}
+            data={filteredRows}
+            onSearch={handleSearch}
+          />
+          <Box sx={{ overflowY: "auto" }}>
+            <SearchboxBody
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              page={"contact"}
+            />
+          </Box>
+        </Paper>
+        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
+          <Paper
+            elevation={3}
+            sx={{
+              borderRadius: "20px",
+              mb: 3,
+            }}
+          >
+            <ActivityInfoHeader head={"Uncertain Hours Reconciliation"} />
+            <ActivityInfoboxTable data={data} />
+          </Paper>
+          <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
+            <Paper elevation={3} sx={{ borderRadius: "20px", width: "100%" }}>
+              <MainPanelHeader
+                arr={arr}
+                first={arr[0]}
+                onSelectedChange={handleSelectedTab}
+                page={"contact-details"}
+              />
+              {selectedTab === "Interaction" && <div>Interaction page</div>}
+            </Paper>
+          </Box>
+        </Box>
+      </Box>
+    </>
+  );
+}
+
+export default ActivityInfo;
