@@ -2,15 +2,11 @@ import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import ActivityInfoboxTable from "../../components/Activity/ActivityInfoBoxTable";
+import ActivityInfoHeader from "../../components/Activity/ActivityInfoHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import DetailsTab from "../../components/ContactDetails/DetailsTab";
-import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
-import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
-import Salary from "../../components/ContactDetails/Salary";
 import { BaseURL } from "../../constants/Baseurl";
-import ActivityInfoHeader from "../../components/Activity/ActivityInfoHeader";
 
 const arr = ["Interaction", "Event", "Task"];
 
@@ -19,6 +15,11 @@ const fieldMapping = {
   Field1: "interactionID",
   Field2: "companyId",
   Field3: "companyName",
+};
+
+const textStyle = {
+  fontSize: "10px",
+  fontWeight: "600",
 };
 
 const obj = {
@@ -76,10 +77,10 @@ function ActivityInfo() {
           const response2 = await axios.get(
             `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${contactId}`
           );
-          console.log(response2.data.data)
+          console.log(response2.data.data);
           setInteractionData(response2.data.data);
         } else {
-          console.error("contactId not available in data object");
+          console.error("interactionID not available in data object");
         }
       } catch (error) {
         console.error(error);
@@ -100,13 +101,15 @@ function ActivityInfo() {
       const filteredData = ActivityData?.filter(
         (task) =>
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
-          task?.employeeTitle?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.interactionSubject
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
+          task?.interactionID?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           `${task?.firstName} ${task?.lastName}`
             ?.toLowerCase()
-            ?.includes(search?.toLowerCase())
-        // task?.companyId?.toString()?.includes(search)
+            ?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
@@ -157,7 +160,7 @@ function ActivityInfo() {
               mb: 3,
             }}
           >
-            <ActivityInfoHeader head={"Uncertain Hours Reconciliation"} />
+            <ActivityInfoHeader head={data?.interactionSubject || "Uncertain Hours Reconciliation"} />
             <ActivityInfoboxTable data={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
@@ -168,7 +171,70 @@ function ActivityInfo() {
                 onSelectedChange={handleSelectedTab}
                 page={"contact-details"}
               />
-              {selectedTab === "Interaction" && <div>Interaction page</div>}
+              {selectedTab === "Interaction" && (
+                <div
+                  style={{
+                    maxHeight: "40vh",
+                    overflowY: "scroll",
+                    margin: "0px 10px",
+                  }}
+                >
+                  {[1, 2, 3, 4].map((item, index) => {
+                    return (
+                      <div
+                        key={item}
+                        style={{
+                          padding: "10px",
+                          marginBottom: "10px",
+                          borderRadius: "10px",
+                          backgroundColor: index % 2 ? "#E5F7F5" : "#e4e4e4",
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <div className="body-text">To : Adam Smith</div>
+                          <div className="body-text">29/10/2023 12:45:34</div>
+                        </div>
+                        <div className="body-text">CC: Certainti.ai</div>
+                        <div
+                          className="body-text"
+                          style={{ marginBottom: "10px" }}
+                        >
+                          Subject: Re: Lorem Ipsum Dolor Sit Amet
+                        </div>
+                        <div className="body-text">
+                          Lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet lorem ipsum dolor sit amet
+                          lorem ipsum dolor sit amet.
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </Paper>
           </Box>
         </Box>

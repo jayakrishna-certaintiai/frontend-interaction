@@ -63,6 +63,7 @@ function Home() {
   const { notifData } = useContext(NotificationContext);
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
+  const [projects, setProjects] = useState(null);
   const [rndExpenses, setRndExpenses] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
 
@@ -73,6 +74,7 @@ function Home() {
       if (cachedData) {
         const parsedData = JSON.parse(cachedData);
         setCompanies(parsedData.companies);
+        setProjects(parsedData.projects);
         setRndExpenses(parsedData.rndExpenses);
         setUncertainHrs(parsedData.uncertainHrs);
       } else {
@@ -86,12 +88,16 @@ function Home() {
           const rndExpensesData = response1.data.data?.rndPercent?.map((item) =>
             Number(item?.percentageRnD)
           );
+          const projectsData = response1.data.data?.hoursPercent?.map(
+            (item) => item?.projectName
+          );
           const uncertainHrsData = response1.data.data?.hoursPercent?.map(
             (item) => Number(item?.percentageRnDHours)
           );
 
           setCompanies(companiesData);
           setRndExpenses(rndExpensesData);
+          setProjects(projectsData);
           setUncertainHrs(uncertainHrsData);
 
           // Cache the fetched data
@@ -100,6 +106,7 @@ function Home() {
             JSON.stringify({
               companies: companiesData,
               rndExpenses: rndExpensesData,
+              projects: projectsData,
               uncertainHrs: uncertainHrsData,
             })
           );
@@ -157,7 +164,7 @@ function Home() {
           <BarChart
             title={"Total uncertain hours (in %)"}
             data={uncertainHrs}
-            categories={companies}
+            categories={projects}
             redirect={false}
           />
         </Paper>

@@ -29,7 +29,7 @@ const styles = {
     border: "1px solid #E4E4E4",
     pl: 1,
     mb: 0.5,
-    width:"200px"
+    width: "200px",
   },
   textStyle: {
     fontWeight: 600,
@@ -57,16 +57,16 @@ const styles = {
   },
 };
 const formatDate = (date) => {
-  if (!date) return '';
+  if (!date) return "";
   const d = new Date(date);
-  let month = '' + (d.getMonth() + 1),
-      day = '' + d.getDate(),
-      year = d.getFullYear();
-  
-  if (month.length < 2) month = '0' + month;
-  if (day.length < 2) day = '0' + day;
+  let month = "" + (d.getMonth() + 1),
+    day = "" + d.getDate(),
+    year = d.getFullYear();
 
-  return [year, month, day].join('-');
+  if (month.length < 2) month = "0" + month;
+  if (day.length < 2) day = "0" + day;
+
+  return [year, month, day].join("-");
 };
 
 function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
@@ -76,13 +76,13 @@ function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
 
   useEffect(() => {
     // Initialize the milestones state with the formatted initialMilestones
-    const formattedMilestones = initialMilestones.map(milestone => ({
+    const formattedMilestones = initialMilestones?.map((milestone) => ({
       ...milestone,
       startDate: formatDate(milestone.startDate),
-      endDate: formatDate(milestone.endDate)
+      endDate: formatDate(milestone.endDate),
     }));
     setMilestones(formattedMilestones);
-  }, [initialMilestones]); 
+  }, [initialMilestones]);
 
   const [showSaveButton, setShowSaveButton] = useState(false);
 
@@ -102,9 +102,12 @@ function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
   };
 
   const handleMilestoneChange = (index, field, value) => {
-    const updatedMilestones = milestones.map((milestone, i) => {
+    const updatedMilestones = milestones?.map((milestone, i) => {
       if (i === index) {
-        return { ...milestone, [field]: field.includes('Date') ? formatDate(value) : value };
+        return {
+          ...milestone,
+          [field]: field.includes("Date") ? formatDate(value) : value,
+        };
       }
       return milestone;
     });
@@ -113,7 +116,7 @@ function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
 
   const onSaveClick = async () => {
     await onSaveMilestones(milestones);
-    setIsEditable(false); 
+    setIsEditable(false);
     setShowSaveButton(false);
   };
 
@@ -157,7 +160,7 @@ function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
         )}
       </Box>
       {visibility &&
-        milestones.map((milestone, index) => (
+        milestones?.map((milestone, index) => (
           <Box sx={styles.flexBoxItem} key={index}>
             <Box>
               <InputLabel sx={styles.label}>Milestone Name</InputLabel>
@@ -168,7 +171,7 @@ function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
                 onChange={(e) =>
                   handleMilestoneChange(index, "milestoneName", e.target.value)
                 }
-                disabled={!isEditable} 
+                disabled={!isEditable}
               />
             </Box>
             <Box>
@@ -180,7 +183,7 @@ function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
                 onChange={(e) =>
                   handleMilestoneChange(index, "startDate", e.target.value)
                 }
-                disabled={!isEditable} 
+                disabled={!isEditable}
               />
             </Box>
             <Box>
@@ -192,7 +195,7 @@ function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
                 onChange={(e) =>
                   handleMilestoneChange(index, "endDate", e.target.value)
                 }
-                disabled={!isEditable} 
+                disabled={!isEditable}
               />
             </Box>
           </Box>
