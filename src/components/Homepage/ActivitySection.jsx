@@ -3,6 +3,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { Box, Divider, Grid, List, ListItem, Typography } from "@mui/material";
 import React from "react";
 import Heading from "./Heading";
+import moment from "moment";
 
 const containerStyle = { height: "100%" };
 const boxStyle = { overflowY: "auto", height: "calc(100% - 48px)" };
@@ -12,24 +13,24 @@ const listItemBoxStyle = {
   alignItems: "center",
   justifyContent: "space-between",
   px: 2,
-  mt: 1
+  mt: 1,
 };
-const mailIconStyle = { mr: 1, fontSize: "18px", color: "black" };
-const dateTextStyle = { display: "flex", alignItems: "center" };
+const mailIconStyle = { mr: 1, fontSize: "16px", color: "black" };
+const dateTextStyle = { display: "flex", alignItems: "center", fontSize:"13px" };
 const textStyle = {
   textDecoration: "none",
   color: "black",
   fontWeight: 600,
-  fontSize: "15px",
+  fontSize: "13px",
 };
 const spanTextStyle = {
   color: "#00A398",
-  fontSize: "15px",
+  fontSize: "13px",
   textDecoration: "underline",
 };
-const contentTextStyle = { fontSize: "15px", color: "#9F9F9F", mt: 1 };
+const contentTextStyle = { fontSize: "13px", color: "#9F9F9F", mt: 1 };
 
-function ActivitySection() {
+function ActivitySection({ data }) {
   const activities = [
     {
       relatedTo: "TS_Oct23",
@@ -62,50 +63,59 @@ function ActivitySection() {
       <Heading title={"Recent Activity"} />
       <Box sx={boxStyle}>
         <List sx={listStyle}>
-          {activities.map((activity, index) => (
+          {data?.map((activity, index) => (
             <React.Fragment key={index}>
               <Box sx={listItemBoxStyle}>
                 <Typography sx={dateTextStyle}>
                   <MailIcon sx={mailIconStyle} />
                   Mail
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={dateTextStyle}>
-                  {activity.date}
-                  <OpenInNewIcon sx={{ ml: 1, fontSize: "18px", color: "#9F9F9F" }} />
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={dateTextStyle}
+                >
+                  {moment(activity?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss")}
+                  <OpenInNewIcon
+                    sx={{ ml: 1, fontSize: "18px", color: "#9F9F9F" }}
+                  />
                 </Typography>
               </Box>
               <ListItem>
                 <Grid container justifyContent="space-between">
                   <Grid item xs={6}>
-                    <Typography sx={{...textStyle, mb:0.5}}>
-                      Related To :{' '}
+                    <Typography sx={{ ...textStyle, mb: 0.5 }}>
+                      Related To :{" "}
                       <Typography component="span" sx={spanTextStyle}>
-                        {activity.relatedTo}
+                        {activity?.relatedTo}
                       </Typography>
                     </Typography>
                     <Typography sx={textStyle}>
-                      To :{' '}
+                      To :{" "}
                       <Typography component="span" sx={spanTextStyle}>
-                        {activity.to}
+                        {activity?.interactionTo}
                       </Typography>
                     </Typography>
                   </Grid>
                   <Grid item xs={6} style={{ textAlign: "left" }}>
-                    <Typography sx={{...textStyle, mb:0.5}}>
-                      Subject :{' '}
-                      <Typography component="span" sx={{ fontSize: "15px" }}>
-                        {activity.subject}
+                    <Typography sx={{ ...textStyle, mb: 0.5 }}>
+                      Subject :{" "}
+                      <Typography component="span" sx={{ fontSize: "13px" }}>
+                        {activity?.interactionSubject?.length <= 20
+                          ? activity?.interactionSubject
+                          : activity?.interactionSubject?.substring(0, 20) +
+                            "..."}
                       </Typography>
                     </Typography>
                     <Typography sx={textStyle}>
-                      From :{' '}
+                      From :{" "}
                       <Typography component="span" sx={spanTextStyle}>
-                        {activity.from}
+                        {activity?.interactionFrom}
                       </Typography>
                     </Typography>
                   </Grid>
                   <Typography sx={contentTextStyle}>
-                    {activity.content}
+                    {activity?.interactionDesc?.substring(0, 80) + "..."}
                   </Typography>
                 </Grid>
               </ListItem>

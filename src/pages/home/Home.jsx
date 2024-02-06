@@ -1,14 +1,16 @@
-import React, {useContext} from "react";
+import React, {useContext, useState, useEffect} from "react";
 import Header from "../../components/Common/Header";
 import Navbar from "../../components/Common/Navbar";
 import { Paper, Typography, Box } from "@mui/material";
 import BarChart from "../../components/Common/BarChart";
 import DonutChart from "../../components/Homepage/DonutChart";
 import ActivitySection from "../../components/Homepage/ActivitySection";
-// import Alerts from "../../components/Homepage/Alerts";
+import Alerts from "../../components/Homepage/Alerts";
 // import News from "../../components/Homepage/News";
 import Notification from "../../components/Homepage/Notification";
 import { NotificationContext } from "../../context/NotificationContext";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const paperContainerStyle = {
   width: "95%",
@@ -60,7 +62,23 @@ const newsPaperStyle = {
 function Home() {
 
   const { notifData } = useContext(NotificationContext);
+  const [data, setData] = useState(null);
+  
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/interactions/001/1/get-interactions`
+        );
+        // console.log(response.data.data);
+        setData(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
+    fetchData();
+  }, []);
   return (
     <div>
       <Header />
@@ -91,17 +109,17 @@ function Home() {
       </Box>
       <Box sx={layoutBoxStyle}>
         <Paper elevation={3} sx={newsPaperStyle}>
-          <ActivitySection />
+          <ActivitySection data={data}/>
         </Paper>
         <Paper elevation={3} sx={newsPaperStyle}>
-          {/* <Alerts /> */}
+          <Alerts data={notifData?.tasks}/>
         </Paper>
       </Box>
-      <Box sx={{ ...layoutBoxStyle, mb: 5 }}>
+      {/* <Box sx={{ ...layoutBoxStyle, mb: 5 }}>
         <Paper elevation={3} sx={newsPaperStyle}>
-          {/* <News /> */}
+          <News />
         </Paper>
-      </Box>
+      </Box> */}
     </div>
   );
 }

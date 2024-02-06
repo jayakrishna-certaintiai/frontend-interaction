@@ -8,6 +8,8 @@ import {
   TextField,
   Typography,
   Paper,
+  MenuItem,
+  Select,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
@@ -84,15 +86,15 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
-  sectionStyle:{ fontWeight: 600, px: 2, cursor:"pointer" }
+  sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
-const ContactModal = ({ open, handleClose, onAddContact }) => {
+const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [contactData, setContactData] = useState({
-    sourceEmployeeId: "A9984X9", 
-    companyId: "", 
+    sourceEmployeeId: "A9984X9",
+    companyId: "",
     firstName: "",
     lastName: "",
     email: "",
@@ -101,11 +103,11 @@ const ContactModal = ({ open, handleClose, onAddContact }) => {
     city: "",
     country: "",
     title: "",
-    role: "", 
+    role: "",
     description: "",
-    status: "Active" ,
-    zipCode:"",
-    state:""
+    status: "Active",
+    zipCode: "",
+    state: "",
   });
 
   const handleChange = (e) => {
@@ -117,7 +119,7 @@ const ContactModal = ({ open, handleClose, onAddContact }) => {
     onAddContact(contactData);
     handleClose();
   };
-
+  console.log("clients:", clients);
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -162,13 +164,22 @@ const ContactModal = ({ open, handleClose, onAddContact }) => {
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <Box>
               <InputLabel sx={styles.label}>Client</InputLabel>
-              <InputBase
-                type="text"
-                sx={styles.inputBase}
+              <Select
                 name="companyId"
-                value={contactData.companyId}
+                value={contactData?.companyId}
                 onChange={handleChange}
-              />
+                sx={{
+                  ...styles.inputBase,
+                  width: "210px",
+                  border: "none",
+                }}
+              >
+                {clients?.map((client) => (
+                  <MenuItem value={client?.companyId} key={client?.companyId}>
+                    {client?.companyName}
+                  </MenuItem>
+                ))}
+              </Select>
             </Box>
             <Box>
               <InputLabel sx={styles.label}>Title</InputLabel>
