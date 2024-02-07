@@ -60,7 +60,7 @@ function ActivitySection({ data }) {
   ];
   return (
     <div style={containerStyle}>
-      <Heading title={"Recent Activity"} />
+      <Heading title={"Recent Activity"} redirectTo="/activity" />
       <Box sx={boxStyle}>
         <List sx={listStyle}>
           {data?.map((activity, index) => (
