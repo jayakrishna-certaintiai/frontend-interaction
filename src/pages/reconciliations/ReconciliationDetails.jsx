@@ -126,9 +126,11 @@ function ReconciliationDetails() {
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.reconcileId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.reconcileRnDHoursOverride?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.reconcileRnDHoursOverride
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
           task?.projectId?.toLowerCase()?.includes(search?.toLowerCase())
-          // task?.companyId?.toString()?.includes(search)
+        // task?.companyId?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
@@ -152,7 +154,12 @@ function ReconciliationDetails() {
             overflowY: "hidden",
           }}
         >
-          <SearchboxHeader type={"Open Workbench"} data={filteredRows} onSearch={handleSearch}/>
+          <SearchboxHeader
+            type={"Open Workbench"}
+            data={filteredRows}
+            onSearch={handleSearch}
+            items={["All Workbench", "Open Workbench", "Close Workbench"]}
+          />
           <Box
             sx={{
               overflowY: "auto",

@@ -176,6 +176,7 @@ function TimesheetDetails() {
             onSearch={handleSearch}
             data={Tsdata}
             latestUpdateTime={latestUpdateTime}
+            items={["All Timesheets", "Recently Viewed"]}
           />
           <Box
             sx={{

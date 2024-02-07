@@ -159,6 +159,7 @@ function Contacts() {
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime}
+          items={["All Contacts", "Recently Viewed"]}
         />
         <ContactModal
           open={modalOpen}
