@@ -204,6 +204,7 @@ function Activity() {
           heading={"All Activity"}
           btnName={"New Activity"}
           page={"activity"}
+          items={["All Activity", "Starred"]}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           totalItems={filteredRows?.length || 0}

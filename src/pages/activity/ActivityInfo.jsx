@@ -143,7 +143,8 @@ function ActivityInfo() {
           }}
         >
           <SearchboxHeader
-            type={["All Activity"]}
+            type={"All Activity"}
+            items={["All Activity", "Starred"]}
             data={filteredRows}
             onSearch={handleSearch}
           />
