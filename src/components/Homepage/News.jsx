@@ -43,7 +43,7 @@ function News() {
 
   return (
     <div style={containerStyle}>
-      <Heading title={"Latest News"} />
+      <Heading title={"Latest News"} redirectTo="/news" />
       <Box sx={boxStyle}>
         <List sx={listStyle}>
           {news.map((item, index) => (

@@ -162,7 +162,7 @@ function Home() {
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"Total uncertain hours (in %)"}
+            title={"Total Uncertain Hours By Project (in %)"}
             data={uncertainHrs}
             categories={projects}
             redirect={false}

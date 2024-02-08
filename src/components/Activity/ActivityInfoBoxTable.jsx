@@ -6,6 +6,7 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  Tooltip,
 } from "@mui/material";
 import React from "react";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
@@ -41,10 +42,10 @@ function ActivityInfoboxTable({ data }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Activity</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Activity ID</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Related To</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Project</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Company</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Relation ID</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Company ID</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Started On</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Started By</TableCell>
               </TableRow>
@@ -59,7 +60,12 @@ function ActivityInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  {data?.interactionSubject}
+                  <Tooltip title={data?.interactionID}>
+                    <span>
+                      {data?.interactionID.substring(0, 12)}
+                      {data?.interactionID.length > 12 && "..."}
+                    </span>
+                  </Tooltip>
                 </TableCell>
                 <TableCell
                   sx={{
@@ -78,7 +84,7 @@ function ActivityInfoboxTable({ data }) {
                     textDecoration: "underline",
                   }}
                 >
-                  {data?.project}
+                  {data?.relationId}
                 </TableCell>
                 <TableCell
                   sx={{

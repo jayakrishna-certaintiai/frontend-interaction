@@ -16,7 +16,7 @@ const contentTextStyle = { fontSize: "13px", mt: 0.5 };
 function Alerts({ data }) {
   return (
     <div style={containerStyle}>
-      <Heading title={"Recent Alerts"} />
+      <Heading title={"Recent Alerts"} redirectTo="/" />
       <Box sx={boxStyle}>
         <List sx={listStyle}>
           {data?.map((alert, index) => (

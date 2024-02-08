@@ -27,7 +27,10 @@ const styles = {
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]);
+  const specificId = useMemo(
+    () => searchParams.get(page + "Id"),
+    [searchParams, page]
+  );
 
   const handleSelect = (index) => {
     const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
@@ -42,7 +45,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
     if (!data || data?.length === 0) return -1;
     const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
     if (specificId) {
-      return data.findIndex(item => item[idKey] === specificId);
+      return data.findIndex((item) => item[idKey] === specificId);
     }
     return 0;
   }, [data, specificId, page]);
@@ -56,8 +59,13 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   useEffect(() => {
     if (data && data.length > 0) {
       if (specificId) {
-        const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
-        const newIndex = data.findIndex(item => item[idKey] === specificId);
+        const idKey =
+          page === "workbench"
+            ? "reconcileId"
+            : page === "activity"
+            ? "interactionID"
+            : `${page}Id`;
+        const newIndex = data.findIndex((item) => item[idKey] === specificId);
         setSelectedIndex(newIndex >= 0 ? newIndex : 0);
       } else {
         setSelectedIndex(0);
@@ -82,17 +90,21 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           <Box sx={styles.detailBox}>
             {fieldMapping.Field1 && (
               <span style={styles.projectTypography}>
-                {item[fieldMapping.Field1]?.substring(0,15) +
-                  (page==="workbench" ? "..." : (item?.lastName ? " " + item.lastName : ""))}
+                {item[fieldMapping.Field1]?.substring(0, 15) +
+                  (page === "workbench"
+                    ? "..."
+                    : item?.lastName
+                    ? " " + item.lastName
+                    : "")}
               </span>
             )}
-            {!(page==="project") && fieldMapping.Field2 && (
+            {!(page === "project") && fieldMapping.Field2 && (
               <span style={styles.detailText}>
                 {item[fieldMapping.Field2] +
                   (page === "workbench" ? " hours" : "")}
               </span>
             )}
-            {page==="project" && <span style={styles.detailText}>{""}</span>}
+            {page === "project" && <span style={styles.detailText}>{""}</span>}
             {!fieldMapping.Field2 && (
               <span style={styles.detailText}>
                 {item?.month && item?.year

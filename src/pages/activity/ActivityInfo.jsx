@@ -8,8 +8,14 @@ import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import { BaseURL } from "../../constants/Baseurl";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
+import FilledButton from "../../components/button/FilledButton";
+import { TiArrowForward } from "react-icons/ti";
+import { MdOutlineReply } from "react-icons/md";
 
-const arr = ["Interaction", "Event", "Task"];
+const arr = [
+  "Interaction",
+  // "Event", "Task"
+];
 
 const fieldMapping = {
   Field0: "interactionCategory",
@@ -138,6 +144,7 @@ function ActivityInfo() {
         >
           <SearchboxHeader
             type={"All Activity"}
+            items={["All Activity", "Starred"]}
             data={filteredRows}
             onSearch={handleSearch}
           />
@@ -146,7 +153,7 @@ function ActivityInfo() {
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-              page={"contact"}
+              page={"activity"}
             />
           </Box>
         </Paper>
@@ -224,6 +231,24 @@ function ActivityInfo() {
                       </div>
                     );
                   })}
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "20px",
+                      margin: "20px",
+                    }}
+                  >
+                    <FilledButton
+                      btnname="Reply"
+                      onClick={() => console.log("first")}
+                      Icon={<MdOutlineReply />}
+                    />
+                    <FilledButton
+                      btnname="Forward"
+                      onClick={() => console.log("first")}
+                      Icon={<TiArrowForward />}
+                    />
+                  </div>
                 </div>
               )}
             </Paper>
