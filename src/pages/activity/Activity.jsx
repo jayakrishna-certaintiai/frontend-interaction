@@ -84,14 +84,14 @@ const tableData1 = {
 const tableData2 = {
   columns: [
     "Timestamp",
-    "Activity Name",
+    "Subject",
     "Activity ID",
+    "Activity Type",
     "Status",
     "Related To",
-    "Project",
-    "Company",
-    "Started On",
-    "Started By",
+    "Relation ID",
+    "To",
+    "From",
     "",
   ],
 };
@@ -204,6 +204,7 @@ function Activity() {
           heading={"All Activity"}
           btnName={"New Activity"}
           page={"activity"}
+          items={["All Activity", "Starred"]}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           totalItems={filteredRows?.length || 0}
