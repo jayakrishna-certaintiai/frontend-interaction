@@ -8,13 +8,13 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import HelpIcon from "@mui/icons-material/Help";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
-import { useAuth } from '../../context/AuthProvider';
-import CertaintiLogo from "../../assets/Certainti.png"
+import { useAuth } from "../../context/AuthProvider";
+import CertaintiLogo from "../../assets/Certainti.png";
 
 const containerStyle = {
   display: "flex",
   alignItems: "center",
-  padding: "8px",
+  padding: "4px 24px",
   borderBottom: "1px solid rgba(159, 159, 159, 0.2)",
   backgroundColor: "white",
 };
@@ -29,7 +29,7 @@ const searchIconStyle = {
 const inputStyle = {
   borderRadius: "20px",
   width: "60%",
-  height: "40px",
+  height: "36px",
   border: "1px solid #9F9F9F",
 };
 const iconStyle = {
@@ -72,7 +72,6 @@ const iconStyle2 = {
   color: "#404040",
 };
 function Header() {
-  
   const [isDropdownVisible, setDropdownVisible] = useState(false);
   const { logout } = useAuth();
   const handleBoxClick = () => {
@@ -80,20 +79,25 @@ function Header() {
   };
 
   const handleLogout = () => {
-    logout(); 
+    logout();
   };
 
   return (
     <>
       <div style={containerStyle}>
-        <div style={{ ...divStyle, flex: 1.5, display:"flex", justifyContent:"flex-start", marginLeft:"20px", alignItems:"baseline" }}>
-          <img
-            src={CertaintiLogo}
-            alt="header"
-            width="180px"
-            height="55px"
-          />
-          <p style={{color:"#9F9F9F", fontSize:"13px", fontWeight:500}}>powered by CERTAINTI.AI</p>
+        <div
+          style={{
+            ...divStyle,
+            flex: 1.5,
+            display: "flex",
+            justifyContent: "flex-start",
+            alignItems: "baseline",
+          }}
+        >
+          <img src={CertaintiLogo} alt="header" width="90px" height="35px" />
+          <p style={{ color: "#9F9F9F", fontSize: "13px", fontWeight: 500 }}>
+            powered by CERTAINTI.AI
+          </p>
         </div>
         <div style={{ ...divStyle, flex: 2.5 }}>
           <InputBase

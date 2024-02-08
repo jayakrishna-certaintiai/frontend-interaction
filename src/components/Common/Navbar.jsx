@@ -36,7 +36,7 @@ const Navbar = () => {
 
   return (
     <AppBar position="static" sx={appStyle}>
-      <Toolbar>
+      <Toolbar variant="dense">
         {[
           "Home",
           "Clients",
