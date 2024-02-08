@@ -43,9 +43,9 @@ function ActivityInfoboxTable({ data }) {
             <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Activity ID</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Activity Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Related To</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Relation ID</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Company ID</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Started On</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Started By</TableCell>
               </TableRow>
@@ -72,6 +72,15 @@ function ActivityInfoboxTable({ data }) {
                     ...styles.tableCell,
                     color: "#00A398",
                     textDecoration: "underline",
+                  }}
+                >
+                  {data?.interactionActivityType}
+                </TableCell>
+                <TableCell
+                  sx={{
+                    ...styles.tableCell,
+                    color: "#00A398",
+                    textDecoration: "underline",
                     cursor: "pointer",
                   }}
                 >
@@ -85,15 +94,6 @@ function ActivityInfoboxTable({ data }) {
                   }}
                 >
                   {data?.relationId}
-                </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                  }}
-                >
-                  {data?.companyId}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {getDateWithTime(data?.createdTime)}
