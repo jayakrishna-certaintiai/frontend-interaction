@@ -12,6 +12,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference.jsx";
 import NavigationWithId from "../Common/NavigationWithId.jsx";
+import OpenIconButton from "../button/OpenIconButton.jsx";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -36,11 +37,10 @@ const headerCheckboxStyle = {
 function ActivityTabTableBody({ data, tab }) {
   const navigate = useNavigate();
 
-  const handleTimesheetClick = (interactionID) => {
-    navigate(
-      `/activity/info?interactionID=${encodeURIComponent(interactionID)}`
-    );
+  const handleActivityClick = (interactionID) => {
+    navigate(`/activity/info?activityId=${encodeURIComponent(interactionID)}`);
   };
+
   const [starredRows, setStarredRows] = useState([]);
 
   const handleStarClick = (rowIndex) => {
@@ -72,9 +72,8 @@ function ActivityTabTableBody({ data, tab }) {
                 textAlign: "left",
               }}
             >
-              {console.log(row?.interactionID)}
               <NavigationWithId
-                route={`/activity/info?interactionID=${encodeURIComponent(
+                route={`/activity/info?activityId=${encodeURIComponent(
                   row?.interactionID
                 )}`}
               >
@@ -104,15 +103,13 @@ function ActivityTabTableBody({ data, tab }) {
               {row?.interactionFrom || ""}
             </TableCell>
             <TableCell align="center" sx={cellLinkStyle}>
-              <OpenInNewIcon
-                onClick={() => handleTimesheetClick(row?.interactionID)}
-                sx={{
-                  fontSize: "20px",
-                  color: "#9F9F9F",
-                  mt: 0.5,
-                  "&:hover": { color: "#FD5707" },
-                }}
-              />
+              <NavigationWithId
+                route={`/activity/info?activityId=${encodeURIComponent(
+                  row?.interactionID
+                )}`}
+              >
+                <OpenIconButton />
+              </NavigationWithId>
             </TableCell>
           </TableRow>
         ))}

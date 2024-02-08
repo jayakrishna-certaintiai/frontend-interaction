@@ -67,6 +67,11 @@ function BarChart({
       },
       labels: {
         rotation: 0,
+        style:{
+          fontSize:"0.6rem",
+          fontWeight:600,
+          color:"#404040"
+        }
       },
     },
     yAxis: {
