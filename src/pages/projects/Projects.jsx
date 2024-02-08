@@ -9,6 +9,7 @@ import { ConvertDateToMonths } from "../../utils/helper/ConvertDateToMonths";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
+  p:1,
   flex: 1,
   borderRadius: "20px",
   height: "300px",

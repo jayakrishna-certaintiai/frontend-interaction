@@ -39,6 +39,7 @@ const subTextStyle = {
 };
 
 const chartPaperStyle = {
+  p:1,
   flex: 1,
   borderRadius: "20px",
   height: "300px",
