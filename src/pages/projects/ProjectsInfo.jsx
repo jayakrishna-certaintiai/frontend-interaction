@@ -132,14 +132,14 @@ function ProjectsInfo() {
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
-            //   display: "none",
-            // },
+            //   display: "none",// },
           }}
         >
           <SearchboxHeader
             type={"All Projects"}
             onSearch={handleSearch}
             data={filteredRows}
+            items={["All Projects", "Recently Viewed"]}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody

@@ -127,6 +127,7 @@ function Reconciliations() {
           itemsPerPage={itemsPerPage}
           // onUploadClick={handleUploadClick}
           onSearch={handleSearch}
+          items={["All Workbench", "Open Workbench", "Close Workbench"]}
         />
         <TableContainer
         // sx={{

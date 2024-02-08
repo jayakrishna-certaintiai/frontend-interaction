@@ -211,6 +211,7 @@ function CompanyInfo() {
             onSearch={handleSearch}
             data={filteredRows}
             latestUpdateTime={latestUpdateTime}
+            items={["All Clients", "Recently Viewed"]}
           />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody

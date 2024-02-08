@@ -8,6 +8,8 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import HelpIcon from "@mui/icons-material/Help";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
+import { useAuth } from '../../context/AuthProvider';
+import CertaintiLogo from "../../assets/Certainti.png"
 
 const containerStyle = {
   display: "flex",
@@ -69,10 +71,15 @@ const iconStyle2 = {
   color: "#404040",
 };
 function Header() {
+  
   const [isDropdownVisible, setDropdownVisible] = useState(false);
-
+  const { logout } = useAuth();
   const handleBoxClick = () => {
     setDropdownVisible(!isDropdownVisible);
+  };
+
+  const handleLogout = () => {
+    logout(); 
   };
 
   return (
@@ -80,10 +87,10 @@ function Header() {
       <div style={containerStyle}>
         <div style={{ ...divStyle, flex: 1, display:"flex", justifyContent:"flex-start", marginLeft:"20px" }}>
           <img
-            src="https://res.cloudinary.com/db84fd6qo/image/upload/v1704948376/certainti_gqvq2g.png"
+            src={CertaintiLogo}
             alt="header"
-            width="219px"
-            height="50px"
+            width="180px"
+            height="55px"
           />
         </div>
         <div style={{ ...divStyle, flex: 3 }}>
@@ -123,7 +130,7 @@ function Header() {
           <Box sx={boxStyle}>
             <HelpIcon sx={iconStyle2} /> Walkthrough
           </Box>
-          <Box sx={boxStyle}>
+          <Box sx={boxStyle} onClick={handleLogout}>
             <LogoutIcon sx={iconStyle2} /> Sign Out
           </Box>
         </Paper>

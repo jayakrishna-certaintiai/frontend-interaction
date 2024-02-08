@@ -88,6 +88,7 @@ function ProjectsTableStack({ data }) {
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
         onSearch={handleSearch}
+        items={["All Projects", "Recently Viewed"]}
       />
       <ProjectModal open={modalOpen} handleClose={handleModalClose} />
       <TableContainer

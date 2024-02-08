@@ -1,9 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { GiPin } from "react-icons/gi";
 import SearchIcon from "@mui/icons-material/Search";
 import { HiFilter } from "react-icons/hi";
-import { Box, Typography, InputBase, InputAdornment } from "@mui/material";
+import {
+  Box,
+  Typography,
+  InputBase,
+  InputAdornment,
+  Popover,
+  ListItemText,
+  ListItem,
+  List,
+} from "@mui/material";
+import TableHeaderDropdown from "./TableHeaderDropdown";
 
 const styles = {
   headerBox: {
@@ -18,6 +28,7 @@ const styles = {
     alignItems: "center",
     fontSize: "13px",
     fontWeight: 600,
+    cursor: "pointer",
   },
   subtitleTypography: {
     color: "#9F9F9F",
@@ -76,19 +87,42 @@ const styles = {
   },
 };
 
-function SearchboxHeader({type, onSearch, data, latestUpdateTime}) {
+function SearchboxHeader({ type, onSearch, data, latestUpdateTime, items }) {
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [selectedItem, setSelectedItem] = useState(type);
+
   const handleSearchInputChange = (event) => {
     onSearch(event.target.value);
+  };
+
+  const handleMenuItemClick = (selectedItem) => {
+    setSelectedItem(selectedItem);
+    handleClose();
+  };
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
   };
 
   return (
     <>
       <Box sx={styles.headerBox}>
         <Box sx={{ flexDirection: "column" }}>
-          <Typography sx={styles.titleTypography}>
-            {type}
+          <Typography sx={styles.titleTypography} onClick={handleClick}>
+            {selectedItem}
             <KeyboardArrowDownIcon sx={styles.keyDownIcon} />
           </Typography>
+          <TableHeaderDropdown
+            open={Boolean(anchorEl)}
+            onClose={handleClose}
+            anchorEl={anchorEl}
+            items={items}
+            handleMenuItemClick={handleMenuItemClick}
+          />
           <Typography sx={styles.subtitleTypography}>
             {data?.length} items &bull; Updated {latestUpdateTime}
           </Typography>
