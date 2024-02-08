@@ -84,14 +84,14 @@ const tableData1 = {
 const tableData2 = {
   columns: [
     "Timestamp",
-    "Activity Name",
+    "Subject",
     "Activity ID",
+    "Activity Type",
     "Status",
     "Related To",
     "Relation ID",
-    "Company ID",
-    "Started On",
-    "Started By",
+    "To",
+    "From",
     "",
   ],
 };

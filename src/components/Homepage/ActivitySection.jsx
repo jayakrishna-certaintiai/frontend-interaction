@@ -1,9 +1,11 @@
 import MailIcon from "@mui/icons-material/Mail";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { Box, Divider, Grid, List, ListItem, Typography } from "@mui/material";
 import React from "react";
 import Heading from "./Heading";
 import moment from "moment";
+import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
+import NavigationWithId from "../Common/NavigationWithId";
+import OpenIconButton from "../button/OpenIconButton";
 
 const containerStyle = { height: "100%" };
 const boxStyle = { overflowY: "auto", height: "calc(100% - 48px)" };
@@ -16,7 +18,11 @@ const listItemBoxStyle = {
   mt: 1,
 };
 const mailIconStyle = { mr: 1, fontSize: "16px", color: "black" };
-const dateTextStyle = { display: "flex", alignItems: "center", fontSize:"13px" };
+const dateTextStyle = {
+  display: "flex",
+  alignItems: "center",
+  fontSize: "13px",
+};
 const textStyle = {
   textDecoration: "none",
   color: "black",
@@ -75,10 +81,14 @@ function ActivitySection({ data }) {
                   color="text.secondary"
                   sx={dateTextStyle}
                 >
-                  {moment(activity?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss")}
-                  <OpenInNewIcon
-                    sx={{ ml: 1, fontSize: "18px", color: "#9F9F9F" }}
-                  />
+                  {getDateWithTime(activity?.modifiedTime)}
+                  <NavigationWithId
+                    route={`/activity/info?interactionID=${encodeURIComponent(
+                      activity?.interactionID
+                    )}`}
+                  >
+                    <OpenIconButton />
+                  </NavigationWithId>
                 </Typography>
               </Box>
               <ListItem>

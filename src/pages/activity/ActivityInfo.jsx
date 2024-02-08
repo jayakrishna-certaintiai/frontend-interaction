@@ -153,7 +153,7 @@ function ActivityInfo() {
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-              page={"contact"}
+              page={"activity"}
             />
           </Box>
         </Paper>

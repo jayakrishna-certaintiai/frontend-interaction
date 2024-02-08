@@ -1,23 +1,22 @@
-import React, { useState } from "react";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import StarIcon from "@mui/icons-material/Star";
+import StarOutlineIcon from "@mui/icons-material/StarOutline";
 import {
-  Checkbox,
   IconButton,
   TableBody,
   TableCell,
   TableRow,
   Tooltip,
 } from "@mui/material";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import StarIcon from "@mui/icons-material/Star";
-import StarOutlineIcon from "@mui/icons-material/StarOutline";
-import FormatDatetime from "../../utils/helper/FormatDatetime.jsx";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference.jsx";
+import NavigationWithId from "../Common/NavigationWithId.jsx";
 
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
-  textAlign: "center",
+  textAlign: "left",
   fontSize: "13px",
   py: 0,
 };
@@ -65,20 +64,24 @@ function ActivityTabTableBody({ data, tab }) {
               </IconButton>
             </TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {FormatDatetime(row?.interactionTime) || ""}
+              {getDateWithTime(row?.interactionTime) || ""}
             </TableCell>
             <TableCell
               sx={{
                 ...cellLinkStyle,
-                textTransform: "capitalize",
                 textAlign: "left",
               }}
             >
-              <span onClick={() => handleTimesheetClick(row?.interactionID)}>
-                {row?.interactionSubject || ""}
-              </span>
+              {console.log(row?.interactionID)}
+              <NavigationWithId
+                route={`/activity/info?interactionID=${encodeURIComponent(
+                  row?.interactionID
+                )}`}
+              >
+                <span>{row?.interactionSubject || ""}</span>
+              </NavigationWithId>
             </TableCell>
-            <TableCell sx={cellLinkStyle}>
+            <TableCell sx={cellStyle}>
               {row?.interactionID ? (
                 <Tooltip title={row?.interactionID}>
                   <span>
@@ -90,15 +93,17 @@ function ActivityTabTableBody({ data, tab }) {
                 ""
               )}
             </TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.interactionActivityType || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.relationId || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.companyId || ""}</TableCell>
-            <TableCell sx={cellStyle}>
-              {getDateWithTime(row?.createdTime)}
+            <TableCell sx={cellLinkStyle}>{row?.relationId || ""}</TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.interactionTo}</TableCell>
+            <TableCell sx={cellLinkStyle}>
+              {row?.interactionFrom || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
-            <TableCell align="center" sx={cellStyle}>
+            <TableCell align="center" sx={cellLinkStyle}>
               <OpenInNewIcon
                 onClick={() => handleTimesheetClick(row?.interactionID)}
                 sx={{

@@ -2,6 +2,7 @@ import React from "react";
 import { Typography, Box } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { Link } from "react-router-dom";
+import NavigationWithId from "../Common/NavigationWithId";
 
 const boxStyle = {
   display: "flex",
@@ -23,9 +24,9 @@ function Heading({ title, redirectTo }) {
       <Typography component="div" sx={textStyle}>
         {title}
       </Typography>
-      <Link to={redirectTo}>
+      <NavigationWithId route={redirectTo}>
         <OpenInNewIcon sx={iconStyle} />
-      </Link>
+      </NavigationWithId>
     </Box>
   );
 }
