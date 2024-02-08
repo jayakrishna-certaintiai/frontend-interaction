@@ -8,12 +8,10 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: 2,
-    boxShadow: 3,
     borderRadius: "20px",
     margin: "auto",
     maxWidth: "90%",
     width: 400,
-    boxShadow: "0px 3px 6px #0000001F",
   },
   titleStyle: {
     borderBottom: "1px solid #E4E4E4",
@@ -22,8 +20,8 @@ const styles = {
     fontWeight: 600,
     fontSize: "13px",
     py: 1,
-    display:"flex",
-    alignItems:"center",
+    display: "flex",
+    alignItems: "center",
   },
   buttonStyle: {
     mr: 1,
@@ -31,14 +29,14 @@ const styles = {
     textTransform: "capitalize",
     backgroundColor: "#9F9F9F",
     "&:hover": { backgroundColor: "#9F9F9F" },
-    fontSize:"13px"
+    fontSize: "13px",
   },
   uploadButtonStyle: {
     borderRadius: "20px",
     textTransform: "capitalize",
     backgroundColor: "#FD5707",
     "&:hover": { backgroundColor: "#FD5707" },
-    fontSize:"13px"
+    fontSize: "13px",
   },
   modalStyle: {
     display: "flex",
@@ -89,10 +87,10 @@ const ContactDeleteModal = ({ open, handleClose }) => {
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Typography variant="h6" sx={styles.titleStyle}>
-          <WarningIcon sx={{color:"#FD5707", mr:0.5, fontSize:"17px"}}/>
+          <WarningIcon sx={{ color: "#FD5707", mr: 0.5, fontSize: "17px" }} />
           Delete Contact
         </Typography>
-        <Typography sx={{px:2, color:"#404040", fontSize:"13px"}}>
+        <Typography sx={{ px: 2, color: "#404040", fontSize: "13px" }}>
           This action will delete the contact and its related data permanently.
           Are you sure you want to delete this contact?
         </Typography>

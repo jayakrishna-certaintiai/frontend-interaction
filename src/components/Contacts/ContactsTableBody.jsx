@@ -37,7 +37,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const handleClick = (event, rowId) => {
+  const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -84,39 +84,27 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>{row.email || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.companyId && (
-                <>
-                  <IconButton
-                    onClick={(e) => handleClick(e, row.companyId)}
-                    sx={{ padding: 0 }}
-                  >
-                    <MoreVertIcon sx={{ color: "#9F9F9F" }} />
-                  </IconButton>
-                  <Menu
-                    anchorEl={anchorEl}
-                    open={Boolean(anchorEl)}
-                    onClose={handleClose}
-                  >
-                    <MenuItem
-                      onClick={() => {
-                        setModalOpen(!modalOpen);
-                        handleClose();
-                      }}
-                      sx={menuitemStyle}
-                    >
-                      <DeleteForeverIcon sx={{ fontSize: "23px", mr: 0.5 }} />
-                      Delete
-                    </MenuItem>
-                  </Menu>
-                  <ContactDeleteModal
-                    open={modalOpen}
-                    handleClose={handleModalClose}
-                  />
-                </>
+                <IconButton onClick={(e) => handleClick(e)} sx={{ padding: 0 }}>
+                  <MoreVertIcon sx={{ color: "#9F9F9F" }} />
+                </IconButton>
               )}
             </TableCell>
           </TableRow>
         ))}
       </TableBody>
+      <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+        <MenuItem
+          onClick={() => {
+            setModalOpen(!modalOpen);
+            handleClose();
+          }}
+          sx={menuitemStyle}
+        >
+          <DeleteForeverIcon sx={{ fontSize: "23px", mr: 0.5 }} />
+          Delete
+        </MenuItem>
+      </Menu>
+      <ContactDeleteModal open={modalOpen} handleClose={handleModalClose} />
     </>
   );
 }

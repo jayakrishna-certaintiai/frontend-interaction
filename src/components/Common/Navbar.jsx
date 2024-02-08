@@ -16,7 +16,9 @@ const Navbar = () => {
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
     color: selectedButton === buttonName ? "white" : "#404040",
-    fontSize: "15px",
+    fontSize: "0.82rem",
+    fontWeight: "500",
+    px: 1.5,
     backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent",
     borderRadius: "20px",
     "&:hover": {
