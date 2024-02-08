@@ -33,7 +33,7 @@ function MainPanelHeader({ arr, first, onSelectedChange, page, selectedTab }) {
 
   return (
     <>
-      <Toolbar
+      <Toolbar variant="dense"
         sx={{
           flexWrap: "wrap",
           justifyContent:

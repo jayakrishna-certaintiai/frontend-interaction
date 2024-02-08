@@ -1,7 +1,7 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { Toolbar, Button } from "@mui/material";
 
-function ContactDetailPanelHeader({arr, first,onSelectedChange}) {
+function ContactDetailPanelHeader({ arr, first, onSelectedChange }) {
   const [selectedButton, setSelectedButton] = useState(first);
 
   const handleButtonClick = (buttonName) => {
@@ -14,15 +14,18 @@ function ContactDetailPanelHeader({arr, first,onSelectedChange}) {
     color: selectedButton === buttonName ? "white" : "#404040",
     fontSize: "11px",
     backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent",
-    px:"4px",
+    px: "4px",
     fontWeight: 600,
-    borderRadius:  "20px" ,
-    "&:hover" : {backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent", }
+    borderRadius: "20px",
+    "&:hover": {
+      backgroundColor:
+        selectedButton === buttonName ? "#03A69B" : "transparent",
+    },
   });
-  
+
   return (
     <>
-      <Toolbar sx={{ flexWrap: "wrap", gap:"20px" }}>
+      <Toolbar variant="dense" sx={{ flexWrap: "wrap", gap: "20px" }}>
         {arr.map((buttonName) => (
           <Button
             key={buttonName}

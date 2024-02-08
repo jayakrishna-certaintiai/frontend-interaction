@@ -33,7 +33,6 @@ function ActivityInfo() {
   const [filteredRows, setFilteredRows] = useState([]);
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
 
@@ -51,16 +50,6 @@ function ActivityInfo() {
         );
         // console.log(response.data.data);
         setActivityData(response.data.data);
-
-        // if (activityId) {
-        //   const response2 = await axios.get(
-        //     `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${activityId}`
-        //   );
-        //   console.log(response2.data.data);
-        //   setInteractionData(response2.data.data);
-        // } else {
-        //   console.error("interactionID not available in data object");
-        // }
       } catch (error) {
         console.error(error);
       }
@@ -72,12 +61,6 @@ function ActivityInfo() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // const response = await axios.get(
-        //   `${BaseURL}/api/v1/interactions/001/1/get-interactions`
-        // );
-        // // console.log(response.data.data);
-        // setActivityData(response.data.data);
-
         if (activityId) {
           const response2 = await axios.get(
             `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${activityId}`
@@ -94,8 +77,6 @@ function ActivityInfo() {
 
     fetchData();
   }, [data]);
-  // console.log(activityId)
-  // console.log(contactDetails, contactProjects, contactSalary)
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -105,7 +86,6 @@ function ActivityInfo() {
     if (ActivityData) {
       const filteredData = ActivityData?.filter(
         (task) =>
-          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.interactionSubject
             ?.toLowerCase()
             ?.includes(search?.toLowerCase()) ||
@@ -189,72 +169,91 @@ function ActivityInfo() {
               {selectedTab === "Interaction" && (
                 <div
                   style={{
-                    maxHeight: "62vh",
+                    minHeight: "64vh",
                     overflowY: "scroll",
-                    margin: "0px 10px",
+                    margin: "0px 24px",
                   }}
                 >
-                  {InteractionData?.map((item, index) => {
-                    return (
+                  {InteractionData?.length === 0 ? (
+                    <div
+                      style={{
+                        fontSize: "1.2rem",
+                        fontWeight: "500",
+                        color: "#FD5707",
+                        textAlign: "center",
+                        marginTop: "2rem",
+                      }}
+                    >
+                      No Integration avilable for this activity.
+                    </div>
+                  ) : (
+                    <>
+                      {InteractionData?.map((item, index) => {
+                        return (
+                          <div
+                            key={item}
+                            style={{
+                              padding: "10px",
+                              marginBottom: "10px",
+                              borderRadius: "10px",
+                              backgroundColor:
+                                index % 2 ? "#E5F7F5" : "#e4e4e4",
+                            }}
+                          >
+                            <div
+                              style={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                              }}
+                            >
+                              <div className="body-text">
+                                To : {}
+                                {JSON.parse(
+                                  item?.interactionTo?.replace(/'/g, '"')
+                                )?.join(" ")}
+                              </div>
+                              <div className="body-text">
+                                {getDateWithTime(item?.interactionTime)}
+                              </div>
+                            </div>
+                            <div className="body-text">
+                              CC:{" "}
+                              {JSON.parse(
+                                item?.ccRecipients?.replace(/'/g, '"')
+                              )?.join(" ")}
+                            </div>
+                            <div
+                              className="body-text"
+                              style={{ marginBottom: "10px" }}
+                            >
+                              Subject: {item?.interactionSubject}
+                            </div>
+                            <div className="body-text">
+                              {item?.interactionDesc}
+                            </div>
+                          </div>
+                        );
+                      })}
                       <div
-                        key={item}
                         style={{
-                          padding: "10px",
-                          marginBottom: "10px",
-                          borderRadius: "10px",
-                          backgroundColor: index % 2 ? "#E5F7F5" : "#e4e4e4",
+                          display: "flex",
+                          gap: "20px",
+                          margin: "20px",
                         }}
                       >
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                          }}
-                        >
-                          <div className="body-text">
-                            To : {}
-                            {JSON.parse(
-                              item?.interactionTo?.replace(/'/g, '"')
-                            )?.join(" ")}
-                          </div>
-                          <div className="body-text">
-                            {getDateWithTime(item?.interactionTime)}
-                          </div>
-                        </div>
-                        <div className="body-text">
-                          CC:{" "}
-                          {JSON.parse(
-                            item?.ccRecipients?.replace(/'/g, '"')
-                          )?.join(" ")}
-                        </div>
-                        <div
-                          className="body-text"
-                          style={{ marginBottom: "10px" }}
-                        >
-                          Subject: {item?.interactionSubject}
-                        </div>
-                        <div className="body-text">{item?.interactionDesc}</div>
+                        <FilledButton
+                          btnname="Reply"
+                          onClick={() => console.log("first")}
+                          Icon={<MdOutlineReply />}
+                        />
+                        <FilledButton
+                          btnname="Forward"
+                          onClick={() => console.log("first")}
+                          Icon={<TiArrowForward />}
+                        />
                       </div>
-                    );
-                  })}
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: "20px",
-                      margin: "20px",
-                    }}
-                  >
-                    <FilledButton
-                      btnname="Reply"
-                      onClick={() => console.log("first")}
-                      Icon={<MdOutlineReply />}
-                    />
-                    <FilledButton
-                      btnname="Forward"
-                      onClick={() => console.log("first")}
-                      Icon={<TiArrowForward />}
-                    />
-                  </div>
+                    </>
+                  )}
                 </div>
               )}
             </Paper>
