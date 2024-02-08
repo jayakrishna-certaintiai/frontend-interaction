@@ -67,6 +67,11 @@ function BarChart({
       },
       labels: {
         rotation: 0,
+        formatter: function () {
+          return this.value.length > 12
+            ? this.value.slice(0, 12) + "…"
+            : this.value;
+        },
       },
     },
     yAxis: {
@@ -114,12 +119,17 @@ function BarChart({
     tooltip: {
       formatter: function () {
         if (dataType === "percentage") {
-          return this.x + ": " + this.y + "%";
+          return `${this.x}: ${this.y}%`;
         } else if (dataType === "datetime") {
-          return this.x + ": " + labelObj[this.y];
+          return `${this.x}: ${labelObj[this.y]}`;
         } else {
-          return this.x + ": " + this.y;
+          return `${this.x}: ${this.y}`;
         }
+      },
+      shared: true,
+      useHTML: true,
+      style: {
+        pointerEvents: "auto",
       },
     },
   };
