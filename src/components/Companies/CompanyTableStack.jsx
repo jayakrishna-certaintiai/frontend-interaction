@@ -115,6 +115,7 @@ function CompanyTableStack({data, latestUpdateTime}) {
         onUploadClick={handleUploadClick}
         onSearch={handleSearch}
         latestUpdateTime={latestUpdateTime}
+        items={["All Clients", "Recently Viewed"]}
       />
       <CompanyModal open={modalOpen} handleClose={handleModalClose} />
       <TableContainer>

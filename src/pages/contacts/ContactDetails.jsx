@@ -139,6 +139,7 @@ function ContactDetails() {
             data={filteredRows}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
+            items={["All Contacts", "Recently Viewed"]}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody

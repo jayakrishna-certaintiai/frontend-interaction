@@ -198,6 +198,7 @@ function Timesheets() {
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime}
+          items={["All Timesheets", "Recently Viewed"]}
         />
         <ModalForm
           open={modalOpen}

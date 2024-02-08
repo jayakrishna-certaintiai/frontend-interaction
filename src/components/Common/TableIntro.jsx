@@ -18,6 +18,7 @@ import {
   ListItemText,
   InputAdornment,
 } from "@mui/material";
+import TableHeaderDropdown from "./TableHeaderDropdown";
 
 const styleConstants = {
   pinStyle: {
@@ -86,7 +87,8 @@ function TableIntro({
   currentPage,
   itemsPerPage,
   onSearch,
-  latestUpdateTime
+  latestUpdateTime,
+  items
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -131,32 +133,13 @@ function TableIntro({
             <GiPin style={styleConstants.pinStyle} />
           </Typography>
 
-          <Popover
+          <TableHeaderDropdown
             open={Boolean(anchorEl)}
-            anchorEl={anchorEl}
             onClose={handleClose}
-            anchorOrigin={{
-              vertical: "bottom",
-              horizontal: "center",
-            }}
-            transformOrigin={{
-              vertical: "top",
-              horizontal: "center",
-            }}
-          >
-            <Box>
-              <List sx={{cursor:"pointer"}}>
-                <ListItem onClick={() => handleMenuItemClick(heading)}>
-                  <ListItemText primary={heading} />
-                </ListItem>
-                <ListItem
-                  onClick={() => handleMenuItemClick("Recently Viewed")}
-                >
-                  <ListItemText primary="Recently Viewed" />
-                </ListItem>
-              </List>
-            </Box>
-          </Popover>
+            anchorEl={anchorEl}
+            items={items}
+            handleMenuItemClick={handleMenuItemClick}
+          />
         </Box>
         {!(page==="reconciliation") && <Box sx={{ flex: 1 }}></Box>}
         <Box

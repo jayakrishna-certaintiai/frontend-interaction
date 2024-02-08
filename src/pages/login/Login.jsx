@@ -1,10 +1,12 @@
 import React from "react";
 import "./login.css";
 import SignIn from "../../components/Common/SignIn";
+import CertaintiLogo from "../../assets/Certainti.png";
+import NameLogo from "../../assets/name-logo.png";
 
 const Login = () => {
   return (
-    <div className="login" >
+    <div className="login">
       <div
         style={{
           width: "60%",
@@ -25,7 +27,33 @@ const Login = () => {
               alignItems: "center",
             }}
           >
-           <img src="https://res.cloudinary.com/db84fd6qo/image/upload/v1704948376/certainti_gqvq2g.png" alt="logo" width={"250px"} height={"60px"} />
+            <img
+              src={CertaintiLogo}
+              alt="logo"
+              width={"300px"}
+              height={"100px"}
+            />
+          </div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              alignItems: "center",
+              marginRight: "20px",
+              marginBottom: "10px",
+            }}
+          >
+            <p
+              style={{
+                marginRight: "7px",
+                color: "#9F9F9F",
+                fontSize: "13px",
+                marginTop: "0.5rem",
+              }}
+            >
+              powered by
+            </p>
+            <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} />
           </div>
         </div>
         <div
@@ -38,7 +66,7 @@ const Login = () => {
             padding: "20px",
           }}
         >
-         <SignIn/> 
+          <SignIn />
         </div>
       </div>
     </div>

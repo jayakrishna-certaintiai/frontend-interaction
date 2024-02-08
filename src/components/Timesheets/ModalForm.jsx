@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Modal,
   Button,
@@ -10,6 +10,9 @@ import {
   Paper,
 } from "@mui/material";
 import { GoUpload } from "react-icons/go";
+import DateRangeFilter from "./DateRangeFilter";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 
 const styles = {
   flexBoxItem: {
@@ -28,6 +31,7 @@ const styles = {
     border: "1px solid #E4E4E4",
     pl: 1,
     width: "200px",
+    cursor: "pointer",
   },
   iconStyle: { fontSize: "17px", color: "#00A398" },
   paperStyle: {
@@ -88,6 +92,17 @@ const styles = {
     px: 2,
     mb: 2,
   },
+  datepickerBoxStyle: {
+    borderRadius: "20px",
+    height: "40px",
+    pl: 1,
+    cursor: "pointer",
+    textAlign: "right",
+    width: "300px",
+    border: "1px solid #c7c7c7",
+    "&:hover": { border: "1px solid black" },
+  },
+  dropIcon: { mt: 1, color: "#757575" },
 };
 
 const ModalForm = ({
@@ -104,7 +119,19 @@ const ModalForm = ({
   const [company, setCompany] = useState("");
   const [month, setMonth] = useState("");
   const [year, setYear] = useState("");
-  //   const [project, setProject] = useState("");
+  const [isPickerOpen, setPickerOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(null);
+
+  const handleOpenPicker = () => {
+    if (type !== "reupload") {
+      setPickerOpen(!isPickerOpen);
+    }
+  };
+
+  const handleDateChange = (startDate, endDate) => {
+    setSelectedDate(`${startDate} - ${endDate}`);
+    setPickerOpen(false); // Close picker after selection
+  };
 
   const onFormSubmit = (e) => {
     e.preventDefault();
@@ -180,6 +207,12 @@ const ModalForm = ({
     setMonthYear(selectedValue);
   };
 
+  useEffect(() => {
+    if (!open) {
+      setPickerOpen(false);
+    }
+  }, [open]);
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -213,24 +246,30 @@ const ModalForm = ({
 
           <Box>
             <InputLabel sx={styles.label}>Month/Year</InputLabel>
-            <Select
-              value={type === "reupload" ? data?.month : monthYear}
-              onChange={handleMonthYearChange}
-              sx={{ ...styles.inputBase, width: "300px", border: "none" }}
-              disabled={type === "reupload"}
-            >
-              {type === "upload" &&
-                monthYearOptions.map((option, index) => (
-                  <MenuItem key={index} value={option}>
-                    {option}
-                  </MenuItem>
-                ))}
-              {type === "reupload" && (
+            {type === "upload" && (
+              <>
+                <Box sx={styles.datepickerBoxStyle} onClick={handleOpenPicker}>
+                  {!isPickerOpen && <ArrowDropDownIcon sx={styles.dropIcon} />}
+                  {isPickerOpen && <ArrowDropUpIcon sx={styles.dropIcon} />}
+                </Box>
+                {isPickerOpen && (
+                  <DateRangeFilter onChange={handleDateChange} />
+                )}
+              </>
+            )}
+
+            {type === "reupload" && (
+              <Select
+                value={data?.month}
+                onChange={handleMonthYearChange}
+                sx={{ ...styles.inputBase, width: "300px", border: "none" }}
+                disabled
+              >
                 <MenuItem value={data?.month}>
                   {data?.month?.substring(0, 3) + " " + data?.year}
                 </MenuItem>
-              )}
-            </Select>
+              </Select>
+            )}
           </Box>
         </Box>
         <Typography sx={{ px: 2, mb: -2, fontWeight: 600 }}>
