@@ -20,7 +20,7 @@ function SidePanelHeader() {
 
   return (
     <>
-      <Toolbar>
+      <Toolbar variant="dense">
         {["Alerts", "Activity", "Notes", "History"].map((buttonName) => (
           <Button
             key={buttonName}
