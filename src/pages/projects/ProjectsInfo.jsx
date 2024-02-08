@@ -39,9 +39,12 @@ function ProjectsInfo() {
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   const [details, setDetails] = useState(null);
-  const [financials, setFinancials] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [totalBudget, setTotalBudget] = useState(null);
+  const [totalExpense, setTotalExpense] = useState(null);
+  const [rndExpense, setRndExpense] = useState(null);
+  const [date, setDate] = useState(null);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -83,7 +86,11 @@ function ProjectsInfo() {
             `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-project-financials`
           );
           // console.log(response4.data.data)
-          setFinancials(response4.data.data);
+          setTotalBudget(response4.data.data?.map((item) => Number(item?.TotalExpense)))
+          setTotalExpense(response4.data.data?.map((item) => Number(item?.TotalExpense)))
+          setRndExpense(response4.data.data?.map((item) => Number(item?.projectRnDExpense)))
+          setDate(response4.data.data?.map((item) => item?.projectDate))
+
         } else {
           console.error("projectId not available in data object");
         }
@@ -178,7 +185,15 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
-              {selectedTab === "Financial" && <Financial data={financials} />}
+              {selectedTab === "Financial" && (
+                <Financial
+                  data={details?.overview}
+                  totalBudget={totalBudget}
+                  totalExpense={totalExpense}
+                  rndExpense={rndExpense}
+                  date={date}
+                />
+              )}
               {selectedTab === "Details" && <Details data={details} />}
               {selectedTab === "Team" && <Team data={teamData} />}
               {selectedTab === "Timesheets" && (
