@@ -4,7 +4,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import CancelIcon from "@mui/icons-material/Cancel";
-import FormatDatetime from "../../utils/helper/FormatDatetime.jsx"
+import FormatDatetime from "../../utils/helper/FormatDatetime.jsx";
 import { NotificationContext } from "../../context/NotificationContext.jsx";
 
 const boxStyle = {
@@ -12,7 +12,8 @@ const boxStyle = {
   backgroundColor: "rgba(253, 87, 7, 0.1)",
   color: "#404040",
   fontSize: "13px",
-  p: 1,
+  px: 2,
+  py: 0.5,
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
@@ -33,12 +34,19 @@ const cancelIconStyle = {
 };
 const openIconStyle = {
   color: "#FD5707",
+  cursor: "pointer",
+  ml: 1,
 };
-const textStyle = { display: "flex", alignItems: "center" };
+const textStyle = {
+  display: "flex",
+  alignItems: "center",
+  fontSize: "0.82rem",
+  fontWeight: "500",
+};
 const smallBoxStyle = {
   backgroundColor: "#FD5707",
   width: "0.5%",
-  height: "42px",
+  height: "36px",
 };
 const mainBox = { display: "flex", alignItems: "center" };
 
@@ -63,7 +71,7 @@ function FloatingNotifications({ tasks }) {
           {FormatDatetime(tasks?.[currentIndex]?.timestamp)}
           {"       "}
           {tasks?.[currentIndex]?.task}
-          <OpenInNewIcon sx={openIconStyle} />
+          <OpenInNewIcon fontSize="small" sx={openIconStyle} />
         </Typography>
         <span style={spanStyle}>
           <ChevronLeftIcon

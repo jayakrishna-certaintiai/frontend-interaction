@@ -140,11 +140,11 @@ function ReconciliationDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
         <Paper
-          elevation={3}
           sx={{
+            boxShadow: "0px 3px 6px #0000001F",
             display: "flex",
             width: "23%",
             borderRadius: "20px",
@@ -175,8 +175,8 @@ function ReconciliationDetails() {
         </Paper>
         <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
-            elevation={3}
             sx={{
+              boxShadow: "0px 3px 6px #0000001F",
               borderRadius: "20px",
               mb: 3,
             }}
@@ -186,8 +186,8 @@ function ReconciliationDetails() {
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper
-              elevation={3}
               sx={{
+                boxShadow: "0px 3px 6px #0000001F",
                 borderRadius: "20px",
                 flex: 1,
                 p: 1.5,
@@ -249,8 +249,8 @@ function ReconciliationDetails() {
               <TaskList columns={columnsTable2} data={tableData} />
             </Paper>
             <Paper
-              elevation={3}
               sx={{
+                boxShadow: "0px 3px 6px #0000001F",
                 borderRadius: "20px",
                 flex: 1,
                 height: "35vw",

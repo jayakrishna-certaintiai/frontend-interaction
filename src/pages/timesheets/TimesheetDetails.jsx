@@ -83,7 +83,7 @@ function TimesheetDetails() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
-  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -156,11 +156,11 @@ function TimesheetDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
         <Paper
-          elevation={3}
           sx={{
+            boxShadow: "0px 3px 6px #0000001F",
             display: "flex",
             // flex: 1,
             width: "23%",
@@ -201,8 +201,8 @@ function TimesheetDetails() {
           }}
         >
           <Paper
-            elevation={3}
             sx={{
+              boxShadow: "0px 3px 6px #0000001F",
               borderRadius: "20px",
               mb: 3,
             }}
@@ -210,7 +210,13 @@ function TimesheetDetails() {
             <TimesheetInfoboxHeader head={data?.timesheetId} data={data} />
             <TimesheetInfoboxTable info={data} />
           </Paper>
-          <Paper elevation={3} sx={{ borderRadius: "20px 20px 3px 3px", mb: 3 }}>
+          <Paper
+            sx={{
+              boxShadow: "0px 3px 6px #0000001F",
+              borderRadius: "20px 20px 3px 3px",
+              mb: 3,
+            }}
+          >
             <PanelHeader
               data={timesheetData?.data?.cumulativeHrsClassification}
               onSearchInput={handleSearchInput}

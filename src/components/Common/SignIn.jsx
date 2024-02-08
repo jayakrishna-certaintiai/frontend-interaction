@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import React, { useState, useEffect } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import {
   FormControl,
@@ -8,132 +8,126 @@ import {
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as yup from "yup";
-import { BaseURL } from '../../constants/Baseurl';
-import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthProvider';
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthProvider";
 
 const validationSchema = yup.object({
-    Email: yup.string("Enter your email").required("Email is required"),
-    Password: yup
-      .string("Enter your password")
-      .matches(
-        /^.*(?=.{8,})((?=.*[!@#$%^&*()\-_=+{};:,<.>]){1})(?=.*\d)((?=.*[a-z]){1})((?=.*[A-Z]){1}).*$/,
-        "Password must contain at least 8 characters, one uppercase, one number and one special case character"
-      )
-      .required("Password is required"),
-  });
+  Email: yup.string("Enter your email").required("Email is required"),
+  Password: yup
+    .string("Enter your password")
+    .matches(
+      /^.*(?=.{8,})((?=.*[!@#$%^&*()\-_=+{};:,<.>]){1})(?=.*\d)((?=.*[a-z]){1})((?=.*[A-Z]){1}).*$/,
+      "Password must contain at least 8 characters, one uppercase, one number and one special case character"
+    )
+    .required("Password is required"),
+});
 
-  const styles = {
-    container: {
-      display: "flex",
-      flexDirection: "column",
-    },
-    title: {
-      fontSize: "25px",
-      fontWeight: 500,
-      color: "#404040",
-    },
-    error: {
-      color: "red",
-    },
-    formBtn: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      marginTop: "20px",
-    },
-    forgotPassword: {
-      textDecoration: "underline",
-      fontSize: "13px",
-      fontWeight: 500,
-      color: "#00A398",
-      cursor: "pointer",
-    },
-    signInButton: {
-      color: "white",
-      backgroundColor: "#00A398",
-      borderRadius: "20px",
-      height: "30px",
-      width: "70px",
-      border: "none",
-      cursor: "pointer",
-    },
-  };
+const styles = {
+  container: {
+    display: "flex",
+    flexDirection: "column",
+  },
+  title: {
+    fontSize: "25px",
+    fontWeight: 500,
+    color: "#404040",
+  },
+  error: {
+    color: "red",
+  },
+  formBtn: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: "20px",
+  },
+  forgotPassword: {
+    textDecoration: "underline",
+    fontSize: "13px",
+    fontWeight: 500,
+    color: "#00A398",
+    cursor: "pointer",
+  },
+  signInButton: {
+    color: "white",
+    backgroundColor: "#00A398",
+    borderRadius: "20px",
+    height: "30px",
+    width: "70px",
+    border: "none",
+    cursor: "pointer",
+  },
+};
 
 function SignIn() {
-    const [showPassword, setShowPassword] = useState(false);
-    const [password, setPassword] = useState("");
-    const [loginError, setLoginError] = useState(null);
-    const { login } = useAuth();
-    const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState(null);
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-    const formik = useFormik({
-        initialValues: {
-          Email: "",
-          Password: "",
-        },
-    
-        validationSchema: validationSchema,
-        onSubmit: (values) => {
-          handleFormSubmit(values);
-        },
+  const formik = useFormik({
+    initialValues: {
+      Email: "",
+      Password: "",
+    },
+
+    validationSchema: validationSchema,
+    onSubmit: (values) => {
+      handleFormSubmit(values);
+    },
+  });
+
+  const handleFormSubmit = async (values) => {
+    try {
+      const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
+        email: values.Email,
+        password: values.Password,
       });
 
-      const handleFormSubmit = async (values) => {
-        try {
-          const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
-            email: values.Email,
-            password: values.Password,
-          });
-      
-          const { rolesInfo, userInfo, tokens } = response.data.data;
-          login({ rolesInfo, userInfo, tokens });
-          navigate('/');
-      
-        } catch (error) {
-          console.error("Login error", error.response?.data || "Something went wrong");
-          setLoginError("Invalid username or password"); 
-        }
-      };
-    
+      const { rolesInfo, userInfo, tokens } = response.data.data;
+      login({ rolesInfo, userInfo, tokens });
+      navigate("/");
+    } catch (error) {
+      console.error(
+        "Login error",
+        error.response?.data || "Something went wrong"
+      );
+      setLoginError("Invalid username or password");
+    }
+  };
 
-      const handleClickShowPassword = () => {
-        setShowPassword(!showPassword);
-      };
-    
-      const handleMouseDownPassword = (event) => {
-        event.preventDefault();
-      };
+  const handleClickShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
 
-      useEffect(() => {
-        setPassword(formik.values.Password);
-      }, [formik.values.Password]);
-    
-      const handlePasswordChange = (e) => {
-        setPassword(e.target.value);
-        formik.setFieldValue("Password", e.target.value);
-      };
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
+
+  useEffect(() => {
+    setPassword(formik.values.Password);
+  }, [formik.values.Password]);
+
+  const handlePasswordChange = (e) => {
+    setPassword(e.target.value);
+    formik.setFieldValue("Password", e.target.value);
+  };
 
   return (
-    <div
-      style={styles.container}
-    >
-      <div
-        style={styles.title}
-      >
-        Sign In
-      </div>
+    <div style={styles.container}>
+      <div style={styles.title}>Sign In</div>
       <form onSubmit={formik.handleSubmit}>
         <div className="form-group">
-        
-          <div className="label" >Username</div>
+          <div className="label">Email Address</div>
           <FormControl fullWidth>
             <InputBase
               fullWidth
               type="text"
               className="input-border"
-              placeholder="enter username"
+              placeholder="enter email address"
               name="Email"
               value={formik.values.Email}
               onChange={formik.handleChange}
@@ -170,7 +164,7 @@ function SignIn() {
                   </IconButton>
                 </InputAdornment>
               }
-              key={showPassword ? 'visible' : 'hidden'}
+              key={showPassword ? "visible" : "hidden"}
             />
             {formik.touched.Password && Boolean(formik.errors.Password) ? (
               <p style={styles.error}>
@@ -179,7 +173,7 @@ function SignIn() {
             ) : null}
           </FormControl>
         </div>
-        
+
         <div className="form-btn" style={styles.formBtn}>
           <p style={styles.forgotPassword}>Forgot Password</p>
           <button style={styles.signInButton}>Sign In</button>
@@ -187,7 +181,7 @@ function SignIn() {
         {loginError && <p style={styles.error}>{loginError}</p>}
       </form>
     </div>
-  )
+  );
 }
 
-export default SignIn
+export default SignIn;

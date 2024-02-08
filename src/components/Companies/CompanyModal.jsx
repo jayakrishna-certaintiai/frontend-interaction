@@ -12,6 +12,7 @@ import {
 
 const styles = {
   paperStyle: {
+    boxShadow: "0px 3px 6px #0000001F",
     display: "flex",
     flexDirection: "column",
     gap: 2,
@@ -186,12 +187,12 @@ const CompanyModal = ({ open, handleClose }) => {
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
           </Box>
-          <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent:"left" }}>
+          <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
             <Box>
               <InputLabel sx={styles.label}>Country</InputLabel>
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
-            <Box sx={{ml:0.5}}>
+            <Box sx={{ ml: 0.5 }}>
               <InputLabel sx={styles.label}>Zip Code</InputLabel>
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
@@ -202,8 +203,11 @@ const CompanyModal = ({ open, handleClose }) => {
           <Typography sx={{ fontWeight: 600, px: 2 }}>
             Shipping Address
           </Typography>
-          <Typography sx={{display:"flex", alignItems:"center", ml:1}}>
-            <Checkbox sx={{color:"#00A398", "&.Mui-checked": { color: "#00A398" },}}/> Same as Billing Address
+          <Typography sx={{ display: "flex", alignItems: "center", ml: 1 }}>
+            <Checkbox
+              sx={{ color: "#00A398", "&.Mui-checked": { color: "#00A398" } }}
+            />{" "}
+            Same as Billing Address
           </Typography>
           <Box sx={styles.flexBoxItem}>
             <Box>
@@ -219,12 +223,12 @@ const CompanyModal = ({ open, handleClose }) => {
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
           </Box>
-          <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent:"left" }}>
+          <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
             <Box>
               <InputLabel sx={styles.label}>Country</InputLabel>
               <InputBase type="text" sx={styles.inputBase} />
             </Box>
-            <Box sx={{ml:0.5}}>
+            <Box sx={{ ml: 0.5 }}>
               <InputLabel sx={styles.label}>Zip Code</InputLabel>
               <InputBase type="text" sx={styles.inputBase} />
             </Box>

@@ -24,41 +24,42 @@ function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />}></Route>
-      <Route
-        path="/"
-        element={
-          <ProtectedRoute>
-            <Home />
-          </ProtectedRoute>
-        }
-      ></Route>
-      <Route
-        path="/portfolios"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/workflows"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/reports"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
       <Route path="/" element={<Wrapper />}>
         <Route
-          path="/clients"
+          index
+          element={
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          }
+        ></Route>
+        <Route
+          path="portfolios"
+          element={
+            <ProtectedRoute>
+              <ComingSoon />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="workflows"
+          element={
+            <ProtectedRoute>
+              <ComingSoon />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="reports"
+          element={
+            <ProtectedRoute>
+              <ComingSoon />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="clients"
           element={
             <ProtectedRoute>
               <Companies />
@@ -66,7 +67,7 @@ function App() {
           }
         />
         <Route
-          path="/clients/info"
+          path="clients/info"
           element={
             <ProtectedRoute>
               <CompanyInfo />
@@ -74,7 +75,7 @@ function App() {
           }
         />
         <Route
-          path="/projects"
+          path="projects"
           element={
             <ProtectedRoute>
               <Projects />
@@ -82,7 +83,7 @@ function App() {
           }
         />
         <Route
-          path="/projects/info"
+          path="projects/info"
           element={
             <ProtectedRoute>
               <ProjectsInfo />
@@ -90,7 +91,7 @@ function App() {
           }
         />
         <Route
-          path="/timesheets"
+          path="timesheets"
           element={
             <ProtectedRoute>
               <Timesheets />
@@ -98,7 +99,7 @@ function App() {
           }
         />
         <Route
-          path="/timesheets/details"
+          path="timesheets/details"
           element={
             <ProtectedRoute>
               <TimesheetDetails />
@@ -106,7 +107,7 @@ function App() {
           }
         />
         <Route
-          path="/contacts"
+          path="contacts"
           element={
             <ProtectedRoute>
               <Contacts />
@@ -114,7 +115,7 @@ function App() {
           }
         />
         <Route
-          path="/contacts/info"
+          path="contacts/info"
           element={
             <ProtectedRoute>
               <ContactDetails />
@@ -122,7 +123,7 @@ function App() {
           }
         />
         <Route
-          path="/workbench"
+          path="workbench"
           element={
             <ProtectedRoute>
               <Reconciliations />
@@ -130,7 +131,7 @@ function App() {
           }
         />
         <Route
-          path="/workbench/details"
+          path="workbench/details"
           element={
             <ProtectedRoute>
               <ReconciliationDetails />
@@ -138,7 +139,7 @@ function App() {
           }
         />
         <Route
-          path="/activity"
+          path="activity"
           element={
             <ProtectedRoute>
               <Activity />
@@ -146,39 +147,39 @@ function App() {
           }
         />
         <Route
-          path="/activity/info"
+          path="activity/info"
           element={
             <ProtectedRoute>
               <ActivityInfo />
             </ProtectedRoute>
           }
-        />
+        />      
+      <Route
+        path="news"
+        element={
+          <ProtectedRoute>
+            <ComingSoon />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="documents"
+        element={
+          <ProtectedRoute>
+            <ComingSoon />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="users"
+        element={
+          <ProtectedRoute>
+            <ComingSoon />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<PageNotFound />} />
       </Route>
-      <Route
-        path="/news"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/documents"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/users"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route path="/*" element={<PageNotFound />} />
     </Routes>
   );
 }

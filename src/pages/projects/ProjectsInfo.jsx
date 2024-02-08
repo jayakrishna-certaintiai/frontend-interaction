@@ -123,10 +123,9 @@ function ProjectsInfo() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
         <Paper
-          elevation={3}
           sx={{
             display: "flex",
             // flex: 1,
@@ -136,6 +135,7 @@ function ProjectsInfo() {
             height: "100vh",
             mb: 3,
             overflowY: "hidden",
+            boxShadow: "0px 3px 6px #0000001F",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -159,10 +159,10 @@ function ProjectsInfo() {
         </Paper>
         <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
-            elevation={3}
             sx={{
               borderRadius: "20px",
               mb: 3,
+              boxShadow: "0px 3px 6px #0000001F",
             }}
           >
             <InfoboxHeader head={data?.projectName} page={"projects"} />
@@ -172,7 +172,13 @@ function ProjectsInfo() {
             />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
-            <Paper elevation={3} sx={{ borderRadius: "20px", width: "66%" }}>
+            <Paper
+              sx={{
+                borderRadius: "20px",
+                width: "66%",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
+            >
               <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
@@ -201,8 +207,12 @@ function ProjectsInfo() {
               {selectedTab === "Documents" && <Documents />} */}
             </Paper>
             <Paper
-              elevation={3}
-              sx={{ borderRadius: "20px", width: "34%", height: "70vh" }}
+              sx={{
+                borderRadius: "20px",
+                width: "34%",
+                height: "70vh",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
             >
               <SidePanelHeader />
             </Paper>

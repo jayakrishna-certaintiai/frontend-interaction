@@ -1,17 +1,8 @@
-import React, {useContext} from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import FloatingNotifications from "../../components/Common/FloatingNotifications";
-import { NotificationContext } from "../../context/NotificationContext";
+import React from "react";
 
 function ComingSoon() {
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
-
   return (
     <>
-      <Header />
-      <Navbar />
-      {isNotificationVisible && <FloatingNotifications tasks={notifData?.tasks}/>}
       <div
         style={{
           display: "flex",
@@ -19,9 +10,12 @@ function ComingSoon() {
           alignItems: "center",
           height: "70vh",
           backgroundColor: "white",
+          marginTop: "20px",
         }}
       >
-        <p style={{color:"orange", fontSize:"73px", fontWeight:600}}>CoM!Ng $o0n</p>
+        <p style={{ color: "orange", fontSize: "73px", fontWeight: 600 }}>
+          CoM!Ng $o0n
+        </p>
       </div>
     </>
   );

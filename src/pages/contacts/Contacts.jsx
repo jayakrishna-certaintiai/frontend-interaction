@@ -59,25 +59,25 @@ function Contacts() {
     currentData.push(placeholderRow);
   }
 
+  const fetchData = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/contacts/001/1/get-contacts`
+      );
+      // console.log(response.data.data);
+      setData(response.data.data);
+
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/company/001/get-company-list`
+      );
+
+      setClientsData(response1.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/get-contacts`
-        );
-        // console.log(response.data.data);
-        setData(response.data.data);
-
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/company/001/get-company-list`
-        );
-
-        setClientsData(response1.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
     fetchData();
   }, []);
 
@@ -91,19 +91,14 @@ function Contacts() {
 
   const addContact = async (contactInfo) => {
     const optimisticUpdateId = Date.now(); // Unique ID for the optimistic update
-    const newContact = { ...contactInfo, id: optimisticUpdateId };
-    // setDummy(contactInfo)
-    const employeeTitle = contactInfo?.title;
-    // Optimistically add the new contact to the UI
-    setData((prevData) => [...prevData, newContact]);
 
     const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
     try {
       const response = await axios.post(apiUrl, contactInfo);
+      fetchData();
       console.log(response.data);
     } catch (error) {
       console.error(error);
-
       setData((prevData) =>
         prevData?.filter((contact) => contact?.id !== optimisticUpdateId)
       );
@@ -140,12 +135,13 @@ function Contacts() {
       <Paper
         sx={{
           display: "flex",
-          width: "95%",
+          width: "98%",
           mx: "auto",
-          mt: 3,
+          mt: 2,
           flexDirection: "column",
           borderRadius: "20px",
           mb: 3,
+          boxShadow: "0px 3px 6px #0000001F",
         }}
       >
         <TableIntro

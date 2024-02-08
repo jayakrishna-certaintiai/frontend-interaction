@@ -49,7 +49,7 @@ const styleConstants = {
     fontSize: "28px",
     padding: "5px",
     marginRight: "16px",
-    cursor:"pointer",
+    cursor: "pointer",
   },
   titleStyle: {
     display: "flex",
@@ -58,7 +58,6 @@ const styleConstants = {
     color: "#404040",
     ml: 2,
     fontWeight: 600,
-    mt: 1,
     cursor: "pointer",
   },
   subTitleStyle: {
@@ -88,7 +87,7 @@ function TableIntro({
   itemsPerPage,
   onSearch,
   latestUpdateTime,
-  items
+  items,
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -98,11 +97,11 @@ function TableIntro({
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
 
   const handleFilterClick = () => {
-    setFilterPanelOpen(!filterPanelOpen); 
+    setFilterPanelOpen(!filterPanelOpen);
   };
 
   const handleFilterClose = () => {
-    setFilterPanelOpen(false); 
+    setFilterPanelOpen(false);
   };
 
   const handleClick = (event) => {
@@ -125,7 +124,7 @@ function TableIntro({
 
   return (
     <>
-      <Box sx={{ display: "flex" }}>
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
         <Box sx={{ flex: 1, display: "flex" }}>
           <Typography sx={styleConstants.titleStyle} onClick={handleClick}>
             {selectedItem}{" "}
@@ -141,7 +140,7 @@ function TableIntro({
             handleMenuItemClick={handleMenuItemClick}
           />
         </Box>
-        {!(page==="reconciliation") && <Box sx={{ flex: 1 }}></Box>}
+        {!(page === "reconciliation") && <Box sx={{ flex: 1 }}></Box>}
         <Box
           sx={{
             flex: 2,
@@ -150,21 +149,23 @@ function TableIntro({
             justifyContent: "flex-end",
           }}
         >
-          {!(page==="reconciliation") && <Button
-            variant="contained"
-            sx={styleConstants.newCompanyButtonStyle}
-            onClick={onUploadClick}
-          >
-            {(page === "company" ||
-              page === "project" ||
-              page === "contact") && (
-              <AddIcon style={styleConstants.iconStyle} />
-            )}{" "}
-            {page === "timesheet" && (
-              <GoUpload style={styleConstants.iconStyle} />
-            )}{" "}
-            {btnName}
-          </Button>}
+          {!(page === "reconciliation") && (
+            <Button
+              variant="contained"
+              sx={styleConstants.newCompanyButtonStyle}
+              onClick={onUploadClick}
+            >
+              {(page === "company" ||
+                page === "project" ||
+                page === "contact") && (
+                <AddIcon style={styleConstants.iconStyle} />
+              )}{" "}
+              {page === "timesheet" && (
+                <GoUpload style={styleConstants.iconStyle} />
+              )}{" "}
+              {btnName}
+            </Button>
+          )}
           <InputBase
             type="text"
             placeholder="Search..."
@@ -185,11 +186,20 @@ function TableIntro({
           />
           <GoDownload style={styleConstants.filterDownloadStyle} />
         </Box>
-        {filterPanelOpen && <FilterPanel handleClose={handleFilterClose} open={filterPanelOpen} page={page}/>}
+        {filterPanelOpen && (
+          <FilterPanel
+            handleClose={handleFilterClose}
+            open={filterPanelOpen}
+            page={page}
+          />
+        )}
       </Box>
-      <Typography sx={styleConstants.subTitleStyle}>
-        {startItem} - {endItem} of {totalItems} items &bull; Updated {latestUpdateTime}
-      </Typography>
+      {page != "activity" && (
+        <Typography sx={styleConstants.subTitleStyle}>
+          {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}
+          {latestUpdateTime}
+        </Typography>
+      )}
     </>
   );
 }

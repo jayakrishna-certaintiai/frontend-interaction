@@ -1,23 +1,25 @@
-import React, {useContext} from 'react'
-import Header from './Header'
-import Navbar from './Navbar'
-import { Outlet } from 'react-router'
-import FloatingNotifications from './FloatingNotifications'
-import { NotificationContext } from '../../context/NotificationContext'
+import React, { useContext } from "react";
+import Header from "./Header";
+import Navbar from "./Navbar";
+import { Outlet } from "react-router-dom";
+import FloatingNotifications from "./FloatingNotifications";
+import { NotificationContext } from "../../context/NotificationContext";
 
 function Wrapper() {
   const { notifData, isNotificationVisible } = useContext(NotificationContext);
 
   return (
     <>
-      <Header/>
-      <Navbar/>
+      <Header />
+      <Navbar />
       {isNotificationVisible && (
         <FloatingNotifications tasks={notifData?.tasks} />
       )}
-      <Outlet/>  
+      <div>
+        <Outlet />
+      </div>
     </>
-  )
+  );
 }
 
-export default Wrapper
+export default Wrapper;

@@ -50,7 +50,7 @@ function CompanyInfo() {
   const [date, setDate] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -177,7 +177,7 @@ function CompanyInfo() {
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.primaryContact?.toLowerCase()?.includes(search?.toLowerCase()) 
+          task?.primaryContact?.toLowerCase()?.includes(search?.toLowerCase())
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
@@ -192,10 +192,9 @@ function CompanyInfo() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
         <Paper
-          elevation={3}
           sx={{
             display: "flex",
             flex: 1,
@@ -204,6 +203,7 @@ function CompanyInfo() {
             height: "100vh",
             mb: 3,
             overflowY: "hidden",
+            boxShadow: "0px 3px 6px #0000001F",
           }}
         >
           <SearchboxHeader
@@ -223,9 +223,9 @@ function CompanyInfo() {
         </Paper>
         <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
           <Paper
-            elevation={3}
             sx={{
               borderRadius: "20px",
+              boxShadow: "0px 3px 6px #0000001F",
               mb: 3,
             }}
           >
@@ -233,7 +233,13 @@ function CompanyInfo() {
             <CompanyInfoboxTable info={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
-            <Paper elevation={3} sx={{ borderRadius: "20px", flex: 2 }}>
+            <Paper
+              sx={{
+                borderRadius: "20px",
+                flex: 2,
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
+            >
               <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
@@ -267,8 +273,12 @@ function CompanyInfo() {
               {selectedTab === "Configuration" && <Configuration />} */}
             </Paper>
             <Paper
-              elevation={3}
-              sx={{ borderRadius: "20px", flex: 1, height: "70vh" }}
+              sx={{
+                borderRadius: "20px",
+                flex: 1,
+                height: "70vh",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
             >
               <SidePanelHeader />
               <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}></Box>

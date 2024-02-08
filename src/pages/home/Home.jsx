@@ -1,23 +1,22 @@
-import React, { useContext, useState, useEffect } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import { Paper, Typography, Box } from "@mui/material";
+import { Box, Paper, Typography } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
 import BarChart from "../../components/Common/BarChart";
-import DonutChart from "../../components/Homepage/DonutChart";
 import ActivitySection from "../../components/Homepage/ActivitySection";
 import Alerts from "../../components/Homepage/Alerts";
+import DonutChart from "../../components/Homepage/DonutChart";
 // import News from "../../components/Homepage/News";
-import Notification from "../../components/Homepage/Notification";
-import { NotificationContext } from "../../context/NotificationContext";
-import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import Notification from "../../components/Homepage/Notification";
+import { BaseURL } from "../../constants/Baseurl";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const paperContainerStyle = {
-  width: "95%",
+  width: "98%",
   mx: "auto",
-  mt: 3,
+  mt: 2,
   p: 2,
   borderRadius: "20px",
+  boxShadow: "0px 3px 6px #0000001F",
 };
 
 const flexBoxStyle = {
@@ -29,7 +28,8 @@ const flexBoxStyle = {
 const greetingTextStyle = {
   color: "#FD5707",
   display: "inline-flex",
-  fontSize: "25px",
+  fontSize: "22px",
+  fontWeight: "500",
 };
 
 const subTextStyle = {
@@ -39,16 +39,18 @@ const subTextStyle = {
 };
 
 const chartPaperStyle = {
+  p:1,
   flex: 1,
   borderRadius: "20px",
   height: "300px",
+  boxShadow: "0px 3px 6px #0000001F",
 };
 
 const layoutBoxStyle = {
-  width: "95%",
+  width: "98%",
   mx: "auto",
   display: "flex",
-  mt: 3,
+  mt: 2,
   gap: "20px",
 };
 
@@ -57,6 +59,7 @@ const newsPaperStyle = {
   overflow: "hidden",
   borderRadius: "20px",
   flex: 1,
+  boxShadow: "0px 3px 6px #0000001F",
 };
 
 function Home() {
@@ -136,18 +139,9 @@ function Home() {
   }, []);
   return (
     <div>
-      <Header />
-      <Navbar />
       <Paper sx={paperContainerStyle}>
         <Box sx={flexBoxStyle}>
-          <Typography sx={greetingTextStyle}>
-            {/* Good Morning Prabhu! */}
-            {notifData?.message}
-          </Typography>
-          <Typography sx={subTextStyle}>
-            {/* Kickstart your day with these essentials awaiting your attention: */}
-            {/* {data?.message} */}
-          </Typography>
+          <Typography sx={greetingTextStyle}>{notifData?.message}</Typography>
         </Box>
         <Notification tasks={notifData?.tasks} />
       </Paper>
@@ -173,15 +167,15 @@ function Home() {
         </Paper>
       </Box>
       <Box sx={layoutBoxStyle}>
-        <Paper elevation={3} sx={newsPaperStyle}>
+        <Paper sx={newsPaperStyle}>
           <ActivitySection data={data} />
         </Paper>
-        <Paper elevation={3} sx={newsPaperStyle}>
+        <Paper sx={newsPaperStyle}>
           <Alerts data={notifData?.tasks} />
         </Paper>
       </Box>
       {/* <Box sx={{ ...layoutBoxStyle, mb: 5 }}>
-        <Paper elevation={3} sx={newsPaperStyle}>
+        <Paper sx={newsPaperStyle}>
           <News />
         </Paper>
       </Box> */}
