@@ -18,7 +18,7 @@ const styles = {
   },
 };
 
-function Financial({ data }) {
+function Financial({ data, totalExpense, totalBudget, rndExpense, date }) {
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
@@ -37,7 +37,7 @@ function Financial({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.[0]?.TotalExpense || ""}`}
+              value={`$ ${data?.[0]?.TotalBudget || ""}`}
               disabled
               // startAdornment={
               //   <InputAdornment position="start">$</InputAdornment>
@@ -49,7 +49,7 @@ function Financial({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.[0]?.projectRnDExpense || ""}`}
+              value={`$ ${data?.[0]?.TotalExpense || ""}`}
               disabled
             />
           </Box>
@@ -58,13 +58,18 @@ function Financial({ data }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.[0]?.TotalExpense || ""}`}
+              value={`$ ${data?.[0]?.RnDExpenseCumulative || ""}`}
               disabled
             />
           </Box>
         </Box>
         <Box sx={{ px: 1 }}>
-          <LineChart />
+          <LineChart
+            totalBudget={totalBudget}
+            totalExpense={totalExpense}
+            rndExpense={rndExpense}
+            date={date}
+          />
         </Box>
       </Box>
     </>
