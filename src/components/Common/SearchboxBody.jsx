@@ -33,7 +33,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   );
 
   const handleSelect = (index) => {
-    const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
+    const idKey = page === "workbench" ? "reconcileId" : page==="activity" ? "interactionID" : `${page}Id`;
     const selectedId = data[index][idKey];
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.set(page + "Id", selectedId);
@@ -43,7 +43,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
 
   const initialIndex = useMemo(() => {
     if (!data || data?.length === 0) return -1;
-    const idKey = page === "workbench" ? "reconcileId" : `${page}Id`;
+    const idKey = page === "workbench" ? "reconcileId" : page==="activity" ? "interactionID" : `${page}Id`;
     if (specificId) {
       return data.findIndex((item) => item[idKey] === specificId);
     }

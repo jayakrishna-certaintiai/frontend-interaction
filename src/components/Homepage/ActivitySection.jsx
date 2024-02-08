@@ -83,7 +83,7 @@ function ActivitySection({ data }) {
                 >
                   {getDateWithTime(activity?.modifiedTime)}
                   <NavigationWithId
-                    route={`/activity/info?interactionID=${encodeURIComponent(
+                    route={`/activity/info?activityId=${encodeURIComponent(
                       activity?.interactionID
                     )}`}
                   >

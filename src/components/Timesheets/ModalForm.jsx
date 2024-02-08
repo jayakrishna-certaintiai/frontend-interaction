@@ -98,12 +98,14 @@ const styles = {
     height: "40px",
     pl: 1,
     cursor: "pointer",
-    textAlign: "right",
     width: "300px",
     border: "1px solid #c7c7c7",
     "&:hover": { border: "1px solid black" },
+    display:"flex",
+    alignItems:"center",
+    justifyContent:"space-between",
   },
-  dropIcon: { mt: 1, color: "#757575" },
+  dropIcon: { color: "#757575" },
 };
 
 const ModalForm = ({
@@ -130,9 +132,12 @@ const ModalForm = ({
   };
 
   const handleDateChange = (startDate, endDate) => {
-    setSelectedDate(`${startDate} - ${endDate}`);
-    setPickerOpen(false); // Close picker after selection
-  };
+  const format = (date) => date.toLocaleDateString();
+  console.log(`${format(startDate)} - ${format(endDate)}`)
+  setSelectedDate(`${format(startDate)} - ${format(endDate)}`);
+  setPickerOpen(false); 
+};
+
 
   const onFormSubmit = (e) => {
     e.preventDefault();
@@ -250,6 +255,7 @@ const ModalForm = ({
             {type === "upload" && (
               <>
                 <Box sx={styles.datepickerBoxStyle} onClick={handleOpenPicker}>
+                  <p style={{fontSize:"0.94rem"}}>{selectedDate}</p>
                   {!isPickerOpen && <ArrowDropDownIcon sx={styles.dropIcon} />}
                   {isPickerOpen && <ArrowDropUpIcon sx={styles.dropIcon} />}
                 </Box>

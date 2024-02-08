@@ -86,15 +86,16 @@ function Header() {
   return (
     <>
       <div style={containerStyle}>
-        <div style={{ ...divStyle, flex: 1, display:"flex", justifyContent:"flex-start", marginLeft:"20px" }}>
+        <div style={{ ...divStyle, flex: 1.5, display:"flex", justifyContent:"flex-start", marginLeft:"20px", alignItems:"baseline" }}>
           <img
             src={CertaintiLogo}
             alt="header"
             width="180px"
             height="55px"
           />
+          <p style={{color:"#9F9F9F", fontSize:"13px", fontWeight:500}}>powered by CERTAINTI.AI</p>
         </div>
-        <div style={{ ...divStyle, flex: 3 }}>
+        <div style={{ ...divStyle, flex: 2.5 }}>
           <InputBase
             type="text"
             placeholder="Search..."
