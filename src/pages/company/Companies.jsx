@@ -15,10 +15,10 @@ const chartPaperStyle = {
 };
 
 const layoutBoxStyle = {
-  width: "95%",
+  width: "98%",
   mx: "auto",
   display: "flex",
-  mt: 3,
+  mt: 2,
   gap: "20px",
 };
 
@@ -108,7 +108,7 @@ function Companies() {
         </Paper>
       </Box>
       <Paper
-        sx={{ width: "95%", mx: "auto", mt: 3, borderRadius: "25px", mb: 3 }}
+        sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
       >
         <CompanyTableStack data={data} latestUpdateTime={latestUpdateTime}/>
       </Paper>

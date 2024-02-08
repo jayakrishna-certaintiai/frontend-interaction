@@ -1,21 +1,19 @@
-import React, { useContext, useState, useEffect } from "react";
-import Header from "../../components/Common/Header";
-import Navbar from "../../components/Common/Navbar";
-import { Paper, Typography, Box } from "@mui/material";
+import { Box, Paper, Typography } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
 import BarChart from "../../components/Common/BarChart";
-import DonutChart from "../../components/Homepage/DonutChart";
 import ActivitySection from "../../components/Homepage/ActivitySection";
 import Alerts from "../../components/Homepage/Alerts";
+import DonutChart from "../../components/Homepage/DonutChart";
 // import News from "../../components/Homepage/News";
-import Notification from "../../components/Homepage/Notification";
-import { NotificationContext } from "../../context/NotificationContext";
-import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import Notification from "../../components/Homepage/Notification";
+import { BaseURL } from "../../constants/Baseurl";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const paperContainerStyle = {
-  width: "95%",
+  width: "98%",
   mx: "auto",
-  mt: 3,
+  mt: 2,
   p: 2,
   borderRadius: "20px",
 };
@@ -45,10 +43,10 @@ const chartPaperStyle = {
 };
 
 const layoutBoxStyle = {
-  width: "95%",
+  width: "98%",
   mx: "auto",
   display: "flex",
-  mt: 3,
+  mt: 2,
   gap: "20px",
 };
 
@@ -136,8 +134,6 @@ function Home() {
   }, []);
   return (
     <div>
-      <Header />
-      <Navbar />
       <Paper sx={paperContainerStyle}>
         <Box sx={flexBoxStyle}>
           <Typography sx={greetingTextStyle}>

@@ -111,9 +111,9 @@ function Reconciliations() {
       <Paper
         sx={{
           display: "flex",
-          width: "95%",
+          width: "98%",
           mx: "auto",
-          mt: 3,
+          mt: 2,
           flexDirection: "column",
           borderRadius: "20px",
           mb: 3,

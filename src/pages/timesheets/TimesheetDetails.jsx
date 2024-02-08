@@ -156,7 +156,7 @@ function TimesheetDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "95%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
         <Paper
           elevation={3}

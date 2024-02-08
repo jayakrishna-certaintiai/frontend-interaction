@@ -72,7 +72,6 @@ function ActivityTabTableBody({ data, tab }) {
                 textAlign: "left",
               }}
             >
-              {console.log(row?.interactionID)}
               <NavigationWithId
                 route={`/activity/info?interactionID=${encodeURIComponent(
                   row?.interactionID
