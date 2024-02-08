@@ -12,6 +12,7 @@ const chartPaperStyle = {
   flex: 1,
   borderRadius: "20px",
   height: "300px",
+  boxShadow: "0px 3px 6px #0000001F",
 };
 
 const layoutBoxStyle = {
@@ -29,7 +30,7 @@ function Projects() {
   const [rndPercentages, setRndPercentages] = useState(null);
   const [ttc, setTtc] = useState(null);
   const [uncertainHours, setUncertainHours] = useState(null);
-  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -91,9 +92,16 @@ function Projects() {
         </Paper>
       </Box>
       <Paper
-        sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
+        sx={{
+          width: "98%",
+          mx: "auto",
+          mt: 2,
+          borderRadius: "25px",
+          mb: 3,
+          boxShadow: "0px 3px 6px #0000001F",
+        }}
       >
-        <ProjectsTableStack data={data} latestUpdateTime={latestUpdateTime}/>
+        <ProjectsTableStack data={data} latestUpdateTime={latestUpdateTime} />
       </Paper>
     </>
   );

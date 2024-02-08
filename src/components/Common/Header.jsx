@@ -63,6 +63,7 @@ const paperStyle = {
   margin: "auto",
   p: 1,
   justifyContent: "space-between",
+  boxShadow: "0px 3px 6px #0000001F",
 };
 const iconStyle2 = {
   mb: -0.5,

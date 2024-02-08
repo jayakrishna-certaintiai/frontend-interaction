@@ -12,6 +12,7 @@ const chartPaperStyle = {
   flex: 1,
   borderRadius: "20px",
   height: "300px",
+  boxShadow: "0px 3px 6px #0000001F",
 };
 
 const layoutBoxStyle = {

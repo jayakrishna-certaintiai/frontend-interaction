@@ -16,6 +16,7 @@ const paperContainerStyle = {
   mt: 2,
   p: 2,
   borderRadius: "20px",
+  boxShadow: "0px 3px 6px #0000001F",
 };
 
 const flexBoxStyle = {
@@ -27,7 +28,8 @@ const flexBoxStyle = {
 const greetingTextStyle = {
   color: "#FD5707",
   display: "inline-flex",
-  fontSize: "25px",
+  fontSize: "22px",
+  fontWeight: "500",
 };
 
 const subTextStyle = {
@@ -40,6 +42,7 @@ const chartPaperStyle = {
   flex: 1,
   borderRadius: "20px",
   height: "300px",
+  boxShadow: "0px 3px 6px #0000001F",
 };
 
 const layoutBoxStyle = {
@@ -55,6 +58,7 @@ const newsPaperStyle = {
   overflow: "hidden",
   borderRadius: "20px",
   flex: 1,
+  boxShadow: "0px 3px 6px #0000001F",
 };
 
 function Home() {
@@ -136,14 +140,7 @@ function Home() {
     <div>
       <Paper sx={paperContainerStyle}>
         <Box sx={flexBoxStyle}>
-          <Typography sx={greetingTextStyle}>
-            {/* Good Morning Prabhu! */}
-            {notifData?.message}
-          </Typography>
-          <Typography sx={subTextStyle}>
-            {/* Kickstart your day with these essentials awaiting your attention: */}
-            {/* {data?.message} */}
-          </Typography>
+          <Typography sx={greetingTextStyle}>{notifData?.message}</Typography>
         </Box>
         <Notification tasks={notifData?.tasks} />
       </Paper>
@@ -169,15 +166,15 @@ function Home() {
         </Paper>
       </Box>
       <Box sx={layoutBoxStyle}>
-        <Paper elevation={3} sx={newsPaperStyle}>
+        <Paper sx={newsPaperStyle}>
           <ActivitySection data={data} />
         </Paper>
-        <Paper elevation={3} sx={newsPaperStyle}>
+        <Paper sx={newsPaperStyle}>
           <Alerts data={notifData?.tasks} />
         </Paper>
       </Box>
       {/* <Box sx={{ ...layoutBoxStyle, mb: 5 }}>
-        <Paper elevation={3} sx={newsPaperStyle}>
+        <Paper sx={newsPaperStyle}>
           <News />
         </Paper>
       </Box> */}

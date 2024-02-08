@@ -118,7 +118,6 @@ function ContactDetails() {
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
         <Paper
-          elevation={3}
           sx={{
             display: "flex",
             width: "23%",
@@ -127,6 +126,7 @@ function ContactDetails() {
             height: "100vh",
             mb: 3,
             overflowY: "hidden",
+            boxShadow: "0px 3px 6px #0000001F",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -152,10 +152,10 @@ function ContactDetails() {
         </Paper>
         <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
-            elevation={3}
             sx={{
               borderRadius: "20px",
               mb: 3,
+              boxShadow: "0px 3px 6px #0000001F",
             }}
           >
             <InfoboxHeader
@@ -165,7 +165,13 @@ function ContactDetails() {
             <ContactInfoboxTable data={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
-            <Paper elevation={3} sx={{ borderRadius: "20px", width: "66%" }}>
+            <Paper
+              sx={{
+                borderRadius: "20px",
+                width: "66%",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
+            >
               <MainPanelHeader
                 arr={arr}
                 first={arr[0]}
@@ -182,8 +188,12 @@ function ContactDetails() {
               {selectedTab === "Salary" && <Salary data={contactSalary} />}
             </Paper>
             <Paper
-              elevation={3}
-              sx={{ borderRadius: "20px", width: "34%", height: "70vh" }}
+              sx={{
+                borderRadius: "20px",
+                width: "34%",
+                height: "70vh",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
             >
               <SidePanelHeader />
             </Paper>

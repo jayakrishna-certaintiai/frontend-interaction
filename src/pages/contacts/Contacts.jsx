@@ -146,6 +146,7 @@ function Contacts() {
           flexDirection: "column",
           borderRadius: "20px",
           mb: 3,
+          boxShadow: "0px 3px 6px #0000001F",
         }}
       >
         <TableIntro

@@ -60,7 +60,7 @@ function Reconciliations() {
   const currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
-  ); 
+  );
 
   const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
@@ -98,7 +98,7 @@ function Reconciliations() {
           `${task?.timesheetMonth} ${task?.timesheetYear}`
             ?.toLowerCase()
             ?.includes(search?.toLowerCase()) ||
-        task?.reconcileRevision?.toString()?.includes(search)
+          task?.reconcileRevision?.toString()?.includes(search)
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
@@ -117,6 +117,7 @@ function Reconciliations() {
           flexDirection: "column",
           borderRadius: "20px",
           mb: 3,
+          boxShadow: "0px 3px 6px #0000001F",
         }}
       >
         <TableIntro

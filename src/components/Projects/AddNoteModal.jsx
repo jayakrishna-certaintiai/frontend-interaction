@@ -9,6 +9,7 @@ import {
 
 const styles = {
   paperStyle: {
+    boxShadow: "0px 3px 6px #0000001F",
     display: "flex",
     flexDirection: "column",
     gap: 2,

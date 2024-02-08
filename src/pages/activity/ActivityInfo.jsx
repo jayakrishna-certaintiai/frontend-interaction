@@ -126,7 +126,6 @@ function ActivityInfo() {
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
         <Paper
-          elevation={3}
           sx={{
             display: "flex",
             width: "23%",
@@ -135,6 +134,7 @@ function ActivityInfo() {
             height: "100vh",
             mb: 3,
             overflowY: "hidden",
+            boxShadow: "0px 3px 6px #0000001F",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -159,9 +159,9 @@ function ActivityInfo() {
         </Paper>
         <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
-            elevation={3}
             sx={{
               borderRadius: "20px",
+              boxShadow: "0px 3px 6px #0000001F",
               mb: 3,
             }}
           >
@@ -173,7 +173,13 @@ function ActivityInfo() {
             <ActivityInfoboxTable data={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
-            <Paper elevation={3} sx={{ borderRadius: "20px", width: "100%" }}>
+            <Paper
+              sx={{
+                borderRadius: "20px",
+                width: "100%",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
+            >
               <MainPanelHeader
                 arr={arr}
                 first={arr[0]}

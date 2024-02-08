@@ -5,7 +5,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const boxStyle = {
-  mt: 2,
+  
   whiteSpace: "pre",
   backgroundColor: "rgba(253, 87, 7, 0.1)",
   color: "#404040",
@@ -22,8 +22,8 @@ const iconStyle = {
   borderRadius: "50%",
   color: "white",
 };
-const smallBoxStyle={backgroundColor:"#FD5707", width:"0.5%", height:"40px", mt:2};
-const mainBox={display:"flex", alignItems:"center"}
+const smallBoxStyle={backgroundColor:"#FD5707", width:"0.5%", height:"40px",};
+const mainBox={display:"flex", alignItems:"center", mt: 1.6}
 
 function Notification({ tasks }) {
   const [currentIndex, setCurrentIndex] = useState(0);

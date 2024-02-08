@@ -4,6 +4,7 @@ import WarningIcon from "@mui/icons-material/Warning";
 
 const styles = {
   paperStyle: {
+    boxShadow: "0px 3px 6px #0000001F",
     display: "flex",
     flexDirection: "column",
     gap: 2,
@@ -12,6 +13,7 @@ const styles = {
     margin: "auto",
     maxWidth: "90%",
     width: 400,
+    boxShadow: "0px 3px 6px #0000001F",
   },
   titleStyle: {
     borderBottom: "1px solid #E4E4E4",

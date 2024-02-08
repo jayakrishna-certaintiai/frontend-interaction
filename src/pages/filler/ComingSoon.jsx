@@ -10,6 +10,7 @@ function ComingSoon() {
           alignItems: "center",
           height: "70vh",
           backgroundColor: "white",
+          marginTop: "20px",
         }}
       >
         <p style={{ color: "orange", fontSize: "73px", fontWeight: 600 }}>

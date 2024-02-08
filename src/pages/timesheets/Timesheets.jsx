@@ -49,7 +49,7 @@ function Timesheets() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [clientsData, setClientsData] = useState(null);
-  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -186,6 +186,7 @@ function Timesheets() {
           flexDirection: "column",
           borderRadius: "20px",
           mb: 3,
+          boxShadow: "0px 3px 6px #0000001F",
         }}
       >
         <TableIntro

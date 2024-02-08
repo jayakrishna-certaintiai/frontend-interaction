@@ -15,7 +15,7 @@ function Wrapper() {
       {isNotificationVisible && (
         <FloatingNotifications tasks={notifData?.tasks} />
       )}
-      <div style={{ width: "98%" }}>
+      <div>
         <Outlet />
       </div>
     </>
