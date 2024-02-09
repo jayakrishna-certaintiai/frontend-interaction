@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Paper, Box } from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
@@ -18,6 +18,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import { updateTimeDiff, updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { AuthContext } from "../../context/AuthProvider";
 
 const arr = [
   "Highlights",
@@ -51,6 +52,7 @@ function CompanyInfo() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const { authState } = useContext(AuthContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -66,7 +68,7 @@ function CompanyInfo() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/company/001/get-company-list`
+          `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
         );
         // console.log(response.data.data);
         setCompanyData(response.data.data);
@@ -74,22 +76,22 @@ function CompanyInfo() {
         // console.log("companyId: " , companyId);
         if (companyId) {
           const response1 = await axios.get(
-            `${BaseURL}/api/v1/company/001/${companyId}/get-company-details`
+            `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-company-details`
           );
           setCompanyDetails(response1.data.data);
 
           const response2 = await axios.get(
-            `${BaseURL}/api/v1/company/001/${companyId}/get-contacts-by-company`
+            `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-contacts-by-company`
           );
           setCompanyContacts(response2.data.data);
 
           const response3 = await axios.get(
-            `${BaseURL}/api/v1/company/001/${companyId}/get-projects-by-company`
+            `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-projects-by-company`
           );
           setCompanyProjects(response3.data.data);
 
           const response4 = await axios.get(
-            `${BaseURL}/api/v1/company/001/${companyId}/get-highlights`
+            `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-highlights`
           );
           console.log(response4.data.data);
           setCompanyHighlights(response4.data.data);
@@ -202,7 +204,7 @@ function CompanyInfo() {
         <Paper
           sx={{
             display: "flex",
-            flex: 1,
+            width:"23%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
@@ -226,7 +228,7 @@ function CompanyInfo() {
             />
           </Box>
         </Paper>
-        <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width:"77%", display: "flex", flexDirection: "column" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -241,7 +243,7 @@ function CompanyInfo() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                flex: 2,
+                width:"66%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -280,7 +282,7 @@ function CompanyInfo() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                flex: 1,
+                width:"34%",
                 height: "70vh",
                 boxShadow: "0px 3px 6px #0000001F",
               }}

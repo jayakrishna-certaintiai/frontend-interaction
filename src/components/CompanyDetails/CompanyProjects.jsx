@@ -74,9 +74,8 @@ function CompanyProjects({ data }) {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "47vw",
-            maxHeight: "52vh",
-            overflow: "auto",
+            overflowX: "auto",
+            maxHeight:"50vh"
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -84,7 +83,7 @@ function CompanyProjects({ data }) {
             // },
           }}
         >
-          <Table sx={{ minWidth: 650 }} stickyHeader aria-label="simple table">
+          <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <CompanyProjectsTableBody filledRows={data} />
           </Table>
