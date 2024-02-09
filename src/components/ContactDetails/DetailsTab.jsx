@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   // Button,
   InputBase,
@@ -97,20 +97,38 @@ function DetailsTab({ data, latestUpdateTime }) {
   const [editMode, setEditMode] = useState(false);
 
   const [editedValues, setEditedValues] = useState({
-    firstName: data?.firstName || "",
-    lastName: data?.lastName || "",
-    email: data?.email || "",
-    companyName: data?.companyName || "",
-    employeeTitle: data?.employeeTitle || "",
-    language: data?.language || "",
-    phone: data?.phone || "",
-    address: data?.address || "",
-    city: data?.city || "",
-    state: data?.state || "",
-    country: data?.country || "",
-    zipcode: data?.zipcode || "",
-    description: data?.overview || "",
+    firstName: "",
+    lastName: "",
+    email: "",
+    companyName: "",
+    employeeTitle: "",
+    language: "",
+    phone: "",
+    address: "",
+    city: "",
+    state: "",
+    country: "",
+    zipcode: "",
+    description: "",
   });
+
+  useEffect(() => {
+    setEditedValues({
+      firstName: data?.firstName,
+      lastName: data?.lastName,
+      email: data?.email,
+      companyName: data?.companyName,
+      employeeTitle: data?.employeeTitle,
+      language: data?.language,
+      phone: data?.phone,
+      address: data?.address,
+      city: data?.city,
+      state: data?.state,
+      country: data?.country,
+      zipcode: data?.zipcode,
+      description: data?.overview,
+    });
+  }, [data]);
 
   const handleChange = (field, value) => {
     setEditedValues((prevValues) => ({
@@ -143,7 +161,11 @@ function DetailsTab({ data, latestUpdateTime }) {
 
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails edit={editMode} handleEditClick={handleEditClick} latestUpdateTime={latestUpdateTime}/>
+      <UpdationDetails
+        edit={editMode}
+        handleEditClick={handleEditClick}
+        latestUpdateTime={latestUpdateTime}
+      />
       <Box sx={styles.flexBox}>
         <GeneralDetails
           data={editedValues}
