@@ -8,6 +8,7 @@ import DonutChart from "../../components/Homepage/DonutChart";
 import axios from "axios";
 import Notification from "../../components/Homepage/Notification";
 import { BaseURL } from "../../constants/Baseurl";
+import { AuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
 
 const paperContainerStyle = {
@@ -32,14 +33,8 @@ const greetingTextStyle = {
   fontWeight: "500",
 };
 
-const subTextStyle = {
-  color: "#404040",
-  display: "inline-flex",
-  fontSize: "18px",
-};
-
 const chartPaperStyle = {
-  p:1,
+  p: 1,
   flex: 1,
   borderRadius: "20px",
   height: "300px",
@@ -64,6 +59,7 @@ const newsPaperStyle = {
 
 function Home() {
   const { notifData } = useContext(NotificationContext);
+  const { authState, setAuthState } = useContext(AuthContext);
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
   const [projects, setProjects] = useState(null);
@@ -72,50 +68,29 @@ function Home() {
 
   useEffect(() => {
     const fetchData = async () => {
-      // Check if data is cached
-      const cachedData = localStorage.getItem("homeData");
-      if (cachedData) {
-        const parsedData = JSON.parse(cachedData);
-        setCompanies(parsedData.companies);
-        setProjects(parsedData.projects);
-        setRndExpenses(parsedData.rndExpenses);
-        setUncertainHrs(parsedData.uncertainHrs);
-      } else {
-        try {
-          const response1 = await axios.get(
-            `${BaseURL}/api/v1/home/275f37fec11411eebf180242ac110002/get-kpis`
-          );
-          const companiesData = response1.data.data?.rndPercent?.map(
-            (item) => item?.companyName
-          );
-          const rndExpensesData = response1.data.data?.rndPercent?.map((item) =>
-            Number(item?.percentageRnD)
-          );
-          const projectsData = response1.data.data?.hoursPercent?.map(
-            (item) => item?.projectName
-          );
-          const uncertainHrsData = response1.data.data?.hoursPercent?.map(
-            (item) => Number(item?.percentageRnDHours)
-          );
+      try {
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/home/${authState?.userInfo?.userId}/get-kpis`
+        );
+        const companiesData = response1.data.data?.rndPercent?.map(
+          (item) => item?.companyName
+        );
+        const rndExpensesData = response1.data.data?.rndPercent?.map((item) =>
+          Number(item?.percentageRnD)
+        );
+        const projectsData = response1.data.data?.hoursPercent?.map(
+          (item) => item?.projectName
+        );
+        const uncertainHrsData = response1.data.data?.hoursPercent?.map(
+          (item) => Number(item?.percentageRnDHours)
+        );
 
-          setCompanies(companiesData);
-          setRndExpenses(rndExpensesData);
-          setProjects(projectsData);
-          setUncertainHrs(uncertainHrsData);
-
-          // Cache the fetched data
-          localStorage.setItem(
-            "homeData",
-            JSON.stringify({
-              companies: companiesData,
-              rndExpenses: rndExpensesData,
-              projects: projectsData,
-              uncertainHrs: uncertainHrsData,
-            })
-          );
-        } catch (error) {
-          console.error(error);
-        }
+        setCompanies(companiesData);
+        setRndExpenses(rndExpensesData);
+        setProjects(projectsData);
+        setUncertainHrs(uncertainHrsData);
+      } catch (error) {
+        console.error(error);
       }
     };
 
@@ -137,6 +112,12 @@ function Home() {
 
     fetchData();
   }, []);
+
+  const customLabel = {
+    rotation: 0,
+    format: "{text}%",
+    overflow: "justify",
+  };
   return (
     <div>
       <Paper sx={paperContainerStyle}>
@@ -152,6 +133,7 @@ function Home() {
             data={rndExpenses}
             categories={companies}
             redirect={false}
+            customLabel={customLabel}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
@@ -160,6 +142,7 @@ function Home() {
             data={uncertainHrs}
             categories={projects}
             redirect={false}
+            customLabel={customLabel}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>

@@ -12,7 +12,7 @@ import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { updateTimeDiff } from "../../utils/helper/UpdateTimeDifference";
 
 const arr = ["Details", "Projects", "R&D Expense", "Salary"];
 
@@ -108,9 +108,9 @@ function ContactDetails() {
   }, [contactData, search]);
 
   useEffect(() => {
-    const timeDifference = updateTimeDifference(contactData, "modifiedTime");
+    const timeDifference = updateTimeDiff(contactDetails?.createdTime);
     setLatestUpdateTime(timeDifference);
-  }, [contactData]);
+  }, [contactDetails]);
 
   return (
     <>
@@ -179,7 +179,7 @@ function ContactDetails() {
                 page={"contact-details"}
               />
               {selectedTab === "Details" && (
-                <DetailsTab data={contactDetails} />
+                <DetailsTab data={contactDetails} latestUpdateTime={latestUpdateTime}/>
               )}
               {selectedTab === "Projects" && (
                 <ProjectsTab data={contactProjects} />

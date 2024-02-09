@@ -47,7 +47,7 @@ const styles = {
   },
 };
 
-function Details({ data }) {
+function Details({ data, latestUpdateTime }) {
   const [editMode, setEditMode] = useState(false);
   const [editedValues, setEditedValues] = useState({
     projectName: data?.overview?.[0]?.projectName || "",
@@ -117,7 +117,7 @@ function Details({ data }) {
   return (
     <>
       <Box sx={styles.mainBox}>
-        <UpdationDetails handleEditClick={handleEditClick} edit={editMode} />
+        <UpdationDetails handleEditClick={handleEditClick} edit={editMode} latestUpdateTime={latestUpdateTime}/>
       </Box>
 
       <BasicDetails

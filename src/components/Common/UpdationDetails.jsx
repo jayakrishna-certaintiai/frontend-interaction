@@ -22,13 +22,13 @@ const styles = {
     },
   };
 
-function UpdationDetails({handleEditClick, edit}) {
+function UpdationDetails({handleEditClick, edit, latestUpdateTime}) {
   return (
     <>
         <Box sx={{ display: "flex", justifyContent: "space-between", p:1 }}>
           <Box>
             <Typography sx={styles.updateInfo}>
-              Updated 3 minutes ago
+              Updated {latestUpdateTime}
             </Typography>
             <Typography sx={styles.updateInfo}>
               Updated by: Prabhu Balakrishnan

@@ -91,7 +91,7 @@ const styles = {
   sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
-function DetailsTab({ data }) {
+function DetailsTab({ data, latestUpdateTime }) {
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [editMode, setEditMode] = useState(false);
@@ -143,7 +143,7 @@ function DetailsTab({ data }) {
 
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails edit={editMode} handleEditClick={handleEditClick} />
+      <UpdationDetails edit={editMode} handleEditClick={handleEditClick} latestUpdateTime={latestUpdateTime}/>
       <Box sx={styles.flexBox}>
         <GeneralDetails
           data={editedValues}

@@ -18,168 +18,50 @@ import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails
 import Wrapper from "./components/Common/Wrapper";
 import Activity from "./pages/activity/Activity";
 import ActivityInfo from "./pages/activity/ActivityInfo";
+import { useContext, useEffect } from "react";
+import { AuthContext } from "./context/AuthProvider";
+import LoginLayout from "./components/Routes/LoginLayout";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
+  const { authState, setAuthState } = useContext(AuthContext);
+  useEffect(() => {
+    const data = JSON.parse(localStorage.getItem("role"));
+    setAuthState({
+      ...authState,
+      isLoggedIn: data?.isLoggedIn,
+      userInfo: data?.userInfo,
+      tokens: data?.tokens,
+      rolesInfo: data?.rolesInfo,
+    });
+  }, []);
   return (
     <Routes>
-      <Route path="/login" element={<Login />}></Route>
-      <Route path="/" element={<Wrapper />}>
-        <Route
-          index
-          element={
-            <ProtectedRoute>
-              <Home />
-            </ProtectedRoute>
-          }
-        ></Route>
-        <Route
-          path="portfolios"
-          element={
-            <ProtectedRoute>
-              <ComingSoon />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="workflows"
-          element={
-            <ProtectedRoute>
-              <ComingSoon />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="reports"
-          element={
-            <ProtectedRoute>
-              <ComingSoon />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="clients"
-          element={
-            <ProtectedRoute>
-              <Companies />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="clients/info"
-          element={
-            <ProtectedRoute>
-              <CompanyInfo />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="projects"
-          element={
-            <ProtectedRoute>
-              <Projects />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="projects/info"
-          element={
-            <ProtectedRoute>
-              <ProjectsInfo />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="timesheets"
-          element={
-            <ProtectedRoute>
-              <Timesheets />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="timesheets/details"
-          element={
-            <ProtectedRoute>
-              <TimesheetDetails />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="contacts"
-          element={
-            <ProtectedRoute>
-              <Contacts />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="contacts/info"
-          element={
-            <ProtectedRoute>
-              <ContactDetails />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="workbench"
-          element={
-            <ProtectedRoute>
-              <Reconciliations />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="workbench/details"
-          element={
-            <ProtectedRoute>
-              <ReconciliationDetails />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="activity"
-          element={
-            <ProtectedRoute>
-              <Activity />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="activity/info"
-          element={
-            <ProtectedRoute>
-              <ActivityInfo />
-            </ProtectedRoute>
-          }
-        />      
-      <Route
-        path="news"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="documents"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="users"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
-      <Route path="*" element={<PageNotFound />} />
+      <Route path="/login" element={<LoginLayout />}>
+        <Route index element={<Login />} />
       </Route>
+      <Route path="/" element={<Wrapper />}>
+        <Route index element={<Home />}></Route>
+        <Route path="portfolios" element={<ComingSoon />} />
+        <Route path="workflows" element={<ComingSoon />} />
+        <Route path="reports" element={<ComingSoon />} />
+        <Route path="clients" element={<Companies />} />
+        <Route path="clients/info" element={<CompanyInfo />} />
+        <Route path="projects" element={<Projects />} />
+        <Route path="projects/info" element={<ProjectsInfo />} />
+        <Route path="timesheets" element={<Timesheets />} />
+        <Route path="timesheets/details" element={<TimesheetDetails />} />
+        <Route path="contacts" element={<Contacts />} />
+        <Route path="contacts/info" element={<ContactDetails />} />
+        <Route path="workbench" element={<Reconciliations />} />
+        <Route path="workbench/details" element={<ReconciliationDetails />} />
+        <Route path="activity" element={<Activity />} />
+        <Route path="activity/info" element={<ActivityInfo />} />
+        <Route path="news" element={<ComingSoon />} />
+        <Route path="documents" element={<ComingSoon />} />
+        <Route path="users" element={<ComingSoon />} />
+      </Route>
+        <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 }

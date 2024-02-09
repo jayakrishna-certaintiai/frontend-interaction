@@ -1,15 +1,15 @@
-import React, { useState } from "react";
-import SearchIcon from "@mui/icons-material/Search";
-import { Box, InputBase, InputAdornment, Paper } from "@mui/material";
-import NotificationsIcon from "@mui/icons-material/Notifications";
-import SettingsIcon from "@mui/icons-material/Settings";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import HelpIcon from "@mui/icons-material/Help";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
-import { useAuth } from "../../context/AuthProvider";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import SearchIcon from "@mui/icons-material/Search";
+import SettingsIcon from "@mui/icons-material/Settings";
+import { Box, InputAdornment, InputBase, Paper } from "@mui/material";
+import React, { useContext, useState } from "react";
 import CertaintiLogo from "../../assets/Certainti.png";
+import { AuthContext } from "../../context/AuthProvider";
 
 const containerStyle = {
   display: "flex",
@@ -73,7 +73,7 @@ const iconStyle2 = {
 };
 function Header() {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
-  const { logout } = useAuth();
+  const { logout } = useContext(AuthContext);
   const handleBoxClick = () => {
     setDropdownVisible(!isDropdownVisible);
   };
