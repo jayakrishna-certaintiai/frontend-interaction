@@ -122,13 +122,13 @@ const CompanyModal = ({ open, handleClose }) => {
       email: "",
       phone: "",
       emplyyeesCount: "",
+      status: "",
       annualRevenue: "",
       SLA: "",
       SLASerialNumber: "",
       SLAExpiration: "",
       noOfLocation: "",
     },
-
     validationSchema: validationSchema,
     onSubmit: (values) => {
       console.log(values);
@@ -145,14 +145,16 @@ const CompanyModal = ({ open, handleClose }) => {
             <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
             <Box sx={styles.flexBoxItem}>
               <InputBox
-                label="Client Name *"
+                label="Client Name"
                 name="companyName"
                 formik={addCompanyFormik}
+                required={true}
               />
               <InputBox
-                label="Client ID *"
+                label="Client ID"
                 name="companyId"
                 formik={addCompanyFormik}
+                required={true}
               />
               <InputBox
                 label="Parent Client"
@@ -161,55 +163,56 @@ const CompanyModal = ({ open, handleClose }) => {
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <Box>
-                <InputLabel sx={styles.label}>Industry</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Phone</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Email Address</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
+              <InputBox
+                label="Industry"
+                name="industry"
+                formik={addCompanyFormik}
+              />
+              <InputBox label="Phone" name="phone" formik={addCompanyFormik} />
+              <InputBox
+                label="Email Address"
+                name="email"
+                formik={addCompanyFormik}
+              />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <Box>
-                <InputLabel sx={styles.label}>Annual Revenue</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Employees</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>Status</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
+              <InputBox
+                label="Annual Revenue"
+                name="annualRevenue"
+                formik={addCompanyFormik}
+              />
+              <InputBox
+                label="Employees"
+                name="emplyyeesCount"
+                formik={addCompanyFormik}
+              />
+              <InputBox
+                label="Status"
+                name="status"
+                formik={addCompanyFormik}
+              />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <Box>
-                <InputLabel sx={styles.label}>SLA</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>SLA Serial Number</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>SLA Expiration</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
+              <InputBox label="SLA" name="SLA" formik={addCompanyFormik} />
+              <InputBox
+                label="SLA Serial Number"
+                name="SLASerialNumber"
+                formik={addCompanyFormik}
+              />
+              <InputBox
+                label="SLA Expiration"
+                name="SLAExpiration"
+                formik={addCompanyFormik}
+              />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <Box>
-                <InputLabel sx={styles.label}>Number of Location</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
+              <InputBox
+                label="Number of Location"
+                name="noOfLocation"
+                formik={addCompanyFormik}
+              />
             </Box>
           </Box>
-
           {/* Contact */}
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>
@@ -217,31 +220,31 @@ const CompanyModal = ({ open, handleClose }) => {
             </Typography>
 
             <Box sx={styles.flexBoxItem}>
-              <Box>
-                <InputLabel sx={styles.label}>Address Line</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>City</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>State</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
+              <InputBox
+                label="Address Line"
+                name="billingAddress"
+                formik={addCompanyFormik}
+              />
+              <InputBox
+                label="City"
+                name="billingCity"
+                formik={addCompanyFormik}
+              />
+              <InputBox
+                label="State"
+                name="billingState"
+                formik={addCompanyFormik}
+              />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
-              <Box>
-                <InputLabel sx={styles.label}>Country</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box sx={{ ml: 0.5 }}>
-                <InputLabel sx={styles.label}>Zip Code</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
+              <InputBox
+                label="Country"
+                name="billingCountry"
+                formik={addCompanyFormik}
+              />
+              {/* <InputBox label="Zip Code" name="billingZipCode" formik={addCompanyFormik} /> */}
             </Box>
           </Box>
-
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>
               Shipping Address
@@ -253,28 +256,29 @@ const CompanyModal = ({ open, handleClose }) => {
               Same as Billing Address
             </Typography>
             <Box sx={styles.flexBoxItem}>
-              <Box>
-                <InputLabel sx={styles.label}>Address Line</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>City</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box>
-                <InputLabel sx={styles.label}>State</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
+              <InputBox
+                label="Address Line"
+                name="shippingAddress"
+                formik={addCompanyFormik}
+              />
+              <InputBox
+                label="City"
+                name="shippingCity"
+                formik={addCompanyFormik}
+              />
+              <InputBox
+                label="State"
+                name="shippingState"
+                formik={addCompanyFormik}
+              />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
-              <Box>
-                <InputLabel sx={styles.label}>Country</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
-              <Box sx={{ ml: 0.5 }}>
-                <InputLabel sx={styles.label}>Zip Code</InputLabel>
-                <InputBase type="text" sx={styles.inputBase} />
-              </Box>
+              <InputBox
+                label="Country"
+                name="shippingCountry"
+                formik={addCompanyFormik}
+              />
+              {/* <InputBox label="Zip Code" name="shippingZipCode" formik={addCompanyFormik} /> */}
             </Box>
           </Box>
 

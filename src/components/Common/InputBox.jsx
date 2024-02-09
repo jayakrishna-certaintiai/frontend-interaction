@@ -18,10 +18,21 @@ const styles = {
   boxStyle: { display: "flex", flexDirection: "column" },
 };
 
-function InputBox({ label, disabled = false, display, name = "", formik }) {
+function InputBox({
+  label,
+  disabled = false,
+  display,
+  name = "",
+  formik,
+  required = false,
+}) {
   return (
     <Box sx={{ ...styles.boxStyle, display: display || "auto" }}>
-      <InputLabel sx={styles.label}>{label}</InputLabel>
+      <InputLabel>
+        {" "}
+        <span style={styles.label}>{label}</span>
+        {required && <span style={{ ...styles.label, color: "#FD5707" }}>*</span>}
+      </InputLabel>
       <InputBase
         type="text"
         sx={styles.inputBase}
