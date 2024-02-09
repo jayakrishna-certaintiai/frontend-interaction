@@ -86,8 +86,8 @@ function Timesheet({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "47vw",
             overflowX: "auto",
+            maxHeight: "50vh",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -95,7 +95,7 @@ function Timesheet({data}) {
             // },
           }}
         >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <Table stickyHeader aria-label="simple table">
             <PanelTableHeader tableData={tableData} />
             <MiniTimesheetTableBody filledRows={data} />
           </Table>

@@ -184,7 +184,7 @@ function ActivityInfo() {
                         marginTop: "2rem",
                       }}
                     >
-                      No Integration avilable for this activity.
+                      No Interaction available for this activity.
                     </div>
                   ) : (
                     <>
