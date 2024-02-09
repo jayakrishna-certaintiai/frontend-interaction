@@ -4,12 +4,17 @@ import BarChart from "../../components/Common/BarChart";
 import CompanyTableStack from "../../components/Companies/CompanyTableStack";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
-import { DiffBwDays } from "../../utils/helper/DiffBwDays";
-import { ConvertDateToMonths } from "../../utils/helper/ConvertDateToMonths";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import {
+  DiffBwDays,
+  createObjectFromArray,
+} from "../../utils/helper/DiffBwDays";
+import {
+  getMonthYear,
+  updateTimeDifference,
+} from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
-  p:1,
+  p: 1,
   flex: 1,
   borderRadius: "20px",
   height: "300px",
@@ -30,7 +35,8 @@ function Companies() {
   const [rndExpenses, setRndExpenses] = useState(null);
   const [upcomingClaims, setUpcomingClaims] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
-  const [latestUpdateTime, setLatestUpdateTime] = useState('Just now');
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [labelObj, setLabelObj] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -46,14 +52,26 @@ function Companies() {
       } else {
         try {
           // Fetch data since it's not cached
-          const response = await axios.get(`${BaseURL}/api/v1/company/001/get-company-list`);
+          const response = await axios.get(
+            `${BaseURL}/api/v1/company/001/get-company-list`
+          );
           setData(response.data.data);
 
-          const response1 = await axios.get(`${BaseURL}/api/v1/company/001/1/get-company-kpi`);
-          const companiesData = response1.data.data?.map((item) => item?.companyName);
-          const rndExpensesData = response1.data.data?.map((item) => Number(item?.rndExpensesCumulative));
-          const upcomingClaimsData = response1.data.data?.map((item) => item?.upcomingClaims);
-          const uncertainHrsData = response1.data.data?.map((item) => Number(item?.uncertainRnDHours));
+          const response1 = await axios.get(
+            `${BaseURL}/api/v1/company/001/1/get-company-kpi`
+          );
+          const companiesData = response1.data.data?.map(
+            (item) => item?.companyName
+          );
+          const rndExpensesData = response1.data.data?.map((item) =>
+            Number(item?.rndExpensesCumulative)
+          );
+          const upcomingClaimsData = response1.data.data?.map(
+            (item) => item?.upcomingClaims
+          );
+          const uncertainHrsData = response1.data.data?.map((item) =>
+            Number(item?.uncertainRnDHours)
+          );
 
           setCompanies(companiesData);
           setRndExpenses(rndExpensesData);
@@ -61,13 +79,16 @@ function Companies() {
           setUncertainHrs(uncertainHrsData);
 
           // Cache the fetched data
-          localStorage.setItem("companyData", JSON.stringify({
-            data: response.data.data,
-            companies: companiesData,
-            rndExpenses: rndExpensesData,
-            upcomingClaims: upcomingClaimsData,
-            uncertainHrs: uncertainHrsData
-          }));
+          localStorage.setItem(
+            "companyData",
+            JSON.stringify({
+              data: response.data.data,
+              companies: companiesData,
+              rndExpenses: rndExpensesData,
+              upcomingClaims: upcomingClaimsData,
+              uncertainHrs: uncertainHrsData,
+            })
+          );
         } catch (error) {
           console.error(error);
         }
@@ -82,6 +103,48 @@ function Companies() {
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
+  useEffect(() => {
+    setLabelObj(
+      createObjectFromArray(
+        DiffBwDays(upcomingClaims),
+        upcomingClaims?.map((item) => getMonthYear(item))
+      )
+    );
+  }, [upcomingClaims]);
+
+  const customLabel1 = {
+    rotation: 0,
+    format: "{text}",
+    overflow: "justify",
+  };
+  const customLabel2 = {
+    rotation: 0,
+    formatter: function () {
+      return labelObj?.[this.value];
+    },
+    overflow: "justify",
+  };
+  const customLabel3 = {
+    rotation: 0,
+    format: "{text}H",
+    overflow: "justify",
+  };
+  // {
+  //   rotation: 0,
+  //   format:"{text}",
+  //   formatter: function () {
+  //     if (dataType === "percentage") {
+  //       return this.value + "%";
+  //     } else if (dataType === "datetime") {
+  //       // console.log(this.value);
+  //       return labelObj?.[this.value];
+  //     } else {
+  //       return this.value;
+  //     }
+  //   },
+  //   overflow: "justify",
+  // }
+
   return (
     <div>
       <Box sx={layoutBoxStyle}>
@@ -90,6 +153,7 @@ function Companies() {
             title={"R&D Expense Cumulated (in $)"}
             data={rndExpenses}
             categories={companies}
+            customLabel={customLabel1}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
@@ -97,8 +161,9 @@ function Companies() {
             title={"Upcoming Claims"}
             data={DiffBwDays(upcomingClaims)}
             categories={companies}
-            labels={upcomingClaims?.map((item) => ConvertDateToMonths(item))}
+            labels={upcomingClaims?.map((item) => getMonthYear(item))}
             dataType={"datetime"}
+            customLabel={customLabel2}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
@@ -106,18 +171,17 @@ function Companies() {
             title={"Uncertain R&D Hours"}
             data={uncertainHrs}
             categories={companies}
+            customLabel={customLabel3}
           />
         </Paper>
       </Box>
       <Paper
         sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
       >
-        <CompanyTableStack data={data} latestUpdateTime={latestUpdateTime}/>
+        <CompanyTableStack data={data} latestUpdateTime={latestUpdateTime} />
       </Paper>
     </div>
   );
 }
 
 export default Companies;
-
-

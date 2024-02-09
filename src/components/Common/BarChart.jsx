@@ -16,6 +16,7 @@ function BarChart({
   dataType,
   labels,
   redirect = true,
+  customLabel
 }) {
   const [labelObj, setLabelObj] = useState(null);
   const [ascending, setAscending] = useState(true);
@@ -80,20 +81,7 @@ function BarChart({
         text: null,
         align: "high",
       },
-      labels: {
-        rotation: 0,
-        formatter: function () {
-          if (dataType === "percentage") {
-            return this.value + "%";
-          } else if (dataType === "datetime") {
-            // console.log(this.value);
-            return labelObj?.[this.value];
-          } else {
-            return this.value;
-          }
-        },
-        overflow: "justify",
-      },
+      labels: customLabel,
       opposite: true,
     },
     plotOptions: {

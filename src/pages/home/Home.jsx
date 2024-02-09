@@ -32,12 +32,6 @@ const greetingTextStyle = {
   fontWeight: "500",
 };
 
-const subTextStyle = {
-  color: "#404040",
-  display: "inline-flex",
-  fontSize: "18px",
-};
-
 const chartPaperStyle = {
   p:1,
   flex: 1,
@@ -137,6 +131,12 @@ function Home() {
 
     fetchData();
   }, []);
+
+  const customLabel = {
+    rotation: 0,
+    format:"{text}%",
+    overflow: "justify",
+  }
   return (
     <div>
       <Paper sx={paperContainerStyle}>
@@ -152,6 +152,7 @@ function Home() {
             data={rndExpenses}
             categories={companies}
             redirect={false}
+            customLabel={customLabel}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
@@ -160,6 +161,7 @@ function Home() {
             data={uncertainHrs}
             categories={projects}
             redirect={false}
+            customLabel={customLabel}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
