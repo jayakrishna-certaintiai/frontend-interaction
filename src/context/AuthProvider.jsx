@@ -37,7 +37,7 @@ const AuthProvider = ({ children }) => {
     );
   }
 
-  const login = ({ rolesInfo, userInfo, tokens }) => {
+  const login = () => {
     setTimeout(() => {
       logout();
     }, 3600000);

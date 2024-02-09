@@ -11,12 +11,14 @@ const styles = {
   },
   label: {
     color: "#404040",
-    fontSize: "14px",
+    fontSize: "13px",
+    fontWeight: "400",
+    marginBottom: "4px",
   },
   boxStyle: { display: "flex", flexDirection: "column" },
 };
 
-function EditInputBox({ label, disabled, display, name = "", formik }) {
+function InputBox({ label, disabled = false, display, name = "", formik }) {
   return (
     <Box sx={{ ...styles.boxStyle, display: display || "auto" }}>
       <InputLabel sx={styles.label}>{label}</InputLabel>
@@ -29,13 +31,13 @@ function EditInputBox({ label, disabled, display, name = "", formik }) {
         placeholder={`Enter ${label}`}
         name={name}
       />
-      {formik.touched.name && Boolean(formik.errors.name) ? (
+      {formik.touched[name] && Boolean(formik.errors[name]) ? (
         <p style={{ color: "red" }}>
-          {formik.touched.name && formik.errors.name}
+          {formik.touched[name] && formik.errors[name]}
         </p>
       ) : null}
     </Box>
   );
 }
 
-export default EditInputBox;
+export default InputBox;
