@@ -41,15 +41,7 @@ function Companies() {
   useEffect(() => {
     const fetchData = async () => {
       // Check if data is cached
-      const cachedData = localStorage.getItem("companyData");
-      if (cachedData) {
-        const parsedData = JSON.parse(cachedData);
-        setData(parsedData.data);
-        setCompanies(parsedData.companies);
-        setRndExpenses(parsedData.rndExpenses);
-        setUpcomingClaims(parsedData.upcomingClaims);
-        setUncertainHrs(parsedData.uncertainHrs);
-      } else {
+   
         try {
           // Fetch data since it's not cached
           const response = await axios.get(
@@ -77,22 +69,11 @@ function Companies() {
           setRndExpenses(rndExpensesData);
           setUpcomingClaims(upcomingClaimsData);
           setUncertainHrs(uncertainHrsData);
-
-          // Cache the fetched data
-          localStorage.setItem(
-            "companyData",
-            JSON.stringify({
-              data: response.data.data,
-              companies: companiesData,
-              rndExpenses: rndExpensesData,
-              upcomingClaims: upcomingClaimsData,
-              uncertainHrs: uncertainHrsData,
-            })
-          );
+          
         } catch (error) {
           console.error(error);
         }
-      }
+      
     };
 
     fetchData();

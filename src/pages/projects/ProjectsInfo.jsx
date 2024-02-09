@@ -13,6 +13,7 @@ import Timesheet from "../../components/Projects/Timesheet";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import ComingSoonTab from "../../components/Common/ComingSoonTab";
+import { updateTimeDiff } from "../../utils/helper/UpdateTimeDifference";
 // import RnDHistory from "../../components/Projects/RnDHistory";
 // import Documents from "../../components/Projects/Documents";
 
@@ -45,6 +46,7 @@ function ProjectsInfo() {
   const [totalExpense, setTotalExpense] = useState(null);
   const [rndExpense, setRndExpense] = useState(null);
   const [date, setDate] = useState(null);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -106,6 +108,12 @@ function ProjectsInfo() {
     setSearch(input);
     console.log(search);
   };
+
+  useEffect(() => {
+    const timeDifference = updateTimeDiff(details);
+    setLatestUpdateTime(timeDifference);
+  }, [details]);
+
 
   useEffect(() => {
     if (projectsData) {
@@ -194,7 +202,7 @@ function ProjectsInfo() {
                   date={date}
                 />
               )}
-              {selectedTab === "Details" && <Details data={details} />}
+              {selectedTab === "Details" && <Details data={details} latestUpdateTime={latestUpdateTime}/>}
               {selectedTab === "Team" && <Team data={teamData} />}
               {selectedTab === "Timesheets" && (
                 <Timesheet data={timesheetData} />

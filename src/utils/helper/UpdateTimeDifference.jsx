@@ -16,6 +16,25 @@ export const updateTimeDifference = (data, fieldName) => {
   return "Just now";
 };
 
+export const updateTimeDiff = (dateString) => {
+  if (!dateString) {
+    return "Time not available";
+  }
+
+  let uploadTime;
+  if (moment(dateString, "YYYY-MM-DD", true).isValid()) {
+    uploadTime = moment(dateString, "YYYY-MM-DD");
+  } else {
+    uploadTime = moment(dateString);
+  }
+
+  if (uploadTime.isValid()) {
+    return uploadTime.fromNow();
+  } else {
+    return "Invalid date";
+  }
+};
+
 export const getDateWithTime = (date = new Date()) => {
   return moment(date)?.format("DD/MM/YYYY HH:mm:ss");
 };
