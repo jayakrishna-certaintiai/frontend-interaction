@@ -11,6 +11,8 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import UpdationDetails from "../Common/UpdationDetails";
 import GeneralDetails from "./DetailsTab/GeneralDetails";
 import ContactSection from "./DetailsTab/ContactSection";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
 
 const styles = {
   paperStyle: {
@@ -94,9 +96,45 @@ function DetailsTab({ data }) {
   const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [editMode, setEditMode] = useState(false);
 
+  const [editedValues, setEditedValues] = useState({
+    firstName: data?.firstName || "",
+    lastName: data?.lastName || "",
+    email: data?.email || "",
+    companyName: data?.companyName || "",
+    employeeTitle: data?.employeeTitle || "",
+    language: data?.language || "",
+    phone: data?.phone || "",
+    address: data?.address || "",
+    city: data?.city || "",
+    state: data?.state || "",
+    country: data?.country || "",
+    zipcode: data?.zipcode || "",
+    description: data?.overview || "",
+  });
+
+  const handleChange = (field, value) => {
+    setEditedValues((prevValues) => ({
+      ...prevValues,
+      [field]: value,
+    }));
+  };
+
   const handleEditClick = async () => {
     if (editMode) {
-      setEditMode(false);
+      try {
+        const response = await axios.put(
+          `${BaseURL}/api/v1/contacts/001/1/update-contact/${data?.contactId}`,
+          editedValues
+        );
+        console.log("Data updated successfully:", response.data);
+        // You may want to update the state or perform other actions after successful update
+      } catch (error) {
+        console.error("Error updating data:", error);
+        // Handle error scenarios
+      } finally {
+        // Disable edit mode after making the PUT request
+        setEditMode(false);
+      }
     } else {
       // Toggle the edit mode
       setEditMode(true);
@@ -105,9 +143,13 @@ function DetailsTab({ data }) {
 
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails edit={editMode} handleEditClick={handleEditClick}/>
+      <UpdationDetails edit={editMode} handleEditClick={handleEditClick} />
       <Box sx={styles.flexBox}>
-        <GeneralDetails data={data} />
+        <GeneralDetails
+          data={editedValues}
+          editMode={editMode}
+          handleChange={handleChange}
+        />
       </Box>
 
       {/* Contact */}
@@ -126,7 +168,11 @@ function DetailsTab({ data }) {
         </Typography>
         {detailsVisible && (
           <>
-            <ContactSection data={data} />
+            <ContactSection
+              data={editedValues}
+              editMode={editMode}
+              handleChange={handleChange}
+            />
           </>
         )}
       </Box>
@@ -159,7 +205,8 @@ function DetailsTab({ data }) {
               }}
               name="description"
               value={data?.description || ""}
-              disabled
+              disabled={!editMode}
+              onChange={(e) => handleChange("description", e.target.value)}
             />
           </Box>
         )}
