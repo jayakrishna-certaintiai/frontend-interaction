@@ -31,7 +31,7 @@ const styles = {
   },
 };
 
-function CompanyDetails({ data }) {
+function CompanyDetails({ data, latestUpdateTime }) {
   const [editMode, setEditMode] = useState(false);
 
   const handleEditClick = async () => {
@@ -45,7 +45,7 @@ function CompanyDetails({ data }) {
   return (
     <>
       <Box sx={styles.mainBox}>
-        <UpdationDetails edit={editMode} handleEditClick={handleEditClick} />
+        <UpdationDetails edit={editMode} handleEditClick={handleEditClick} latestUpdateTime={latestUpdateTime}/>
       </Box>
 
       <Grid container spacing={2} sx={{ px: 2 }}>

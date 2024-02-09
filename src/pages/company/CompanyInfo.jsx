@@ -17,7 +17,7 @@ import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import ComingSoonTab from "../../components/Common/ComingSoonTab";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { updateTimeDiff, updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const arr = [
   "Highlights",
@@ -189,6 +189,11 @@ function CompanyInfo() {
     setLatestUpdateTime(timeDifference);
   }, [companyData]);
 
+  useEffect(() => {
+    const timeDifference = updateTimeDiff(companyDetails?.createdTime);
+    setLatestUpdateTime(timeDifference);
+  }, [companyDetails]);
+
   return (
     <>
       <Box
@@ -251,11 +256,11 @@ function CompanyInfo() {
                   totalBudget={sortedData?.sortedTotalBudgets}
                   totalExpense={sortedData?.sortedTotalExpenses}
                   rndExpense={sortedData?.sortedRndExpenses}
-                  date={sortedData?.sortedDates}
+                  date={sortedData?.sortedDates} 
                 />
               )}
               {selectedTab === "Details" && (
-                <CompanyDetails data={companyDetails} />
+                <CompanyDetails data={companyDetails} latestUpdateTime={latestUpdateTime}/>
               )}
               {selectedTab === "Contacts" && (
                 <CompanyContacts data={companyContacts} />

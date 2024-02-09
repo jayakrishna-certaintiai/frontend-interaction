@@ -4,9 +4,8 @@ import BarChart from "../../components/Common/BarChart";
 import ProjectsTableStack from "../../components/Projects/ProjectsTableStack";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
-import { DiffBwDays } from "../../utils/helper/DiffBwDays";
-import { ConvertDateToMonths } from "../../utils/helper/ConvertDateToMonths";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { DiffBwDays, createObjectFromArray } from "../../utils/helper/DiffBwDays";
+import { getMonthYear, updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
   p:1,
@@ -32,6 +31,7 @@ function Projects() {
   const [ttc, setTtc] = useState(null);
   const [uncertainHours, setUncertainHours] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [labelObj, setLabelObj] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -64,6 +64,33 @@ function Projects() {
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
+  useEffect(() => {
+    setLabelObj(
+      createObjectFromArray(
+        DiffBwDays(ttc),
+        ttc?.map((item) => getMonthYear(item))
+      )
+    );
+  }, [ttc]);
+
+  const customLabel1 = {
+    rotation: 0,
+    format:"{text}%",
+    overflow: "justify",
+  }
+  const customLabel2 = {
+    rotation: 0,
+    formatter: function () {
+      return labelObj?.[this.value];
+    },
+    overflow: "justify",
+  };
+  const customLabel3 = {
+    rotation: 0,
+    format:"{text}H",
+    overflow: "justify",
+  }
+
   return (
     <>
       <Box sx={layoutBoxStyle}>
@@ -73,6 +100,7 @@ function Projects() {
             categories={projectIds}
             data={rndPercentages}
             dataType={"percentage"}
+            customLabel={customLabel1}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
@@ -80,8 +108,9 @@ function Projects() {
             title={"Upcoming Project TTC"}
             categories={projectIds}
             data={DiffBwDays(ttc)}
-            labels={ttc?.map((item) => ConvertDateToMonths(item))}
+            labels={ttc?.map((item) => getMonthYear(item))}
             dataType={"datetime"}
+            customLabel={customLabel2}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
@@ -89,6 +118,7 @@ function Projects() {
             title={"Uncertain R&D Hours"}
             categories={projectIds}
             data={uncertainHours}
+            customLabel={customLabel3}
           />
         </Paper>
       </Box>

@@ -1,9 +1,9 @@
 import { CircularProgress, Grid } from "@mui/material";
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useEffect, useState } from "react";
 
 const AuthContext = createContext(null);
 
-export const AuthProvider = ({ children }) => {
+const AuthProvider = ({ children }) => {
   const [authState, setAuthState] = useState({
     isLoggedIn: false,
     userInfo: null,
@@ -38,21 +38,14 @@ export const AuthProvider = ({ children }) => {
   }
 
   const login = ({ rolesInfo, userInfo, tokens }) => {
-    localStorage.setItem("tokens", JSON.stringify(tokens));
-    setAuthState({
-      isLoggedIn: true,
-      userInfo,
-      tokens,
-      rolesInfo,
-    });
-
     setTimeout(() => {
-      logout(); 
+      logout();
     }, 3600000);
   };
 
   const logout = () => {
     localStorage.removeItem("tokens");
+    localStorage.removeItem("role");
     setAuthState({
       isLoggedIn: false,
       userInfo: null,
@@ -62,10 +55,10 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ ...authState, login, logout }}>
+    <AuthContext.Provider value={{ authState, setAuthState, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+export { AuthContext, AuthProvider };

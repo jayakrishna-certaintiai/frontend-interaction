@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import {
   FormControl,
@@ -6,12 +5,13 @@ import {
   InputAdornment,
   InputBase,
 } from "@mui/material";
+import axios from "axios";
 import { useFormik } from "formik";
+import React, { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthProvider";
+import { AuthContext } from "../../context/AuthProvider";
 
 const validationSchema = yup.object({
   Email: yup.string("Enter your email").required("Email is required"),
@@ -65,7 +65,7 @@ function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);
-  const { login } = useAuth();
+  const { login, setAuthState } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const formik = useFormik({
@@ -89,6 +89,19 @@ function SignIn() {
 
       const { rolesInfo, userInfo, tokens } = response.data.data;
       login({ rolesInfo, userInfo, tokens });
+      localStorage.setItem("tokens", JSON.stringify(tokens));
+      localStorage.setItem("role", JSON.stringify({
+        isLoggedIn: true,
+        userInfo,
+        tokens,
+        rolesInfo,
+      }));
+      setAuthState({
+        isLoggedIn: true,
+        userInfo,
+        tokens,
+        rolesInfo,
+      });
       navigate("/");
     } catch (error) {
       console.error(
