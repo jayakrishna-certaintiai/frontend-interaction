@@ -88,14 +88,17 @@ function SignIn() {
       });
 
       const { rolesInfo, userInfo, tokens } = response.data.data;
-      login({ rolesInfo, userInfo, tokens });
+      login();
       localStorage.setItem("tokens", JSON.stringify(tokens));
-      localStorage.setItem("role", JSON.stringify({
-        isLoggedIn: true,
-        userInfo,
-        tokens,
-        rolesInfo,
-      }));
+      localStorage.setItem(
+        "role",
+        JSON.stringify({
+          isLoggedIn: true,
+          userInfo,
+          tokens,
+          rolesInfo,
+        })
+      );
       setAuthState({
         isLoggedIn: true,
         userInfo,

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   // Button,
   InputBase,
@@ -11,6 +11,8 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import UpdationDetails from "../Common/UpdationDetails";
 import GeneralDetails from "./DetailsTab/GeneralDetails";
 import ContactSection from "./DetailsTab/ContactSection";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
 
 const styles = {
   paperStyle: {
@@ -94,9 +96,63 @@ function DetailsTab({ data, latestUpdateTime }) {
   const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [editMode, setEditMode] = useState(false);
 
+  const [editedValues, setEditedValues] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    companyName: "",
+    employeeTitle: "",
+    language: "",
+    phone: "",
+    address: "",
+    city: "",
+    state: "",
+    country: "",
+    zipcode: "",
+    description: "",
+  });
+
+  useEffect(() => {
+    setEditedValues({
+      firstName: data?.firstName,
+      lastName: data?.lastName,
+      email: data?.email,
+      companyName: data?.companyName,
+      employeeTitle: data?.employeeTitle,
+      language: data?.language,
+      phone: data?.phone,
+      address: data?.address,
+      city: data?.city,
+      state: data?.state,
+      country: data?.country,
+      zipcode: data?.zipcode,
+      description: data?.overview,
+    });
+  }, [data]);
+
+  const handleChange = (field, value) => {
+    setEditedValues((prevValues) => ({
+      ...prevValues,
+      [field]: value,
+    }));
+  };
+
   const handleEditClick = async () => {
     if (editMode) {
-      setEditMode(false);
+      try {
+        const response = await axios.put(
+          `${BaseURL}/api/v1/contacts/001/1/update-contact/${data?.contactId}`,
+          editedValues
+        );
+        console.log("Data updated successfully:", response.data);
+        // You may want to update the state or perform other actions after successful update
+      } catch (error) {
+        console.error("Error updating data:", error);
+        // Handle error scenarios
+      } finally {
+        // Disable edit mode after making the PUT request
+        setEditMode(false);
+      }
     } else {
       // Toggle the edit mode
       setEditMode(true);
@@ -105,9 +161,17 @@ function DetailsTab({ data, latestUpdateTime }) {
 
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails edit={editMode} handleEditClick={handleEditClick} latestUpdateTime={latestUpdateTime}/>
+      <UpdationDetails
+        edit={editMode}
+        handleEditClick={handleEditClick}
+        latestUpdateTime={latestUpdateTime}
+      />
       <Box sx={styles.flexBox}>
-        <GeneralDetails data={data} />
+        <GeneralDetails
+          data={editedValues}
+          editMode={editMode}
+          handleChange={handleChange}
+        />
       </Box>
 
       {/* Contact */}
@@ -126,7 +190,11 @@ function DetailsTab({ data, latestUpdateTime }) {
         </Typography>
         {detailsVisible && (
           <>
-            <ContactSection data={data} />
+            <ContactSection
+              data={editedValues}
+              editMode={editMode}
+              handleChange={handleChange}
+            />
           </>
         )}
       </Box>
@@ -159,7 +227,8 @@ function DetailsTab({ data, latestUpdateTime }) {
               }}
               name="description"
               value={data?.description || ""}
-              disabled
+              disabled={!editMode}
+              onChange={(e) => handleChange("description", e.target.value)}
             />
           </Box>
         )}
