@@ -1,12 +1,12 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Navigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthProvider';
+import { AuthContext } from '../../context/AuthProvider';
 
 const ProtectedRoute = ({ children }) => {
-  const { isLoggedIn } = useAuth();
-  console.log('ProtectedRoute - isLoggedIn:', isLoggedIn);
+  const { authState } = useContext(AuthContext);
+  console.log('ProtectedRoute - isLoggedIn:', authState?.isLoggedIn);
 
-  return isLoggedIn ? children : <Navigate to="/login" replace />;
+  return authState?.isLoggedIn ? children : <Navigate to="/login" replace />;
 };
 
 export default ProtectedRoute;
