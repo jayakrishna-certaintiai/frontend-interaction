@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import TableIntro from "../../components/Common/TableIntro";
 import { Table, TableContainer, Paper } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
@@ -8,6 +8,7 @@ import axios from "axios";
 import CustomPagination from "../../components/Common/CustomPagination";
 import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { AuthContext } from "../../context/AuthProvider";
 
 const tableData = {
   columns: [
@@ -50,6 +51,7 @@ function Timesheets() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [clientsData, setClientsData] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const { authState } = useContext(AuthContext);
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -134,7 +136,7 @@ function Timesheets() {
         setData(response.data.data);
 
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/company/001/get-company-list`
+          `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
         );
 
         setClientsData(response1.data.data);

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Box, Paper } from "@mui/material";
 import BarChart from "../../components/Common/BarChart";
 import CompanyTableStack from "../../components/Companies/CompanyTableStack";
@@ -12,6 +12,7 @@ import {
   getMonthYear,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { AuthContext } from "../../context/AuthProvider";
 
 const chartPaperStyle = {
   p: 1,
@@ -37,43 +38,41 @@ function Companies() {
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [labelObj, setLabelObj] = useState(null);
-
+  const { authState } = useContext(AuthContext);
   useEffect(() => {
     const fetchData = async () => {
       // Check if data is cached
-   
-        try {
-          // Fetch data since it's not cached
-          const response = await axios.get(
-            `${BaseURL}/api/v1/company/001/get-company-list`
-          );
-          setData(response.data.data);
 
-          const response1 = await axios.get(
-            `${BaseURL}/api/v1/company/001/1/get-company-kpi`
-          );
-          const companiesData = response1.data.data?.map(
-            (item) => item?.companyName
-          );
-          const rndExpensesData = response1.data.data?.map((item) =>
-            Number(item?.rndExpensesCumulative)
-          );
-          const upcomingClaimsData = response1.data.data?.map(
-            (item) => item?.upcomingClaims
-          );
-          const uncertainHrsData = response1.data.data?.map((item) =>
-            Number(item?.uncertainRnDHours)
-          );
+      try {
+        // Fetch data since it's not cached
+        const response = await axios.get(
+          `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
+        );
+        setData(response.data.data);
 
-          setCompanies(companiesData);
-          setRndExpenses(rndExpensesData);
-          setUpcomingClaims(upcomingClaimsData);
-          setUncertainHrs(uncertainHrsData);
-          
-        } catch (error) {
-          console.error(error);
-        }
-      
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-company-kpi`
+        );
+        const companiesData = response1.data.data?.map(
+          (item) => item?.companyName
+        );
+        const rndExpensesData = response1.data.data?.map((item) =>
+          Number(item?.rndExpensesCumulative)
+        );
+        const upcomingClaimsData = response1.data.data?.map(
+          (item) => item?.upcomingClaims
+        );
+        const uncertainHrsData = response1.data.data?.map((item) =>
+          Number(item?.uncertainRnDHours)
+        );
+
+        setCompanies(companiesData);
+        setRndExpenses(rndExpensesData);
+        setUpcomingClaims(upcomingClaimsData);
+        setUncertainHrs(uncertainHrsData);
+      } catch (error) {
+        console.error(error);
+      }
     };
 
     fetchData();

@@ -59,7 +59,7 @@ const newsPaperStyle = {
 
 function Home() {
   const { notifData } = useContext(NotificationContext);
-  const { authState, setAuthState } = useContext(AuthContext);
+  const { authState } = useContext(AuthContext);
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
   const [projects, setProjects] = useState(null);
