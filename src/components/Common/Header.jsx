@@ -1,15 +1,24 @@
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import HelpIcon from "@mui/icons-material/Help";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import LogoutIcon from "@mui/icons-material/Logout";
-import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
-import NotificationsIcon from "@mui/icons-material/Notifications";
-import SearchIcon from "@mui/icons-material/Search";
-import SettingsIcon from "@mui/icons-material/Settings";
-import { Box, InputAdornment, InputBase, Paper } from "@mui/material";
 import React, { useContext, useState } from "react";
+import {
+  Paper,
+  InputBase,
+  InputAdornment,
+  Box,
+  Link,
+} from "@mui/material";
+import {
+  AccountCircle as AccountCircleIcon,
+  Help as HelpIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  Logout as LogoutIcon,
+  ManageAccounts as ManageAccountsIcon,
+  Notifications as NotificationsIcon,
+  Search as SearchIcon,
+  Settings as SettingsIcon,
+} from "@mui/icons-material";
 import CertaintiLogo from "../../assets/Certainti.png";
 import { AuthContext } from "../../context/AuthProvider";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const containerStyle = {
   display: "flex",
@@ -71,9 +80,13 @@ const iconStyle2 = {
   height: "20px",
   color: "#404040",
 };
+
 function Header() {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
   const { logout } = useContext(AuthContext);
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const handleBoxClick = () => {
     setDropdownVisible(!isDropdownVisible);
   };
@@ -81,6 +94,12 @@ function Header() {
   const handleLogout = () => {
     logout();
   };
+
+  const handleNotificationClick = () => {
+    navigate("/alerts");
+  };
+
+  const isOnAlertsPage = location.pathname === "/alerts";
 
   return (
     <>
@@ -120,7 +139,12 @@ function Header() {
             gap: "10px",
           }}
         >
-          <NotificationsIcon sx={iconStyle} />
+          <Link to={isOnAlertsPage ? "#" : "/alerts"} style={{ textDecoration: "none" }}>
+            <NotificationsIcon
+              sx={{ ...iconStyle, color: isOnAlertsPage ? "#00A398" : "#404040" }}
+              onClick={handleNotificationClick}
+            />
+          </Link>
           <SettingsIcon sx={iconStyle} />
           <Box sx={iconStyle} onClick={handleBoxClick}>
             <AccountCircleIcon />
