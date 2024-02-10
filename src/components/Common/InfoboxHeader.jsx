@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import LanIcon from "@mui/icons-material/Lan";
 import { GoDownload } from "react-icons/go";
@@ -10,6 +10,7 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { AuthContext } from "../../context/AuthProvider";
 
 const theme = createTheme({
   components: {
@@ -53,7 +54,7 @@ const styles = {
     border: "1px solid black",
     padding: "5px",
     fontSize: "30px",
-    cursor:"pointer",
+    cursor: "pointer",
     ml: 2,
     "&:hover": {
       color: "#FD5707",
@@ -88,7 +89,8 @@ const styles = {
 function InfoboxHeader({ head, page }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
-
+  const { authState } = useContext(AuthContext);
+  const [clientsData, setClientsData] = useState(null);
   const handleModalClose = () => {
     setModalOpen(false);
   };
@@ -97,12 +99,28 @@ function InfoboxHeader({ head, page }) {
     setNoteModal(false);
   };
 
+  const fetchCompanyData = async () => {
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
+      );
+      setClientsData(response1.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchCompanyData();
+  }, []);
+
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
     // console.log("contactInfo:", contactInfo);
     try {
       const response = await axios.post(apiUrl, contactInfo);
       console.log(response.data);
+      alert(response?.data?.message);
       // Handle the response or refresh the contact list
     } catch (error) {
       console.error(error);
@@ -154,6 +172,7 @@ function InfoboxHeader({ head, page }) {
             open={modalOpen}
             handleClose={handleModalClose}
             onAddContact={addContact}
+            clients={clientsData}
           />
           {(page === "projects" || page === "companies") && (
             <Button

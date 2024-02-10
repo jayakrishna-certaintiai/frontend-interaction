@@ -39,42 +39,51 @@ function Companies() {
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [labelObj, setLabelObj] = useState(null);
   const { authState } = useContext(AuthContext);
+  const fetchComapnyData = async () => {
+    // Check if data is cached
+
+    try {
+      // Fetch data since it's not cached
+      const response = await axios.get(
+        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
+      );
+      setData(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const fetchData = async () => {
+    // Check if data is cached
+
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-company-kpi`
+      );
+      const companiesData = response1.data.data?.map(
+        (item) => item?.companyName
+      );
+      const rndExpensesData = response1.data.data?.map((item) =>
+        Number(item?.rndExpensesCumulative)
+      );
+      const upcomingClaimsData = response1.data.data?.map(
+        (item) => item?.upcomingClaims
+      );
+      const uncertainHrsData = response1.data.data?.map((item) =>
+        Number(item?.uncertainRnDHours)
+      );
+
+      setCompanies(companiesData);
+      setRndExpenses(rndExpensesData);
+      setUpcomingClaims(upcomingClaimsData);
+      setUncertainHrs(uncertainHrsData);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      // Check if data is cached
-
-      try {
-        // Fetch data since it's not cached
-        const response = await axios.get(
-          `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
-        );
-        setData(response.data.data);
-
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-company-kpi`
-        );
-        const companiesData = response1.data.data?.map(
-          (item) => item?.companyName
-        );
-        const rndExpensesData = response1.data.data?.map((item) =>
-          Number(item?.rndExpensesCumulative)
-        );
-        const upcomingClaimsData = response1.data.data?.map(
-          (item) => item?.upcomingClaims
-        );
-        const uncertainHrsData = response1.data.data?.map((item) =>
-          Number(item?.uncertainRnDHours)
-        );
-
-        setCompanies(companiesData);
-        setRndExpenses(rndExpensesData);
-        setUpcomingClaims(upcomingClaimsData);
-        setUncertainHrs(uncertainHrsData);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
+    fetchComapnyData();
     fetchData();
   }, []);
 
@@ -158,7 +167,7 @@ function Companies() {
       <Paper
         sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
       >
-        <CompanyTableStack data={data} latestUpdateTime={latestUpdateTime} />
+        <CompanyTableStack data={data} getData={fetchComapnyData} latestUpdateTime={latestUpdateTime} />
       </Paper>
     </div>
   );
