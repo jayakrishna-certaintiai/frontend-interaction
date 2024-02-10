@@ -6,6 +6,7 @@ import TableHeader from "../../components/Common/TableHeader";
 import AlertsTableBody from "../../components/Alerts/AlertsTableBody";
 import CustomPagination from "../../components/Common/CustomPagination";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 
 const tableData = {
   columns: ["Timestamp", "Alert", ""],
@@ -67,7 +68,7 @@ function Alerts() {
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader tableData={tableData} />
+            <PanelTableHeader tableData={tableData} page={"alerts"}/>
             <AlertsTableBody data={currentData} />
           </Table>
         </TableContainer>

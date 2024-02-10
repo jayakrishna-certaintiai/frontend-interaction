@@ -24,9 +24,9 @@ function TableHeader({ tableData, page }) {
     <>
       <TableHead>
         <TableRow sx={headerRowStyle}>
-          {!page==="alerts" && <TableCell sx={{...headerCellStyle, textAlign: page==="activity" ? "left" : "center"}}>
+          <TableCell sx={{...headerCellStyle, textAlign: page==="activity" ? "left" : "center"}}>
             <Checkbox sx={headerCheckboxStyle} />
-          </TableCell>}
+          </TableCell>
           {tableData.columns.map((column, index) => (
             <TableCell
               key={index}
