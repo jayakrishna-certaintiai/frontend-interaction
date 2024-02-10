@@ -47,7 +47,7 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <span onClick={() => handleReconciliationClick(row?.reconcileId)}>
-                {row?.reconcileId || ""}
+                {row?.reconciliationIdentifier || ""}
               </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.reconcileRevision || ""}</TableCell>

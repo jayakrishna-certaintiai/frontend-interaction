@@ -130,7 +130,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
           <Typography sx={styles.sectionStyle}>General</Typography>
           <Box sx={styles.flexBoxItem}>
             <Box>
-              <InputLabel sx={styles.label}>First Name</InputLabel>
+              <InputLabel sx={styles.label}>First Name<span style={{color:"red"}}>*</span></InputLabel>
               <InputBase
                 name="firstName"
                 type="text"
@@ -140,7 +140,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               />
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Last Name</InputLabel>
+              <InputLabel sx={styles.label}>Last Name<span style={{color:"red"}}>*</span></InputLabel>
               <InputBase
                 sx={styles.inputBase}
                 name="lastName"
@@ -162,7 +162,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
           </Box>
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <Box>
-              <InputLabel sx={styles.label}>Client</InputLabel>
+              <InputLabel sx={styles.label}>Client<span style={{color:"red"}}>*</span></InputLabel>
               <Select
                 name="companyId"
                 value={contactData?.companyId}

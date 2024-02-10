@@ -20,7 +20,7 @@ const tableData = {
   ],
 };
 
-function ProjectsTableStack({ data }) {
+function ProjectsTableStack({ data, getData }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
@@ -90,7 +90,7 @@ function ProjectsTableStack({ data }) {
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
       />
-      <ProjectModal open={modalOpen} handleClose={handleModalClose} />
+      <ProjectModal open={modalOpen} getData={getData} handleClose={handleModalClose} />
       <TableContainer
         // sx={{
         //   scrollbarWidth: "none",

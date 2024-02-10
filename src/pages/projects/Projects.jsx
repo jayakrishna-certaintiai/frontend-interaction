@@ -4,11 +4,17 @@ import BarChart from "../../components/Common/BarChart";
 import ProjectsTableStack from "../../components/Projects/ProjectsTableStack";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
-import { DiffBwDays, createObjectFromArray } from "../../utils/helper/DiffBwDays";
-import { getMonthYear, updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import {
+  DiffBwDays,
+  createObjectFromArray,
+} from "../../utils/helper/DiffBwDays";
+import {
+  getMonthYear,
+  updateTimeDifference,
+} from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
-  p:1,
+  p: 1,
   flex: 1,
   borderRadius: "20px",
   height: "300px",
@@ -33,29 +39,35 @@ function Projects() {
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [labelObj, setLabelObj] = useState(null);
 
+  const fetchProjectData = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/projects/001/a0ds/get-projects`
+      );
+      setData(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const fetchData = async () => {
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/projects/001/1/projects-kpi`
+      );
+      setProjectIds(response1.data.data?.map((item) => item?.projectId));
+      setRndPercentages(
+        response1.data.data?.map((item) => Number(item?.rndPercentage))
+      );
+      setTtc(response1.data.data?.map((item) => item?.ttc));
+      setUncertainHours(
+        response1.data.data?.map((item) => Number(item?.uncertainHours))
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  };
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/projects/001/a0ds/get-projects`
-        );
-        setData(response.data.data);
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/projects/001/1/projects-kpi`
-        );
-        setProjectIds(response1.data.data?.map((item) => item?.projectId));
-        setRndPercentages(
-          response1.data.data?.map((item) => Number(item?.rndPercentage))
-        );
-        setTtc(response1.data.data?.map((item) => item?.ttc));
-        setUncertainHours(
-          response1.data.data?.map((item) => Number(item?.uncertainHours))
-        );
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
+    fetchProjectData();
     fetchData();
   }, []);
   // console.log(projectIds, rndPercentages)
@@ -75,9 +87,9 @@ function Projects() {
 
   const customLabel1 = {
     rotation: 0,
-    format:"{text}%",
+    format: "{text}%",
     overflow: "justify",
-  }
+  };
   const customLabel2 = {
     rotation: 0,
     formatter: function () {
@@ -87,9 +99,9 @@ function Projects() {
   };
   const customLabel3 = {
     rotation: 0,
-    format:"{text}H",
+    format: "{text}H",
     overflow: "justify",
-  }
+  };
 
   return (
     <>
@@ -132,7 +144,7 @@ function Projects() {
           boxShadow: "0px 3px 6px #0000001F",
         }}
       >
-        <ProjectsTableStack data={data} latestUpdateTime={latestUpdateTime} />
+        <ProjectsTableStack data={data} getData={fetchProjectData} latestUpdateTime={latestUpdateTime} />
       </Paper>
     </>
   );

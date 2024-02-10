@@ -92,7 +92,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
               <span style={styles.projectTypography}>
                 {item[fieldMapping.Field1]?.substring(0, 15) +
                   (page === "workbench"
-                    ? "..."
+                    ? ""
                     : item?.lastName
                     ? " " + item.lastName
                     : "")}

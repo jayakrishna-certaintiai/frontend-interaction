@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   Modal,
   Button,
@@ -13,6 +13,9 @@ import AddIcon from "@mui/icons-material/Add";
 import InputBox from "../Common/InputBox";
 import * as yup from "yup";
 import { useFormik } from "formik";
+import { AuthContext } from "../../context/AuthProvider";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const validationSchema = yup.object({
   projectName: yup
@@ -114,12 +117,13 @@ const styles = {
   },
 };
 
-const ProjectModal = ({ open, handleClose }) => {
+const ProjectModal = ({ open, handleClose, getData }) => {
   const [visibility, setVisibility] = useState({
     contact: false,
     additionalDetails: false,
     milestones: false,
   });
+  const { authState } = useContext(AuthContext);
 
   const toggleVisibility = (key) => {
     setVisibility((prevState) => ({
@@ -157,7 +161,7 @@ const ProjectModal = ({ open, handleClose }) => {
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log("project:", values);
+      addProject(values);
     },
   });
   const addMilestoneFormik = useFormik({
@@ -166,6 +170,7 @@ const ProjectModal = ({ open, handleClose }) => {
     },
 
     onSubmit: (values) => {
+      addMilestones(values.milestones);
       console.log("milestones", values);
     },
   });
@@ -186,6 +191,38 @@ const ProjectModal = ({ open, handleClose }) => {
       console.log("Both forms submitted successfully");
     }
   };
+
+  const addProject = async (values) => {
+    try {
+      const response1 = await axios.post(
+        `${BaseURL}/api/v1/projects/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/add-project`,
+        values
+      );
+      console.log(response1.data.data);
+      if (response1?.data?.success) {
+        handleClose();
+        getData();
+      }
+      alert(response1?.data?.message);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const addMilestones = async (values) => {
+    const projectId = addProjectFormik.values.projectId;
+    for (const milestone of values) {
+      try {
+        const response1 = await axios.post(
+          `${BaseURL}/api/v1/projects/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/${projectId}/add-new-milestone`,
+          milestone
+        );
+        console.log(response1.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -194,7 +231,7 @@ const ProjectModal = ({ open, handleClose }) => {
         </Typography>
         <form onSubmit={addProjectFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
-            <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
+            <Typography sx={{ fontWeight: 600, px: 2 }}>Basic Details</Typography>
             <Box sx={styles.flexBoxItem}>
               <InputBox
                 label="Project Name"
@@ -245,6 +282,7 @@ const ProjectModal = ({ open, handleClose }) => {
                 formik={addProjectFormik}
               />
               <InputBox
+                type="number"
                 label="Accounting Year"
                 name="accountingYear"
                 formik={addProjectFormik}
@@ -274,22 +312,25 @@ const ProjectModal = ({ open, handleClose }) => {
                     : "rotate(0deg)",
                 }}
               />
-              Contact
+              Project Timeline
             </Typography>
             {visibility.contact && (
               <>
                 <Box sx={styles.flexBoxItem}>
                   <InputBox
+                    type="date"
                     label="Kickoff"
                     name="kickoff"
                     formik={addProjectFormik}
                   />
                   <InputBox
+                    type="date"
                     label="Deadline"
                     name="deadline"
                     formik={addProjectFormik}
                   />
                   <InputBox
+                    type="number"
                     label="Planned Duration"
                     name="plannedDuration"
                     formik={addProjectFormik}
@@ -297,16 +338,19 @@ const ProjectModal = ({ open, handleClose }) => {
                 </Box>
                 <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
                   <InputBox
+                    type="date"
                     label="Actual Start Date"
                     name="actualStartDate"
                     formik={addProjectFormik}
                   />
                   <InputBox
+                    type="date"
                     label="Actual End Date"
                     name="actualEndDate"
                     formik={addProjectFormik}
                   />
                   <InputBox
+                    type="number"
                     label="Actual Duration"
                     name="actualDuration"
                     formik={addProjectFormik}
