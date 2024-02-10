@@ -1,24 +1,20 @@
-import React, { useState, useEffect, useContext } from "react";
-import { Paper, Box } from "@mui/material";
-import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
+import { Box, Paper } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
-import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
-import Highlights from "../../components/CompanyDetails/Highlights";
-import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
+import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
+import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
 import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
+import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
 import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
-// import CompanyWorkflows from "../../components/CompanyDetails/CompanyWorkflows";
-// import Documents from "../../components/Projects/Documents";
-// import CompanyUsers from "../../components/CompanyDetails/CompanyUsers";
-// import Configuration from "../../components/CompanyDetails/Configuration";
-import { BaseURL } from "../../constants/Baseurl";
+import Highlights from "../../components/CompanyDetails/Highlights";
 import axios from "axios";
 import ComingSoonTab from "../../components/Common/ComingSoonTab";
-import { updateTimeDiff, updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
+import { updateTimeDiff, updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const arr = [
   "Highlights",
@@ -72,30 +68,24 @@ function CompanyInfo() {
         );
         // console.log(response.data.data);
         setCompanyData(response.data.data);
-
-        // console.log("companyId: " , companyId);
         if (companyId) {
           const response1 = await axios.get(
             `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-company-details`
           );
           setCompanyDetails(response1.data.data);
-
           const response2 = await axios.get(
             `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-contacts-by-company`
           );
           setCompanyContacts(response2.data.data);
-
           const response3 = await axios.get(
             `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-projects-by-company`
           );
           setCompanyProjects(response3.data.data);
-
           const response4 = await axios.get(
             `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-highlights`
           );
           console.log(response4.data.data);
           setCompanyHighlights(response4.data.data);
-
           if (response4.data.data && response4.data.data.kpi) {
             setTotalBudget(
               response4.data.data?.kpi?.map((item) => item?.totalBudget)

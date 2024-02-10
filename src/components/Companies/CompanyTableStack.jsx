@@ -45,7 +45,7 @@ const tableData = {
   ],
 };
 
-function CompanyTableStack({data, latestUpdateTime}) {
+function CompanyTableStack({data, latestUpdateTime, getData}) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
@@ -117,7 +117,7 @@ function CompanyTableStack({data, latestUpdateTime}) {
         latestUpdateTime={latestUpdateTime}
         items={["All Clients", "Recently Viewed"]}
       />
-      <CompanyModal open={modalOpen} handleClose={handleModalClose} />
+      <CompanyModal open={modalOpen} handleClose={handleModalClose} getData={getData} />
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
