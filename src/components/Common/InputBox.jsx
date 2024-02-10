@@ -31,7 +31,9 @@ function InputBox({
       <InputLabel>
         {" "}
         <span style={styles.label}>{label}</span>
-        {required && <span style={{ ...styles.label, color: "#FD5707" }}>*</span>}
+        {required && (
+          <span style={{ ...styles.label, color: "#FD5707" }}>*</span>
+        )}
       </InputLabel>
       <InputBase
         type="text"
@@ -39,7 +41,11 @@ function InputBox({
         value={formik.values.name}
         disabled={disabled}
         onChange={formik.handleChange}
-        placeholder={`Enter ${label}`}
+        placeholder={
+          label.length > 13
+            ? `Enter ${label.slice(0, 13)}...`
+            : `Enter ${label}`
+        }
         name={name}
       />
       {formik.touched[name] && Boolean(formik.errors[name]) ? (
