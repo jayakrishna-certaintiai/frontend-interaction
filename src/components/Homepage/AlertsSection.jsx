@@ -3,6 +3,7 @@ import { Box, Divider, List, Typography } from "@mui/material";
 import React from "react";
 import Heading from "./Heading";
 import moment from "moment";
+import { Link } from "react-router-dom";
 
 const containerStyle = { height: "100%" };
 const boxStyle = { overflowY: "auto", height: "calc(100% - 48px)" };
@@ -16,7 +17,7 @@ const contentTextStyle = { fontSize: "13px", mt: 0.5 };
 function Alerts({ data }) {
   return (
     <div style={containerStyle}>
-      <Heading title={"Recent Alerts"} redirectTo="/" />
+      <Heading title={"Recent Alerts"} redirectTo="/alerts" />
       <Box sx={boxStyle}>
         <List sx={listStyle}>
           {data?.map((alert, index) => (
@@ -26,7 +27,9 @@ function Alerts({ data }) {
                   <Typography sx={dateTextStyle}>
                     {moment(alert?.timestamp)?.format("DD/MM/YYYY HH:mm:ss")}
                   </Typography>
-                  <OpenInNewIcon sx={iconStyle} />
+                  <Link to={"/alerts"}>
+                    <OpenInNewIcon sx={iconStyle} />
+                  </Link>
                 </Box>
                 <Typography sx={contentTextStyle}>{alert?.task}</Typography>
               </Box>

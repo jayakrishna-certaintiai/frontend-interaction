@@ -6,33 +6,26 @@ import MiniTableHeader from "../Common/MiniTableHeader";
 import ContactsProjectsTableBody from "./ContactsProjectsTableBody";
 
 const tableData = {
-  columns: [
-    "Project ID",
-    "Role",
-    "Start Date",
-    "End Date",
-    "",
-  ],
+  columns: ["Project ID", "Role", "Start Date", "End Date", ""],
   rows: [
     {
       id: 1,
       projectId: "PR-000000049",
       role: "Finance Head",
       startDate: Date.now(),
-      endDate: Date.now()
+      endDate: Date.now(),
     },
     {
       id: 2,
       projectId: "PR-000000048",
       role: "Finance Head",
       startDate: Date.now(),
-      endDate: Date.now()
+      endDate: Date.now(),
     },
   ],
 };
 
-function ProjectsTab({data}) {
-
+function ProjectsTab({ data }) {
   return (
     <>
       <Box
@@ -66,12 +59,13 @@ function ProjectsTab({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "47vw",
+            overflowX: "auto",
+            maxHeight: "50vh",
           }}
         >
-          <Table aria-label="simple table">
+          <Table aria-label="simple table" stickyHeader>
             <MiniTableHeader tableData={tableData} />
-            <ContactsProjectsTableBody filledRows={data}/>
+            <ContactsProjectsTableBody filledRows={data} />
           </Table>
         </TableContainer>
       </Box>

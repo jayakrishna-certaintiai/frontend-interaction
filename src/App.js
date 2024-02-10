@@ -13,7 +13,6 @@ import ContactDetails from "./pages/contacts/ContactDetails";
 import ComingSoon from "./pages/filler/ComingSoon";
 import PageNotFound from "./pages/filler/PageNotFound";
 import Reconciliations from "./pages/reconciliations/Reconciliations";
-import ProtectedRoute from "./components/Routes/ProtectedRoute";
 import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails";
 import Wrapper from "./components/Common/Wrapper";
 import Activity from "./pages/activity/Activity";
@@ -21,6 +20,7 @@ import ActivityInfo from "./pages/activity/ActivityInfo";
 import { useContext, useEffect } from "react";
 import { AuthContext } from "./context/AuthProvider";
 import LoginLayout from "./components/Routes/LoginLayout";
+import Alerts from "./pages/alerts/Alerts";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -60,6 +60,7 @@ function App() {
         <Route path="news" element={<ComingSoon />} />
         <Route path="documents" element={<ComingSoon />} />
         <Route path="users" element={<ComingSoon />} />
+        <Route path="alerts" element={<Alerts />} />
       </Route>
         <Route path="*" element={<PageNotFound />} />
     </Routes>

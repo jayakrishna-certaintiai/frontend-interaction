@@ -1,13 +1,14 @@
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { AppBar, Button, Toolbar } from "@mui/material";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AuthContext } from "../../context/AuthProvider";
+// import { AuthContext } from "../../context/AuthProvider";
 
 const Navbar = () => {
   const [selectedButton, setSelectedButton] = useState("Home");
   const location = useLocation();
-  const { authState } = useContext(AuthContext);
+  // const { authState } = useContext(AuthContext);
+  // console.log("rolesInfo", authState?.rolesInfo);
   useEffect(() => {
     const path = location.pathname.split("/")[1];
     const buttonName = path.charAt(0).toUpperCase() + path.slice(1);
@@ -34,9 +35,7 @@ const Navbar = () => {
   };
 
   const iconStyle = { width: "20px", height: "20px" };
-
-  // Button list based on user role condition
-
+ 
   return (
     <AppBar position="static" sx={appStyle}>
       <Toolbar variant="dense">
@@ -54,7 +53,6 @@ const Navbar = () => {
           "News",
           "Documents",
           "Users",
-          "Companies",
         ].map((buttonName, index) => (
           <Button
             key={buttonName}
@@ -62,10 +60,6 @@ const Navbar = () => {
             component={Link}
             to={buttonName === "Home" ? "/" : `/${buttonName.toLowerCase()}`}
             onClick={() => setSelectedButton(buttonName)}
-            disabled={
-              authState?.rolesInfo?.[0]?.role === "Finance Manager" &&
-              !(buttonName === "Home" || buttonName === "Timesheets")
-            }
           >
             {buttonName}
             {[

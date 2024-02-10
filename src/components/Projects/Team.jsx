@@ -69,8 +69,8 @@ function Team({data}) {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "47.3vw",
             overflowX: "auto",
+            maxHeight: "50vh",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -78,7 +78,7 @@ function Team({data}) {
             // },
           }}
         >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <TeamTableBody filledRows={data} />
           </Table>

@@ -67,7 +67,7 @@ function RndExpenseTab() {
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "47vw",
+            maxHeight: "50vh",
             overflowX: "auto",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
@@ -76,7 +76,7 @@ function RndExpenseTab() {
             // },
           }}
         >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <ContactsRndTableBody filledRows={tableData.rows}/>
           </Table>

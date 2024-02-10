@@ -2,7 +2,7 @@ import React from "react";
 import "./login.css";
 import SignIn from "../../components/Common/SignIn";
 import CertaintiLogo from "../../assets/Certainti.png";
-import NameLogo from "../../assets/name-logo.png";
+import NameLogo from "../../assets/resdev-logo.png";
 
 const Login = () => {
   return (

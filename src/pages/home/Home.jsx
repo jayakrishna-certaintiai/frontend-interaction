@@ -2,7 +2,7 @@ import { Box, Paper, Typography } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import BarChart from "../../components/Common/BarChart";
 import ActivitySection from "../../components/Homepage/ActivitySection";
-import Alerts from "../../components/Homepage/Alerts";
+import Alerts from "../../components/Homepage/AlertsSection";
 import DonutChart from "../../components/Homepage/DonutChart";
 // import News from "../../components/Homepage/News";
 import axios from "axios";

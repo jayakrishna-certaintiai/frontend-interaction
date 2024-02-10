@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   Modal,
   Button,
-  InputBase,
   InputLabel,
   Box,
   TextField,
@@ -11,6 +10,27 @@ import {
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AddIcon from "@mui/icons-material/Add";
+import InputBox from "../Common/InputBox";
+import * as yup from "yup";
+import { useFormik } from "formik";
+
+const validationSchema = yup.object({
+  projectName: yup
+    .string("Enter your Project Name")
+    .required("Project Name is required"),
+  projectId: yup
+    .string("Enter your Project Id")
+    .required("Project Id is required"),
+  companyId: yup
+    .string("Enter your Company Id")
+    .required("Company Id is required"),
+  projectManager: yup
+    .string("Enter your Project Manager")
+    .required("Project Manager is required"),
+  accountingYear: yup
+    .string("Enter your Accounting Year")
+    .required("Accounting Year is required"),
+});
 
 const styles = {
   paperStyle: {
@@ -18,7 +38,6 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: 2,
-    boxShadow: 3,
     borderRadius: "20px",
     margin: "auto",
     maxWidth: "90%",
@@ -109,260 +128,343 @@ const ProjectModal = ({ open, handleClose }) => {
     }));
   };
 
+  const addProjectFormik = useFormik({
+    initialValues: {
+      projectId: "", //
+      status: "", //
+      companyId: "", //
+      projectName: "", //
+      projectManager: "", //
+      description: "", //
+      projectPortfolio: "", //
+      projectType: "", //
+      accountingYear: "", //
+      projectsIndustry: "", //
+      EmpBlendedRatePerHour: "", //
+      plannedDuration: "", //kickoff,deadline missing
+      kickoff: "",
+      deadline: "",
+      actualStartDate: "", //
+      actualEndDate: "", //
+      actualDuration: "", //
+      natureofProject: "",
+      techStack: "",
+      successCriteria: "",
+      milestoneName: "", //
+      startDate: "", //
+      endDate: "", //
+    },
+
+    validationSchema: validationSchema,
+    onSubmit: (values) => {
+      console.log("project:", values);
+    },
+  });
+  const addMilestoneFormik = useFormik({
+    initialValues: {
+      milestones: [{ milestoneName: "", startDate: "", endDate: "" }],
+    },
+
+    onSubmit: (values) => {
+      console.log("milestones", values);
+    },
+  });
+
+  const addMilestone = () => {
+    const newMilestone = { milestoneName: "", startDate: "", endDate: "" };
+    addMilestoneFormik.setFieldValue("milestones", [
+      ...addMilestoneFormik.values.milestones,
+      newMilestone,
+    ]);
+  };
+
+  const handleCombinedSubmit = () => {
+    addProjectFormik.submitForm();
+    addMilestoneFormik.submitForm();
+
+    if (addProjectFormik.isValid && addMilestoneFormik.isValid) {
+      console.log("Both forms submitted successfully");
+    }
+  };
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Typography variant="h6" sx={styles.titleStyle}>
           Add New Project
         </Typography>
-
-        <Box sx={styles.flexBox}>
-          <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
-          <Box sx={styles.flexBoxItem}>
-            <Box>
-              <InputLabel sx={styles.label}>Project Name</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-            <Box>
-              <InputLabel sx={styles.label}>Project ID</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-            <Box>
-              <InputLabel sx={styles.label}>Status</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-          </Box>
-          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-            <Box>
-              <InputLabel sx={styles.label}>Client</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-            <Box>
-              <InputLabel sx={styles.label}>Portfolio</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-            <Box>
-              <InputLabel sx={styles.label}>Project Manager</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-          </Box>
-          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-            <Box>
-              <InputLabel sx={styles.label}>Project Type</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-            <Box>
-              <InputLabel sx={styles.label}>Industry</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-            <Box>
-              <InputLabel sx={styles.label}>Accounting Year</InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-          </Box>
-          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-            <Box>
-              <InputLabel sx={styles.label}>
-                Employee Blended Rate Per Hour
-              </InputLabel>
-              <InputBase type="text" sx={styles.inputBase} />
-            </Box>
-          </Box>
-        </Box>
-
-        {/* Contact */}
-        <Box sx={styles.flexBox}>
-          <Typography
-            sx={{ fontWeight: 600, px: 2 }}
-            onClick={() => toggleVisibility("contact")}
-          >
-            <ExpandMoreIcon
-              sx={{
-                ...styles.expandMoreIcon,
-                transform: visibility.contact
-                  ? "rotate(180deg)"
-                  : "rotate(0deg)",
-              }}
-            />
-            Contact
-          </Typography>
-          {visibility.contact && (
-            <>
-              <Box sx={styles.flexBoxItem}>
-                <Box>
-                  <InputLabel sx={styles.label}>Kickoff</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>Deadline</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>Planned Duration</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-              </Box>
-              <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-                <Box>
-                  <InputLabel sx={styles.label}>Actual Start Date</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>Actual End Date</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>Actual Duration</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-              </Box>
-            </>
-          )}
-        </Box>
-
-        {/* Additional Details */}
-        <Box sx={{ ...styles.flexBox }}>
-          <Typography
-            sx={{ fontWeight: 600, px: 2 }}
-            onClick={() => toggleVisibility("additionalDetails")}
-          >
-            <ExpandMoreIcon
-              sx={{
-                ...styles.expandMoreIcon,
-                transform: visibility.additionalDetails
-                  ? "rotate(180deg)"
-                  : "rotate(0deg)",
-              }}
-            />
-            Additional Details
-          </Typography>
-          {visibility.additionalDetails && (
-            <Box sx={{ px: 2, mt: 1 }}>
-              <InputLabel sx={styles.label}>Description</InputLabel>
-              <TextField
-                multiline
-                rows={1}
-                sx={{ width: "100%", mb: 1 }}
-                InputProps={{
-                  style: {
-                    borderRadius: "20px",
-                  },
-                }}
+        <form onSubmit={addProjectFormik.handleSubmit}>
+          <Box sx={styles.flexBox}>
+            <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
+            <Box sx={styles.flexBoxItem}>
+              <InputBox
+                label="Project Name"
+                name="projectName"
+                formik={addProjectFormik}
+                required={true}
               />
-              <InputLabel sx={styles.label}>Nature of Project</InputLabel>
-              <TextField
-                multiline
-                rows={1}
-                sx={{ width: "100%", mb: 1 }}
-                InputProps={{
-                  style: {
-                    borderRadius: "20px",
-                  },
-                }}
+              <InputBox
+                label="Project ID"
+                name="projectId"
+                formik={addProjectFormik}
+                required={true}
               />
-              <InputLabel sx={styles.label}>Technologies to be used</InputLabel>
-              <TextField
-                multiline
-                rows={1}
-                sx={{ width: "100%", mb: 1 }}
-                InputProps={{
-                  style: {
-                    borderRadius: "20px",
-                  },
-                }}
-              />
-              <InputLabel sx={styles.label}>Accomplishment Criteria</InputLabel>
-              <TextField
-                multiline
-                rows={1}
-                sx={{ width: "100%", mb: 1 }}
-                InputProps={{
-                  style: {
-                    borderRadius: "20px",
-                  },
-                }}
+              <InputBox
+                label="Status"
+                name="status"
+                formik={addProjectFormik}
               />
             </Box>
-          )}
-        </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <InputBox
+                label="Client"
+                name="companyId"
+                formik={addProjectFormik}
+                required={true}
+              />
+              <InputBox
+                label="Portfolio"
+                name="projectPortfolio"
+                formik={addProjectFormik}
+              />
+              <InputBox
+                label="Project Manager"
+                name="projectManager"
+                formik={addProjectFormik}
+                required={true}
+              />
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <InputBox
+                label="Project Type"
+                name="projectType"
+                formik={addProjectFormik}
+              />
+              <InputBox
+                label="Industry"
+                name="projectsIndustry"
+                formik={addProjectFormik}
+              />
+              <InputBox
+                label="Accounting Year"
+                name="accountingYear"
+                formik={addProjectFormik}
+                required={true}
+              />
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <InputBox
+                label="Employee Blended Rate Per Hour"
+                name="EmpBlendedRatePerHour"
+                formik={addProjectFormik}
+              />
+            </Box>
+          </Box>
 
-        <Box sx={{ ...styles.flexBox, border: "none" }}>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
+          {/* Contact */}
+          <Box sx={styles.flexBox}>
             <Typography
               sx={{ fontWeight: 600, px: 2 }}
-              onClick={() => toggleVisibility("milestones")}
+              onClick={() => toggleVisibility("contact")}
             >
               <ExpandMoreIcon
                 sx={{
                   ...styles.expandMoreIcon,
-                  transform: visibility.milestones
+                  transform: visibility.contact
                     ? "rotate(180deg)"
                     : "rotate(0deg)",
                 }}
               />
-              Milestones
+              Contact
             </Typography>
-            {visibility.milestones && (
-              <Button sx={{ color: "#00A398", textTransform: "capitalize" }}>
-                <AddIcon style={styles.iconStyle} />
-                Add Milestone
-              </Button>
+            {visibility.contact && (
+              <>
+                <Box sx={styles.flexBoxItem}>
+                  <InputBox
+                    label="Kickoff"
+                    name="kickoff"
+                    formik={addProjectFormik}
+                  />
+                  <InputBox
+                    label="Deadline"
+                    name="deadline"
+                    formik={addProjectFormik}
+                  />
+                  <InputBox
+                    label="Planned Duration"
+                    name="plannedDuration"
+                    formik={addProjectFormik}
+                  />
+                </Box>
+                <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+                  <InputBox
+                    label="Actual Start Date"
+                    name="actualStartDate"
+                    formik={addProjectFormik}
+                  />
+                  <InputBox
+                    label="Actual End Date"
+                    name="actualEndDate"
+                    formik={addProjectFormik}
+                  />
+                  <InputBox
+                    label="Actual Duration"
+                    name="actualDuration"
+                    formik={addProjectFormik}
+                  />
+                </Box>
+              </>
             )}
           </Box>
-          {visibility.milestones && (
-            <>
-              <Box sx={styles.flexBoxItem}>
-                <Box>
-                  <InputLabel sx={styles.label}>Milestone Name</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>Start Date</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>End Date</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-              </Box>
-              <Box sx={styles.flexBoxItem}>
-                <Box>
-                  <InputLabel sx={styles.label}>Milestone Name</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>Start Date</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>End Date</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-              </Box>
-              <Box sx={styles.flexBoxItem}>
-                <Box>
-                  <InputLabel sx={styles.label}>Milestone Name</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>Start Date</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>End Date</InputLabel>
-                  <InputBase type="text" sx={styles.inputBase} />
-                </Box>
-              </Box>
-            </>
-          )}
-        </Box>
 
+          {/* Additional Details */}
+          <Box sx={{ ...styles.flexBox }}>
+            <Typography
+              sx={{ fontWeight: 600, px: 2 }}
+              onClick={() => toggleVisibility("additionalDetails")}
+            >
+              <ExpandMoreIcon
+                sx={{
+                  ...styles.expandMoreIcon,
+                  transform: visibility.additionalDetails
+                    ? "rotate(180deg)"
+                    : "rotate(0deg)",
+                }}
+              />
+              Additional Details
+            </Typography>
+            {visibility.additionalDetails && (
+              <Box sx={{ px: 2, mt: 1 }}>
+                <InputLabel sx={styles.label}>Description</InputLabel>
+                <TextField
+                  multiline
+                  rows={1}
+                  sx={{ width: "100%", mb: 1 }}
+                  InputProps={{
+                    style: {
+                      borderRadius: "20px",
+                    },
+                  }}
+                  name="description"
+                  type="text"
+                  value={addProjectFormik.values.description}
+                  onChange={addProjectFormik.handleChange}
+                />
+                <InputLabel sx={styles.label}>Nature of Project</InputLabel>
+                <TextField
+                  multiline
+                  rows={1}
+                  sx={{ width: "100%", mb: 1 }}
+                  InputProps={{
+                    style: {
+                      borderRadius: "20px",
+                    },
+                  }}
+                  name="natureofProject"
+                  type="text"
+                  value={addProjectFormik.values.natureofProject}
+                  onChange={addProjectFormik.handleChange}
+                />
+                <InputLabel sx={styles.label}>
+                  Technologies to be used
+                </InputLabel>
+                <TextField
+                  multiline
+                  rows={1}
+                  sx={{ width: "100%", mb: 1 }}
+                  InputProps={{
+                    style: {
+                      borderRadius: "20px",
+                    },
+                  }}
+                  name="techStack"
+                  type="text"
+                  value={addProjectFormik.values.techStack}
+                  onChange={addProjectFormik.handleChange}
+                />
+                <InputLabel sx={styles.label}>
+                  Accomplishment Criteria
+                </InputLabel>
+                <TextField
+                  multiline
+                  rows={1}
+                  sx={{ width: "100%", mb: 1 }}
+                  InputProps={{
+                    style: {
+                      borderRadius: "20px",
+                    },
+                  }}
+                  name="successCriteria"
+                  type="text"
+                  value={addProjectFormik.values.successCriteria}
+                  onChange={addProjectFormik.handleChange}
+                />
+              </Box>
+            )}
+          </Box>
+        </form>
+
+        <form onSubmit={addMilestoneFormik.handleSubmit}>
+          <Box sx={{ ...styles.flexBox, border: "none" }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <Typography
+                sx={{ fontWeight: 600, px: 2 }}
+                onClick={() => toggleVisibility("milestones")}
+              >
+                <ExpandMoreIcon
+                  sx={{
+                    ...styles.expandMoreIcon,
+                    transform: visibility.milestones
+                      ? "rotate(180deg)"
+                      : "rotate(0deg)",
+                  }}
+                />
+                Milestones
+              </Typography>
+              {visibility.milestones && (
+                <Button
+                  sx={{ color: "#00A398", textTransform: "capitalize" }}
+                  onClick={addMilestone}
+                >
+                  <AddIcon style={styles.iconStyle} />
+                  Add Milestone
+                </Button>
+              )}
+            </Box>
+            {visibility.milestones && (
+              <>
+                {addMilestoneFormik?.values?.milestones?.map(
+                  (milestone, index) => (
+                    <Box key={index} sx={styles.flexBoxItem}>
+                      <InputBox
+                        label="Milestone Name"
+                        name={`milestones[${index}].milestoneName`}
+                        formik={addMilestoneFormik}
+                      />
+                      <InputBox
+                        type="date"
+                        label="Start Date"
+                        name={`milestones[${index}].startDate`}
+                        formik={addMilestoneFormik}
+                      />
+                      <InputBox
+                        type="date"
+                        label="End Date"
+                        name={`milestones[${index}].endDate`}
+                        formik={addMilestoneFormik}
+                      />
+                    </Box>
+                  )
+                )}
+              </>
+            )}
+          </Box>
+        </form>
         <Box sx={styles.buttonBox}>
           <Button
             variant="contained"
@@ -371,7 +473,11 @@ const ProjectModal = ({ open, handleClose }) => {
           >
             Cancel
           </Button>
-          <Button variant="contained" sx={styles.uploadButtonStyle}>
+          <Button
+            variant="contained"
+            sx={styles.uploadButtonStyle}
+            onClick={handleCombinedSubmit}
+          >
             Add Project
           </Button>
         </Box>
