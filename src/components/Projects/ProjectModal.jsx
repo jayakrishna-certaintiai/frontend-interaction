@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   Modal,
   Button,
-  InputBase,
   InputLabel,
   Box,
   TextField,
@@ -163,9 +162,7 @@ const ProjectModal = ({ open, handleClose }) => {
   });
   const addMilestoneFormik = useFormik({
     initialValues: {
-      milestoneName: "", //
-      startDate: "", //
-      endDate: "", //
+      milestones: [{ milestoneName: "", startDate: "", endDate: "" }],
     },
 
     onSubmit: (values) => {
@@ -173,10 +170,18 @@ const ProjectModal = ({ open, handleClose }) => {
     },
   });
 
+  const addMilestone = () => {
+    const newMilestone = { milestoneName: "", startDate: "", endDate: "" };
+    addMilestoneFormik.setFieldValue("milestones", [
+      ...addMilestoneFormik.values.milestones,
+      newMilestone,
+    ]);
+  };
+
   const handleCombinedSubmit = () => {
     addProjectFormik.submitForm();
     addMilestoneFormik.submitForm();
-    
+
     if (addProjectFormik.isValid && addMilestoneFormik.isValid) {
       console.log("Both forms submitted successfully");
     }
@@ -422,7 +427,10 @@ const ProjectModal = ({ open, handleClose }) => {
                 Milestones
               </Typography>
               {visibility.milestones && (
-                <Button sx={{ color: "#00A398", textTransform: "capitalize" }}>
+                <Button
+                  sx={{ color: "#00A398", textTransform: "capitalize" }}
+                  onClick={addMilestone}
+                >
                   <AddIcon style={styles.iconStyle} />
                   Add Milestone
                 </Button>
@@ -430,23 +438,29 @@ const ProjectModal = ({ open, handleClose }) => {
             </Box>
             {visibility.milestones && (
               <>
-                <Box sx={styles.flexBoxItem}>
-                  <InputBox
-                    label="Milestone Name"
-                    name="milestoneName"
-                    formik={addMilestoneFormik}
-                  />
-                  <InputBox
-                    label="Start Date"
-                    name="startDate"
-                    formik={addMilestoneFormik}
-                  />
-                  <InputBox
-                    label="End Date"
-                    name="endDate"
-                    formik={addMilestoneFormik}
-                  />
-                </Box>
+                {addMilestoneFormik?.values?.milestones?.map(
+                  (milestone, index) => (
+                    <Box key={index} sx={styles.flexBoxItem}>
+                      <InputBox
+                        label="Milestone Name"
+                        name={`milestones[${index}].milestoneName`}
+                        formik={addMilestoneFormik}
+                      />
+                      <InputBox
+                        type="date"
+                        label="Start Date"
+                        name={`milestones[${index}].startDate`}
+                        formik={addMilestoneFormik}
+                      />
+                      <InputBox
+                        type="date"
+                        label="End Date"
+                        name={`milestones[${index}].endDate`}
+                        formik={addMilestoneFormik}
+                      />
+                    </Box>
+                  )
+                )}
               </>
             )}
           </Box>
