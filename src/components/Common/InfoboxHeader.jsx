@@ -38,6 +38,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     fontSize: "13px",
+    textTransform:"capitalize",
   },
   appleSpan: {
     fontSize: "13px",
@@ -132,10 +133,10 @@ function InfoboxHeader({ head, page }) {
     <>
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
-          {/* <Typography sx={styles.companyTypography}>
-            Companies <ChevronRightIcon sx={{ fontSize: "17px" }} />
-            <span style={styles.appleSpan}>Apple</span>
-          </Typography> */}
+          <Typography sx={styles.companyTypography}>
+            {page} <ChevronRightIcon sx={{ fontSize: "17px" }} />
+            <span style={styles.appleSpan}>{head}</span>
+          </Typography>
           <Typography sx={styles.appleIncTypography}>
             {head}
             <ThemeProvider theme={theme}>
