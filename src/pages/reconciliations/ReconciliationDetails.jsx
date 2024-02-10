@@ -15,7 +15,7 @@ import axios from "axios";
 
 const fieldMapping = {
   Field0: "projectId",
-  Field1: "reconcileId",
+  Field1: "reconciliationIdentifier",
   Field2: "reconcileRnDHoursOverride",
   Field3: "timesheetId",
 };
@@ -181,7 +181,7 @@ function ReconciliationDetails() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={data?.reconcileId} page={"reconciliations"} />
+            <InfoboxHeader head={data?.reconciliationIdentifier} page={"reconciliations"} />
             <ReconciliationInfoboxTable data={overviewData} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>

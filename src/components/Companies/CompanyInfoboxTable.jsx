@@ -49,7 +49,7 @@ function CompanyInfoboxTable({ info }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>{info?.companyId}</TableCell>
+                <TableCell sx={styles.tableCell}>{info?.companyIdentifier}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.primaryContact}
                 </TableCell>

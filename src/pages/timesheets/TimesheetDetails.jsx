@@ -13,7 +13,7 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const fieldMapping = {
   Field0: "companyName",
-  Field1: "timesheetId",
+  Field1: "timesheetIdentifier",
   // Field2: "month",
   // Field3: "projectID",
 };
@@ -207,7 +207,7 @@ function TimesheetDetails() {
               mb: 3,
             }}
           >
-            <TimesheetInfoboxHeader head={data?.timesheetId} data={data} />
+            <TimesheetInfoboxHeader head={data?.timesheetIdentifier} data={data} />
             <TimesheetInfoboxTable info={data} />
           </Paper>
           <Paper

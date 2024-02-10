@@ -37,7 +37,7 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
                 {row?.companyName || ""}
               </span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.companyId || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
             <TableCell sx={cellLinkStyle}><Link to="/projects">{row?.projectsCount || ""}</Link></TableCell>
             <TableCell sx={cellLinkStyle}><Link to="/portfolios">{row?.portfoliosCount || ""}</Link></TableCell>
             <TableCell sx={cellStyle}>{row?.billingAddress || ""}</TableCell>

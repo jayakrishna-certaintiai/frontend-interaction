@@ -41,7 +41,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
                 {row?.projectName || ""}
               </span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row.projectId || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.projectIdentifier || ""}</TableCell>
             {/* company */}
             <TableCell sx={cellLinkStyle}>
               <span onClick={() => handleCompanyClick(row?.companyId)}>

@@ -41,7 +41,7 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <span onClick={() => handleTimesheetClick(row?.timesheetId)}>
-                {row?.timesheetId || ""}
+                {row?.timesheetIdentifier || ""}
               </span>
             </TableCell>
             <TableCell sx={cellStyle}>
