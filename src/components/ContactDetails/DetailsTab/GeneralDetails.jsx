@@ -30,13 +30,13 @@ function GeneralDetails({ data, editMode, handleChange }) {
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
-            label="First Name"
+            label="First Name*"
             value={data?.firstName || ""}
             onChange={(e) => handleChange("firstName", e.target.value)}
             disabled={!editMode}
           />
           <EditableInput
-            label="Last Name"
+            label="Last Name*"
             value={data?.lastName || ""}
             onChange={(e) => handleChange("lastName", e.target.value)}
             disabled={!editMode}
@@ -50,10 +50,10 @@ function GeneralDetails({ data, editMode, handleChange }) {
         </Box>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
-            label="Company Name"
+            label="Client Name"
             value={data?.companyName || ""}
             onChange={(e) => handleChange("companyName", e.target.value)}
-            disabled={!editMode}
+            disabled
           />
           <EditableInput
             label="Employee Title"
