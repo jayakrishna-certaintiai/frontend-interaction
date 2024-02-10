@@ -146,8 +146,11 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         values
       );
       console.log(response1.data.data);
-      handleClose();
-      getData();
+      if (response1?.data?.success) {
+        handleClose();
+        getData();
+      }
+      alert(response1?.data?.message);
     } catch (error) {
       console.error(error);
     }

@@ -48,6 +48,7 @@ function CompanyContacts({ data }) {
     try {
       const response = await axios.post(apiUrl, contactInfo);
       console.log(response.data);
+      alert(response?.data?.message);
       // Handle the response or refresh the contact list
     } catch (error) {
       console.error(error);

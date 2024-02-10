@@ -103,6 +103,7 @@ function Contacts() {
     const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
     try {
       const response = await axios.post(apiUrl, contactInfo);
+      alert(response?.data?.message);
       fetchData();
       console.log(response.data);
     } catch (error) {
