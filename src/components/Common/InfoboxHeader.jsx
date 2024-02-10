@@ -132,10 +132,10 @@ function InfoboxHeader({ head, page }) {
     <>
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
-          <Typography sx={styles.companyTypography}>
+          {/* <Typography sx={styles.companyTypography}>
             Companies <ChevronRightIcon sx={{ fontSize: "17px" }} />
             <span style={styles.appleSpan}>Apple</span>
-          </Typography>
+          </Typography> */}
           <Typography sx={styles.appleIncTypography}>
             {head}
             <ThemeProvider theme={theme}>

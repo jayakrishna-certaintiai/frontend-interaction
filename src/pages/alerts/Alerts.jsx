@@ -1,8 +1,48 @@
-import { Paper } from "@mui/material";
-import React from "react";
+import { Paper, Table, TableContainer } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
 import TableIntro from "../../components/Common/TableIntro";
+import { NotificationContext } from "../../context/NotificationContext";
+import TableHeader from "../../components/Common/TableHeader";
+import AlertsTableBody from "../../components/Alerts/AlertsTableBody";
+import CustomPagination from "../../components/Common/CustomPagination";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+
+const tableData = {
+  columns: ["Timestamp", "Alert", ""],
+};
 
 function Alerts() {
+  const { notifData } = useContext(NotificationContext);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+
+  const totalPages = Math.ceil(notifData?.tasks?.length / itemsPerPage);
+
+  const handleChangePage = (newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (items) => {
+    setItemsPerPage(items);
+    setCurrentPage(1);
+  };
+
+  let currentData = notifData?.tasks?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // Ensuring currentData always has 20 items
+  const placeholderRow = {};
+  while (currentData?.length < itemsPerPage) {
+    currentData.push(placeholderRow);
+  }
+
+  useEffect(() => {
+    const timeDifference = updateTimeDifference(notifData?.tasks, "timestamp");
+    setLatestUpdateTime(timeDifference);
+  }, [notifData]);
   return (
     <>
       <Paper
@@ -17,7 +57,27 @@ function Alerts() {
           boxShadow: "0px 3px 6px #0000001F",
         }}
       >
-        <TableIntro/>
+        <TableIntro
+          heading={"Alerts"}
+          page={"alerts"}
+          currentPage={currentPage}
+          itemsPerPage={itemsPerPage}
+          totalItems={notifData?.tasks?.length || 0}
+          latestUpdateTime={latestUpdateTime}
+        />
+        <TableContainer>
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <TableHeader tableData={tableData} />
+            <AlertsTableBody data={currentData} />
+          </Table>
+        </TableContainer>
+        <CustomPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+          minRows={20}
+        />
       </Paper>
     </>
   );

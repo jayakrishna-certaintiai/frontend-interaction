@@ -128,8 +128,14 @@ function TableIntro({
         <Box sx={{ flex: 1, display: "flex" }}>
           <Typography sx={styleConstants.titleStyle} onClick={handleClick}>
             {selectedItem}{" "}
-            <KeyboardArrowDownIcon sx={{ fontSize: "17px", ml: 0.5, mr: 1 }} />
-            <GiPin style={styleConstants.pinStyle} />
+            {!page === "alerts" && (
+              <>
+                <KeyboardArrowDownIcon
+                  sx={{ fontSize: "17px", ml: 0.5, mr: 1 }}
+                />
+                <GiPin style={styleConstants.pinStyle} />
+              </>
+            )}
           </Typography>
 
           <TableHeaderDropdown
@@ -149,7 +155,7 @@ function TableIntro({
             justifyContent: "flex-end",
           }}
         >
-          {!(page === "reconciliation") && (
+          {!(page === "reconciliation" || page==="alerts") && (
             <Button
               variant="contained"
               sx={styleConstants.newCompanyButtonStyle}

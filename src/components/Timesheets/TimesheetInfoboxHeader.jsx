@@ -106,10 +106,10 @@ function TimesheetInfoboxHeader({ head, data }) {
     <>
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
-          <Typography sx={styles.companyTypography}>
+          {/* <Typography sx={styles.companyTypography}>
             Companies &gt; Apple Inc. &gt; PR-000000049 &gt;
             <span style={styles.appleSpan}>TS_Oct23</span>
-          </Typography>
+          </Typography> */}
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
