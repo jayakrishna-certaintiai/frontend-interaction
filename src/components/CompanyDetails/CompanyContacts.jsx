@@ -1,19 +1,16 @@
-import React, {useState} from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 import ContactModal from "../Contacts/ContactModal";
+import { AuthContext } from "../../context/AuthProvider";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
 
 const tableData = {
-  columns: [
-    "Name",
-    "Title",
-    "Phone",
-    "Email Address",
-    "",
-  ],
+  columns: ["Name", "Title", "Phone", "Email Address", ""],
   rows: [
     {
       id: 1,
@@ -25,8 +22,38 @@ const tableData = {
   ],
 };
 
-function CompanyContacts({data}) {
+function CompanyContacts({ data }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const { authState } = useContext(AuthContext);
+  const [clientsData, setClientsData] = useState(null);
+
+  const fetchCompanyData = async () => {
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
+      );
+      setClientsData(response1.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchCompanyData();
+  }, []);
+
+  const addContact = async (contactInfo) => {
+    const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
+    // console.log("contactInfo:", contactInfo);
+    try {
+      const response = await axios.post(apiUrl, contactInfo);
+      console.log(response.data);
+      // Handle the response or refresh the contact list
+    } catch (error) {
+      console.error(error);
+      // Handle the error
+    }
+  };
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -54,13 +81,18 @@ function CompanyContacts({data}) {
               "&:hover": {
                 backgroundColor: "#00A398",
               },
-            }} 
+            }}
             onClick={() => setModalOpen(!modalOpen)}
           >
             <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
             New Contact
           </Button>
-        <ContactModal open={modalOpen} handleClose={handleModalClose} />
+          <ContactModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            onAddContact={addContact}
+            clients={clientsData}
+          />
         </Box>
       </Box>
       <Box>
@@ -68,12 +100,12 @@ function CompanyContacts({data}) {
           sx={{
             width: "100%",
             overflowX: "auto",
-            maxHeight:"50vh"
+            maxHeight: "50vh",
           }}
         >
           <Table aria-label="simple table" stickyHeader>
             <MiniTableHeader tableData={tableData} />
-            <CompanyDetailsTableBody filledRows={data}/> 
+            <CompanyDetailsTableBody filledRows={data} />
           </Table>
         </TableContainer>
       </Box>

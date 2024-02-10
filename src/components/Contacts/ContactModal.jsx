@@ -116,7 +116,6 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   };
 
   const handleAddContact = () => {
-    console.log(contactData);
     onAddContact(contactData);
     handleClose();
   };

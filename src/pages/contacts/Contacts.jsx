@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import TableIntro from "../../components/Common/TableIntro";
 import { Table, TableContainer, Paper } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
@@ -8,6 +8,7 @@ import CustomPagination from "../../components/Common/CustomPagination";
 import ContactModal from "../../components/Contacts/ContactModal";
 import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { AuthContext } from "../../context/AuthProvider";
 
 const tableData = {
   columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
@@ -27,13 +28,14 @@ const tableData = {
 };
 
 function Contacts() {
+  const { authState } = useContext(AuthContext);
+  const [clientsData, setClientsData] = useState(null);
   const [data, setData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [clientsData, setClientsData] = useState(null);
   // const [dummy, setDummy] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
@@ -66,11 +68,16 @@ function Contacts() {
       );
       // console.log(response.data.data);
       setData(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
+  const fetchCompanyData = async () => {
+    try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/001/get-company-list`
+        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
       );
-
       setClientsData(response1.data.data);
     } catch (error) {
       console.error(error);
@@ -79,6 +86,7 @@ function Contacts() {
 
   useEffect(() => {
     fetchData();
+    fetchCompanyData();
   }, []);
 
   const handleUploadClick = () => {
