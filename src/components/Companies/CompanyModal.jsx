@@ -9,9 +9,12 @@ import {
   Typography,
 } from "@mui/material";
 import { useFormik } from "formik";
-import { default as React } from "react";
+import { default as React, useContext } from "react";
 import * as yup from "yup";
 import InputBox from "../Common/InputBox";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
+import { AuthContext } from "../../context/AuthProvider";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -104,7 +107,8 @@ const styles = {
   },
 };
 
-const CompanyModal = ({ open, handleClose }) => {
+const CompanyModal = ({ open, handleClose, getData }) => {
+  const { authState } = useContext(AuthContext);
   const addCompanyFormik = useFormik({
     initialValues: {
       companyId: "",
@@ -131,9 +135,23 @@ const CompanyModal = ({ open, handleClose }) => {
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+      addCompany(values);
     },
   });
+
+  const addCompany = async (values) => {
+    try {
+      const response1 = await axios.post(
+        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/create-company`,
+        values
+      );
+      console.log(response1.data.data);
+      handleClose();
+      getData();
+    } catch (error) {
+      console.error(error);
+    }
+  };
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
