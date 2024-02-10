@@ -119,7 +119,6 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
     onAddContact(contactData);
     handleClose();
   };
-  console.log("clients:", clients);
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>

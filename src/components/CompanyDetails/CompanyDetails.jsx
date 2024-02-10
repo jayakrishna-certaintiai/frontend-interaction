@@ -1,289 +1,325 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   Box,
+  Button,
   Checkbox,
   Grid,
   InputBase,
   InputLabel,
   Typography,
 } from "@mui/material";
+import { useFormik } from "formik";
+import * as yup from "yup";
+import axios from "axios";
 import UpdationDetails from "../Common/UpdationDetails";
+import { AuthContext } from "../../context/AuthProvider";
+import { BaseURL } from "../../constants/Baseurl";
+import InputBox from "../Common/InputBox";
+import EditIcon from "@mui/icons-material/Edit";
+import SaveIcon from "@mui/icons-material/Save";
+
+const validationSchema = yup.object({
+  companyName: yup
+    .string("Enter your Company Name")
+    .required("Company Name is required"),
+  companyId: yup
+    .string("Enter your Company Id")
+    .required("Company Id is required"),
+});
 
 const styles = {
-  mainBox: {
+  upperBox: {
+    display: "flex",
+    justifyContent: "space-between",
+    px: 2,
+    py: 1,
     borderTop: "1px solid #E4E4E4",
-    p: 1,
   },
-  label: {
-    color: "#404040",
-    fontSize: "13px",
-    fontWeight: 500,
+  flexBox: {
+    display: "flex",
+    flexDirection: "column",
+    // borderBottom: "1px solid #E4E4E4",
   },
-  inputBase: {
+  flexBoxItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    mt: 1,
+    gap: 2,
+    px: 2,
+  },
+  updateInfo: {
+    color: "#9F9F9F",
+    fontSize: "12px",
+  },
+  editButton: {
     borderRadius: "20px",
-    height: "40px",
-    border: "1px solid #E4E4E4",
-    pl: 1,
-    mb: 0.5,
+    backgroundColor: "#00A398",
+    color: "white",
+    textTransform: "capitalize",
+    height: "30px",
+    "&:hover": { backgroundColor: "#00A398" },
   },
-  gridItem: {
-    mb: 1,
+  editIcon: {
+    fontSize: "20px",
+    mr: 1,
   },
 };
 
 function CompanyDetails({ data, latestUpdateTime }) {
   const [editMode, setEditMode] = useState(false);
+  const { authState } = useContext(AuthContext);
+  const addCompanyFormik = useFormik({
+    initialValues: {
+      companyId: data?.companyId,
+      parentCompanyId: data?.parentCompanyId,
+      companyName: data?.companyName,
+      billingAddress: data?.billingAddress,
+      billingState: data?.billingState,
+      billingCountry: data?.billingCountry,
+      billingCity: data?.billingCity,
+      shippingAddress: data?.shippingAddress,
+      shippingCity: data?.shippingCity,
+      shippingState: data?.shippingState,
+      shippingCountry: data?.shippingCountry,
+      industry: data?.industry,
+      email: data?.email,
+      phone: data?.phone,
+      emplyyeesCount: data?.emplyyeesCount,
+      status: data?.status,
+      annualRevenue: data?.annualRevenue,
+      SLA: data?.SLA,
+      SLASerialNumber: data?.SLASerialNumber,
+      SLAExpiration: data?.SLAExpiration,
+      noOfLocation: data?.noOfLocation,
+    },
+    enableReinitialize: true,
+    validationSchema: validationSchema,
+    onSubmit: (values) => {
+      EditCompany(values);
+    },
+  });
 
-  const handleEditClick = async () => {
-    if (editMode) {
-      setEditMode(false);
-    } else {
-      // Toggle the edit mode
-      setEditMode(true);
+  const EditCompany = async (values) => {
+    try {
+      const response1 = await axios.put(
+        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${data?.companyId}/edit-company`,
+        values
+      );
+      console.log(response1.data.data);
+      if (response1?.data?.success) {
+        setEditMode(false);
+      }
+      alert(response1?.data?.message);
+    } catch (error) {
+      console.error(error);
     }
   };
+
   return (
-    <>
-      <Box sx={styles.mainBox}>
-        <UpdationDetails edit={editMode} handleEditClick={handleEditClick} latestUpdateTime={latestUpdateTime}/>
+    <form onSubmit={addCompanyFormik.handleSubmit}>
+      <Box sx={styles.upperBox}>
+        <Box>
+          <Typography sx={styles.updateInfo}>
+            Updated {latestUpdateTime}
+          </Typography>
+          <Typography sx={styles.updateInfo}>
+            Updated by: Prabhu Balakrishnan
+          </Typography>
+        </Box>
+        {editMode ? (
+          <div style={{ display: "flex", gap: "20px" }}>
+            <Button
+              variant="contained"
+              sx={styles.editButton}
+              onClick={() => setEditMode(false)}
+            >
+              Cancel
+            </Button>
+            <Button variant="contained" sx={styles.editButton} type="submit">
+              Save Changes
+            </Button>
+          </div>
+        ) : (
+          <Button
+            variant="contained"
+            startIcon={<EditIcon sx={styles.editIcon} />}
+            sx={styles.editButton}
+            onClick={() => setEditMode(true)}
+          >
+            Edit
+          </Button>
+        )}
       </Box>
+      <Box sx={styles.flexBox}>
+        <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
+        <Box sx={styles.flexBoxItem}>
+          <InputBox
+            label="Client Name"
+            name="companyName"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+            required={true}
+          />
+          <InputBox
+            label="Client ID"
+            name="companyId"
+            formik={addCompanyFormik}
+            disabled={true}
+            required={true}
+          />
+          <InputBox
+            label="Parent Client"
+            name="parentCompanyId"
+            formik={addCompanyFormik}
+            disabled={true}
+          />
+        </Box>
+        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+          <InputBox
+            label="Industry"
+            name="industry"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+          <InputBox
+            label="Phone"
+            name="phone"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+          <InputBox
+            label="Email Address"
+            name="email"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+        </Box>
+        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+          <InputBox
+            label="Annual Revenue"
+            name="annualRevenue"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+          <InputBox
+            label="Employees"
+            name="emplyyeesCount"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+          <InputBox
+            label="Status"
+            name="status"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+        </Box>
+        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+          <InputBox
+            label="SLA"
+            name="SLA"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+          <InputBox
+            label="SLA Serial Number"
+            name="SLASerialNumber"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+          <InputBox
+            label="SLA Expiration"
+            name="SLAExpiration"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+        </Box>
+        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+          <InputBox
+            label="Number of Location"
+            name="noOfLocation"
+            formik={addCompanyFormik}
+            disabled={!editMode}
+          />
+        </Box>
+      </Box>
+      {/* Contact */}
+      <Box sx={styles.flexBox}>
+        <Typography sx={{ fontWeight: 600, px: 2 }}>Billing Address</Typography>
 
-      <Grid container spacing={2} sx={{ px: 2 }}>
-        {/* General Section */}
-        <Grid item xs={12}>
-          <Typography sx={{ fontWeight: 600 }}>General</Typography>
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Client Name</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.companyName || ""}
+        <Box sx={styles.flexBoxItem}>
+          <InputBox
+            label="Address Line"
+            name="billingAddress"
+            formik={addCompanyFormik}
             disabled={!editMode}
           />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Client ID</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.companyId || ""}
+          <InputBox
+            label="City"
+            name="billingCity"
+            formik={addCompanyFormik}
             disabled={!editMode}
           />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Parent Client</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.parentCompanyId || ""}
+          <InputBox
+            label="State"
+            name="billingState"
+            formik={addCompanyFormik}
             disabled={!editMode}
           />
-        </Grid>
-
-        {/* Industry, Phone, Email Address */}
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Industry</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.industry || ""}
+        </Box>
+        <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
+          <InputBox
+            label="Country"
+            name="billingCountry"
+            formik={addCompanyFormik}
             disabled={!editMode}
           />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Phone</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.phone || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Email Address</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.email || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-
-        {/* Annual Revenue, Employees, Status */}
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Annual Revenue</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.annualRevenue || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Employees</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.emplyyeesCount || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Status</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.status || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-
-        {/* SLA, SLA Serial Number, SLA Expiration */}
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>SLA</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.SLA || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>SLA Serial Number</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.SLASerialNumber || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>SLA Expiration</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.SLAExpiration || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-
-        {/* Number of Location */}
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Number of Location</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.noOfLocation || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-
-        {/* Billing Address Section */}
-        <Grid item xs={12}>
-          <Typography sx={{ fontWeight: 600 }}>Billing Address</Typography>
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Address Line</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.billingAddress || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>City</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.billingCity || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>State</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.billingState || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Country</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.billingCountry || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Zip Code</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.companyCode || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-
-        {/* Shipping Address Section */}
-        <Grid item xs={12}>
-          <Typography sx={{ fontWeight: 600 }}>Shipping Address</Typography>
+          {/* <InputBox label="Zip Code" name="billingZipCode" formik={addCompanyFormik}
+          disabled={!editMode} /> */}
+        </Box>
+      </Box>
+      <Box sx={styles.flexBox}>
+        <Typography sx={{ fontWeight: 600, px: 2 }}>
+          Shipping Address
+        </Typography>
+        <Typography sx={{ display: "flex", alignItems: "center", ml: 1 }}>
           <Checkbox
             sx={{ color: "#00A398", "&.Mui-checked": { color: "#00A398" } }}
           />{" "}
           Same as Billing Address
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Address Line</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.shippingAddress || ""}
+        </Typography>
+        <Box sx={styles.flexBoxItem}>
+          <InputBox
+            label="Address Line"
+            name="shippingAddress"
+            formik={addCompanyFormik}
             disabled={!editMode}
           />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>City</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.shippingCity || ""}
+          <InputBox
+            label="City"
+            name="shippingCity"
+            formik={addCompanyFormik}
             disabled={!editMode}
           />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>State</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.shippingState || ""}
+          <InputBox
+            label="State"
+            name="shippingState"
+            formik={addCompanyFormik}
             disabled={!editMode}
           />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Country</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.shippingCountry || ""}
+        </Box>
+        <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
+          <InputBox
+            label="Country"
+            name="shippingCountry"
+            formik={addCompanyFormik}
             disabled={!editMode}
           />
-        </Grid>
-        <Grid item xs={12} md={4} sx={styles.gridItem}>
-          <InputLabel sx={styles.label}>Zip Code</InputLabel>
-          <InputBase
-            type="text"
-            sx={styles.inputBase}
-            value={data?.companyCode || ""}
-            disabled={!editMode}
-          />
-        </Grid>
-      </Grid>
-    </>
+          {/* <InputBox label="Zip Code" name="shippingZipCode" formik={addCompanyFormik}
+          disabled={!editMode} /> */}
+        </Box>
+      </Box>
+    </form>
   );
 }
 
