@@ -29,7 +29,7 @@ function AlertsTableBody({ data }) {
           ) : (
             <TableCell sx={cellStyle} />
           )}
-          <TableCell sx={cellStyle}>{row?.task || ""}</TableCell>
+          <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.task || ""}</TableCell>
           <TableCell sx={cellStyle}>
             {row?.timestamp && <OpenIconButton />}
           </TableCell>

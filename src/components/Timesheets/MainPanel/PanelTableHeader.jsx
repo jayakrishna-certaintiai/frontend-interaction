@@ -26,7 +26,7 @@ function PanelTableHeader({ tableData, page }) {
               key={index}
               sx={{
                 ...headerCellStyle,
-                textAlign: page==="alerts" ? (index===0 ? "left" : "center") : "center",
+                textAlign: page === "alerts" && (index === 0 || index === 1) ? "left" : "center",
               }}
             >
               {column}

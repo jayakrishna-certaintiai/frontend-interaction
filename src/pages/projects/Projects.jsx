@@ -11,7 +11,6 @@ import {
 import {
   getMonthYear,
   getTimeDifference,
-  updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
