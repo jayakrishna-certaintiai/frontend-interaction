@@ -9,16 +9,16 @@ const styles = {
     boxStyle: { display: "flex", justifyContent: "space-between" }
   };
 
-function UpdationDetails2({items}) {
+function UpdationDetails2({items, latestUpdateTime, modifiedBy}) {
   return (
     <>
         <Box sx={styles.boxStyle}>
           <Box>
             <Typography sx={styles.updateInfo}>
-              {items && `${items} items \u2022`} Updated 3 minutes ago
+              {items && `${items} items \u2022`} Updated {latestUpdateTime}
             </Typography>
             <Typography sx={styles.updateInfo}>
-              Updated by: Prabhu Balakrishnan
+              Updated by: {modifiedBy}
             </Typography>
           </Box>
         </Box>

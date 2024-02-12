@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import UpdationDetails from "../Common/UpdationDetails";
 import { Box } from "@mui/material";
 import { BaseURL } from "../../constants/Baseurl";
@@ -47,7 +47,8 @@ const styles = {
   },
 };
 
-function Details({ data, latestUpdateTime }) {
+function Details({ data, latestUpdateTime, modifiedBy }) {
+  console.log("data", data);
   const [editMode, setEditMode] = useState(false);
   const [editedValues, setEditedValues] = useState({
     projectName: data?.overview?.[0]?.projectName || "",
@@ -67,6 +68,27 @@ function Details({ data, latestUpdateTime }) {
     techStack: data?.overview?.[0]?.techStack || "",
     description: data?.overview?.[0]?.description || "",
   });
+
+  useEffect(() => {
+    setEditedValues({
+      projectName: data?.overview?.[0]?.projectName || "",
+      status: data?.overview?.[0]?.status || "",
+      projectPortfolio: data?.overview?.[0]?.projectPortfolio || "",
+      projectManager: data?.overview?.[0]?.projectManager || "",
+      projectType: data?.overview?.[0]?.projectType || "",
+      projectsIndustry: data?.overview?.[0]?.projectsIndustry || "",
+      accountingYear: data?.overview?.[0]?.accountingYear || "",
+      natureofProject: data?.overview?.[0]?.natureofProject || "",
+      EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || "",
+      plannedDuration: data?.overview?.[0]?.plannedDuration || "",
+      actualStartDate: data?.overview?.[0]?.actualStartDate || "",
+      actualEndDate: data?.overview?.[0]?.actualEndDate || "",
+      actualDuration: data?.overview?.[0]?.actualDuration || "",
+      successCriteria: data?.overview?.[0]?.successCriteria || "",
+      techStack: data?.overview?.[0]?.techStack || "",
+      description: data?.overview?.[0]?.description || "",
+    });
+  }, [data]);
 
   const handleEditChange = (field, value) => {
     setEditedValues((prevValues) => ({
@@ -117,7 +139,12 @@ function Details({ data, latestUpdateTime }) {
   return (
     <>
       <Box sx={styles.mainBox}>
-        <UpdationDetails handleEditClick={handleEditClick} edit={editMode} latestUpdateTime={latestUpdateTime}/>
+        <UpdationDetails
+          handleEditClick={handleEditClick}
+          edit={editMode}
+          latestUpdateTime={latestUpdateTime}
+          modifiedBy={modifiedBy}
+        />
       </Box>
 
       <BasicDetails

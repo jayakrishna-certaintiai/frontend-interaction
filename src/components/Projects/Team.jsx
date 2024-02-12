@@ -34,8 +34,7 @@ const tableData = {
   ],
 };
 
-function Team({data}) {
-
+function Team({ data, latestUpdateTime, modifiedBy }) {
   return (
     <>
       <Box
@@ -47,7 +46,11 @@ function Team({data}) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={data?.length} />
+          <UpdationDetails2
+            items={data?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
+          />
           <Button
             sx={{
               textTransform: "capitalize",

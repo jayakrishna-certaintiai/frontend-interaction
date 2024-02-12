@@ -18,11 +18,12 @@ const styles = {
   },
 };
 
-function Financial({ data, totalExpense, totalBudget, rndExpense, date }) {
+function Financial({ data, totalExpense, totalBudget, rndExpense, date, latestUpdateTime, modifiedBy }) {
+  // console.log("data:", data)
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
-        <UpdationDetails />
+        <UpdationDetails latestUpdateTime={latestUpdateTime} modifiedBy={modifiedBy}/>
         <Box
           sx={{
             display: "flex",

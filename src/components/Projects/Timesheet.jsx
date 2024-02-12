@@ -68,8 +68,7 @@ const tableData = {
   ],
 };
 
-function Timesheet({data}) {
-
+function Timesheet({ data, latestUpdateTime, modifiedBy }) {
   return (
     <>
       <Box
@@ -80,7 +79,11 @@ function Timesheet({data}) {
           flexDirection: "column",
         }}
       >
-        <UpdationDetails2 items={data?.length} />
+        <UpdationDetails2
+          items={data?.length}
+          latestUpdateTime={latestUpdateTime}
+          modifiedBy={modifiedBy}
+        />
       </Box>
       <Box>
         <TableContainer
