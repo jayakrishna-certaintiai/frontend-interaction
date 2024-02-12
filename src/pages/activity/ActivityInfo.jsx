@@ -11,6 +11,8 @@ import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
 import FilledButton from "../../components/button/FilledButton";
 import { TiArrowForward } from "react-icons/ti";
 import { MdOutlineReply } from "react-icons/md";
+import AddNoteModal from "../../components/Projects/AddNoteModal";
+import ReplyModal from "../../components/Activity/ReplyModal";
 
 const arr = [
   "Interaction",
@@ -25,12 +27,17 @@ const fieldMapping = {
 };
 
 function ActivityInfo() {
+  const [noteModal, setNoteModal] = useState(false);
   const [selectedTab, setSelectedTab] = useState("Interaction");
   const [data, setData] = useState(null);
   const [ActivityData, setActivityData] = useState(null);
   const [InteractionData, setInteractionData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+
+  const handleNoteModalClose = () => {
+    setNoteModal(false);
+  };
 
   const handleSelectedItem = (selectedItemData) => {
     setData(selectedItemData);
@@ -243,7 +250,7 @@ function ActivityInfo() {
                       >
                         <FilledButton
                           btnname="Reply"
-                          onClick={() => console.log("first")}
+                          onClick={() => setNoteModal(!noteModal)}
                           Icon={<MdOutlineReply />}
                         />
                         <FilledButton
@@ -257,6 +264,7 @@ function ActivityInfo() {
                 </div>
               )}
             </Paper>
+            <ReplyModal open={noteModal} handleClose={handleNoteModalClose} />
           </Box>
         </Box>
       </Box>
