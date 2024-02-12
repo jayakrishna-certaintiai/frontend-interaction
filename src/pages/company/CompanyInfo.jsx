@@ -14,7 +14,12 @@ import axios from "axios";
 import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
-import { updateTimeDiff, updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import {
+  getTimeDifference,
+  updateTimeDiff,
+  updateTimeDifference,
+} from "../../utils/helper/UpdateTimeDifference";
+import moment from "moment";
 
 const arr = [
   "Highlights",
@@ -48,6 +53,12 @@ function CompanyInfo() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
+    useState("Just now");
+  const [latestContactUpdateTime, setLatestContactUpdateTime] =
+    useState("Just now");
+  const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
+    useState("Just now");
   const { authState } = useContext(AuthContext);
 
   const handleSelectedTab = (tab) => {
@@ -182,9 +193,17 @@ function CompanyInfo() {
   }, [companyData]);
 
   useEffect(() => {
-    const timeDifference = updateTimeDiff(companyDetails?.createdTime);
-    setLatestUpdateTime(timeDifference);
-  }, [companyDetails]);
+    const timeDifference = companyDetails?.modifiedTime
+      ? updateTimeDiff(companyDetails?.modifiedTime)
+      : updateTimeDiff(companyDetails?.createdTime);
+    setLatestDetailUpdateTime(timeDifference);
+
+    const timeDifference1 = getTimeDifference(companyProjects, "modifiedTime");
+    setLatestProjectUpdateTime(timeDifference1);
+    const timeDifference2 = getTimeDifference(companyContacts, "modifiedTime");
+
+    setLatestContactUpdateTime(timeDifference2);
+  }, [companyDetails, companyProjects, companyContacts]);
 
   return (
     <>
@@ -194,7 +213,7 @@ function CompanyInfo() {
         <Paper
           sx={{
             display: "flex",
-            width:"23%",
+            width: "23%",
             borderRadius: "20px",
             flexDirection: "column",
             height: "100vh",
@@ -218,7 +237,7 @@ function CompanyInfo() {
             />
           </Box>
         </Paper>
-        <Box sx={{ width:"77%", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -233,7 +252,7 @@ function CompanyInfo() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width:"66%",
+                width: "66%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -248,17 +267,29 @@ function CompanyInfo() {
                   totalBudget={sortedData?.sortedTotalBudgets}
                   totalExpense={sortedData?.sortedTotalExpenses}
                   rndExpense={sortedData?.sortedRndExpenses}
-                  date={sortedData?.sortedDates} 
+                  date={sortedData?.sortedDates}
                 />
               )}
               {selectedTab === "Details" && (
-                <CompanyDetails data={companyDetails} latestUpdateTime={latestUpdateTime}/>
+                <CompanyDetails
+                  data={companyDetails}
+                  latestUpdateTime={latestDetailUpdateTime}
+                  modifiedBy={companyDetails?.modifiedBy}
+                />
               )}
               {selectedTab === "Contacts" && (
-                <CompanyContacts data={companyContacts} />
+                <CompanyContacts
+                  data={companyContacts}
+                  latestUpdateTime={latestContactUpdateTime?.difference}
+                  modifiedBy= {latestContactUpdateTime?.modifiedBy}
+                />
               )}
               {selectedTab === "Projects" && (
-                <CompanyProjects data={companyProjects} />
+                <CompanyProjects
+                  data={companyProjects}
+                  latestUpdateTime={latestProjectUpdateTime?.difference}
+                  modifiedBy= {latestContactUpdateTime?.modifiedBy}
+                />
               )}
               {selectedTab === "Workflows" && <ComingSoonTab />}
               {selectedTab === "Documents" && <ComingSoonTab />}
@@ -272,7 +303,7 @@ function CompanyInfo() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width:"34%",
+                width: "34%",
                 height: "70vh",
                 boxShadow: "0px 3px 6px #0000001F",
               }}

@@ -65,7 +65,7 @@ const styles = {
   },
 };
 
-function CompanyDetails({ data, latestUpdateTime }) {
+function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
   const [editMode, setEditMode] = useState(false);
   const { authState } = useContext(AuthContext);
   const addCompanyFormik = useFormik({
@@ -123,7 +123,7 @@ function CompanyDetails({ data, latestUpdateTime }) {
             Updated {latestUpdateTime}
           </Typography>
           <Typography sx={styles.updateInfo}>
-            Updated by: Prabhu Balakrishnan
+            Updated by: {modifiedBy}
           </Typography>
         </Box>
         {editMode ? (

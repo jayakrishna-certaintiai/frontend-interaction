@@ -10,7 +10,7 @@ import {
 } from "../../utils/helper/DiffBwDays";
 import {
   getMonthYear,
-  updateTimeDifference,
+  getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
@@ -72,7 +72,7 @@ function Projects() {
   }, []);
   // console.log(projectIds, rndPercentages)
   useEffect(() => {
-    const timeDifference = updateTimeDifference(data);
+    const timeDifference = getTimeDifference(data, "modifiedTime");
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
@@ -144,7 +144,11 @@ function Projects() {
           boxShadow: "0px 3px 6px #0000001F",
         }}
       >
-        <ProjectsTableStack data={data} getData={fetchProjectData} latestUpdateTime={latestUpdateTime} />
+        <ProjectsTableStack
+          data={data}
+          getData={fetchProjectData}
+          latestUpdateTime={latestUpdateTime?.difference}
+        />
       </Paper>
     </>
   );

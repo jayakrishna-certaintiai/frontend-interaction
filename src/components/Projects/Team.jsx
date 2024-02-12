@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import TeamTableBody from "./TeamTableBody";
+import TeamModal from "./Team/TeamModal";
 
 const tableData = {
   columns: [
@@ -34,8 +35,12 @@ const tableData = {
   ],
 };
 
-function Team({data}) {
+function Team({ data, latestUpdateTime, modifiedBy }) {
+  const [modalOpen, setModalOpen] = useState(false);
 
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
   return (
     <>
       <Box
@@ -47,7 +52,11 @@ function Team({data}) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={data?.length} />
+          <UpdationDetails2
+            items={data?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
+          />
           <Button
             sx={{
               textTransform: "capitalize",
@@ -59,10 +68,12 @@ function Team({data}) {
                 backgroundColor: "#00A398",
               },
             }}
+            onClick={() => setModalOpen(!modalOpen)}
           >
             <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
             New Team Member
           </Button>
+          <TeamModal open={modalOpen} handleClose={handleModalClose} />
         </Box>
       </Box>
       <Box>

@@ -4,7 +4,7 @@ import { Box, InputBase, InputLabel } from "@mui/material";
 const styles = {
   inputBase: {
     borderRadius: "20px",
-    height: "40px",
+    height: "32px",
     border: "1px solid #E4E4E4",
     pl: 1,
     mb: 0.5,

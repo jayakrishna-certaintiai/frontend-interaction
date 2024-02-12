@@ -64,6 +64,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
               }
               onChange={(e) => handleEditChange("kickoffDate", e.target.value)}
               disabled
+              type="date"
             //   disabled={!editMode}
             />
             <EditableInput
@@ -75,6 +76,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
               }
               onChange={(e) => handleEditChange("deadlineDate", e.target.value)}
               disabled
+              type="date"
             //   disabled={!editMode}
             />
             <EditableInput
@@ -88,6 +90,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
                 handleEditChange("plannedDuration", e.target.value)
               }
               disabled={!editMode}
+              type="number"
             />
           </Box>
           <Box sx={styles.flexBoxItem}>
@@ -102,6 +105,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
                 handleEditChange("actualStartDate", e.target.value)
               }
               disabled={!editMode}
+              type="date"
             />
             <EditableInput
               label="Actual End Date"
@@ -114,6 +118,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
                 handleEditChange("actualEndDate", e.target.value)
               }
               disabled={!editMode}
+              type="date"
             />
             <EditableInput
               label="Actual Duration"
@@ -126,6 +131,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
                 handleEditChange("actualDuration", e.target.value)
               }
               disabled={!editMode}
+              type="number"
             />
           </Box>
         </>
