@@ -22,7 +22,7 @@ const styles = {
     },
   };
 
-function UpdationDetails({handleEditClick, edit, latestUpdateTime}) {
+function UpdationDetails({handleEditClick, edit, latestUpdateTime, modifiedBy}) {
   return (
     <>
         <Box sx={{ display: "flex", justifyContent: "space-between", p:1 }}>
@@ -31,7 +31,7 @@ function UpdationDetails({handleEditClick, edit, latestUpdateTime}) {
               Updated {latestUpdateTime}
             </Typography>
             <Typography sx={styles.updateInfo}>
-              Updated by: Prabhu Balakrishnan
+              Updated by: {modifiedBy}
             </Typography>
           </Box>
           <Button

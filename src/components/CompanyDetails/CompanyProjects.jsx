@@ -32,7 +32,7 @@ const tableData = {
   ],
 };
 
-function CompanyProjects({ data }) {
+function CompanyProjects({ data, latestUpdateTime, modifiedBy }) {
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
@@ -50,7 +50,7 @@ function CompanyProjects({ data }) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={data?.length} />
+          <UpdationDetails2 items={data?.length} latestUpdateTime={latestUpdateTime} modifiedBy={modifiedBy}/>
           <Button
             sx={{
               textTransform: "capitalize",

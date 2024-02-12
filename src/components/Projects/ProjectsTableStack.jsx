@@ -20,7 +20,7 @@ const tableData = {
   ],
 };
 
-function ProjectsTableStack({ data, getData }) {
+function ProjectsTableStack({ data, getData, latestUpdateTime }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
@@ -89,6 +89,7 @@ function ProjectsTableStack({ data, getData }) {
         onUploadClick={handleUploadClick}
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
+        latestUpdateTime={latestUpdateTime}
       />
       <ProjectModal open={modalOpen} getData={getData} handleClose={handleModalClose} />
       <TableContainer

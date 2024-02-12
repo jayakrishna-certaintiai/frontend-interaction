@@ -7,7 +7,7 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import { BaseURL } from "../../constants/Baseurl";
-import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
+import { getDateWithTime, getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import FilledButton from "../../components/button/FilledButton";
 import { TiArrowForward } from "react-icons/ti";
 import { MdOutlineReply } from "react-icons/md";
@@ -34,6 +34,7 @@ function ActivityInfo() {
   const [InteractionData, setInteractionData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const handleNoteModalClose = () => {
     setNoteModal(false);
@@ -85,6 +86,12 @@ function ActivityInfo() {
     fetchData();
   }, [data]);
 
+  useEffect(() => {
+    const timeDifference = getTimeDifference(ActivityData, "modifiedTime");
+    setLatestUpdateTime(timeDifference);
+
+  }, [ActivityData]);
+
   const handleSearch = (input) => {
     setSearch(input);
   };
@@ -134,6 +141,7 @@ function ActivityInfo() {
             items={["All Activity", "Starred"]}
             data={filteredRows}
             onSearch={handleSearch}
+            latestUpdateTime={latestUpdateTime?.difference}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
