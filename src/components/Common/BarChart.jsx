@@ -29,7 +29,7 @@ function BarChart({
 
   const categoryToDataMap = {};
   categories?.forEach((category, index) => {
-    categoryToDataMap[category] = data[index];
+    categoryToDataMap[category] = data?.[index];
   });
 
   const categoryDataPairs = Object.entries(categoryToDataMap).map(

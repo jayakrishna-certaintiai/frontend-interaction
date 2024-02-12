@@ -46,6 +46,7 @@ const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem("tokens");
     localStorage.removeItem("role");
+    localStorage.removeItem("userid");
     setAuthState({
       isLoggedIn: false,
       userInfo: null,

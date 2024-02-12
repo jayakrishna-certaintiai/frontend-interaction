@@ -72,12 +72,12 @@ function Home() {
     const fetchData = async () => {
       try {
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/home/${authState?.userInfo?.userId}/get-kpis`
+          `${BaseURL}/api/v1/home/${localStorage.getItem("userid")}/get-kpis`
         );
         setCompanies(response1.data.data?.rndPercent?.companyName);
         setRndExpenses(response1.data.data?.rndPercent?.percentageRnD);
         setProjects(response1.data.data?.hoursPercent?.projectName);
-        setUncertainHrs(response1.data.data?.hoursPercent?.percentageRnDHours);
+        setUncertainHrs(response1.data.data?.hoursPercent?.percentageRnDHour);
         setTimesheets(response1.data.data?.projectsClaim?.timesheets);
         setTotalUncertainHrs(
           response1.data.data?.projectsClaim?.totalUncertainHours
@@ -151,7 +151,6 @@ function Home() {
             redirect={false}
             customLabel={customLabel3}
           />
-          {/* <DonutChart title={"R&D Claims This Year"} /> */}
         </Paper>
       </Box>
       <Box sx={layoutBoxStyle}>

@@ -142,7 +142,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
   const addCompany = async (values) => {
     try {
       const response1 = await axios.post(
-        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/create-company`,
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/create-company`,
         values
       );
       console.log(response1.data.data);

@@ -102,7 +102,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
   const EditCompany = async (values) => {
     try {
       const response1 = await axios.put(
-        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${data?.companyId}/edit-company`,
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${data?.companyId}/edit-company`,
         values
       );
       console.log(response1.data.data);
