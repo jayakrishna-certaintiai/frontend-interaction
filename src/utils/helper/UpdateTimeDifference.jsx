@@ -74,5 +74,5 @@ export const getDateWithTime = (date = new Date()) => {
   return moment(date)?.format("DD/MM/YYYY HH:mm:ss");
 };
 export const getMonthYear = (date = new Date()) => {
-  return moment(date)?.format("MM/YY");
+  return moment(date)?.format("DD/MM");
 };

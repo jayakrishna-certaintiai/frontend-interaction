@@ -195,7 +195,7 @@ const ProjectModal = ({ open, handleClose, getData }) => {
   const addProject = async (values) => {
     try {
       const response1 = await axios.post(
-        `${BaseURL}/api/v1/projects/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/add-project`,
+        `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId}/add-project`,
         values
       );
       console.log(response1.data.data);
@@ -214,7 +214,7 @@ const ProjectModal = ({ open, handleClose, getData }) => {
     for (const milestone of values) {
       try {
         const response1 = await axios.post(
-          `${BaseURL}/api/v1/projects/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/${projectId}/add-new-milestone`,
+          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId}/${projectId}/add-new-milestone`,
           milestone
         );
         console.log(response1.data.data);

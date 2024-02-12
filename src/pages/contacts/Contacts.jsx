@@ -76,7 +76,7 @@ function Contacts() {
   const fetchCompanyData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
       );
       setClientsData(response1.data.data);
     } catch (error) {
