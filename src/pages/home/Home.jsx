@@ -62,9 +62,11 @@ function Home() {
   const { authState } = useContext(AuthContext);
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
-  const [projects, setProjects] = useState(null);
   const [rndExpenses, setRndExpenses] = useState(null);
+  const [projects, setProjects] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
+  const [timesheets, setTimesheets] = useState(null);
+  const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -72,23 +74,14 @@ function Home() {
         const response1 = await axios.get(
           `${BaseURL}/api/v1/home/${authState?.userInfo?.userId}/get-kpis`
         );
-        const companiesData = response1.data.data?.rndPercent?.map(
-          (item) => item?.companyName
+        setCompanies(response1.data.data?.rndPercent?.companyName);
+        setRndExpenses(response1.data.data?.rndPercent?.percentageRnD);
+        setProjects(response1.data.data?.hoursPercent?.projectName);
+        setUncertainHrs(response1.data.data?.hoursPercent?.percentageRnDHours);
+        setTimesheets(response1.data.data?.projectsClaim?.timesheets);
+        setTotalUncertainHrs(
+          response1.data.data?.projectsClaim?.totalUncertainHours
         );
-        const rndExpensesData = response1.data.data?.rndPercent?.map((item) =>
-          Number(item?.percentageRnD)
-        );
-        const projectsData = response1.data.data?.hoursPercent?.map(
-          (item) => item?.projectName
-        );
-        const uncertainHrsData = response1.data.data?.hoursPercent?.map(
-          (item) => Number(item?.percentageRnDHours)
-        );
-
-        setCompanies(companiesData);
-        setRndExpenses(rndExpensesData);
-        setProjects(projectsData);
-        setUncertainHrs(uncertainHrsData);
       } catch (error) {
         console.error(error);
       }
@@ -116,6 +109,11 @@ function Home() {
   const customLabel = {
     rotation: 0,
     format: "{text}%",
+    overflow: "justify",
+  };
+  const customLabel3 = {
+    rotation: 0,
+    format: "{text}H",
     overflow: "justify",
   };
   return (
@@ -146,7 +144,14 @@ function Home() {
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
-          <DonutChart title={"R&D Claims This Year"} />
+          <BarChart
+            title={"Total Uncertain Hours By Timesheet (in hrs)"}
+            data={totalUncertainHrs}
+            categories={timesheets}
+            redirect={false}
+            customLabel={customLabel3}
+          />
+          {/* <DonutChart title={"R&D Claims This Year"} /> */}
         </Paper>
       </Box>
       <Box sx={layoutBoxStyle}>

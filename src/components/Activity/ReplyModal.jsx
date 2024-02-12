@@ -14,11 +14,14 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: 2,
-    boxShadow: 3,
     borderRadius: "20px",
     margin: "auto",
     maxWidth: "90%",
     width: 400,
+    position: "absolute",
+    right: "2%",
+    bottom: "0%",
+    transform: "translate(-0%, -0%)",
   },
   titleStyle: {
     borderBottom: "1px solid #E4E4E4",
@@ -89,7 +92,7 @@ const styles = {
     border: "1px solid #E4E4E4",
     pl: 1,
     mb: 0.5,
-    width: "100%",
+    width: "300px",
   },
 };
 
@@ -100,8 +103,15 @@ const ReplyModal = ({ open, handleClose }) => {
         <Typography variant="h6" sx={styles.titleStyle}>
           Interaction Reply
         </Typography>
-        <div style={{ display: "flex" }}>
-          <div className="body-text">CC</div>
+        <div
+          style={{
+            display: "flex",
+            padding: "0 20px",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{fontSize:"13px", fontWeight:"600"}}>CC</div>
           <div>
             <InputBase sx={styles.inputBase} />
           </div>
@@ -113,7 +123,7 @@ const ReplyModal = ({ open, handleClose }) => {
             width: "90%",
             margin: "auto",
             border: "1px solid #E4E4E4",
-            padding: "5px",
+            padding: "10px",
             borderRadius: "10px",
           }}
         />
@@ -130,7 +140,7 @@ const ReplyModal = ({ open, handleClose }) => {
             sx={styles.uploadButtonStyle}
             // onClick={handleAddContact}
           >
-            Add Note
+            Send
           </Button>
         </Box>
       </Paper>

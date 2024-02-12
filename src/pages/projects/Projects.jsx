@@ -54,14 +54,10 @@ function Projects() {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/projects/001/1/projects-kpi`
       );
-      setProjectIds(response1.data.data?.map((item) => item?.projectId));
-      setRndPercentages(
-        response1.data.data?.map((item) => Number(item?.rndPercentage))
-      );
-      setTtc(response1.data.data?.map((item) => item?.ttc));
-      setUncertainHours(
-        response1.data.data?.map((item) => Number(item?.uncertainHours))
-      );
+      setProjectIds(response1.data.data?.projectId);
+      setRndPercentages(response1.data.data?.rndPercentage);
+      setTtc(response1.data.data?.ttc);
+      setUncertainHours(response1.data.data?.uncertainHours);
     } catch (error) {
       console.error(error);
     }
@@ -144,7 +140,11 @@ function Projects() {
           boxShadow: "0px 3px 6px #0000001F",
         }}
       >
-        <ProjectsTableStack data={data} getData={fetchProjectData} latestUpdateTime={latestUpdateTime} />
+        <ProjectsTableStack
+          data={data}
+          getData={fetchProjectData}
+          latestUpdateTime={latestUpdateTime}
+        />
       </Paper>
     </>
   );
