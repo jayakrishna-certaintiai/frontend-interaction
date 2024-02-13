@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   // Button,
   InputBase,
@@ -13,6 +13,7 @@ import GeneralDetails from "./DetailsTab/GeneralDetails";
 import ContactSection from "./DetailsTab/ContactSection";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
+import { ClientContext } from "../../context/ClientContext";
 
 const styles = {
   paperStyle: {
@@ -96,6 +97,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
   const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [errors, setErrors] = useState({});
+  const { clientData } = useContext(ClientContext);
 
   const [editedValues, setEditedValues] = useState({
     firstName: "",
@@ -170,7 +172,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
       setEditMode(true);
     }
   };
-
+console.log("clientData:", clientData);
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
       <UpdationDetails

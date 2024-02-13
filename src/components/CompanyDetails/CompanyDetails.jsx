@@ -3,20 +3,14 @@ import {
   Box,
   Button,
   Checkbox,
-  Grid,
-  InputBase,
-  InputLabel,
   Typography,
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import axios from "axios";
-import UpdationDetails from "../Common/UpdationDetails";
-import { AuthContext } from "../../context/AuthProvider";
 import { BaseURL } from "../../constants/Baseurl";
 import InputBox from "../Common/InputBox";
 import EditIcon from "@mui/icons-material/Edit";
-import SaveIcon from "@mui/icons-material/Save";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -67,7 +61,6 @@ const styles = {
 
 function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
   const [editMode, setEditMode] = useState(false);
-  const { authState } = useContext(AuthContext);
   const addCompanyFormik = useFormik({
     initialValues: {
       companyId: data?.companyId,

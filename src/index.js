@@ -1,19 +1,22 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./App";
 import { BrowserRouter } from "react-router-dom";
-import { NotificationProvider } from './context/NotificationContext';
-import { AuthProvider } from './context/AuthProvider';
+import { NotificationProvider } from "./context/NotificationContext";
+import { AuthProvider } from "./context/AuthProvider";
+import { ClientProvider } from "./context/ClientContext";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <NotificationProvider>
-          <App />
-        </NotificationProvider>
+        <ClientProvider>
+          <NotificationProvider>
+            <App />
+          </NotificationProvider>
+        </ClientProvider>
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>

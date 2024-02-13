@@ -30,18 +30,20 @@ function GeneralDetails({ data, editMode, handleChange, errors }) {
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
-            label="First Name*"
+            label="First Name"
             value={data?.firstName || ""}
             onChange={(e) => handleChange("firstName", e.target.value)}
             disabled={!editMode}
             errors={errors?.firstName}
+            required={true}
           />
           <EditableInput
-            label="Last Name*"
+            label="Last Name"
             value={data?.lastName || ""}
             onChange={(e) => handleChange("lastName", e.target.value)}
             disabled={!editMode}
             errors={errors?.lastName}
+            required={true}
           />
           <EditableInput
             label="Email Address"
@@ -58,6 +60,7 @@ function GeneralDetails({ data, editMode, handleChange, errors }) {
             onChange={(e) => handleChange("companyName", e.target.value)}
             disabled={!editMode}
             errors={errors?.companyName}
+            required={true}
           />
           <EditableInput
             label="Employee Title"

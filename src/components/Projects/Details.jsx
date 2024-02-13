@@ -48,7 +48,6 @@ const styles = {
 };
 
 function Details({ data, latestUpdateTime, modifiedBy }) {
-  console.log("data", data);
   const [editMode, setEditMode] = useState(false);
   const [editedValues, setEditedValues] = useState({
     projectName: data?.overview?.[0]?.projectName || "",

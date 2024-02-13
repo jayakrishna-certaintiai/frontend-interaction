@@ -13,13 +13,25 @@ const styles = {
     color: "#404040",
     fontSize: "14px",
   },
-  boxStyle: {display:"flex", flexDirection:"column"}
+  boxStyle: { display: "flex", flexDirection: "column" },
 };
 
-function EditableInput({ label, value, onChange, disabled, display, type="text", errors }) {
+function EditableInput({
+  label,
+  value,
+  onChange,
+  disabled,
+  display,
+  type = "text",
+  errors,
+  required = false,
+}) {
   return (
-    <Box sx={{ ...styles.boxStyle, display: display || 'auto' }}>
-      <InputLabel sx={styles.label}>{label}</InputLabel>
+    <Box sx={{ ...styles.boxStyle, display: display || "auto" }}>
+      <InputLabel sx={styles.label}>
+        {label}
+        {required && <span style={{ color: "red" }}>*</span>}{" "}
+      </InputLabel>
       <InputBase
         type={type}
         sx={styles.inputBase}
@@ -27,7 +39,11 @@ function EditableInput({ label, value, onChange, disabled, display, type="text",
         disabled={disabled}
         onChange={onChange}
       />
-      {errors && <Typography sx={{color:"red", fontSize:"13px"}}>{errors}</Typography>}
+      {errors && (
+        <Typography sx={{ color: "red", fontSize: "13px" }}>
+          {errors}
+        </Typography>
+      )}
     </Box>
   );
 }
