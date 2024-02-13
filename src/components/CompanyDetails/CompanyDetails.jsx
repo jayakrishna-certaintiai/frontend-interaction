@@ -161,11 +161,11 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             required={true}
           />
           <InputBox
-            label="Client ID"
-            name="companyId"
+            label="Number of Location"
+            name="noOfLocation"
             formik={addCompanyFormik}
-            disabled={true}
-            required={true}
+            disabled={!editMode}
+            type="number"
           />
           <InputBox
             label="Parent Client"
@@ -186,12 +186,14 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             name="phone"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="tel"
           />
           <InputBox
             label="Email Address"
             name="email"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="email"
           />
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -200,12 +202,14 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             name="annualRevenue"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="number"
           />
           <InputBox
             label="Employees"
             name="emplyyeesCount"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="number"
           />
           <InputBox
             label="Status"
@@ -226,20 +230,14 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             name="SLASerialNumber"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="number"
           />
           <InputBox
             label="SLA Expiration"
             name="SLAExpiration"
             formik={addCompanyFormik}
             disabled={!editMode}
-          />
-        </Box>
-        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-          <InputBox
-            label="Number of Location"
-            name="noOfLocation"
-            formik={addCompanyFormik}
-            disabled={!editMode}
+            type="number"
           />
         </Box>
       </Box>

@@ -95,6 +95,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [editMode, setEditMode] = useState(false);
+  const [errors, setErrors] = useState({});
 
   const [editedValues, setEditedValues] = useState({
     firstName: "",
@@ -138,23 +139,34 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
   };
 
   const handleEditClick = async () => {
+    let newErrors = {};
+
+    if (!editedValues.firstName.trim())
+      newErrors.firstName = "First Name is required.";
+    if (!editedValues.lastName.trim())
+      newErrors.lastName = "Last Name is required.";
+    if (!editedValues.companyName.trim())
+      newErrors.companyName = "Client Name is required.";
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
     if (editMode) {
       try {
         const response = await axios.put(
           `${BaseURL}/api/v1/contacts/001/1/update-contact/${data?.contactId}`,
           editedValues
         );
-        console.log("Data updated successfully:", response.data);
-        // You may want to update the state or perform other actions after successful update
+        alert("Data updated successfully")
+        setErrors({}); 
       } catch (error) {
         console.error("Error updating data:", error);
-        // Handle error scenarios
       } finally {
-        // Disable edit mode after making the PUT request
         setEditMode(false);
       }
     } else {
-      // Toggle the edit mode
       setEditMode(true);
     }
   };
@@ -172,6 +184,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
           data={editedValues}
           editMode={editMode}
           handleChange={handleChange}
+          errors={errors}
         />
       </Box>
 

@@ -23,7 +23,7 @@ const styles = {
   },
 };
 
-function GeneralDetails({ data, editMode, handleChange }) {
+function GeneralDetails({ data, editMode, handleChange, errors }) {
   return (
     <Box sx={{px:2, pb:1}}>
       <Typography sx={styles.textStyle}>General</Typography>
@@ -34,18 +34,21 @@ function GeneralDetails({ data, editMode, handleChange }) {
             value={data?.firstName || ""}
             onChange={(e) => handleChange("firstName", e.target.value)}
             disabled={!editMode}
+            errors={errors?.firstName}
           />
           <EditableInput
             label="Last Name*"
             value={data?.lastName || ""}
             onChange={(e) => handleChange("lastName", e.target.value)}
             disabled={!editMode}
+            errors={errors?.lastName}
           />
           <EditableInput
             label="Email Address"
             value={data?.email || ""}
             onChange={(e) => handleChange("email", e.target.value)}
             disabled={!editMode}
+            type="email"
           />
         </Box>
         <Box sx={styles.flexBoxItem}>
@@ -53,7 +56,8 @@ function GeneralDetails({ data, editMode, handleChange }) {
             label="Client Name"
             value={data?.companyName || ""}
             onChange={(e) => handleChange("companyName", e.target.value)}
-            disabled
+            disabled={!editMode}
+            errors={errors?.companyName}
           />
           <EditableInput
             label="Employee Title"

@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, InputBase, InputLabel } from "@mui/material";
+import { Box, InputBase, InputLabel, Typography } from "@mui/material";
 
 const styles = {
   inputBase: {
@@ -16,7 +16,7 @@ const styles = {
   boxStyle: {display:"flex", flexDirection:"column"}
 };
 
-function EditableInput({ label, value, onChange, disabled, display, type="text" }) {
+function EditableInput({ label, value, onChange, disabled, display, type="text", errors }) {
   return (
     <Box sx={{ ...styles.boxStyle, display: display || 'auto' }}>
       <InputLabel sx={styles.label}>{label}</InputLabel>
@@ -27,6 +27,7 @@ function EditableInput({ label, value, onChange, disabled, display, type="text" 
         disabled={disabled}
         onChange={onChange}
       />
+      {errors && <Typography sx={{color:"red", fontSize:"13px"}}>{errors}</Typography>}
     </Box>
   );
 }

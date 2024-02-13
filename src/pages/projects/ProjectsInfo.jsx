@@ -230,8 +230,8 @@ console.log(totalBudget, totalExpense, rndExpense, date)
                   totalExpense={totalExpense}
                   rndExpense={rndExpense}
                   date={date}
-                  latestUpdateTime={latestFinancialUpdateTime?.difference}
-                  modifiedBy={latestFinancialUpdateTime?.modifiedBy}
+                  latestUpdateTime={latestDetailUpdateTime}
+                  modifiedBy={details?.modifiedBy}
                 />
               )}
               {selectedTab === "Details" && (
