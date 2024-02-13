@@ -156,7 +156,7 @@ function ProjectsInfo() {
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
   }, [projectsData, details, financialData, teamData, timesheetData]);
-console.log(totalBudget, totalExpense, rndExpense, date)
+// console.log(totalBudget, totalExpense, rndExpense, date)
   return (
     <>
       <Box
@@ -230,8 +230,8 @@ console.log(totalBudget, totalExpense, rndExpense, date)
                   totalExpense={totalExpense}
                   rndExpense={rndExpense}
                   date={date}
-                  latestUpdateTime={latestFinancialUpdateTime?.difference}
-                  modifiedBy={latestFinancialUpdateTime?.modifiedBy}
+                  latestUpdateTime={latestDetailUpdateTime}
+                  modifiedBy={details?.modifiedBy}
                 />
               )}
               {selectedTab === "Details" && (

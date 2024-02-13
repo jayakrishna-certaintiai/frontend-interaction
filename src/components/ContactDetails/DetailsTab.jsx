@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   // Button,
   InputBase,
@@ -13,6 +13,7 @@ import GeneralDetails from "./DetailsTab/GeneralDetails";
 import ContactSection from "./DetailsTab/ContactSection";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
+import { ClientContext } from "../../context/ClientContext";
 
 const styles = {
   paperStyle: {
@@ -95,6 +96,8 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [editMode, setEditMode] = useState(false);
+  const [errors, setErrors] = useState({});
+  const { clientData } = useContext(ClientContext);
 
   const [editedValues, setEditedValues] = useState({
     firstName: "",
@@ -138,27 +141,38 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
   };
 
   const handleEditClick = async () => {
+    let newErrors = {};
+
+    if (!editedValues.firstName.trim())
+      newErrors.firstName = "First Name is required.";
+    if (!editedValues.lastName.trim())
+      newErrors.lastName = "Last Name is required.";
+    if (!editedValues.companyName.trim())
+      newErrors.companyName = "Client Name is required.";
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
     if (editMode) {
       try {
         const response = await axios.put(
           `${BaseURL}/api/v1/contacts/001/1/update-contact/${data?.contactId}`,
           editedValues
         );
-        console.log("Data updated successfully:", response.data);
-        // You may want to update the state or perform other actions after successful update
+        alert("Data updated successfully")
+        setErrors({}); 
       } catch (error) {
         console.error("Error updating data:", error);
-        // Handle error scenarios
       } finally {
-        // Disable edit mode after making the PUT request
         setEditMode(false);
       }
     } else {
-      // Toggle the edit mode
       setEditMode(true);
     }
   };
-
+console.log("clientData:", clientData);
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
       <UpdationDetails
@@ -172,6 +186,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
           data={editedValues}
           editMode={editMode}
           handleChange={handleChange}
+          errors={errors}
         />
       </Box>
 

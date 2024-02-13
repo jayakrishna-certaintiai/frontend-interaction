@@ -113,7 +113,7 @@ function Home() {
   };
   const customLabel3 = {
     rotation: 0,
-    format: "{text}H",
+    format: "{text}",
     overflow: "justify",
   };
   return (
@@ -153,7 +153,7 @@ function Home() {
           />
         </Paper>
       </Box>
-      <Box sx={layoutBoxStyle}>
+      <Box sx={{...layoutBoxStyle, mb:2}}>
         <Paper sx={newsPaperStyle}>
           <ActivitySection data={data} />
         </Paper>

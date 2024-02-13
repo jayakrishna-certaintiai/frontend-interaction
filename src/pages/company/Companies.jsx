@@ -115,7 +115,7 @@ function Companies() {
   };
   const customLabel3 = {
     rotation: 0,
-    format: "{text}H",
+    format: "{text}",
     overflow: "justify",
   };
   // {

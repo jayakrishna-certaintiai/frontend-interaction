@@ -33,6 +33,7 @@ function ContactSection({ data, editMode, handleChange }) {
             value={data?.phone || ""}
             onChange={(e) => handleChange("phone", e.target.value)}
             disabled={!editMode}
+            type="tel"
           />
           <EditableInput
             label="Address Line"
@@ -65,6 +66,7 @@ function ContactSection({ data, editMode, handleChange }) {
             value={data?.zipcode || ""}
             onChange={(e) => handleChange("zipcode", e.target.value)}
             disabled={!editMode}
+            type="number"
           />
         </Box>
       </Box>
