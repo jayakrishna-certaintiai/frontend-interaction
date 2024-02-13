@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Modal,
   Button,
@@ -12,6 +12,7 @@ import {
   Select,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import SelectBox from "../Common/SelectBox";
 
 const styles = {
   paperStyle: {
@@ -93,6 +94,7 @@ const styles = {
 const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [detailsVisible2, setDetailsVisible2] = useState(false);
+  // const [arr, setArr] = useState(null);
   const [contactData, setContactData] = useState({
     sourceEmployeeId: "A9984X9",
     companyId: "",
@@ -119,6 +121,12 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
     onAddContact(contactData);
     handleClose();
   };
+  // useEffect(()=>{
+  //   setArr(clients.map((item) => item?.companyName))
+  // }, [clients])
+  // setArr(clients.map((item) => item?.companyName))
+  // console.log("data:",clients)
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -163,6 +171,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <Box>
               <InputLabel sx={styles.label}>Client<span style={{color:"red"}}>*</span></InputLabel>
+              {/* <SelectBox label={"Client"} array={arr}/> */}
               <Select
                 name="companyId"
                 value={contactData?.companyId}

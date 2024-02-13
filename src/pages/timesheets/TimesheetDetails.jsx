@@ -101,9 +101,10 @@ function TimesheetDetails() {
   }, []);
 
   const handleSelectedItem = async (selectedItemData) => {
+    const companyId = selectedItemData?.companyId;
     if (selectedItemData?.timesheetId !== data?.timesheetId) {
       setData(selectedItemData);
-      const apiUrl = `${BaseURL}/api/v1/timesheets/001/1/${selectedItemData?.timesheetId}/get-timesheet-details`;
+      const apiUrl = `${BaseURL}/api/v1/timesheets/001/${companyId}/${selectedItemData?.timesheetId}/get-timesheet-details`;
       try {
         const response = await axios.get(apiUrl);
         setTimesheetData(response.data);
@@ -207,7 +208,10 @@ function TimesheetDetails() {
               mb: 3,
             }}
           >
-            <TimesheetInfoboxHeader head={data?.timesheetIdentifier} data={data} />
+            <TimesheetInfoboxHeader
+              head={data?.timesheetIdentifier}
+              data={data}
+            />
             <TimesheetInfoboxTable info={data} />
           </Paper>
           <Paper
