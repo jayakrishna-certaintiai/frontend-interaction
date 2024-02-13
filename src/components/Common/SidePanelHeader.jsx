@@ -40,8 +40,8 @@ function SidePanelHeader() {
           backgroundColor: "white",
         }}
       >
-        <p style={{ color: "orange", fontSize: "34px", fontWeight: 600 }}>
-          CoM!Ng $o0n
+        <p style={{ color: "black", fontSize: "34px", fontWeight: 600 }}>
+          Coming Soon
         </p>
       </div>
     </>

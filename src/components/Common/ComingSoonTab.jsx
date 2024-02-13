@@ -11,8 +11,8 @@ function ComingSoonTab() {
         backgroundColor: "white",
       }}
     >
-      <p style={{ color: "orange", fontSize: "54px", fontWeight: 600 }}>
-        CoM!Ng $o0n
+      <p style={{ color: "black", fontSize: "54px", fontWeight: 600 }}>
+        Coming Soon
       </p>
     </div>
   );
