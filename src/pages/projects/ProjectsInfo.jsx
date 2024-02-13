@@ -105,13 +105,10 @@ function ProjectsInfo() {
           // setTotalBudget(
           //   response4.data.data?.map((item) => Number(item?.TotalExpense))
           // );
-          setTotalExpense(
-            response2.data.data?.map((item) => Number(item?.TotalExpense))
-          );
-          setRndExpense(
-            response2.data.data?.map((item) => Number(item?.projectRnDExpense))
-          );
-          setDate(response2.data.data?.map((item) => item?.projectDate));
+          setTotalExpense(response2.data.data?.TotalExpense);
+          setTotalBudget(response2.data.data?.TotalBudget);
+          setRndExpense(response2.data.data?.projectRnDExpense);
+          setDate(response2.data.data?.projectDate);
           setDetails(response3.data.data);
 
           setTimesheetData(response4.data.data);
@@ -147,20 +144,19 @@ function ProjectsInfo() {
   useEffect(() => {
     const timeDifference = getTimeDifference(projectsData, "modifiedTime");
     setLatestUpdateTime(timeDifference);
-
-    const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
-    setLatestFinancialUpdateTime(timeDifference1);
+    // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
+    // setLatestFinancialUpdateTime(timeDifference1);
 
     const timeDifference2 = updateTimeDiff(details);
     setDetailLatestUpdateTime(timeDifference2);
 
-    const timeDifference3 = getTimeDifference(teamData);
+    const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
 
-    const timeDifference4 = getTimeDifference(timesheetData);
+    const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
   }, [projectsData, details, financialData, teamData, timesheetData]);
-
+console.log(totalBudget, totalExpense, rndExpense, date)
   return (
     <>
       <Box

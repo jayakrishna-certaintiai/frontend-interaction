@@ -11,6 +11,7 @@ import { useFormik } from "formik";
 import { default as React } from "react";
 import * as yup from "yup";
 import InputBox from "../../Common/InputBox";
+import SelectBox from "../../Common/SelectBox";
 
 const validationSchema = yup.object({
   projectName: yup
@@ -177,7 +178,7 @@ const TeamModal = ({ open, handleClose }) => {
                 formik={addTeamFormik}
               />
             </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1, alignItems:"center" }}>
               <InputBox
                 label="Email Address"
                 name="contactEmail"
@@ -189,12 +190,7 @@ const TeamModal = ({ open, handleClose }) => {
                 name="language"
                 formik={addTeamFormik}
               />
-              <InputBox
-                label="Preferred Language"
-                name="language"
-                formik={addTeamFormik}
-                display="none"
-              />
+              {/* <SelectBox/> */}
             </Box>
           </Box>
           {/* Contact */}

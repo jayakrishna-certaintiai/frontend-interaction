@@ -105,7 +105,7 @@ function ContactDetails() {
         (task) =>
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.employeeTitle?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.phone?.toString()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           `${task?.firstName} ${task?.lastName}`
             ?.toLowerCase()

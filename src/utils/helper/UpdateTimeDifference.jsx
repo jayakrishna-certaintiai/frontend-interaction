@@ -19,8 +19,8 @@ export const updateTimeDifference = (data, fieldName) => {
 export const getTimeDifference = (data, fieldName) => {
   function sortByModifiedDate(data) {
     return data?.sort((a, b) => {
-      const dateA = new Date(a[fieldName]);
-      const dateB = new Date(b[fieldName]);
+      const dateA = new Date(a?.[fieldName]);
+      const dateB = new Date(b?.[fieldName]);
       return dateB - dateA; 
     });
   }
