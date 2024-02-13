@@ -21,9 +21,6 @@ const validationSchema = yup.object({
   projectName: yup
     .string("Enter your Project Name")
     .required("Project Name is required"),
-  projectId: yup
-    .string("Enter your Project Id")
-    .required("Project Id is required"),
   companyId: yup
     .string("Enter your Company Id")
     .required("Company Id is required"),
@@ -195,7 +192,9 @@ const ProjectModal = ({ open, handleClose, getData }) => {
   const addProject = async (values) => {
     try {
       const response1 = await axios.post(
-        `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId}/add-project`,
+        `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+          authState?.userInfo?.companyId
+        }/add-project`,
         values
       );
       console.log(response1.data.data);
@@ -214,7 +213,9 @@ const ProjectModal = ({ open, handleClose, getData }) => {
     for (const milestone of values) {
       try {
         const response1 = await axios.post(
-          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId}/${projectId}/add-new-milestone`,
+          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+            authState?.userInfo?.companyId
+          }/${projectId}/add-new-milestone`,
           milestone
         );
         console.log(response1.data.data);
@@ -231,7 +232,9 @@ const ProjectModal = ({ open, handleClose, getData }) => {
         </Typography>
         <form onSubmit={addProjectFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
-            <Typography sx={{ fontWeight: 600, px: 2 }}>Basic Details</Typography>
+            <Typography sx={{ fontWeight: 600, px: 2 }}>
+              Basic Details
+            </Typography>
             <Box sx={styles.flexBoxItem}>
               <InputBox
                 label="Project Name"
@@ -240,10 +243,9 @@ const ProjectModal = ({ open, handleClose, getData }) => {
                 required={true}
               />
               <InputBox
-                label="Project ID"
-                name="projectId"
+                label="Employee Blended Rate Per Hour"
+                name="EmpBlendedRatePerHour"
                 formik={addProjectFormik}
-                required={true}
               />
               <InputBox
                 label="Status"
@@ -287,13 +289,6 @@ const ProjectModal = ({ open, handleClose, getData }) => {
                 name="accountingYear"
                 formik={addProjectFormik}
                 required={true}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
-                label="Employee Blended Rate Per Hour"
-                name="EmpBlendedRatePerHour"
-                formik={addProjectFormik}
               />
             </Box>
           </Box>

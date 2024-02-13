@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import {
   Box,
   Button,
@@ -16,9 +16,6 @@ const validationSchema = yup.object({
   companyName: yup
     .string("Enter your Company Name")
     .required("Company Name is required"),
-  companyId: yup
-    .string("Enter your Company Id")
-    .required("Company Id is required"),
 });
 
 const styles = {

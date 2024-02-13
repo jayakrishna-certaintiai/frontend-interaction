@@ -156,7 +156,7 @@ function ProjectsInfo() {
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
   }, [projectsData, details, financialData, teamData, timesheetData]);
-console.log(totalBudget, totalExpense, rndExpense, date)
+// console.log(totalBudget, totalExpense, rndExpense, date)
   return (
     <>
       <Box

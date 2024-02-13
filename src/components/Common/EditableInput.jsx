@@ -1,5 +1,13 @@
 import React from "react";
-import { Box, InputBase, InputLabel, Typography } from "@mui/material";
+import {
+  Box,
+  InputBase,
+  InputLabel,
+  Tooltip,
+  Typography,
+  Select,
+  MenuItem,
+} from "@mui/material";
 
 const styles = {
   inputBase: {
@@ -25,20 +33,52 @@ function EditableInput({
   type = "text",
   errors,
   required = false,
+  selectOptions = [], // Add this for dropdown options
 }) {
+  // Conditionally render the Select component for dropdowns
+  const renderInput = () => {
+    if (type === "select") {
+      return (
+        <Select
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          sx={{...styles.inputBase, width:"200px", border:"none"}}
+          displayEmpty
+        >
+          {selectOptions?.map((option) => (
+            <MenuItem key={option?.id} value={option?.id}>
+              {option?.name}
+            </MenuItem>
+          ))}
+        </Select>
+      );
+    } else {
+      return (
+        <InputBase
+          type={type}
+          sx={styles.inputBase}
+          value={value}
+          disabled={disabled}
+          onChange={onChange}
+        />
+      );
+    }
+  };
+
   return (
     <Box sx={{ ...styles.boxStyle, display: display || "auto" }}>
       <InputLabel sx={styles.label}>
-        {label}
-        {required && <span style={{ color: "red" }}>*</span>}{" "}
+        {label.length > 20 ? (
+          <Tooltip title={label}>
+            <span>{label.substring(0, 20)}...</span>
+          </Tooltip>
+        ) : (
+          label
+        )}
+        {required && <span style={{ color: "red" }}>*</span>}
       </InputLabel>
-      <InputBase
-        type={type}
-        sx={styles.inputBase}
-        value={value}
-        disabled={disabled}
-        onChange={onChange}
-      />
+      {renderInput()}
       {errors && (
         <Typography sx={{ color: "red", fontSize: "13px" }}>
           {errors}
