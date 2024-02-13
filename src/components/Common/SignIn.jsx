@@ -89,6 +89,7 @@ function SignIn() {
 
       const { rolesInfo, userInfo, tokens } = response.data.data;
       login();
+      localStorage.setItem("userid", userInfo?.userId);
       localStorage.setItem("tokens", JSON.stringify(tokens));
       localStorage.setItem(
         "role",

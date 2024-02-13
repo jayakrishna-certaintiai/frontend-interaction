@@ -75,25 +75,25 @@ function CompanyInfo() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
+          `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
         );
         // console.log(response.data.data);
         setCompanyData(response.data.data);
         if (companyId) {
           const response1 = await axios.get(
-            `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-company-details`
+            `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-company-details`
           );
           setCompanyDetails(response1.data.data);
           const response2 = await axios.get(
-            `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-contacts-by-company`
+            `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-contacts-by-company`
           );
           setCompanyContacts(response2.data.data);
           const response3 = await axios.get(
-            `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-projects-by-company`
+            `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-projects-by-company`
           );
           setCompanyProjects(response3.data.data);
           const response4 = await axios.get(
-            `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${companyId}/get-highlights`
+            `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`
           );
           console.log(response4.data.data);
           setCompanyHighlights(response4.data.data);
