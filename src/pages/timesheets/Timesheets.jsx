@@ -116,6 +116,7 @@ function Timesheets() {
       );
 
       handleModalClose();
+      alert("Timesheet uploaded successfully!")
     } catch (error) {
       console.error("Error uploading timesheet:", error);
 

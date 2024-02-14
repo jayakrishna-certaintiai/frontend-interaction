@@ -11,6 +11,7 @@ const AuthProvider = ({ children }) => {
     rolesInfo: null,
   });
   const [loading, setLoading] = useState(true);
+  const [clientIds, setClientIds] = useState([]);
 
   useEffect(() => {
     const storedTokens = JSON.parse(localStorage.getItem("tokens"));
@@ -23,6 +24,13 @@ const AuthProvider = ({ children }) => {
     }
     setLoading(false);
   }, []);
+
+  useEffect(() => {
+    if (authState?.rolesInfo) {
+      const ids = authState?.rolesInfo?.map((role) => role?.companyId);
+      setClientIds(ids);
+    }
+  }, [authState?.rolesInfo]);
 
   if (loading) {
     return (
@@ -56,7 +64,7 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ authState, setAuthState, login, logout }}>
+    <AuthContext.Provider value={{ authState, setAuthState, login, logout, clientIds }}>
       {children}
     </AuthContext.Provider>
   );

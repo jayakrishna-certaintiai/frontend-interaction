@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Box, Paper } from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
@@ -17,6 +17,7 @@ import {
   getTimeDifference,
   updateTimeDiff,
 } from "../../utils/helper/UpdateTimeDifference";
+import { NotificationContext } from "../../context/NotificationContext";
 // import RnDHistory from "../../components/Projects/RnDHistory";
 // import Documents from "../../components/Projects/Documents";
 
@@ -156,7 +157,18 @@ function ProjectsInfo() {
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
   }, [projectsData, details, financialData, teamData, timesheetData]);
-// console.log(totalBudget, totalExpense, rndExpense, date)
+  // console.log(totalBudget, totalExpense, rndExpense, date)
+  const { updateAlertCriteria } = useContext(NotificationContext);
+
+  useEffect(() => {
+    const pageName = "project";
+    const relationId = projectId;
+
+    updateAlertCriteria(pageName, relationId);
+
+    return () => updateAlertCriteria(null, null);
+  }, [projectId]);
+
   return (
     <>
       <Box

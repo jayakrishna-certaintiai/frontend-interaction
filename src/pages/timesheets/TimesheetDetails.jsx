@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Box, Paper, Table, TableContainer } from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
@@ -10,6 +10,7 @@ import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -100,6 +101,8 @@ function TimesheetDetails() {
     fetchData();
   }, []);
 
+  const timesheetId = data?.timesheetId;
+
   const handleSelectedItem = async (selectedItemData) => {
     const companyId = selectedItemData?.companyId;
     if (selectedItemData?.timesheetId !== data?.timesheetId) {
@@ -153,6 +156,17 @@ function TimesheetDetails() {
     const timeDifference = updateTimeDifference(Tsdata, "uploadedOn");
     setLatestUpdateTime(timeDifference);
   }, [Tsdata]);
+
+  const { updateAlertCriteria } = useContext(NotificationContext);
+
+  useEffect(() => {
+    const pageName = "timesheet";
+    const relationId = timesheetId;
+
+    updateAlertCriteria(pageName, relationId);
+
+    return () => updateAlertCriteria(null, null);
+  }, [timesheetId]);
 
   return (
     <>
@@ -222,7 +236,7 @@ function TimesheetDetails() {
             }}
           >
             <PanelHeader
-              data={timesheetData?.data?.cumulativeHrsClassification}
+              data={data}
               onSearchInput={handleSearchInput}
             />
             <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>

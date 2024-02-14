@@ -41,7 +41,7 @@ function PanelHeader({ data, onSearchInput }) {
   const handleSearchInputChange = (event) => {
     onSearchInput(event.target.value);
   };
-
+console.log("data", data);
   return (
     <>
       <Box
@@ -53,21 +53,21 @@ function PanelHeader({ data, onSearchInput }) {
       >
         <Typography sx={styles.typography}>
           Non R&D Hours :{" "}
-          <span style={styles.spanStyle}>{data?.[1]?.totalTaskEffort}</span>
+          <span style={styles.spanStyle}>{data?.timesheetNonRnDHours}</span>
         </Typography>
         <Typography sx={styles.typography}>
           R&D Hours :{" "}
-          <span style={styles.spanStyle}>{data?.[0]?.totalTaskEffort}</span>
+          <span style={styles.spanStyle}>{data?.timesheetRnDHours}</span>
         </Typography>
         <Typography sx={styles.typography}>
           Uncertain Hours :{" "}
           <span style={{ ...styles.spanStyle, color: "#FD5707" }}>
-            {data?.[2]?.totalTaskEffort}
+            {data?.timesheetUncertainHours}
           </span>
         </Typography>
         <Typography sx={styles.typography}>
           Reconciled Hours :{" "}
-          <span style={{ ...styles.spanStyle, color: "#00A398" }}>26</span>
+          <span style={{ ...styles.spanStyle, color: "#00A398" }}>{data?.timesheetReconciledHours}</span>
         </Typography>
         <Box sx={styles.searchBox}>
           <InputBase

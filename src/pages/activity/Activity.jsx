@@ -1,11 +1,12 @@
 import { Paper, Table, TableContainer } from "@mui/material";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import ActivityTableIntro from "../../components/Activity/ActivityTableIntro";
 import TableHeader from "../../components/Common/TableHeader";
 import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import TableIntro from "../../components/Common/TableIntro";
+import { AuthContext } from "../../context/AuthProvider";
 
 const tableData1 = {
   columns: [
@@ -105,6 +106,7 @@ function Activity() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
+  const { authState } = useContext(AuthContext);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -147,7 +149,9 @@ function Activity() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/interactions/001/1/get-interactions`
+          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
+            authState?.userInfo?.companyId
+          }/get-interactions`
         );
         // console.log(response.data.data);
         setData(response.data.data);
