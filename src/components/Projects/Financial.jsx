@@ -38,7 +38,7 @@ function Financial({ data, totalExpense, totalBudget, rndExpense, date, latestUp
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.[0]?.TotalBudget || ""}`}
+              value={`$ ${Number(data?.[0]?.TotalBudget)?.toLocaleString() || ""}`}
               disabled
               // startAdornment={
               //   <InputAdornment position="start">$</InputAdornment>
@@ -50,7 +50,7 @@ function Financial({ data, totalExpense, totalBudget, rndExpense, date, latestUp
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.[0]?.TotalExpense || ""}`}
+              value={`$ ${Number(data?.[0]?.TotalExpense)?.toLocaleString() || ""}`}
               disabled
             />
           </Box>
@@ -59,7 +59,7 @@ function Financial({ data, totalExpense, totalBudget, rndExpense, date, latestUp
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.[0]?.RnDExpenseCumulative || ""}`}
+              value={`$ ${Number(data?.[0]?.RnDExpenseCumulative)?.toLocaleString() || ""}`}
               disabled
             />
           </Box>

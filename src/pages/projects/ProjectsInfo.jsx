@@ -215,7 +215,7 @@ function ProjectsInfo() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <InfoboxHeader head={data?.projectName} page={"projects"} />
+            <InfoboxHeader head={data?.projectName} projectId={data?.projectIdentifier} page={"projects"} />
             <ProjectsInfoboxTable
               info={data}
               onSelectedChange={handleSelectedTab}

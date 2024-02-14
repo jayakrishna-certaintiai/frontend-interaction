@@ -33,28 +33,44 @@ const styles = {
   },
 };
 
-function Salary({data, modifiedBy}) {
-
+function Salary({ data, modifiedBy }) {
   return (
-    <Box sx={{ px: 1, borderTop: "1px solid #E4E4E4", }}>
-      <UpdationDetails modifiedBy={modifiedBy}/>
+    <Box sx={{ px: 1, borderTop: "1px solid #E4E4E4" }}>
+      <UpdationDetails modifiedBy={modifiedBy} />
       <Box sx={styles.flexBox}>
         <Box sx={styles.flexBoxItem}>
           <Box>
             <InputLabel sx={styles.label}>Annual Salary</InputLabel>
-            <InputBase name="firstName" type="text" sx={styles.inputBase} value={data?.annualRate || ""} disabled/>
+            <InputBase
+              name="firstName"
+              type="text"
+              sx={styles.inputBase}
+              value={data?.annualRate?.toLocaleString() || ""}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Hourly Rate</InputLabel>
-            <InputBase sx={styles.inputBase} name="lastName" type="text" value={data?.HourlyRate || ""} disabled/>
+            <InputBase
+              sx={styles.inputBase}
+              name="lastName"
+              type="text"
+              value={data?.HourlyRate || ""}
+              disabled
+            />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Effective Date</InputLabel>
-            <InputBase type="email" sx={styles.inputBase} name="email" value={FormatDatetime(data?.startDate) || ""} disabled/>
+            <InputBase
+              type="email"
+              sx={styles.inputBase}
+              name="email"
+              value={FormatDatetime(data?.startDate) || ""}
+              disabled
+            />
           </Box>
         </Box>
       </Box>
-
     </Box>
   );
 }
