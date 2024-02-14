@@ -6,16 +6,20 @@ import { AuthContext } from "../../context/AuthProvider";
 import moment from "moment";
 import { Link } from "react-router-dom";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { Box, Divider, List, Typography } from "@mui/material";
-
+import MailIcon from "@mui/icons-material/Mail";
+import { Typography } from "@mui/material";
 
 const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
 function SidePanelHeader() {
   
   const { authState } = useContext(AuthContext);
+  let rolesInfo = Array.isArray(authState?.rolesInfo) && (authState?.rolesInfo).length > 0 
+                  ? authState?.rolesInfo[0]: {};
   const [selectedButton, setSelectedButton] = useState("Alerts");
   const [alerts, setAlerts] = useState([]);
   const [activity, setActivity] = useState([]);
+  const [notes, setNotes] = useState([]);
+
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
     color: selectedButton === buttonName ? "white" : "#404040",
@@ -30,305 +34,16 @@ function SidePanelHeader() {
     },
   });
 
-  useEffect(()=>{
-    getAndSetActivity();
-    getAndSetAlerts();
-  },[selectedButton])
+  const mailIconStyle = { mr: 1, fontSize: "16px", color: "black" };
+  const dateTextStyle = {
+    display: "flex",
+    alignItems: "center",
+    fontSize: "13px",
+  };
 
   
-  const getAndSetAlerts = async () =>{
-    try {
-      const res = await axios.get(
-        `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/102/get-alerts`
-      );
-    //   const res = [
-    //     {
-    //         "alertId": "1",
-    //         "companyId": "102",
-    //         "relatedTo": "company",
-    //         "alertTitle": "Alert Test",
-    //         "relationId": "102",
-    //         "alertDesc": "this is a test alert. Lets call it alert 2",
-    //         "status": "active",
-    //         "statusTime": null,
-    //         "priority": "one",
-    //         "createdBy": null,
-    //         "createdTime": "2024-02-11T09:39:07.000Z",
-    //         "modifiedBy": null,
-    //         "modifiedTime": null,
-    //         "sysModTime": null
-    //     },
-    //     {
-    //         "alertId": "2",
-    //         "companyId": "102",
-    //         "relatedTo": "company",
-    //         "alertTitle": "Alert Test",
-    //         "relationId": "102",
-    //         "alertDesc": "this is a test alert. Lets call it alert 1",
-    //         "status": "active",
-    //         "statusTime": null,
-    //         "priority": "one",
-    //         "createdBy": null,
-    //         "createdTime": "2024-02-11T09:39:23.000Z",
-    //         "modifiedBy": null,
-    //         "modifiedTime": null,
-    //         "sysModTime": null
-    //     },
-    //     {
-    //         "alertId": "3",
-    //         "companyId": "102",
-    //         "relatedTo": "company",
-    //         "alertTitle": "Alert Test",
-    //         "relationId": "102",
-    //         "alertDesc": "this is a test alert. Lets call it alert 12",
-    //         "status": "active",
-    //         "statusTime": null,
-    //         "priority": "one",
-    //         "createdBy": null,
-    //         "createdTime": "2024-02-11T09:39:41.000Z",
-    //         "modifiedBy": null,
-    //         "modifiedTime": null,
-    //         "sysModTime": null
-    //     },
-    //     {
-    //         "alertId": "4",
-    //         "companyId": "102",
-    //         "relatedTo": "company",
-    //         "alertTitle": "Alert Test",
-    //         "relationId": "102",
-    //         "alertDesc": "this is a test alert. Lets call it alert 123",
-    //         "status": "active",
-    //         "statusTime": null,
-    //         "priority": "one",
-    //         "createdBy": null,
-    //         "createdTime": "2024-02-11T09:39:59.000Z",
-    //         "modifiedBy": null,
-    //         "modifiedTime": null,
-    //         "sysModTime": null
-    //     },{
-    //       "alertId": "18",
-    //       "companyId": "102",
-    //       "relatedTo": "company",
-    //       "alertTitle": "Alert Test",
-    //       "relationId": "102",
-    //       "alertDesc": "this is a test alert. Lets call it alert 2",
-    //       "status": "active",
-    //       "statusTime": null,
-    //       "priority": "one",
-    //       "createdBy": null,
-    //       "createdTime": "2024-02-11T09:39:07.000Z",
-    //       "modifiedBy": null,
-    //       "modifiedTime": null,
-    //       "sysModTime": null
-    //   },
-    //   {
-    //       "alertId": "21",
-    //       "companyId": "102",
-    //       "relatedTo": "company",
-    //       "alertTitle": "Alert Test",
-    //       "relationId": "102",
-    //       "alertDesc": "this is a test alert. Lets call it alert 1",
-    //       "status": "active",
-    //       "statusTime": null,
-    //       "priority": "one",
-    //       "createdBy": null,
-    //       "createdTime": "2024-02-11T09:39:23.000Z",
-    //       "modifiedBy": null,
-    //       "modifiedTime": null,
-    //       "sysModTime": null
-    //   },
-    //   {
-    //       "alertId": "32",
-    //       "companyId": "102",
-    //       "relatedTo": "company",
-    //       "alertTitle": "Alert Test",
-    //       "relationId": "102",
-    //       "alertDesc": "this is a test alert. Lets call it alert 12",
-    //       "status": "active",
-    //       "statusTime": null,
-    //       "priority": "one",
-    //       "createdBy": null,
-    //       "createdTime": "2024-02-11T09:39:41.000Z",
-    //       "modifiedBy": null,
-    //       "modifiedTime": null,
-    //       "sysModTime": null
-    //   },
-    //   {
-    //       "alertId": "41",
-    //       "companyId": "102",
-    //       "relatedTo": "company",
-    //       "alertTitle": "Alert Test",
-    //       "relationId": "102",
-    //       "alertDesc": "this is a test alert. Lets call it alert 123",
-    //       "status": "active",
-    //       "statusTime": null,
-    //       "priority": "one",
-    //       "createdBy": null,
-    //       "createdTime": "2024-02-11T09:39:59.000Z",
-    //       "modifiedBy": null,
-    //       "modifiedTime": null,
-    //       "sysModTime": null
-    //   },{
-    //     "alertId": "1",
-    //     "companyId": "102",
-    //     "relatedTo": "company",
-    //     "alertTitle": "Alert Test",
-    //     "relationId": "102",
-    //     "alertDesc": "this is a test alert. Lets call it alert 2",
-    //     "status": "active",
-    //     "statusTime": null,
-    //     "priority": "one",
-    //     "createdBy": null,
-    //     "createdTime": "2024-02-11T09:39:07.000Z",
-    //     "modifiedBy": null,
-    //     "modifiedTime": null,
-    //     "sysModTime": null
-    // },
-    // {
-    //     "alertId": "21",
-    //     "companyId": "102",
-    //     "relatedTo": "company",
-    //     "alertTitle": "Alert Test",
-    //     "relationId": "102",
-    //     "alertDesc": "this is a test alert. Lets call it alert 1",
-    //     "status": "active",
-    //     "statusTime": null,
-    //     "priority": "one",
-    //     "createdBy": null,
-    //     "createdTime": "2024-02-11T09:39:23.000Z",
-    //     "modifiedBy": null,
-    //     "modifiedTime": null,
-    //     "sysModTime": null
-    // },
-    // {
-    //     "alertId": "31",
-    //     "companyId": "102",
-    //     "relatedTo": "company",
-    //     "alertTitle": "Alert Test",
-    //     "relationId": "102",
-    //     "alertDesc": "this is a test alert. Lets call it alert 12",
-    //     "status": "active",
-    //     "statusTime": null,
-    //     "priority": "one",
-    //     "createdBy": null,
-    //     "createdTime": "2024-02-11T09:39:41.000Z",
-    //     "modifiedBy": null,
-    //     "modifiedTime": null,
-    //     "sysModTime": null
-    // },
-    // {
-    //     "alertId": "41",
-    //     "companyId": "102",
-    //     "relatedTo": "company",
-    //     "alertTitle": "Alert Test",
-    //     "relationId": "102",
-    //     "alertDesc": "this is a test alert. Lets call it alert 123",
-    //     "status": "active",
-    //     "statusTime": null,
-    //     "priority": "one",
-    //     "createdBy": null,
-    //     "createdTime": "2024-02-11T09:39:59.000Z",
-    //     "modifiedBy": null,
-    //     "modifiedTime": null,
-    //     "sysModTime": null
-    // }
-    //   ]
-      setAlerts(res);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  
 
-  const getAndSetActivity = async () =>{
-    try {
-      const res = await axios.get(
-        `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/102/get-alerts`
-      );
-    //   const res = [
-    //     {
-    //         "interactionID": "dbcd96a2613444cc8f45ac60cad2a4e0",
-    //         "conversationId": null,
-    //         "companyId": "1001",
-    //         "interactionTo": null,
-    //         "interactionFrom": null,
-    //         "EmailSenderName": null,
-    //         "ccRecipients": null,
-    //         "interactionTime": "2024-02-10T18:06:20.000Z",
-    //         "interactionCategory": null,
-    //         "interactionActivityType": "unknown",
-    //         "interactionSubject": null,
-    //         "interactionDesc": null,
-    //         "relatedTo": "project",
-    //         "relationId": "000000000037075",
-    //         "status": null,
-    //         "statusTime": null,
-    //         "createdBy": null,
-    //         "createdTime": "2024-02-10T18:06:20.000Z",
-    //         "modifiedBy": null,
-    //         "modifiedTime": null,
-    //         "sysModTime": "2024-02-10T18:06:20.000Z",
-    //         "EmailSent": null,
-    //         "updatetimeStamp": null,
-    //         "firstInteraction": null
-    //     },
-    //     {
-    //         "interactionID": "44a80b94d1214134ab745f8be2fe2b02",
-    //         "conversationId": null,
-    //         "companyId": "1001",
-    //         "interactionTo": null,
-    //         "interactionFrom": null,
-    //         "EmailSenderName": null,
-    //         "ccRecipients": null,
-    //         "interactionTime": "2024-02-10T18:06:24.000Z",
-    //         "interactionCategory": null,
-    //         "interactionActivityType": "unknown",
-    //         "interactionSubject": null,
-    //         "interactionDesc": null,
-    //         "relatedTo": "project",
-    //         "relationId": "000000000037075",
-    //         "status": null,
-    //         "statusTime": null,
-    //         "createdBy": null,
-    //         "createdTime": "2024-02-10T18:06:24.000Z",
-    //         "modifiedBy": null,
-    //         "modifiedTime": null,
-    //         "sysModTime": "2024-02-10T18:06:24.000Z",
-    //         "EmailSent": null,
-    //         "updatetimeStamp": null,
-    //         "firstInteraction": null
-    //     },
-    //     {
-    //         "interactionID": "b09cc7006246418a8200be25e6cf2303",
-    //         "conversationId": null,
-    //         "companyId": "1001",
-    //         "interactionTo": null,
-    //         "interactionFrom": null,
-    //         "EmailSenderName": null,
-    //         "ccRecipients": null,
-    //         "interactionTime": "2024-02-10T18:06:26.000Z",
-    //         "interactionCategory": null,
-    //         "interactionActivityType": "unknown",
-    //         "interactionSubject": null,
-    //         "interactionDesc": null,
-    //         "relatedTo": "project",
-    //         "relationId": "000000000037075",
-    //         "status": null,
-    //         "statusTime": null,
-    //         "createdBy": null,
-    //         "createdTime": "2024-02-10T18:06:26.000Z",
-    //         "modifiedBy": null,
-    //         "modifiedTime": null,
-    //         "sysModTime": "2024-02-10T18:06:26.000Z",
-    //         "EmailSent": null,
-    //         "updatetimeStamp": null,
-    //         "firstInteraction": null
-    //     }
-    // ]
-      setActivity(res);
-    } catch (error) {
-      console.error(error);
-    }
-  };
   const renderAlerts = () =>{
     return alerts.map(alert =>{
       return (
@@ -370,27 +85,220 @@ function SidePanelHeader() {
     })
   }
 
+  useEffect(()=>{
+    const getAndSetAlerts = async () =>{
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-alerts`
+        );
+        setAlerts(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const getAndSetActivity = async () =>{
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-interactions`
+        );
+        setActivity(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const getAndSetNotes = async () =>{
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/notes/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-notes`
+        );
+        setNotes(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const setRequiredData = async () =>{
+      if(selectedButton === 'Alerts'){
+        getAndSetAlerts();
+      }
+      if(selectedButton === 'Activity'){
+        getAndSetActivity();
+      }
+      if(selectedButton === 'Notes'){
+        getAndSetNotes();
+      }
+    }
+    setRequiredData();
+  },[selectedButton, rolesInfo.companyId, authState?.userInfo?.userId])
+
   const renderActivity = () =>{
     return activity.map(a =>{
       return(
-        <div>
-          {a.interactionID}
+        <div 
+          key={a.interactionID}
+          style={{
+            width:'100%',
+            borderTop: '1px solid #E4E4E4',
+            height: '140px',
+            paddingTop: '12px',
+            paddingLeft: '12px',
+            paddingRight: '12px',
+            font: 'Montserrat, sans-serif',
+          }}
+        >
+          <div
+            style={{
+              display:'flex',
+              justifyContent:'space-between',
+              width:'100%',
+            }}
+          >
+            <div>
+              <Typography sx={dateTextStyle}>
+                <MailIcon sx={mailIconStyle} />
+                Interactions
+              </Typography>
+            </div>
+            <div style={{alignItems: 'center', display:'flex'}}>
+              <span>
+                {
+                  a.modifiedTime ? 
+                  moment(a?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss") :
+                  moment(a?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")
+                }
+              </span>
+              <Link to={"/activity"}>
+                <OpenInNewIcon sx={iconStyle} />
+              </Link>
+            </div>
+          </div>
+          <div 
+            style={{
+              fontSize:'14px'
+            }}
+          >
+            <div 
+              style={{
+                display: 'flex',
+                justifyContent: 'start'
+              }}
+            > 
+              <div 
+              style={{
+                paddingRight: '30px'
+              }}
+            >
+                <div>Activity Name</div>
+                <div>To</div>
+                <div>From</div>
+                <div>Subject</div>
+              </div>
+              <div>
+                <div> 
+                  <span>:   </span>
+                  <span 
+                    style={{
+                      color: '#00A398',
+                      textDecoration:'underline'
+                    }}>
+                    {a.interactionSubject}
+                  </span>  
+                </div>
+                <div>
+                  <span>:   </span>
+                  <span 
+                    style={{
+                      color: '#00A398',
+                      textDecoration:'underline'
+                    }}>
+                    {JSON.parse(a?.interactionTo.replaceAll('\'','"')).join(", ")}
+                  </span>  
+                </div>
+                <div>
+                  <span>:   </span>
+                  <span 
+                    style={{
+                      color: '#00A398',
+                      textDecoration:'underline'
+                    }}>
+                    {a.interactionFrom}
+                  </span>  
+                </div>
+                <div>
+                  <span>:   </span>
+                  <span 
+                    style={{
+                      color: '#00A398',
+                      textDecoration:'underline'
+                    }}>
+                    {`${'Information pending'}`}
+                  </span>  
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            style={{
+              color: '#9F9F9F',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              paddingTop: '20px'
+            }}
+          >
+            { a.interactionDesc }
+          </div>
         </div>
       )
     })
   }
 
   const renderNotes = () =>{
-    return (
-      <div style={{ color: "orange", fontSize: "34px", fontWeight: 600 }}>
-        Notes
-      </div>
-    )
+    return notes.map( note => (
+    <>
+      <div 
+          style={{
+            width:'100%',
+            borderTop: '1px solid #E4E4E4',
+            height: '100px',
+            paddingTop: '12px',
+            paddingLeft: '12px',
+            paddingRight: '12px',
+            font: 'Montserrat, sans-serif',
+          }}
+        >
+          <div style={{color: '#9F9F9F'}}>
+            <span>
+              {
+                note.modifiedTime ? 
+                moment(note?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss") :
+                moment(note?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")
+              }
+            </span>
+          </div>
+          <div 
+            style={{
+              fontSize:'14px'
+            }}
+          >
+            {note.notes}    
+          </div>
+        </div>
+    </>
+    ))
   }
 
   const renderHistory = () =>{
     return (
-      <div style={{ color: "orange", fontSize: "34px", fontWeight: 600 }}>
+      <div 
+        style={{ 
+          display: 'flex', 
+          color: "orange", 
+          fontSize: "34px", 
+          fontWeight: 600, 
+          justifyContent:'center', 
+          alignItems:'center', 
+          height: '100%'
+        }}
+      >
         History is <br/>coming soon
       </div>
     )
