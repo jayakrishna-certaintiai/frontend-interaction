@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import { Box, Paper } from "@mui/material";
@@ -17,6 +17,7 @@ import {
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const arr = ["Details", "Projects", "R&D Expense", "Salary"];
 
@@ -132,6 +133,17 @@ function ContactDetails() {
     const timeDifference2 = updateTimeDiff(contactSalary, "modifiedTime");
     setLatestSalaryUpdateTime(timeDifference2);
   }, [contactDetails, contactProjects, contactSalary]);
+
+  const { updateAlertCriteria } = useContext(NotificationContext);
+
+  useEffect(() => {
+    const pageName = "contact";
+    const relationId = contactId;
+
+    updateAlertCriteria(pageName, relationId);
+
+    return () => updateAlertCriteria(null, null);
+  }, [contactId]);
 
   return (
     <>

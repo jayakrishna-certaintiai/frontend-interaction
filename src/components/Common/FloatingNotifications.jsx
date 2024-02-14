@@ -4,7 +4,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import CancelIcon from "@mui/icons-material/Cancel";
-import FormatDatetime from "../../utils/helper/FormatDatetime.jsx";
+import { formattedDate } from "../../utils/helper/FormatDatetime.jsx";
 import { NotificationContext } from "../../context/NotificationContext.jsx";
 
 const boxStyle = {
@@ -68,9 +68,9 @@ function FloatingNotifications({ tasks }) {
       <Box sx={smallBoxStyle} />
       <Box sx={boxStyle}>
         <Typography sx={textStyle}>
-          {FormatDatetime(tasks?.[currentIndex]?.timestamp)}
+          {formattedDate(tasks?.[currentIndex]?.createdTime)}
           {"       "}
-          {tasks?.[currentIndex]?.task}
+          {tasks?.[currentIndex]?.alertDesc}
           <OpenInNewIcon fontSize="small" sx={openIconStyle} />
         </Typography>
         <span style={spanStyle}>

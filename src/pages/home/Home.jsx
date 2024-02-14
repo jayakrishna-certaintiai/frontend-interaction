@@ -94,7 +94,9 @@ function Home() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/interactions/001/1/get-interactions`
+          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
+            authState?.userInfo?.companyId
+          }/get-interactions`
         );
         // console.log(response.data.data);
         setData(response.data.data);

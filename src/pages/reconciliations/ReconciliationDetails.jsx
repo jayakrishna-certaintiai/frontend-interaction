@@ -1,5 +1,5 @@
 import { Box, Paper, Typography } from "@mui/material";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
@@ -12,6 +12,7 @@ import PastRevisions from "../../components/ReconciliationDetails/PastRevisions"
 import Interactions from "../../components/ReconciliationDetails/Interactions";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const fieldMapping = {
   Field0: "projectId",
@@ -137,6 +138,16 @@ function ReconciliationDetails() {
     }
   }, [reconciliationData, search]);
 
+  const { updateAlertCriteria } = useContext(NotificationContext);
+
+  useEffect(() => {
+    const pageName = "workbench";
+    const relationId = reconcileId;
+
+    updateAlertCriteria(pageName, relationId);
+
+    return () => updateAlertCriteria(null, null);
+  }, [reconcileId]);
   return (
     <>
       <Box
@@ -181,7 +192,10 @@ function ReconciliationDetails() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={data?.reconciliationIdentifier} page={"reconciliations"} />
+            <InfoboxHeader
+              head={data?.reconciliationIdentifier}
+              page={"reconciliations"}
+            />
             <ReconciliationInfoboxTable data={overviewData} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
