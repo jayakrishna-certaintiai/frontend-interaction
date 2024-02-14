@@ -122,7 +122,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
       industry: "",
       email: "",
       phone: "",
-      emplyyeesCount: "",
+      employeesCount: "",
       status: "",
       annualRevenue: "",
       SLA: "",
@@ -210,7 +210,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
               />
               <InputBox
                 label="Employees"
-                name="emplyyeesCount"
+                name="employeesCount"
                 formik={addCompanyFormik}
                 type="number"
               />

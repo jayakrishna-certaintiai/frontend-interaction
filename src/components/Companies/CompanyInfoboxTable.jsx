@@ -59,7 +59,7 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableCell}>{info?.companyType}</TableCell>
                 <TableCell sx={styles.tableCell}>{info?.industry}</TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.portfoliosCount}
+                  {info?.employeesCount}
                 </TableCell>
               </TableRow>
             </TableBody>

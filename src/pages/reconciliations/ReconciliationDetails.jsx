@@ -13,6 +13,7 @@ import Interactions from "../../components/ReconciliationDetails/Interactions";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { NotificationContext } from "../../context/NotificationContext";
+import { AuthContext } from "../../context/AuthProvider";
 
 const fieldMapping = {
   Field0: "projectId",
@@ -62,6 +63,7 @@ function ReconciliationDetails() {
   const [tableData, setTableData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [interactionsData, setInteractionsData] = useState(null);
   // const overviewDataRef = useRef(null);
 
   const handleSelectedTab = (tab) => {
@@ -74,6 +76,7 @@ function ReconciliationDetails() {
   };
 
   const reconcileId = data?.reconcileId;
+  const companyId = data?.companyId;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -85,8 +88,18 @@ function ReconciliationDetails() {
         setReconciliationData(response.data.data);
 
         if (reconcileId) {
+          const response2 = await axios.get(
+            `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=0099e99def1feccf7b27d2ab6ac2842b68e1e54a`
+          );
+          console.log(response2.data.data);
+          setInteractionsData(response2.data.data);
+
           const response1 = await axios.get(
-            `${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/get-overview`
+            `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${reconcileId}/get-overview`
           );
           setOverviewData(response1.data.data.data);
           setTableData(response1.data.data.uncertainTasks);
@@ -291,7 +304,9 @@ function ReconciliationDetails() {
               {selectedTab === "Past Revisions" && (
                 <PastRevisions columns={columnsTable3} data={tableData2} />
               )}
-              {selectedTab === "Interactions" && <Interactions />}
+              {selectedTab === "Interactions" && (
+                <Interactions data={interactionsData} />
+              )}
             </Paper>
           </Box>
         </Box>
