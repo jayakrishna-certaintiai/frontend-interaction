@@ -74,7 +74,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
       industry: data?.industry,
       email: data?.email,
       phone: data?.phone,
-      emplyyeesCount: data?.emplyyeesCount,
+      employeesCount: data?.employeesCount,
       status: data?.status,
       annualRevenue: data?.annualRevenue,
       SLA: data?.SLA,
@@ -196,7 +196,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
           />
           <InputBox
             label="Employees"
-            name="emplyyeesCount"
+            name="employeesCount"
             formik={addCompanyFormik}
             disabled={!editMode}
             type="number"

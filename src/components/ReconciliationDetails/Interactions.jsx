@@ -4,6 +4,7 @@ import MailIcon from "@mui/icons-material/Mail";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { HiFilter } from "react-icons/hi";
 import AddIcon from "@mui/icons-material/Add";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const listItemBoxStyle = {
   display: "flex",
@@ -33,12 +34,12 @@ const spanTextStyle = {
 };
 const contentTextStyle = { fontSize: "13px", color: "#9F9F9F", mt: 1 };
 const scrollableContainerStyle = {
-  height: "30vw", 
+  height: "30vw",
   overflowY: "auto",
-  // scrollbarWidth: "none", 
-  // msOverflowStyle: "none", 
+  // scrollbarWidth: "none",
+  // msOverflowStyle: "none",
   // "&::-webkit-scrollbar": {
-  //   display: "none", 
+  //   display: "none",
   // },
   borderTop: "1px solid #E4E4E4",
 };
@@ -49,7 +50,7 @@ const filterIcon = {
   fontSize: "35px",
   padding: "5px",
   marginLeft: "16px",
-  cursor:"pointer",
+  cursor: "pointer",
 };
 const buttonStyle = {
   textTransform: "capitalize",
@@ -88,15 +89,15 @@ const activities = [
   },
 ];
 
-function Interactions() {
+function Interactions({ data }) {
   return (
     <Box sx={scrollableContainerStyle}>
       <List>
-        {activities.map((activity, index) => (
+        {data?.map((activity, index) => (
           <Box
             sx={{
               borderBottom:
-                index === activities.length - 1 ? "none" : "1px solid #E4E4E4",
+                index === data?.length - 1 ? "none" : "1px solid #E4E4E4",
             }}
             key={index}
           >
@@ -110,9 +111,14 @@ function Interactions() {
                 color="text.secondary"
                 sx={dateTextStyle}
               >
-                29/10/2023 12:45:34
+                {formattedDate(activity?.createdTime)}
                 <OpenInNewIcon
-                  sx={{ ml: 1, fontSize: "18px", color: "#9F9F9F", '&:hover': {color:"#FD5707"} }}
+                  sx={{
+                    ml: 1,
+                    fontSize: "18px",
+                    color: "#9F9F9F",
+                    "&:hover": { color: "#FD5707" },
+                  }}
                 />
               </Typography>
             </Box>
@@ -130,8 +136,11 @@ function Interactions() {
                     <td style={textStyle}>Related To</td>
                     <td style={{ paddingRight: "10px" }}>:</td>
                     <td>
-                      <Typography component="span" sx={spanTextStyle}>
-                        {activity.relatedTo}
+                      <Typography
+                        component="span"
+                        sx={{ ...spanTextStyle, textTransform: "capitalize" }}
+                      >
+                        {activity?.relatedTo}
                       </Typography>
                     </td>
                   </tr>
@@ -140,7 +149,7 @@ function Interactions() {
                     <td>:</td>
                     <td>
                       <Typography component="span" sx={spanTextStyle}>
-                        {activity.to}
+                        {activity?.interactionTo}
                       </Typography>
                     </td>
                   </tr>
@@ -149,7 +158,7 @@ function Interactions() {
                     <td>:</td>
                     <td>
                       <Typography component="span" sx={spanTextStyle}>
-                        {activity.from}
+                        {activity?.interactionFrom}
                       </Typography>
                     </td>
                   </tr>
@@ -158,20 +167,29 @@ function Interactions() {
                     <td>:</td>
                     <td>
                       <Typography component="span" sx={{ fontSize: "13px" }}>
-                        {activity.subject}
+                        {activity?.interactionSubject}
                       </Typography>
                     </td>
                   </tr>
                 </tbody>
               </table>
               <Typography sx={contentTextStyle}>
-                Lorem ipsum dolor sit amet consectetur adipisicing.
+                {activity?.interactionDesc?.length > 50
+                  ? activity?.interactionDesc?.substring(0, 50) + "..."
+                  : activity?.interactionDesc}
               </Typography>
             </ListItem>
           </Box>
         ))}
       </List>
-      <Box sx={{ display:"flex", justifyContent:"space-between", position: "sticky", bottom: 0}}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          position: "sticky",
+          bottom: 0,
+        }}
+      >
         <HiFilter style={filterIcon} />
         <Button variant="contained" sx={buttonStyle}>
           <AddIcon /> New Interaction
