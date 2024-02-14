@@ -35,7 +35,7 @@ function Highlights({ data, totalExpense, totalBudget, rndExpense, date }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.highlights?.[0]?.totalBudget || ""}`}
+              value={`$ ${data?.highlights?.[0]?.totalBudget?.toLocaleString() || ""}`}
               disabled
             />
           </Box>
@@ -44,7 +44,7 @@ function Highlights({ data, totalExpense, totalBudget, rndExpense, date }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.highlights?.[0]?.totalExpense || ""}`}
+              value={`$ ${data?.highlights?.[0]?.totalExpense?.toLocaleString() || ""}`}
               disabled
             />
           </Box>
@@ -53,7 +53,7 @@ function Highlights({ data, totalExpense, totalBudget, rndExpense, date }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.highlights?.[0]?.rndExpenseCumulative || ""}`}
+              value={`$ ${data?.highlights?.[0]?.rndExpenseCumulative?.toLocaleString() || ""}`}
               disabled
             />
           </Box>

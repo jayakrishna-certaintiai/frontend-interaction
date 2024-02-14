@@ -91,7 +91,7 @@ function ReconciliationDetails() {
           const response2 = await axios.get(
             `${BaseURL}/api/v1/interactions/${localStorage.getItem(
               "userid"
-            )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=0099e99def1feccf7b27d2ab6ac2842b68e1e54a`
+            )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
           );
           console.log(response2.data.data);
           setInteractionsData(response2.data.data);

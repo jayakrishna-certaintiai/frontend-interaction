@@ -58,7 +58,7 @@ const newsPaperStyle = {
 };
 
 function Home() {
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, alerts } = useContext(NotificationContext);
   const { authState } = useContext(AuthContext);
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
@@ -124,7 +124,7 @@ function Home() {
         <Box sx={flexBoxStyle}>
           <Typography sx={greetingTextStyle}>{notifData?.message}</Typography>
         </Box>
-        <Notification tasks={notifData?.tasks} />
+        <Notification tasks={alerts} />
       </Paper>
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
@@ -160,7 +160,7 @@ function Home() {
           <ActivitySection data={data} />
         </Paper>
         <Paper sx={newsPaperStyle}>
-          <Alerts data={notifData?.tasks} />
+          <Alerts data={alerts} />
         </Paper>
       </Box>
       {/* <Box sx={{ ...layoutBoxStyle, mb: 5 }}>

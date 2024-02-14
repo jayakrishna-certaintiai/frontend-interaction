@@ -9,7 +9,7 @@ import {
   TableRow,
 } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import FormatDatetime from "../../utils/helper/FormatDatetime";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const styles = {
   boxStyle: {
@@ -84,7 +84,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.RnDExpenseCumulative
-                    ? `$` + info?.RnDExpenseCumulative
+                    ? `$` + Number(info?.RnDExpenseCumulative)?.toLocaleString()
                     : ""}
                 </TableCell>
                 <TableCell
@@ -102,7 +102,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   {info?.projectManager}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {FormatDatetime(info?.startDate)}
+                  {info?.accountingYear}
                 </TableCell>
               </TableRow>
             </TableBody>
