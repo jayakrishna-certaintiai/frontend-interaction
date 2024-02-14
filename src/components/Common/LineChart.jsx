@@ -3,8 +3,14 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { Box } from "@mui/material";
 
-const LineChart = ({totalExpense, totalBudget, rndExpense, date}) => {
+const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
   const options = {
+    chart: {
+      type: "line",
+      zoomType: "x",
+      height: "350px",
+      zooming: { mouseWheel: { enabled: false } },
+    },
     title: {
       text: "Cumulated Expense (in '000s $)",
       align: "left",
@@ -17,10 +23,24 @@ const LineChart = ({totalExpense, totalBudget, rndExpense, date}) => {
     },
     xAxis: {
       categories: date,
+      labels: {
+        style: {
+          color: "#404040",
+          fontSize: "10px",
+          fontWeight: "500",
+        },
+      },
     },
     yAxis: {
       title: {
         text: "",
+      },
+      labels: {
+        style: {
+          color: "#404040",
+          fontSize: "10px",
+          fontWeight: "500",
+        },
       },
     },
     plotOptions: {
@@ -32,28 +52,22 @@ const LineChart = ({totalExpense, totalBudget, rndExpense, date}) => {
         showInLegend: true,
       },
     },
+    tooltip: {
+      valueSuffix: "",
+      shared: true,
+      style: {
+        fontSize: "11px",
+        fontWeight: "500",
+      },
+    },
     legend: {
       align: "right",
       verticalAlign: "top",
-      floating: true,
-      borderWidth: 0,
-      symbolWidth: 0,
-      // symbolHeight:0,
-      symbolRadius: 0,
-      x: 15,
+      layout: "horizontal",
+      alignColumns: false,
       itemStyle: {
-        fontSize: "11px", // Sets the font size of the legend text
-      },
-      useHTML: true,
-      labelFormatter: function () {
-        return (
-          '<span style="width: 10px; height: 10px; display: inline-block; margin-right: 3px; border-radius : 2px ; border: 1px solid ' +
-          this.color +
-          "; background-color: " +
-          this.color +
-          ';"></span>' +
-          this.name
-        );
+        fontSize: "11px",
+        fontWeight: "500",
       },
     },
 
@@ -62,16 +76,28 @@ const LineChart = ({totalExpense, totalBudget, rndExpense, date}) => {
         name: "Total Budget",
         data: totalBudget,
         color: "#078BFD",
+        lineWidth: 2,
+        marker: {
+          enabled: true,
+        },
       },
       {
         name: "Total Expense",
         data: totalExpense,
         color: "#00A398",
+        lineWidth: 2,
+        marker: {
+          enabled: true,
+        },
       },
       {
         name: "R&D Expense",
         data: rndExpense,
         color: "#FD5707",
+        lineWidth: 2,
+        marker: {
+          enabled: true,
+        },
       },
     ],
     credits: {
