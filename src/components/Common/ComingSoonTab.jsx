@@ -11,9 +11,9 @@ function ComingSoonTab() {
         backgroundColor: "white",
       }}
     >
-      <p style={{ color: "black", fontSize: "54px", fontWeight: 600 }}>
+      {/* <p style={{ color: "black", fontSize: "54px", fontWeight: 600 }}>
         Coming Soon
-      </p>
+      </p> */}
     </div>
   );
 }
