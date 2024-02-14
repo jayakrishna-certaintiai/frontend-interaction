@@ -1,8 +1,24 @@
-import React, { useState } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import { Toolbar, Button } from "@mui/material";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import { AuthContext } from "../../context/AuthProvider";
+import moment from "moment";
+import { Link } from "react-router-dom";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import MailIcon from "@mui/icons-material/Mail";
+import { Typography } from "@mui/material";
 
+const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
 function SidePanelHeader() {
+  
+  const { authState } = useContext(AuthContext);
+  let rolesInfo = Array.isArray(authState?.rolesInfo) && (authState?.rolesInfo).length > 0 
+                  ? authState?.rolesInfo[0]: {};
   const [selectedButton, setSelectedButton] = useState("Alerts");
+  const [alerts, setAlerts] = useState([]);
+  const [activity, setActivity] = useState([]);
+  const [notes, setNotes] = useState([]);
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
@@ -17,6 +33,276 @@ function SidePanelHeader() {
         selectedButton === buttonName ? "#03A69B" : "transparent",
     },
   });
+
+  const mailIconStyle = { mr: 1, fontSize: "16px", color: "black" };
+  const dateTextStyle = {
+    display: "flex",
+    alignItems: "center",
+    fontSize: "13px",
+  };
+
+  
+  
+
+  const renderAlerts = () =>{
+    return alerts.map(alert =>{
+      return (
+        <div 
+          key={alert.alertId}
+          style={{
+            width:'100%',
+            borderTop: '1px solid #E4E4E4',
+            height: '80px',
+            paddingTop: '12px',
+            paddingLeft: '12px',
+            paddingRight: '12px',
+            font: 'Montserrat, sans-serif',
+          }}
+        >
+          <div
+            style={{
+              display:'flex',
+              justifyContent:'space-between',
+              width:'100%',
+            }}
+          >
+            <div>{moment(alert?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")}</div>
+            <div>
+              <Link to={"/alerts"}>
+                <OpenInNewIcon sx={iconStyle} />
+              </Link>
+            </div>
+          </div>
+          <div 
+            style={{
+              fontSize:'14px'
+            }}
+          >
+            {alert.alertDesc}
+          </div>
+        </div>
+      )
+    })
+  }
+
+  useEffect(()=>{
+    const getAndSetAlerts = async () =>{
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-alerts`
+        );
+        setAlerts(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const getAndSetActivity = async () =>{
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-interactions`
+        );
+        setActivity(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const getAndSetNotes = async () =>{
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/notes/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-notes`
+        );
+        setNotes(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const setRequiredData = async () =>{
+      if(selectedButton === 'Alerts'){
+        getAndSetAlerts();
+      }
+      if(selectedButton === 'Activity'){
+        getAndSetActivity();
+      }
+      if(selectedButton === 'Notes'){
+        getAndSetNotes();
+      }
+    }
+    setRequiredData();
+  },[selectedButton, rolesInfo.companyId, authState?.userInfo?.userId])
+
+  const renderActivity = () =>{
+    return activity.map(a =>{
+      return(
+        <div 
+          key={a.interactionID}
+          style={{
+            width:'100%',
+            borderTop: '1px solid #E4E4E4',
+            height: '140px',
+            paddingTop: '12px',
+            paddingLeft: '12px',
+            paddingRight: '12px',
+            font: 'Montserrat, sans-serif',
+          }}
+        >
+          <div
+            style={{
+              display:'flex',
+              justifyContent:'space-between',
+              width:'100%',
+            }}
+          >
+            <div>
+              <Typography sx={dateTextStyle}>
+                <MailIcon sx={mailIconStyle} />
+                Interactions
+              </Typography>
+            </div>
+            <div style={{alignItems: 'center', display:'flex'}}>
+              <span>
+                {
+                  a.modifiedTime ? 
+                  moment(a?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss") :
+                  moment(a?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")
+                }
+              </span>
+              <Link to={"/activity"}>
+                <OpenInNewIcon sx={iconStyle} />
+              </Link>
+            </div>
+          </div>
+          <div 
+            style={{
+              fontSize:'14px'
+            }}
+          >
+            <div 
+              style={{
+                display: 'flex',
+                justifyContent: 'start'
+              }}
+            > 
+              <div 
+              style={{
+                paddingRight: '30px'
+              }}
+            >
+                <div>Activity Name</div>
+                <div>To</div>
+                <div>From</div>
+                <div>Subject</div>
+              </div>
+              <div>
+                <div> 
+                  <span>:   </span>
+                  <span 
+                    style={{
+                      color: '#00A398',
+                      textDecoration:'underline'
+                    }}>
+                    {a.interactionSubject}
+                  </span>  
+                </div>
+                <div>
+                  <span>:   </span>
+                  <span 
+                    style={{
+                      color: '#00A398',
+                      textDecoration:'underline'
+                    }}>
+                    {JSON.parse(a?.interactionTo.replaceAll('\'','"')).join(", ")}
+                  </span>  
+                </div>
+                <div>
+                  <span>:   </span>
+                  <span 
+                    style={{
+                      color: '#00A398',
+                      textDecoration:'underline'
+                    }}>
+                    {a.interactionFrom}
+                  </span>  
+                </div>
+                <div>
+                  <span>:   </span>
+                  <span 
+                    style={{
+                      color: '#00A398',
+                      textDecoration:'underline'
+                    }}>
+                    {`${'Information pending'}`}
+                  </span>  
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            style={{
+              color: '#9F9F9F',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              paddingTop: '20px'
+            }}
+          >
+            { a.interactionDesc }
+          </div>
+        </div>
+      )
+    })
+  }
+
+  const renderNotes = () =>{
+    return notes.map( note => (
+    <>
+      <div 
+          style={{
+            width:'100%',
+            borderTop: '1px solid #E4E4E4',
+            height: '100px',
+            paddingTop: '12px',
+            paddingLeft: '12px',
+            paddingRight: '12px',
+            font: 'Montserrat, sans-serif',
+          }}
+        >
+          <div style={{color: '#9F9F9F'}}>
+            <span>
+              {
+                note.modifiedTime ? 
+                moment(note?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss") :
+                moment(note?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")
+              }
+            </span>
+          </div>
+          <div 
+            style={{
+              fontSize:'14px'
+            }}
+          >
+            {note.notes}    
+          </div>
+        </div>
+    </>
+    ))
+  }
+
+  const renderHistory = () =>{
+    return (
+      <div 
+        style={{ 
+          display: 'flex', 
+          color: "orange", 
+          fontSize: "34px", 
+          fontWeight: 600, 
+          justifyContent:'center', 
+          alignItems:'center', 
+          height: '100%'
+        }}
+      >
+        History is <br/>coming soon
+      </div>
+    )
+  }
 
   return (
     <>
@@ -33,16 +319,24 @@ function SidePanelHeader() {
       </Toolbar>
       <div
         style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
           height: "50vh",
           backgroundColor: "white",
+          overflowY: 'scroll',    
+          overflow: 'auto'
         }}
       >
-        <p style={{ color: "black", fontSize: "34px", fontWeight: 600 }}>
-          Coming Soon
-        </p>
+      {
+        (selectedButton === 'Alerts') && renderAlerts()
+      }
+      {
+        (selectedButton === 'Activity') && renderActivity()
+      }
+      {
+        (selectedButton === 'Notes') && renderNotes()
+      }
+      {
+        (selectedButton === 'History') && renderHistory()
+      }
       </div>
     </>
   );
