@@ -1,11 +1,5 @@
 import React, { useContext, useState } from "react";
-import {
-  Paper,
-  InputBase,
-  InputAdornment,
-  Box,
-  Link,
-} from "@mui/material";
+import { Paper, InputBase, InputAdornment, Box, Link } from "@mui/material";
 import {
   AccountCircle as AccountCircleIcon,
   Help as HelpIcon,
@@ -17,6 +11,7 @@ import {
   Settings as SettingsIcon,
 } from "@mui/icons-material";
 import CertaintiLogo from "../../assets/Certainti.png";
+import CertaintiIcon from "../../assets/login-certainti.png";
 import { AuthContext } from "../../context/AuthProvider";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -110,13 +105,20 @@ function Header() {
             flex: 1.5,
             display: "flex",
             justifyContent: "flex-start",
-            alignItems: "baseline",
+            alignItems: "flex-end",
           }}
         >
           <img src={CertaintiLogo} alt="header" width="90px" height="35px" />
           <p style={{ color: "#9F9F9F", fontSize: "13px", fontWeight: 500 }}>
-            powered by CERTAINTI.AI
+            powered by
           </p>
+          <img
+            src={CertaintiIcon}
+            alt="header"
+            style={{ marginLeft: "5px" }}
+            height="18px"
+            width="79px"
+          />
         </div>
         <div style={{ ...divStyle, flex: 2.5 }}>
           <InputBase
@@ -139,9 +141,15 @@ function Header() {
             gap: "10px",
           }}
         >
-          <Link to={isOnAlertsPage ? "#" : "/alerts"} style={{ textDecoration: "none" }}>
+          <Link
+            to={isOnAlertsPage ? "#" : "/alerts"}
+            style={{ textDecoration: "none" }}
+          >
             <NotificationsIcon
-              sx={{ ...iconStyle, color: isOnAlertsPage ? "#00A398" : "#404040" }}
+              sx={{
+                ...iconStyle,
+                color: isOnAlertsPage ? "#00A398" : "#404040",
+              }}
               onClick={handleNotificationClick}
             />
           </Link>
