@@ -137,7 +137,7 @@ function SidePanelHeader({type , id}) {
       }
     }
     setRequiredData();
-  },[selectedButton, rolesInfo.companyId, authState?.userInfo?.userId])
+  },[selectedButton, rolesInfo.companyId, authState?.userInfo?.userId, type, id])
 
   const renderActivity = () =>{
     return activity.map(a =>{
