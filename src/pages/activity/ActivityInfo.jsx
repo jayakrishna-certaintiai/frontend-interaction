@@ -206,7 +206,7 @@ function ActivityInfo() {
                   style={{
                     maxHeight: "61vh",
                     overflowY: "scroll",
-                    margin: "0px 24px",
+                    margin: "10px 24px",
                   }}
                 >
                   {InteractionData?.length === 0 ? (

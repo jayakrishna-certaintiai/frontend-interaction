@@ -16,7 +16,7 @@ function BarChart({
   dataType,
   labels,
   redirect = true,
-  customLabel
+  customLabel,
 }) {
   const [labelObj, setLabelObj] = useState(null);
   const [ascending, setAscending] = useState(true);
@@ -68,11 +68,11 @@ function BarChart({
       },
       labels: {
         rotation: 0,
-        style:{
-          fontSize:"0.6rem",
-          fontWeight:600,
-          color:"#404040"
-        }
+        style: {
+          fontSize: "0.6rem",
+          fontWeight: 600,
+          color: "#404040",
+        },
       },
     },
     yAxis: {
@@ -102,6 +102,7 @@ function BarChart({
         name: title,
         data: sortedData,
         color: "#00A398",
+        maxPointWidth: 30,
       },
     ],
     tooltip: {

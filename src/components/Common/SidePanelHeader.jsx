@@ -10,8 +10,7 @@ import MailIcon from "@mui/icons-material/Mail";
 import { Typography } from "@mui/material";
 
 const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
-function SidePanelHeader() {
-  
+function SidePanelHeader({type , id}) {
   const { authState } = useContext(AuthContext);
   let rolesInfo = Array.isArray(authState?.rolesInfo) && (authState?.rolesInfo).length > 0 
                   ? authState?.rolesInfo[0]: {};
@@ -22,15 +21,18 @@ function SidePanelHeader() {
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
-    color: selectedButton === buttonName ? "white" : "#404040",
+    color:  "#404040",
     fontSize: "11px",
-    backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent",
-    px: "4px",
+    backgroundColor: selectedButton === buttonName ? "#03A69B1A" : "transparent",
+    borderBottom: selectedButton === buttonName ? "3px solid #00A398" : "none",
+    px: 1.5,
+    mr: "2px",
+    minHeight: "48px",
     fontWeight: 600,
-    borderRadius: "20px",
+    borderRadius: "0px",
     "&:hover": {
-      backgroundColor:
-        selectedButton === buttonName ? "#03A69B" : "transparent",
+      backgroundColor: "#03A69B1A",
+      borderBottom: "3px solid #00A398",
     },
   });
 
@@ -89,7 +91,12 @@ function SidePanelHeader() {
     const getAndSetAlerts = async () =>{
       try {
         const res = await axios.get(
-          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-alerts`
+          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-alerts-with-filters`,{
+              params:{
+                relatedTo: type,
+                relationId: id
+              }
+          }
         );
         setAlerts(res.data.data);
       } catch (error) {
@@ -99,7 +106,12 @@ function SidePanelHeader() {
     const getAndSetActivity = async () =>{
       try {
         const res = await axios.get(
-          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-interactions`
+          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-activity-with-filters`,{
+            params: {
+              relatedTo: type,
+              relationId: id
+            }
+        }
         );
         setActivity(res.data.data);
       } catch (error) {
@@ -128,7 +140,7 @@ function SidePanelHeader() {
       }
     }
     setRequiredData();
-  },[selectedButton, rolesInfo.companyId, authState?.userInfo?.userId])
+  },[selectedButton, rolesInfo.companyId, authState?.userInfo?.userId, type, id])
 
   const renderActivity = () =>{
     return activity.map(a =>{
@@ -210,7 +222,7 @@ function SidePanelHeader() {
                       color: '#00A398',
                       textDecoration:'underline'
                     }}>
-                    {JSON.parse(a?.interactionTo.replaceAll('\'','"')).join(", ")}
+                    {a && a?.interactionTo && JSON.parse(a?.interactionTo?.replaceAll('\'','"')).join(", ")}
                   </span>  
                 </div>
                 <div>

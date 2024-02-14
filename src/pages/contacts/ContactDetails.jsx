@@ -246,7 +246,7 @@ function ContactDetails() {
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
-              <SidePanelHeader />
+              <SidePanelHeader type="contact" id={contactId} />
             </Paper>
           </Box>
         </Box>
