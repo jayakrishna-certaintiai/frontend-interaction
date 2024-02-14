@@ -12,6 +12,7 @@ import {
   Select,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+// import SelectBox from "../Common/SelectBox";
 
 const styles = {
   paperStyle: {
@@ -93,6 +94,8 @@ const styles = {
 const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [detailsVisible2, setDetailsVisible2] = useState(false);
+  const [errors, setErrors] = useState({});
+  // const [arr, setArr] = useState(null);
   const [contactData, setContactData] = useState({
     sourceEmployeeId: "A9984X9",
     companyId: "",
@@ -116,9 +119,29 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   };
 
   const handleAddContact = () => {
-    onAddContact(contactData);
-    handleClose();
+    let newErrors = {};
+  
+    // Validate each required field
+    if (!contactData.firstName.trim()) newErrors.firstName = 'First Name is required';
+    if (!contactData.lastName.trim()) newErrors.lastName = 'Last Name is required';
+    if (!contactData.companyId.trim()) newErrors.companyId = 'Client is required';
+  
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors); 
+      return; 
+    } else {
+      setErrors({}); 
+      onAddContact(contactData);
+      handleClose();
+    }
   };
+  
+  // useEffect(()=>{
+  //   setArr(clients.map((item) => item?.companyName))
+  // }, [clients])
+  // setArr(clients.map((item) => item?.companyName))
+  // console.log("data:",clients)
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -138,6 +161,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                 onChange={handleChange}
                 sx={styles.inputBase}
               />
+              {errors.firstName && <Typography color="red" sx={{fontSize:"13px"}}>{errors.firstName}</Typography>}
             </Box>
             <Box>
               <InputLabel sx={styles.label}>Last Name<span style={{color:"red"}}>*</span></InputLabel>
@@ -148,6 +172,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                 value={contactData.lastName}
                 onChange={handleChange}
               />
+              {errors.lastName && <Typography color="red" sx={{fontSize:"13px"}}>{errors.lastName}</Typography>}
             </Box>
             <Box>
               <InputLabel sx={styles.label}>Email Address</InputLabel>
@@ -163,6 +188,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <Box>
               <InputLabel sx={styles.label}>Client<span style={{color:"red"}}>*</span></InputLabel>
+              {/* <SelectBox label={"Client"} array={arr}/> */}
               <Select
                 name="companyId"
                 value={contactData?.companyId}
@@ -179,6 +205,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                   </MenuItem>
                 ))}
               </Select>
+              {errors.companyId && <Typography color="red" sx={{fontSize:"13px"}}>{errors.companyId}</Typography>}
             </Box>
             <Box>
               <InputLabel sx={styles.label}>Title</InputLabel>
@@ -275,7 +302,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                 <Box>
                   <InputLabel sx={styles.label}>Zip Code</InputLabel>
                   <InputBase
-                    type="text"
+                    type="number"
                     sx={styles.inputBase}
                     name="zipCode"
                     value={contactData.zipCode}

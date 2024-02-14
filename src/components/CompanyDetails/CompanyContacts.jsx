@@ -22,7 +22,7 @@ const tableData = {
   ],
 };
 
-function CompanyContacts({ data }) {
+function CompanyContacts({ data, latestUpdateTime, modifiedBy }) {
   const [modalOpen, setModalOpen] = useState(false);
   const { authState } = useContext(AuthContext);
   const [clientsData, setClientsData] = useState(null);
@@ -30,7 +30,7 @@ function CompanyContacts({ data }) {
   const fetchCompanyData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
       );
       setClientsData(response1.data.data);
     } catch (error) {
@@ -71,7 +71,7 @@ function CompanyContacts({ data }) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={data?.length} />
+          <UpdationDetails2 items={data?.length} latestUpdateTime={latestUpdateTime} modifiedBy={modifiedBy}/>
           <Button
             sx={{
               textTransform: "capitalize",

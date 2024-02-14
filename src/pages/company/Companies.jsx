@@ -45,7 +45,7 @@ function Companies() {
     try {
       // Fetch data since it's not cached
       const response = await axios.get(
-        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/get-company-list`
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
       );
       setData(response.data.data);
     } catch (error) {
@@ -58,7 +58,7 @@ function Companies() {
 
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-company-kpi`
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId}/get-company-kpi`
       );
       const companiesData = response1.data.data?.map(
         (item) => item?.companyName
@@ -115,7 +115,7 @@ function Companies() {
   };
   const customLabel3 = {
     rotation: 0,
-    format: "{text}H",
+    format: "{text}",
     overflow: "justify",
   };
   // {
@@ -157,7 +157,7 @@ function Companies() {
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"Uncertain R&D Hours"}
+            title={"Uncertain Hours"}
             data={uncertainHrs}
             categories={companies}
             customLabel={customLabel3}

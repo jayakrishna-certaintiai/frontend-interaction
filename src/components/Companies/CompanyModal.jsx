@@ -20,9 +20,6 @@ const validationSchema = yup.object({
   companyName: yup
     .string("Enter your Company Name")
     .required("Company Name is required"),
-  companyId: yup
-    .string("Enter your Company Id")
-    .required("Company Id is required"),
 });
 
 const styles = {
@@ -142,7 +139,9 @@ const CompanyModal = ({ open, handleClose, getData }) => {
   const addCompany = async (values) => {
     try {
       const response1 = await axios.post(
-        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/create-company`,
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/create-company`,
         values
       );
       console.log(response1.data.data);
@@ -172,10 +171,10 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 required={true}
               />
               <InputBox
-                label="Client ID"
-                name="companyId"
+                label="Number of Location"
+                name="noOfLocation"
                 formik={addCompanyFormik}
-                required={true}
+                type="number"
               />
               <InputBox
                 label="Parent Client"
@@ -189,11 +188,17 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 name="industry"
                 formik={addCompanyFormik}
               />
-              <InputBox label="Phone" name="phone" formik={addCompanyFormik} />
+              <InputBox
+                label="Phone"
+                name="phone"
+                formik={addCompanyFormik}
+                type="tel"
+              />
               <InputBox
                 label="Email Address"
                 name="email"
                 formik={addCompanyFormik}
+                type="email"
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -201,11 +206,13 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 label="Annual Revenue"
                 name="annualRevenue"
                 formik={addCompanyFormik}
+                type="number"
               />
               <InputBox
                 label="Employees"
                 name="emplyyeesCount"
                 formik={addCompanyFormik}
+                type="number"
               />
               <InputBox
                 label="Status"
@@ -219,18 +226,13 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 label="SLA Serial Number"
                 name="SLASerialNumber"
                 formik={addCompanyFormik}
+                type="number"
               />
               <InputBox
                 label="SLA Expiration"
                 name="SLAExpiration"
                 formik={addCompanyFormik}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
-                label="Number of Location"
-                name="noOfLocation"
-                formik={addCompanyFormik}
+                type="number"
               />
             </Box>
           </Box>

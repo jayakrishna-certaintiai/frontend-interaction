@@ -1,30 +1,21 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import {
   Box,
   Button,
   Checkbox,
-  Grid,
-  InputBase,
-  InputLabel,
   Typography,
 } from "@mui/material";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import axios from "axios";
-import UpdationDetails from "../Common/UpdationDetails";
-import { AuthContext } from "../../context/AuthProvider";
 import { BaseURL } from "../../constants/Baseurl";
 import InputBox from "../Common/InputBox";
 import EditIcon from "@mui/icons-material/Edit";
-import SaveIcon from "@mui/icons-material/Save";
 
 const validationSchema = yup.object({
   companyName: yup
     .string("Enter your Company Name")
     .required("Company Name is required"),
-  companyId: yup
-    .string("Enter your Company Id")
-    .required("Company Id is required"),
 });
 
 const styles = {
@@ -65,9 +56,8 @@ const styles = {
   },
 };
 
-function CompanyDetails({ data, latestUpdateTime }) {
+function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
   const [editMode, setEditMode] = useState(false);
-  const { authState } = useContext(AuthContext);
   const addCompanyFormik = useFormik({
     initialValues: {
       companyId: data?.companyId,
@@ -102,7 +92,7 @@ function CompanyDetails({ data, latestUpdateTime }) {
   const EditCompany = async (values) => {
     try {
       const response1 = await axios.put(
-        `${BaseURL}/api/v1/company/${authState?.userInfo?.userId}/${data?.companyId}/edit-company`,
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${data?.companyId}/edit-company`,
         values
       );
       console.log(response1.data.data);
@@ -123,7 +113,7 @@ function CompanyDetails({ data, latestUpdateTime }) {
             Updated {latestUpdateTime}
           </Typography>
           <Typography sx={styles.updateInfo}>
-            Updated by: Prabhu Balakrishnan
+            Updated by: {modifiedBy}
           </Typography>
         </Box>
         {editMode ? (
@@ -161,11 +151,11 @@ function CompanyDetails({ data, latestUpdateTime }) {
             required={true}
           />
           <InputBox
-            label="Client ID"
-            name="companyId"
+            label="Number of Location"
+            name="noOfLocation"
             formik={addCompanyFormik}
-            disabled={true}
-            required={true}
+            disabled={!editMode}
+            type="number"
           />
           <InputBox
             label="Parent Client"
@@ -186,12 +176,14 @@ function CompanyDetails({ data, latestUpdateTime }) {
             name="phone"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="tel"
           />
           <InputBox
             label="Email Address"
             name="email"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="email"
           />
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -200,12 +192,14 @@ function CompanyDetails({ data, latestUpdateTime }) {
             name="annualRevenue"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="number"
           />
           <InputBox
             label="Employees"
             name="emplyyeesCount"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="number"
           />
           <InputBox
             label="Status"
@@ -226,20 +220,14 @@ function CompanyDetails({ data, latestUpdateTime }) {
             name="SLASerialNumber"
             formik={addCompanyFormik}
             disabled={!editMode}
+            type="number"
           />
           <InputBox
             label="SLA Expiration"
             name="SLAExpiration"
             formik={addCompanyFormik}
             disabled={!editMode}
-          />
-        </Box>
-        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-          <InputBox
-            label="Number of Location"
-            name="noOfLocation"
-            formik={addCompanyFormik}
-            disabled={!editMode}
+            type="number"
           />
         </Box>
       </Box>

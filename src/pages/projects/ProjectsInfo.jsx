@@ -13,7 +13,10 @@ import Timesheet from "../../components/Projects/Timesheet";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import ComingSoonTab from "../../components/Common/ComingSoonTab";
-import { updateTimeDiff } from "../../utils/helper/UpdateTimeDifference";
+import {
+  getTimeDifference,
+  updateTimeDiff,
+} from "../../utils/helper/UpdateTimeDifference";
 // import RnDHistory from "../../components/Projects/RnDHistory";
 // import Documents from "../../components/Projects/Documents";
 
@@ -45,8 +48,16 @@ function ProjectsInfo() {
   const [totalBudget, setTotalBudget] = useState(null);
   const [totalExpense, setTotalExpense] = useState(null);
   const [rndExpense, setRndExpense] = useState(null);
+  const [financialData, setFinancialData] = useState(null);
   const [date, setDate] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] =
+    useState("Just now");
+  const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
+  const [latestDetailUpdateTime, setDetailLatestUpdateTime] =
+    useState("Just now");
+  const [latestFinancialUpdateTime, setLatestFinancialUpdateTime] =
+    useState("Just now");
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -69,30 +80,38 @@ function ProjectsInfo() {
         setProjectsData(response.data.data);
 
         if (projectId && companyId) {
-          const response1 = await axios.get(
-            `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-team-members`
+          const results = await Promise.allSettled([
+            axios.get(
+              `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-team-members`
+            ),
+            axios.get(
+              `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-project-financials`
+            ),
+
+            axios.get(
+              `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/project-details`
+            ),
+            axios.get(
+              `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-timesheets-by-project`
+            ),
+          ]);
+
+          const [response1, response2, response3, response4] = results.map(
+            (result) => (result.status === "fulfilled" ? result.value : null)
           );
           setTeamData(response1.data.data);
 
-          const response2 = await axios.get(
-            `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-timesheets-by-project`
-          );
-          setTimesheetData(response2.data.data);
-
-          const response3 = await axios.get(
-            `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/project-details`
-          );
+          setFinancialData(response2.data.data);
+          // setTotalBudget(
+          //   response4.data.data?.map((item) => Number(item?.TotalExpense))
+          // );
+          setTotalExpense(response2.data.data?.TotalExpense);
+          setTotalBudget(response2.data.data?.TotalBudget);
+          setRndExpense(response2.data.data?.projectRnDExpense);
+          setDate(response2.data.data?.projectDate);
           setDetails(response3.data.data);
 
-          const response4 = await axios.get(
-            `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-project-financials`
-          );
-          // console.log(response4.data.data)
-          setTotalBudget(response4.data.data?.map((item) => Number(item?.TotalExpense)))
-          setTotalExpense(response4.data.data?.map((item) => Number(item?.TotalExpense)))
-          setRndExpense(response4.data.data?.map((item) => Number(item?.projectRnDExpense)))
-          setDate(response4.data.data?.map((item) => item?.projectDate))
-
+          setTimesheetData(response4.data.data);
         } else {
           console.error("projectId not available in data object");
         }
@@ -110,12 +129,6 @@ function ProjectsInfo() {
   };
 
   useEffect(() => {
-    const timeDifference = updateTimeDiff(details);
-    setLatestUpdateTime(timeDifference);
-  }, [details]);
-
-
-  useEffect(() => {
     if (projectsData) {
       const filteredData = projectsData?.filter(
         (task) =>
@@ -128,6 +141,22 @@ function ProjectsInfo() {
     }
   }, [projectsData, search]);
 
+  useEffect(() => {
+    const timeDifference = getTimeDifference(projectsData, "modifiedTime");
+    setLatestUpdateTime(timeDifference);
+    // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
+    // setLatestFinancialUpdateTime(timeDifference1);
+
+    const timeDifference2 = updateTimeDiff(details);
+    setDetailLatestUpdateTime(timeDifference2);
+
+    const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
+    setLatestTeamUpdateTime(timeDifference3);
+
+    const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
+    setLatestTimesheetUpdateTime(timeDifference4);
+  }, [projectsData, details, financialData, teamData, timesheetData]);
+// console.log(totalBudget, totalExpense, rndExpense, date)
   return (
     <>
       <Box
@@ -154,6 +183,7 @@ function ProjectsInfo() {
             type={"All Projects"}
             onSearch={handleSearch}
             data={filteredRows}
+            latestUpdateTime={latestUpdateTime?.difference}
             items={["All Projects", "Recently Viewed"]}
           />
           <Box sx={{ overflowY: "auto" }}>
@@ -196,16 +226,34 @@ function ProjectsInfo() {
               {selectedTab === "Financial" && (
                 <Financial
                   data={details?.overview}
-                  totalBudget={totalBudget}
+                  totalBudget={totalExpense}
                   totalExpense={totalExpense}
                   rndExpense={rndExpense}
                   date={date}
+                  latestUpdateTime={latestDetailUpdateTime}
+                  modifiedBy={details?.modifiedBy}
                 />
               )}
-              {selectedTab === "Details" && <Details data={details} latestUpdateTime={latestUpdateTime}/>}
-              {selectedTab === "Team" && <Team data={teamData} />}
+              {selectedTab === "Details" && (
+                <Details
+                  data={details}
+                  latestUpdateTime={latestDetailUpdateTime}
+                  modifiedBy={details?.modifiedBy}
+                />
+              )}
+              {selectedTab === "Team" && (
+                <Team
+                  data={teamData}
+                  latestUpdateTime={latestTeamUpdateTime?.difference}
+                  modifiedBy={latestTeamUpdateTime?.modifiedBy}
+                />
+              )}
               {selectedTab === "Timesheets" && (
-                <Timesheet data={timesheetData} />
+                <Timesheet
+                  data={timesheetData}
+                  latestUpdateTime={latestTimesheetUpdateTime?.difference}
+                  modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
+                />
               )}
               {selectedTab === "R&D History" && <ComingSoonTab />}
               {selectedTab === "Documents" && <ComingSoonTab />}

@@ -33,11 +33,11 @@ const styles = {
   },
 };
 
-function Salary({data}) {
+function Salary({data, modifiedBy}) {
 
   return (
     <Box sx={{ px: 1, borderTop: "1px solid #E4E4E4", }}>
-      <UpdationDetails />
+      <UpdationDetails modifiedBy={modifiedBy}/>
       <Box sx={styles.flexBox}>
         <Box sx={styles.flexBoxItem}>
           <Box>

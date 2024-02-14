@@ -12,7 +12,11 @@ import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
-import { updateTimeDiff } from "../../utils/helper/UpdateTimeDifference";
+import {
+  getTimeDifference,
+  updateTimeDiff,
+  updateTimeDifference,
+} from "../../utils/helper/UpdateTimeDifference";
 
 const arr = ["Details", "Projects", "R&D Expense", "Salary"];
 
@@ -33,6 +37,12 @@ function ContactDetails() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
+    useState("Just now");
+  const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
+    useState("Just now");
+  const [latestSalaryUpdateTime, setLatestSalaryUpdateTime] =
+    useState("Just now");
 
   const handleSelectedItem = (selectedItemData) => {
     // console.log("Selected Item Data:", selectedItemData);
@@ -95,7 +105,7 @@ function ContactDetails() {
         (task) =>
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.employeeTitle?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.phone?.toString()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           `${task?.firstName} ${task?.lastName}`
             ?.toLowerCase()
@@ -108,9 +118,20 @@ function ContactDetails() {
   }, [contactData, search]);
 
   useEffect(() => {
-    const timeDifference = updateTimeDiff(contactDetails?.createdTime);
+    const timeDifference = updateTimeDifference(contactData, "createdTime");
     setLatestUpdateTime(timeDifference);
-  }, [contactDetails]);
+  }, [contactData]);
+
+  useEffect(() => {
+    const timeDifference = updateTimeDiff(contactDetails?.modifiedTime);
+    setLatestDetailUpdateTime(timeDifference);
+
+    const timeDifference1 = getTimeDifference(contactProjects, "modifiedTime");
+    setLatestProjectUpdateTime(timeDifference1);
+
+    const timeDifference2 = updateTimeDiff(contactSalary, "modifiedTime");
+    setLatestSalaryUpdateTime(timeDifference2);
+  }, [contactDetails, contactProjects, contactSalary]);
 
   return (
     <>
@@ -159,7 +180,11 @@ function ContactDetails() {
             }}
           >
             <InfoboxHeader
-              head={data?.firstName + " " + data?.lastName}
+              head={
+                data?.firstName && data?.lastName
+                  ? data?.firstName + " " + data?.lastName
+                  : ""
+              }
               page={"contacts"}
             />
             <ContactInfoboxTable data={data} />
@@ -179,13 +204,27 @@ function ContactDetails() {
                 page={"contact-details"}
               />
               {selectedTab === "Details" && (
-                <DetailsTab data={contactDetails} latestUpdateTime={latestUpdateTime}/>
+                <DetailsTab
+                  data={contactDetails}
+                  latestUpdateTime={latestDetailUpdateTime}
+                  modifiedBy={contactDetails?.modifiedBy}
+                />
               )}
               {selectedTab === "Projects" && (
-                <ProjectsTab data={contactProjects} />
+                <ProjectsTab
+                  data={contactProjects}
+                  modifiedBy={latestProjectUpdateTime?.modifiedBy}
+                  latestUpdateTime={latestProjectUpdateTime?.difference}
+                />
               )}
               {selectedTab === "R&D Expense" && <RndExpenseTab />}
-              {selectedTab === "Salary" && <Salary data={contactSalary} />}
+              {selectedTab === "Salary" && (
+                <Salary
+                  data={contactSalary}
+                  modifiedBy={contactSalary?.modifiedBy}
+                  latestUpdateTime={latestSalaryUpdateTime}
+                />
+              )}
             </Paper>
             <Paper
               sx={{

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
 
@@ -23,7 +23,25 @@ const styles = {
   },
 };
 
-function BasicDetails({ data, editMode, editedValues, handleEditChange }) {
+function BasicDetails({
+  data,
+  editMode,
+  editedValues,
+  handleEditChange,
+  clientData,
+  errors
+}) {
+
+  // useEffect(() => {
+  //   if (data?.overview?.[0]?.companyName && clientData) {
+  //     const matchedClient = clientData?.find(
+  //       (client) => client?.companyName === data?.overview?.[0]?.companyName
+  //     );
+  //     if (matchedClient) {
+  //       handleEditChange("companyId", matchedClient?.companyId);
+  //     }
+  //   }
+  // }, [data, clientData, handleEditChange]);
   return (
     <Box sx={styles.flexBox}>
       <Typography sx={styles.textStyle}>Basic Details</Typography>
@@ -38,11 +56,21 @@ function BasicDetails({ data, editMode, editedValues, handleEditChange }) {
             }
             onChange={(e) => handleEditChange("projectName", e.target.value)}
             disabled={!editMode}
+            required={true}
+            errors={errors.projectName}
           />
           <EditableInput
-            label="Project ID"
-            value={data?.overview?.[0]?.projectId || ""}
-            disabled={true} // Project ID is always read-only
+            label="Employee Blended Rate Per Hour"
+            value={
+              editMode
+                ? editedValues.EmpBlendedRatePerHour
+                : data?.overview?.[0]?.EmpBlendedRatePerHour || ""
+            }
+            onChange={(e) =>
+              handleEditChange("EmpBlendedRatePerHour", e.target.value)
+            }
+            disabled={!editMode}
+            type="number"
           />
           <EditableInput
             label="Status"
@@ -56,8 +84,16 @@ function BasicDetails({ data, editMode, editedValues, handleEditChange }) {
         <Box sx={styles.flexBoxItem}>
           <EditableInput
             label="Client"
-            value={data?.overview?.[0]?.companyName || ""}
-            disabled={true} // Client is typically read-only
+            value={editedValues.companyId} 
+            onChange={(e) => handleEditChange("companyId", e.target.value)}
+            disabled={!editMode}
+            type="select"
+            selectOptions={clientData?.map((client) => ({
+              id: client?.companyId,
+              name: client?.companyName,
+            }))}
+            required={true}
+            errors={errors.companyId}
           />
           <EditableInput
             label="Portfolio"
@@ -114,26 +150,7 @@ function BasicDetails({ data, editMode, editedValues, handleEditChange }) {
             }
             onChange={(e) => handleEditChange("accountingYear", e.target.value)}
             disabled={!editMode}
-          />
-        </Box>
-        <Box sx={styles.flexBoxItem}>
-          <EditableInput
-            label="Employee Blended Rate Per Hour"
-            value={
-              editMode
-                ? editedValues.EmpBlendedRatePerHour
-                : data?.overview?.[0]?.EmpBlendedRatePerHour || ""
-            }
-            onChange={(e) =>
-              handleEditChange("EmpBlendedRatePerHour", e.target.value)
-            }
-            disabled={!editMode}
-          />
-          <EditableInput
-            display="none"
-          />
-          <EditableInput
-            display="none"
+            type="number"
           />
         </Box>
       </Box>
