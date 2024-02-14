@@ -10,8 +10,7 @@ import MailIcon from "@mui/icons-material/Mail";
 import { Typography } from "@mui/material";
 
 const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
-function SidePanelHeader() {
-  
+function SidePanelHeader({type , id}) {
   const { authState } = useContext(AuthContext);
   let rolesInfo = Array.isArray(authState?.rolesInfo) && (authState?.rolesInfo).length > 0 
                   ? authState?.rolesInfo[0]: {};
@@ -89,7 +88,12 @@ function SidePanelHeader() {
     const getAndSetAlerts = async () =>{
       try {
         const res = await axios.get(
-          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-alerts`
+          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-alerts-with-filters`,{
+              params:{
+                relatedTo: type,
+                relationId: id
+              }
+          }
         );
         setAlerts(res.data.data);
       } catch (error) {
@@ -99,7 +103,12 @@ function SidePanelHeader() {
     const getAndSetActivity = async () =>{
       try {
         const res = await axios.get(
-          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-interactions`
+          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-activity-with-filters`,{
+            params: {
+              relatedTo: type,
+              relationId: id
+            }
+        }
         );
         setActivity(res.data.data);
       } catch (error) {
@@ -210,7 +219,7 @@ function SidePanelHeader() {
                       color: '#00A398',
                       textDecoration:'underline'
                     }}>
-                    {JSON.parse(a?.interactionTo.replaceAll('\'','"')).join(", ")}
+                    {a && a?.interactionTo && JSON.parse(a?.interactionTo?.replaceAll('\'','"')).join(", ")}
                   </span>  
                 </div>
                 <div>
