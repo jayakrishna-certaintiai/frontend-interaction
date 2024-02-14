@@ -17,15 +17,19 @@ const Navbar = () => {
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
-    color: selectedButton === buttonName ? "white" : "#404040",
+    color: "#404040",
     fontSize: "0.82rem",
     fontWeight: "500",
     px: 1.5,
-    backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent",
-    borderRadius: "20px",
+    mr: "2px",
+    minHeight: "48px",
+    borderBottom: selectedButton === buttonName ? "3px solid #00A398" : "none",
+    backgroundColor:
+      selectedButton === buttonName ? "#00A3981A" : "transparent",
+    borderRadius: "0px",
     "&:hover": {
-      backgroundColor:
-        selectedButton === buttonName ? "#03A69B" : "transparent",
+      backgroundColor: "#03A69B1A",
+      borderBottom: "3px solid #00A398",
     },
   });
 
@@ -35,7 +39,7 @@ const Navbar = () => {
   };
 
   const iconStyle = { width: "20px", height: "20px" };
- 
+
   return (
     <AppBar position="static" sx={appStyle}>
       <Toolbar variant="dense">
