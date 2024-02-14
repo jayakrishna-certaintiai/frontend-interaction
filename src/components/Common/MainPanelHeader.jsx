@@ -19,35 +19,40 @@ function MainPanelHeader({ arr, first, onSelectedChange, page, selectedTab }) {
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
-    color: selectedButton === buttonName ? "white" : "#404040",
+    color: "#404040",
     fontSize: "11px",
-    backgroundColor: selectedButton === buttonName ? "#03A69B" : "transparent",
-    px: "4px",
+    backgroundColor:
+      selectedButton === buttonName ? "#03A69B1A" : "transparent",
+    borderBottom: selectedButton === buttonName ? "3px solid #00A398" : "none",
+    px: 1.5,
+    mr: "2px",
+    minHeight: "48px",
     fontWeight: 600,
-    borderRadius: "20px",
+    borderRadius: "0px",
     "&:hover": {
-      backgroundColor:
-        selectedButton === buttonName ? "#03A69B" : "transparent",
+      backgroundColor: "#03A69B1A",
+      borderBottom: "3px solid #00A398",
     },
   });
 
   return (
     <>
-      <Toolbar variant="dense"
+      <Toolbar
+        variant="dense"
         sx={{
-          flexWrap: "wrap",
-          justifyContent:
-            page === "contact-details" ||
-            page === "reconciliation" ||
-            page === "activity"
-              ? "flex-start"
-              : "space-evenly",
-          gap:
-            page === "contact-details" ||
-            page === "reconciliation" ||
-            page === "activity"
-              ? "10px"
-              : "0px",
+          // justifyContent: "space-evenly",
+          // justifyContent:
+          //   page === "contact-details" ||
+          //   page === "reconciliation" ||
+          //   page === "activity"
+          //     ? "flex-start"
+          //     : "space-evenly",
+          // gap:
+          //   page === "contact-details" ||
+          //   page === "reconciliation" ||
+          //   page === "activity"
+          //     ? "10px"
+          //     : "0px",
         }}
       >
         {arr.map((buttonName) => (
