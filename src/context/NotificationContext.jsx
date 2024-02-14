@@ -1,17 +1,24 @@
-import React, { createContext, useState, useEffect } from 'react';
-import axios from 'axios';
-import { BaseURL } from '../constants/Baseurl';
+import React, { createContext, useState, useEffect, useContext } from "react";
+import axios from "axios";
+import { BaseURL } from "../constants/Baseurl";
+import { AuthContext } from "./AuthProvider";
 
 export const NotificationContext = createContext();
 
 export const NotificationProvider = ({ children }) => {
   const [notifData, setNotifData] = useState(null);
   const [isNotificationVisible, setNotificationVisible] = useState(true);
+  const { clientIds } = useContext(AuthContext);
+  const [alerts, setAlerts] = useState([]);
+  const [currentPage, setCurrentPage] = useState(null);
+  const [currentRelationId, setCurrentRelationId] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(`${BaseURL}/api/v1/home/003/welcome-alerts`);
+        const response = await axios.get(
+          `${BaseURL}/api/v1/home/003/welcome-alerts`
+        );
         setNotifData(response.data.data);
       } catch (error) {
         console.error(error);
@@ -20,6 +27,38 @@ export const NotificationProvider = ({ children }) => {
 
     fetchData();
   }, []);
+
+  const updateAlertCriteria = (page, relationId) => {
+    setCurrentPage(page);
+    setCurrentRelationId(relationId);
+  };
+
+  const getAndSetAlerts = async () => {
+    try {
+      // Determine the API endpoint based on the presence of page and relation ID
+      const fetchAlerts = clientIds?.map((clientId) => {
+        let endpoint = `${BaseURL}/api/v1/alerts/${localStorage.getItem(
+          "userid"
+        )}/${clientId}`;
+        if (currentPage && currentRelationId) {
+          endpoint += `/get-alerts-with-filters?relatedTo=${currentPage}&relationId=${currentRelationId}`;
+        } else {
+          endpoint += `/get-alerts`;
+        }
+        return axios.get(endpoint);
+      });
+
+      const results = await Promise.all(fetchAlerts);
+      const allAlerts = results?.flatMap((result) => result.data.data);
+      setAlerts(allAlerts);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    getAndSetAlerts();
+  }, [clientIds, currentPage, currentRelationId]);
 
   const hideNotification = () => {
     setNotificationVisible(false);
@@ -33,7 +72,9 @@ export const NotificationProvider = ({ children }) => {
     notifData,
     isNotificationVisible,
     hideNotification,
-    showNotification
+    showNotification,
+    alerts,
+    updateAlertCriteria
   };
 
   return (

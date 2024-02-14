@@ -1,18 +1,23 @@
 import { Box, Paper } from "@mui/material";
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import ActivityInfoboxTable from "../../components/Activity/ActivityInfoBoxTable";
 import ActivityInfoHeader from "../../components/Activity/ActivityInfoHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import { BaseURL } from "../../constants/Baseurl";
-import { getDateWithTime, getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import {
+  getDateWithTime,
+  getTimeDifference,
+} from "../../utils/helper/UpdateTimeDifference";
 import FilledButton from "../../components/button/FilledButton";
 import { TiArrowForward } from "react-icons/ti";
 import { MdOutlineReply } from "react-icons/md";
 import AddNoteModal from "../../components/Projects/AddNoteModal";
 import ReplyModal from "../../components/Activity/ReplyModal";
+import { AuthContext } from "../../context/AuthProvider";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const arr = [
   "Interaction",
@@ -35,6 +40,7 @@ function ActivityInfo() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const { authState } = useContext(AuthContext);
 
   const handleNoteModalClose = () => {
     setNoteModal(false);
@@ -54,7 +60,9 @@ function ActivityInfo() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/interactions/001/1/get-interactions`
+          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
+            authState?.userInfo?.companyId
+          }/get-interactions`
         );
         // console.log(response.data.data);
         setActivityData(response.data.data);
@@ -71,7 +79,9 @@ function ActivityInfo() {
       try {
         if (activityId) {
           const response2 = await axios.get(
-            `${BaseURL}/api/v1/interactions/001/1/get-interaction-detail/${activityId}`
+            `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
+              authState?.userInfo?.companyId
+            }/get-interaction-detail/${activityId}`
           );
           console.log(response2.data.data);
           setInteractionData(response2.data.data);
@@ -89,7 +99,6 @@ function ActivityInfo() {
   useEffect(() => {
     const timeDifference = getTimeDifference(ActivityData, "modifiedTime");
     setLatestUpdateTime(timeDifference);
-
   }, [ActivityData]);
 
   const handleSearch = (input) => {
@@ -113,6 +122,17 @@ function ActivityInfo() {
       setFilteredRows(filteredData);
     }
   }, [ActivityData, search]);
+
+  const { updateAlertCriteria } = useContext(NotificationContext);
+
+  useEffect(() => {
+    const pageName = "activity";
+    const relationId = activityId;
+
+    updateAlertCriteria(pageName, relationId);
+
+    return () => updateAlertCriteria(null, null);
+  }, [activityId]);
 
   return (
     <>
@@ -184,7 +204,7 @@ function ActivityInfo() {
               {selectedTab === "Interaction" && (
                 <div
                   style={{
-                    minHeight: "64vh",
+                    maxHeight: "61vh",
                     overflowY: "scroll",
                     margin: "0px 24px",
                   }}

@@ -7,20 +7,19 @@ import { NotificationContext } from "../../context/NotificationContext";
 import { AuthContext } from "../../context/AuthProvider";
 
 function Wrapper() {
-  const { notifData, isNotificationVisible } = useContext(NotificationContext);
+  const { alerts, isNotificationVisible } = useContext(NotificationContext);
   const location = useLocation();
   const { authState } = useContext(AuthContext);
 
   if (!(authState?.isLoggedIn)) {
     return <Navigate to="/login" />;
   }
-
   return (
     <>
       <Header />
       <Navbar />
       {isNotificationVisible && location.pathname !== "/" && (
-        <FloatingNotifications tasks={notifData?.tasks} />
+        <FloatingNotifications tasks={alerts} />
       )}
       <div>
         <Outlet />
