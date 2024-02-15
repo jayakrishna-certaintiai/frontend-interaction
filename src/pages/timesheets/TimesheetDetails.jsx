@@ -1,5 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, Paper, Table, TableContainer } from "@mui/material";
+import {
+  Box,
+  CircularProgress,
+  Paper,
+  Table,
+  TableContainer,
+} from "@mui/material";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import TimesheetInfoboxHeader from "../../components/Timesheets/TimesheetInfoboxHeader";
@@ -89,6 +95,7 @@ function TimesheetDetails() {
   const [page, setPage] = useState(1); // New state for current page
   const [itemsPerPage, setItemsPerPage] = useState(10); // New state for items per page
   const [totalPages, setTotalPages] = useState(0);
+  const [isLoading, setisLoading] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -115,14 +122,17 @@ function TimesheetDetails() {
   const fetchTimesheetDetails = async (timesheetId) => {
     const companyId = data?.companyId;
     const apiUrl = `${BaseURL}/api/v1/timesheets/001/${companyId}/${timesheetId}/get-timesheet-details?page=${page}&limit=${itemsPerPage}`;
+
+    setisLoading(true);
     try {
       const response = await axios.get(apiUrl);
-      console.log(response.data.data.tasks)
+      console.log(response.data.data.tasks);
       setTimesheetData(response.data.data?.tasks);
       setTotalPages(response.data.data?.totalCount || 50);
     } catch (error) {
       console.error("Error:", error.message);
     }
+    setisLoading(false);
   };
 
   const handleSelectedItem = async (selectedItemData) => {
@@ -137,7 +147,7 @@ function TimesheetDetails() {
 
   const handleChangeItemsPerPage = (newItemsPerPage) => {
     setItemsPerPage(newItemsPerPage);
-    // setPage(1); 
+    // setPage(1);
   };
 
   const handleSearchInput = (input) => {
@@ -262,8 +272,20 @@ function TimesheetDetails() {
             <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
               <Table stickyHeader aria-label="sticky table">
                 <PanelTableHeader tableData={tableData} />
-                <PanelTableBody filledRows={filteredRows} />
+
+                {!isLoading && <PanelTableBody filledRows={filteredRows} />}
               </Table>
+              {isLoading && (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    marginTop: "50px",
+                  }}
+                >
+                  <CircularProgress sx={{ color: "#00A398" }} />
+                </div>
+              )}
             </TableContainer>
             <CustomPagination
               currentPage={page}

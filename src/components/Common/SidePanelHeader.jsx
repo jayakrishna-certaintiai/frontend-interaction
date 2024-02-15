@@ -8,22 +8,27 @@ import { Link } from "react-router-dom";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import MailIcon from "@mui/icons-material/Mail";
 import { Typography } from "@mui/material";
+import { NotificationContext } from "../../context/NotificationContext";
 
 const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
-function SidePanelHeader({type , id}) {
+function SidePanelHeader({ type, id }) {
   const { authState } = useContext(AuthContext);
-  let rolesInfo = Array.isArray(authState?.rolesInfo) && (authState?.rolesInfo).length > 0 
-                  ? authState?.rolesInfo[0]: {};
+  const { alerts } = useContext(NotificationContext);
+  let rolesInfo =
+    Array.isArray(authState?.rolesInfo) && (authState?.rolesInfo).length > 0
+      ? authState?.rolesInfo[0]
+      : {};
   const [selectedButton, setSelectedButton] = useState("Alerts");
-  const [alerts, setAlerts] = useState([]);
+  // const [alerts, setAlerts] = useState([]);
   const [activity, setActivity] = useState([]);
   const [notes, setNotes] = useState([]);
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
-    color:  "#404040",
+    color: "#404040",
     fontSize: "11px",
-    backgroundColor: selectedButton === buttonName ? "#03A69B1A" : "transparent",
+    backgroundColor:
+      selectedButton === buttonName ? "#03A69B1A" : "transparent",
     borderBottom: selectedButton === buttonName ? "3px solid #00A398" : "none",
     px: 1.5,
     mr: "2px",
@@ -43,82 +48,83 @@ function SidePanelHeader({type , id}) {
     fontSize: "13px",
   };
 
-  
-  
-
-  const renderAlerts = () =>{
-    return alerts.map(alert =>{
+  const renderAlerts = () => {
+    return alerts.map((alert) => {
       return (
-        <div 
+        <div
           key={alert.alertId}
           style={{
-            width:'100%',
-            borderTop: '1px solid #E4E4E4',
-            height: '80px',
-            paddingTop: '12px',
-            paddingLeft: '12px',
-            paddingRight: '12px',
-            font: 'Montserrat, sans-serif',
+            width: "100%",
+            borderTop: "1px solid #E4E4E4",
+            height: "80px",
+            paddingTop: "12px",
+            paddingLeft: "12px",
+            paddingRight: "12px",
+            font: "Montserrat, sans-serif",
           }}
         >
           <div
             style={{
-              display:'flex',
-              justifyContent:'space-between',
-              width:'100%',
+              display: "flex",
+              justifyContent: "space-between",
+              width: "100%",
             }}
           >
-            <div>{moment(alert?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")}</div>
+            <div>
+              {moment(alert?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")}
+            </div>
             <div>
               <Link to={"/alerts"}>
                 <OpenInNewIcon sx={iconStyle} />
               </Link>
             </div>
           </div>
-          <div 
+          <div
             style={{
-              fontSize:'14px'
+              fontSize: "14px",
             }}
           >
             {alert.alertDesc}
           </div>
         </div>
-      )
-    })
-  }
+      );
+    });
+  };
 
-  useEffect(()=>{
-    const getAndSetAlerts = async () =>{
+  useEffect(() => {
+    const getAndSetAlerts = async () => {
       try {
         const res = await axios.get(
-          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-alerts-with-filters`,{
-              params:{
-                relatedTo: type,
-                relationId: id
-              }
+          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-alerts-with-filters`,
+          {
+            params: {
+              relatedTo: type,
+              relationId: id,
+            },
           }
         );
-        setAlerts(res.data.data);
+        // setAlerts(res.data.data);
       } catch (error) {
         console.error(error);
       }
     };
-    const getAndSetActivity = async () =>{
+    const getAndSetActivity = async () => {
       try {
         const res = await axios.get(
-          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-activity-with-filters`,{
+          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-activity-with-filters`,
+          {
             params: {
               relatedTo: type,
-              relationId: id
-            }
-        }
+              relationId: id,
+            },
+          }
         );
         setActivity(res.data.data);
       } catch (error) {
         console.error(error);
       }
     };
-    const getAndSetNotes = async () =>{
+    const getAndSetNotes = async () => {
       try {
         const res = await axios.get(
           `${BaseURL}/api/v1/notes/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-notes`
@@ -128,40 +134,46 @@ function SidePanelHeader({type , id}) {
         console.error(error);
       }
     };
-    const setRequiredData = async () =>{
-      if(selectedButton === 'Alerts'){
+    const setRequiredData = async () => {
+      if (selectedButton === "Alerts") {
         getAndSetAlerts();
       }
-      if(selectedButton === 'Activity'){
+      if (selectedButton === "Activity") {
         getAndSetActivity();
       }
-      if(selectedButton === 'Notes'){
+      if (selectedButton === "Notes") {
         getAndSetNotes();
       }
-    }
+    };
     setRequiredData();
-  },[selectedButton, rolesInfo.companyId, authState?.userInfo?.userId, type, id])
+  }, [
+    selectedButton,
+    rolesInfo.companyId,
+    authState?.userInfo?.userId,
+    type,
+    id,
+  ]);
 
-  const renderActivity = () =>{
-    return activity.map(a =>{
-      return(
-        <div 
+  const renderActivity = () => {
+    return activity.map((a) => {
+      return (
+        <div
           key={a.interactionID}
           style={{
-            width:'100%',
-            borderTop: '1px solid #E4E4E4',
-            height: '140px',
-            paddingTop: '12px',
-            paddingLeft: '12px',
-            paddingRight: '12px',
-            font: 'Montserrat, sans-serif',
+            width: "100%",
+            borderTop: "1px solid #E4E4E4",
+            height: "140px",
+            paddingTop: "12px",
+            paddingLeft: "12px",
+            paddingRight: "12px",
+            font: "Montserrat, sans-serif",
           }}
         >
           <div
             style={{
-              display:'flex',
-              justifyContent:'space-between',
-              width:'100%',
+              display: "flex",
+              justifyContent: "space-between",
+              width: "100%",
             }}
           >
             <div>
@@ -170,151 +182,156 @@ function SidePanelHeader({type , id}) {
                 Interactions
               </Typography>
             </div>
-            <div style={{alignItems: 'center', display:'flex'}}>
+            <div style={{ alignItems: "center", display: "flex" }}>
               <span>
-                {
-                  a.modifiedTime ? 
-                  moment(a?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss") :
-                  moment(a?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")
-                }
+                {a.modifiedTime
+                  ? moment(a?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss")
+                  : moment(a?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")}
               </span>
               <Link to={"/activity"}>
                 <OpenInNewIcon sx={iconStyle} />
               </Link>
             </div>
           </div>
-          <div 
+          <div
             style={{
-              fontSize:'14px'
+              fontSize: "14px",
             }}
           >
-            <div 
+            <div
               style={{
-                display: 'flex',
-                justifyContent: 'start'
-              }}
-            > 
-              <div 
-              style={{
-                paddingRight: '30px'
+                display: "flex",
+                justifyContent: "start",
               }}
             >
+              <div
+                style={{
+                  paddingRight: "30px",
+                }}
+              >
                 <div>Activity Name</div>
                 <div>To</div>
                 <div>From</div>
                 <div>Subject</div>
               </div>
               <div>
-                <div> 
-                  <span>:   </span>
-                  <span 
+                <div>
+                  <span>: </span>
+                  <span
                     style={{
-                      color: '#00A398',
-                      textDecoration:'underline'
-                    }}>
+                      color: "#00A398",
+                      textDecoration: "underline",
+                    }}
+                  >
                     {a.interactionSubject}
-                  </span>  
+                  </span>
                 </div>
                 <div>
-                  <span>:   </span>
-                  <span 
+                  <span>: </span>
+                  <span
                     style={{
-                      color: '#00A398',
-                      textDecoration:'underline'
-                    }}>
-                    {a && a?.interactionTo && JSON.parse(a?.interactionTo?.replaceAll('\'','"')).join(", ")}
-                  </span>  
+                      color: "#00A398",
+                      textDecoration: "underline",
+                    }}
+                  >
+                    {a &&
+                      a?.interactionTo &&
+                      JSON.parse(a?.interactionTo?.replaceAll("'", '"')).join(
+                        ", "
+                      )}
+                  </span>
                 </div>
                 <div>
-                  <span>:   </span>
-                  <span 
+                  <span>: </span>
+                  <span
                     style={{
-                      color: '#00A398',
-                      textDecoration:'underline'
-                    }}>
+                      color: "#00A398",
+                      textDecoration: "underline",
+                    }}
+                  >
                     {a.interactionFrom}
-                  </span>  
+                  </span>
                 </div>
                 <div>
-                  <span>:   </span>
-                  <span 
+                  <span>: </span>
+                  <span
                     style={{
-                      color: '#00A398',
-                      textDecoration:'underline'
-                    }}>
-                    {`${'Information pending'}`}
-                  </span>  
+                      color: "#00A398",
+                      textDecoration: "underline",
+                    }}
+                  >
+                    {`${"Information pending"}`}
+                  </span>
                 </div>
               </div>
             </div>
           </div>
           <div
             style={{
-              color: '#9F9F9F',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              paddingTop: '20px'
+              color: "#9F9F9F",
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              paddingTop: "20px",
             }}
           >
-            { a.interactionDesc }
+            {a.interactionDesc}
           </div>
         </div>
-      )
-    })
-  }
+      );
+    });
+  };
 
-  const renderNotes = () =>{
-    return notes.map( note => (
-    <>
-      <div 
+  const renderNotes = () => {
+    return notes.map((note) => (
+      <>
+        <div
           style={{
-            width:'100%',
-            borderTop: '1px solid #E4E4E4',
-            height: '100px',
-            paddingTop: '12px',
-            paddingLeft: '12px',
-            paddingRight: '12px',
-            font: 'Montserrat, sans-serif',
+            width: "100%",
+            borderTop: "1px solid #E4E4E4",
+            height: "100px",
+            paddingTop: "12px",
+            paddingLeft: "12px",
+            paddingRight: "12px",
+            font: "Montserrat, sans-serif",
           }}
         >
-          <div style={{color: '#9F9F9F'}}>
+          <div style={{ color: "#9F9F9F" }}>
             <span>
-              {
-                note.modifiedTime ? 
-                moment(note?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss") :
-                moment(note?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")
-              }
+              {note.modifiedTime
+                ? moment(note?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss")
+                : moment(note?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")}
             </span>
           </div>
-          <div 
+          <div
             style={{
-              fontSize:'14px'
+              fontSize: "14px",
             }}
           >
-            {note.notes}    
+            {note.notes}
           </div>
         </div>
-    </>
-    ))
-  }
+      </>
+    ));
+  };
 
-  const renderHistory = () =>{
+  const renderHistory = () => {
     return (
-      <div 
-        style={{ 
-          display: 'flex', 
-          color: "orange", 
-          fontSize: "34px", 
-          fontWeight: 600, 
-          justifyContent:'center', 
-          alignItems:'center', 
-          height: '100%'
+      <div
+        style={{
+          display: "flex",
+          color: "orange",
+          fontSize: "34px",
+          fontWeight: 600,
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100%",
         }}
       >
-        History is <br/>coming soon
+        History is <br />
+        coming soon
       </div>
-    )
-  }
+    );
+  };
 
   return (
     <>
@@ -333,22 +350,14 @@ function SidePanelHeader({type , id}) {
         style={{
           height: "50vh",
           backgroundColor: "white",
-          overflowY: 'scroll',    
-          overflow: 'auto'
+          overflowY: "scroll",
+          overflow: "auto",
         }}
       >
-      {
-        (selectedButton === 'Alerts') && renderAlerts()
-      }
-      {
-        (selectedButton === 'Activity') && renderActivity()
-      }
-      {
-        (selectedButton === 'Notes') && renderNotes()
-      }
-      {
-        (selectedButton === 'History') && renderHistory()
-      }
+        {selectedButton === "Alerts" && renderAlerts()}
+        {selectedButton === "Activity" && renderActivity()}
+        {selectedButton === "Notes" && renderNotes()}
+        {selectedButton === "History" && renderHistory()}
       </div>
     </>
   );
