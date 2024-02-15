@@ -86,10 +86,8 @@ const styles = {
     marginRight: "16px",
   },
   optionalIdentifierStyle: {
-    fontSize: "13px",
-    color: "#9F9F9F",
-    marginTop: "5px",
-    fontWeight: 500,
+    color: "#FD5707",
+    marginRight: "5px",
   },
 };
 
@@ -146,12 +144,13 @@ function InfoboxHeader({ head, page, projectId }) {
             <span style={styles.appleSpan}>{head}</span>
           </Typography>
           <Typography sx={styles.appleIncTypography}>
-            {head}{" "}
             {projectId && (
-              <span
-                style={styles.optionalIdentifierStyle}
-              >{`[${projectId}]`}</span>
-            )}
+              <>
+                Project Id:
+                <span style={styles.optionalIdentifierStyle}>{projectId}</span>
+              </>
+            )}{" "}
+            {head}
             <ThemeProvider theme={theme}>
               {page === "companies" && (
                 <Tooltip title="Hierarchy">

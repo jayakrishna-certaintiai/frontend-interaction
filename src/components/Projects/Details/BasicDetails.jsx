@@ -29,9 +29,8 @@ function BasicDetails({
   editedValues,
   handleEditChange,
   clientData,
-  errors
+  errors,
 }) {
-
   // useEffect(() => {
   //   if (data?.overview?.[0]?.companyName && clientData) {
   //     const matchedClient = clientData?.find(
@@ -84,7 +83,7 @@ function BasicDetails({
         <Box sx={styles.flexBoxItem}>
           <EditableInput
             label="Client"
-            value={editedValues.companyId} 
+            value={editedValues.companyId}
             onChange={(e) => handleEditChange("companyId", e.target.value)}
             disabled={!editMode}
             type="select"
@@ -121,11 +120,7 @@ function BasicDetails({
         <Box sx={styles.flexBoxItem}>
           <EditableInput
             label="Project Type"
-            value={
-              editMode
-                ? editedValues.projectType
-                : data?.overview?.[0]?.projectType || ""
-            }
+            value={editedValues.projectType || ""}
             onChange={(e) => handleEditChange("projectType", e.target.value)}
             disabled={!editMode}
           />

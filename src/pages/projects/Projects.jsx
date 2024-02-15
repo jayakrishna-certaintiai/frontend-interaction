@@ -12,6 +12,8 @@ import {
   getMonthYear,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import DoubleBarChart from "../../components/Projects/DoubleBarChart";
+import SingleBarChart from "../../components/Projects/SingleBarChart";
 
 const chartPaperStyle = {
   p: 1,
@@ -107,6 +109,7 @@ function Projects() {
     <>
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
+          {/* <SingleBarChart title={"R&D Percentage out of Total Expense"} seriesTitle="Total Expense" /> */}
           <BarChart
             title={"R&D Percentage out of Total Expense"}
             categories={projectIds}
@@ -116,6 +119,7 @@ function Projects() {
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
+          {/* <DoubleBarChart title={"Upcoming Project TTC"} /> */}
           <BarChart
             title={"Upcoming Project TTC"}
             categories={projectIds}

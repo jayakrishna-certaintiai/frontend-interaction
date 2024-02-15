@@ -102,7 +102,7 @@ function BarChart({
         name: title,
         data: sortedData,
         color: "#00A398",
-        maxPointWidth: 30,
+        maxPointWidth: 20,
       },
     ],
     tooltip: {
