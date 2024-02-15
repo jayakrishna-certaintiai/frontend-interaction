@@ -23,7 +23,7 @@ const paperContainerStyle = {
 const flexBoxStyle = {
   display: "flex",
   flexDirection: "row",
-  alignItems: "center",
+  alignItems: "baseline",
 };
 
 const greetingTextStyle = {
@@ -55,6 +55,13 @@ const newsPaperStyle = {
   borderRadius: "20px",
   flex: 1,
   boxShadow: "0px 3px 6px #0000001F",
+};
+
+const subTextStyle = {
+  color: "#404040",
+  display: "inline-flex",
+  fontSize: "18px",
+  ml:1
 };
 
 function Home() {
@@ -123,6 +130,10 @@ function Home() {
       <Paper sx={paperContainerStyle}>
         <Box sx={flexBoxStyle}>
           <Typography sx={greetingTextStyle}>{notifData?.message}</Typography>
+          <Typography sx={subTextStyle}>
+            Hope you are having a good day!
+            {/* {data?.message} */}
+          </Typography>
         </Box>
         <Notification tasks={alerts} />
       </Paper>
@@ -155,7 +166,7 @@ function Home() {
           />
         </Paper>
       </Box>
-      <Box sx={{...layoutBoxStyle, mb:2}}>
+      <Box sx={{ ...layoutBoxStyle, mb: 2 }}>
         <Paper sx={newsPaperStyle}>
           <ActivitySection data={data} />
         </Paper>
