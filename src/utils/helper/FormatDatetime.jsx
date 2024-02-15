@@ -32,3 +32,8 @@ export function formattedDate(dateString) {
   const formattedDate = moment(dateString).format("DD/MM/YYYY HH:mm:ss");
   return formattedDate;
 }
+
+export function formattedDateOnly(dateString) {
+  const formattedDate = moment(dateString).format("DD/MM/YYYY");
+  return formattedDate;
+}

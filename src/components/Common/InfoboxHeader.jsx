@@ -47,7 +47,7 @@ const styles = {
   appleIncTypography: {
     display: "flex",
     alignItems: "center",
-    fontSize: "25px",
+    fontSize: "22px",
     fontWeight: 600,
   },
   lanIcon: {
@@ -87,7 +87,6 @@ const styles = {
   },
   optionalIdentifierStyle: {
     color: "#FD5707",
-    marginRight: "5px",
   },
 };
 
@@ -147,7 +146,7 @@ function InfoboxHeader({ head, page, projectId }) {
             {projectId && (
               <>
                 Project Id:
-                <span style={styles.optionalIdentifierStyle}>{projectId}</span>
+                <span style={styles.optionalIdentifierStyle}>{projectId},</span>
               </>
             )}{" "}
             {head}

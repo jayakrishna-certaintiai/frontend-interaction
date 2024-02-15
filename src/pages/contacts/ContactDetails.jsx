@@ -25,7 +25,7 @@ const fieldMapping = {
   Field0: "companyName",
   Field1: "firstName",
   Field2: "phone",
-  Field3: "employeeId",
+  Field3: "employeeTitle",
 };
 
 function ContactDetails() {
@@ -35,6 +35,7 @@ function ContactDetails() {
   const [contactDetails, setContactDetails] = useState(null);
   const [contactProjects, setContactProjects] = useState(null);
   const [contactSalary, setContactSalary] = useState(null);
+  const [contactRnd, setContactRnd] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
@@ -44,6 +45,8 @@ function ContactDetails() {
     useState("Just now");
   const [latestSalaryUpdateTime, setLatestSalaryUpdateTime] =
     useState("Just now");
+
+  const [latestRnDUpdateTime, setLatestRnDUpdateTime] = useState("Just now");
 
   const handleSelectedItem = (selectedItemData) => {
     // console.log("Selected Item Data:", selectedItemData);
@@ -83,6 +86,12 @@ function ContactDetails() {
           );
           // console.log(response3.data.data)
           setContactSalary(response3.data.data);
+
+          const response4 = await axios.get(
+            `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`
+          );
+          // console.log(response4.data.data)
+          setContactRnd(response4.data.data);
         } else {
           console.error("contactId not available in data object");
         }
@@ -126,13 +135,22 @@ function ContactDetails() {
   useEffect(() => {
     const timeDifference = updateTimeDiff(contactDetails?.modifiedTime);
     setLatestDetailUpdateTime(timeDifference);
+  }, [contactDetails]);
 
+  useEffect(() => {
     const timeDifference1 = getTimeDifference(contactProjects, "modifiedTime");
     setLatestProjectUpdateTime(timeDifference1);
+  }, [contactProjects]);
 
+  useEffect(() => {
     const timeDifference2 = updateTimeDiff(contactSalary, "modifiedTime");
     setLatestSalaryUpdateTime(timeDifference2);
-  }, [contactDetails, contactProjects, contactSalary]);
+  }, [contactSalary]);
+
+  useEffect(() => {
+    const timeDifference3 = getTimeDifference(contactRnd, "modifiedTime");
+    setLatestRnDUpdateTime(timeDifference3);
+  }, [contactRnd]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -229,7 +247,13 @@ function ContactDetails() {
                   latestUpdateTime={latestProjectUpdateTime?.difference}
                 />
               )}
-              {selectedTab === "R&D Expense" && <RndExpenseTab />}
+              {selectedTab === "R&D Expense" && (
+                <RndExpenseTab
+                  data={contactRnd}
+                  modifiedBy={contactRnd?.modifiedBy}
+                  latestUpdateTime={latestRnDUpdateTime?.difference}
+                />
+              )}
               {selectedTab === "Salary" && (
                 <Salary
                   data={contactSalary}
