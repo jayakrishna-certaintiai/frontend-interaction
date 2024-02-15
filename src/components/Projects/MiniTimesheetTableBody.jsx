@@ -44,30 +44,28 @@ function MiniTimesheetTableBody({ filledRows }) {
             <TableCell
               sx={{
                 ...cellStyle,
-                color: row?.status === "Pending" ? "#FD5707" : "#404040",
+                color: row?.reconcileStatus === "Pending" ? "#FD5707" : "#404040",
               }}
             >
-              {row?.status || ""}
+              {row?.reconcileStatus || ""}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
-              {row?.timeSheetId || ""}
+              {row?.timesheetId || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.uploads || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.timesheetRnDHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {FormatDatetime(row?.uploadedOn) || ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>{row?.reconciliationIdentifier || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
-            <TableCell
-               sx={cellStyle}
-            >
-              {row?.timesheetUncertainHours !== undefined
-                ? row.timesheetUncertainHours
+            <TableCell sx={cellStyle}>
+              {row?.uncertainHours !== undefined
+                ? row.uncertainHours
                 : ""}
             </TableCell>
-            <TableCell
-              sx={cellStyle}
-            >
-              {row?.timesheetReconciledHours !== undefined
-                ? row.timesheetReconciledHours
+            <TableCell sx={cellStyle}>
+              {row?.reconciledHours !== undefined
+                ? row.reconciledHours
                 : ""}
             </TableCell>
           </TableRow>
