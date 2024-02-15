@@ -107,7 +107,7 @@ function TimesheetDetails() {
     const companyId = selectedItemData?.companyId;
     if (selectedItemData?.timesheetId !== data?.timesheetId) {
       setData(selectedItemData);
-      const apiUrl = `${BaseURL}/api/v1/timesheets/001/${companyId}/${selectedItemData?.timesheetId}/get-timesheet-details`;
+      const apiUrl = `${BaseURL}/api/v1/timesheets/001/${companyId}/${selectedItemData?.timesheetId}/get-timesheet-details?page=1&limit=2500`;
       try {
         const response = await axios.get(apiUrl);
         setTimesheetData(response.data);
