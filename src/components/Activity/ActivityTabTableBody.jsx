@@ -98,8 +98,8 @@ function ActivityTabTableBody({ data, tab }) {
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>{row?.relationId || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.interactionTo}</TableCell>
-            <TableCell sx={cellLinkStyle}>
+            <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>{row?.interactionTo}</TableCell>
+            <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>
               {row?.interactionFrom || ""}
             </TableCell>
             <TableCell align="center" sx={cellLinkStyle}>

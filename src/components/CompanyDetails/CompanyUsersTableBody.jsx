@@ -34,7 +34,7 @@ function CompanyUsersTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.email || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.lastLogin || ""}</TableCell>
             <TableCell sx={cellStyle}>
               <MoreVertIcon sx={{ color: "#9F9F9F" }} />

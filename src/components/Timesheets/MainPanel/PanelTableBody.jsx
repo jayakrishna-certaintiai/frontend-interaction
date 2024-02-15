@@ -40,7 +40,7 @@ function PanelTableBody({ filledRows }) {
               {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
+            <TableCell sx={{ ...cellStyle, textTransform: "capitalize", textAlign:"left" }}>
               {row?.taskDescription || ""}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
