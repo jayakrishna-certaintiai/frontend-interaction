@@ -161,7 +161,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
           `${BaseURL}/api/v1/contacts/001/1/update-contact/${data?.contactId}`,
           editedValues
         );
-        alert("Data updated successfully")
+        alert(response.data.message)
         setErrors({}); 
       } catch (error) {
         console.error("Error updating data:", error);

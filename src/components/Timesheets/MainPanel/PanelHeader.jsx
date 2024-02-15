@@ -41,7 +41,7 @@ function PanelHeader({ data, onSearchInput }) {
   const handleSearchInputChange = (event) => {
     onSearchInput(event.target.value);
   };
-console.log("data", data);
+// console.log("data", data);
   return (
     <>
       <Box

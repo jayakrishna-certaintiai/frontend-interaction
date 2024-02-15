@@ -37,6 +37,7 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
   // const handleProjectClick = (projectId) => {
   //   navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
   // };
+  console.log("data:", data);
   return (
     <>
       <TableBody>
@@ -73,16 +74,16 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
               <Link to="contacts/info">{row?.projectManager || ""}</Link>
             </TableCell> */}
             <TableCell sx={cellStyle}>
-              {row?.reconcileNonRnDHoursOverride || ""}
+              {row?.routineHours || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.reconcileRnDHoursOverride || ""}
+              {row?.rndHours || ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
-              {row?.timesheetUncertainHours || ""}
+              {row?.uncertainHours || ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398" }}>
-              {row?.timesheetReconciledHours || ""}
+              {row?.reconcileRnDHoursOverride || ""}
             </TableCell>
           </TableRow>
         ))}
