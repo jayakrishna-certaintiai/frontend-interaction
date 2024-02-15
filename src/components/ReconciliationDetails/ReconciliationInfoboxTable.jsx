@@ -43,7 +43,6 @@ const styles = {
 };
 
 function ReconciliationInfoboxTable({ data }) {
-  // console.log("data:", data);
   const navigate = useNavigate();
 
   const handleTimesheetClick = (timesheetId) => {
@@ -85,7 +84,7 @@ function ReconciliationInfoboxTable({ data }) {
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {data?.[0]?.reconcileStatus}
+                  {data?.reconcileStatus}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -93,10 +92,10 @@ function ReconciliationInfoboxTable({ data }) {
                     color: "#FD5707",
                   }}
                 >
-                  {data?.[0]?.timesheetUncertainHours}
+                  {data?.uncertainHours}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {data?.[0]?.reconcileRevision}
+                  {data?.reconcileRevision}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -106,15 +105,15 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  <span onClick={() => handleTimesheetClick(data?.[0]?.timesheetId)}>
-                    {data?.[0]?.timesheetId}
+                  <span onClick={() => handleTimesheetClick(data?.timesheetId)}>
+                    {data?.timesheetId}
                   </span>
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {data?.[0]?.timesheetMonth && data?.[0]?.timesheetYear
-                    ? data?.[0]?.timesheetMonth?.substring(0, 3) +
+                  {data?.timesheetMonth && data?.timesheetYear
+                    ? data?.timesheetMonth?.substring(0, 3) +
                       "/" +
-                      data?.[0]?.timesheetYear
+                      data?.timesheetYear
                     : ""}
                 </TableCell>
                 <TableCell
@@ -125,8 +124,8 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  <span onClick={() => handleProjectClick(data?.[0]?.projectId)}>
-                    {data?.[0]?.projectId}
+                  <span onClick={() => handleProjectClick(data?.projectId)}>
+                    {data?.projectId}
                   </span>
                 </TableCell>
                 <TableCell
@@ -137,7 +136,7 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  {data?.[0]?.companyName || ""}
+                  {data?.companyName || ""}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -147,7 +146,7 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  {data?.[0]?.projectManager || ""}
+                  {data?.projectManagerId || ""}
                 </TableCell>
               </TableRow>
             </TableBody>

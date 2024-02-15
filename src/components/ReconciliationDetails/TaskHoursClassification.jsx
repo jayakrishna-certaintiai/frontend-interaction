@@ -40,6 +40,7 @@ const tableContainerStyle = {
 };
 
 function TaskHoursClassification({ columns, data }) {
+  console.log("data:", data);
   return (
     <Box sx={tableContainerStyle}>
       <Table>
@@ -54,10 +55,10 @@ function TaskHoursClassification({ columns, data }) {
         </TableHead>
         <TableBody>
           <TableRow>
-            <TableCell sx={cellStyle}>{data?.[0]?.reconcileNonRnDHoursOverride || ""}</TableCell>
-            <TableCell sx={cellStyle}>{data?.[0]?.reconcileRnDHoursOverride || ""}</TableCell>
-            <TableCell sx={cellStyle}>{"$ " + data?.[0]?.reconcileNonRnDHoursOverride || ""}</TableCell>
-            <TableCell sx={cellStyle}>{data?.[0]?.timesheetUncertainHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{data?.routineHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{data?.rndHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{"$ " + data?.reconcileNonRnDHoursOverride || ""}</TableCell>
+            <TableCell sx={cellStyle}>{data?.uncertainHours || ""}</TableCell>
           </TableRow>
         </TableBody>
       </Table>
