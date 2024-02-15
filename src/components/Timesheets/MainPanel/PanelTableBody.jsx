@@ -1,6 +1,6 @@
 import React from "react";
 import { TableBody, TableCell, TableRow } from "@mui/material";
-import FormatDatetime from "../../../utils/helper/FormatDatetime";
+import FormatDatetime, { formattedDateOnly } from "../../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -37,7 +37,7 @@ function PanelTableBody({ filledRows }) {
             }}
           >
             <TableCell sx={cellStyle}>
-              {FormatDatetime(row?.taskDate) || ""}
+              {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
@@ -54,9 +54,13 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>{row?.taskTotalExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.RnDExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.createdTime) || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {FormatDatetime(row?.createdTime) || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.modifiedBy || ""}</TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.modifiedTime) || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {FormatDatetime(row?.modifiedTime) || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.taskId || ""}</TableCell>
           </TableRow>
         ))}

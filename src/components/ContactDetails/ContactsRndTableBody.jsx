@@ -22,7 +22,6 @@ function ContactsRndTableBody({ filledRows }) {
     { length: 10 },
     (_, index) => filledRows?.[index] || null
   );
-console.log(filledRows)
   return (
     <>
       <TableBody>

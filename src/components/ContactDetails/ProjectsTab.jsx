@@ -25,7 +25,7 @@ const tableData = {
   ],
 };
 
-function ProjectsTab({ data }) {
+function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
   return (
     <>
       <Box
@@ -37,7 +37,11 @@ function ProjectsTab({ data }) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={data?.length} />
+          <UpdationDetails2
+            items={data?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
+          />
           <Button
             sx={{
               textTransform: "capitalize",

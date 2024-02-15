@@ -29,7 +29,7 @@ function CompanySearchboxBody({ data, fieldMapping, onItemSelected }) {
 
   // Calculate the initial index with useMemo
   const initialIndex = useMemo(() => {
-    return data?.findIndex(item => item?.companyId === clientId) ?? 0;
+    return data?.findIndex((item) => item?.companyId === clientId) ?? 0;
   }, [data, clientId]);
 
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
@@ -57,14 +57,14 @@ function CompanySearchboxBody({ data, fieldMapping, onItemSelected }) {
           onClick={() => handleSelect(index)}
         >
           <Typography sx={styles.companyTypography}>
-            {item[fieldMapping.Field0] || "N/A"}
+            {item[fieldMapping.Field0] || ""}
           </Typography>
           <Box sx={styles.detailBox}>
             <span style={styles.detailText}>
-              {item[fieldMapping.Field1] || "N/A"}
+              {item[fieldMapping.Field1] || ""}
             </span>
             <span style={styles.detailText}>
-              {item[fieldMapping.Field2] || "N/A"}
+              {item[fieldMapping.Field2] || ""}
             </span>
           </Box>
         </Box>
