@@ -47,7 +47,7 @@ const styles = {
   appleIncTypography: {
     display: "flex",
     alignItems: "center",
-    fontSize: "25px",
+    fontSize: "22px",
     fontWeight: 600,
   },
   lanIcon: {

@@ -25,7 +25,7 @@ const fieldMapping = {
   Field0: "companyName",
   Field1: "firstName",
   Field2: "phone",
-  Field3: "employeeId",
+  Field3: "employeeTitle",
 };
 
 function ContactDetails() {
