@@ -281,7 +281,7 @@ function TimesheetDetails() {
                     display: "flex",
                     justifyContent: "center",
                     marginTop: "50px",
-                    minHeight:'50vh'
+                    minHeight:'47vh'
                   }}
                 >
                   <CircularProgress sx={{ color: "#00A398" }} />

@@ -18,6 +18,7 @@ import AddNoteModal from "../../components/Projects/AddNoteModal";
 import ReplyModal from "../../components/Activity/ReplyModal";
 import { AuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
+import RichTextEditor from "../../components/Common/RichTextEditor";
 
 const arr = [
   "Interaction",
@@ -264,7 +265,7 @@ function ActivityInfo() {
                               Subject: {item?.interactionSubject}
                             </div>
                             <div className="body-text">
-                              {item?.interactionDesc}
+                              <RichTextEditor content={item?.interactionDesc} />
                             </div>
                           </div>
                         );
