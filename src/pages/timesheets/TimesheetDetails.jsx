@@ -11,6 +11,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { NotificationContext } from "../../context/NotificationContext";
+import CustomPagination from "../../components/Common/CustomPagination";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -85,6 +86,9 @@ function TimesheetDetails() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [page, setPage] = useState(1); // New state for current page
+  const [itemsPerPage, setItemsPerPage] = useState(10); // New state for items per page
+  const [totalPages, setTotalPages] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -102,19 +106,38 @@ function TimesheetDetails() {
   }, []);
 
   const timesheetId = data?.timesheetId;
+  useEffect(() => {
+    if (data) {
+      fetchTimesheetDetails(timesheetId);
+    }
+  }, [data, page, itemsPerPage]);
+
+  const fetchTimesheetDetails = async (timesheetId) => {
+    const companyId = data?.companyId;
+    const apiUrl = `${BaseURL}/api/v1/timesheets/001/${companyId}/${timesheetId}/get-timesheet-details?page=${page}&limit=${itemsPerPage}`;
+    try {
+      const response = await axios.get(apiUrl);
+      console.log(response.data.data.tasks)
+      setTimesheetData(response.data.data?.tasks);
+      setTotalPages(response.data.data?.totalCount || 50);
+    } catch (error) {
+      console.error("Error:", error.message);
+    }
+  };
 
   const handleSelectedItem = async (selectedItemData) => {
-    const companyId = selectedItemData?.companyId;
     if (selectedItemData?.timesheetId !== data?.timesheetId) {
       setData(selectedItemData);
-      const apiUrl = `${BaseURL}/api/v1/timesheets/001/${companyId}/${selectedItemData?.timesheetId}/get-timesheet-details?page=1&limit=2500`;
-      try {
-        const response = await axios.get(apiUrl);
-        setTimesheetData(response.data);
-      } catch (error) {
-        console.error("Error:", error.message);
-      }
     }
+  };
+
+  const handleChangePage = (newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (newItemsPerPage) => {
+    setItemsPerPage(newItemsPerPage);
+    // setPage(1); 
   };
 
   const handleSearchInput = (input) => {
@@ -126,8 +149,8 @@ function TimesheetDetails() {
   };
 
   useEffect(() => {
-    if (timesheetData && timesheetData?.data && timesheetData?.data?.tasks) {
-      const filteredData = timesheetData?.data?.tasks?.filter(
+    if (timesheetData) {
+      const filteredData = timesheetData?.filter(
         (task) =>
           task?.taskDescription
             ?.toLowerCase()
@@ -235,16 +258,20 @@ function TimesheetDetails() {
               mb: 3,
             }}
           >
-            <PanelHeader
-              data={data}
-              onSearchInput={handleSearchInput}
-            />
+            <PanelHeader data={data} onSearchInput={handleSearchInput} />
             <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
               <Table stickyHeader aria-label="sticky table">
                 <PanelTableHeader tableData={tableData} />
                 <PanelTableBody filledRows={filteredRows} />
               </Table>
             </TableContainer>
+            <CustomPagination
+              currentPage={page}
+              totalPages={totalPages}
+              changePage={handleChangePage}
+              changeItemsPerPage={handleChangeItemsPerPage}
+              minRows={10}
+            />
           </Paper>
         </Box>
       </Box>

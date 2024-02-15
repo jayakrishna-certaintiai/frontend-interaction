@@ -121,7 +121,7 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
             editedValues
           );
           setErrors({});
-          alert("Data updated successfully");
+          alert(response.data.message);
           console.log("Data updated successfully:", response.data);
         } catch (error) {
           console.error("Error updating data:", error);
@@ -143,7 +143,7 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
           milestone,
           { headers: { "Content-Type": "application/json" } }
         );
-        alert("Milestone added successfully");
+        alert(response.data.message);
         console.log("Milestone added successfully:", response.data);
       } catch (error) {
         console.error("Error adding milestone:", error);

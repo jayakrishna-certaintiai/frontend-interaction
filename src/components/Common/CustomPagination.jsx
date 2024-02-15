@@ -8,10 +8,10 @@ const styles = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: 1
+    padding: 1,
   },
   itemsPerPageContainer: {
-    fontSize: "15px"
+    fontSize: "15px",
   },
   itemsPerPageSelect: {
     border: "none",
@@ -20,19 +20,20 @@ const styles = {
     textAlign: "center",
     height: "35px",
     marginLeft: 1,
-    marginRight: 1
+    marginRight: 1,
   },
   pageNavigationContainer: {
     display: "flex",
     alignItems: "center",
-    fontSize: "15px"
+    fontSize: "15px",
   },
   chevronIcon: {
     borderRadius: "50%",
     backgroundColor: "#404040",
     color: "white",
     marginLeft: 1,
-    marginRight: 1
+    marginRight: 1,
+    cursor: "pointer",
   },
   currentPageBox: {
     padding: 0.5,
@@ -41,14 +42,20 @@ const styles = {
     width: "50px",
     textAlign: "center",
     fontSize: "15px",
-    marginRight: 1
-  }
+    marginRight: 1,
+  },
 };
 
-function CustomPagination({ currentPage, totalPages, changePage, changeItemsPerPage, minRows }) {
-  const [items, setItems] = useState(minRows|| 10);
+function CustomPagination({
+  currentPage,
+  totalPages,
+  changePage,
+  changeItemsPerPage,
+  minRows,
+}) {
+  const [items, setItems] = useState(minRows || 10);
 
-  const itemsOnPage = [(minRows|| 10), 25, 50, 100];
+  const itemsOnPage = [minRows || 10, 25, 50, 100];
 
   const handlePrevClick = () => {
     if (currentPage > 1) changePage(currentPage - 1);

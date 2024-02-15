@@ -98,7 +98,6 @@ function Companies() {
     format: "{text}",
     overflow: "justify",
   };
-  console.log("res:", companyData1);
 
   return (
     <div>
