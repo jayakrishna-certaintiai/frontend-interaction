@@ -44,7 +44,7 @@ function CompanyDetailsTableBody({ filledRows }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.email || ""}</TableCell>
             <TableCell sx={cellStyle}>
               <MoreVertIcon sx={{ color: "#9F9F9F" }} />
             </TableCell>
