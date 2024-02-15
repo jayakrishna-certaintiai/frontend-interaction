@@ -45,7 +45,7 @@ function CompanyProjectsTableBody({ filledRows }) {
               {row?.projectPortfolio || ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.description || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.TotalExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>

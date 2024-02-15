@@ -44,7 +44,7 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>{row?.companyType || ""}</TableCell>
             <TableCell sx={cellLinkStyle}><Link to="/contacts/info">{row?.primaryContact || ""}</Link></TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.email || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

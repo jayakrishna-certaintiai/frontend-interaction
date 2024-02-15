@@ -53,7 +53,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>
+            <TableCell sx={{ ...cellStyle, textTransform: "capitalize", textAlign:"left" }}>
               {row?.description || ""}
             </TableCell>
 

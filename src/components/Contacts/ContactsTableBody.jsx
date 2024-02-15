@@ -70,18 +70,18 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <span onClick={() => handleContactClick(row?.contactId)}>
                 {row?.firstName && row?.lastName
-                  ? row.firstName + " " + row.lastName
+                  ? row?.firstName + " " + row?.lastName
                   : ""}
               </span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
               <span onClick={() => handleCompanyClick(row?.companyId)}>
                 {row?.companyName || ""}
               </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row.email || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.email || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.companyId && (
                 <IconButton onClick={(e) => handleClick(e)} sx={{ padding: 0 }}>

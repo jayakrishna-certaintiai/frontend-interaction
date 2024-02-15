@@ -85,6 +85,7 @@ function ContactInfoboxTable({ data }) {
                     ...styles.tableCell,
                     color: "#00A398",
                     textDecoration: "underline",
+                    textAlign:"left"
                   }}
                 >
                   {data?.email}
