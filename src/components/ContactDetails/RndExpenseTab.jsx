@@ -13,7 +13,7 @@ const tableData = {
     "Total R&D Hours",
     "Hourly Rate",
     "R&D Expense",
-    ""
+    "",
   ],
   rows: [
     {
@@ -21,33 +21,32 @@ const tableData = {
       projectId: "PR-000000049",
       timesheet: "TS_Oct23",
       month: "Oct 2023",
-      rndHours:32,
-      hourlyRate:"$ 70.00",
-      rndExpense:"$ 2,240.00"
+      rndHours: 32,
+      hourlyRate: "$ 70.00",
+      rndExpense: "$ 2,240.00",
     },
     {
       id: 2,
       projectId: "PR-000000048",
       timesheet: "TS_Nov23",
       month: "Nov 2023",
-      rndHours:14,
-      hourlyRate:"$ 70.00",
-      rndExpense:"$ 980.00"
+      rndHours: 14,
+      hourlyRate: "$ 70.00",
+      rndExpense: "$ 980.00",
     },
   ],
 };
 
 const filterIcon = {
-    color: "white",
-    borderRadius: "50%",
-    backgroundColor: "#00A398",
-    fontSize: "32px",
-    padding: "5px",
-    marginRight: "16px",
-  }
+  color: "white",
+  borderRadius: "50%",
+  backgroundColor: "#00A398",
+  fontSize: "32px",
+  padding: "5px",
+  marginRight: "16px",
+};
 
-function RndExpenseTab() {
-
+function RndExpenseTab(data, modifiedBy, latestUpdateTime) {
   return (
     <>
       <Box
@@ -59,7 +58,11 @@ function RndExpenseTab() {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={4} />
+          <UpdationDetails2
+            items={data?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
+          />
           <HiFilter style={filterIcon} />
         </Box>
       </Box>
@@ -78,7 +81,7 @@ function RndExpenseTab() {
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <ContactsRndTableBody filledRows={tableData.rows}/>
+            <ContactsRndTableBody filledRows={data} />
           </Table>
         </TableContainer>
       </Box>

@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Box,
   Table,
@@ -8,8 +7,11 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import FormatDatetime from "../../utils/helper/FormatDatetime";
+import React from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {
+  formattedDate
+} from "../../utils/helper/FormatDatetime";
 
 const styles = {
   boxStyle: {
@@ -64,7 +66,7 @@ function TimesheetInfoboxTable({ info }) {
                     ...styles.tableCell,
                     color: "#00A398",
                     textDecoration: "underline",
-                    cursor:"pointer"
+                    cursor: "pointer",
                   }}
                 >
                   <span onClick={() => handleCompanyClick(info?.companyId)}>
@@ -72,14 +74,14 @@ function TimesheetInfoboxTable({ info }) {
                   </span>
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {FormatDatetime(info?.uploadedOn)}
+                  {formattedDate(info?.uploadedOn)}
                 </TableCell>
                 <TableCell
                   sx={{
                     ...styles.tableCell,
                     color: "#00A398",
                     textDecoration: "underline",
-                    cursor:"pointer"
+                    cursor: "pointer",
                   }}
                 >
                   <Link to="/contacts/info">{info?.uploadedBy}</Link>

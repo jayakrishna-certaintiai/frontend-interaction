@@ -87,7 +87,6 @@ const styles = {
   },
   optionalIdentifierStyle: {
     color: "#FD5707",
-    marginRight: "5px",
   },
 };
 
@@ -147,7 +146,7 @@ function InfoboxHeader({ head, page, projectId }) {
             {projectId && (
               <>
                 Project Id:
-                <span style={styles.optionalIdentifierStyle}>{projectId}</span>
+                <span style={styles.optionalIdentifierStyle}>{projectId},</span>
               </>
             )}{" "}
             {head}
