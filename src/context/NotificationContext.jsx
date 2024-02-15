@@ -41,7 +41,8 @@ export const NotificationProvider = ({ children }) => {
           "userid"
         )}/${clientId}`;
         if (currentPage && currentRelationId) {
-          endpoint += `/get-alerts-with-filters?relatedTo=${currentPage}&relationId=${currentRelationId}`;
+          // endpoint += `/get-alerts-with-filters?relatedTo=${currentPage}&relationId=${currentRelationId}`;
+          endpoint += `/get-alerts`;
         } else {
           endpoint += `/get-alerts`;
         }
@@ -74,7 +75,7 @@ export const NotificationProvider = ({ children }) => {
     hideNotification,
     showNotification,
     alerts,
-    updateAlertCriteria
+    updateAlertCriteria,
   };
 
   return (
