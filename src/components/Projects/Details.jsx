@@ -56,10 +56,10 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
   const [editedValues, setEditedValues] = useState({
     projectName: data?.overview?.[0]?.projectName || "",
     status: data?.overview?.[0]?.status || "",
-    companyId: data?.overview?.[0]?.companyId ||"",
+    companyId: data?.overview?.[0]?.companyId || "",
     projectPortfolio: data?.overview?.[0]?.projectPortfolio || "",
     projectManager: data?.overview?.[0]?.projectManager || "",
-    projectType: data?.overview?.[0]?.projectType || "",
+    projectType: "",
     projectsIndustry: data?.overview?.[0]?.projectsIndustry || "",
     accountingYear: data?.overview?.[0]?.accountingYear || "",
     natureofProject: data?.overview?.[0]?.natureofProject || "",
@@ -76,11 +76,11 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
   useEffect(() => {
     setEditedValues({
       projectName: data?.overview?.[0]?.projectName || "",
-      companyId: data?.overview?.[0]?.companyId ||"",
+      companyId: data?.overview?.[0]?.companyId || "",
       status: data?.overview?.[0]?.status || "",
       projectPortfolio: data?.overview?.[0]?.projectPortfolio || "",
       projectManager: data?.overview?.[0]?.projectManager || "",
-      projectType: data?.overview?.[0]?.projectType || "",
+      projectType: "",
       projectsIndustry: data?.overview?.[0]?.projectsIndustry || "",
       accountingYear: data?.overview?.[0]?.accountingYear || "",
       natureofProject: data?.overview?.[0]?.natureofProject || "",
