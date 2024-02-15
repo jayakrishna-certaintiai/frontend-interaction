@@ -61,7 +61,7 @@ const subTextStyle = {
   color: "#404040",
   display: "inline-flex",
   fontSize: "18px",
-  ml:1
+  ml: 1,
 };
 
 function Home() {
@@ -122,7 +122,7 @@ function Home() {
   };
   const customLabel3 = {
     rotation: 0,
-    format: "{text}",
+    format: "{text}",    
     overflow: "justify",
   };
   return (

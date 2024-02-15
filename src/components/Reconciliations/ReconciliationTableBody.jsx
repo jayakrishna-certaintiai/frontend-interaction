@@ -22,9 +22,7 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
 
   const handleReconciliationClick = (reconciliationId) => {
     navigate(
-      `/workbench/details?workbenchId=${encodeURIComponent(
-        reconciliationId
-      )}`
+      `/workbench/details?workbenchId=${encodeURIComponent(reconciliationId)}`
     );
   };
 
@@ -34,10 +32,12 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
     );
   };
 
-  // const handleProjectClick = (projectId) => {
-  //   navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
-  // };
-  console.log("data:", data);
+  const handleProjectClick = (projectId) => {
+    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
+  };
+  const handleCompanyClick = (clientId) => {
+    navigate(`/clients/info?clientId=${encodeURIComponent(clientId)}`);
+  };
   return (
     <>
       <TableBody>
@@ -62,13 +62,15 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
                 ? row?.timesheetMonth + "/" + row?.timesheetYear
                 : ""}
             </TableCell>
-            {/* <TableCell sx={cellLinkStyle}>
-              <span onClick={() => handleProjectClick(row?.project)}>
-                {row?.project}
-              </span>
-            </TableCell> */}
             <TableCell sx={cellLinkStyle}>
-              <Link to="/clients/info">{row?.companyName || ""}</Link>
+              <span onClick={() => handleProjectClick(row?.projectId)}>
+                {row?.projectName}
+              </span>
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <span onClick={() => handleCompanyClick(row?.companyId)}>
+                {row?.companyName}
+              </span>
             </TableCell>
             {/* <TableCell sx={cellLinkStyle}>
               <Link to="contacts/info">{row?.projectManager || ""}</Link>

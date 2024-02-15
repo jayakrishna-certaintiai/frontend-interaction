@@ -41,7 +41,13 @@ const chevronRightIconStyle = {
   ml: "4px",
 };
 
-function BarChartTitle({ title, onSortClick, ascending, redirect }) {
+function BarChartTitle({
+  title,
+  onSortClick,
+  ascending,
+  redirect,
+  icon = true,
+}) {
   const northIconStyle = {
     fontSize: "15px",
     transform: ascending ? "rotate(180deg)" : "rotate(0deg)",
@@ -56,7 +62,7 @@ function BarChartTitle({ title, onSortClick, ascending, redirect }) {
     <>
       <Typography sx={titleStyle}>
         {title}
-        <NorthIcon sx={northIconStyle} onClick={onSortClick} />
+        {icon && <NorthIcon sx={northIconStyle} onClick={onSortClick} />}
       </Typography>
       {redirect && (
         <Link to="/reports">
