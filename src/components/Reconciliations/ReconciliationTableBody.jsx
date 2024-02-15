@@ -62,12 +62,12 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
                 ? row?.timesheetMonth + "/" + row?.timesheetYear
                 : ""}
             </TableCell>
-            <TableCell sx={cellLinkStyle}>
+            <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>
               <span onClick={() => handleProjectClick(row?.projectId)}>
                 {row?.projectName}
               </span>
             </TableCell>
-            <TableCell sx={cellLinkStyle}>
+            <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>
               <span onClick={() => handleCompanyClick(row?.companyId)}>
                 {row?.companyName}
               </span>
