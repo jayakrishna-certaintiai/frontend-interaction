@@ -9,6 +9,7 @@ import CustomPagination from "../../components/Common/CustomPagination";
 import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 // import { AuthContext } from "../../context/AuthProvider";
+import toast, { Toaster } from "react-hot-toast";
 
 const tableData = {
   columns: [
@@ -51,6 +52,7 @@ function Timesheets() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [clientsData, setClientsData] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+
   // const { authState } = useContext(AuthContext);
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
@@ -82,6 +84,37 @@ function Timesheets() {
     setModalOpen(false);
   };
 
+  const fetchData = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/timesheets/001/1/timesheet-logs`
+      );
+      // console.log(response.data.data);
+      setData(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const fetchCompanyData = async () => {
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/get-company-list`
+      );
+
+      setClientsData(response1.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+    fetchCompanyData();
+  }, []);
+
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/001/A01/timesheet-upload`;
     const data = {
@@ -91,63 +124,28 @@ function Timesheets() {
       year: formData.year,
     };
 
-    // Create optimisticData with a similar structure to your actual data
-    const optimisticData = {
-      ...data,
-      id: new Date().getTime(), // Temporary unique ID
-    };
-
-    try {
-      // Optimistically add the new entry to your data
-      setData((prevData) => [...prevData, optimisticData]);
-
-      const response = await axios.post(apiUrl, data, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-      setTimesheetData(response.data.data);
-
-      // Update data with the response from the server
-      setData((prevData) =>
-        prevData.map((item) =>
-          item.id === optimisticData.id ? response.data.data : item
-        )
-      );
-
-      handleModalClose();
-      alert("Timesheet uploaded successfully!")
-    } catch (error) {
-      console.error("Error uploading timesheet:", error);
-
-      // Revert optimistic update in case of an error
-      setData((prevData) =>
-        prevData.filter((item) => item.id !== optimisticData.id)
-      );
-    }
-  };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/timesheets/001/1/timesheet-logs`
-        );
-        // console.log(response.data.data);
-        setData(response.data.data);
-
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
-        );
-
-        setClientsData(response1.data.data);
-      } catch (error) {
-        console.error(error);
+    toast.promise(
+      (async () => {
+        const response = await axios.post(apiUrl, data, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        });
+        setTimesheetData(response.data.data);
+        fetchData();
+        handleModalClose();
+        return response; // Return response for toast.promise
+      })(),
+      {
+        loading: "Uploading timesheet...",
+        success: (response) =>
+          response.data.message ||
+          "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.",
+        error: (response) =>
+          response.data.error.message || "Failed to upload timesheet.",
       }
-    };
-
-    fetchData();
-  }, []);
+    );
+  };
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -237,6 +235,7 @@ function Timesheets() {
           minRows={20}
         />
       </Paper>
+      <Toaster />
     </>
   );
 }

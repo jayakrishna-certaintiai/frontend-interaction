@@ -23,7 +23,7 @@ const paperContainerStyle = {
 const flexBoxStyle = {
   display: "flex",
   flexDirection: "row",
-  alignItems: "center",
+  alignItems: "baseline",
 };
 
 const greetingTextStyle = {
@@ -57,8 +57,15 @@ const newsPaperStyle = {
   boxShadow: "0px 3px 6px #0000001F",
 };
 
+const subTextStyle = {
+  color: "#404040",
+  display: "inline-flex",
+  fontSize: "18px",
+  ml:1
+};
+
 function Home() {
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, alerts } = useContext(NotificationContext);
   const { authState } = useContext(AuthContext);
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
@@ -123,8 +130,12 @@ function Home() {
       <Paper sx={paperContainerStyle}>
         <Box sx={flexBoxStyle}>
           <Typography sx={greetingTextStyle}>{notifData?.message}</Typography>
+          <Typography sx={subTextStyle}>
+            Hope you are having a good day!
+            {/* {data?.message} */}
+          </Typography>
         </Box>
-        <Notification tasks={notifData?.tasks} />
+        <Notification tasks={alerts} />
       </Paper>
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
@@ -155,12 +166,12 @@ function Home() {
           />
         </Paper>
       </Box>
-      <Box sx={{...layoutBoxStyle, mb:2}}>
+      <Box sx={{ ...layoutBoxStyle, mb: 2 }}>
         <Paper sx={newsPaperStyle}>
           <ActivitySection data={data} />
         </Paper>
         <Paper sx={newsPaperStyle}>
-          <Alerts data={notifData?.tasks} />
+          <Alerts data={alerts} />
         </Paper>
       </Box>
       {/* <Box sx={{ ...layoutBoxStyle, mb: 5 }}>

@@ -32,20 +32,24 @@ const layoutBoxStyle = {
 
 function Companies() {
   const [data, setData] = useState(null);
-  const [companies, setCompanies] = useState(null);
-  const [rndExpenses, setRndExpenses] = useState(null);
-  const [upcomingClaims, setUpcomingClaims] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [labelObj, setLabelObj] = useState(null);
   const { authState } = useContext(AuthContext);
+  const [companyData1, setCompanyData1] = useState(null);
+  const [percentageRnd, setPercentageRnd] = useState(null);
+  const [timesheets, setTimesheets] = useState(null);
+  const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
+  const [companyData2, setCompanyData2] = useState(null);
+
   const fetchComapnyData = async () => {
     // Check if data is cached
 
     try {
       // Fetch data since it's not cached
       const response = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/get-company-list`
       );
       setData(response.data.data);
     } catch (error) {
@@ -58,25 +62,17 @@ function Companies() {
 
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId}/get-company-kpi`
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${
+          authState?.userInfo?.companyId
+        }/get-company-kpi`
       );
-      const companiesData = response1.data.data?.map(
-        (item) => item?.companyName
-      );
-      const rndExpensesData = response1.data.data?.map((item) =>
-        Number(item?.rndExpensesCumulative)
-      );
-      const upcomingClaimsData = response1.data.data?.map(
-        (item) => item?.upcomingClaims
-      );
-      const uncertainHrsData = response1.data.data?.map((item) =>
-        Number(item?.uncertainRnDHours)
-      );
-
-      setCompanies(companiesData);
-      setRndExpenses(rndExpensesData);
-      setUpcomingClaims(upcomingClaimsData);
-      setUncertainHrs(uncertainHrsData);
+      // console.log(response1.data.data)
+      setCompanyData1(response1.data.data?.kpi1?.companyName);
+      setPercentageRnd(response1.data.data?.kpi1?.percentageRnD);
+      setCompanyData2(response1.data.data?.kpi2?.companyName);
+      setUncertainHrs(response1.data.data?.kpi2?.uncertainHours);
+      setTimesheets(response1.data.data?.kpi3?.timesheets);
+      setTotalUncertainHrs(response1.data.data?.kpi3?.totalUncertainHours);
     } catch (error) {
       console.error(error);
     }
@@ -92,25 +88,9 @@ function Companies() {
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
-  useEffect(() => {
-    setLabelObj(
-      createObjectFromArray(
-        DiffBwDays(upcomingClaims),
-        upcomingClaims?.map((item) => getMonthYear(item))
-      )
-    );
-  }, [upcomingClaims]);
-
   const customLabel1 = {
     rotation: 0,
     format: "{text}",
-    overflow: "justify",
-  };
-  const customLabel2 = {
-    rotation: 0,
-    formatter: function () {
-      return labelObj?.[this.value];
-    },
     overflow: "justify",
   };
   const customLabel3 = {
@@ -118,21 +98,7 @@ function Companies() {
     format: "{text}",
     overflow: "justify",
   };
-  // {
-  //   rotation: 0,
-  //   format:"{text}",
-  //   formatter: function () {
-  //     if (dataType === "percentage") {
-  //       return this.value + "%";
-  //     } else if (dataType === "datetime") {
-  //       // console.log(this.value);
-  //       return labelObj?.[this.value];
-  //     } else {
-  //       return this.value;
-  //     }
-  //   },
-  //   overflow: "justify",
-  // }
+  console.log("res:", companyData1);
 
   return (
     <div>
@@ -140,26 +106,24 @@ function Companies() {
         <Paper sx={chartPaperStyle}>
           <BarChart
             title={"R&D Expense Cumulated (in $)"}
-            data={rndExpenses}
-            categories={companies}
+            data={percentageRnd}
+            categories={companyData1}
             customLabel={customLabel1}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"Upcoming Claims"}
-            data={DiffBwDays(upcomingClaims)}
-            categories={companies}
-            labels={upcomingClaims?.map((item) => getMonthYear(item))}
-            dataType={"datetime"}
-            customLabel={customLabel2}
+            title={"Uncertain Hours by Company"}
+            data={uncertainHrs}
+            categories={companyData2}
+            customLabel={customLabel1}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
             title={"Uncertain Hours"}
-            data={uncertainHrs}
-            categories={companies}
+            data={totalUncertainHrs}
+            categories={timesheets}
             customLabel={customLabel3}
           />
         </Paper>
@@ -167,7 +131,11 @@ function Companies() {
       <Paper
         sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
       >
-        <CompanyTableStack data={data} getData={fetchComapnyData} latestUpdateTime={latestUpdateTime} />
+        <CompanyTableStack
+          data={data}
+          getData={fetchComapnyData}
+          latestUpdateTime={latestUpdateTime}
+        />
       </Paper>
     </div>
   );

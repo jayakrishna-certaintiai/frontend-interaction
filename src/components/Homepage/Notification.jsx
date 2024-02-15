@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Box } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import FormatDatetime from "../../utils/helper/FormatDatetime";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const boxStyle = {
   
@@ -42,7 +42,7 @@ function Notification({ tasks }) {
     <Box sx={mainBox}>
       <Box sx={smallBoxStyle}/>
       <Box sx={boxStyle}>
-        {FormatDatetime(tasks?.[currentIndex]?.timestamp)}{" "} {tasks?.[currentIndex]?.task}
+        {formattedDate(tasks?.[currentIndex]?.timestamp)}{" "} {tasks?.[currentIndex]?.alertDesc}
         <span style={spanStyle}>
           <ChevronLeftIcon
             sx={iconStyle}

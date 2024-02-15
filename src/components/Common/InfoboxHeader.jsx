@@ -38,7 +38,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     fontSize: "13px",
-    textTransform:"capitalize",
+    textTransform: "capitalize",
   },
   appleSpan: {
     fontSize: "13px",
@@ -85,9 +85,15 @@ const styles = {
     padding: "5px",
     marginRight: "16px",
   },
+  optionalIdentifierStyle: {
+    fontSize: "13px",
+    color: "#9F9F9F",
+    marginTop: "5px",
+    fontWeight: 500,
+  },
 };
 
-function InfoboxHeader({ head, page }) {
+function InfoboxHeader({ head, page, projectId }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
   const { authState } = useContext(AuthContext);
@@ -103,7 +109,9 @@ function InfoboxHeader({ head, page }) {
   const fetchCompanyData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/get-company-list`
       );
       setClientsData(response1.data.data);
     } catch (error) {
@@ -138,7 +146,12 @@ function InfoboxHeader({ head, page }) {
             <span style={styles.appleSpan}>{head}</span>
           </Typography>
           <Typography sx={styles.appleIncTypography}>
-            {head}
+            {head}{" "}
+            {projectId && (
+              <span
+                style={styles.optionalIdentifierStyle}
+              >{`[${projectId}]`}</span>
+            )}
             <ThemeProvider theme={theme}>
               {page === "companies" && (
                 <Tooltip title="Hierarchy">
