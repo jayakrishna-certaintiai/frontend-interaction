@@ -1,4 +1,11 @@
-import { Box, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
+import {
+  Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
 import React from "react";
 
 const headerCellStyle = {
@@ -27,11 +34,14 @@ const tableContainerStyle = {
   borderRadius: "20px",
   overflow: "auto",
   border: "1px solid #ddd",
-  height:"50vh"
+  height: "50vh",
 };
 
 function TaskList({ columns, data }) {
-  const rows = data?.length > 10  ?  data : Array.from({ length: 10 }, (_, index) => data?.[index] || null);
+  const rows =
+    data?.length > 10
+      ? data
+      : Array.from({ length: 10 }, (_, index) => data?.[index] || null);
 
   return (
     <Box sx={tableContainerStyle}>
@@ -58,14 +68,18 @@ function TaskList({ columns, data }) {
         <TableBody>
           {rows?.map((item, index) => (
             <TableRow key={index}>
+              <TableCell sx={cellStyle}>{item?.taskDate || ""}</TableCell>
               <TableCell sx={cellStyle}>
-                {item?.taskDate || ""}
+                {item?.firstname && item?.lastName
+                  ? item?.firstname + " " + item?.lastName
+                  : ""}
               </TableCell>
-              <TableCell sx={cellStyle}>{item?.teamMemberId || ""}</TableCell>
               <TableCell sx={cellStyle}>
                 {item?.taskDescription || ""}
               </TableCell>
-              <TableCell sx={{...cellStyle, borderRight:"none"}}>{item?.taskEffort || ""}</TableCell>
+              <TableCell sx={{ ...cellStyle, borderRight: "none" }}>
+                {item?.taskEffort || ""}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

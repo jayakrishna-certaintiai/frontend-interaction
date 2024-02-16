@@ -288,13 +288,13 @@ function TimesheetDetails() {
                 </div>
               )}
             </TableContainer>
-            <CustomPagination
+            {/* <CustomPagination
               currentPage={page}
               totalPages={totalPages}
               changePage={handleChangePage}
               changeItemsPerPage={handleChangeItemsPerPage}
               minRows={10}
-            />
+            /> */}
           </Paper>
         </Box>
       </Box>
