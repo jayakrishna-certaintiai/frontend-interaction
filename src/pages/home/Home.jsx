@@ -117,12 +117,17 @@ function Home() {
 
   const customLabel = {
     rotation: 0,
+    format: "{text}",
+    overflow: "justify",
+  };
+  const customLabel1 = {
+    rotation: 0,
     format: "{text}%",
     overflow: "justify",
   };
   const customLabel3 = {
     rotation: 0,
-    format: "{text}",    
+    format: "{text}",
     overflow: "justify",
   };
   return (
@@ -144,12 +149,13 @@ function Home() {
             data={rndExpenses}
             categories={companies}
             redirect={false}
-            customLabel={customLabel}
+            customLabel={customLabel1}
+            dataType={"percentage"}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"Uncertain Hours By Project (% of Total Hours)"}
+            title={"Total Uncertain Hours By Project"}
             data={uncertainHrs}
             categories={projects}
             redirect={false}

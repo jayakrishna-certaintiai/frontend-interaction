@@ -12,10 +12,10 @@ const tableData = {
     "Project ID",
     "Portfolio",
     "Accounting Year",
-    "Description",
     "Project Manager",
     "Total Expense",
     "R&D Expense",
+    "Description",
   ],
   rows: [
     {

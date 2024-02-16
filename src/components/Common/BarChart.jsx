@@ -118,7 +118,7 @@ function BarChart({
       },
       formatter: function () {
         if (dataType === "percentage") {
-          return this.x + ": " + this.y + "%";
+          return this.x + ": " + this.y?.toFixed(2) + "%";
         } else if (dataType === "datetime") {
           return this.x + ": " + labelObj[this.y];
         } else {
