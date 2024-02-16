@@ -55,6 +55,10 @@ function ReconciliationInfoboxTable({ data }) {
     navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
   };
 
+  const handleContactClick = (contactId) => {
+    navigate(`/contacts/info?contactId=${encodeURIComponent(contactId)}`);
+  };
+
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -146,7 +150,13 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  {(data?.firstName && data?.lastName) ? data?.firstName + " " + data?.lastName : ""}
+                  <span
+                    onClick={() => handleContactClick(data?.contactId)}
+                  >
+                    {data?.firstName && data?.lastName
+                      ? data?.firstName + " " + data?.lastName
+                      : ""}
+                  </span>
                 </TableCell>
               </TableRow>
             </TableBody>

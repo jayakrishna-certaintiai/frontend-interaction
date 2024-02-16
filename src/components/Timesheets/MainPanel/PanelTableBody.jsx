@@ -3,6 +3,7 @@ import { TableBody, TableCell, TableRow } from "@mui/material";
 import FormatDatetime, {
   formattedDateOnly,
 } from "../../../utils/helper/FormatDatetime";
+import { useNavigate } from "react-router-dom";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -20,10 +21,16 @@ const cellLinkStyle = {
 };
 
 function PanelTableBody({ filledRows }) {
+  const navigate = useNavigate();
+
   const rows =
     filledRows?.length > 10
       ? filledRows
       : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+
+  const handleContactClick = (contactId) => {
+    navigate(`/contacts/info?contactId=${encodeURIComponent(contactId)}`);
+  };
 
   return (
     <>
@@ -52,13 +59,19 @@ function PanelTableBody({ filledRows }) {
               {row?.taskDescription || ""}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
-              {row?.employee || ""}
+              <span onClick={() => handleContactClick(row?.contactId)}>
+                {row?.firstName && row?.lastName
+                  ? row?.firstName + " " + row?.lastName
+                  : ""}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.taskClassification || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.taskHourlyRate ? parseFloat(row?.taskHourlyRate)?.toFixed(2) : ""}
+              {row?.taskHourlyRate
+                ? parseFloat(row?.taskHourlyRate)?.toFixed(2)
+                : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.taskEffort || ""}</TableCell>
             <TableCell sx={cellStyle}>
