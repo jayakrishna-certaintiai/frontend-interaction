@@ -13,10 +13,10 @@ const tableData = {
     "Company",
     "Portfolio",
     "Accounting Year",
-    "Description",
     "Project Manager",
     "Total Expense",
     "R&D Expense",
+    "Description",
   ],
 };
 

@@ -56,22 +56,12 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell
-              sx={{
-                ...cellStyle,
-                textTransform: "capitalize",
-                textAlign: "left",
-              }}
-            >
-              {row?.description || ""}
-            </TableCell>
 
             <TableCell sx={cellLinkStyle}>
               <span onClick={() => handleManagerClick(row?.contactId)}>
                 {row?.firstName} {row?.lastName}
               </span>
             </TableCell>
-
             <TableCell sx={cellStyle}>
               {row?.TotalExpense
                 ? parseFloat(row?.TotalExpense)?.toFixed(2)
@@ -81,6 +71,15 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
               {row?.RnDExpenseCumulative
                 ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
                 : ""}
+            </TableCell>
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textTransform: "capitalize",
+                textAlign: "left",
+              }}
+            >
+              {row?.description || ""}
             </TableCell>
           </TableRow>
         ))}
