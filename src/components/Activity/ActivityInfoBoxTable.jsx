@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import React from "react";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
+import { useNavigate } from "react-router-dom";
 
 const styles = {
   boxStyle: {
@@ -35,6 +36,14 @@ const styles = {
 };
 
 function ActivityInfoboxTable({ data }) {
+  const navigate = useNavigate();
+  const handleProjectClick = (projectId) => {
+    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
+  };
+
+  const handleCompanyClick = (companyId) => {
+    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
+  };
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -42,31 +51,16 @@ function ActivityInfoboxTable({ data }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                {/* <TableCell sx={styles.tableHeadCell}>Activity ID</TableCell> */}
                 <TableCell sx={styles.tableHeadCell}>Activity Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Related To</TableCell>
-                {/* <TableCell sx={styles.tableHeadCell}>Relation ID</TableCell> */}
+                <TableCell sx={styles.tableHeadCell}>Comapany Name</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Project Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Started On</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Started By</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                {/* <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <Tooltip title={data?.interactionID}>
-                    <span>
-                      {data?.interactionID.substring(0, 12)}
-                      {data?.interactionID.length > 12 && "..."}
-                    </span>
-                  </Tooltip>
-                </TableCell> */}
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -86,15 +80,30 @@ function ActivityInfoboxTable({ data }) {
                 >
                   {data?.relatedTo || ""}
                 </TableCell>
-                {/* <TableCell
+                <TableCell
                   sx={{
                     ...styles.tableCell,
                     color: "#00A398",
                     textDecoration: "underline",
+                    cursor: "pointer",
                   }}
                 >
-                  {data?.relationId}
-                </TableCell> */}
+                  <span onClick={() => handleCompanyClick(data?.companyId)}>
+                    {data?.companyName || ""}
+                  </span>
+                </TableCell>
+                <TableCell
+                  sx={{
+                    ...styles.tableCell,
+                    color: "#00A398",
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                  }}
+                >
+                  <span onClick={() => handleProjectClick(data?.projectId)}>
+                    {data?.projectName || ""}
+                  </span>
+                </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {getDateWithTime(data?.createdTime)}
                 </TableCell>
