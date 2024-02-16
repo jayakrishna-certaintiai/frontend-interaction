@@ -68,11 +68,11 @@ function BarChart({
       },
       labels: {
         rotation: 0,
-        formatter: function () {
-          return this.value.length > 20
-            ? this.value.substring(0, 20) + "..."
-            : this.value;
-        },
+        // formatter: function () {
+        //   return this.value.length > 20
+        //     ? this.value.substring(0, 20) + "..."
+        //     : this.value;
+        // },
         style: {
           color: "#404040",
           fontSize: "0.6rem",
