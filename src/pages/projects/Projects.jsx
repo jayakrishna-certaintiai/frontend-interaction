@@ -34,7 +34,9 @@ const layoutBoxStyle = {
 function Projects() {
   const [data, setData] = useState(null);
   // const [kpiData, setKpiData] = useState(null);
-  const [projectIds, setProjectIds] = useState(null);
+  const [projectRnD, setProjectRnd] = useState(null);
+  const [projectTtc, setProjectTtc] = useState(null);
+  const [projectUnc, setProjectUnc] = useState(null);
   const [rndPercentages, setRndPercentages] = useState(null);
   const [ttc, setTtc] = useState(null);
   const [uncertainHours, setUncertainHours] = useState(null);
@@ -56,10 +58,12 @@ function Projects() {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/projects/001/1/projects-kpi`
       );
-      setProjectIds(response1.data.data?.projectName);
-      setRndPercentages(response1.data.data?.rndPercentage);
-      setTtc(response1.data.data?.ttc);
-      setUncertainHours(response1.data.data?.uncertainHours);
+      setProjectRnd(response1.data.data?.rndPercent?.projectName);
+      setRndPercentages(response1.data.data?.rndPercent?.rndPercentage);
+      setProjectTtc(response1.data.data?.ttc?.projectName);
+      setTtc(response1.data.data?.ttc?.ttc);
+      setProjectUnc(response1.data.data?.uncertainHours?.projectName);
+      setUncertainHours(response1.data.data?.uncertainHours?.uncertainHours);
     } catch (error) {
       console.error(error);
     }
@@ -68,11 +72,6 @@ function Projects() {
     fetchProjectData();
     fetchData();
   }, []);
-
-  useEffect(() => {
-    console.log(projectIds, uncertainHours, rndPercentages, ttc);
-  }, [projectIds, rndPercentages]);
-  // console.log(projectIds, rndPercentages)
   useEffect(() => {
     const timeDifference = getTimeDifference(data, "modifiedTime");
     setLatestUpdateTime(timeDifference);
@@ -111,7 +110,7 @@ function Projects() {
           {/* <SingleBarChart title={"R&D Percentage out of Total Expense"} seriesTitle="Total Expense" /> */}
           <BarChart
             title={"R&D Percentage out of Total Expense"}
-            categories={projectIds}
+            categories={projectRnD}
             data={rndPercentages}
             dataType={"percentage"}
             customLabel={customLabel1}
@@ -121,7 +120,7 @@ function Projects() {
           {/* <DoubleBarChart title={"Upcoming Project TTC"} /> */}
           <BarChart
             title={"R&D Expense by Projects(in $)"}
-            categories={projectIds}
+            categories={projectTtc}
             data={ttc}
             // labels={ttc?.map((item) => getMonthYear(item))}
             // dataType={"datetime"}
@@ -131,7 +130,7 @@ function Projects() {
         <Paper sx={chartPaperStyle}>
           <BarChart
             title={"Uncertain Hours by Projects"}
-            categories={projectIds}
+            categories={projectUnc}
             data={uncertainHours}
             customLabel={customLabel3}
           />
