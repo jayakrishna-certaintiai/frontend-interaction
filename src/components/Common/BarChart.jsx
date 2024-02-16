@@ -68,10 +68,15 @@ function BarChart({
       },
       labels: {
         rotation: 0,
+        formatter: function () {
+          return this.value.length > 20
+            ? this.value.substring(0, 20) + "..."
+            : this.value;
+        },
         style: {
-          fontSize: "0.6rem",
-          fontWeight: 600,
           color: "#404040",
+          fontSize: "0.6rem",
+          fontWeight: "600",
         },
       },
     },
@@ -106,6 +111,11 @@ function BarChart({
       },
     ],
     tooltip: {
+      shared: true,
+      style: {
+        fontSize: "12px",
+        fontWeight: "500",
+      },
       formatter: function () {
         if (dataType === "percentage") {
           return this.x + ": " + this.y + "%";
