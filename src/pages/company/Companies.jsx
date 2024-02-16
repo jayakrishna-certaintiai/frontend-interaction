@@ -108,6 +108,7 @@ function Companies() {
             data={percentageRnd}
             categories={companyData1}
             customLabel={customLabel1}
+            dataType={"percentage"}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>

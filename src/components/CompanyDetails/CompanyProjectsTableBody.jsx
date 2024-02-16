@@ -45,9 +45,6 @@ function CompanyProjectsTableBody({ filledRows }) {
               {row?.projectPortfolio || ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {row?.description || ""}
-            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.firstName && row?.lastName
                 ? row?.firstName + " " + row?.lastName
@@ -62,6 +59,9 @@ function CompanyProjectsTableBody({ filledRows }) {
               {row?.RnDExpenseCumulative
                 ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
                 : ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {row?.description || ""}
             </TableCell>
           </TableRow>
         ))}
