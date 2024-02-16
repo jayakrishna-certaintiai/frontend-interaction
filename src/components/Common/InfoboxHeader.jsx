@@ -87,6 +87,7 @@ const styles = {
   },
   optionalIdentifierStyle: {
     color: "#FD5707",
+    marginRight: "5px",
   },
 };
 
@@ -144,11 +145,8 @@ function InfoboxHeader({ head, page, projectId }) {
           </Typography>
           <Typography sx={styles.appleIncTypography}>
             {projectId && (
-              <>
-                Project Id:
-                <span style={styles.optionalIdentifierStyle}>{projectId},</span>
-              </>
-            )}{" "}
+              <span style={styles.optionalIdentifierStyle}>{projectId} - </span>
+            )}
             {head}
             <ThemeProvider theme={theme}>
               {page === "companies" && (

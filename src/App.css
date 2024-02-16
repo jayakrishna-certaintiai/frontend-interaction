@@ -65,8 +65,8 @@ select {
   width: 100%;
   background-color: #fff;
 }
-input[type="date"]{
-  width:"100%";
+input[type="date"] {
+  width: "100%";
 }
 input:focus,
 textarea:focus,
@@ -104,7 +104,7 @@ input::-webkit-inner-spin-button {
   color: #404040;
   font-size: 11px;
   font-weight: 500;
-  line-height: 15px;
+  line-height: 18px;
 }
 .ans-text {
   color: #9f9f9f;
@@ -114,4 +114,28 @@ input::-webkit-inner-spin-button {
 }
 .react-datepicker-popper .react-datepicker__month-container .react-datepicker {
   z-index: 99 !important;
+}
+.emailContent table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.emailContent td {
+  border: 2px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+.emailContent th {
+  border: 2px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+.emailContent p {
+  margin-bottom: 16px;
+}
+strong {
+  display: inline-block;
+  margin-top: 20px;
 }
