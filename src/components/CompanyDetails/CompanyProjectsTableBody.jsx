@@ -48,7 +48,11 @@ function CompanyProjectsTableBody({ filledRows }) {
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.description || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.firstName && row?.lastName
+                ? row?.firstName + " " + row?.lastName
+                : ""}
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.TotalExpense
                 ? parseFloat(row?.TotalExpense)?.toFixed(2)

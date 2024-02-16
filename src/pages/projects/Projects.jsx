@@ -131,7 +131,7 @@ function Projects() {
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"Uncertain Hours"}
+            title={"Uncertain Hours by Projects"}
             categories={projectIds}
             data={uncertainHours}
             customLabel={customLabel3}

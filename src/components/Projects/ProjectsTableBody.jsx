@@ -72,9 +72,15 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
               </span>
             </TableCell>
 
-            <TableCell sx={cellStyle}>{row?.TotalExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.RnDExpenseCumulative || ""}
+              {row?.TotalExpense
+                ? parseFloat(row?.TotalExpense)?.toFixed(2)
+                : ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.RnDExpenseCumulative
+                ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
+                : ""}
             </TableCell>
           </TableRow>
         ))}
