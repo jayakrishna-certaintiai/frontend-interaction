@@ -90,7 +90,7 @@ function Companies() {
 
   const customLabel1 = {
     rotation: 0,
-    format: "{text}",
+    format: "{text}%",
     overflow: "justify",
   };
   const customLabel3 = {
@@ -104,7 +104,7 @@ function Companies() {
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"R&D Expense Cumulated (in $)"}
+            title={"R&D Expense Cumulated (% of Total Expense)"}
             data={percentageRnd}
             categories={companyData1}
             customLabel={customLabel1}
@@ -115,12 +115,12 @@ function Companies() {
             title={"Uncertain Hours by Company"}
             data={uncertainHrs}
             categories={companyData2}
-            customLabel={customLabel1}
+            customLabel={customLabel3}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"Uncertain Hours"}
+            title={"Uncertain Hours by Timesheet"}
             data={totalUncertainHrs}
             categories={timesheets}
             customLabel={customLabel3}

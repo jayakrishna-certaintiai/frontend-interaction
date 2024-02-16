@@ -140,7 +140,7 @@ function Home() {
       <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"R&D Expense By Company (in %)"}
+            title={"R&D Expense By Company (in % of Total Expense)"}
             data={rndExpenses}
             categories={companies}
             redirect={false}
@@ -149,7 +149,7 @@ function Home() {
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"Total Uncertain Hours By Project (in %)"}
+            title={"Uncertain Hours By Project (in % of Total Hours)"}
             data={uncertainHrs}
             categories={projects}
             redirect={false}

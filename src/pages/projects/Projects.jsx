@@ -94,17 +94,16 @@ function Projects() {
   };
   const customLabel2 = {
     rotation: 0,
-    formatter: function () {
-      return labelObj?.[this.value];
-    },
-    overflow: "justify",
-  };
-  const customLabel3 = {
-    rotation: 0,
-    format: "{text}H",
+    format: "{text}",
     overflow: "justify",
   };
 
+  const customLabel3 = {
+    rotation: 0,
+    format: "{text}",
+    overflow: "justify",
+  };
+  // console.log("ttc", ttc);
   return (
     <>
       <Box sx={layoutBoxStyle}>
@@ -121,17 +120,17 @@ function Projects() {
         <Paper sx={chartPaperStyle}>
           {/* <DoubleBarChart title={"Upcoming Project TTC"} /> */}
           <BarChart
-            title={"Upcoming Project TTC"}
+            title={"R&D Expense by Projects(in $)"}
             categories={projectIds}
-            data={DiffBwDays(ttc)}
-            labels={ttc?.map((item) => getMonthYear(item))}
-            dataType={"datetime"}
+            data={ttc}
+            // labels={ttc?.map((item) => getMonthYear(item))}
+            // dataType={"datetime"}
             customLabel={customLabel2}
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
           <BarChart
-            title={"Uncertain Hours"}
+            title={"Uncertain Hours by Projects"}
             categories={projectIds}
             data={uncertainHours}
             customLabel={customLabel3}
