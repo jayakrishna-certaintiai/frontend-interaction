@@ -147,10 +147,10 @@ function ContactDetails() {
     setLatestSalaryUpdateTime(timeDifference2);
   }, [contactSalary]);
 
-  useEffect(() => {
-    const timeDifference3 = getTimeDifference(contactRnd, "modifiedTime");
-    setLatestRnDUpdateTime(timeDifference3);
-  }, [contactRnd]);
+  // useEffect(() => {
+  //   const timeDifference3 = getTimeDifference(contactRnd, "modifiedTime");
+  //   setLatestRnDUpdateTime(timeDifference3);
+  // }, [contactRnd]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -250,8 +250,8 @@ function ContactDetails() {
               {selectedTab === "R&D Expense" && (
                 <RndExpenseTab
                   data={contactRnd}
-                  modifiedBy={contactRnd?.modifiedBy}
-                  latestUpdateTime={latestRnDUpdateTime?.difference}
+                  // modifiedBy={contactRnd?.modifiedBy}
+                  // latestUpdateTime={latestRnDUpdateTime?.difference}
                 />
               )}
               {selectedTab === "Salary" && (

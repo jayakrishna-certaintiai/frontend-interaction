@@ -161,6 +161,8 @@ function ReconciliationDetails() {
 
     return () => updateAlertCriteria(null, null);
   }, [reconcileId]);
+
+  console.log(overviewData)
   return (
     <>
       <Box
@@ -297,7 +299,7 @@ function ReconciliationDetails() {
               />
               {selectedTab === "Reconcile" && (
                 <Reconcile
-                  data={overviewData?.[0]?.timesheetUncertainHours}
+                  data={overviewData?.uncertainHours}
                   handleSubmit={handleSubmit}
                 />
               )}

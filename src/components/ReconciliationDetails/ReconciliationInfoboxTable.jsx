@@ -146,7 +146,7 @@ function ReconciliationInfoboxTable({ data }) {
                     cursor: "pointer",
                   }}
                 >
-                  {data?.projectManagerId || ""}
+                  {(data?.firstName && data?.lastName) ? data?.firstName + " " + data?.lastName : ""}
                 </TableCell>
               </TableRow>
             </TableBody>

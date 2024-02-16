@@ -18,22 +18,14 @@ const tableData = {
   rows: [
     {
       id: 1,
-      projectId: "PR-000000049",
-      timesheet: "TS_Oct23",
-      month: "Oct 2023",
-      rndHours: 32,
-      hourlyRate: "$ 70.00",
-      rndExpense: "$ 2,240.00",
+      projectId: "",
+      timesheet: "",
+      month: "",
+      rndHours: "",
+      hourlyRate: "",
+      rndExpense: "",
     },
-    {
-      id: 2,
-      projectId: "PR-000000048",
-      timesheet: "TS_Nov23",
-      month: "Nov 2023",
-      rndHours: 14,
-      hourlyRate: "$ 70.00",
-      rndExpense: "$ 980.00",
-    },
+    
   ],
 };
 
@@ -60,8 +52,8 @@ function RndExpenseTab(data, modifiedBy, latestUpdateTime) {
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <UpdationDetails2
             items={data?.length}
-            latestUpdateTime={latestUpdateTime}
-            modifiedBy={modifiedBy}
+            // latestUpdateTime={latestUpdateTime}
+            // modifiedBy={modifiedBy}
           />
           <HiFilter style={filterIcon} />
         </Box>
@@ -81,7 +73,7 @@ function RndExpenseTab(data, modifiedBy, latestUpdateTime) {
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <ContactsRndTableBody filledRows={data} />
+            <ContactsRndTableBody filledRows={tableData?.rows} />
           </Table>
         </TableContainer>
       </Box>

@@ -17,6 +17,29 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
+const tableData = {
+  columns: [
+    "Project ID",
+    "Timesheet",
+    "Month",
+    "Total R&D Hours",
+    "Hourly Rate",
+    "R&D Expense",
+    "",
+  ],
+  rows: [
+    {
+      id: 1,
+      projectId: "",
+      timesheet: "",
+      month: "",
+      rndHours: "",
+      hourlyRate: "",
+      rndExpense: "",
+    },
+  ],
+};
+
 function ContactsRndTableBody({ filledRows }) {
   const rows = Array.from(
     { length: 10 },
@@ -25,7 +48,7 @@ function ContactsRndTableBody({ filledRows }) {
   return (
     <>
       <TableBody>
-        {rows?.map((row, rowIndex) => (
+        {tableData?.rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>

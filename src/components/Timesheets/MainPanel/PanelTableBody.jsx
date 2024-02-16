@@ -1,6 +1,8 @@
 import React from "react";
 import { TableBody, TableCell, TableRow } from "@mui/material";
-import FormatDatetime, { formattedDateOnly } from "../../../utils/helper/FormatDatetime";
+import FormatDatetime, {
+  formattedDateOnly,
+} from "../../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -40,7 +42,13 @@ function PanelTableBody({ filledRows }) {
               {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textTransform: "capitalize", textAlign:"left" }}>
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textTransform: "capitalize",
+                textAlign: "left",
+              }}
+            >
               {row?.taskDescription || ""}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
@@ -49,10 +57,18 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.taskClassification || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.taskHourlyRate || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.taskHourlyRate ? parseFloat(row?.taskHourlyRate)?.toFixed(2) : ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.taskEffort || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.taskTotalExpense || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.RnDExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.taskTotalExpense
+                ? parseFloat(row?.taskTotalExpense)?.toFixed(2)
+                : ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.RnDExpense ? parseFloat(row?.RnDExpense)?.toFixed(2) : ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.createdTime) || ""}

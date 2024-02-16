@@ -57,7 +57,11 @@ function TaskHoursClassification({ columns, data }) {
           <TableRow>
             <TableCell sx={cellStyle}>{data?.routineHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{data?.rndHours || ""}</TableCell>
-            <TableCell sx={cellStyle}>{"$ " + data?.reconcileNonRnDHoursOverride || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {data?.reconcileNonRnDHoursOverride
+                ? "$ " + data?.reconcileNonRnDHoursOverride
+                : ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{data?.uncertainHours || ""}</TableCell>
           </TableRow>
         </TableBody>
