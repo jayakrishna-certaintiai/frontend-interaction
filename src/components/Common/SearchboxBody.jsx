@@ -90,18 +90,18 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           <Box sx={styles.detailBox}>
             {fieldMapping.Field1 && (
               <span style={styles.projectTypography}>
-                {item[fieldMapping.Field1]?.substring(0, 15) +
+                {item[fieldMapping.Field1] ? item[fieldMapping.Field1]?.substring(0, 15) +
                   (page === "workbench"
                     ? ""
                     : item?.lastName
                     ? " " + item.lastName
-                    : "")}
+                    : "") : ""}
               </span>
             )}
             {!(page === "project") && fieldMapping.Field2 && (
               <span style={styles.detailText}>
-                {item[fieldMapping.Field2] +
-                  (page === "workbench" ? " hours" : "")}
+                {item[fieldMapping.Field2] ? item[fieldMapping.Field2] +
+                  (page === "workbench" ? " hours" : "") : ""}
               </span>
             )}
             {page === "project" && <span style={styles.detailText}>{""}</span>}
