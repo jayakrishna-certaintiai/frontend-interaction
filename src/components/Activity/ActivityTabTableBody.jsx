@@ -80,7 +80,7 @@ function ActivityTabTableBody({ data, tab }) {
                 <span>{row?.interactionSubject || ""}</span>
               </NavigationWithId>
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row?.interactionID ? (
                 <Tooltip title={row?.interactionID}>
                   <span>
@@ -91,13 +91,13 @@ function ActivityTabTableBody({ data, tab }) {
               ) : (
                 ""
               )}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={cellStyle}>
               {row?.interactionActivityType || ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.relationId || ""}</TableCell>
+            {/* <TableCell sx={cellLinkStyle}>{row?.relationId || ""}</TableCell> */}
             <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>{row?.interactionTo}</TableCell>
             <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>
               {row?.interactionFrom || ""}

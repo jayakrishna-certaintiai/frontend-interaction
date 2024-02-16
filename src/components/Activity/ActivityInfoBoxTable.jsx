@@ -42,17 +42,17 @@ function ActivityInfoboxTable({ data }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Activity ID</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>Activity ID</TableCell> */}
                 <TableCell sx={styles.tableHeadCell}>Activity Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Related To</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Relation ID</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>Relation ID</TableCell> */}
                 <TableCell sx={styles.tableHeadCell}>Started On</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Started By</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell
+                {/* <TableCell
                   sx={{
                     ...styles.tableCell,
                     color: "#00A398",
@@ -66,7 +66,7 @@ function ActivityInfoboxTable({ data }) {
                       {data?.interactionID.length > 12 && "..."}
                     </span>
                   </Tooltip>
-                </TableCell>
+                </TableCell> */}
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -86,7 +86,7 @@ function ActivityInfoboxTable({ data }) {
                 >
                   {data?.relatedTo || ""}
                 </TableCell>
-                <TableCell
+                {/* <TableCell
                   sx={{
                     ...styles.tableCell,
                     color: "#00A398",
@@ -94,7 +94,7 @@ function ActivityInfoboxTable({ data }) {
                   }}
                 >
                   {data?.relationId}
-                </TableCell>
+                </TableCell> */}
                 <TableCell sx={styles.tableCell}>
                   {getDateWithTime(data?.createdTime)}
                 </TableCell>

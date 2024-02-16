@@ -45,11 +45,19 @@ function CompanyProjectsTableBody({ filledRows }) {
               {row?.projectPortfolio || ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.description || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {row?.description || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.TotalExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.RnDExpenseCumulative || ""}
+              {row?.TotalExpense
+                ? parseFloat(row?.TotalExpense)?.toFixed(2)
+                : ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.RnDExpenseCumulative
+                ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
+                : ""}
             </TableCell>
           </TableRow>
         ))}
