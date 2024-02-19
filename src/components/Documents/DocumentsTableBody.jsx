@@ -41,7 +41,7 @@ function DocumentsTableBody({ data }) {
               <span>{row?.relatedTo || ""}</span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.uploadedOn || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.uploadedBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.uploadedBy || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.id && (
                 <IconButton>
