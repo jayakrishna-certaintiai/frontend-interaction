@@ -14,7 +14,7 @@ const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
 };
 
-function TableHeader2({ tableData }) {
+function TableHeader2({ tableData, page }) {
   return (
     <>
       <TableHead>
@@ -24,7 +24,13 @@ function TableHeader2({ tableData }) {
               key={index}
               sx={{
                 ...headerCellStyle,
-                textAlign: index === 0 ? "left" : "center",
+                textAlign:
+                  (page === "alerts" || page === "document") &&
+                  (index === 0 || index === 1)
+                    ? "left"
+                    : index === 0
+                    ? "left"
+                    : "center",
               }}
             >
               {column}

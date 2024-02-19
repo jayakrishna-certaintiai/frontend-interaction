@@ -22,6 +22,7 @@ import { AuthContext } from "./context/AuthProvider";
 import LoginLayout from "./components/Routes/LoginLayout";
 import Alerts from "./pages/alerts/Alerts";
 import Portfolios from "./pages/portfolios/Portfolios";
+import Documents from "./pages/documents/Documents";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -59,7 +60,7 @@ function App() {
         <Route path="activity" element={<Activity />} />
         <Route path="activity/info" element={<ActivityInfo />} />
         <Route path="news" element={<ComingSoon />} />
-        <Route path="documents" element={<ComingSoon />} />
+        <Route path="documents" element={<Documents />} />
         <Route path="users" element={<ComingSoon />} />
         <Route path="alerts" element={<Alerts />} />
       </Route>

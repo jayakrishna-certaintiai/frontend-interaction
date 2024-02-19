@@ -7,7 +7,7 @@ const cellStyle = {
   borderRight: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  py: 1,
+  py: 0,
   height:"40px"
 };
 

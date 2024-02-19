@@ -167,7 +167,7 @@ function TableIntro({
                 page === "portfolio") && (
                 <AddIcon style={styleConstants.iconStyle} />
               )}{" "}
-              {page === "timesheet" && (
+              {(page === "timesheet" || page==="document") && (
                 <GoUpload style={styleConstants.iconStyle} />
               )}{" "}
               {btnName}
