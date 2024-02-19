@@ -21,6 +21,7 @@ import { useContext, useEffect } from "react";
 import { AuthContext } from "./context/AuthProvider";
 import LoginLayout from "./components/Routes/LoginLayout";
 import Alerts from "./pages/alerts/Alerts";
+import Portfolios from "./pages/portfolios/Portfolios";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -42,7 +43,7 @@ function App() {
       </Route>
       <Route path="/" element={<Wrapper />}>
         <Route index element={<Home />}></Route>
-        <Route path="portfolios" element={<ComingSoon />} />
+        <Route path="portfolios" element={<Portfolios />} />
         <Route path="workflows" element={<ComingSoon />} />
         <Route path="reports" element={<ComingSoon />} />
         <Route path="clients" element={<Companies />} />

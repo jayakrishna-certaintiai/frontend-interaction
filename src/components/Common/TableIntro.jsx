@@ -128,7 +128,7 @@ function TableIntro({
         <Box sx={{ flex: 1, display: "flex" }}>
           <Typography sx={styleConstants.titleStyle} onClick={handleClick}>
             {selectedItem}{" "}
-            {!page === "alerts" && (
+            {!(page === "alerts") && (
               <>
                 <KeyboardArrowDownIcon
                   sx={{ fontSize: "17px", ml: 0.5, mr: 1 }}
@@ -155,7 +155,7 @@ function TableIntro({
             justifyContent: "flex-end",
           }}
         >
-          {!(page === "reconciliation" || page==="alerts") && (
+          {!(page === "reconciliation" || page === "alerts") && (
             <Button
               variant="contained"
               sx={styleConstants.newCompanyButtonStyle}
@@ -163,7 +163,8 @@ function TableIntro({
             >
               {(page === "company" ||
                 page === "project" ||
-                page === "contact") && (
+                page === "contact" ||
+                page === "portfolio") && (
                 <AddIcon style={styleConstants.iconStyle} />
               )}{" "}
               {page === "timesheet" && (
