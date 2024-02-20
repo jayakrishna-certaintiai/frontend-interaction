@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import TableIntro from "../../components/Common/TableIntro";
 import { Table, TableContainer, Paper } from "@mui/material";
 import TableHeader from "../../components/Common/TableHeader";
@@ -10,6 +10,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 // import { AuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
+import { ClientContext } from "../../context/ClientContext";
 
 const tableData = {
   columns: [
@@ -50,11 +51,10 @@ function Timesheets() {
   const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [clientsData, setClientsData] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   // const { authState } = useContext(AuthContext);
-
+  const { clientData } = useContext(ClientContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -96,23 +96,8 @@ function Timesheets() {
     }
   };
 
-  const fetchCompanyData = async () => {
-    try {
-      const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/get-company-list`
-      );
-
-      setClientsData(response1.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
     fetchData();
-    fetchCompanyData();
   }, []);
 
   const handleFormSubmit = async (formData) => {
@@ -207,7 +192,7 @@ function Timesheets() {
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
           type={"upload"}
-          clients={clientsData}
+          clients={clientData}
         />
         <TableContainer
         // sx={{

@@ -2,6 +2,7 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { IconButton, TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
 import { VscFilePdf } from "react-icons/vsc";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -26,24 +27,28 @@ function DocumentsTableBody({ data }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
-             {row?.id && <VscFilePdf
-                style={{
-                  color: "#FD5707",
-                  fontSize: "20px",
-                }}
-              />}
+              {row?.documentId && (
+                <VscFilePdf
+                  style={{
+                    color: "#FD5707",
+                    fontSize: "20px",
+                  }}
+                />
+              )}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <span>{row?.name || ""}</span>
+              <span>{row?.documentName || ""}</span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.category || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
               <span>{row?.relatedTo || ""}</span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.uploadedOn || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.uploadedBy || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.id && (
+              {row?.createdTime ? formattedDate(row?.createdTime) : ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.documentId && (
                 <IconButton>
                   <MoreVertIcon sx={{ color: "#9F9F9F" }} />
                 </IconButton>
