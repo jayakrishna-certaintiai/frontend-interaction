@@ -14,10 +14,12 @@ const tableData = {
 };
 
 function Alerts() {
-  const { notifData } = useContext(NotificationContext);
+  const { notifData, alerts } = useContext(NotificationContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
   const totalPages = Math.ceil(notifData?.tasks?.length / itemsPerPage);
 
@@ -30,7 +32,7 @@ function Alerts() {
     setCurrentPage(1);
   };
 
-  let currentData = notifData?.tasks?.slice(
+  let currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -42,9 +44,25 @@ function Alerts() {
   }
 
   useEffect(() => {
-    const timeDifference = updateTimeDifference(notifData?.tasks, "timestamp");
+    const timeDifference = updateTimeDifference(alerts, "modifiedTime");
     setLatestUpdateTime(timeDifference);
-  }, [notifData]);
+  }, [alerts]);
+
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
+
+  useEffect(() => {
+    if (alerts) {
+      const filteredData = alerts?.filter(
+        (task) =>
+          task?.alertDesc?.toLowerCase()?.includes(search?.toLowerCase())
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }
+  }, [alerts, search]);
+
   return (
     <>
       <Paper
@@ -64,8 +82,9 @@ function Alerts() {
           page={"alerts"}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
-          totalItems={notifData?.tasks?.length || 0}
+          totalItems={alerts?.length || 0}
           latestUpdateTime={latestUpdateTime}
+          onSearch={handleSearch}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">

@@ -2,6 +2,7 @@ import React from "react";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
 import OpenIconButton from "../button/OpenIconButton";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -22,16 +23,16 @@ function AlertsTableBody({ data }) {
     <TableBody>
       {data?.map((row, rowIndex) => (
         <TableRow key={rowIndex}>
-          {row?.timestamp ? (
+          {row?.modifiedTime ? (
             <TableCell sx={timestampCellStyle}>
-              {getDateWithTime(row?.timestamp)}
+              {formattedDate(row?.modifiedTime)}
             </TableCell>
           ) : (
             <TableCell sx={cellStyle} />
           )}
-          <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.task || ""}</TableCell>
+          <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.alertDesc || ""}</TableCell>
           <TableCell sx={cellStyle}>
-            {row?.timestamp && <OpenIconButton />}
+            {row?.modifiedTime && <OpenIconButton />}
           </TableCell>
         </TableRow>
       ))}

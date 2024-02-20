@@ -180,6 +180,7 @@ const DocumentsModal = ({
           <Box>
             <InputLabel sx={styles.label}>Client</InputLabel>
             <CustomAutocomplete
+              label=""
               placeholder="Select Client"
               options={clients?.map((client) => client?.companyName) ?? []}
               value={company}
@@ -204,6 +205,7 @@ const DocumentsModal = ({
               Project
             </InputLabel>
             <CustomAutocomplete
+              label=""
               placeholder="Select Project"
               options={
                 projects?.map(
@@ -226,6 +228,7 @@ const DocumentsModal = ({
           <Box>
             <InputLabel sx={styles.label}>Document Type</InputLabel>
             <CustomAutocomplete
+              label=""
               placeholder="Select Document Type"
               options={docType?.map((doc) => doc) ?? []}
               value={doc}
