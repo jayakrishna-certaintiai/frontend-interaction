@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router-dom";
 import { NotificationProvider } from "./context/NotificationContext";
 import { AuthProvider } from "./context/AuthProvider";
 import { ClientProvider } from "./context/ClientContext";
+import { ProjectProvider } from "./context/ProjectContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -13,9 +14,11 @@ root.render(
     <BrowserRouter>
       <AuthProvider>
         <ClientProvider>
-          <NotificationProvider>
-            <App />
-          </NotificationProvider>
+          <ProjectProvider>
+            <NotificationProvider>
+              <App />
+            </NotificationProvider>
+          </ProjectProvider>
         </ClientProvider>
       </AuthProvider>
     </BrowserRouter>
