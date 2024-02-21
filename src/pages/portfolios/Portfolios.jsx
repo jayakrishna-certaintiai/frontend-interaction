@@ -1,9 +1,13 @@
 import { Paper, Table, TableContainer } from "@mui/material";
-import React, {useState} from "react";
+import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import PortfoliosTableBody from "../../components/Portfolios/PortfoliosTableBody";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { AuthContext } from "../../context/AuthProvider";
 
 const tableData = {
   columns: [
@@ -32,8 +36,12 @@ const tableData = {
 function Portfolios() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
-
-  const totalPages = Math.ceil(tableData?.rows?.length / itemsPerPage);
+  const [data, setData] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const {clientIds} = useContext(AuthContext);
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -44,7 +52,7 @@ function Portfolios() {
     setCurrentPage(1);
   };
 
-  let currentData = tableData?.rows?.slice(
+  let currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -54,6 +62,55 @@ function Portfolios() {
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow);
   }
+
+  const fetchData = async () => {
+    try {
+      const promises = clientIds?.map((clientId) =>
+        axios.get(
+          `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+            "userid"
+          )}/${clientId}/get-portfolios`
+        )
+      );
+
+      const responses = await Promise.all(promises);
+
+      const combinedData = responses?.flatMap((response) => response.data.data);
+
+      setData(combinedData);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
+
+  useEffect(() => {
+    if (data) {
+      const filteredData = data?.filter(
+        (task) =>
+          task?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.client?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projects?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }
+  }, [data, search]);
+
+  useEffect(() => {
+    const timeDifference = getTimeDifference(data, "createdOn");
+    setLatestUpdateTime(timeDifference);
+  }, [data]);
+
   return (
     <>
       <Paper
@@ -72,13 +129,13 @@ function Portfolios() {
           heading={"All Portfolios"}
           btnName={"New Portfolio"}
           page={"portfolio"}
-          //   data={data}
-          totalItems={1 || 0}
-          currentPage={1}
-          itemsPerPage={20}
+          data={data}
+          totalItems={filteredRows?.length || 0}
+          currentPage={currentPage}
+          itemsPerPage={itemsPerPage}
           //   onUploadClick={handleUploadClick}
-          //   onSearch={handleSearch}
-          latestUpdateTime={"3 minutes ago"}
+          onSearch={handleSearch}
+          latestUpdateTime={latestUpdateTime?.difference}
           items={["All Portfolios", "Recently Viewed"]}
         />
 
@@ -89,7 +146,7 @@ function Portfolios() {
           </Table>
         </TableContainer>
         <CustomPagination
-          currentPage={1}
+          currentPage={currentPage}
           totalPages={totalPages}
           changePage={handleChangePage}
           changeItemsPerPage={handleChangeItemsPerPage}

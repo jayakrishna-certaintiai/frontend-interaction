@@ -1,6 +1,7 @@
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { IconButton, TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -8,7 +9,7 @@ const cellStyle = {
   textAlign: "center",
   fontSize: "13px",
   py: 0,
-  height:"40px"
+  height: "40px",
 };
 
 const cellLinkStyle = {
@@ -17,7 +18,6 @@ const cellLinkStyle = {
   textDecoration: "underline",
   cursor: "pointer",
 };
-
 
 function PortfoliosTableBody({ data }) {
   return (
@@ -28,15 +28,19 @@ function PortfoliosTableBody({ data }) {
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <span>{row?.name || ""}</span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.project || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.projects || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
-              <span>{row?.company || ""}</span>
+              <span>{row?.client || ""}</span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdOn || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.createdBy || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.id && (
+              {row?.createdOn ? formattedDate(row?.createdOn) : ""}
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>{row?.createdBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.RnDExpenseCumulative || ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.name && (
                 <IconButton>
                   <MoreVertIcon sx={{ color: "#9F9F9F" }} />
                 </IconButton>
