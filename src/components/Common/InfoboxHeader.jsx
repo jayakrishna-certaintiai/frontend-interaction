@@ -30,6 +30,7 @@ const styles = {
   flexBox: {
     display: "flex",
     justifyContent: "space-between",
+    overflowX:'auto',
   },
   paddingLeftBox: {
     p: 1,
@@ -49,6 +50,7 @@ const styles = {
     alignItems: "center",
     fontSize: "22px",
     fontWeight: 600,
+    whiteSpace: "nowrap", 
   },
   lanIcon: {
     borderRadius: "50%",
@@ -76,6 +78,7 @@ const styles = {
     "&:hover": {
       backgroundColor: "#00A398",
     },
+    whiteSpace: "nowrap"
   },
   goDownloadIcon: {
     color: "white",
