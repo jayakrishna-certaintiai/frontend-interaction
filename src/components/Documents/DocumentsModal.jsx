@@ -13,6 +13,10 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import CustomAutocomplete from "../Common/CustomAutocomplete";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import ClientSelect from "./ModalComponents/ClientSelect";
+import ProjectSelect from "./ModalComponents/ProjectSelect";
+import DocumentTypeSelect from "./ModalComponents/DocumentSelect";
+import FileUploadBox from "./ModalComponents/FileUploadBox ";
 
 const styles = {
   flexBoxItem: {
@@ -107,7 +111,6 @@ const DocumentsModal = ({
   handleClose,
   handleSubmit,
   type,
-  data,
   clients,
   docType,
 }) => {
@@ -134,7 +137,7 @@ const DocumentsModal = ({
 
       handleSubmit(submissionData)
         .then(() => {
-          resetForm(); 
+          resetForm();
         })
         .catch((error) => {
           console.error("Submission error", error);
@@ -231,132 +234,36 @@ const DocumentsModal = ({
           />
         </Box>
         <Box sx={styles.flexBoxItem}>
-          <Box>
-            <InputLabel sx={styles.label}>Client</InputLabel>
-            <CustomAutocomplete
-              label=""
-              placeholder="Select Client"
-              options={clients?.map((client) => client?.companyName) ?? []}
-              value={company}
-              onChange={(event, newValue) => {
-                setCompany(newValue ?? "");
-              }}
-              inputValue={company}
-              onInputChange={(event, newInputValue) => {
-                setCompany(newInputValue ?? "");
-              }}
-              disabled={type === "reupload"}
-            />
-          </Box>
-
-          <Box>
-            <InputLabel sx={{ ...styles.label, mt: -1.7, mb: -1 }}>
-              <Checkbox
-                sx={styles.headerCheckboxStyle}
-                checked={isProjectEnabled}
-                onChange={handleCheckboxChange}
-              />{" "}
-              Project
-            </InputLabel>
-            <CustomAutocomplete
-              label=""
-              placeholder="Select Project"
-              options={
-                companyProjects?.map((project) => project?.projectName) ?? []
-              }
-              value={project}
-              onChange={(event, newValue) => {
-                setProject(newValue ?? "");
-              }}
-              inputValue={project}
-              onInputChange={(event, newInputValue, reason) => {
-                if (reason === "input") setProject(newInputValue ?? "");
-                if (reason === "clear") setProject("");
-              }}
-              disabled={!isProjectEnabled || type === "reupload"}
-            />
-          </Box>
-          <Box>
-            <InputLabel sx={styles.label}>Document Type</InputLabel>
-            <CustomAutocomplete
-              label=""
-              placeholder="Select Document Type"
-              options={docType?.map((doc) => doc) ?? []}
-              value={doc}
-              onChange={(event, newValue) => {
-                setDoc(newValue ?? "");
-              }}
-              inputValue={doc}
-              onInputChange={(event, newInputValue) => {
-                setDoc(newInputValue ?? "");
-              }}
-              disabled={type === "reupload"}
-            />
-          </Box>
+          <ClientSelect
+            clients={clients}
+            company={company}
+            setCompany={setCompany}
+            disabled={type === "reupload"}
+          />
+          <ProjectSelect
+            isProjectEnabled={isProjectEnabled}
+            handleCheckboxChange={handleCheckboxChange}
+            companyProjects={companyProjects}
+            project={project}
+            setProject={setProject}
+            disabled={!isProjectEnabled || type === "reupload"}
+          />
+          <DocumentTypeSelect
+            docType={docType}
+            doc={doc}
+            setDoc={setDoc}
+            disabled={type === "reupload"}
+          />
         </Box>
         <Typography sx={{ px: 2, mb: -2, fontWeight: 600 }}>
           Upload Document
         </Typography>
-        <Box
-          sx={styles.uploadBoxStyle}
-          onDragOver={(e) => e.preventDefault()}
-          onDragEnter={(e) => e.preventDefault()}
-          onDrop={handleFileDrop}
-        >
-          <Box
-            sx={styles.innerBox}
-            onClick={() => {
-              const fileInput = document.getElementById("file-input");
-              fileInput.value = "";
-              fileInput.click();
-            }}
-          >
-            <input
-              id="file-input"
-              type="file"
-              hidden
-              multiple
-              onChange={handleFileChange}
-            />
-            <GoUpload style={styles.iconStyle} />
-            <Typography sx={{ color: "#00A398" }}>Upload</Typography>
-            <Typography sx={{ color: "#9F9F9F" }}>
-              (Drag and drop your file)
-            </Typography>
-            <Typography sx={{ color: "#9F9F9F" }}>
-              or{" "}
-              <span style={{ color: "#00A398", textDecoration: "underline" }}>
-                select a file
-              </span>{" "}
-              from your computer
-            </Typography>
-            {fileNames?.length > 0 && (
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                {fileNames?.map((name, index) => (
-                  <Box
-                    key={index}
-                    sx={{ display: "flex", alignItems: "center", mb: 1 }}
-                  >
-                    <Typography variant="body2" sx={{ flexGrow: 1 }}>
-                      {name}
-                    </Typography>
-                  </Box>
-                ))}
-              </Box>
-            )}
-          </Box>
-          {fileNames?.length > 0 && (
-            <Button color="error" onClick={handleClearFile}>
-              Clear
-            </Button>
-          )}
-        </Box>
+        <FileUploadBox
+          fileNames={fileNames}
+          handleFileChange={handleFileChange}
+          handleFileDrop={handleFileDrop}
+          handleClearFile={handleClearFile}
+        />
         <Box sx={styles.buttonBox}>
           <Button
             variant="contained"

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Modal,
   Button,
@@ -59,6 +59,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
+    flexDirection:"column",
   },
   buttonStyle: {
     mr: 1,
@@ -157,6 +158,10 @@ const ModalForm = ({
       monthYearOptions.push(`${month.substring(0, 3)} ${year}`);
     });
   }
+
+  useEffect(() => {
+    console.log("file:", file);
+  }, [file]);
 
   const handleFileDrop = (event) => {
     event.preventDefault();
@@ -266,16 +271,18 @@ const ModalForm = ({
               from your computer
             </Typography>
             {fileName && (
-              <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="body2" sx={{ flexGrow: 1 }}>
                   {fileName}
                 </Typography>
-                <Button color="error" onClick={handleClearFile}>
-                  Clear
-                </Button>
               </Box>
             )}
           </Box>
+          {fileName && (
+            <Button color="error" onClick={handleClearFile}>
+              Clear
+            </Button>
+          )}
         </Box>
         <Box sx={styles.buttonBox}>
           <Button
