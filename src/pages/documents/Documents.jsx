@@ -6,9 +6,10 @@ import TableIntro from "../../components/Common/TableIntro";
 import DocumentsTableBody from "../../components/Documents/DocumentsTableBody";
 import { ClientContext } from "../../context/ClientContext";
 import DocumentsModal from "../../components/Documents/DocumentsModal";
-import { ProjectContext } from "../../context/ProjectContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import toast, { Toaster } from "react-hot-toast";
 
 const tableData = {
   columns: [
@@ -48,10 +49,10 @@ function Documents() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const { clientData } = useContext(ClientContext);
-  const { projectData } = useContext(ProjectContext);
   const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const totalPages = Math.ceil(tableData?.rows?.length / itemsPerPage);
   const userId = localStorage.getItem("userid");
@@ -117,6 +118,53 @@ function Documents() {
     }
   }, [data, search]);
 
+  useEffect(() => {
+    const timeDifference = getTimeDifference(data, "createdTime");
+    setLatestUpdateTime(timeDifference);
+  }, [data]);
+
+  const handleFormSubmit = async (formData) => {
+    console.log("formdata", formData);
+    const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem(
+      "userid"
+    )}/upload-doc`;
+
+    const formDataToSubmit = new FormData();
+    formData.files.forEach((file) => {
+      formDataToSubmit.append("documents", file);
+    });
+
+    // Append other data
+    formDataToSubmit.append("companyId", formData.companyId);
+    formDataToSubmit.append("relatedTo", formData.relatedTo);
+    formDataToSubmit.append("relationId", formData.relationId);
+    formDataToSubmit.append("docType", formData.doc);
+
+    console.log("data:", formDataToSubmit);
+    toast.promise(
+      axios
+        .post(apiUrl, formDataToSubmit, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        })
+        .then((response) => {
+          fetchData();
+          handleModalClose();
+          return response; // Properly return response for toast.promise
+        })
+        .catch((error) => {
+          throw error; // Properly throw error for toast.promise
+        }),
+      {
+        loading: "Uploading Documents...",
+        success:
+          "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.",
+        error: "Failed to upload document.",
+      }
+    );
+  };
+
   return (
     <>
       <Paper
@@ -141,16 +189,15 @@ function Documents() {
           itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
-          latestUpdateTime={"3 minutes ago"}
+          latestUpdateTime={latestUpdateTime?.difference}
           items={["All Documents", "Recently Viewed"]}
         />
         <DocumentsModal
           open={modalOpen}
           handleClose={handleModalClose}
-          // handleSubmit={handleFormSubmit}
+          handleSubmit={handleFormSubmit}
           type={"upload"}
           clients={clientData}
-          projects={projectData}
           docType={documentType}
         />
         <TableContainer>
@@ -167,6 +214,7 @@ function Documents() {
           minRows={20}
         />
       </Paper>
+      <Toaster />
     </>
   );
 }

@@ -1,9 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Modal,
   Button,
-  Select,
-  MenuItem,
   InputLabel,
   Box,
   Typography,
@@ -13,6 +11,8 @@ import {
 import { GoUpload } from "react-icons/go";
 import CancelIcon from "@mui/icons-material/Cancel";
 import CustomAutocomplete from "../Common/CustomAutocomplete";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const styles = {
   flexBoxItem: {
@@ -65,6 +65,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
+    flexDirection: "column",
   },
   buttonStyle: {
     mr: 1,
@@ -108,28 +109,50 @@ const DocumentsModal = ({
   type,
   data,
   clients,
-  projects,
   docType,
 }) => {
-  const [file, setFile] = useState(null);
-  const [fileName, setFileName] = useState("");
+  const [files, setFiles] = useState([]);
+  const [fileNames, setFileNames] = useState([]);
   const [company, setCompany] = useState("");
+  const [companyId, setCompanyId] = useState(null);
   const [project, setProject] = useState("");
+  const [projectId, setProjectId] = useState(null);
   const [doc, setDoc] = useState("");
   const [isProjectEnabled, setIsProjectEnabled] = useState(false);
+  const [companyProjects, setCompanyProjects] = useState(null);
 
   const onFormSubmit = (e) => {
     e.preventDefault();
-    if (type === "upload" && file && company) {
-      handleSubmit({ file, company });
-    } else if (type === "reupload" && file) {
-      handleSubmit({
-        file,
-        company: data?.companyId,
-      });
+    if (type === "upload" && files.length > 0 && companyId && doc) {
+      const submissionData = {
+        files,
+        companyId,
+        doc,
+        relatedTo: isProjectEnabled && projectId ? "projects" : "clients",
+        relationId: isProjectEnabled && projectId ? projectId : companyId,
+      };
+
+      handleSubmit(submissionData)
+        .then(() => {
+          resetForm(); 
+        })
+        .catch((error) => {
+          console.error("Submission error", error);
+        });
     } else {
-      console.log("error");
+      console.log("Error: Missing required submission data.");
     }
+  };
+
+  const resetForm = () => {
+    setFiles([]);
+    setFileNames([]);
+    setCompany("");
+    setCompanyId(null);
+    setProject("");
+    setProjectId(null);
+    setDoc("");
+    setIsProjectEnabled(false);
   };
 
   const handleCheckboxChange = (event) => {
@@ -137,26 +160,57 @@ const DocumentsModal = ({
   };
 
   const handleFileChange = (event) => {
-    const selectedFile = event.target.files[0];
-    if (selectedFile) {
-      setFile(selectedFile);
-      setFileName(selectedFile.name);
+    const selectedFiles = Array.from(event.target.files);
+    if (selectedFiles.length > 0) {
+      setFiles(selectedFiles);
+      setFileNames(selectedFiles.map((file) => file.name));
     }
   };
 
   const handleClearFile = () => {
-    setFile(null);
-    setFileName("");
+    setFiles([]);
+    setFileNames([]);
+    document.getElementById("file-input").value = "";
   };
 
   const handleFileDrop = (event) => {
     event.preventDefault();
-    const files = event.dataTransfer.files;
-    if (files && files[0]) {
-      setFile(files[0]);
-      setFileName(files[0].name);
+    const droppedFiles = Array.from(event.dataTransfer.files);
+    if (droppedFiles.length > 0) {
+      setFiles(droppedFiles);
+      setFileNames(droppedFiles.map((file) => file.name));
     }
   };
+
+  useEffect(() => {
+    setCompanyId(
+      clients?.find((client) => client?.companyName === company)?.companyId
+    );
+    setProjectId(
+      companyProjects?.find((proj) => proj?.projectName === project)?.projectId
+    );
+  }, [company, project]);
+
+  const fetchData = async () => {
+    try {
+      if (companyId) {
+        const response3 = await axios.get(
+          `${BaseURL}/api/v1/company/${localStorage.getItem(
+            "userid"
+          )}/${companyId}/get-projects-by-company`
+        );
+        setCompanyProjects(response3.data.data);
+      } else {
+        console.error("companyId not available in data object");
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [companyId]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -208,10 +262,7 @@ const DocumentsModal = ({
               label=""
               placeholder="Select Project"
               options={
-                projects?.map(
-                  (project) =>
-                    `${project?.projectName} (${project?.companyName})`
-                ) ?? []
+                companyProjects?.map((project) => project?.projectName) ?? []
               }
               value={project}
               onChange={(event, newValue) => {
@@ -254,12 +305,17 @@ const DocumentsModal = ({
         >
           <Box
             sx={styles.innerBox}
-            onClick={() => document.getElementById("file-input").click()}
+            onClick={() => {
+              const fileInput = document.getElementById("file-input");
+              fileInput.value = "";
+              fileInput.click();
+            }}
           >
             <input
               id="file-input"
               type="file"
               hidden
+              multiple
               onChange={handleFileChange}
             />
             <GoUpload style={styles.iconStyle} />
@@ -274,17 +330,32 @@ const DocumentsModal = ({
               </span>{" "}
               from your computer
             </Typography>
-            {fileName && (
-              <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-                <Typography variant="body2" sx={{ flexGrow: 1 }}>
-                  {fileName}
-                </Typography>
-                <Button color="error" onClick={handleClearFile}>
-                  Clear
-                </Button>
+            {fileNames?.length > 0 && (
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                }}
+              >
+                {fileNames?.map((name, index) => (
+                  <Box
+                    key={index}
+                    sx={{ display: "flex", alignItems: "center", mb: 1 }}
+                  >
+                    <Typography variant="body2" sx={{ flexGrow: 1 }}>
+                      {name}
+                    </Typography>
+                  </Box>
+                ))}
               </Box>
             )}
           </Box>
+          {fileNames?.length > 0 && (
+            <Button color="error" onClick={handleClearFile}>
+              Clear
+            </Button>
+          )}
         </Box>
         <Box sx={styles.buttonBox}>
           <Button

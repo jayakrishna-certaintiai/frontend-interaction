@@ -167,7 +167,7 @@ function TableIntro({
                 page === "portfolio") && (
                 <AddIcon style={styleConstants.iconStyle} />
               )}{" "}
-              {(page === "timesheet" || page==="document") && (
+              {(page === "timesheet" || page === "document") && (
                 <GoUpload style={styleConstants.iconStyle} />
               )}{" "}
               {btnName}
@@ -201,7 +201,7 @@ function TableIntro({
           />
         )}
       </Box>
-      {page != "activity" && (
+      {page !== "activity" && (
         <Typography sx={styleConstants.subTitleStyle}>
           {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}
           {latestUpdateTime}
