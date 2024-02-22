@@ -17,12 +17,7 @@ const tableData = {
   ],
 };
 
-function Documents() {
-  const filledRows = [
-    ...tableData.rows,
-    ...Array(10 - tableData.rows.length).fill({}),
-  ];
-
+function Documents({data}) {
   return (
     <>
       <Box
@@ -58,7 +53,7 @@ function Documents() {
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <DocumentTableBody filledRows={filledRows} />
+            <DocumentTableBody filledRows={data} />
           </Table>
         </TableContainer>
       </Box>
