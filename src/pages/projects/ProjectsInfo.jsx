@@ -20,6 +20,7 @@ import {
 import { NotificationContext } from "../../context/NotificationContext";
 // import RnDHistory from "../../components/Projects/RnDHistory";
 import Documents from "../../components/Projects/Documents";
+import { DocumentContext } from "../../context/DocumentContext";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -57,9 +58,7 @@ function ProjectsInfo() {
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setDetailLatestUpdateTime] =
     useState("Just now");
-  const [latestFinancialUpdateTime, setLatestFinancialUpdateTime] =
-    useState("Just now");
-
+  const { documents, fetchDocuments } = useContext(DocumentContext);
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
@@ -71,6 +70,14 @@ function ProjectsInfo() {
 
   const projectId = data?.projectId;
   const companyId = data?.companyId;
+
+  useEffect(() => {
+      fetchDocuments({
+        relatedTo: "projects",
+        relationId: projectId?.toString(),
+      });
+    
+  }, [fetchDocuments, projectId]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -169,6 +176,7 @@ function ProjectsInfo() {
     return () => updateAlertCriteria(null, null);
   }, [projectId]);
 
+  console.log("docs:", documents)
   return (
     <>
       <Box
@@ -215,7 +223,11 @@ function ProjectsInfo() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <InfoboxHeader head={data?.projectName} projectId={data?.projectIdentifier} page={"projects"} />
+            <InfoboxHeader
+              head={data?.projectName}
+              projectId={data?.projectIdentifier}
+              page={"projects"}
+            />
             <ProjectsInfoboxTable
               info={data}
               onSelectedChange={handleSelectedTab}
@@ -282,7 +294,7 @@ function ProjectsInfo() {
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
-              <SidePanelHeader type="project" id={projectId}/>
+              <SidePanelHeader type="project" id={projectId} />
             </Paper>
           </Box>
         </Box>

@@ -5,6 +5,7 @@ import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import DocumentsTableBody from "../../components/Documents/DocumentsTableBody";
 import { ClientContext } from "../../context/ClientContext";
+import { DocumentContext } from "../../context/DocumentContext";
 import DocumentsModal from "../../components/Documents/DocumentsModal";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
@@ -50,13 +51,11 @@ function Documents() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const { clientData } = useContext(ClientContext);
-  const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-
+  const { documents, fetchDocuments } = useContext(DocumentContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
-  const userId = localStorage.getItem("userid");
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -66,21 +65,16 @@ function Documents() {
     setModalOpen(true);
   };
 
-  const fetchData = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/documents/${userId}/get-docs`
-      );
-      // console.log(response.data.data);
-      setData(response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
-    fetchData();
-  }, []);
+    fetchDocuments();
+    // Or fetch with specific parameters, for example:
+    // fetchDocuments({
+    //   companyIds: ["102", "CM0002"],
+    //   documentId: "abc",
+    //   relatedTo: "clients",
+    //   relationId: "PR00000234"
+    // });
+  }, [fetchDocuments]);
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -107,24 +101,26 @@ function Documents() {
   };
 
   useEffect(() => {
-    if (data) {
-      const filteredData = data?.filter(
+    if (documents) {
+      const filteredData = documents?.filter(
         (task) =>
           task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase())||
-          formattedDate(task?.createdTime)?.toLowerCase()?.includes(search?.toLowerCase())
+          task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          formattedDate(task?.createdTime)
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [data, search]);
+  }, [documents, search]);
 
   useEffect(() => {
-    const timeDifference = getTimeDifference(data, "createdTime");
+    const timeDifference = getTimeDifference(documents, "createdTime");
     setLatestUpdateTime(timeDifference);
-  }, [data]);
+  }, [documents]);
 
   const handleFormSubmit = async (formData) => {
     console.log("formdata", formData);
@@ -152,12 +148,12 @@ function Documents() {
           },
         })
         .then((response) => {
-          fetchData();
+          fetchDocuments();
           handleModalClose();
-          return response; // Properly return response for toast.promise
+          return response;
         })
         .catch((error) => {
-          throw error; // Properly throw error for toast.promise
+          throw error;
         }),
       {
         loading: "Uploading Documents...",
@@ -167,7 +163,6 @@ function Documents() {
       }
     );
   };
-
   return (
     <>
       <Paper
@@ -186,8 +181,7 @@ function Documents() {
           heading={"All Documents"}
           btnName={"Upload"}
           page={"document"}
-          //   data={data}
-          totalItems={data?.length || 0}
+          totalItems={filteredRows?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           onUploadClick={handleUploadClick}
