@@ -20,6 +20,7 @@ import {
 } from "../../utils/helper/UpdateTimeDifference";
 import { NotificationContext } from "../../context/NotificationContext";
 import Documents from "../../components/Projects/Documents";
+import { DocumentContext } from "../../context/DocumentContext";
 
 const arr = [
   "Highlights",
@@ -59,6 +60,7 @@ function CompanyInfo() {
     useState("Just now");
   const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
     useState("Just now");
+    const { documents, fetchDocuments } = useContext(DocumentContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -135,8 +137,15 @@ function CompanyInfo() {
     fetchData();
   }, [companyId]);
 
+  useEffect(() => {
+    fetchDocuments({
+      relatedTo: "clients",
+      relationId: companyId?.toString(),
+    });
+}, [companyId]);
+
   const processData = (dates, totalBudgets, totalExpenses, rndExpenses) => {
-    // Step 1: Combine the arrays into a single array of objects
+    // Step 1: Combine the arrays into a single arr ay of objects
     const combinedArray = dates?.map((date, index) => ({
       date: date,
       totalBudget: totalBudgets[index],
@@ -224,6 +233,7 @@ function CompanyInfo() {
 
     return () => updateAlertCriteria(null, null);
   }, [companyId]);
+
   return (
     <>
       <Box
@@ -314,7 +324,7 @@ function CompanyInfo() {
               {selectedTab === "Users" && <ComingSoonTab />}
               {selectedTab === "Configuration" && <ComingSoonTab />}
               {/* {selectedTab === "Workflows" && <CompanyWorkflows />} */}
-              {selectedTab === "Documents" && <Documents />}
+              {selectedTab === "Documents" && <Documents data={documents}/>}
               {/* {selectedTab === "Users" && <CompanyUsers />}
               {selectedTab === "Configuration" && <Configuration />} */}
             </Paper>
