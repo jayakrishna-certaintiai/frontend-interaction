@@ -13,22 +13,21 @@ import Highlights from "../../components/CompanyDetails/Highlights";
 import axios from "axios";
 import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
 import {
   getTimeDifference,
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import moment from "moment";
 import { NotificationContext } from "../../context/NotificationContext";
+import Documents from "../../components/Projects/Documents";
 
 const arr = [
   "Highlights",
   "Details",
   "Contacts",
   "Projects",
-  "Workflows",
   "Documents",
+  "Workflows",
   "Users",
   "Configuration",
 ];
@@ -60,7 +59,6 @@ function CompanyInfo() {
     useState("Just now");
   const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
     useState("Just now");
-  const { authState } = useContext(AuthContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -313,11 +311,10 @@ function CompanyInfo() {
                 />
               )}
               {selectedTab === "Workflows" && <ComingSoonTab />}
-              {selectedTab === "Documents" && <ComingSoonTab />}
               {selectedTab === "Users" && <ComingSoonTab />}
               {selectedTab === "Configuration" && <ComingSoonTab />}
               {/* {selectedTab === "Workflows" && <CompanyWorkflows />} */}
-              {/* {selectedTab === "Documents" && <Documents />} */}
+              {selectedTab === "Documents" && <Documents />}
               {/* {selectedTab === "Users" && <CompanyUsers />}
               {selectedTab === "Configuration" && <Configuration />} */}
             </Paper>

@@ -19,7 +19,7 @@ import {
 } from "../../utils/helper/UpdateTimeDifference";
 import { NotificationContext } from "../../context/NotificationContext";
 // import RnDHistory from "../../components/Projects/RnDHistory";
-// import Documents from "../../components/Projects/Documents";
+import Documents from "../../components/Projects/Documents";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -33,8 +33,8 @@ const arr = [
   "Details",
   "Team",
   "Timesheets",
-  "R&D History",
   "Documents",
+  "R&D History",
   "R&D Override",
 ];
 function ProjectsInfo() {
@@ -268,7 +268,7 @@ function ProjectsInfo() {
                 />
               )}
               {selectedTab === "R&D History" && <ComingSoonTab />}
-              {selectedTab === "Documents" && <ComingSoonTab />}
+              {selectedTab === "Documents" && <Documents />}
               {selectedTab === "R&D Override" && <ComingSoonTab />}
 
               {/* {selectedTab === "R&D History" && <RnDHistory />}

@@ -1,8 +1,8 @@
 import React from "react";
-import { InputLabel, Box } from "@mui/material";
+import { InputLabel, Box, Typography } from "@mui/material";
 import CustomAutocomplete from "../../Common/CustomAutocomplete";
 
-const DocumentTypeSelect = ({ docType, doc, setDoc, disabled }) => {
+const DocumentTypeSelect = ({ docType, doc, setDoc, disabled, error }) => {
   return (
     <Box>
       <InputLabel
@@ -29,6 +29,7 @@ const DocumentTypeSelect = ({ docType, doc, setDoc, disabled }) => {
         }}
         disabled={disabled}
       />
+      {error && <Typography color="error">{error}</Typography>}
     </Box>
   );
 };

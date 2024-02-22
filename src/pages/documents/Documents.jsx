@@ -10,6 +10,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import toast, { Toaster } from "react-hot-toast";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const tableData = {
   columns: [
@@ -54,7 +55,7 @@ function Documents() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
-  const totalPages = Math.ceil(tableData?.rows?.length / itemsPerPage);
+  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
   const userId = localStorage.getItem("userid");
 
   const handleChangePage = (newPage) => {
@@ -111,7 +112,9 @@ function Documents() {
         (task) =>
           task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.documentType?.toLowerCase()?.includes(search?.toLowerCase())
+          task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase())||
+          formattedDate(task?.createdTime)?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

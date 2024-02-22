@@ -1,18 +1,12 @@
 import React from "react";
-import { Box, Button,Table, TableContainer } from "@mui/material";
+import { Box, Button, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import { GoUpload } from "react-icons/go";
 import DocumentTableBody from "./DocumentTableBody";
 
 const tableData = {
-  columns: [
-    "Name",
-    "Category",
-    "Uploaded On",
-    "Uploaded By",
-    "",
-  ],
+  columns: ["Name", "Category", "Uploaded On", "Uploaded By", ""],
   rows: [
     {
       name: "Attachment 01",
@@ -22,8 +16,6 @@ const tableData = {
     },
   ],
 };
-
-
 
 function Documents() {
   const filledRows = [
@@ -62,9 +54,9 @@ function Documents() {
       </Box>
       <Box>
         <TableContainer
-          sx={{ width: "100%", maxWidth: "46vw", overflowX: "auto" }}
+          sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}
         >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <DocumentTableBody filledRows={filledRows} />
           </Table>

@@ -1,16 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  Modal,
-  Button,
-  InputLabel,
-  Box,
-  Typography,
-  Paper,
-  Checkbox,
-} from "@mui/material";
-import { GoUpload } from "react-icons/go";
+import { Modal, Button, Box, Typography, Paper } from "@mui/material";
 import CancelIcon from "@mui/icons-material/Cancel";
-import CustomAutocomplete from "../Common/CustomAutocomplete";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import ClientSelect from "./ModalComponents/ClientSelect";
@@ -123,10 +113,25 @@ const DocumentsModal = ({
   const [doc, setDoc] = useState("");
   const [isProjectEnabled, setIsProjectEnabled] = useState(false);
   const [companyProjects, setCompanyProjects] = useState(null);
+  const [clientError, setClientError] = useState("");
+  const [docTypeError, setDocTypeError] = useState("");
 
   const onFormSubmit = (e) => {
     e.preventDefault();
-    if (type === "upload" && files.length > 0 && companyId && doc) {
+    setClientError("");
+    setDocTypeError("");
+
+    let isValid = true;
+    if (!company) {
+      setClientError("Client is required");
+      isValid = false;
+    }
+    if (!doc) {
+      setDocTypeError("Document Type is required");
+      isValid = false;
+    }
+
+    if (isValid && type === "upload" && files.length > 0 && companyId && doc) {
       const submissionData = {
         files,
         companyId,
@@ -239,6 +244,7 @@ const DocumentsModal = ({
             company={company}
             setCompany={setCompany}
             disabled={type === "reupload"}
+            error={clientError}
           />
           <ProjectSelect
             isProjectEnabled={isProjectEnabled}
@@ -253,6 +259,7 @@ const DocumentsModal = ({
             doc={doc}
             setDoc={setDoc}
             disabled={type === "reupload"}
+            error={docTypeError}
           />
         </Box>
         <Typography sx={{ px: 2, mb: -2, fontWeight: 600 }}>
