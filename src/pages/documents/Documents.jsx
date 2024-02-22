@@ -74,7 +74,7 @@ function Documents() {
     //   relatedTo: "clients",
     //   relationId: "PR00000234"
     // });
-  }, [fetchDocuments]);
+  }, []);
 
   const handleModalClose = () => {
     setModalOpen(false);
