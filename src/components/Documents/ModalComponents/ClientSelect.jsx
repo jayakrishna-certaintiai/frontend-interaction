@@ -1,11 +1,15 @@
-import React from 'react';
-import { InputLabel, Box } from '@mui/material';
-import CustomAutocomplete from '../../Common/CustomAutocomplete';
+import React from "react";
+import { InputLabel, Box, Typography } from "@mui/material";
+import CustomAutocomplete from "../../Common/CustomAutocomplete";
 
-const ClientSelect = ({ clients, company, setCompany, disabled }) => {
+const ClientSelect = ({ clients, company, setCompany, disabled, error }) => {
   return (
     <Box>
-      <InputLabel sx={{ color: "#404040", fontSize: "14px", fontWeight: 600, mb:"5px" }}>Client</InputLabel>
+      <InputLabel
+        sx={{ color: "#404040", fontSize: "14px", fontWeight: 600, mb: "5px" }}
+      >
+        Client
+      </InputLabel>
       <CustomAutocomplete
         label=""
         placeholder="Select Client"
@@ -20,6 +24,7 @@ const ClientSelect = ({ clients, company, setCompany, disabled }) => {
         }}
         disabled={disabled}
       />
+      {error && <Typography color="error">{error}</Typography>}
     </Box>
   );
 };

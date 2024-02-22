@@ -7,6 +7,7 @@ import { NotificationProvider } from "./context/NotificationContext";
 import { AuthProvider } from "./context/AuthProvider";
 import { ClientProvider } from "./context/ClientContext";
 import { ProjectProvider } from "./context/ProjectContext";
+import { DocumentProvider } from "./context/DocumentContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -15,9 +16,11 @@ root.render(
       <AuthProvider>
         <ClientProvider>
           <ProjectProvider>
-            <NotificationProvider>
-              <App />
-            </NotificationProvider>
+            <DocumentProvider>
+              <NotificationProvider>
+                <App />
+              </NotificationProvider>
+            </DocumentProvider>
           </ProjectProvider>
         </ClientProvider>
       </AuthProvider>
