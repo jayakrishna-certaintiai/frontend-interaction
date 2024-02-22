@@ -77,7 +77,7 @@ function ProjectsInfo() {
         relationId: projectId?.toString(),
       });
     
-  }, [fetchDocuments, projectId]);
+  }, [projectId]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -176,7 +176,6 @@ function ProjectsInfo() {
     return () => updateAlertCriteria(null, null);
   }, [projectId]);
 
-  console.log("docs:", documents)
   return (
     <>
       <Box
@@ -280,7 +279,7 @@ function ProjectsInfo() {
                 />
               )}
               {selectedTab === "R&D History" && <ComingSoonTab />}
-              {selectedTab === "Documents" && <Documents />}
+              {selectedTab === "Documents" && <Documents data={documents}/>}
               {selectedTab === "R&D Override" && <ComingSoonTab />}
 
               {/* {selectedTab === "R&D History" && <RnDHistory />}

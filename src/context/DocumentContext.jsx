@@ -10,7 +10,6 @@ export const DocumentProvider = ({ children }) => {
   const fetchDocuments = async (options = {}) => {
     const userId = localStorage.getItem("userid"); 
     const queryParams = new URLSearchParams();
-console.log("test:", options.relatedTo, options.relationId)
     if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
     if (options.documentId) queryParams.append("documentId", options.documentId);
     if (options.relatedTo) queryParams.append("relatedTo", options.relatedTo);
@@ -18,7 +17,6 @@ console.log("test:", options.relatedTo, options.relationId)
 
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/documents/${userId}/get-docs${queryString ? `?${queryString}` : ''}`;
-console.log("url", url)
     try {
       const response = await axios.get(url);
       setDocuments(response.data.data);
