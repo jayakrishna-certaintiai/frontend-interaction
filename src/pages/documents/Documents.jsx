@@ -44,7 +44,7 @@ const tableData = {
   ],
 };
 
-const documentType = ["SOW", "Project Plan", "User Stories"];
+const documentType = ["SOW", "Technical Documents"];
 
 function Documents() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -67,14 +67,7 @@ function Documents() {
 
   useEffect(() => {
     fetchDocuments();
-    // Or fetch with specific parameters, for example:
-    // fetchDocuments({
-    //   companyIds: ["102", "CM0002"],
-    //   documentId: "abc",
-    //   relatedTo: "clients",
-    //   relationId: "PR00000234"
-    // });
-  }, [fetchDocuments]);
+  }, []);
 
   const handleModalClose = () => {
     setModalOpen(false);
