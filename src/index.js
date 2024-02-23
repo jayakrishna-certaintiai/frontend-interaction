@@ -8,6 +8,7 @@ import { AuthProvider } from "./context/AuthProvider";
 import { ClientProvider } from "./context/ClientContext";
 import { ProjectProvider } from "./context/ProjectContext";
 import { DocumentProvider } from "./context/DocumentContext";
+import { PortfolioProvider } from "./context/PortfolioContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -15,13 +16,15 @@ root.render(
     <BrowserRouter>
       <AuthProvider>
         <ClientProvider>
-          <ProjectProvider>
-            <DocumentProvider>
-              <NotificationProvider>
-                <App />
-              </NotificationProvider>
-            </DocumentProvider>
-          </ProjectProvider>
+          <PortfolioProvider>
+            <ProjectProvider>
+              <DocumentProvider>
+                <NotificationProvider>
+                  <App />
+                </NotificationProvider>
+              </DocumentProvider>
+            </ProjectProvider>
+          </PortfolioProvider>
         </ClientProvider>
       </AuthProvider>
     </BrowserRouter>
