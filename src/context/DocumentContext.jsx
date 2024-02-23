@@ -6,6 +6,10 @@ export const DocumentContext = createContext();
 
 export const DocumentProvider = ({ children }) => {
   const [documents, setDocuments] = useState([]);
+  const [docFilterState, setDocFilterState] = useState({
+    companyName: "",
+    projectName: "",
+  })
 
   const fetchDocuments = async (options = {}) => {
     const userId = localStorage.getItem("userid"); 
@@ -26,7 +30,7 @@ export const DocumentProvider = ({ children }) => {
   };
 
   return (
-    <DocumentContext.Provider value={{ documents, fetchDocuments }}>
+    <DocumentContext.Provider value={{ documents, fetchDocuments, docFilterState, setDocFilterState }}>
       {children}
     </DocumentContext.Provider>
   );
