@@ -6,7 +6,6 @@ import {
   InputAdornment,
   InputBase,
   InputLabel,
-  Menu,
   MenuItem,
   Modal,
   Paper,
@@ -22,9 +21,9 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
-import { DataGrid } from "@mui/x-data-grid";
 
 const styles = {
   flexBoxItem: {
@@ -127,24 +126,20 @@ const columns = [
   { field: "projectName", headerName: "Project Name", width: 200 },
   { field: "projectId", headerName: "Project ID" },
 ];
-const AddPortfolioModal = ({ open, handleClose }) => {
+const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
   const { clientData } = useContext(ClientContext);
   const [search, setSearch] = useState("");
   const [filteredProject, setFilteredProject] = useState([]);
   const [portfolioName, setPortfolioName] = useState("");
   const [company, setCompany] = useState(null);
-  const [companyId, setCompanyId] = useState(null);
-  const [selectedProjects, setSelectedProjects] = useState([]);
   const [companyProjects, setCompanyProjects] = useState(null);
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
   useEffect(() => {
-    setCompanyId(
-      clientData?.find((client) => client?.companyName === company)?.companyId
-    );
-  }, [company]);
+    console.log("selected", selected);
+  }, [selected]);
 
   const fetchData = async () => {
     try {
@@ -178,10 +173,6 @@ const AddPortfolioModal = ({ open, handleClose }) => {
       setFilteredProject(filteredData);
     }
   }, [companyProjects, search]);
-
-  const handleSelectProject = (item) => {
-    setSelectedProjects([...selectedProjects, item]);
-  };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
@@ -219,8 +210,35 @@ const AddPortfolioModal = ({ open, handleClose }) => {
     setPage(0);
   };
   const isSelected = (id) => selected.indexOf(id) !== -1;
-  const onFormSubmit = (e) => {
-    e.preventDefault();
+
+  const handleFormSubmit = async () => {
+    const apiUrl = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+      "userid"
+    )}/${company}/create-portfolio`;
+    const data = {
+      projects: JSON.stringify(selected),
+      portfolioName: portfolioName,
+    };
+
+    toast.promise(
+      (async () => {
+        const response = await axios.post(apiUrl, data);
+        if (response.data.success) {
+          fetchParentData();
+          setPortfolioName("");
+          setCompany("");
+          handleClose();
+        }
+        return response;
+      })(),
+      {
+        loading: "Adding New Portfolio...",
+        success: (response) =>
+          response.data.message || "Portfolio added successfully",
+        error: (response) =>
+          response.data.error.message || "Failed to adding new portfolio.",
+      }
+    );
   };
 
   return (
@@ -231,9 +249,10 @@ const AddPortfolioModal = ({ open, handleClose }) => {
         </Typography>
         <Box sx={styles.flexBoxItem}>
           <Box>
-            <InputLabel sx={styles.label}>Portfolio Name*</InputLabel>
+            <InputLabel sx={styles.label}>Portfolio Name</InputLabel>
             <InputBase
               type="text"
+              required
               sx={{
                 ...styles.inputBase,
                 width: "300px",
@@ -246,6 +265,7 @@ const AddPortfolioModal = ({ open, handleClose }) => {
           <Box>
             <InputLabel sx={styles.label}>Client</InputLabel>
             <Select
+              required
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               sx={{
@@ -263,11 +283,11 @@ const AddPortfolioModal = ({ open, handleClose }) => {
           </Box>
         </Box>
         <Box sx={{ px: 2 }}>
-          <InputLabel sx={styles.label}>Projects</InputLabel>
+          <InputLabel sx={styles.label}>Search Projects</InputLabel>
           <InputBase
             type="text"
             value={search}
-            placeholder="Search..."
+            placeholder="Search projects..."
             onChange={(e) => setSearch(e.target.value)}
             startAdornment={
               <InputAdornment position="start">
@@ -374,7 +394,7 @@ const AddPortfolioModal = ({ open, handleClose }) => {
           <Button
             variant="contained"
             sx={styles.uploadButtonStyle}
-            onClick={onFormSubmit}
+            onClick={() => handleFormSubmit()}
           >
             Add Portfolio
           </Button>
