@@ -234,7 +234,7 @@ const DocumentsModal = ({
             Upload Document
           </Typography>
           <CancelIcon
-            sx={{ color: "#9F9F9F", cursor: "pointer" }}
+            sx={{ color: "#9F9F9F", cursor: "pointer", '&: hover' : {color:"#FD5707"} }}
             onClick={handleClose}
           />
         </Box>

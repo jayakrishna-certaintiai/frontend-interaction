@@ -88,14 +88,6 @@ function ReconciliationDetails() {
         setReconciliationData(response.data.data);
 
         if (reconcileId) {
-          const response2 = await axios.get(
-            `${BaseURL}/api/v1/interactions/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
-          );
-          console.log(response2.data.data);
-          setInteractionsData(response2.data.data);
-
           const response1 = await axios.get(
             `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
               "userid"
@@ -103,6 +95,14 @@ function ReconciliationDetails() {
           );
           setOverviewData(response1.data.data.data);
           setTableData(response1.data.data.uncertainTasks);
+
+          const response2 = await axios.get(
+            `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
+          );
+          console.log(response2.data.data);
+          setInteractionsData(response2.data.data);
         }
       } catch (error) {
         console.error(error);
@@ -162,7 +162,7 @@ function ReconciliationDetails() {
     return () => updateAlertCriteria(null, null);
   }, [reconcileId]);
 
-  console.log(overviewData)
+  console.log(overviewData);
   return (
     <>
       <Box

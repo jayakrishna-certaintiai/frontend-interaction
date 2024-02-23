@@ -5,8 +5,10 @@ import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
 import SliderInput from "../FilterComponents/SliderInput";
 import ActionButton from "../FilterComponents/ActionButton";
-import TitleSelector from "../FilterComponents/TitleSelector";
-import MonthSelector from "../FilterComponents/MonthSelector";
+import DocumentFilters from "../Documents/DocumentFilters";
+import CancelIcon from "@mui/icons-material/Cancel";
+// import TitleSelector from "../FilterComponents/TitleSelector";
+// import MonthSelector from "../FilterComponents/MonthSelector";
 
 const styles = {
   drawerPaper: {
@@ -74,8 +76,6 @@ const styles = {
     marginRight: "8px",
   },
   title: {
-    p: 2,
-    borderBottom: "1px solid #E4E4E4",
     fontSize: "13px",
     fontWeight: "500",
     textTransform: "capitalize",
@@ -113,7 +113,26 @@ function FilterPanel({ handleClose, open, page }) {
       onClose={handleClose}
       sx={styles.drawerPaper}
     >
-      <Typography sx={styles.title}>{page} Filters</Typography>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderBottom: "1px solid #E4E4E4",
+          px: 2,
+          py:1
+        }}
+      >
+        <Typography sx={styles.title}>{page} Filters</Typography>
+        <CancelIcon
+          sx={{
+            color: "#9F9F9F",
+            cursor: "pointer",
+            "&: hover": { color: "#FD5707" },
+          }}
+          onClick={handleClose}
+        />
+      </Box>
       <Box
         sx={{
           display: "flex",
@@ -130,10 +149,10 @@ function FilterPanel({ handleClose, open, page }) {
             p: 2,
           }}
         >
-          <CompanySelector
+          {/* <CompanySelector
             company={filters.company?.props?.value}
             handleCompanyChange={handleFilterChange("company")}
-          />
+          /> */}
           {page === "project" && (
             <PortfolioSelector
               portfolio={filters.portfolio?.props?.value}
@@ -178,7 +197,7 @@ function FilterPanel({ handleClose, open, page }) {
               />
             </>
           )}
-
+          {page === "document" && <DocumentFilters />}
           {/* {page === "timesheet" && (
             <>
               <SliderInput

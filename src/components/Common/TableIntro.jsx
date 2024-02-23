@@ -191,7 +191,7 @@ function TableIntro({
             }}
             onClick={handleFilterClick}
           />
-          <GoDownload style={styleConstants.filterDownloadStyle} />
+          {/* <GoDownload style={styleConstants.filterDownloadStyle} /> */}
         </Box>
         {filterPanelOpen && (
           <FilterPanel

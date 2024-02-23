@@ -1,53 +1,23 @@
 import React from "react";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-const styles = {
-  label: {
-    // ml: 1,
-    fontWeight: 500,
-    color: "#404040",
-    fontSize: "13px",
-  },
-  formControl: {
-    my: 1,
-    minWidth: 120,
-    borderRadius: "20px",
-  },
-  select: {
-    borderRadius: "20px",
-    height: "30px",
-    width: "100%",
-    // marginLeft: "7px",
-  },
-};
-
-function CompanySelector({ company, handleCompanyChange }) {
-  console.log(company);
+function CompanySelector({ clients, company, setCompany, disabled, error }) {
   return (
     <>
-      <InputLabel sx={{ ...styles.label }}>Client</InputLabel>
-      <FormControl variant="outlined" sx={styles.formControl}>
-        <Select
-          id="company-select-outlined"
-          value={company}
-          onChange={handleCompanyChange}
-          displayEmpty
-          renderValue={
-            company !== undefined
-              ? undefined
-              : () => (
-                  <span style={{ color: "#9F9F9F", fontSize: "13px" }}>
-                    Select Company
-                  </span>
-                )
-          }
-          sx={styles.select}
-        >
-          <MenuItem value={"Company1"}>Company 1</MenuItem>
-          <MenuItem value={"Company2"}>Company 2</MenuItem>
-          <MenuItem value={"Company3"}>Company 3</MenuItem>
-        </Select>
-      </FormControl>
+      <FilterCustomAutocomplete
+        label=""
+        placeholder="Select Client"
+        options={clients?.map((client) => client?.companyName) ?? []}
+        value={company}
+        onChange={(event, newValue) => {
+          setCompany(newValue ?? "");
+        }}
+        inputValue={company}
+        onInputChange={(event, newInputValue) => {
+          setCompany(newInputValue ?? "");
+        }}
+        heading= {"Clients"}
+      />
     </>
   );
 }

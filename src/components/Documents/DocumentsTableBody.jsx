@@ -44,7 +44,7 @@ function DocumentsTableBody({ data }) {
               <span>{row?.relatedTo || ""}</span>
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.createdTime ? formattedDate(row?.createdTime) : ""}
+              {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
             <TableCell sx={cellStyle}>
