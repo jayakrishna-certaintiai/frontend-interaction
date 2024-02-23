@@ -1,12 +1,11 @@
-import CancelIcon from "@mui/icons-material/Cancel";
-import { Box, Drawer, Typography } from "@mui/material";
 import React, { useState } from "react";
-import DocumentFilters from "../Documents/DocumentFilters";
-import AccYearSelector from "../FilterComponents/AccYearSelector";
-import ActionButton from "../FilterComponents/ActionButton";
+import { Drawer, Typography, Box } from "@mui/material";
+import CompanySelector from "../FilterComponents/CompanySelector";
 import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 import SliderInput from "../FilterComponents/SliderInput";
-import PortfolioFilters from "../Portfolios/PortfolioFilters";
+import ActionButton from "../FilterComponents/ActionButton";
+import DocumentFilters from "../Documents/DocumentFilters";
+import CancelIcon from "@mui/icons-material/Cancel";
 // import TitleSelector from "../FilterComponents/TitleSelector";
 // import MonthSelector from "../FilterComponents/MonthSelector";
 
@@ -97,15 +96,55 @@ const initialState = {
   reconciledHours: [50, 150],
 };
 
-function FilterPanel({ handleClose, open, page }) {
+function FilterPanel({
+  handleClose,
+  open,
+  page,
+  documentClientData,
+  documentType,
+  onApplyFilters,
+}) {
   const [filters, setFilters] = useState(initialState);
-
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
     // console.log(`Changing ${field} to:`, value);
     setFilters((prev) => ({ ...prev, [field]: value }));
   };
   // console.log(filters.month.props)
+  const { docFilterState, setDocFilterState, triggerClearFilters } =
+    useContext(DocumentContext);
+  let options;
+  useEffect(() => {
+    const shouldFetchWithFilters =
+      docFilterState.companyId.length > 0 ||
+      docFilterState.projectId ||
+      docFilterState.document;
+
+    if (shouldFetchWithFilters) {
+      options = {
+        ...(docFilterState.companyId.length > 0 && {
+          companyIds: docFilterState.companyId,
+        }),
+        ...(docFilterState.projectId && {
+          relationId: docFilterState.projectId,
+        }),
+        ...(docFilterState.document && {
+          documentType: docFilterState.document,
+        }),
+      };
+    }
+  }, [docFilterState]);
+
+  const clearFilters = () => {
+    setDocFilterState({
+      companyId: [],
+      projectId: "",
+      document: "",
+    });
+    onApplyFilters({});
+    triggerClearFilters();
+  };
+
   return (
     <Drawer
       anchor="right"
@@ -120,10 +159,12 @@ function FilterPanel({ handleClose, open, page }) {
           alignItems: "center",
           borderBottom: "1px solid #E4E4E4",
           px: 2,
-          py:1
+          py: 1,
         }}
       >
-        <Typography sx={styles.title}>{page} Filters</Typography>
+        <Typography sx={styles.title}>
+          {page === "company" ? "Client" : page} Filters
+        </Typography>
         <CancelIcon
           sx={{
             color: "#9F9F9F",
@@ -198,7 +239,6 @@ function FilterPanel({ handleClose, open, page }) {
             </>
           )}
           {page === "document" && <DocumentFilters />}
-          {page === "portfolio" && <PortfolioFilters />}
           {/* {page === "timesheet" && (
             <>
               <SliderInput
@@ -238,7 +278,11 @@ function FilterPanel({ handleClose, open, page }) {
 
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
-            <ActionButton label="Clear" color="#FD5707" />
+            <ActionButton
+              label="Clear"
+              color="#FD5707"
+              onClick={clearFilters}
+            />
           </Box>
           <Box
             sx={{
@@ -248,8 +292,16 @@ function FilterPanel({ handleClose, open, page }) {
               gap: "10px",
             }}
           >
-            <ActionButton label="Cancel" color="#9F9F9F" />
-            <ActionButton label="Apply" color="#00A398" />
+            <ActionButton
+              label="Cancel"
+              color="#9F9F9F"
+              onClick={handleClose}
+            />
+            <ActionButton
+              label="Apply"
+              color="#00A398"
+              onClick={() => onApplyFilters(options)}
+            />
           </Box>
         </Box>
       </Box>

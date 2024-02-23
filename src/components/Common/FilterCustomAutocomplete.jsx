@@ -1,14 +1,17 @@
 import React from "react";
-import { Autocomplete, InputLabel, TextField } from "@mui/material";
+import { Autocomplete, InputLabel, TextField, Typography } from "@mui/material";
 
 const styles = {
-    label: {
-      fontWeight: 500,
-      color: "#404040",
-      fontSize: "13px",
-      mb:"3px"
-    },
-  };
+  label: {
+    fontWeight: 500,
+    color: "#404040",
+    fontSize: "13px",
+    mb: "3px",
+  },
+  option: {
+    fontSize: "13px", 
+  },
+};
 
 const FilterCustomAutocomplete = ({
   label = "",
@@ -20,7 +23,7 @@ const FilterCustomAutocomplete = ({
   onInputChange,
   disabled = false,
   freeSolo = false,
-  heading
+  heading,
 }) => {
   return (
     <>
@@ -46,7 +49,8 @@ const FilterCustomAutocomplete = ({
                 borderRadius: "20px",
                 "& input": {
                   padding: "0 0px",
-                  mt: -1.7,
+                  mt: -1.4,
+                  fontSize: "13px",
                   "&::placeholder": {
                     color: "#9F9F9F",
                     fontSize: "13px",
@@ -58,6 +62,11 @@ const FilterCustomAutocomplete = ({
           />
         )}
         getOptionLabel={(option) => option ?? ""}
+        renderOption={(props, option) => (
+          <li {...props}>
+            <Typography sx={styles.option}>{option}</Typography>
+          </li>
+        )}
       />
     </>
   );
