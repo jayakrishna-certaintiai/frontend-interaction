@@ -88,6 +88,9 @@ function TableIntro({
   onSearch,
   latestUpdateTime,
   items,
+  documentClientData,
+  documentType,
+  onApplyFilters
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -198,6 +201,9 @@ function TableIntro({
             handleClose={handleFilterClose}
             open={filterPanelOpen}
             page={page}
+            documentClientData={documentClientData}
+            documentType={documentType}
+            onApplyFilters={onApplyFilters}
           />
         )}
       </Box>
