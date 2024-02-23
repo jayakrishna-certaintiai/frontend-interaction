@@ -11,6 +11,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 const tableData = {
   columns: [
     "Name",
@@ -110,7 +111,10 @@ function Portfolios() {
           task?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.client?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projects?.toString()?.includes(search)
+          task?.projects?.toString()?.includes(search) ||
+          formattedDate(task?.createdTime)
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase())
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
@@ -184,7 +188,6 @@ function Portfolios() {
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
           type={"upload"}
-          clients={clientData}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
