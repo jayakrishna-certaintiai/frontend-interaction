@@ -1,26 +1,39 @@
-import React, { createContext, useState } from 'react';
-import axios from 'axios';
-import { BaseURL } from '../constants/Baseurl';
+import React, { createContext, useState } from "react";
+import axios from "axios";
+import { BaseURL } from "../constants/Baseurl";
 
 export const DocumentContext = createContext();
 
 export const DocumentProvider = ({ children }) => {
   const [documents, setDocuments] = useState([]);
   const [docFilterState, setDocFilterState] = useState({
-    companyName: "",
-    projectName: "",
-  })
+    companyId: [],
+    projectId: "",
+    document: "",
+  });
+  const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
+
+  const triggerClearFilters = () => {
+    setClearFilterTrigger((prev) => !prev);
+  };
 
   const fetchDocuments = async (options = {}) => {
-    const userId = localStorage.getItem("userid"); 
+    const userId = localStorage.getItem("userid");
     const queryParams = new URLSearchParams();
-    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.documentId) queryParams.append("documentId", options.documentId);
+    if (options.companyIds)
+      queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    if (options.documentId)
+      queryParams.append("documentId", options.documentId);
     if (options.relatedTo) queryParams.append("relatedTo", options.relatedTo);
-    if (options.relationId) queryParams.append("relationId", options.relationId);
+    if (options.relationId)
+      queryParams.append("relationId", options.relationId);
+    if (options.documentType)
+      queryParams.append("documentType", options.documentType);
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/documents/${userId}/get-docs${queryString ? `?${queryString}` : ''}`;
+    const url = `${BaseURL}/api/v1/documents/${userId}/get-docs${
+      queryString ? `?${queryString}` : ""
+    }`;
     try {
       const response = await axios.get(url);
       setDocuments(response.data.data);
@@ -30,7 +43,16 @@ export const DocumentProvider = ({ children }) => {
   };
 
   return (
-    <DocumentContext.Provider value={{ documents, fetchDocuments, docFilterState, setDocFilterState }}>
+    <DocumentContext.Provider
+      value={{
+        documents,
+        fetchDocuments,
+        docFilterState,
+        setDocFilterState,
+        triggerClearFilters,
+        clearFilterTrigger
+      }}
+    >
       {children}
     </DocumentContext.Provider>
   );

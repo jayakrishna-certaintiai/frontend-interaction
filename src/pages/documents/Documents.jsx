@@ -54,7 +54,8 @@ function Documents() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { documents, fetchDocuments } = useContext(DocumentContext);
+  const { documents, fetchDocuments, docFilterState } =
+    useContext(DocumentContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -68,6 +69,11 @@ function Documents() {
   useEffect(() => {
     fetchDocuments();
   }, []);
+
+  const applyFiltersAndFetch = (filters) => {
+    // Assuming filters is an object containing the filter state
+    fetchDocuments(filters);
+  };
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -116,7 +122,6 @@ function Documents() {
   }, [documents]);
 
   const handleFormSubmit = async (formData) => {
-    console.log("formdata", formData);
     const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem(
       "userid"
     )}/upload-doc`;
@@ -126,13 +131,11 @@ function Documents() {
       formDataToSubmit.append("documents", file);
     });
 
-    // Append other data
     formDataToSubmit.append("companyId", formData.companyId);
     formDataToSubmit.append("relatedTo", formData.relatedTo);
     formDataToSubmit.append("relationId", formData.relationId);
     formDataToSubmit.append("docType", formData.doc);
 
-    console.log("data:", formDataToSubmit);
     toast.promise(
       axios
         .post(apiUrl, formDataToSubmit, {
@@ -156,6 +159,7 @@ function Documents() {
       }
     );
   };
+
   return (
     <>
       <Paper
@@ -181,6 +185,9 @@ function Documents() {
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime?.difference}
           items={["All Documents", "Recently Viewed"]}
+          documentClientData={clientData}
+          documentType={documentType}
+          onApplyFilters={applyFiltersAndFetch}
         />
         <DocumentsModal
           open={modalOpen}

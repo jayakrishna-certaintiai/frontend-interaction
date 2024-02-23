@@ -1,19 +1,79 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import ProjectSelector from "../FilterComponents/ProjectSelector";
 import DocumentTypeSelector from "../FilterComponents/DocumentTypeSelector";
-import UploadOnSelector from "../FilterComponents/UploadOnSelector";
-import UploadBySelector from "../FilterComponents/UploadedBySelector";
+// import UploadOnSelector from "../FilterComponents/UploadOnSelector";
+// import UploadBySelector from "../FilterComponents/UploadedBySelector";
 import { Box } from "@mui/material";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
+import { DocumentContext } from "../../context/DocumentContext";
 
-function DocumentFilters() {
+function DocumentFilters({ documentClientData, documentType }) {
+  const { docFilterState, setDocFilterState, clearFilterTrigger } =
+    useContext(DocumentContext);
+  const [company, setCompany] = useState("");
+  const [project, setProject] = useState("");
+  const [doc, setDoc] = useState("");
+  const [companyProjects, setCompanyProjects] = useState(null);
+
+  useEffect(() => {
+    setDocFilterState({
+      ...docFilterState,
+      companyId: [
+        documentClientData?.find((client) => client?.companyName === company)
+          ?.companyId,
+      ],
+      projectId: companyProjects?.find((proj) => proj?.projectName === project)
+        ?.projectId,
+      document: doc,
+    });
+  }, [company, project, doc]);
+
+  const fetchData = async () => {
+    try {
+      if (docFilterState?.companyId) {
+        const response3 = await axios.get(
+          `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${
+            docFilterState?.companyId
+          }/get-projects-by-company`
+        );
+        setCompanyProjects(response3.data.data);
+      } else {
+        console.error("companyId not available in data object");
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [docFilterState?.companyId]);
+
+  useEffect(() => {
+    if (clearFilterTrigger) {
+      setCompany("");
+      setProject("");
+      setDoc("");
+    }
+  }, [clearFilterTrigger]);
+
   return (
     <Box>
-      <CompanySelector />
-      <ProjectSelector />
-      <DocumentTypeSelector />
-      <UploadOnSelector />
-      <UploadBySelector />
+      <CompanySelector
+        clients={documentClientData}
+        company={company}
+        setCompany={setCompany}
+      />
+      <ProjectSelector
+        companyProjects={companyProjects}
+        project={project}
+        setProject={setProject}
+      />
+      <DocumentTypeSelector docType={documentType} doc={doc} setDoc={setDoc} />
+      {/* <UploadOnSelector />
+      <UploadBySelector /> */}
     </Box>
   );
 }
