@@ -1,16 +1,16 @@
-import React, { useContext, useEffect, useState } from "react";
-import { Drawer, Typography, Box } from "@mui/material";
-import CompanySelector from "../FilterComponents/CompanySelector";
-import PortfolioSelector from "../FilterComponents/PortfolioSelector";
-import AccYearSelector from "../FilterComponents/AccYearSelector";
-import SliderInput from "../FilterComponents/SliderInput";
-import ActionButton from "../FilterComponents/ActionButton";
-import DocumentFilters from "../Documents/DocumentFilters";
 import CancelIcon from "@mui/icons-material/Cancel";
-import CompanyFilters from "../Companies/CompanyFilters";
+import { Box, Drawer, Typography } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
 import { DocumentContext } from "../../context/DocumentContext";
+import CompanyFilters from "../Companies/CompanyFilters";
+import DocumentFilters from "../Documents/DocumentFilters";
+import AccYearSelector from "../FilterComponents/AccYearSelector";
+import ActionButton from "../FilterComponents/ActionButton";
+import PortfolioSelector from "../FilterComponents/PortfolioSelector";
+import SliderInput from "../FilterComponents/SliderInput";
 // import TitleSelector from "../FilterComponents/TitleSelector";
 // import MonthSelector from "../FilterComponents/MonthSelector";
+import PortfolioFilters from "../Portfolios/PortfolioFilters";
 
 const styles = {
   drawerPaper: {
@@ -249,6 +249,7 @@ function FilterPanel({
               />
             </>
           )}
+          {page === "portfolio" && <PortfolioFilters />}
           {page === "document" && (
             <DocumentFilters
               documentClientData={documentClientData}

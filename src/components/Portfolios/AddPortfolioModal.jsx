@@ -2,6 +2,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import {
   Box,
   Button,
+  Checkbox,
   InputAdornment,
   InputBase,
   InputLabel,
@@ -14,10 +15,15 @@ import {
   TableCell,
   TableContainer,
   TableHead,
+  TablePagination,
   TableRow,
   Typography,
 } from "@mui/material";
-import React, { useState } from "react";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { BaseURL } from "../../constants/Baseurl";
+import { ClientContext } from "../../context/ClientContext";
 
 const styles = {
   flexBoxItem: {
@@ -116,39 +122,123 @@ const styles = {
     backgroundColor: "rgba(64, 64, 64, 0.1)",
   },
 };
-const tableData = {
-  columns: ["Project Name", "Project ID"],
-};
-const AddPortfolioModal = ({
-  open,
-  handleClose,
-  handleSubmit,
-  type,
-  data,
-  clients,
-}) => {
-  const [file, setFile] = useState(null);
-  const [fileName, setFileName] = useState("");
-  const [monthYear, setMonthYear] = useState("");
-  const [company, setCompany] = useState("");
-  const [month, setMonth] = useState("");
-  const [year, setYear] = useState("");
-  //   const [project, setProject] = useState("");
+const columns = [
+  { field: "projectName", headerName: "Project Name", width: 200 },
+  { field: "projectId", headerName: "Project ID" },
+];
+const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
+  const { clientData } = useContext(ClientContext);
+  const [search, setSearch] = useState("");
+  const [filteredProject, setFilteredProject] = useState([]);
+  const [portfolioName, setPortfolioName] = useState("");
+  const [company, setCompany] = useState(null);
+  const [companyProjects, setCompanyProjects] = useState(null);
+  const [selected, setSelected] = React.useState([]);
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
-  const onFormSubmit = (e) => {
-    e.preventDefault();
-    if (type === "upload" && file && year && month && company) {
-      handleSubmit({ file, company, month, year });
-    } else if (type === "reupload" && file) {
-      handleSubmit({
-        file,
-        company: data?.companyId,
-        month: data?.month,
-        year: data?.year,
-      });
-    } else {
-      console.log("error");
+  useEffect(() => {
+    console.log("selected", selected);
+  }, [selected]);
+
+  const fetchData = async () => {
+    try {
+      if (company) {
+        const response3 = await axios.get(
+          `${BaseURL}/api/v1/company/${localStorage.getItem(
+            "userid"
+          )}/${company}/get-projects-by-company`
+        );
+        setCompanyProjects(response3.data.data);
+      } else {
+        console.error("companyId not available in data object");
+      }
+    } catch (error) {
+      console.error(error);
     }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [company]);
+
+  useEffect(() => {
+    if (companyProjects) {
+      const filteredData = companyProjects?.filter(
+        (task) =>
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectId?.toString()?.includes(search)
+        // Add more conditions as needed
+      );
+      setFilteredProject(filteredData);
+    }
+  }, [companyProjects, search]);
+
+  const handleSelectAllClick = (event) => {
+    if (event.target.checked) {
+      const newSelected = filteredProject.map((n) => n.projectId);
+      setSelected(newSelected);
+      return;
+    }
+    setSelected([]);
+  };
+
+  const handleClick = (event, id) => {
+    const selectedIndex = selected.indexOf(id);
+    let newSelected = [];
+
+    if (selectedIndex === -1) {
+      newSelected = newSelected.concat(selected, id);
+    } else if (selectedIndex === 0) {
+      newSelected = newSelected.concat(selected.slice(1));
+    } else if (selectedIndex === selected.length - 1) {
+      newSelected = newSelected.concat(selected.slice(0, -1));
+    } else if (selectedIndex > 0) {
+      newSelected = newSelected.concat(
+        selected.slice(0, selectedIndex),
+        selected.slice(selectedIndex + 1)
+      );
+    }
+    setSelected(newSelected);
+  };
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+  const isSelected = (id) => selected.indexOf(id) !== -1;
+
+  const handleFormSubmit = async () => {
+    const apiUrl = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+      "userid"
+    )}/${company}/create-portfolio`;
+    const data = {
+      projects: JSON.stringify(selected),
+      portfolioName: portfolioName,
+    };
+
+    toast.promise(
+      (async () => {
+        const response = await axios.post(apiUrl, data);
+        if (response.data.success) {
+          fetchParentData();
+          setPortfolioName("");
+          setCompany("");
+          handleClose();
+        }
+        return response;
+      })(),
+      {
+        loading: "Adding New Portfolio...",
+        success: (response) =>
+          response.data.message || "Portfolio added successfully",
+        error: (response) =>
+          response.data.error.message || "Failed to adding new portfolio.",
+      }
+    );
   };
 
   return (
@@ -162,18 +252,20 @@ const AddPortfolioModal = ({
             <InputLabel sx={styles.label}>Portfolio Name</InputLabel>
             <InputBase
               type="text"
+              required
               sx={{
                 ...styles.inputBase,
                 width: "300px",
               }}
-              name="monthYear"
-              value={monthYear}
-              onChange={(e) => setMonthYear(e.target.value)}
+              name="portfolioName"
+              value={portfolioName}
+              onChange={(e) => setPortfolioName(e.target.value)}
             />
           </Box>
           <Box>
             <InputLabel sx={styles.label}>Client</InputLabel>
             <Select
+              required
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               sx={{
@@ -182,7 +274,7 @@ const AddPortfolioModal = ({
                 border: "none",
               }}
             >
-              {clients?.map((client) => (
+              {clientData?.map((client) => (
                 <MenuItem value={client?.companyId} key={client?.companyId}>
                   {client?.companyName}
                 </MenuItem>
@@ -191,11 +283,12 @@ const AddPortfolioModal = ({
           </Box>
         </Box>
         <Box sx={{ px: 2 }}>
-          <InputLabel sx={styles.label}>Projects</InputLabel>
+          <InputLabel sx={styles.label}>Search Projects</InputLabel>
           <InputBase
             type="text"
-            placeholder="Search..."
-            // onChange={handleSearchInputChange}
+            value={search}
+            placeholder="Search projects..."
+            onChange={(e) => setSearch(e.target.value)}
             startAdornment={
               <InputAdornment position="start">
                 <SearchIcon sx={styles.searchIconStyle} />
@@ -208,10 +301,19 @@ const AddPortfolioModal = ({
           />
         </Box>
         <Box sx={{ px: 2 }}>
-          <TableContainer>
-            <Table sx={{ minWidth: 400 }} aria-label="simple table">
+          <TableContainer sx={{ maxHeight: 400 }}>
+            <Table stickyHeader aria-label="simple table">
               <TableHead>
                 <TableRow sx={styles?.headerRowStyle}>
+                  <TableCell padding="checkbox">
+                    <Checkbox
+                      color="primary"
+                      onChange={handleSelectAllClick}
+                      inputProps={{
+                        "aria-label": "select all desserts",
+                      }}
+                    />
+                  </TableCell>
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
@@ -228,29 +330,58 @@ const AddPortfolioModal = ({
                   >
                     Project ID
                   </TableCell>
-                  <TableCell sx={styles?.cellStyle}></TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {[].map((row, rowIndex) => (
-                  <TableRow key={rowIndex}>
-                    <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                      {row?.projectName || ""}
-                    </TableCell>
-                    <TableCell sx={styles?.cellStyle}>
-                      {row?.projectIdentifier || ""}
-                    </TableCell>
-                    <TableCell
-                      sx={{
-                        ...styles?.cellStyle,
-                        textAlign: "center",
-                      }}
-                    ></TableCell>
-                  </TableRow>
-                ))}
+                {filteredProject
+                  ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                  ?.map((row, index) => {
+                    const isItemSelected = isSelected(row.projectId);
+                    const labelId = `enhanced-table-checkbox-${index}`;
+                    return (
+                      <TableRow
+                        hover
+                        onClick={(event) => handleClick(event, row.projectId)}
+                        role="checkbox"
+                        aria-checked={isItemSelected}
+                        tabIndex={-1}
+                        key={row.id}
+                        selected={isItemSelected}
+                        sx={{ cursor: "pointer" }}
+                      >
+                        <TableCell padding="checkbox">
+                          <Checkbox
+                            color="primary"
+                            checked={isItemSelected}
+                            inputProps={{
+                              "aria-labelledby": labelId,
+                            }}
+                          />
+                        </TableCell>
+                        <TableCell
+                          id={labelId}
+                          sx={{ ...styles?.cellStyle, textAlign: "left" }}
+                        >
+                          {row?.projectName || ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellStyle}>
+                          {row?.projectId || ""}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
               </TableBody>
             </Table>
           </TableContainer>
+          <TablePagination
+            rowsPerPageOptions={[5, 10, 25]}
+            component="div"
+            count={filteredProject.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
         </Box>
         <Box sx={styles.buttonBox}>
           <Button
@@ -263,7 +394,7 @@ const AddPortfolioModal = ({
           <Button
             variant="contained"
             sx={styles.uploadButtonStyle}
-            onClick={onFormSubmit}
+            onClick={() => handleFormSubmit()}
           >
             Add Portfolio
           </Button>

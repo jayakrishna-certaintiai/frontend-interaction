@@ -11,6 +11,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 const tableData = {
   columns: [
     "Name",
@@ -44,7 +45,6 @@ function Portfolios() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const { clientIds } = useContext(AuthContext);
-  const { clientData } = useContext(ClientContext);
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
   const handleUploadClick = () => {
@@ -75,21 +75,21 @@ function Portfolios() {
     currentData.push(placeholderRow);
   }
 
+  useEffect(() => {
+    console.log(clientIds);
+  }, [clientIds]);
+
   const fetchData = async () => {
     try {
-      const promises = clientIds?.map((clientId) =>
-        axios.get(
-          `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-            "userid"
-          )}/${clientId}/get-portfolios`
-        )
+      const response = await axios.get(
+        `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+          "userid"
+        )}/get-portfolios?companyIds=${JSON.stringify(
+          clientIds
+        )}&minProjects=1&maxProjects=10000`
       );
 
-      const responses = await Promise.all(promises);
-
-      const combinedData = responses?.flatMap((response) => response.data.data);
-
-      setData(combinedData);
+      setData(response.data.data);
     } catch (error) {
       console.error(error);
     }
@@ -109,8 +109,14 @@ function Portfolios() {
         (task) =>
           task?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.RnDExpenseCumulative?.toLowerCase()?.includes(
+            search?.toLowerCase()
+          ) ||
           task?.client?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projects?.toString()?.includes(search)
+          task?.projects?.toString()?.includes(search) ||
+          formattedDate(task?.createdTime)
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase())
         // Add more conditions as needed
       );
       setFilteredRows(filteredData);
@@ -122,35 +128,6 @@ function Portfolios() {
     const timeDifference = getTimeDifference(data, "createdOn");
     setLatestUpdateTime(timeDifference);
   }, [data]);
-
-  const handleFormSubmit = async (formData) => {
-    const apiUrl = `${BaseURL}/api/v1/portfolios/abhinash/CM0001/create-portfolio`;
-    const data = {
-      portfolioId: "90095",
-      projects: "['PROJ-00091','PROJ-00519','PROJ-00141']",
-      portfolioName: "Alpha-three",
-    };
-
-    toast.promise(
-      (async () => {
-        const response = await axios.post(apiUrl, data, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        });
-        fetchData();
-        handleModalClose();
-        return response;
-      })(),
-      {
-        loading: "Adding New Portfolio...",
-        success: (response) =>
-          response.data.message || "Portfolio added successfully",
-        error: (response) =>
-          response.data.error.message || "Failed to adding new portfolio.",
-      }
-    );
-  };
 
   return (
     <>
@@ -182,9 +159,7 @@ function Portfolios() {
         <AddPortfolioModal
           open={modalOpen}
           handleClose={handleModalClose}
-          handleSubmit={handleFormSubmit}
-          type={"upload"}
-          clients={clientData}
+          fetchParentData={fetchData}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
