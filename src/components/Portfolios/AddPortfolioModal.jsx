@@ -22,7 +22,7 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import CancelIcon from "@mui/icons-material/Cancel";
@@ -484,6 +484,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
             Add Portfolio
           </Button>
         </Box>
+        <Toaster />
       </Paper>
     </Modal>
   );

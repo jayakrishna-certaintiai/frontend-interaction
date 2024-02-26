@@ -10,6 +10,7 @@ import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 import SliderInput from "../FilterComponents/SliderInput";
 // import TitleSelector from "../FilterComponents/TitleSelector";
 // import MonthSelector from "../FilterComponents/MonthSelector";
+import { PortfolioContext } from "../../context/PortfolioContext";
 import PortfolioFilters from "../Portfolios/PortfolioFilters";
 
 const styles = {
@@ -113,13 +114,19 @@ function FilterPanel({
     // console.log(`Changing ${field} to:`, value);
     setFilters((prev) => ({ ...prev, [field]: value }));
   };
-  // console.log(filters.month.props)
+  console.log("documentClientData", documentClientData);
   const {
     docFilterState,
     setDocFilterState,
     triggerClearFilters,
+    setIsFilterApplied,
   } = useContext(DocumentContext);
-  let options;
+  const {
+    setPortfolioFilters,
+    triggerPortfolioClearFilters,
+    setIsPortfolioFilterApplied,
+  } = useContext(PortfolioContext);
+  let documentOptions;
   useEffect(() => {
     const shouldFetchWithFilters =
       docFilterState.companyId.length > 0 ||
@@ -127,7 +134,7 @@ function FilterPanel({
       docFilterState.document;
 
     if (shouldFetchWithFilters) {
-      options = {
+      documentOptions = {
         ...(docFilterState.companyId.length > 0 && {
           companyIds: docFilterState.companyId,
         }),
@@ -141,20 +148,60 @@ function FilterPanel({
     }
   }, [docFilterState]);
 
-  const clearFilters = () => {
-    setDocFilterState({
-      companyId: [],
-      projectId: "",
-      document: "",
-    });
-    if (page !== "portfolio") {
-      onApplyFilters({});
+  const { portfolioFilters } = useContext(PortfolioContext);
+
+  let portfolioOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersPortfolio =
+      portfolioFilters.companyId.length > 0;
+
+    if (shouldFetchWithFiltersPortfolio) {
+      portfolioOptions = {
+        ...(portfolioFilters.companyId.length > 0 && {
+          companyIds: portfolioFilters.companyId,
+        }),
+        ...(portfolioFilters.projectId && {
+          minProjects: portfolioFilters.NoOfProjects[0],
+        }),
+        ...(portfolioFilters.document && {
+          maxProjects: portfolioFilters.NoOfProjects[1],
+        }),
+      };
     }
-    triggerClearFilters();
+  }, [portfolioFilters]);
+
+  const clearFilters = () => {
+    if (page === "document") {
+      setDocFilterState({
+        companyId: [],
+        projectId: "",
+        document: "",
+        company: "",
+        project: "",
+      });
+      onApplyFilters({});
+      triggerClearFilters();
+      setIsFilterApplied(false);
+    }
+    if (page === "portfolio") {
+      setPortfolioFilters({
+        companyId: [],
+        NoOfProjects: [1, 10],
+        company: "",
+      });
+      onApplyFilters({});
+      triggerPortfolioClearFilters();
+      setIsPortfolioFilterApplied(false);
+    }
   };
 
   const applyFilters = () => {
-    onApplyFilters(options);
+    if (page === "document") {
+      onApplyFilters(documentOptions);
+    }
+    if (page === "portfolio") {
+      onApplyFilters(portfolioOptions);
+    }
   };
   return (
     <Drawer
@@ -249,7 +296,9 @@ function FilterPanel({
               />
             </>
           )}
-          {page === "portfolio" && <PortfolioFilters />}
+          {page === "portfolio" && (
+            <PortfolioFilters clientData={documentClientData} />
+          )}
           {page === "document" && (
             <DocumentFilters
               documentClientData={documentClientData}
@@ -315,19 +364,12 @@ function FilterPanel({
               color="#9F9F9F"
               onClick={handleClose}
             />
-            {page === "portfolio" ? (
-              <ActionButton
-                label="Apply"
-                color="#00A398"
-                onClick={() => console.log("first")}
-              />
-            ) : (
-              <ActionButton
-                label="Apply"
-                color="#00A398"
-                onClick={() => onApplyFilters(options)}
-              />
-            )}
+
+            <ActionButton
+              label="Apply"
+              color="#00A398"
+              onClick={applyFilters}
+            />
           </Box>
         </Box>
       </Box>
