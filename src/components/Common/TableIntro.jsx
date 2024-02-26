@@ -1,25 +1,22 @@
-import React, { useContext, useState } from "react";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { GiPin } from "react-icons/gi";
 import AddIcon from "@mui/icons-material/Add";
-import { HiFilter } from "react-icons/hi";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
-import { GoDownload } from "react-icons/go";
-import { GoUpload } from "react-icons/go";
-import FilterPanel from "./FilterPanel";
 import {
   Box,
   Button,
-  Typography,
-  Popover,
-  List,
-  InputBase,
-  ListItem,
-  ListItemText,
   InputAdornment,
+  InputBase,
+  Typography,
 } from "@mui/material";
-import TableHeaderDropdown from "./TableHeaderDropdown";
+import React, { useContext, useState } from "react";
+import { GiPin } from "react-icons/gi";
+import { GoUpload } from "react-icons/go";
+import { HiFilter } from "react-icons/hi";
 import { DocumentContext } from "../../context/DocumentContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import FilterPanel from "./FilterPanel";
+import TableHeaderDropdown from "./TableHeaderDropdown";
+import { formatFilters } from "../../utils/helper/FormatFilters";
 
 const styleConstants = {
   pinStyle: {
@@ -145,18 +142,6 @@ function TableIntro({
     setIsFilterApplied(false);
   };
 
-  const formatFilters = (filters) => {
-    if (!filters) return "";
-
-    return Object?.entries(filters)
-      ?.filter(([key, value]) => value !== "")
-      ?.map(([key, value]) => {
-        const friendlyKey = key?.replace(/([A-Z])/g, " $1")?.trim();
-        return `${friendlyKey} (${value})`;
-      })
-      ?.join(", ");
-  };
-
   console.log("applied filters:", appliedFilters);
   return (
     <>
@@ -249,7 +234,7 @@ function TableIntro({
         <Typography sx={styleConstants.subTitleStyle}>
           {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}
           {latestUpdateTime}{" "}
-          {appliedFilters !== "" && isFilterApplied && (
+          {areFiltersApplied(appliedFilters) && isFilterApplied && (
             <>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span
