@@ -27,6 +27,8 @@ function DocumentFilters({ documentClientData, documentType }) {
       projectId: companyProjects?.find((proj) => proj?.projectName === project)
         ?.projectId,
       document: doc,
+      company: company,
+      project: project
     });
   }, [company, project, doc]);
 

@@ -10,8 +10,11 @@ export const DocumentProvider = ({ children }) => {
     companyId: [],
     projectId: "",
     document: "",
+    company: "",
+    project:"",
   });
   const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
+  const [isFilterApplied, setIsFilterApplied] = useState(false);
 
   const triggerClearFilters = () => {
     setClearFilterTrigger((prev) => !prev);
@@ -50,7 +53,9 @@ export const DocumentProvider = ({ children }) => {
         docFilterState,
         setDocFilterState,
         triggerClearFilters,
-        clearFilterTrigger
+        clearFilterTrigger,
+        isFilterApplied,
+        setIsFilterApplied
       }}
     >
       {children}

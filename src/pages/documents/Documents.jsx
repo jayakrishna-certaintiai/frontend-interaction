@@ -18,6 +18,8 @@ const tableData = {
     "",
     "Name",
     "Category",
+    "R&D Scope",
+    "Status",
     "Related To",
     "Uploaded On",
     "Uploaded By",
@@ -58,6 +60,12 @@ function Documents() {
     useContext(DocumentContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
+  const appliedFilters = {
+    Clients : docFilterState.company,
+    Projects : docFilterState.project,
+    DocumentType : docFilterState.document
+  }
+
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
   };
@@ -67,11 +75,29 @@ function Documents() {
   };
 
   useEffect(() => {
-    fetchDocuments();
+    const shouldFetchWithFilters =
+      docFilterState.companyId.length > 0 ||
+      docFilterState.projectId ||
+      docFilterState.document;
+      if (shouldFetchWithFilters) {
+        let options = {
+          ...(docFilterState.companyId.length > 0 && {
+            companyIds: docFilterState.companyId,
+          }),
+          ...(docFilterState.projectId && {
+            relationId: docFilterState.projectId,
+          }),
+          ...(docFilterState.document && {
+            documentType: docFilterState.document,
+          }),
+        };
+        fetchDocuments(options); 
+      }else{
+        fetchDocuments(); 
+      }
   }, []);
 
   const applyFiltersAndFetch = (filters) => {
-    // Assuming filters is an object containing the filter state
     fetchDocuments(filters);
   };
 
@@ -184,10 +210,10 @@ function Documents() {
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime?.difference}
-          items={["All Documents", "Recently Viewed"]}
           documentClientData={clientData}
           documentType={documentType}
           onApplyFilters={applyFiltersAndFetch}
+          appliedFilters={appliedFilters}
         />
         <DocumentsModal
           open={modalOpen}
