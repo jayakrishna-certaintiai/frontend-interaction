@@ -4,6 +4,8 @@ import { TableBody, TableRow, TableCell } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { VscFilePdf } from "react-icons/vsc";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { getType } from "../../utils/helper/GetType";
+import { iconMapping } from "../../utils/icons/IconMapping";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -25,20 +27,15 @@ function DocumentTableBody({ filledRows }) {
     filledRows?.length > 10
       ? filledRows
       : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+
   return (
     <>
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
-              {row?.documentId && (
-                <VscFilePdf
-                  style={{
-                    color: "#FD5707",
-                    fontSize: "20px",
-                  }}
-                />
-              )}
+              {getType(row?.documentName) &&
+                iconMapping[getType(row?.documentName)?.toLowerCase()]}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               {row?.documentName || ""}

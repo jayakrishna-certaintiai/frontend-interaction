@@ -12,6 +12,7 @@ import axios from "axios";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import toast, { Toaster } from "react-hot-toast";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const tableData = {
   columns: [
@@ -56,15 +57,16 @@ function Documents() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { documents, fetchDocuments, docFilterState } =
+
+  const { documents, fetchDocuments, docFilterState, setIsFilterApplied } =
     useContext(DocumentContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const appliedFilters = {
-    Clients : docFilterState.company,
-    Projects : docFilterState.project,
-    DocumentType : docFilterState.document
-  }
+    Clients: docFilterState.company,
+    Projects: docFilterState.project,
+    DocumentType: docFilterState.document,
+  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -79,26 +81,31 @@ function Documents() {
       docFilterState.companyId.length > 0 ||
       docFilterState.projectId ||
       docFilterState.document;
-      if (shouldFetchWithFilters) {
-        let options = {
-          ...(docFilterState.companyId.length > 0 && {
-            companyIds: docFilterState.companyId,
-          }),
-          ...(docFilterState.projectId && {
-            relationId: docFilterState.projectId,
-          }),
-          ...(docFilterState.document && {
-            documentType: docFilterState.document,
-          }),
-        };
-        fetchDocuments(options); 
-      }else{
-        fetchDocuments(); 
-      }
+    if (shouldFetchWithFilters) {
+      let options = {
+        ...(docFilterState.companyId.length > 0 && {
+          companyIds: docFilterState.companyId,
+        }),
+        ...(docFilterState.projectId && {
+          relationId: docFilterState.projectId,
+        }),
+        ...(docFilterState.document && {
+          documentType: docFilterState.document,
+        }),
+      };
+      fetchDocuments(options);
+    } else {
+      fetchDocuments();
+    }
   }, []);
 
   const applyFiltersAndFetch = (filters) => {
-    fetchDocuments(filters);
+    if (areFiltersApplied(appliedFilters)) {
+      fetchDocuments(filters);
+      setIsFilterApplied(true);
+    } else {
+      alert("Please select at least one filter before applying.");
+    }
   };
 
   const handleModalClose = () => {
@@ -133,6 +140,8 @@ function Documents() {
           task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
           formattedDate(task?.createdTime)
             ?.toLowerCase()
             ?.includes(search?.toLowerCase())
