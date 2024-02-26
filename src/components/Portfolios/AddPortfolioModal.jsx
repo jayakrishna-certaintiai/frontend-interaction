@@ -3,6 +3,7 @@ import {
   Box,
   Button,
   Checkbox,
+  CircularProgress,
   InputAdornment,
   InputBase,
   InputLabel,
@@ -24,6 +25,7 @@ import React, { useContext, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
+import CancelIcon from "@mui/icons-material/Cancel";
 
 const styles = {
   flexBoxItem: {
@@ -53,15 +55,13 @@ const styles = {
     borderRadius: "20px",
     margin: "auto",
     maxWidth: "90%",
-    width: 650,
+    width: 750,
+    height: 650,
   },
   titleStyle: {
-    borderBottom: "1px solid #E4E4E4",
-    px: 2.5,
     textAlign: "left",
     fontWeight: 600,
     fontSize: "13px",
-    py: 1,
   },
   uploadBoxStyle: {
     border: "1px dashed #E4E4E4",
@@ -121,6 +121,12 @@ const styles = {
   headerRowStyle: {
     backgroundColor: "rgba(64, 64, 64, 0.1)",
   },
+  topBoxStyle: {
+    borderBottom: "1px solid #E4E4E4",
+    px: 2.5,
+    textAlign: "left",
+    py: 1,
+  },
 };
 const columns = [
   { field: "projectName", headerName: "Project Name", width: 200 },
@@ -136,12 +142,18 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
+  const [loading, setLoading] = useState(false);
+  const [nameVal, setNameVal] = useState(false);
+  const [companyVal, setCompanyVal] = useState(false);
+  const [projectVal, setProjectVal] = useState(false);
 
   useEffect(() => {
     console.log("selected", selected);
   }, [selected]);
 
   const fetchData = async () => {
+    setLoading(true);
+    setCompanyProjects([]);
     try {
       if (company) {
         const response3 = await axios.get(
@@ -150,11 +162,17 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
           )}/${company}/get-projects-by-company`
         );
         setCompanyProjects(response3.data.data);
+        setSelected([]);
+        setLoading(false);
       } else {
         console.error("companyId not available in data object");
+        setLoading(false);
+        setCompanyProjects([]);
       }
     } catch (error) {
       console.error(error);
+      setLoading(false);
+      setCompanyProjects([]);
     }
   };
 
@@ -212,44 +230,88 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
   const isSelected = (id) => selected.indexOf(id) !== -1;
 
   const handleFormSubmit = async () => {
-    const apiUrl = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-      "userid"
-    )}/${company}/create-portfolio`;
-    const data = {
-      projects: JSON.stringify(selected),
-      portfolioName: portfolioName,
-    };
+    if (!nameVal && !companyVal && !projectVal) {
+      const apiUrl = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+        "userid"
+      )}/${company}/create-portfolio`;
+      const data = {
+        projects: JSON.stringify(selected),
+        portfolioName: portfolioName,
+      };
 
-    toast.promise(
-      (async () => {
-        const response = await axios.post(apiUrl, data);
-        if (response.data.success) {
-          fetchParentData();
-          setPortfolioName("");
-          setCompany("");
-          handleClose();
+      toast.promise(
+        (async () => {
+          const response = await axios.post(apiUrl, data);
+          if (response.data.success) {
+            fetchParentData();
+            setPortfolioName("");
+            setCompany("");
+            handleClose();
+          }
+          return response;
+        })(),
+        {
+          loading: "Adding New Portfolio...",
+          success: (response) =>
+            response.data.message || "Portfolio added successfully",
+          error: (response) =>
+            response.data.error.message || "Failed to adding new portfolio.",
         }
-        return response;
-      })(),
-      {
-        loading: "Adding New Portfolio...",
-        success: (response) =>
-          response.data.message || "Portfolio added successfully",
-        error: (response) =>
-          response.data.error.message || "Failed to adding new portfolio.",
-      }
-    );
+      );
+    }
   };
+  const CheckValidation = () => {
+    if (portfolioName === "") {
+      setNameVal(true);
+    }
+    if (portfolioName !== "") {
+      setNameVal(false);
+    }
+    if (company === null) {
+      setCompanyVal(true);
+    }
+    if (company !== null) {
+      setCompanyVal(false);
+    }
+    if (selected.length === 0) {
+      setProjectVal(true);
+    }
+    if (selected.length !== 0) {
+      setProjectVal(false);
+    }
+  };
+  useEffect(() => {
+    CheckValidation();
+  }, [portfolioName, company, selected]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
-        <Typography variant="h6" sx={styles.titleStyle}>
-          Add New Portfolio
-        </Typography>
+        <Box
+          sx={{
+            ...styles.topBoxStyle,
+            display: "flex",
+            justifyContent: "space-between",
+          }}
+        >
+          <Typography variant="h6" sx={styles.titleStyle}>
+            Add New Portfolio
+          </Typography>
+          <CancelIcon
+            sx={{
+              color: "#9F9F9F",
+              cursor: "pointer",
+              "&: hover": { color: "#FD5707" },
+            }}
+            onClick={handleClose}
+          />
+        </Box>
         <Box sx={styles.flexBoxItem}>
           <Box>
-            <InputLabel sx={styles.label}>Portfolio Name</InputLabel>
+            <InputLabel sx={styles.label}>
+              Portfolio Name<span style={{ color: "#FD5707" }}>*</span>
+              {nameVal && <span style={{ color: "#FD5707" }}>Required</span>}
+            </InputLabel>
             <InputBase
               type="text"
               required
@@ -263,7 +325,10 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
             />
           </Box>
           <Box>
-            <InputLabel sx={styles.label}>Client</InputLabel>
+            <InputLabel sx={styles.label}>
+              Client<span style={{ color: "#FD5707" }}>*</span>
+              {companyVal && <span style={{ color: "#FD5707" }}>Required</span>}
+            </InputLabel>
             <Select
               required
               value={company}
@@ -283,11 +348,14 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
           </Box>
         </Box>
         <Box sx={{ px: 2 }}>
-          <InputLabel sx={styles.label}>Search Projects</InputLabel>
+          <InputLabel sx={styles.label}>
+            Projects<span style={{ color: "#FD5707" }}>*</span>
+            {projectVal && <span style={{ color: "#FD5707" }}>Required</span>}
+          </InputLabel>
           <InputBase
             type="text"
             value={search}
-            placeholder="Search projects..."
+            placeholder="Search..."
             onChange={(e) => setSearch(e.target.value)}
             startAdornment={
               <InputAdornment position="start">
@@ -301,11 +369,14 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
           />
         </Box>
         <Box sx={{ px: 2 }}>
-          <TableContainer sx={{ maxHeight: 400 }}>
+          <TableContainer sx={{ height: 300 }}>
             <Table stickyHeader aria-label="simple table">
               <TableHead>
                 <TableRow sx={styles?.headerRowStyle}>
-                  <TableCell padding="checkbox">
+                  <TableCell
+                    padding="checkbox"
+                    sx={{ backgroundColor: "#ECECEC" }}
+                  >
                     <Checkbox
                       color="primary"
                       onChange={handleSelectAllClick}
@@ -318,6 +389,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                     sx={{
                       ...styles?.cellStyle,
                       textAlign: "left",
+                      backgroundColor: "#ECECEC",
                     }}
                   >
                     Project Name
@@ -326,6 +398,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                     sx={{
                       ...styles?.cellStyle,
                       textAlign: "left",
+                      backgroundColor: "#ECECEC",
                     }}
                   >
                     Project ID
@@ -372,6 +445,18 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                   })}
               </TableBody>
             </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
           </TableContainer>
           <TablePagination
             rowsPerPageOptions={[5, 10, 25]}

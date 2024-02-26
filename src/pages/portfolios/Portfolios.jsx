@@ -79,22 +79,28 @@ function Portfolios() {
     console.log(clientIds);
   }, [clientIds]);
 
-  const fetchData = async () => {
+  const fetchData = async (options = {}) => {
+    const userId = localStorage.getItem("userid");
+    const queryParams = new URLSearchParams();
+    if (options.companyIds)
+      queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    if (options.minProjects) queryParams.append("minProjects", options.minProjects);
+    if (options.maxProjects)
+      queryParams.append("maxProjects", options.maxProjects);
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/portfolios/${userId}/get-portfolios${
+      queryString ? `?${queryString}` : ""
+    }`;
     try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-          "userid"
-        )}/get-portfolios?companyIds=${JSON.stringify(
-          clientIds
-        )}&minProjects=1&maxProjects=10000`
-      );
-
+      const response = await axios.get(url);
       setData(response.data.data);
     } catch (error) {
       console.error(error);
     }
   };
-
+  // ?companyIds=${JSON.stringify(
+  //   clientIds
+  // )}&minProjects=1&maxProjects=10000
   useEffect(() => {
     fetchData();
   }, []);
