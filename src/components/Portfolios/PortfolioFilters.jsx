@@ -10,6 +10,12 @@ function PortfolioFilters() {
     useContext(PortfolioContext);
   const { clientData } = useContext(ClientContext);
   const [company, setCompany] = useState("");
+
+  const handleFilterChange = (field) => (event, newValue) => {
+    const value = newValue ?? event.target.value;
+    // console.log(`Changing ${field} to:`, value);
+    setPortfolioFilters((prev) => ({ ...prev, [field]: value }));
+  };
   useEffect(() => {
     setPortfolioFilters({
       ...portfolioFilters,
@@ -27,17 +33,19 @@ function PortfolioFilters() {
         company={company}
         setCompany={setCompany}
       />
-      <SliderInput
+      <SliderInput minWidth={220}
         label="No. Of Projects"
+        value={portfolioFilters?.NoOfProjects}
+        onChange={handleFilterChange("NoOfProjects")}
         min={0}
         max={10000}
-        value={portfolioFilters?.NoOfProjects}
-        onChange={(e) =>
-          setPortfolioFilters({
-            ...portfolioFilters,
-            NoOfProjects: e.target.value,
-          })
-        }
+        // value={portfolioFilters?.NoOfProjects}
+        // onChange={(e) =>
+        //   setPortfolioFilters({
+        //     ...portfolioFilters,
+        //     NoOfProjects: e.target.value,
+        //   })
+        // }
       />
     </Box>
   );

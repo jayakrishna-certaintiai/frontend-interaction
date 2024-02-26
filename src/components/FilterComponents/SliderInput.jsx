@@ -33,7 +33,7 @@ const styles = {
     fontWeight: 500,
     color: "#404040",
     fontSize: "13px",
-    mb:-0.5
+    mb: -0.5,
   },
   valueBox: {
     borderRadius: "20px",
@@ -47,10 +47,10 @@ const styles = {
   },
 };
 
-const SliderInput = ({ min, max, value, onChange, label }) => (
+const SliderInput = ({ min, max, value, onChange, label, minWidth = 120 }) => (
   <>
     <InputLabel sx={styles.label}>{label}</InputLabel>
-    <FormControl sx={{ m: 1, minWidth: 120 }}>
+    <FormControl sx={{ m: 1, minWidth: minWidth }}>
       <Slider
         min={min}
         max={max}

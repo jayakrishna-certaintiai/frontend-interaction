@@ -144,7 +144,9 @@ function FilterPanel({
       projectId: "",
       document: "",
     });
-    onApplyFilters({});
+    if (page !== "portfolio") {
+      onApplyFilters({});
+    }
     triggerClearFilters();
   };
 
@@ -307,11 +309,19 @@ function FilterPanel({
               color="#9F9F9F"
               onClick={handleClose}
             />
-            <ActionButton
-              label="Apply"
-              color="#00A398"
-              onClick={() => onApplyFilters(options)}
-            />
+            {page === "portfolio" ? (
+              <ActionButton
+                label="Apply"
+                color="#00A398"
+                onClick={() => console.log("first")}
+              />
+            ) : (
+              <ActionButton
+                label="Apply"
+                color="#00A398"
+                onClick={() => onApplyFilters(options)}
+              />
+            )}
           </Box>
         </Box>
       </Box>
