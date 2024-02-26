@@ -17,6 +17,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { formatFilters } from "../../utils/helper/FormatFilters";
+import { PortfolioContext } from "../../context/PortfolioContext";
 
 const styleConstants = {
   pinStyle: {
@@ -87,7 +88,7 @@ function TableIntro({
   latestUpdateTime,
   items,
   documentClientData,
-  documentType,
+  documentType="",
   onApplyFilters,
   appliedFilters = "",
 }) {
@@ -99,6 +100,12 @@ function TableIntro({
     isFilterApplied,
     setIsFilterApplied,
   } = useContext(DocumentContext);
+  const {
+    setPortfolioFilters,
+    triggerPortfolioClearFilters,
+    isPortfolioFilterApplied,
+    setIsPortfolioFilterApplied,
+  } = useContext(PortfolioContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
@@ -130,16 +137,28 @@ function TableIntro({
   };
 
   const clearFilters = () => {
-    setDocFilterState({
-      companyId: [],
-      projectId: "",
-      document: "",
-      company: "",
-      project: "",
-    });
-    onApplyFilters({});
-    triggerClearFilters();
-    setIsFilterApplied(false);
+    if (page === "document") {
+      setDocFilterState({
+        companyId: [],
+        projectId: "",
+        document: "",
+        company: "",
+        project: "",
+      });
+      onApplyFilters({});
+      triggerClearFilters();
+      setIsFilterApplied(false);
+    }
+    if (page === "portfolio") {
+      setPortfolioFilters({
+        companyId: [],
+        NoOfProjects: [1, 10],
+        company: "",
+      });
+      onApplyFilters({});
+      triggerPortfolioClearFilters();
+      setIsPortfolioFilterApplied(false);
+    }
   };
 
   console.log("applied filters:", appliedFilters);
@@ -230,12 +249,13 @@ function TableIntro({
           />
         )}
       </Box>
-      {page !== "activity" && (
-        <Typography sx={styleConstants.subTitleStyle}>
-          {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}
-          {latestUpdateTime}{" "}
-          {areFiltersApplied(appliedFilters) && isFilterApplied && (
-            <>
+      <Typography sx={styleConstants.subTitleStyle}>
+        {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}
+        {latestUpdateTime}{" "}
+        {page === "document" &&
+          areFiltersApplied(appliedFilters) &&
+          isFilterApplied && (
+            <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span
                 style={{
@@ -250,10 +270,29 @@ function TableIntro({
               >
                 Clear Filters
               </span>
-            </>
+            </span>
           )}
-        </Typography>
-      )}
+        {page === "portfolio" &&
+          areFiltersApplied(appliedFilters) &&
+          isPortfolioFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
+      </Typography>
     </>
   );
 }
