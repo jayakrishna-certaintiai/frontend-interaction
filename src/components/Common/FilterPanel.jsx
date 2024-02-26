@@ -114,8 +114,12 @@ function FilterPanel({
     setFilters((prev) => ({ ...prev, [field]: value }));
   };
   // console.log(filters.month.props)
-  const { docFilterState, setDocFilterState, triggerClearFilters } =
-    useContext(DocumentContext);
+  const {
+    docFilterState,
+    setDocFilterState,
+    triggerClearFilters,
+    setIsFilterApplied,
+  } = useContext(DocumentContext);
   let options;
   useEffect(() => {
     const shouldFetchWithFilters =
@@ -148,6 +152,10 @@ function FilterPanel({
     triggerClearFilters();
   };
 
+  const applyFilters = () => {
+    onApplyFilters(options);
+    setIsFilterApplied(true);
+  };
   return (
     <Drawer
       anchor="right"
@@ -310,7 +318,7 @@ function FilterPanel({
             <ActionButton
               label="Apply"
               color="#00A398"
-              onClick={() => onApplyFilters(options)}
+              onClick={applyFilters}
             />
           </Box>
         </Box>
