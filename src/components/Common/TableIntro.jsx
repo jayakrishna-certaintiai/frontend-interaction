@@ -149,12 +149,12 @@ function TableIntro({
     if (!filters) return "";
 
     return Object?.entries(filters)
-      ?.filter(([key, value]) => value !== "") 
+      ?.filter(([key, value]) => value !== "")
       ?.map(([key, value]) => {
-        const friendlyKey = key?.replace(/([A-Z])/g, " $1")?.trim(); 
+        const friendlyKey = key?.replace(/([A-Z])/g, " $1")?.trim();
         return `${friendlyKey} (${value})`;
       })
-      ?.join(", "); 
+      ?.join(", ");
   };
 
   console.log("applied filters:", appliedFilters);
@@ -162,9 +162,14 @@ function TableIntro({
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
         <Box sx={{ flex: 1, display: "flex" }}>
-          <Typography sx={styleConstants.titleStyle} onClick={handleClick}>
+          <Typography
+            sx={styleConstants.titleStyle}
+            onClick={
+              page !== "alerts" && page !== "document" ? handleClick : undefined
+            }
+          >
             {selectedItem}{" "}
-            {!(page === "alerts") && (
+            {!(page === "alerts" || page === "document") && (
               <>
                 <KeyboardArrowDownIcon
                   sx={{ fontSize: "17px", ml: 0.5, mr: 1 }}
