@@ -1,8 +1,9 @@
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { IconButton, TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
-import { VscFilePdf } from "react-icons/vsc";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { iconMapping } from "../../utils/icons/IconMapping";
+import { getType } from "../../utils/helper/GetType";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -27,14 +28,8 @@ function DocumentsTableBody({ data }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
-              {row?.documentId && (
-                <VscFilePdf
-                  style={{
-                    color: "#FD5707",
-                    fontSize: "20px",
-                  }}
-                />
-              )}
+              {getType(row?.documentName) &&
+                iconMapping[getType(row?.documentName)?.toLowerCase()]}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <span>{row?.documentName || ""}</span>
@@ -48,7 +43,9 @@ function DocumentsTableBody({ data }) {
             <TableCell sx={cellStyle}>
               {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.createdBy ? row?.createdBy : "Raunak"}
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.documentId && (
                 <IconButton>

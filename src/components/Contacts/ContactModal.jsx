@@ -92,8 +92,8 @@ const styles = {
 };
 
 const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
-  const [detailsVisible, setDetailsVisible] = useState(false);
-  const [detailsVisible2, setDetailsVisible2] = useState(false);
+  const [detailsVisible, setDetailsVisible] = useState(true);
+  const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [errors, setErrors] = useState({});
   // const [arr, setArr] = useState(null);
   const [contactData, setContactData] = useState({

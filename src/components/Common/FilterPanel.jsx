@@ -118,7 +118,6 @@ function FilterPanel({
     docFilterState,
     setDocFilterState,
     triggerClearFilters,
-    setIsFilterApplied,
   } = useContext(DocumentContext);
   let options;
   useEffect(() => {
@@ -156,7 +155,6 @@ function FilterPanel({
 
   const applyFilters = () => {
     onApplyFilters(options);
-    setIsFilterApplied(true);
   };
   return (
     <Drawer
