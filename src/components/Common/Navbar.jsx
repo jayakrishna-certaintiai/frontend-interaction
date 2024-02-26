@@ -56,7 +56,7 @@ const Navbar = () => {
           "Workbench",
           "News",
           "Documents",
-          "Users",
+          // "Users",
         ].map((buttonName, index) => (
           <Button
             key={buttonName}
@@ -75,7 +75,7 @@ const Navbar = () => {
               "Reports",
               "Timesheets",
               "Documents",
-              "Users",
+              // "Users",
             ].includes(buttonName) && <KeyboardArrowDownIcon sx={iconStyle} />}
           </Button>
         ))}

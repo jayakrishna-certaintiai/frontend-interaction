@@ -40,6 +40,8 @@ function DocumentsTableBody({ data }) {
               <span>{row?.documentName || ""}</span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.RnDScope || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
               <span>{row?.relatedTo || ""}</span>
             </TableCell>
