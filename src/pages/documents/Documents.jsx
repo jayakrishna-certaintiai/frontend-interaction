@@ -18,6 +18,8 @@ const tableData = {
     "",
     "Name",
     "Category",
+    "R&D Scope",
+    "Status",
     "Related To",
     "Uploaded On",
     "Uploaded By",
@@ -208,7 +210,6 @@ function Documents() {
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime?.difference}
-          items={["All Documents", "Recently Viewed"]}
           documentClientData={clientData}
           documentType={documentType}
           onApplyFilters={applyFiltersAndFetch}
