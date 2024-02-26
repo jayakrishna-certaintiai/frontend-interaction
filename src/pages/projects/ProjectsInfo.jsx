@@ -72,11 +72,10 @@ function ProjectsInfo() {
   const companyId = data?.companyId;
 
   useEffect(() => {
-      fetchDocuments({
-        relatedTo: "projects",
-        relationId: projectId?.toString(),
-      });
-    
+    fetchDocuments({
+      relatedTo: "projects",
+      relationId: projectId?.toString(),
+    });
   }, [projectId]);
 
   useEffect(() => {
@@ -279,7 +278,16 @@ function ProjectsInfo() {
                 />
               )}
               {selectedTab === "R&D History" && <ComingSoonTab />}
-              {selectedTab === "Documents" && <Documents data={documents}/>}
+              {selectedTab === "Documents" && (
+                <Documents
+                  data={documents}
+                  page="project"
+                  comId={companyId}
+                  comName={data?.companyName}
+                  projId={projectId}
+                  projName={data?.projectName}
+                />
+              )}
               {selectedTab === "R&D Override" && <ComingSoonTab />}
 
               {/* {selectedTab === "R&D History" && <RnDHistory />}

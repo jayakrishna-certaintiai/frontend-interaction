@@ -44,7 +44,9 @@ function DocumentsTableBody({ data }) {
               {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.createdBy ? row?.createdBy : "Raunak"}
+              {row?.createdBy && rowIndex < data?.length
+                ? row?.createdBy
+                : "Raunak"}
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.documentId && (

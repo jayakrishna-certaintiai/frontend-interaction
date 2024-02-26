@@ -60,7 +60,7 @@ function CompanyInfo() {
     useState("Just now");
   const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
     useState("Just now");
-    const { documents, fetchDocuments } = useContext(DocumentContext);
+  const { documents, fetchDocuments } = useContext(DocumentContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -142,7 +142,7 @@ function CompanyInfo() {
       relatedTo: "clients",
       relationId: companyId?.toString(),
     });
-}, [companyId]);
+  }, [companyId]);
 
   const processData = (dates, totalBudgets, totalExpenses, rndExpenses) => {
     // Step 1: Combine the arrays into a single arr ay of objects
@@ -324,7 +324,14 @@ function CompanyInfo() {
               {selectedTab === "Users" && <ComingSoonTab />}
               {selectedTab === "Configuration" && <ComingSoonTab />}
               {/* {selectedTab === "Workflows" && <CompanyWorkflows />} */}
-              {selectedTab === "Documents" && <Documents data={documents}/>}
+              {selectedTab === "Documents" && (
+                <Documents
+                  data={documents}
+                  page="company"
+                  comId={companyId}
+                  comName={data?.companyName}
+                />
+              )}
               {/* {selectedTab === "Users" && <CompanyUsers />}
               {selectedTab === "Configuration" && <Configuration />} */}
             </Paper>
@@ -336,7 +343,7 @@ function CompanyInfo() {
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
-              <SidePanelHeader type="company" id={companyId}/>
+              <SidePanelHeader type="company" id={companyId} />
               <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}></Box>
             </Paper>
           </Box>

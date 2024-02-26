@@ -103,11 +103,16 @@ const DocumentsModal = ({
   type,
   clients,
   docType,
+  page,
+  comId = "",
+  comName = "",
+  projId = "",
+  projName = "",
 }) => {
   const [files, setFiles] = useState([]);
   const [fileNames, setFileNames] = useState([]);
-  const [company, setCompany] = useState("");
-  const [companyId, setCompanyId] = useState(null);
+  const [company, setCompany] = useState(comName);
+  const [companyId, setCompanyId] = useState(comId || null);
   const [project, setProject] = useState("");
   const [projectId, setProjectId] = useState(null);
   const [doc, setDoc] = useState("");
@@ -199,27 +204,35 @@ const DocumentsModal = ({
     );
   }, [company, project]);
 
-  const fetchData = async () => {
+  const fetchProjects = async (id) => {
     try {
-      if (companyId) {
-        const response3 = await axios.get(
-          `${BaseURL}/api/v1/company/${localStorage.getItem(
-            "userid"
-          )}/${companyId}/get-projects-by-company`
-        );
-        setCompanyProjects(response3.data.data);
-      } else {
-        console.error("companyId not available in data object");
-      }
+      const response = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/${id}/get-projects-by-company`
+      );
+      setCompanyProjects(response.data.data);
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching projects:", error);
     }
   };
 
   useEffect(() => {
-    fetchData();
-  }, [companyId]);
+    // If comId is provided, use it to fetch projects directly
+    if (comId) {
+      fetchProjects(comId);
+    } else if (companyId) {
+      fetchProjects(companyId);
+    }
+  }, [comId, companyId]);
 
+  // Disable ClientSelect if comName (or comId) is provided or type is "reupload"
+  const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
+
+  const isProjectSelectDisabled =
+    !!projName || !!projId || !isProjectEnabled || type === "reupload";
+
+  console.log("props:", company);
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -234,7 +247,11 @@ const DocumentsModal = ({
             Upload Document
           </Typography>
           <CancelIcon
-            sx={{ color: "#9F9F9F", cursor: "pointer", '&: hover' : {color:"#FD5707"} }}
+            sx={{
+              color: "#9F9F9F",
+              cursor: "pointer",
+              "&: hover": { color: "#FD5707" },
+            }}
             onClick={handleClose}
           />
         </Box>
@@ -243,7 +260,7 @@ const DocumentsModal = ({
             clients={clients}
             company={company}
             setCompany={setCompany}
-            disabled={type === "reupload"}
+            disabled={isClientSelectDisabled}
             error={clientError}
           />
           <ProjectSelect
@@ -252,7 +269,7 @@ const DocumentsModal = ({
             companyProjects={companyProjects}
             project={project}
             setProject={setProject}
-            disabled={!isProjectEnabled || type === "reupload"}
+            disabled={isProjectSelectDisabled}
           />
           <DocumentTypeSelect
             docType={docType}
