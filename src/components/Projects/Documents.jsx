@@ -1,9 +1,15 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import { GoUpload } from "react-icons/go";
 import DocumentTableBody from "./DocumentTableBody";
+import DocumentsModal from "../Documents/DocumentsModal";
+import { ClientContext } from "../../context/ClientContext";
+import { BaseURL } from "../../constants/Baseurl";
+import { DocumentContext } from "../../context/DocumentContext";
+import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
 
 const tableData = {
   columns: ["Name", "Category", "Uploaded On", "Uploaded By", ""],
@@ -17,7 +23,60 @@ const tableData = {
   ],
 };
 
-function Documents({data}) {
+const documentType = ["SOW", "Technical Documents"];
+
+function Documents({ data, page, comId, comName, projId, projName }) {
+  const [modalOpen, setModalOpen] = useState(false);
+  const { clientData } = useContext(ClientContext);
+  const { fetchDocuments } = useContext(DocumentContext);
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleFormSubmit = async (formData) => {
+    const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem(
+      "userid"
+    )}/upload-doc`;
+
+    const formDataToSubmit = new FormData();
+    formData.files.forEach((file) => {
+      formDataToSubmit.append("documents", file);
+    });
+
+    formDataToSubmit.append("companyId", formData.companyId);
+    formDataToSubmit.append("relatedTo", formData.relatedTo);
+    formDataToSubmit.append("relationId", formData.relationId);
+    formDataToSubmit.append("docType", formData.doc);
+
+    toast.promise(
+      axios
+        .post(apiUrl, formDataToSubmit, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        })
+        .then((response) => {
+          fetchDocuments();
+          handleModalClose();
+          return response;
+        })
+        .catch((error) => {
+          throw error;
+        }),
+      {
+        loading: "Uploading Documents...",
+        success:
+          "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.",
+        error: "Failed to upload document.",
+      }
+    );
+  };
+
   return (
     <>
       <Box
@@ -41,11 +100,25 @@ function Documents({data}) {
                 backgroundColor: "#00A398",
               },
             }}
+            onClick={handleUploadClick}
           >
             <GoUpload style={{ fontSize: "17px", marginRight: "3px" }} />
             Upload
           </Button>
         </Box>
+        <DocumentsModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+          type={"upload"}
+          clients={clientData}
+          docType={documentType}
+          handleSubmit={handleFormSubmit}
+          page={page}
+          comId={comId}
+          comName={comName}
+          projId={projId}
+          projName={projName}
+        />
       </Box>
       <Box>
         <TableContainer
@@ -57,6 +130,7 @@ function Documents({data}) {
           </Table>
         </TableContainer>
       </Box>
+      <Toaster />
     </>
   );
 }

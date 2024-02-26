@@ -231,6 +231,7 @@ function Documents() {
           type={"upload"}
           clients={clientData}
           docType={documentType}
+          page="document"
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
