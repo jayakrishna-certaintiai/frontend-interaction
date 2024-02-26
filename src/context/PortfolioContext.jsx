@@ -8,7 +8,7 @@ export const PortfolioProvider = ({ children }) => {
   const [portfolios, setPortfolios] = useState([]);
   const [portfolioFilters, setPortfolioFilters] = useState({
     companyId: [],
-    NoOfProjects: [1, 10],
+    NoOfProjects: [1, 1000],
     company: "",
   });
   const [clearPortfolioFilterTrigger, setClearPortfolioFilterTrigger] = useState(false);
