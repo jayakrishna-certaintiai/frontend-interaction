@@ -152,7 +152,7 @@ function TableIntro({
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [1, 10],
+        NoOfProjects: [1, 1000],
         company: "",
       });
       onApplyFilters({});
