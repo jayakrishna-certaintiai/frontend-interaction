@@ -4,10 +4,10 @@ import { PortfolioContext } from "../../context/PortfolioContext";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import SliderInput from "../FilterComponents/SliderInput";
 
-function PortfolioFilters({clientData}) {
+function PortfolioFilters({ clientData }) {
   const { portfolioFilters, setPortfolioFilters, clearPortfolioFilterTrigger } =
     useContext(PortfolioContext);
-  const [company, setCompany] = useState("");
+  const [company, setCompany] = useState(portfolioFilters.company);
 
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
@@ -33,14 +33,14 @@ function PortfolioFilters({clientData}) {
       setPortfolioFilters({
         ...portfolioFilters,
         companyId: [],
-        NoOfProjects: [1, 1000],
+        NoOfProjects: [1, 500],
         company: "",
       });
     }
   }, [clearPortfolioFilterTrigger]);
   useEffect(() => {
-    console.log(clientData);
-  }, [clientData]);
+    console.log(company);
+  }, [company]);
   return (
     <Box>
       <CompanySelector

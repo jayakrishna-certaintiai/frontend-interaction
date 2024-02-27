@@ -186,7 +186,7 @@ function FilterPanel({
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [1, 1000],
+        NoOfProjects: [1, 500],
         company: "",
       });
       onApplyFilters({});
@@ -202,6 +202,7 @@ function FilterPanel({
     if (page === "portfolio") {
       onApplyFilters(portfolioOptions);
     }
+    // handleClose();
   };
   return (
     <Drawer

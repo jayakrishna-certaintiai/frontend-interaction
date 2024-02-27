@@ -12,9 +12,9 @@ import { DocumentContext } from "../../context/DocumentContext";
 function DocumentFilters({ documentClientData, documentType }) {
   const { docFilterState, setDocFilterState, clearFilterTrigger } =
     useContext(DocumentContext);
-  const [company, setCompany] = useState("");
-  const [project, setProject] = useState("");
-  const [doc, setDoc] = useState("");
+  const [company, setCompany] = useState(docFilterState.company);
+  const [project, setProject] = useState(docFilterState.project);
+  const [doc, setDoc] = useState(docFilterState.document);
   const [companyProjects, setCompanyProjects] = useState(null);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ function DocumentFilters({ documentClientData, documentType }) {
         ?.projectId,
       document: doc,
       company: company,
-      project: project
+      project: project,
     });
   }, [company, project, doc]);
 

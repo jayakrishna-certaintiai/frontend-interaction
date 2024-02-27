@@ -48,11 +48,10 @@ function Portfolios() {
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
-  const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { clientData } = useContext(ClientContext);
+  const { clientData, fetchClientData } = useContext(ClientContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleUploadClick = () => {
@@ -115,6 +114,10 @@ function Portfolios() {
     } else {
       fetchPortfolios();
     }
+  }, []);
+
+  useEffect(() => {
+    fetchClientData();
   }, []);
 
   const handleSearch = (input) => {

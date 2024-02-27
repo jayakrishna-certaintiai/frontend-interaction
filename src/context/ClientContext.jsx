@@ -10,6 +10,22 @@ export const ClientProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [clientArray, setClientArray] = useState(null);
 
+  const fetchClientData = async () => {
+    const userId = localStorage.getItem("userid");
+    setLoading(true);
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/company/${userId}/get-company-list`
+      );
+      setClientData(response.data.data);
+    } catch (error) {
+      console.error(error);
+      setError(error.toString());
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     const userId = localStorage.getItem("userid");
     if (!userId) {
@@ -19,26 +35,11 @@ export const ClientProvider = ({ children }) => {
       return;
     }
 
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/company/${userId}/get-company-list`
-        );
-        setClientData(response.data.data);
-      } catch (error) {
-        console.error(error);
-        setError(error.toString());
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
+    fetchClientData();
   }, []);
 
   useEffect(() => {
-    setClientArray(clientData.map((item)=>(item?.companyName)));
+    setClientArray(clientData.map((item) => item?.companyName));
   }, [clientData]);
 
   const contextValue = {
@@ -46,6 +47,7 @@ export const ClientProvider = ({ children }) => {
     clientArray,
     loading,
     error,
+    fetchClientData,
   };
 
   return (
