@@ -279,7 +279,11 @@ function CompanyInfo() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={data?.companyName} page={"companies"} />
+            <InfoboxHeader
+              head={data?.companyName}
+              page={"companies"}
+              comId={companyId}
+            />
             <CompanyInfoboxTable info={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>

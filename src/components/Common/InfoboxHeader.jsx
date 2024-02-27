@@ -94,10 +94,9 @@ const styles = {
   },
 };
 
-function InfoboxHeader({ head, page, projectId }) {
+function InfoboxHeader({ head, page, projectId, comId }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
-  const { authState } = useContext(AuthContext);
   const [clientsData, setClientsData] = useState(null);
   const handleModalClose = () => {
     setModalOpen(false);
@@ -196,7 +195,7 @@ function InfoboxHeader({ head, page, projectId }) {
               <AddIcon /> New Note
             </Button>
           )}
-          <AddNoteModal open={noteModal} handleClose={handleNoteModalClose} />
+          <AddNoteModal open={noteModal} handleClose={handleNoteModalClose} comId={comId}/>
           {page === "contacts" && (
             <Button
               variant="contained"
