@@ -9,7 +9,7 @@ const styles = {
     mb: "3px",
   },
   option: {
-    fontSize: "13px", 
+    fontSize: "13px",
   },
 };
 
@@ -36,6 +36,7 @@ const FilterCustomAutocomplete = ({
         options={options}
         disabled={disabled}
         freeSolo={freeSolo}
+        disableClearable={true}
         renderInput={(params) => (
           <TextField
             {...params}

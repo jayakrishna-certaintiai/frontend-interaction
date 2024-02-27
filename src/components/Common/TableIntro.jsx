@@ -18,6 +18,7 @@ import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { formatFilters } from "../../utils/helper/FormatFilters";
 import { PortfolioContext } from "../../context/PortfolioContext";
+import { ProjectContext } from "../../context/ProjectContext";
 
 const styleConstants = {
   pinStyle: {
@@ -88,7 +89,7 @@ function TableIntro({
   latestUpdateTime,
   items,
   documentClientData,
-  documentType="",
+  documentType = "",
   onApplyFilters,
   appliedFilters = "",
 }) {
@@ -106,6 +107,12 @@ function TableIntro({
     isPortfolioFilterApplied,
     setIsPortfolioFilterApplied,
   } = useContext(PortfolioContext);
+  const {
+    setProjectFilterState,
+    triggerProjectClearFilters,
+    isProjectFilterApplied,
+    setIsProjectFilterApplied,
+  } = useContext(ProjectContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
@@ -152,12 +159,25 @@ function TableIntro({
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [1, 1000],
+        NoOfProjects: [1, 500],
         company: "",
       });
       onApplyFilters({});
       triggerPortfolioClearFilters();
       setIsPortfolioFilterApplied(false);
+    }
+    if (page === "project") {
+      setProjectFilterState({
+        companyId: [],
+        portfolioId: [],
+        accountingYear: [],
+        accYear: "",
+        company: "",
+        project: "",
+      });
+      onApplyFilters({});
+      triggerProjectClearFilters();
+      setIsProjectFilterApplied(false);
     }
   };
 
@@ -275,6 +295,26 @@ function TableIntro({
         {page === "portfolio" &&
           areFiltersApplied(appliedFilters) &&
           isPortfolioFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
+        {page === "project" &&
+          areFiltersApplied(appliedFilters) &&
+          isProjectFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span

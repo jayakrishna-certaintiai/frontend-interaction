@@ -12,6 +12,8 @@ import SliderInput from "../FilterComponents/SliderInput";
 // import MonthSelector from "../FilterComponents/MonthSelector";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import PortfolioFilters from "../Portfolios/PortfolioFilters";
+import ProjectFilters from "../Projects/ProjectFilters";
+import { ProjectContext } from "../../context/ProjectContext";
 
 const styles = {
   drawerPaper: {
@@ -122,10 +124,18 @@ function FilterPanel({
     setIsFilterApplied,
   } = useContext(DocumentContext);
   const {
+    portfolioFilters,
     setPortfolioFilters,
     triggerPortfolioClearFilters,
     setIsPortfolioFilterApplied,
   } = useContext(PortfolioContext);
+  const {
+    fetchProjects,
+    projectFilterState,
+    setProjectFilterState,
+    triggerProjectClearFilters,
+    setIsProjectFilterApplied,
+  } = useContext(ProjectContext);
   let documentOptions;
   useEffect(() => {
     const shouldFetchWithFilters =
@@ -148,8 +158,6 @@ function FilterPanel({
     }
   }, [docFilterState]);
 
-  const { portfolioFilters } = useContext(PortfolioContext);
-
   let portfolioOptions;
   useEffect(() => {
     const shouldFetchWithFiltersPortfolio =
@@ -169,6 +177,27 @@ function FilterPanel({
       };
     }
   }, [portfolioFilters]);
+  let projectsOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState.companyId.length > 0 ||
+      projectFilterState.portfolioId.length > 0 ||
+      projectFilterState.accountingYear.length > 0;
+
+    if (shouldFetchWithFiltersProjects) {
+      projectsOptions = {
+        ...(projectFilterState.companyId.length > 0 && {
+          companyId: projectFilterState.companyId,
+        }),
+        ...(projectFilterState.portfolioId.length > 0 && {
+          portfolioId: projectFilterState.portfolioId,
+        }),
+        ...(projectFilterState.accountingYear.length > 0 && {
+          accountingYear: projectFilterState.accountingYear,
+        }),
+      };
+    }
+  }, [projectFilterState]);
 
   const clearFilters = () => {
     if (page === "document") {
@@ -186,12 +215,25 @@ function FilterPanel({
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [1, 1000],
+        NoOfProjects: [1, 500],
         company: "",
       });
       onApplyFilters({});
       triggerPortfolioClearFilters();
       setIsPortfolioFilterApplied(false);
+    }
+    if (page === "project") {
+      setProjectFilterState({
+        companyId: [],
+        portfolioId: [],
+        accountingYear: [],
+        accYear: "",
+        company: "",
+        project: "",
+      });
+      onApplyFilters({});
+      triggerProjectClearFilters();
+      setIsProjectFilterApplied(false);
     }
   };
 
@@ -202,6 +244,10 @@ function FilterPanel({
     if (page === "portfolio") {
       onApplyFilters(portfolioOptions);
     }
+    if (page === "project") {
+      onApplyFilters(projectsOptions);
+    }
+    // handleClose();
   };
   return (
     <Drawer
@@ -248,54 +294,10 @@ function FilterPanel({
             p: 2,
           }}
         >
-          {/* <CompanySelector
-            company={filters.company?.props?.value}
-            handleCompanyChange={handleFilterChange("company")}
-          /> */}
           {page === "project" && (
-            <PortfolioSelector
-              portfolio={filters.portfolio?.props?.value}
-              handlePortfolioChange={handleFilterChange("portfolio")}
-            />
+            <ProjectFilters clientData={documentClientData} />
           )}
-          {page === "project" && (
-            <AccYearSelector
-              accYear={filters.accYear?.props?.value}
-              handleAccYearChange={handleFilterChange("accYear")}
-            />
-          )}
-          {/* {page === "contact" && (
-            <TitleSelector
-              title={filters.title?.props?.value}
-              handleTitleChange={handleFilterChange("title")}
-            />
-          )} */}
-          {/* {page === "timesheet" && (
-            <MonthSelector
-              month={filters.month?.props?.value}
-              handleMonthChange={handleFilterChange("month")}
-            />
-          )} */}
 
-          {page === "project" && (
-            <>
-              <SliderInput
-                label="Total Expense"
-                min={0}
-                max={213}
-                value={filters.totalExpense}
-                onChange={handleFilterChange("totalExpense")}
-              />
-
-              <SliderInput
-                label="R&D Expense"
-                min={11}
-                max={213}
-                value={filters.rndValue}
-                onChange={handleFilterChange("rndValue")}
-              />
-            </>
-          )}
           {page === "portfolio" && (
             <PortfolioFilters clientData={documentClientData} />
           )}
