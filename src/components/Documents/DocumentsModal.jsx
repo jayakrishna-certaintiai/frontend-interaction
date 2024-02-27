@@ -137,12 +137,29 @@ const DocumentsModal = ({
     }
 
     if (isValid && type === "upload" && files.length > 0 && companyId && doc) {
+      let relatedTo;
+      if (page === "project") {
+        relatedTo = "projects";
+      } else if (page === "company") {
+        relatedTo = "clients";
+      } else {
+        relatedTo = isProjectEnabled && projectId ? "projects" : "clients";
+      }
+
+      let relationId;
+      if (page === "project") {
+        relationId = projId;
+      } else if (page === "company") {
+        relationId = comId;
+      } else {
+        relationId = isProjectEnabled && projectId ? projectId : companyId;
+      }
       const submissionData = {
         files,
-        companyId,
+        companyId: page === "company" || page === "project" ? comId : companyId,
         doc,
-        relatedTo: isProjectEnabled && projectId ? "projects" : "clients",
-        relationId: isProjectEnabled && projectId ? projectId : companyId,
+        relatedTo,
+        relationId,
       };
 
       handleSubmit(submissionData)
@@ -218,6 +235,15 @@ const DocumentsModal = ({
   };
 
   useEffect(() => {
+    if (page === "company" || page === "project") {
+      setCompany(comName);
+    }
+    if (page === "project") {
+      setProject(projName);
+    }
+  }, [comName, projName]);
+
+  useEffect(() => {
     // If comId is provided, use it to fetch projects directly
     if (comId) {
       fetchProjects(comId);
@@ -263,14 +289,17 @@ const DocumentsModal = ({
             disabled={isClientSelectDisabled}
             error={clientError}
           />
-          <ProjectSelect
-            isProjectEnabled={isProjectEnabled}
-            handleCheckboxChange={handleCheckboxChange}
-            companyProjects={companyProjects}
-            project={project}
-            setProject={setProject}
-            disabled={isProjectSelectDisabled}
-          />
+          {!(page === "company") && (
+            <ProjectSelect
+              isProjectEnabled={isProjectEnabled}
+              handleCheckboxChange={handleCheckboxChange}
+              companyProjects={companyProjects}
+              project={project}
+              setProject={setProject}
+              disabled={isProjectSelectDisabled}
+              page={page}
+            />
+          )}
           <DocumentTypeSelect
             docType={docType}
             doc={doc}

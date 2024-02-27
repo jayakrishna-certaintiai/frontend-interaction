@@ -58,6 +58,7 @@ function ProjectsInfo() {
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setDetailLatestUpdateTime] =
     useState("Just now");
+  const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -71,12 +72,18 @@ function ProjectsInfo() {
   const projectId = data?.projectId;
   const companyId = data?.companyId;
 
+  const handleDocumentUploadSuccess = () => {
+    setShouldRefetch(true);
+  };
+
   useEffect(() => {
     fetchDocuments({
+      companyIds: [companyId?.toString()],
       relatedTo: "projects",
       relationId: projectId?.toString(),
     });
-  }, [projectId]);
+    setShouldRefetch(false);
+  }, [projectId, shouldRefetch]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -282,6 +289,7 @@ function ProjectsInfo() {
                 <Documents
                   data={documents}
                   page="project"
+                  onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
                   comId={companyId}
                   comName={data?.companyName}
                   projId={projectId}

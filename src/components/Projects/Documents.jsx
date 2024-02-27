@@ -25,10 +25,18 @@ const tableData = {
 
 const documentType = ["SOW", "Technical Documents"];
 
-function Documents({ data, page, comId, comName, projId, projName }) {
+function Documents({
+  data,
+  page,
+  comId,
+  comName,
+  projId,
+  projName,
+  onClientDocumentUploadSuccess,
+  onProjectDocumentUploadSuccess,
+}) {
   const [modalOpen, setModalOpen] = useState(false);
   const { clientData } = useContext(ClientContext);
-  const { fetchDocuments } = useContext(DocumentContext);
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -36,6 +44,14 @@ function Documents({ data, page, comId, comName, projId, projName }) {
 
   const handleUploadClick = () => {
     setModalOpen(true);
+  };
+
+  const handleDocumentUploadSuccess = () => {
+    if (page === "company") {
+      onClientDocumentUploadSuccess();
+    } else {
+      onProjectDocumentUploadSuccess();
+    }
   };
 
   const handleFormSubmit = async (formData) => {
@@ -61,7 +77,7 @@ function Documents({ data, page, comId, comName, projId, projName }) {
           },
         })
         .then((response) => {
-          fetchDocuments();
+          handleDocumentUploadSuccess();
           handleModalClose();
           return response;
         })
