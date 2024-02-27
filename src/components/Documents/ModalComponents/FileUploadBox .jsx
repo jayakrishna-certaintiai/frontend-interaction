@@ -53,6 +53,7 @@ const FileUploadBox = ({ fileNames, handleFileChange, handleFileDrop, handleClea
           </span>{" "}
           from your computer
         </Typography>
+        <Typography sx={{color:"red", fontSize:"13px"}}>supported formats(".pdf", ".docx", ".xlsx")</Typography>
         {fileNames?.length > 0 && (
           <Box
             sx={{
