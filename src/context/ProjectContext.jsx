@@ -5,45 +5,62 @@ import { BaseURL } from "../constants/Baseurl";
 export const ProjectContext = createContext();
 
 export const ProjectProvider = ({ children }) => {
-  const [projectData, setProjectData] = useState([]);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [projects, setProjects] = useState([]);
+  const [projectFilterState, setProjectFilterState] = useState({
+    companyId: [],
+    portfolioId: [],
+    accountingYear: [],
+    accYear: "",
+    company: "",
+    project: "",
+  });
+  const [clearProjectFilterTrigger, setClearProjectFilterTrigger] =
+    useState(false);
+  const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
 
-  useEffect(() => {
+  const triggerProjectClearFilters = () => {
+    setClearProjectFilterTrigger((prev) => !prev);
+  };
+
+  const fetchProjects = async (options = {}) => {
     const userId = localStorage.getItem("userid");
-    if (!userId) {
-      console.error("User ID not found.");
-      setError("User ID not found.");
-      setLoading(false);
-      return;
+    const queryParams = new URLSearchParams();
+    if (options.companyId)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+    if (options.portfolioId)
+      queryParams.append("portfolioIds", JSON.stringify(options.portfolioId));
+    if (options.accountingYear)
+      queryParams.append(
+        "accountingYears",
+        JSON.stringify(options.accountingYear)
+      );
+
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/projects/${userId}/a0ds/get-projects${
+      queryString ? `?${queryString}` : ""
+    }`;
+    setIsProjectFilterApplied(queryString);
+    try {
+      const response = await axios.get(url);
+      setProjects(response.data.data);
+    } catch (error) {
+      console.error("Failed to fetch Projects:", error);
     }
-
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/projects/${userId}/a0ds/get-projects`
-        );
-        setProjectData(response.data.data);
-      } catch (error) {
-        console.error(error);
-        setError(error.toString());
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  const contextValue = {
-    projectData,
-    loading,
-    error,
   };
 
   return (
-    <ProjectContext.Provider value={contextValue}>
+    <ProjectContext.Provider
+      value={{
+        projects,
+        fetchProjects,
+        projectFilterState,
+        setProjectFilterState,
+        triggerProjectClearFilters,
+        clearProjectFilterTrigger,
+        isProjectFilterApplied,
+        setIsProjectFilterApplied,
+      }}
+    >
       {children}
     </ProjectContext.Provider>
   );

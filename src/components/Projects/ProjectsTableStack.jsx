@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from "react";
 import { Table, TableContainer } from "@mui/material";
-import TableIntro from "../Common/TableIntro";
-import TableHeader from "../Common/TableHeader";
-import ProjectsTableBody from "./ProjectsTableBody";
+import React, { useContext, useEffect, useState } from "react";
+import { ClientContext } from "../../context/ClientContext";
+import { ProjectContext } from "../../context/ProjectContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import CustomPagination from "../Common/CustomPagination";
+import TableHeader from "../Common/TableHeader";
+import TableIntro from "../Common/TableIntro";
 import ProjectModal from "./ProjectModal";
+import ProjectsTableBody from "./ProjectsTableBody";
 
 const tableData = {
   columns: [
@@ -20,12 +23,61 @@ const tableData = {
   ],
 };
 
-function ProjectsTableStack({ data, getData, latestUpdateTime }) {
+function ProjectsTableStack({ latestUpdateTime }) {
+  const {
+    projects,
+    fetchProjects,
+    projectFilterState,
+    setIsProjectFilterApplied,
+  } = useContext(ProjectContext);
+  const { clientData, fetchClientData } = useContext(ClientContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+
+  const appliedFilters = {
+    Clients: projectFilterState.company,
+    Projects: projectFilterState.project,
+    AccountingYear: projectFilterState.accYear,
+  };
+
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState.companyId.length > 0 ||
+      projectFilterState.portfolioId.length > 0 ||
+      projectFilterState.accountingYear.length > 0;
+    if (shouldFetchWithFiltersProjects) {
+      let options = {
+        ...(projectFilterState.companyId.length > 0 && {
+          companyId: projectFilterState.companyId,
+        }),
+        ...(projectFilterState.portfolioId.length > 0 && {
+          portfolioId: projectFilterState.portfolioId,
+        }),
+        ...(projectFilterState.accountingYear.length > 0 && {
+          accountingYear: projectFilterState.accountingYear,
+        }),
+      };
+      fetchProjects(options);
+    } else {
+      fetchProjects();
+    }
+  }, []);
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchProjects(filters);
+      // setIsProjectFilterApplied(true);
+    } else {
+      alert("Please select at least one filter before applying.");
+    }
+  };
+
+  useEffect(() => {
+    fetchClientData();
+  }, []);
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -61,28 +113,33 @@ function ProjectsTableStack({ data, getData, latestUpdateTime }) {
   };
 
   useEffect(() => {
-    if (data) {
-      const filteredData = data?.filter(
+    if (projects) {
+      const filteredData = projects?.filter(
         (task) =>
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
+          task.firstName.toLowerCase().includes(search.toLowerCase()) ||
+          task.lastName.toLowerCase().includes(search.toLowerCase()) ||
+          task.middleName.toLowerCase().includes(search.toLowerCase()) ||
+          task.companyName.toLowerCase().includes(search.toLowerCase()) ||
           task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toString()?.includes(search) ||
-          task?.accountingYear?.toString()?.includes(search)
-        // Add more conditions as needed
+          task?.accountingYear?.toString()?.includes(search) ||
+          task?.TotalExpense?.toString()?.includes(search) ||
+          task?.RnDExpenseCumulative?.toString()?.includes(search)
+        // Add more conditions as needed TotalExpense RnDExpenseCumulative
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [data, search]);
+  }, [projects, search]);
   return (
     <>
       <TableIntro
         heading={"All Projects"}
         btnName={"New Project"}
         page={"project"}
-        data={data}
+        data={projects}
         totalItems={filteredRows?.length || 0}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
@@ -90,16 +147,23 @@ function ProjectsTableStack({ data, getData, latestUpdateTime }) {
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}
+        documentClientData={clientData}
+        onApplyFilters={applyFiltersAndFetch}
+        appliedFilters={appliedFilters}
       />
-      <ProjectModal open={modalOpen} getData={getData} handleClose={handleModalClose} />
+      <ProjectModal
+        open={modalOpen}
+        getData={fetchProjects}
+        handleClose={handleModalClose}
+      />
       <TableContainer
-        // sx={{
-        //   scrollbarWidth: "none",
-        //   msOverflowStyle: "none",
-        //   "&::-webkit-scrollbar": {
-        //     display: "none",
-        //   },
-        // }}
+      // sx={{
+      //   scrollbarWidth: "none",
+      //   msOverflowStyle: "none",
+      //   "&::-webkit-scrollbar": {
+      //     display: "none",
+      //   },
+      // }}
       >
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
