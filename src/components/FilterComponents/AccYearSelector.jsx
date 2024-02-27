@@ -1,51 +1,62 @@
 import React from "react";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-const styles = {
-  label: {
-    fontWeight: 500,
-    color: "#404040",
-    fontSize: "13px",
-  },
-  formControl: {
-    my: 1,
-    minWidth: 120,
-    borderRadius: "20px",
-  },
-  select: {
-    borderRadius: "20px",
-    height: "30px",
-    width: "240px",
-    // marginLeft: "7px",
-  },
-};
-
-const AccYearSelector = ({ accYear, handleAccYearChange }) => (
-  <>
-    <InputLabel sx={{ ...styles.label}}>Accounting Year</InputLabel>
-    <FormControl variant="outlined" sx={styles.formControl}>
-      <Select
-        id="accYear-select-outlined"
-        value={accYear}
-        onChange={handleAccYearChange}
-        displayEmpty
-        renderValue={
-          accYear !== undefined
-            ? undefined
-            : () => (
-                <span style={{ color: "#9F9F9F", fontSize: "13px" }}>
-                  Select Accounting Year
-                </span>
-              )
-        }
-        sx={styles.select}
-      >
-        <MenuItem value={"2022"}>2022</MenuItem>
-        <MenuItem value={"2022"}>2023</MenuItem>
-        <MenuItem value={"2022"}>2024</MenuItem>
-      </Select>
-    </FormControl>
-  </>
-);
+function AccYearSelector({
+  accountingYear,
+  setAccountingYear,
+  disabled,
+  error,
+}) {
+  return (
+    <>
+      <FilterCustomAutocomplete
+        label=""
+        placeholder="Select Accounting Year"
+        options={[
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026",
+          "2027",
+          "2028",
+          "2029",
+          "2030",
+          "2031",
+          "2032",
+          "2033",
+          "2034",
+          "2035",
+          "2036",
+          "2037",
+          "2038",
+          "2039",
+          "2040",
+        ]}
+        value={accountingYear}
+        onChange={(event, newValue) => {
+          setAccountingYear(newValue ?? "");
+        }}
+        inputValue={accountingYear}
+        onInputChange={(event, newInputValue) => {
+          setAccountingYear(newInputValue ?? "");
+        }}
+        heading={"Accounting Year"}
+      />
+    </>
+  );
+}
 
 export default AccYearSelector;

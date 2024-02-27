@@ -1,49 +1,27 @@
 import React from "react";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-const styles = {
-  label: {
-    fontWeight: 500,
-    color: "#404040",
-    fontSize: "13px",
-  },
-  formControl: {
-    my: 1,
-    minWidth: 120,
-    borderRadius: "20px",
-  },
-  select: {
-    borderRadius: "20px",
-    height: "30px",
-    width: "240px",
-    // marginLeft: "7px",
-  },
-};
-
-const PortfolioSelector = ({ portfolio, handlePortfolioChange }) => (
-  <>
-    <InputLabel sx={{ ...styles.label }}>Portfolio</InputLabel>
-    <FormControl variant="outlined" sx={styles.formControl}>
-      <Select
-        id="portfolio-select-outlined"
-        value={portfolio}
-        onChange={handlePortfolioChange}
-        displayEmpty
-        renderValue={
-          portfolio !== undefined
-            ? undefined
-            : () => (
-                <span style={{ color: "#9F9F9F", fontSize: "13px" }}>
-                  Select Portfolio
-                </span>
-              )
+function PortfolioSelector({ clients, project, setProject, disabled, error }) {
+  return (
+    <>
+      <FilterCustomAutocomplete
+        label=""
+        placeholder="Select Portfolio"
+        options={
+          clients?.map((client) => client?.name) ?? ["portfolio1"]
         }
-        sx={styles.select}
-      >
-        <MenuItem value={"Rogers"}>Rogers</MenuItem>
-      </Select>
-    </FormControl>
-  </>
-);
+        value={project}
+        onChange={(event, newValue) => {
+          setProject(newValue ?? "");
+        }}
+        inputValue={project}
+        onInputChange={(event, newInputValue) => {
+          setProject(newInputValue ?? "");
+        }}
+        heading={"Portfolio"}
+      />
+    </>
+  );
+}
 
 export default PortfolioSelector;

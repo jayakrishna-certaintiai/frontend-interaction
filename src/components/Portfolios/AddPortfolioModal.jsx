@@ -56,7 +56,7 @@ const styles = {
     margin: "auto",
     maxWidth: "90%",
     width: 750,
-    height: 650,
+    height: 660,
   },
   titleStyle: {
     textAlign: "left",
@@ -164,15 +164,18 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
         setCompanyProjects(response3.data.data);
         setSelected([]);
         setLoading(false);
+        setCompanyVal(false);
       } else {
         console.error("companyId not available in data object");
         setLoading(false);
         setCompanyProjects([]);
+        // setCompanyVal(true);
       }
     } catch (error) {
       console.error(error);
       setLoading(false);
       setCompanyProjects([]);
+      setCompanyVal(true);
     }
   };
 
@@ -258,6 +261,8 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
             response.data.error.message || "Failed to adding new portfolio.",
         }
       );
+    } else {
+      CheckValidation();
     }
   };
   const CheckValidation = () => {
@@ -281,8 +286,13 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
     }
   };
   useEffect(() => {
-    CheckValidation();
-  }, [portfolioName, company, selected]);
+    if (selected.length === 0) {
+      setProjectVal(true);
+    }
+    if (selected.length !== 0) {
+      setProjectVal(false);
+    }
+  }, [selected]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -310,32 +320,63 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
           <Box>
             <InputLabel sx={styles.label}>
               Portfolio Name<span style={{ color: "#FD5707" }}>*</span>
-              {nameVal && <span style={{ color: "#FD5707" }}>Required</span>}
             </InputLabel>
             <InputBase
               type="text"
               required
               sx={{
                 ...styles.inputBase,
-                width: "300px",
+                width: "330px",
               }}
               name="portfolioName"
               value={portfolioName}
-              onChange={(e) => setPortfolioName(e.target.value)}
+              onChange={(e) => {
+                setPortfolioName(e.target.value);
+                if (portfolioName === "") {
+                  setNameVal(true);
+                }
+                if (portfolioName !== "") {
+                  setNameVal(false);
+                }
+              }}
+              onBlur={() => {
+                if (portfolioName === "") {
+                  setNameVal(true);
+                }
+                if (portfolioName !== "") {
+                  setNameVal(false);
+                }
+              }}
             />
+            {nameVal && <div style={{ color: "#FD5707" }}>Required</div>}
           </Box>
           <Box>
             <InputLabel sx={styles.label}>
               Client<span style={{ color: "#FD5707" }}>*</span>
-              {companyVal && <span style={{ color: "#FD5707" }}>Required</span>}
             </InputLabel>
             <Select
               required
               value={company}
-              onChange={(e) => setCompany(e.target.value)}
+              onChange={(e) => {
+                setCompany(e.target.value);
+                if (company === null) {
+                  setCompanyVal(true);
+                }
+                if (company !== null) {
+                  setCompanyVal(false);
+                }
+              }}
+              onBlur={() => {
+                if (company === null) {
+                  setCompanyVal(true);
+                }
+                if (company !== null) {
+                  setCompanyVal(false);
+                }
+              }}
               sx={{
                 ...styles.inputBase,
-                width: "300px",
+                width: "330px",
                 border: "none",
               }}
             >
@@ -345,12 +386,12 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                 </MenuItem>
               ))}
             </Select>
+            {companyVal && <div style={{ color: "#FD5707" }}>Required</div>}
           </Box>
         </Box>
         <Box sx={{ px: 2 }}>
           <InputLabel sx={styles.label}>
             Projects<span style={{ color: "#FD5707" }}>*</span>
-            {projectVal && <span style={{ color: "#FD5707" }}>Required</span>}
           </InputLabel>
           <InputBase
             type="text"
@@ -369,6 +410,9 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
           />
         </Box>
         <Box sx={{ px: 2 }}>
+          {projectVal && (
+            <span style={{ color: "#FD5707" }}>Project is required</span>
+          )}
           <TableContainer sx={{ height: 300 }}>
             <Table stickyHeader aria-label="simple table">
               <TableHead>
@@ -379,7 +423,9 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                   >
                     <Checkbox
                       color="primary"
-                      onChange={handleSelectAllClick}
+                      onChange={(e) => {
+                        handleSelectAllClick(e);
+                      }}
                       inputProps={{
                         "aria-label": "select all desserts",
                       }}
@@ -414,7 +460,9 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                     return (
                       <TableRow
                         hover
-                        onClick={(event) => handleClick(event, row.projectId)}
+                        onClick={(event) => {
+                          handleClick(event, row.projectId);
+                        }}
                         role="checkbox"
                         aria-checked={isItemSelected}
                         tabIndex={-1}

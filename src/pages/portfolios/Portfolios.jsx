@@ -1,19 +1,15 @@
 import { Paper, Table, TableContainer } from "@mui/material";
-import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import AddPortfolioModal from "../../components/Portfolios/AddPortfolioModal";
 import PortfoliosTableBody from "../../components/Portfolios/PortfoliosTableBody";
-import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
-import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 const tableData = {
   columns: [
     "Name",
@@ -48,11 +44,10 @@ function Portfolios() {
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
-  const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { clientData } = useContext(ClientContext);
+  const { clientData, fetchClientData } = useContext(ClientContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleUploadClick = () => {
@@ -115,6 +110,10 @@ function Portfolios() {
     } else {
       fetchPortfolios();
     }
+  }, []);
+
+  useEffect(() => {
+    fetchClientData();
   }, []);
 
   const handleSearch = (input) => {
