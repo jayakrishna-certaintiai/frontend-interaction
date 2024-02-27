@@ -12,6 +12,8 @@ import { AuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { PortfolioContext } from "../../context/PortfolioContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 const tableData = {
   columns: [
     "Name",
@@ -37,6 +39,12 @@ const tableData = {
 };
 
 function Portfolios() {
+  const {
+    portfolioFilters,
+    portfolios,
+    fetchPortfolios,
+    setIsPortfolioFilterApplied,
+  } = useContext(PortfolioContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -44,8 +52,8 @@ function Portfolios() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { clientIds } = useContext(AuthContext);
-  const totalPages = Math.ceil(data?.length / itemsPerPage);
+  const { clientData } = useContext(ClientContext);
+  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleUploadClick = () => {
     setModalOpen(true);
@@ -75,34 +83,38 @@ function Portfolios() {
     currentData.push(placeholderRow);
   }
 
-  useEffect(() => {
-    console.log(clientIds);
-  }, [clientIds]);
-
-  const fetchData = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
-    const queryParams = new URLSearchParams();
-    if (options.companyIds)
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.minProjects) queryParams.append("minProjects", options.minProjects);
-    if (options.maxProjects)
-      queryParams.append("maxProjects", options.maxProjects);
-    const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/portfolios/${userId}/get-portfolios${
-      queryString ? `?${queryString}` : ""
-    }`;
-    try {
-      const response = await axios.get(url);
-      setData(response.data.data);
-    } catch (error) {
-      console.error(error);
+  const appliedFilters = {
+    Clients: portfolioFilters.company,
+    MinimumProjects: portfolioFilters.NoOfProjects[0],
+    MaximumProjects: portfolioFilters.NoOfProjects[1],
+  };
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchPortfolios(filters);
+      setIsPortfolioFilterApplied(true);
+    } else {
+      alert("Please select at least one filter before applying.");
     }
   };
-  // ?companyIds=${JSON.stringify(
-  //   clientIds
-  // )}&minProjects=1&maxProjects=10000
   useEffect(() => {
-    fetchData();
+    const shouldFetchWithFiltersPortfolio =
+      portfolioFilters.companyId.length > 0;
+    if (shouldFetchWithFiltersPortfolio) {
+      let portfolioOptions = {
+        ...(portfolioFilters.companyId.length > 0 && {
+          companyIds: portfolioFilters.companyId,
+        }),
+        ...(portfolioFilters.projectId && {
+          minProjects: portfolioFilters.NoOfProjects[0],
+        }),
+        ...(portfolioFilters.document && {
+          maxProjects: portfolioFilters.NoOfProjects[1],
+        }),
+      };
+      fetchPortfolios(portfolioOptions);
+    } else {
+      fetchPortfolios();
+    }
   }, []);
 
   const handleSearch = (input) => {
@@ -110,8 +122,8 @@ function Portfolios() {
   };
 
   useEffect(() => {
-    if (data) {
-      const filteredData = data?.filter(
+    if (portfolios) {
+      const filteredData = portfolios?.filter(
         (task) =>
           task?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -128,12 +140,12 @@ function Portfolios() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [data, search]);
+  }, [portfolios, search]);
 
   useEffect(() => {
-    const timeDifference = getTimeDifference(data, "createdOn");
+    const timeDifference = getTimeDifference(portfolios, "createdOn");
     setLatestUpdateTime(timeDifference);
-  }, [data]);
+  }, [portfolios]);
 
   return (
     <>
@@ -153,7 +165,6 @@ function Portfolios() {
           heading={"All Portfolios"}
           btnName={"New Portfolio"}
           page={"portfolio"}
-          data={data}
           totalItems={filteredRows?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
@@ -161,11 +172,14 @@ function Portfolios() {
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime?.difference}
           items={["All Portfolios", "Recently Viewed"]}
+          onApplyFilters={applyFiltersAndFetch}
+          appliedFilters={appliedFilters}
+          documentClientData={clientData}
         />
         <AddPortfolioModal
           open={modalOpen}
           handleClose={handleModalClose}
-          fetchParentData={fetchData}
+          fetchParentData={fetchPortfolios}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
