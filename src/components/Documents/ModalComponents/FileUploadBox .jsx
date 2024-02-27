@@ -1,8 +1,14 @@
-import React from 'react';
-import { Box, Typography, Button } from '@mui/material';
+import React from "react";
+import { Box, Typography, Button } from "@mui/material";
 import { GoUpload } from "react-icons/go";
 
-const FileUploadBox = ({ fileNames, handleFileChange, handleFileDrop, handleClearFile }) => {
+const FileUploadBox = ({
+  fileNames,
+  handleFileChange,
+  handleFileDrop,
+  handleClearFile,
+  uploadError
+}) => {
   return (
     <Box
       sx={{
@@ -30,7 +36,7 @@ const FileUploadBox = ({ fileNames, handleFileChange, handleFileDrop, handleClea
         }}
         onClick={() => {
           const fileInput = document.getElementById("file-input");
-          fileInput.value = ""; 
+          fileInput.value = "";
           fileInput.click();
         }}
       >
@@ -40,6 +46,7 @@ const FileUploadBox = ({ fileNames, handleFileChange, handleFileDrop, handleClea
           hidden
           multiple
           onChange={handleFileChange}
+          accept=".xlsx,.pdf,.docx"
         />
         <GoUpload style={{ fontSize: "17px", color: "#00A398" }} />
         <Typography sx={{ color: "#00A398" }}>Upload</Typography>
@@ -53,7 +60,9 @@ const FileUploadBox = ({ fileNames, handleFileChange, handleFileDrop, handleClea
           </span>{" "}
           from your computer
         </Typography>
-        <Typography sx={{color:"red", fontSize:"13px"}}>supported formats(".pdf", ".docx", ".xlsx")</Typography>
+        <Typography sx={{ color: "#FD5707", fontSize: "13px" }}>
+          supported formats(".pdf", ".docx", ".xlsx")
+        </Typography>
         {fileNames?.length > 0 && (
           <Box
             sx={{
@@ -80,6 +89,8 @@ const FileUploadBox = ({ fileNames, handleFileChange, handleFileDrop, handleClea
           Clear
         </Button>
       )}
+
+      {uploadError && <Typography color="error">{uploadError}</Typography>}
     </Box>
   );
 };
