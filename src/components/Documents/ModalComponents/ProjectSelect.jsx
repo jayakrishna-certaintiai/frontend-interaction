@@ -8,7 +8,7 @@ const styles = {
     color: "#404040",
     fontSize: "14px",
     fontWeight: 600,
-    mb:"5px"
+    mb: "5px",
   },
 };
 
@@ -19,6 +19,7 @@ const ProjectSelect = ({
   project,
   setProject,
   disabled,
+  page,
 }) => {
   return (
     <Box>
@@ -31,8 +32,9 @@ const ProjectSelect = ({
             p: 0,
             pr: 1,
           }}
-          checked={isProjectEnabled}
+          checked={page === "project" ? true : isProjectEnabled}
           onChange={handleCheckboxChange}
+          disabled={page === "project" ? true : false}
         />
         Project
       </InputLabel>
