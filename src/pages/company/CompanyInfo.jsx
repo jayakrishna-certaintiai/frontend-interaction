@@ -61,6 +61,7 @@ function CompanyInfo() {
   const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
     useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
+  const [shouldRefetch, setShouldRefetch] = useState(false);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -71,6 +72,10 @@ function CompanyInfo() {
     setData(selectedItemData);
   };
   const companyId = data?.companyId;
+
+  const handleDocumentUploadSuccess = () => {
+    setShouldRefetch(true);
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -139,10 +144,10 @@ function CompanyInfo() {
 
   useEffect(() => {
     fetchDocuments({
-      relatedTo: "clients",
       relationId: companyId?.toString(),
     });
-  }, [companyId]);
+    setShouldRefetch(false);
+  }, [companyId, shouldRefetch]);
 
   const processData = (dates, totalBudgets, totalExpenses, rndExpenses) => {
     // Step 1: Combine the arrays into a single arr ay of objects
@@ -327,6 +332,7 @@ function CompanyInfo() {
               {selectedTab === "Documents" && (
                 <Documents
                   data={documents}
+                  onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
                   page="company"
                   comId={companyId}
                   comName={data?.companyName}
