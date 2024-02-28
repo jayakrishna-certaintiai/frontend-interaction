@@ -38,13 +38,20 @@ function DocumentTableBody({ filledRows }) {
                 iconMapping[getType(row?.documentName)?.toLowerCase()]}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              {row?.documentName || ""}
+              <a
+                href={row?.documentPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#00A398" }}
+              >
+                {row?.documentName || ""}
+              </a>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.modifiedBy || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {<MoreVertIcon sx={{ color: "#9F9F9F" }} />}
             </TableCell>

@@ -32,8 +32,16 @@ function DocumentsTableBody({ data }) {
                 iconMapping[getType(row?.documentName)?.toLowerCase()]}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <span>{row?.documentName || ""}</span>
+              <a
+                href={row?.documentPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{color:"#00A398"}}
+              >
+                <span>{row?.documentName || ""}</span>
+              </a>
             </TableCell>
+
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.RnDScope || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
@@ -44,7 +52,7 @@ function DocumentsTableBody({ data }) {
               {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.createdBy ? row?.createdBy : ""}
+              {row?.modifiedBy ? row?.modifiedBy : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.documentId && (
