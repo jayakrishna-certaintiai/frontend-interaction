@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import UpdationDetails from "../Common/UpdationDetails";
-import { Box } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import BasicDetails from "./Details/BasicDetails";
@@ -8,11 +8,15 @@ import ProjectTimeline from "./Details/ProjectTimeline";
 import AdditionalDetails from "./Details/AdditionalDetails";
 import Milestones from "./Details/Milestones";
 import { ClientContext } from "../../context/ClientContext";
+import EditIcon from "@mui/icons-material/Edit";
 
 const styles = {
   mainBox: {
+    display: "flex",
+    justifyContent: "space-between",
+    px: 2,
+    py: 1,
     borderTop: "1px solid #E4E4E4",
-    p: 1,
   },
   textStyle: { fontWeight: 600, px: 2, mt: 1 },
   flexBox: {
@@ -46,6 +50,22 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
+  updateInfo: {
+    color: "#9F9F9F",
+    fontSize: "12px",
+  },
+  editButton: {
+    borderRadius: "20px",
+    backgroundColor: "#00A398",
+    color: "white",
+    textTransform: "capitalize",
+    height: "30px",
+    "&:hover": { backgroundColor: "#00A398" },
+  },
+  editIcon: {
+    fontSize: "20px",
+    mr: 1,
+  },
 };
 
 function Details({ data, latestUpdateTime, modifiedBy }) {
@@ -64,10 +84,10 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
     accountingYear: data?.overview?.[0]?.accountingYear || "",
     natureofProject: data?.overview?.[0]?.natureofProject || "",
     EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || "",
-    plannedDuration: data?.overview?.[0]?.plannedDuration || "",
+    plannedDuration: data?.overview?.[0]?.plannedDuration || 0,
     actualStartDate: data?.overview?.[0]?.actualStartDate || "",
     actualEndDate: data?.overview?.[0]?.actualEndDate || "",
-    actualDuration: data?.overview?.[0]?.actualDuration || "",
+    actualDuration: data?.overview?.[0]?.actualDuration || 0,
     successCriteria: data?.overview?.[0]?.successCriteria || "",
     techStack: data?.overview?.[0]?.techStack || "",
     description: data?.overview?.[0]?.description || "",
@@ -85,10 +105,10 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
       accountingYear: data?.overview?.[0]?.accountingYear || "",
       natureofProject: data?.overview?.[0]?.natureofProject || "",
       EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || "",
-      plannedDuration: data?.overview?.[0]?.plannedDuration || "",
+      plannedDuration: data?.overview?.[0]?.plannedDuration || 0,
       actualStartDate: data?.overview?.[0]?.actualStartDate || "",
       actualEndDate: data?.overview?.[0]?.actualEndDate || "",
-      actualDuration: data?.overview?.[0]?.actualDuration || "",
+      actualDuration: data?.overview?.[0]?.actualDuration || 0,
       successCriteria: data?.overview?.[0]?.successCriteria || "",
       techStack: data?.overview?.[0]?.techStack || "",
       description: data?.overview?.[0]?.description || "",
@@ -117,7 +137,9 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
       if (editMode) {
         try {
           const response = await axios.put(
-            `${BaseURL}/api/v1/projects/001/${data?.overview?.[0]?.companyId}/${data?.overview?.[0]?.projectId}/edit-project`,
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+              data?.overview?.[0]?.companyId
+            }/${data?.overview?.[0]?.projectId}/edit-project`,
             editedValues
           );
           setErrors({});
@@ -139,7 +161,9 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
     for (const milestone of newMilestones) {
       try {
         const response = await axios.post(
-          `${BaseURL}/api/v1/projects/001/${data?.overview?.[0]?.companyId}/${data?.overview?.[0]?.projectId}/add-new-milestone`,
+          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+            data?.overview?.[0]?.companyId
+          }/${data?.overview?.[0]?.projectId}/add-new-milestone`,
           milestone,
           { headers: { "Content-Type": "application/json" } }
         );
@@ -153,12 +177,41 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
   return (
     <>
       <Box sx={styles.mainBox}>
-        <UpdationDetails
-          handleEditClick={handleEditClick}
-          edit={editMode}
-          latestUpdateTime={latestUpdateTime}
-          modifiedBy={modifiedBy}
-        />
+        <Box>
+          <Typography sx={styles.updateInfo}>
+            Updated {latestUpdateTime}
+          </Typography>
+          <Typography sx={styles.updateInfo}>
+            Updated by: {modifiedBy}
+          </Typography>
+        </Box>
+        {editMode ? (
+          <div style={{ display: "flex", gap: "20px" }}>
+            <Button
+              variant="contained"
+              sx={styles.editButton}
+              onClick={() => setEditMode(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              sx={styles.editButton}
+              onClick={() => handleEditClick()}
+            >
+              Save Changes
+            </Button>
+          </div>
+        ) : (
+          <Button
+            variant="contained"
+            startIcon={<EditIcon sx={styles.editIcon} />}
+            sx={styles.editButton}
+            onClick={() => setEditMode(true)}
+          >
+            Edit
+          </Button>
+        )}
       </Box>
 
       <BasicDetails

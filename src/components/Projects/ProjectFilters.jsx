@@ -5,6 +5,8 @@ import AccYearSelector from "../FilterComponents/AccYearSelector";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 import { PortfolioContext } from "../../context/PortfolioContext";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 function ProjectFilters({ clientData }) {
   const {
@@ -12,10 +14,10 @@ function ProjectFilters({ clientData }) {
     setProjectFilterState,
     clearProjectFilterTrigger,
   } = useContext(ProjectContext);
-  const { portfolios, fetchPortfolios } = useContext(PortfolioContext);
   const [company, setCompany] = useState(projectFilterState.company);
   const [project, setProject] = useState(projectFilterState.project);
   const [accYear, setAccYear] = useState(projectFilterState.accYear);
+  const [portfolioList, setPortfolioList] = useState([]);
 
   useEffect(() => {
     setProjectFilterState({
@@ -32,7 +34,7 @@ function ProjectFilters({ clientData }) {
     setProjectFilterState({
       ...projectFilterState,
       portfolioId: [
-        portfolios?.find((proj) => proj?.name === project)?.portfolioId,
+        portfolioList?.find((proj) => proj?.name === project)?.portfolioId,
       ],
       project: project,
     });
@@ -50,22 +52,42 @@ function ProjectFilters({ clientData }) {
     console.log(projectFilterState);
   }, [projectFilterState]);
 
+  const fetchPortfolioList = async () => {
+    const userId = localStorage.getItem("userid");
+    let url;
+    if (projectFilterState.companyId.length > 0) {
+      url = `${BaseURL}/api/v1/portfolios/${userId}/get-portfolios?companyIds=${JSON.stringify(
+        projectFilterState.companyId
+      )}`;
+    } else {
+      url = `${BaseURL}/api/v1/portfolios/${userId}/get-portfolios`;
+    }
+
+    try {
+      const response = await axios.get(url);
+      setPortfolioList(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useEffect(() => {
-    // const shouldFetchWithFiltersPortfolio =
-    //   projectFilterState.companyId.length > 0;
-    // if (shouldFetchWithFiltersPortfolio) {
-    //   fetchPortfolios({ companyIds: projectFilterState.companyId });
-    // } else {
-    //   fetchPortfolios();
-    // }
-    fetchPortfolios();
-  }, []);
+    fetchPortfolioList();
+  }, [projectFilterState.companyId]);
 
   useEffect(() => {
     if (clearProjectFilterTrigger) {
       setCompany("");
       setProject("");
       setAccYear("");
+      setProjectFilterState({
+        companyId: [],
+        portfolioId: [],
+        accountingYear: [],
+        accYear: "",
+        company: "",
+        project: "",
+      });
     }
   }, [clearProjectFilterTrigger]);
 
@@ -77,7 +99,7 @@ function ProjectFilters({ clientData }) {
         setCompany={setCompany}
       />
       <PortfolioSelector
-        clients={portfolios}
+        clients={portfolioList}
         project={project}
         setProject={setProject}
       />

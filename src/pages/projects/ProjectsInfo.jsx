@@ -86,66 +86,63 @@ function ProjectsInfo() {
     });
     setShouldRefetch(false);
   }, [projectId, shouldRefetch]);
+  const fetchData = async () => {
+    const userId = localStorage.getItem("userid");
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/projects/${userId}/a0ds/get-projects`
+      );
+      setProjectsData(response.data.data);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/projects/${localStorage.getItem(
-            "userid"
-          )}/a0ds/get-projects`
+      if (projectId && companyId) {
+        const results = await Promise.allSettled([
+          axios.get(
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${projectId}/get-team-members`
+          ),
+          axios.get(
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${projectId}/get-project-financials`
+          ),
+
+          axios.get(
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${projectId}/project-details`
+          ),
+          axios.get(
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${projectId}/get-timesheets-by-project`
+          ),
+        ]);
+
+        const [response1, response2, response3, response4] = results.map(
+          (result) => (result.status === "fulfilled" ? result.value : null)
         );
-        setProjectsData(response.data.data);
+        setTeamData(response1.data.data);
 
-        if (projectId && companyId) {
-          const results = await Promise.allSettled([
-            axios.get(
-              `${BaseURL}/api/v1/projects/${localStorage.getItem(
-                "userid"
-              )}/${companyId}/${projectId}/get-team-members`
-            ),
-            axios.get(
-              `${BaseURL}/api/v1/projects/${localStorage.getItem(
-                "userid"
-              )}/${companyId}/${projectId}/get-project-financials`
-            ),
+        setFinancialData(response2.data.data);
+        // setTotalBudget(
+        //   response4.data.data?.map((item) => Number(item?.TotalExpense))
+        // );
+        setTotalExpense(response2.data.data?.TotalExpense);
+        setTotalBudget(response2.data.data?.TotalBudget);
+        setRndExpense(response2.data.data?.projectRnDExpense);
+        setDate(response2.data.data?.projectDate);
+        setDetails(response3.data.data);
 
-            axios.get(
-              `${BaseURL}/api/v1/projects/${localStorage.getItem(
-                "userid"
-              )}/${companyId}/${projectId}/project-details`
-            ),
-            axios.get(
-              `${BaseURL}/api/v1/projects/${localStorage.getItem(
-                "userid"
-              )}/${companyId}/${projectId}/get-timesheets-by-project`
-            ),
-          ]);
-
-          const [response1, response2, response3, response4] = results.map(
-            (result) => (result.status === "fulfilled" ? result.value : null)
-          );
-          setTeamData(response1.data.data);
-
-          setFinancialData(response2.data.data);
-          // setTotalBudget(
-          //   response4.data.data?.map((item) => Number(item?.TotalExpense))
-          // );
-          setTotalExpense(response2.data.data?.TotalExpense);
-          setTotalBudget(response2.data.data?.TotalBudget);
-          setRndExpense(response2.data.data?.projectRnDExpense);
-          setDate(response2.data.data?.projectDate);
-          setDetails(response3.data.data);
-
-          setTimesheetData(response4.data.data);
-        } else {
-          console.error("projectId not available in data object");
-        }
-      } catch (error) {
-        console.error(error);
+        setTimesheetData(response4.data.data);
+      } else {
+        console.error("projectId not available in data object");
       }
-    };
-
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  useEffect(() => {
     fetchData();
   }, [projectId, companyId]);
 
@@ -289,6 +286,8 @@ function ProjectsInfo() {
                   data={teamData}
                   latestUpdateTime={latestTeamUpdateTime?.difference}
                   modifiedBy={latestTeamUpdateTime?.modifiedBy}
+                  fetchTeamMembers={fetchData}
+                  details={details?.overview[0]}
                 />
               )}
               {selectedTab === "Timesheets" && (

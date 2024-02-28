@@ -118,10 +118,10 @@ function ProjectsTableStack({ latestUpdateTime }) {
         (task) =>
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task.firstName.toLowerCase().includes(search.toLowerCase()) ||
-          task.lastName.toLowerCase().includes(search.toLowerCase()) ||
-          task.middleName.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyName.toLowerCase().includes(search.toLowerCase()) ||
+          task.firstName?.toLowerCase().includes(search.toLowerCase()) ||
+          task.lastName?.toLowerCase().includes(search.toLowerCase()) ||
+          task.middleName?.toLowerCase().includes(search.toLowerCase()) ||
+          task.companyName?.toLowerCase().includes(search.toLowerCase()) ||
           task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toString()?.includes(search) ||
           task?.accountingYear?.toString()?.includes(search) ||
@@ -153,7 +153,6 @@ function ProjectsTableStack({ latestUpdateTime }) {
       />
       <ProjectModal
         open={modalOpen}
-        getData={fetchProjects}
         handleClose={handleModalClose}
       />
       <TableContainer

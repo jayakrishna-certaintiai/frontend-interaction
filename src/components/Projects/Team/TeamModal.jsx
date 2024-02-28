@@ -1,6 +1,8 @@
+import CancelIcon from "@mui/icons-material/Cancel";
 import {
   Box,
   Button,
+  InputBase,
   InputLabel,
   Modal,
   Paper,
@@ -11,15 +13,22 @@ import { useFormik } from "formik";
 import { default as React } from "react";
 import * as yup from "yup";
 import InputBox from "../../Common/InputBox";
-import SelectBox from "../../Common/SelectBox";
+import { BaseURL } from "../../../constants/Baseurl";
+import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
 
 const validationSchema = yup.object({
-  projectName: yup
-    .string("Enter your Project Name")
-    .required("Project Name is required"),
-  projectId: yup
-    .string("Enter your Project Id")
-    .required("Project Id is required"),
+  firstName: yup
+    .string("Enter your First Name")
+    .required("First Name is required"),
+  lastName: yup
+    .string("Enter your Last Name")
+    .required("Last Name is required"),
+  role: yup.string("Enter your Team Role").required("Team Role is required"),
+  email: yup
+    .string("Enter your Email")
+    .required("Email is required")
+    .email("Enter a valid email"),
 });
 const styles = {
   paperStyle: {
@@ -40,12 +49,9 @@ const styles = {
     },
   },
   titleStyle: {
-    borderBottom: "1px solid #E4E4E4",
-    px: 2.5,
     textAlign: "left",
     fontWeight: 600,
     fontSize: "13px",
-    py: 1,
   },
   buttonStyle: {
     mr: 1,
@@ -85,7 +91,7 @@ const styles = {
   label: {
     color: "#404040",
     fontSize: "13px",
-    mb:-2.5
+    mb: -2.5,
   },
   inputBase: {
     borderRadius: "20px",
@@ -102,86 +108,130 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
+  topBoxStyle: {
+    borderBottom: "1px solid #E4E4E4",
+    px: 2.5,
+    textAlign: "left",
+    py: 1,
+  },
 };
 
-const TeamModal = ({ open, handleClose }) => {
+const TeamModal = ({ open, handleClose, fetchTeamMembers, details }) => {
   const addTeamFormik = useFormik({
     initialValues: {
-      projectRole: "Developer",
-      status: "active",
-      startDate: "2023-11-23",
-      EndDate: "2024-11-23",
-      phone: "9876543210",
-      contactFirstName: "Raunak",
-      contactLastName: "Garg",
-      contactTitle: "Tech Consultant",
-      contactEmail: "raunak.garg@algo8.ai",
-      companyName: "BlackRock",
-      pickContact: "contact",
-      language: "English",
-      address: "address",
-      city: "city",
-      state: "state",
-      country: "country",
-      zip: "zip",
+      existingContact: false,
+      contactId: null,
+      role: null,
+      sourceEmployeeId: null,
+      firstName: null,
+      lastName: null,
+      email: null,
+      phone: null,
+      address: null,
+      city: null,
+      country: null,
+      employeeTitle: null,
+      description: null,
+      status: null,
+      language: null,
     },
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
       console.log(values);
+      addTeamMember(values);
     },
   });
+  const addTeamMember = async (values) => {
+    toast.promise(
+      (async () => {
+        const response = await axios.post(
+          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+            details?.companyId
+          }/${details?.projectId}/add-team-member`,
+          values
+        );
+        if (response.data.success) {
+          handleClose();
+          fetchTeamMembers();
+        }
+        return response;
+      })(),
+      {
+        loading: "Adding New Team Member...",
+        success: (response) =>
+          response.data.message || "Team Member added successfully",
+        error: (response) =>
+          response.data.error.message || "Failed to adding new team member.",
+      }
+    );
+  };
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
-        <Typography variant="h6" sx={styles.titleStyle}>
-          Add New Team Member
-        </Typography>
-        <form>
+        <Box
+          sx={{
+            ...styles.topBoxStyle,
+            display: "flex",
+            justifyContent: "space-between",
+          }}
+        >
+          <Typography variant="h6" sx={styles.titleStyle}>
+            Add New Team Member
+          </Typography>
+          <CancelIcon
+            sx={{
+              color: "#9F9F9F",
+              cursor: "pointer",
+              "&: hover": { color: "#FD5707" },
+            }}
+            onClick={handleClose}
+          />
+        </Box>
+        <form onSubmit={addTeamFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
             <Box sx={styles.flexBoxItem}>
               <InputBox
                 label="First Name"
-                name="contactFirstName"
+                name="firstName"
                 formik={addTeamFormik}
                 required={true}
               />
               <InputBox
                 label="Last Name"
-                name="contactLastName"
+                name="lastName"
                 formik={addTeamFormik}
                 required={true}
               />
               <InputBox
+                label="Team Role"
+                name="role"
+                formik={addTeamFormik}
+                required={true}
+              />
+              {/* <InputBox
                 label="Pick a Contact"
                 name="pickContact"
                 formik={addTeamFormik}
                 required={true}
-              />
+              /> */}
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
+              {/* <InputBox
                 label="Company"
                 name="companyName"
                 formik={addTeamFormik}
                 required={true}
-              />
+              /> */}
               <InputBox
                 label="Title"
-                name="contactEmail"
+                name="employeeTitle"
                 formik={addTeamFormik}
               />
-              <InputBox
-                label="Role"
-                name="projectRole"
-                formik={addTeamFormik}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1, alignItems:"center" }}>
               <InputBox
                 label="Email Address"
-                name="contactEmail"
+                name="email"
                 formik={addTeamFormik}
                 required={true}
               />
@@ -190,13 +240,11 @@ const TeamModal = ({ open, handleClose }) => {
                 name="language"
                 formik={addTeamFormik}
               />
-              {/* <SelectBox/> */}
             </Box>
           </Box>
           {/* Contact */}
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>Contact</Typography>
-
             <Box sx={styles.flexBoxItem}>
               <InputBox label="Phone" name="phone" formik={addTeamFormik} />
               <InputBox
@@ -216,24 +264,23 @@ const TeamModal = ({ open, handleClose }) => {
             <Typography sx={{ fontWeight: 600, px: 2 }}>
               Additional Details
             </Typography>
-            <Box sx={{...styles.flexBoxItem, flexDirection:"column"}}>
+            <Box sx={{ ...styles.flexBoxItem, flexDirection: "column" }}>
               <InputLabel sx={styles.label}>Description</InputLabel>
-              <TextField 
+              <InputBase
                 multiline
-                rows={1}
-                // sx={{ width: "100%" }}
-                InputProps={{
-                  style: {
-                    borderRadius: "20px",
-                  },
+                rows={2}
+                sx={{
+                  borderRadius: "20px",
+                  border: "1px solid #E4E4E4",
+                  pl: 1,
+                  mb: 0.5,
                 }}
                 name="description"
-                // value={contactData.description}
-                // onChange={handleChange}
+                value={addTeamFormik.values.description}
+                onChange={addTeamFormik.handleChange}
               />
             </Box>
           </Box>
-
           <Box sx={styles.buttonBox}>
             <Button
               variant="contained"
@@ -251,6 +298,7 @@ const TeamModal = ({ open, handleClose }) => {
             </Button>
           </Box>
         </form>
+        <Toaster />
       </Paper>
     </Modal>
   );

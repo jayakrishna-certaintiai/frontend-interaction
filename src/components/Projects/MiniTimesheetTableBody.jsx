@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableRow, TableCell } from "@mui/material";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
 
@@ -21,10 +21,17 @@ const cellLinkStyle = {
 };
 
 function MiniTimesheetTableBody({ filledRows }) {
+  const navigate = useNavigate();
   const rows = Array.from(
     { length: 10 },
     (_, index) => filledRows?.[index] || null
   );
+
+  const handleTimesheetClick = (timesheetId) => {
+    navigate(
+      `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
+    );
+  };
 
   return (
     <>
@@ -44,29 +51,30 @@ function MiniTimesheetTableBody({ filledRows }) {
             <TableCell
               sx={{
                 ...cellStyle,
-                color: row?.reconcileStatus === "Pending" ? "#FD5707" : "#404040",
+                color:
+                  row?.reconcileStatus === "Pending" ? "#FD5707" : "#404040",
               }}
             >
               {row?.reconcileStatus || ""}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
-              {row?.timesheetId || ""}
+              <span onClick={() => handleTimesheetClick(row?.timesheetId)}>
+                {row?.timesheetId}
+              </span>
             </TableCell>
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.reconciliationIdentifier || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.reconciliationIdentifier || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.uncertainHours !== undefined
-                ? row.uncertainHours
-                : ""}
+              {row?.uncertainHours !== undefined ? row.uncertainHours : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.reconciledHours !== undefined
-                ? row.reconciledHours
-                : ""}
+              {row?.reconciledHours !== undefined ? row.reconciledHours : ""}
             </TableCell>
           </TableRow>
         ))}
