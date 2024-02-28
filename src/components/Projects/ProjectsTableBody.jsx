@@ -56,7 +56,6 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-
             <TableCell sx={cellLinkStyle}>
               <span onClick={() => handleManagerClick(row?.contactId)}>
                 {row?.firstName} {row?.lastName}
