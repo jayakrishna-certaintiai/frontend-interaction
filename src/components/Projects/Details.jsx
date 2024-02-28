@@ -117,7 +117,9 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
       if (editMode) {
         try {
           const response = await axios.put(
-            `${BaseURL}/api/v1/projects/001/${data?.overview?.[0]?.companyId}/${data?.overview?.[0]?.projectId}/edit-project`,
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+              data?.overview?.[0]?.companyId
+            }/${data?.overview?.[0]?.projectId}/edit-project`,
             editedValues
           );
           setErrors({});
@@ -139,7 +141,9 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
     for (const milestone of newMilestones) {
       try {
         const response = await axios.post(
-          `${BaseURL}/api/v1/projects/001/${data?.overview?.[0]?.companyId}/${data?.overview?.[0]?.projectId}/add-new-milestone`,
+          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+            data?.overview?.[0]?.companyId
+          }/${data?.overview?.[0]?.projectId}/add-new-milestone`,
           milestone,
           { headers: { "Content-Type": "application/json" } }
         );

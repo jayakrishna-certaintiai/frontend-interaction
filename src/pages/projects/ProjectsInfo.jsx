@@ -87,9 +87,10 @@ function ProjectsInfo() {
 
   useEffect(() => {
     const fetchData = async () => {
+      const userId = localStorage.getItem("userid");
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/projects/001/a0ds/get-projects`
+          `${BaseURL}/api/v1/projects/${userId}/a0ds/get-projects`
         );
         setProjectsData(response.data.data);
 
