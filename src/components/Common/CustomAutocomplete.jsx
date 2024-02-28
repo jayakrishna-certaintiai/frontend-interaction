@@ -29,7 +29,7 @@ const CustomAutocomplete = ({
           sx={{
             "& .MuiInputBase-root": {
               height: "40px",
-              width: "200px",
+              width: "210px",
               borderRadius: "20px",
               "& input": {
                 padding: "0 0px",

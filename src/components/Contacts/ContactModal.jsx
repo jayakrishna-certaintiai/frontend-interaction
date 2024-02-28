@@ -1,18 +1,18 @@
-import React, { useState } from "react";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
-  Modal,
+  Box,
   Button,
   InputBase,
   InputLabel,
-  Box,
+  Modal,
+  Paper,
   TextField,
   Typography,
-  Paper,
-  MenuItem,
-  Select,
 } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import React, { useEffect, useState } from "react";
+import ClientSelect from "../Documents/ModalComponents/ClientSelect";
 // import SelectBox from "../Common/SelectBox";
+import LanguageSelect from "./ContactModalDropdowns/LanguageSelect";
 
 const styles = {
   paperStyle: {
@@ -91,51 +91,80 @@ const styles = {
   sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
+const lang = ["English"];
+
 const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [errors, setErrors] = useState({});
+  const [companyId, setCompanyId] = useState(null);
   // const [arr, setArr] = useState(null);
+  const [company, setCompany] = useState("");
+  const [language, setLanguage] = useState("");
   const [contactData, setContactData] = useState({
-    sourceEmployeeId: "A9984X9",
+    contactId: "",
     companyId: "",
+    employeeTitle: "",
+    employeeId: "",
+    employementType: "",
     firstName: "",
+    middleName: "",
     lastName: "",
     email: "",
     phone: "",
-    address: "",
+    Address: "",
+    Language: "",
+    status: "",
+    statusDate: "",
     city: "",
-    country: "",
-    title: "",
-    role: "",
-    description: "",
-    status: "Active",
-    zipCode: "",
+    country:"",
     state: "",
+    zipcode: "",
+    description: "",
+    createdBy: "",
+    createdTime: "",
+    modifiedBy: "",
+    modifiedTime: "",
+    sysModTime: "",
+    companyName: "",
   });
 
   const handleChange = (e) => {
     setContactData({ ...contactData, [e.target.name]: e.target.value });
   };
 
+  useEffect(() => {
+    if (companyId) {
+      setContactData((prev) => ({ ...prev, companyId: companyId }));
+    }
+    setContactData((prev) => ({ ...prev, Language: language }));
+  }, [companyId, language]);
+
   const handleAddContact = () => {
     let newErrors = {};
-  
+
     // Validate each required field
-    if (!contactData.firstName.trim()) newErrors.firstName = 'First Name is required';
-    if (!contactData.lastName.trim()) newErrors.lastName = 'Last Name is required';
-    if (!contactData.companyId.trim()) newErrors.companyId = 'Client is required';
-  
+    if (!contactData.firstName.trim())
+      newErrors.firstName = "First Name is required";
+    if (!contactData.lastName.trim())
+      newErrors.lastName = "Last Name is required";
+    if (!contactData.companyId.trim())
+      newErrors.companyId = "Client is required";
+
     if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors); 
-      return; 
+      setErrors(newErrors);
+      return;
     } else {
-      setErrors({}); 
+      setErrors({});
       onAddContact(contactData);
       handleClose();
     }
   };
-  
+  useEffect(() => {
+    setCompanyId(
+      clients?.find((client) => client?.companyName === company)?.companyId
+    );
+  }, [company]);
   // useEffect(()=>{
   //   setArr(clients.map((item) => item?.companyName))
   // }, [clients])
@@ -153,7 +182,9 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
           <Typography sx={styles.sectionStyle}>General</Typography>
           <Box sx={styles.flexBoxItem}>
             <Box>
-              <InputLabel sx={styles.label}>First Name<span style={{color:"red"}}>*</span></InputLabel>
+              <InputLabel sx={styles.label}>
+                First Name<span style={{ color: "red" }}>*</span>
+              </InputLabel>
               <InputBase
                 name="firstName"
                 type="text"
@@ -161,10 +192,16 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                 onChange={handleChange}
                 sx={styles.inputBase}
               />
-              {errors.firstName && <Typography color="red" sx={{fontSize:"13px"}}>{errors.firstName}</Typography>}
+              {errors.firstName && (
+                <Typography color="red" sx={{ fontSize: "13px" }}>
+                  {errors.firstName}
+                </Typography>
+              )}
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Last Name<span style={{color:"red"}}>*</span></InputLabel>
+              <InputLabel sx={styles.label}>
+                Last Name<span style={{ color: "red" }}>*</span>
+              </InputLabel>
               <InputBase
                 sx={styles.inputBase}
                 name="lastName"
@@ -172,7 +209,11 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                 value={contactData.lastName}
                 onChange={handleChange}
               />
-              {errors.lastName && <Typography color="red" sx={{fontSize:"13px"}}>{errors.lastName}</Typography>}
+              {errors.lastName && (
+                <Typography color="red" sx={{ fontSize: "13px" }}>
+                  {errors.lastName}
+                </Typography>
+              )}
             </Box>
             <Box>
               <InputLabel sx={styles.label}>Email Address</InputLabel>
@@ -187,44 +228,34 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
           </Box>
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <Box>
-              <InputLabel sx={styles.label}>Client<span style={{color:"red"}}>*</span></InputLabel>
-              {/* <SelectBox label={"Client"} array={arr}/> */}
-              <Select
-                name="companyId"
-                value={contactData?.companyId}
-                onChange={handleChange}
-                sx={{
-                  ...styles.inputBase,
-                  width: "210px",
-                  border: "none",
-                }}
-              >
-                {clients?.map((client) => (
-                  <MenuItem value={client?.companyId} key={client?.companyId}>
-                    {client?.companyName}
-                  </MenuItem>
-                ))}
-              </Select>
-              {errors.companyId && <Typography color="red" sx={{fontSize:"13px"}}>{errors.companyId}</Typography>}
+              <ClientSelect
+                clients={clients}
+                company={company}
+                setCompany={setCompany}
+                fontWeight={"400"}
+                marBot={"0px"}
+              />
+              {errors.companyId && (
+                <Typography color="red" sx={{ fontSize: "13px" }}>
+                  {errors.companyId}
+                </Typography>
+              )}
             </Box>
             <Box>
               <InputLabel sx={styles.label}>Title</InputLabel>
               <InputBase
                 type="text"
                 sx={styles.inputBase}
-                name="title"
-                value={contactData.title}
+                name="employeeTitle"
+                value={contactData.employeeTitle}
                 onChange={handleChange}
               />
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Language</InputLabel>
-              <InputBase
-                type="text"
-                sx={styles.inputBase}
-                name="language"
-                value={contactData.language}
-                onChange={handleChange}
+              <LanguageSelect
+                lang={lang}
+                language={language}
+                setLanguage={setLanguage}
               />
             </Box>
           </Box>
@@ -248,22 +279,22 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
             <>
               <Box sx={styles.flexBoxItem}>
                 <Box>
-                  <InputLabel sx={styles.label}>Phone</InputLabel>
+                  <InputLabel sx={styles.label}>Country</InputLabel>
                   <InputBase
-                    type="tel"
+                    type="text"
                     sx={styles.inputBase}
-                    name="phone"
-                    value={contactData.phone}
+                    name="country"
+                    value={contactData.country}
                     onChange={handleChange}
                   />
                 </Box>
                 <Box>
-                  <InputLabel sx={styles.label}>Address Line</InputLabel>
+                  <InputLabel sx={styles.label}>State</InputLabel>
                   <InputBase
                     type="text"
                     sx={styles.inputBase}
-                    name="address"
-                    value={contactData.address}
+                    name="state"
+                    value={contactData.state}
                     onChange={handleChange}
                   />
                 </Box>
@@ -280,22 +311,22 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               </Box>
               <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
                 <Box>
-                  <InputLabel sx={styles.label}>State</InputLabel>
+                  <InputLabel sx={styles.label}>Phone</InputLabel>
                   <InputBase
-                    type="text"
+                    type="tel"
                     sx={styles.inputBase}
-                    name="state"
-                    value={contactData.state}
+                    name="phone"
+                    value={contactData.phone}
                     onChange={handleChange}
                   />
                 </Box>
                 <Box>
-                  <InputLabel sx={styles.label}>Country</InputLabel>
+                  <InputLabel sx={styles.label}>Address Line</InputLabel>
                   <InputBase
                     type="text"
                     sx={styles.inputBase}
-                    name="country"
-                    value={contactData.country}
+                    name="Address"
+                    value={contactData.Address}
                     onChange={handleChange}
                   />
                 </Box>
@@ -304,8 +335,8 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                   <InputBase
                     type="number"
                     sx={styles.inputBase}
-                    name="zipCode"
-                    value={contactData.zipCode}
+                    name="zipcode"
+                    value={contactData.zipcode}
                     onChange={handleChange}
                   />
                 </Box>

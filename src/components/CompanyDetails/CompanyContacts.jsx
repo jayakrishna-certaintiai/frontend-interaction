@@ -1,13 +1,13 @@
-import React, { useContext, useEffect, useState } from "react";
-import { Box, Button, Table, TableContainer } from "@mui/material";
-import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
-import MiniTableHeader from "../Common/MiniTableHeader";
-import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
-import ContactModal from "../Contacts/ContactModal";
-import { AuthContext } from "../../context/AuthProvider";
+import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
+import React, { useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
+import MiniTableHeader from "../Common/MiniTableHeader";
+import UpdationDetails2 from "../Common/UpdationDetails2";
+import ContactModal from "../Contacts/ContactModal";
+import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 
 const tableData = {
   columns: ["Name", "Title", "Phone", "Email Address", ""],
@@ -22,15 +22,22 @@ const tableData = {
   ],
 };
 
-function CompanyContacts({ data, latestUpdateTime, modifiedBy }) {
+function CompanyContacts({
+  data,
+  latestUpdateTime,
+  modifiedBy,
+  comId,
+  fetchCompanyContacts,
+}) {
   const [modalOpen, setModalOpen] = useState(false);
-  const { authState } = useContext(AuthContext);
   const [clientsData, setClientsData] = useState(null);
 
   const fetchCompanyData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/get-company-list`
       );
       setClientsData(response1.data.data);
     } catch (error) {
@@ -43,17 +50,32 @@ function CompanyContacts({ data, latestUpdateTime, modifiedBy }) {
   }, []);
 
   const addContact = async (contactInfo) => {
-    const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
-    // console.log("contactInfo:", contactInfo);
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+      "userid"
+    )}/${comId}/create-contact`;
+
     try {
       const response = await axios.post(apiUrl, contactInfo);
-      console.log(response.data);
-      alert(response?.data?.message);
-      // Handle the response or refresh the contact list
+      return response.data;
     } catch (error) {
-      console.error(error);
-      // Handle the error
+      throw error;
     }
+  };
+
+  const handleAddContact = async (contactInfo) => {
+    toast
+      .promise(addContact(contactInfo), {
+        loading: "Adding New Contact...",
+        success: (data) => data?.message || "Contact added successfully",
+        error: (error) =>
+          error.response?.data?.error?.message || "Failed to add contact.",
+      })
+      .then(() => {
+        fetchCompanyContacts();
+      })
+      .catch((error) => {
+        console.error("Contact addition failed:", error);
+      });
   };
 
   const handleModalClose = () => {
@@ -70,7 +92,11 @@ function CompanyContacts({ data, latestUpdateTime, modifiedBy }) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={data?.length} latestUpdateTime={latestUpdateTime} modifiedBy={modifiedBy}/>
+          <UpdationDetails2
+            items={data?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
+          />
           <Button
             sx={{
               textTransform: "capitalize",
@@ -90,7 +116,7 @@ function CompanyContacts({ data, latestUpdateTime, modifiedBy }) {
           <ContactModal
             open={modalOpen}
             handleClose={handleModalClose}
-            onAddContact={addContact}
+            onAddContact={handleAddContact}
             clients={clientsData}
           />
         </Box>
@@ -109,6 +135,7 @@ function CompanyContacts({ data, latestUpdateTime, modifiedBy }) {
           </Table>
         </TableContainer>
       </Box>
+      <Toaster />
     </>
   );
 }
