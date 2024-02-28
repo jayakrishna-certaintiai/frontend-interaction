@@ -60,6 +60,8 @@ function CompanyInfo() {
     useState("Just now");
   const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
     useState("Just now");
+  const [latestDocumentUpdateTime, setLatestDocumentUpdateTime] =
+    useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const [shouldRefetch, setShouldRefetch] = useState(false);
 
@@ -144,7 +146,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     fetchDocuments({
-      relationId: companyId?.toString(),
+      companyIds: [companyId],
     });
     setShouldRefetch(false);
   }, [companyId, shouldRefetch]);
@@ -224,9 +226,10 @@ function CompanyInfo() {
     const timeDifference1 = getTimeDifference(companyProjects, "modifiedTime");
     setLatestProjectUpdateTime(timeDifference1);
     const timeDifference2 = getTimeDifference(companyContacts, "modifiedTime");
-
+    const timeDifference3 = getTimeDifference(documents, "modifiedTime");
+    setLatestDocumentUpdateTime(timeDifference3)
     setLatestContactUpdateTime(timeDifference2);
-  }, [companyDetails, companyProjects, companyContacts]);
+  }, [companyDetails, companyProjects, companyContacts, documents]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -279,7 +282,11 @@ function CompanyInfo() {
               mb: 3,
             }}
           >
-            <InfoboxHeader head={data?.companyName} page={"companies"} />
+            <InfoboxHeader
+              head={data?.companyName}
+              page={"companies"}
+              comId={companyId}
+            />
             <CompanyInfoboxTable info={data} />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
@@ -336,6 +343,8 @@ function CompanyInfo() {
                   page="company"
                   comId={companyId}
                   comName={data?.companyName}
+                  latestUpdateTime={latestDocumentUpdateTime?.difference}
+                  modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                 />
               )}
               {/* {selectedTab === "Users" && <CompanyUsers />}

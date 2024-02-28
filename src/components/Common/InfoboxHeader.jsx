@@ -10,7 +10,7 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { AuthContext } from "../../context/AuthProvider";
+import toast, { Toaster } from "react-hot-toast";
 
 const theme = createTheme({
   components: {
@@ -30,7 +30,7 @@ const styles = {
   flexBox: {
     display: "flex",
     justifyContent: "space-between",
-    overflowX:'auto',
+    overflowX: "auto",
   },
   paddingLeftBox: {
     p: 1,
@@ -50,7 +50,7 @@ const styles = {
     alignItems: "center",
     fontSize: "22px",
     fontWeight: 600,
-    whiteSpace: "nowrap", 
+    whiteSpace: "nowrap",
   },
   lanIcon: {
     borderRadius: "50%",
@@ -78,7 +78,7 @@ const styles = {
     "&:hover": {
       backgroundColor: "#00A398",
     },
-    whiteSpace: "nowrap"
+    whiteSpace: "nowrap",
   },
   goDownloadIcon: {
     color: "white",
@@ -94,10 +94,9 @@ const styles = {
   },
 };
 
-function InfoboxHeader({ head, page, projectId }) {
+function InfoboxHeader({ head, page, projectId, comId }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
-  const { authState } = useContext(AuthContext);
   const [clientsData, setClientsData] = useState(null);
   const handleModalClose = () => {
     setModalOpen(false);
@@ -125,17 +124,30 @@ function InfoboxHeader({ head, page, projectId }) {
   }, []);
 
   const addContact = async (contactInfo) => {
-    const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
-    // console.log("contactInfo:", contactInfo);
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+      "userid"
+    )}/${comId}/create-contact`;
+
     try {
       const response = await axios.post(apiUrl, contactInfo);
-      console.log(response.data);
-      alert(response?.data?.message);
-      // Handle the response or refresh the contact list
+      return response.data;
     } catch (error) {
-      console.error(error);
-      // Handle the error
+      throw error;
     }
+  };
+
+  const handleAddContact = async (contactInfo) => {
+    toast.promise(addContact(contactInfo), {
+      loading: "Adding New Contact...",
+      success: (data) => {
+        toast.success("Contact added successfully");
+      },
+      error: (error) => {
+        toast.error(
+          error.response?.data?.error?.message || "Failed to add contact."
+        );
+      },
+    });
   };
 
   return (
@@ -184,7 +196,7 @@ function InfoboxHeader({ head, page, projectId }) {
           <ContactModal
             open={modalOpen}
             handleClose={handleModalClose}
-            onAddContact={addContact}
+            onAddContact={handleAddContact}
             clients={clientsData}
           />
           {(page === "projects" || page === "companies") && (
@@ -196,7 +208,11 @@ function InfoboxHeader({ head, page, projectId }) {
               <AddIcon /> New Note
             </Button>
           )}
-          <AddNoteModal open={noteModal} handleClose={handleNoteModalClose} />
+          <AddNoteModal
+            open={noteModal}
+            handleClose={handleNoteModalClose}
+            comId={comId}
+          />
           {page === "contacts" && (
             <Button
               variant="contained"
@@ -217,6 +233,7 @@ function InfoboxHeader({ head, page, projectId }) {
           )}
           <GoDownload style={styles.goDownloadIcon} />
         </Box>
+        <Toaster />
       </Box>
     </>
   );

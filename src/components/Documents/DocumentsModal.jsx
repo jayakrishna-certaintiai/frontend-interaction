@@ -120,6 +120,11 @@ const DocumentsModal = ({
   const [companyProjects, setCompanyProjects] = useState(null);
   const [clientError, setClientError] = useState("");
   const [docTypeError, setDocTypeError] = useState("");
+  const [uploadError, setUploadError] = useState("");
+
+  const isValidFileType = (file) => {
+    return [".xlsx", ".pdf", ".docx"].some((type) => file.name.endsWith(type));
+  };
 
   const onFormSubmit = (e) => {
     e.preventDefault();
@@ -191,9 +196,15 @@ const DocumentsModal = ({
 
   const handleFileChange = (event) => {
     const selectedFiles = Array.from(event.target.files);
-    if (selectedFiles.length > 0) {
-      setFiles(selectedFiles);
-      setFileNames(selectedFiles.map((file) => file.name));
+    const validFiles = selectedFiles.filter(isValidFileType);
+    const hasInvalidFiles = selectedFiles.length !== validFiles.length;
+
+    if (hasInvalidFiles) {
+      setUploadError("Only .xlsx, .pdf, and .docx files are allowed.");
+    } else {
+      setFiles(validFiles);
+      setFileNames(validFiles.map((file) => file.name));
+      setUploadError(""); // Reset error message
     }
   };
 
@@ -206,9 +217,15 @@ const DocumentsModal = ({
   const handleFileDrop = (event) => {
     event.preventDefault();
     const droppedFiles = Array.from(event.dataTransfer.files);
-    if (droppedFiles.length > 0) {
-      setFiles(droppedFiles);
-      setFileNames(droppedFiles.map((file) => file.name));
+    const validFiles = droppedFiles.filter(isValidFileType);
+    const hasInvalidFiles = droppedFiles.length !== validFiles.length;
+
+    if (hasInvalidFiles) {
+      setUploadError("Only .xlsx, .pdf, and .docx files are allowed.");
+    } else {
+      setFiles(validFiles);
+      setFileNames(validFiles.map((file) => file.name));
+      setUploadError(""); // Reset error message
     }
   };
 
@@ -316,6 +333,7 @@ const DocumentsModal = ({
           handleFileChange={handleFileChange}
           handleFileDrop={handleFileDrop}
           handleClearFile={handleClearFile}
+          uploadError={uploadError}
         />
         <Box sx={styles.buttonBox}>
           <Button

@@ -34,6 +34,8 @@ function Documents({
   projName,
   onClientDocumentUploadSuccess,
   onProjectDocumentUploadSuccess,
+  latestUpdateTime,
+  modifiedBy,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const { clientData } = useContext(ClientContext);
@@ -104,7 +106,11 @@ function Documents({
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 />
+          <UpdationDetails2
+            items={data?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
+          />
           <Button
             sx={{
               textTransform: "capitalize",

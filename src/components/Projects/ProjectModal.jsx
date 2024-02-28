@@ -114,7 +114,7 @@ const styles = {
   },
 };
 
-const ProjectModal = ({ open, handleClose, getData }) => {
+const ProjectModal = ({ open, handleClose, getData, comId = "" }) => {
   const [visibility, setVisibility] = useState({
     contact: false,
     additionalDetails: false,
@@ -210,12 +210,13 @@ const ProjectModal = ({ open, handleClose, getData }) => {
 
   const addMilestones = async (values) => {
     const projectId = addProjectFormik.values.projectId;
+    const companyIdToBe = comId !== "" ? comId : authState?.userInfo?.companyId;
     for (const milestone of values) {
       try {
         const response1 = await axios.post(
-          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-            authState?.userInfo?.companyId
-          }/${projectId}/add-new-milestone`,
+          `${BaseURL}/api/v1/projects/${localStorage.getItem(
+            "userid"
+          )}/${companyIdToBe}/${projectId}/add-new-milestone`,
           milestone
         );
         console.log(response1.data.data);

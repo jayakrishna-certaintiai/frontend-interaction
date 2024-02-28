@@ -59,7 +59,6 @@ function CompanyContacts({ data, latestUpdateTime, modifiedBy }) {
   const handleModalClose = () => {
     setModalOpen(false);
   };
-
   return (
     <>
       <Box

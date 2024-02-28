@@ -1,11 +1,13 @@
 import React from "react";
-import {
-  Modal,
-  Button,
-  Box,
-  Typography,
-  Paper,
-} from "@mui/material";
+import { Modal, Button, Box, Typography, Paper } from "@mui/material";
+import * as yup from "yup";
+import { useFormik } from "formik";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+
+const validationSchema = yup.object({
+  notes: yup.string("Enter your Note here").required("Note is required"),
+});
 
 const styles = {
   paperStyle: {
@@ -44,7 +46,7 @@ const styles = {
     display: "flex",
   },
   buttonBox: {
-    // mt: 1,
+    mt: 1,
     display: "flex",
     justifyContent: "flex-end",
     px: 2,
@@ -84,41 +86,82 @@ const styles = {
   sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
-const AddNoteModal = ({ open, handleClose }) => {
+const AddNoteModal = ({ open, handleClose, comId }) => {
+  const addNoteFormik = useFormik({
+    initialValues: {
+      companyId: comId,
+      relatedTo: "company",
+      relationId: comId,
+      notes: "",
+    },
+    enableReinitialize: true,
+    validationSchema: validationSchema,
+    onSubmit: (values) => {
+      console.log("note:", values);
+      addNote(values);
+    },
+  });
+
+  const addNote = async (values) => {
+    try {
+      const response1 = await axios.post(
+        `${BaseURL}/api/v1/notes/${localStorage.getItem(
+          "userid"
+        )}/${comId}/add-new-note`,
+        values
+      );
+      console.log(response1.data.data);
+      if (response1?.data?.success) {
+        handleClose();
+      }
+      alert(response1?.data?.message);
+    } catch (error) {
+      console.error(error);
+    }
+  };
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Typography variant="h6" sx={styles.titleStyle}>
           Add New Note
         </Typography>
-        <textarea
-          rows={7}
-          style={{
-            width: "90%",
-            margin: "auto",
-            border: "1px solid #E4E4E4",
-            padding: "5px",
-            borderRadius: "10px",
-          }}
-        />
-        {/* <TextField sx={{width:"90%",mx:"auto"}}/> */}
+        <form onSubmit={addNoteFormik.handleSubmit} style={{ margin: "auto",width: "90%", }}>
+          <textarea
+            name="notes"
+            rows={7}
+            style={{
+              
+              border: "1px solid #E4E4E4",
+              padding: "5px",
+              borderRadius: "10px",
+            }}
+            value={addNoteFormik.values.notes}
+            onChange={addNoteFormik.handleChange}
+            onBlur={addNoteFormik.handleBlur}
+          />
+          {addNoteFormik.touched.notes && addNoteFormik.errors.notes ? (
+            <div style={{ color: "red", marginTop: "0.5rem" }}>
+              {addNoteFormik.errors.notes}
+            </div>
+          ) : null}
 
-        <Box sx={styles.buttonBox}>
-          <Button
-            variant="contained"
-            sx={styles.buttonStyle}
-            onClick={handleClose}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            sx={styles.uploadButtonStyle}
-            // onClick={handleAddContact}
-          >
-            Add Note
-          </Button>
-        </Box>
+          <Box sx={styles.buttonBox}>
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              onClick={handleClose}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              sx={styles.uploadButtonStyle}
+              type="submit"
+            >
+              Add Note
+            </Button>
+          </Box>
+        </form>
       </Paper>
     </Modal>
   );
