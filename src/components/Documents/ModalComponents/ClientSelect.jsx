@@ -2,11 +2,11 @@ import React from "react";
 import { InputLabel, Box, Typography } from "@mui/material";
 import CustomAutocomplete from "../../Common/CustomAutocomplete";
 
-const ClientSelect = ({ clients, company, setCompany, disabled, error }) => {
+const ClientSelect = ({ clients, company, setCompany, disabled, error, fontWeight="600", marBot="5px" }) => {
   return (
     <Box>
       <InputLabel
-        sx={{ color: "#404040", fontSize: "14px", fontWeight: 600, mb: "5px" }}
+        sx={{ color: "#404040", fontSize: "14px", fontWeight: fontWeight, mb: marBot }}
       >
         Client
       </InputLabel>
