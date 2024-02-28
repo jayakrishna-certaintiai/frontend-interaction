@@ -18,6 +18,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
 import { ProjectContext } from "../../context/ProjectContext";
 import InputBox from "../Common/InputBox";
+import toast, { Toaster } from "react-hot-toast";
 
 const validationSchema = yup.object({
   projectName: yup
@@ -173,7 +174,6 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
     },
 
     onSubmit: (values) => {
-      addMilestones(values.milestones);
       console.log("milestones", values);
     },
   });
@@ -196,41 +196,33 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
   };
 
   const addProject = async (values) => {
-    try {
-      const response1 = await axios.post(
-        `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-          authState?.userInfo?.companyId
-        }/add-project`,
-        values
-      );
-      console.log(response1.data.data);
-      if (response1?.data?.success) {
-        handleClose();
-        fetchProjects();
+    toast.promise(
+      (async () => {
+        const response = await axios.post(
+          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+            authState?.userInfo?.companyId
+          }/add-project`,
+          {
+            projectDetails: values,
+            milestones: addMilestoneFormik.values,
+          }
+        );
+        if (response.data.success) {
+          handleClose();
+          fetchProjects();
+        }
+        return response;
+      })(),
+      {
+        loading: "Adding New Project...",
+        success: (response) =>
+          response.data.message || "Project added successfully",
+        error: (response) =>
+          response.data.error.message || "Failed to adding new project.",
       }
-      alert(response1?.data?.message);
-    } catch (error) {
-      console.error(error);
-    }
+    );
   };
 
-  const addMilestones = async (values) => {
-    const projectId = addProjectFormik.values.projectId;
-    const companyIdToBe = comId !== "" ? comId : authState?.userInfo?.companyId;
-    for (const milestone of values) {
-      try {
-        const response1 = await axios.post(
-          `${BaseURL}/api/v1/projects/${localStorage.getItem(
-            "userid"
-          )}/${companyIdToBe}/${projectId}/add-new-milestone`,
-          milestone
-        );
-        console.log(response1.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    }
-  };
   useEffect(() => {
     console.log(addProjectFormik.values);
   }, [addProjectFormik.values]);
@@ -475,9 +467,6 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
               </Box>
             )}
           </Box>
-        </form>
-
-        <form onSubmit={addMilestoneFormik.handleSubmit}>
           <Box sx={{ ...styles.flexBox, border: "none" }}>
             <Box
               sx={{
@@ -538,23 +527,24 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
               </>
             )}
           </Box>
+          <Box sx={styles.buttonBox}>
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              onClick={handleClose}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              sx={styles.uploadButtonStyle}
+              type="submit"
+            >
+              Add Project
+            </Button>
+          </Box>
         </form>
-        <Box sx={styles.buttonBox}>
-          <Button
-            variant="contained"
-            sx={styles.buttonStyle}
-            onClick={handleClose}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            sx={styles.uploadButtonStyle}
-            onClick={handleCombinedSubmit}
-          >
-            Add Project
-          </Button>
-        </Box>
+        <Toaster />
       </Paper>
     </Modal>
   );
