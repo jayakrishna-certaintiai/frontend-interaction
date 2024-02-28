@@ -58,6 +58,8 @@ function ProjectsInfo() {
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setDetailLatestUpdateTime] =
     useState("Just now");
+  const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] =
+    useState("Just now");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const handleSelectedTab = (tab) => {
@@ -89,24 +91,34 @@ function ProjectsInfo() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/projects/001/a0ds/get-projects`
+          `${BaseURL}/api/v1/projects/${localStorage.getItem(
+            "userid"
+          )}/a0ds/get-projects`
         );
         setProjectsData(response.data.data);
 
         if (projectId && companyId) {
           const results = await Promise.allSettled([
             axios.get(
-              `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-team-members`
+              `${BaseURL}/api/v1/projects/${localStorage.getItem(
+                "userid"
+              )}/${companyId}/${projectId}/get-team-members`
             ),
             axios.get(
-              `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-project-financials`
+              `${BaseURL}/api/v1/projects/${localStorage.getItem(
+                "userid"
+              )}/${companyId}/${projectId}/get-project-financials`
             ),
 
             axios.get(
-              `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/project-details`
+              `${BaseURL}/api/v1/projects/${localStorage.getItem(
+                "userid"
+              )}/${companyId}/${projectId}/project-details`
             ),
             axios.get(
-              `${BaseURL}/api/v1/projects/001/${companyId}/${projectId}/get-timesheets-by-project`
+              `${BaseURL}/api/v1/projects/${localStorage.getItem(
+                "userid"
+              )}/${companyId}/${projectId}/get-timesheets-by-project`
             ),
           ]);
 
@@ -168,7 +180,9 @@ function ProjectsInfo() {
     setLatestTeamUpdateTime(timeDifference3);
 
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
+    const timeDifference5 = getTimeDifference(documents, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
+    setDocumentLatestUpdateTime(timeDifference5);
   }, [projectsData, details, financialData, teamData, timesheetData]);
   // console.log(totalBudget, totalExpense, rndExpense, date)
   const { updateAlertCriteria } = useContext(NotificationContext);
@@ -294,6 +308,8 @@ function ProjectsInfo() {
                   comName={data?.companyName}
                   projId={projectId}
                   projName={data?.projectName}
+                  latestUpdateTime={latestDocumentUpdateTime?.difference}
+                  modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                 />
               )}
               {selectedTab === "R&D Override" && <ComingSoonTab />}
