@@ -35,7 +35,7 @@ const tableData = {
   ],
 };
 
-function Team({ data, latestUpdateTime, modifiedBy }) {
+function Team({ data, latestUpdateTime, modifiedBy, fetchTeamMembers, details }) {
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
@@ -73,7 +73,12 @@ function Team({ data, latestUpdateTime, modifiedBy }) {
             <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
             New Team Member
           </Button>
-          <TeamModal open={modalOpen} handleClose={handleModalClose} />
+          <TeamModal
+            fetchTeamMembers={fetchTeamMembers}
+            open={modalOpen}
+            handleClose={handleModalClose}
+            details={details}
+          />
         </Box>
       </Box>
       <Box>

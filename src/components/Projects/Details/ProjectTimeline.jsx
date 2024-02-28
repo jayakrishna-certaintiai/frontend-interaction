@@ -44,12 +44,12 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
   return (
     <Box sx={styles.flexBox}>
       <Typography sx={styles.textStyle} onClick={toggleVisibility}>
-          <ExpandMoreIcon
-            sx={{
-                ...styles.expandMoreIcon,
-              transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
-            }}
-          />
+        <ExpandMoreIcon
+          sx={{
+            ...styles.expandMoreIcon,
+            transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
+          }}
+        />
         Project Timeline
       </Typography>
       {visibility && (
@@ -65,7 +65,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
               onChange={(e) => handleEditChange("kickoffDate", e.target.value)}
               disabled
               type="date"
-            //   disabled={!editMode}
+              //   disabled={!editMode}
             />
             <EditableInput
               label="Deadline Date"
@@ -77,14 +77,14 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
               onChange={(e) => handleEditChange("deadlineDate", e.target.value)}
               disabled
               type="date"
-            //   disabled={!editMode}
+              //   disabled={!editMode}
             />
             <EditableInput
               label="Planned Duration"
               value={
                 editMode
                   ? editedValues.plannedDuration
-                  : data?.overview?.[0]?.plannedDuration || ""
+                  : data?.overview?.[0]?.plannedDuration || 0
               }
               onChange={(e) =>
                 handleEditChange("plannedDuration", e.target.value)
@@ -125,7 +125,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
               value={
                 editMode
                   ? editedValues.actualDuration
-                  : data?.overview?.[0]?.actualDuration || ""
+                  : data?.overview?.[0]?.actualDuration || 0
               }
               onChange={(e) =>
                 handleEditChange("actualDuration", e.target.value)
