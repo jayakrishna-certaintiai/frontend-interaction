@@ -1,14 +1,14 @@
-import React, { useState, useEffect, useContext } from "react";
-import TableIntro from "../../components/Common/TableIntro";
-import { Table, TableContainer, Paper } from "@mui/material";
-import TableHeader from "../../components/Common/TableHeader";
-import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
+import { Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
+import React, { useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
+import TableHeader from "../../components/Common/TableHeader";
+import TableIntro from "../../components/Common/TableIntro";
 import ContactModal from "../../components/Contacts/ContactModal";
+import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { AuthContext } from "../../context/AuthProvider";
 
 const tableData = {
   columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
@@ -28,7 +28,6 @@ const tableData = {
 };
 
 function Contacts() {
-  const { authState } = useContext(AuthContext);
   const [clientsData, setClientsData] = useState(null);
   const [data, setData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -64,7 +63,9 @@ function Contacts() {
   const fetchData = async () => {
     try {
       const response = await axios.get(
-        `${BaseURL}/api/v1/contacts/001/1/get-contacts`
+        `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+          "userid"
+        )}/1/get-contacts`
       );
       // console.log(response.data.data);
       setData(response.data.data);
@@ -76,7 +77,9 @@ function Contacts() {
   const fetchCompanyData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/get-company-list`
       );
       setClientsData(response1.data.data);
     } catch (error) {
@@ -98,20 +101,32 @@ function Contacts() {
   };
 
   const addContact = async (contactInfo) => {
-    const optimisticUpdateId = Date.now(); // Unique ID for the optimistic update
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+      "userid"
+    )}/1/create-contact`;
 
-    const apiUrl = `${BaseURL}/api/v1/contacts/001/1/create-contact`;
     try {
       const response = await axios.post(apiUrl, contactInfo);
-      alert(response?.data?.message);
-      fetchData();
-      console.log(response.data);
+      return response.data;
     } catch (error) {
-      console.error(error);
-      setData((prevData) =>
-        prevData?.filter((contact) => contact?.id !== optimisticUpdateId)
-      );
+      throw error;
     }
+  };
+
+  const handleAddContact = async (contactInfo) => {
+    toast
+      .promise(addContact(contactInfo), {
+        loading: "Adding New Contact...",
+        success: (data) => data?.message || "Contact added successfully",
+        error: (error) =>
+          error.response?.data?.error?.message || "Failed to add contact.",
+      })
+      .then(() => {
+        fetchData();
+      })
+      .catch((error) => {
+        console.error("Contact addition failed:", error);
+      });
   };
 
   const handleSearch = (input) => {
@@ -169,7 +184,7 @@ function Contacts() {
         <ContactModal
           open={modalOpen}
           handleClose={handleModalClose}
-          onAddContact={addContact}
+          onAddContact={handleAddContact}
           clients={clientsData}
         />
         <TableContainer>
@@ -189,6 +204,7 @@ function Contacts() {
           changeItemsPerPage={handleChangeItemsPerPage}
           minRows={20}
         />
+        <Toaster />
       </Paper>
     </>
   );

@@ -2,19 +2,16 @@ import {
   Box,
   Button,
   Checkbox,
-  InputBase,
-  InputLabel,
   Modal,
   Paper,
-  Typography,
+  Typography
 } from "@mui/material";
-import { useFormik } from "formik";
-import { default as React, useContext } from "react";
-import * as yup from "yup";
-import InputBox from "../Common/InputBox";
 import axios from "axios";
+import { useFormik } from "formik";
+import { default as React } from "react";
+import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
+import InputBox from "../Common/InputBox";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -105,7 +102,6 @@ const styles = {
 };
 
 const CompanyModal = ({ open, handleClose, getData }) => {
-  const { authState } = useContext(AuthContext);
   const addCompanyFormik = useFormik({
     initialValues: {
       companyId: "",
@@ -232,7 +228,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 label="SLA Expiration"
                 name="SLAExpiration"
                 formik={addCompanyFormik}
-                type="number"
+                type="datetime"
               />
             </Box>
           </Box>

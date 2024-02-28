@@ -79,69 +79,98 @@ function CompanyInfo() {
     setShouldRefetch(true);
   };
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/company/${localStorage.getItem(
-            "userid"
-          )}/get-company-list`
-        );
-        // console.log(response.data.data);
-        setCompanyData(response.data.data);
-        if (companyId) {
-          const response1 = await axios.get(
-            `${BaseURL}/api/v1/company/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/get-company-details`
-          );
-          setCompanyDetails(response1.data.data);
-          const response2 = await axios.get(
-            `${BaseURL}/api/v1/company/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/get-contacts-by-company`
-          );
-          setCompanyContacts(response2.data.data);
-          const response3 = await axios.get(
-            `${BaseURL}/api/v1/company/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/get-projects-by-company`
-          );
-          setCompanyProjects(response3.data.data);
-          const response4 = await axios.get(
-            `${BaseURL}/api/v1/company/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/get-highlights`
-          );
-          console.log(response4.data.data);
-          setCompanyHighlights(response4.data.data);
-          if (response4.data.data && response4.data.data.kpi) {
-            setTotalBudget(
-              response4.data.data?.kpi?.map((item) => item?.totalBudget)
-            );
-            setTotalExpense(
-              response4.data.data?.kpi?.map((item) => item?.totalExpense)
-            );
-            setRndExpense(
-              response4.data.data?.kpi?.map(
-                (item) => item?.rndExpenseCumulative
-              )
-            );
-            setDate(
-              response4.data.data.kpi.map(
-                (item) => `${item.month}/${item.year}`
-              )
-            );
-          }
-        } else {
-          console.error("companyId not available in data object");
-        }
-      } catch (error) {
-        console.error(error);
-      }
-    };
+  const fetchData = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/get-company-list`
+      );
+      // console.log(response.data.data);
+      setCompanyData(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const fetchCompanyDetails = async () => {
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/get-company-details`
+      );
+      setCompanyDetails(response1.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
+  const fetchCompanyContacts = async () => {
+    try {
+      const response2 = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/get-contacts-by-company`
+      );
+      setCompanyContacts(response2.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const fetchCompanyProjects = async () => {
+    try {
+      const response3 = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/get-projects-by-company`
+      );
+      setCompanyProjects(response3.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const fetchCompanyHighlights = async () => {
+    try {
+      const response4 = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/get-highlights`
+      );
+      console.log(response4.data.data);
+      setCompanyHighlights(response4.data.data);
+      if (response4.data.data && response4.data.data.kpi) {
+        setTotalBudget(
+          response4.data.data?.kpi?.map((item) => item?.totalBudget)
+        );
+        setTotalExpense(
+          response4.data.data?.kpi?.map((item) => item?.totalExpense)
+        );
+        setRndExpense(
+          response4.data.data?.kpi?.map((item) => item?.rndExpenseCumulative)
+        );
+        setDate(
+          response4.data.data.kpi.map((item) => `${item.month}/${item.year}`)
+        );
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
     fetchData();
+  }, []);
+
+  useEffect(() => {
+    if (companyId) {
+      fetchCompanyDetails();
+      fetchCompanyContacts();
+      fetchCompanyProjects();
+      fetchCompanyHighlights();
+    } else {
+      console.error("companyId not available in data object");
+    }
   }, [companyId]);
 
   useEffect(() => {
@@ -227,7 +256,7 @@ function CompanyInfo() {
     setLatestProjectUpdateTime(timeDifference1);
     const timeDifference2 = getTimeDifference(companyContacts, "modifiedTime");
     const timeDifference3 = getTimeDifference(documents, "modifiedTime");
-    setLatestDocumentUpdateTime(timeDifference3)
+    setLatestDocumentUpdateTime(timeDifference3);
     setLatestContactUpdateTime(timeDifference2);
   }, [companyDetails, companyProjects, companyContacts, documents]);
 
@@ -286,6 +315,7 @@ function CompanyInfo() {
               head={data?.companyName}
               page={"companies"}
               comId={companyId}
+              fetchCompanyContacts={fetchCompanyContacts}
             />
             <CompanyInfoboxTable info={data} />
           </Paper>
@@ -323,6 +353,8 @@ function CompanyInfo() {
                   data={companyContacts}
                   latestUpdateTime={latestContactUpdateTime?.difference}
                   modifiedBy={latestContactUpdateTime?.modifiedBy}
+                  comId={companyId}
+                  fetchCompanyContacts={fetchCompanyContacts}
                 />
               )}
               {selectedTab === "Projects" && (
@@ -330,6 +362,7 @@ function CompanyInfo() {
                   data={companyProjects}
                   latestUpdateTime={latestProjectUpdateTime?.difference}
                   modifiedBy={latestContactUpdateTime?.modifiedBy}
+                  comId={companyId}
                 />
               )}
               {selectedTab === "Workflows" && <ComingSoonTab />}

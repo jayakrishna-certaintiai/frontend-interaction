@@ -1,16 +1,16 @@
-import React, { useContext, useEffect, useState } from "react";
+import AddIcon from "@mui/icons-material/Add";
+import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import LanIcon from "@mui/icons-material/Lan";
+import { Box, Button, Tooltip, Typography } from "@mui/material";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import { GoDownload } from "react-icons/go";
-import AddIcon from "@mui/icons-material/Add";
-import { Typography, Box, Button, Tooltip } from "@mui/material";
+import { BaseURL } from "../../constants/Baseurl";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
-import axios from "axios";
-import { BaseURL } from "../../constants/Baseurl";
-import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
-import toast, { Toaster } from "react-hot-toast";
 
 const theme = createTheme({
   components: {
@@ -94,7 +94,7 @@ const styles = {
   },
 };
 
-function InfoboxHeader({ head, page, projectId, comId }) {
+function InfoboxHeader({ head, page, projectId, comId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
   const [clientsData, setClientsData] = useState(null);
@@ -137,17 +137,19 @@ function InfoboxHeader({ head, page, projectId, comId }) {
   };
 
   const handleAddContact = async (contactInfo) => {
-    toast.promise(addContact(contactInfo), {
-      loading: "Adding New Contact...",
-      success: (data) => {
-        toast.success("Contact added successfully");
-      },
-      error: (error) => {
-        toast.error(
-          error.response?.data?.error?.message || "Failed to add contact."
-        );
-      },
-    });
+    toast
+      .promise(addContact(contactInfo), {
+        loading: "Adding New Contact...",
+        success: (data) => data?.message || "Contact added successfully",
+        error: (error) =>
+          error.response?.data?.error?.message || "Failed to add contact.",
+      })
+      .then(() => {
+        fetchCompanyContacts();
+      })
+      .catch((error) => {
+        console.error("Contact addition failed:", error);
+      });
   };
 
   return (
