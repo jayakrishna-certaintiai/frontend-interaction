@@ -190,7 +190,6 @@ const TeamModal = ({ open, handleClose }) => {
                 name="language"
                 formik={addTeamFormik}
               />
-              {/* <SelectBox/> */}
             </Box>
           </Box>
           {/* Contact */}

@@ -40,8 +40,8 @@ function InputBox({
       <InputBase
         type={type}
         sx={styles.inputBase}
-        value={formik.values[name]}
         disabled={disabled}
+        value={formik.values[name]}
         onChange={formik.handleChange}
         placeholder={
           label.length > 13

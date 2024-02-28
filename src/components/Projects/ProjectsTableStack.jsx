@@ -153,7 +153,6 @@ function ProjectsTableStack({ latestUpdateTime }) {
       />
       <ProjectModal
         open={modalOpen}
-        getData={fetchProjects}
         handleClose={handleModalClose}
       />
       <TableContainer

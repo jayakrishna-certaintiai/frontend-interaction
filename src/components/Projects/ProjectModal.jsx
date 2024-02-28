@@ -1,21 +1,23 @@
-import React, { useContext, useState } from "react";
+import AddIcon from "@mui/icons-material/Add";
+import CancelIcon from "@mui/icons-material/Cancel";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
-  Modal,
+  Box,
   Button,
   InputLabel,
-  Box,
+  Modal,
+  Paper,
   TextField,
   Typography,
-  Paper,
 } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import AddIcon from "@mui/icons-material/Add";
-import InputBox from "../Common/InputBox";
-import * as yup from "yup";
-import { useFormik } from "formik";
-import { AuthContext } from "../../context/AuthProvider";
-import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { useFormik } from "formik";
+import React, { useContext, useEffect, useState } from "react";
+import * as yup from "yup";
+import { BaseURL } from "../../constants/Baseurl";
+import { AuthContext } from "../../context/AuthProvider";
+import { ProjectContext } from "../../context/ProjectContext";
+import InputBox from "../Common/InputBox";
 
 const validationSchema = yup.object({
   projectName: yup
@@ -51,12 +53,9 @@ const styles = {
     // },
   },
   titleStyle: {
-    borderBottom: "1px solid #E4E4E4",
-    px: 2.5,
     textAlign: "left",
     fontWeight: 600,
     fontSize: "13px",
-    py: 1,
   },
   buttonStyle: {
     mr: 1,
@@ -112,14 +111,21 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
+  topBoxStyle: {
+    borderBottom: "1px solid #E4E4E4",
+    px: 2.5,
+    textAlign: "left",
+    py: 1,
+  },
 };
 
-const ProjectModal = ({ open, handleClose, getData, comId = "" }) => {
+const ProjectModal = ({ open, handleClose, comId = "" }) => {
   const [visibility, setVisibility] = useState({
     contact: false,
     additionalDetails: false,
     milestones: false,
   });
+  const { fetchProjects } = useContext(ProjectContext);
   const { authState } = useContext(AuthContext);
 
   const toggleVisibility = (key) => {
@@ -200,7 +206,7 @@ const ProjectModal = ({ open, handleClose, getData, comId = "" }) => {
       console.log(response1.data.data);
       if (response1?.data?.success) {
         handleClose();
-        getData();
+        fetchProjects();
       }
       alert(response1?.data?.message);
     } catch (error) {
@@ -225,12 +231,31 @@ const ProjectModal = ({ open, handleClose, getData, comId = "" }) => {
       }
     }
   };
+  useEffect(() => {
+    console.log(addProjectFormik.values);
+  }, [addProjectFormik.values]);
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
-        <Typography variant="h6" sx={styles.titleStyle}>
-          Add New Project
-        </Typography>
+        <Box
+          sx={{
+            ...styles.topBoxStyle,
+            display: "flex",
+            justifyContent: "space-between",
+          }}
+        >
+          <Typography variant="h6" sx={styles.titleStyle}>
+            Add New Project
+          </Typography>
+          <CancelIcon
+            sx={{
+              color: "#9F9F9F",
+              cursor: "pointer",
+              "&: hover": { color: "#FD5707" },
+            }}
+            onClick={handleClose}
+          />
+        </Box>
         <form onSubmit={addProjectFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>
@@ -253,6 +278,15 @@ const ProjectModal = ({ open, handleClose, getData, comId = "" }) => {
                 name="status"
                 formik={addProjectFormik}
               />
+              {/* <SelectBox
+                label="Status"
+                name="status"
+                formik={addProjectFormik}
+                selectOptions={["Active", "Deactive"]?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              /> */}
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <InputBox

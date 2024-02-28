@@ -188,7 +188,6 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <Box>
               <InputLabel sx={styles.label}>Client<span style={{color:"red"}}>*</span></InputLabel>
-              {/* <SelectBox label={"Client"} array={arr}/> */}
               <Select
                 name="companyId"
                 value={contactData?.companyId}
