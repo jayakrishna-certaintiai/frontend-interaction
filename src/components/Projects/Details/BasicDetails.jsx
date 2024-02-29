@@ -1,6 +1,42 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
+import axios from "axios";
+import { BaseURL } from "../../../constants/Baseurl";
+
+const AccYears = [
+  "2010",
+  "2011",
+  "2012",
+  "2013",
+  "2014",
+  "2015",
+  "2016",
+  "2017",
+  "2018",
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026",
+  "2027",
+  "2028",
+  "2029",
+  "2030",
+  "2031",
+  "2032",
+  "2033",
+  "2034",
+  "2035",
+  "2036",
+  "2037",
+  "2038",
+  "2039",
+  "2040",
+];
 
 const styles = {
   flexBox: {
@@ -31,16 +67,28 @@ function BasicDetails({
   clientData,
   errors,
 }) {
-  // useEffect(() => {
-  //   if (data?.overview?.[0]?.companyName && clientData) {
-  //     const matchedClient = clientData?.find(
-  //       (client) => client?.companyName === data?.overview?.[0]?.companyName
-  //     );
-  //     if (matchedClient) {
-  //       handleEditChange("companyId", matchedClient?.companyId);
-  //     }
-  //   }
-  // }, [data, clientData, handleEditChange]);
+  const [Contacts, setContacts] = useState([]);
+  const [Portfolios, setPortfolios] = useState([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const userId = localStorage.getItem("userid");
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/contacts/${userId}/1/get-contacts`
+        );
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/portfolios/${userId}/get-portfolios`
+        );
+        // console.log(response.data.data);
+        setContacts(response.data.data);
+        setPortfolios(response1.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchData();
+  }, []);
   return (
     <Box sx={styles.flexBox}>
       <Typography sx={styles.textStyle}>Basic Details</Typography>
@@ -48,11 +96,7 @@ function BasicDetails({
         <Box sx={styles.flexBoxItem}>
           <EditableInput
             label="Project Name"
-            value={
-              editMode
-                ? editedValues.projectName
-                : data?.overview?.[0]?.projectName || ""
-            }
+            value={editedValues.projectName}
             onChange={(e) => handleEditChange("projectName", e.target.value)}
             disabled={!editMode}
             required={true}
@@ -60,11 +104,7 @@ function BasicDetails({
           />
           <EditableInput
             label="Employee Blended Rate Per Hour"
-            value={
-              editMode
-                ? editedValues.EmpBlendedRatePerHour
-                : data?.overview?.[0]?.EmpBlendedRatePerHour || ""
-            }
+            value={editedValues.EmpBlendedRatePerHour}
             onChange={(e) =>
               handleEditChange("EmpBlendedRatePerHour", e.target.value)
             }
@@ -73,11 +113,14 @@ function BasicDetails({
           />
           <EditableInput
             label="Status"
-            value={
-              editMode ? editedValues.status : data?.overview?.[0]?.status || ""
-            }
+            value={editedValues.status}
             onChange={(e) => handleEditChange("status", e.target.value)}
             disabled={!editMode}
+            type="select"
+            selectOptions={["Active", "Deactive"]?.map((client) => ({
+              id: client,
+              name: client,
+            }))}
           />
         </Box>
         <Box sx={styles.flexBoxItem}>
@@ -96,25 +139,27 @@ function BasicDetails({
           />
           <EditableInput
             label="Portfolio"
-            value={
-              editMode
-                ? editedValues.projectPortfolio
-                : data?.overview?.[0]?.projectPortfolio || ""
-            }
+            value={editedValues.projectPortfolio}
             onChange={(e) =>
               handleEditChange("projectPortfolio", e.target.value)
             }
             disabled={!editMode}
+            type="select"
+            selectOptions={Portfolios?.map((item) => ({
+              id: item.portfolioId,
+              name: item.name,
+            }))}
           />
           <EditableInput
             label="Project Manager"
-            value={
-              editMode
-                ? editedValues.projectManager
-                : data?.overview?.[0]?.projectManager || ""
-            }
+            value={editedValues.projectManager}
             onChange={(e) => handleEditChange("projectManager", e.target.value)}
             disabled={!editMode}
+            type="select"
+            selectOptions={Contacts?.map((item) => ({
+              id: item.contactId,
+              name: item.firstName + " " + item.lastName,
+            }))}
           />
         </Box>
         <Box sx={styles.flexBoxItem}>
@@ -123,29 +168,37 @@ function BasicDetails({
             value={editedValues.projectType || ""}
             onChange={(e) => handleEditChange("projectType", e.target.value)}
             disabled={!editMode}
+            type="select"
+            selectOptions={["Software Development", "Software Testing"]?.map(
+              (item) => ({
+                id: item,
+                name: item,
+              })
+            )}
           />
           <EditableInput
             label="Industry"
-            value={
-              editMode
-                ? editedValues.projectsIndustry
-                : data?.overview?.[0]?.projectsIndustry || ""
-            }
+            value={editedValues.projectsIndustry}
             onChange={(e) =>
               handleEditChange("projectsIndustry", e.target.value)
             }
             disabled={!editMode}
+            type="select"
+            selectOptions={["Software", "Telecom"]?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
           />
           <EditableInput
             label="Accounting Year"
-            value={
-              editMode
-                ? editedValues.accountingYear
-                : data?.overview?.[0]?.accountingYear || ""
-            }
+            value={editedValues.accountingYear}
             onChange={(e) => handleEditChange("accountingYear", e.target.value)}
             disabled={!editMode}
-            type="number"
+            type="select"
+            selectOptions={AccYears?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
           />
         </Box>
       </Box>
