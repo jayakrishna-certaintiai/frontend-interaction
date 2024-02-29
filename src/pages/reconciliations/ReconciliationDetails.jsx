@@ -1,19 +1,18 @@
 import { Box, Paper, Typography } from "@mui/material";
-import React, { useState, useEffect, useContext } from "react";
-import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import SearchboxBody from "../../components/Common/SearchboxBody";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import SearchboxBody from "../../components/Common/SearchboxBody";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import Interactions from "../../components/ReconciliationDetails/Interactions";
+import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
+import Reconcile from "../../components/ReconciliationDetails/Reconcile";
 import ReconciliationInfoboxTable from "../../components/ReconciliationDetails/ReconciliationInfoboxTable";
 import TaskHoursClassification from "../../components/ReconciliationDetails/TaskHoursClassification";
 import TaskList from "../../components/ReconciliationDetails/TaskList";
-import MainPanelHeader from "../../components/Common/MainPanelHeader";
-import Reconcile from "../../components/ReconciliationDetails/Reconcile";
-import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
-import Interactions from "../../components/ReconciliationDetails/Interactions";
 import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
 import { NotificationContext } from "../../context/NotificationContext";
-import { AuthContext } from "../../context/AuthProvider";
 
 const fieldMapping = {
   Field0: "projectId",
@@ -82,7 +81,9 @@ function ReconciliationDetails() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/reconciliations/001/1/get-reconciliations`
+          `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+            "userid"
+          )}/${companyId}/get-reconciliations`
         );
         // console.log(response.data.data);
         setReconciliationData(response.data.data);
@@ -110,10 +111,12 @@ function ReconciliationDetails() {
     };
 
     fetchData();
-  }, [reconcileId]);
+  }, [reconcileId, companyId]);
 
   const handleSubmit = async (formData) => {
-    const apiUrl = `${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/reconcile-hours`;
+    const apiUrl = `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+      "userid"
+    )}/${companyId}/${reconcileId}/reconcile-hours`;
     const data = {
       rndHours: parseFloat(formData.rndHours),
       routineHours: parseFloat(formData.nonRndHours),
@@ -162,7 +165,7 @@ function ReconciliationDetails() {
     return () => updateAlertCriteria(null, null);
   }, [reconcileId]);
 
-  console.log(overviewData);
+  // console.log(overviewData);
   return (
     <>
       <Box

@@ -1,4 +1,3 @@
-import React, { useContext, useEffect, useState } from "react";
 import {
   Box,
   CircularProgress,
@@ -6,18 +5,18 @@ import {
   Table,
   TableContainer,
 } from "@mui/material";
-import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
 import SearchboxBody from "../../components/Common/SearchboxBody";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
+import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
+import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 import TimesheetInfoboxHeader from "../../components/Timesheets/TimesheetInfoboxHeader";
 import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfoboxTable";
-import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
-import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
-import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { NotificationContext } from "../../context/NotificationContext";
-import CustomPagination from "../../components/Common/CustomPagination";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -101,7 +100,9 @@ function TimesheetDetails() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/timesheets/001/1/timesheet-logs`
+          `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+            "userid"
+          )}/1/timesheet-logs`
         );
         setTsData(response.data.data);
       } catch (error) {
@@ -121,7 +122,9 @@ function TimesheetDetails() {
 
   const fetchTimesheetDetails = async (timesheetId) => {
     const companyId = data?.companyId;
-    const apiUrl = `${BaseURL}/api/v1/timesheets/001/${companyId}/${timesheetId}/get-timesheet-details?page=${page}&limit=${itemsPerPage}`;
+    const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+      "userid"
+    )}/${companyId}/${timesheetId}/get-timesheet-details?page=${page}&limit=${itemsPerPage}`;
 
     setisLoading(true);
     try {
@@ -281,7 +284,7 @@ function TimesheetDetails() {
                     display: "flex",
                     justifyContent: "center",
                     marginTop: "50px",
-                    minHeight:'47vh'
+                    minHeight: "47vh",
                   }}
                 >
                   <CircularProgress sx={{ color: "#00A398" }} />

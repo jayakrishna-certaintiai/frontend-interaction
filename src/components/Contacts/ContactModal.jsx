@@ -362,16 +362,6 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                   setState={setState}
                 />
                 <CitySelect cities={cities} city={city} setCity={setCity} />
-                <Box>
-                  <InputLabel sx={styles.label}>City</InputLabel>
-                  <InputBase
-                    type="text"
-                    sx={styles.inputBase}
-                    name="city"
-                    value={contactData.city}
-                    onChange={handleChange}
-                  />
-                </Box>
               </Box>
               <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
                 <Box>
