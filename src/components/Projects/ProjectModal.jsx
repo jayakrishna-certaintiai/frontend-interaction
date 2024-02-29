@@ -13,12 +13,14 @@ import {
 import axios from "axios";
 import { useFormik } from "formik";
 import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
+import { ClientContext } from "../../context/ClientContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import InputBox from "../Common/InputBox";
-import toast, { Toaster } from "react-hot-toast";
+import SelectBox from "../Common/SelectBox";
 
 const validationSchema = yup.object({
   projectName: yup
@@ -27,7 +29,7 @@ const validationSchema = yup.object({
   companyId: yup
     .string("Enter your Company Id")
     .required("Company Id is required"),
-  projectManager: yup
+  projectManagerId: yup
     .string("Enter your Project Manager")
     .required("Project Manager is required"),
   accountingYear: yup
@@ -120,6 +122,40 @@ const styles = {
   },
 };
 
+const AccYears = [
+  "2010",
+  "2011",
+  "2012",
+  "2013",
+  "2014",
+  "2015",
+  "2016",
+  "2017",
+  "2018",
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026",
+  "2027",
+  "2028",
+  "2029",
+  "2030",
+  "2031",
+  "2032",
+  "2033",
+  "2034",
+  "2035",
+  "2036",
+  "2037",
+  "2038",
+  "2039",
+  "2040",
+];
+
 const ProjectModal = ({ open, handleClose, comId = "" }) => {
   const [visibility, setVisibility] = useState({
     contact: false,
@@ -127,7 +163,30 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
     milestones: false,
   });
   const { fetchProjects } = useContext(ProjectContext);
+  const { clientData } = useContext(ClientContext);
   const { authState } = useContext(AuthContext);
+  const [Contacts, setContacts] = useState([]);
+  const [Portfolios, setPortfolios] = useState([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const userId = localStorage.getItem("userid");
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/contacts/${userId}/1/get-contacts`
+        );
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/portfolios/${userId}/get-portfolios`
+        );
+        // console.log(response.data.data);
+        setContacts(response.data.data);
+        setPortfolios(response1.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchData();
+  }, []);
 
   const toggleVisibility = (key) => {
     setVisibility((prevState) => ({
@@ -138,29 +197,27 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
 
   const addProjectFormik = useFormik({
     initialValues: {
-      projectId: "", //
-      status: "", //
-      companyId: "", //
-      projectName: "", //
-      projectManager: "", //
-      description: "", //
-      projectPortfolio: "", //
-      projectType: "", //
-      accountingYear: "", //
-      projectsIndustry: "", //
-      EmpBlendedRatePerHour: "", //
-      plannedDuration: "", //kickoff,deadline missing
-      kickoff: "",
-      deadline: "",
-      actualStartDate: "", //
-      actualEndDate: "", //
-      actualDuration: "", //
-      natureofProject: "",
-      techStack: "",
-      successCriteria: "",
-      milestoneName: "", //
-      startDate: "", //
-      endDate: "", //
+      companyId: null,
+      projectName: null,
+      projectCode: null,
+      projectManagerId: null,
+      projectType: null,
+      projectPortfolio: null,
+      notes: null,
+      accountingYear: null,
+      startDate: null,
+      endDate: null,
+      plannedDuration: null,
+      actualStartDate: null,
+      actualEndDate: null,
+      actualDuration: null,
+      projectsIndustry: null,
+      natureofProject: null,
+      EmpBlendedRatePerHour: null,
+      successCriteria: null,
+      techStack: null,
+      status: null,
+      description: null,
     },
 
     validationSchema: validationSchema,
@@ -264,13 +321,14 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
                 label="Employee Blended Rate Per Hour"
                 name="EmpBlendedRatePerHour"
                 formik={addProjectFormik}
+                type="number"
               />
-              <InputBox
+              {/* <InputBox
                 label="Status"
                 name="status"
                 formik={addProjectFormik}
-              />
-              {/* <SelectBox
+              /> */}
+              <SelectBox
                 label="Status"
                 name="status"
                 formik={addProjectFormik}
@@ -278,44 +336,71 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
                   id: item,
                   name: item,
                 }))}
-              /> */}
+              />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
+              <SelectBox
                 label="Client"
                 name="companyId"
                 formik={addProjectFormik}
                 required={true}
+                selectOptions={clientData?.map((item) => ({
+                  id: item.companyId,
+                  name: item.companyName,
+                }))}
               />
-              <InputBox
+              <SelectBox
                 label="Portfolio"
                 name="projectPortfolio"
                 formik={addProjectFormik}
+                selectOptions={Portfolios?.map((item) => ({
+                  id: item.portfolioId,
+                  name: item.name,
+                }))}
               />
-              <InputBox
+              <SelectBox
                 label="Project Manager"
-                name="projectManager"
+                name="projectManagerId"
                 formik={addProjectFormik}
                 required={true}
+                selectOptions={Contacts?.map((item) => ({
+                  id: item.contactId,
+                  name: item.firstName + " " + item.lastName,
+                }))}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
+              <SelectBox
                 label="Project Type"
                 name="projectType"
                 formik={addProjectFormik}
+                selectOptions={[
+                  "Software Development",
+                  "Software Testing",
+                ]?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
-              <InputBox
+              <SelectBox
                 label="Industry"
                 name="projectsIndustry"
                 formik={addProjectFormik}
+                selectOptions={["Software", "Telecom"]?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
-              <InputBox
+              <SelectBox
                 type="number"
                 label="Accounting Year"
                 name="accountingYear"
                 formik={addProjectFormik}
                 required={true}
+                selectOptions={AccYears?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
             </Box>
           </Box>
@@ -342,13 +427,13 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
                   <InputBox
                     type="date"
                     label="Kickoff"
-                    name="kickoff"
+                    name="startDate"
                     formik={addProjectFormik}
                   />
                   <InputBox
                     type="date"
                     label="Deadline"
-                    name="deadline"
+                    name="endDate"
                     formik={addProjectFormik}
                   />
                   <InputBox

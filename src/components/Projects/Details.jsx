@@ -9,6 +9,7 @@ import AdditionalDetails from "./Details/AdditionalDetails";
 import Milestones from "./Details/Milestones";
 import { ClientContext } from "../../context/ClientContext";
 import EditIcon from "@mui/icons-material/Edit";
+import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
   mainBox: {
@@ -68,50 +69,50 @@ const styles = {
   },
 };
 
-function Details({ data, latestUpdateTime, modifiedBy }) {
+function Details({ data, latestUpdateTime, modifiedBy, fetchData }) {
   const [editMode, setEditMode] = useState(false);
   const { clientData } = useContext(ClientContext);
   const [errors, setErrors] = useState({});
 
   const [editedValues, setEditedValues] = useState({
-    projectName: data?.overview?.[0]?.projectName || "",
-    status: data?.overview?.[0]?.status || "",
-    companyId: data?.overview?.[0]?.companyId || "",
-    projectPortfolio: data?.overview?.[0]?.projectPortfolio || "",
-    projectManager: data?.overview?.[0]?.projectManager || "",
-    projectType: "",
-    projectsIndustry: data?.overview?.[0]?.projectsIndustry || "",
-    accountingYear: data?.overview?.[0]?.accountingYear || "",
-    natureofProject: data?.overview?.[0]?.natureofProject || "",
-    EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || "",
+    projectName: data?.overview?.[0]?.projectName || null,
+    status: data?.overview?.[0]?.status || null,
+    companyId: data?.overview?.[0]?.companyId || null,
+    projectPortfolio: data?.overview?.[0]?.projectPortfolio || null,
+    projectManager: data?.overview?.[0]?.projectManager || null,
+    projectType: null,
+    projectsIndustry: data?.overview?.[0]?.projectsIndustry || null,
+    accountingYear: data?.overview?.[0]?.accountingYear || null,
+    natureofProject: data?.overview?.[0]?.natureofProject || null,
+    EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || null,
     plannedDuration: data?.overview?.[0]?.plannedDuration || 0,
-    actualStartDate: data?.overview?.[0]?.actualStartDate || "",
-    actualEndDate: data?.overview?.[0]?.actualEndDate || "",
+    actualStartDate: data?.overview?.[0]?.actualStartDate || null,
+    actualEndDate: data?.overview?.[0]?.actualEndDate || null,
     actualDuration: data?.overview?.[0]?.actualDuration || 0,
-    successCriteria: data?.overview?.[0]?.successCriteria || "",
-    techStack: data?.overview?.[0]?.techStack || "",
-    description: data?.overview?.[0]?.description || "",
+    successCriteria: data?.overview?.[0]?.successCriteria || null,
+    techStack: data?.overview?.[0]?.techStack || null,
+    description: data?.overview?.[0]?.description || null,
   });
 
   useEffect(() => {
     setEditedValues({
-      projectName: data?.overview?.[0]?.projectName || "",
-      companyId: data?.overview?.[0]?.companyId || "",
-      status: data?.overview?.[0]?.status || "",
-      projectPortfolio: data?.overview?.[0]?.projectPortfolio || "",
-      projectManager: data?.overview?.[0]?.projectManager || "",
-      projectType: "",
-      projectsIndustry: data?.overview?.[0]?.projectsIndustry || "",
-      accountingYear: data?.overview?.[0]?.accountingYear || "",
-      natureofProject: data?.overview?.[0]?.natureofProject || "",
-      EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || "",
+      projectName: data?.overview?.[0]?.projectName || null,
+      companyId: data?.overview?.[0]?.companyId || null,
+      status: data?.overview?.[0]?.status || null,
+      projectPortfolio: data?.overview?.[0]?.projectPortfolio || null,
+      projectManager: data?.overview?.[0]?.projectManager || null,
+      projectType: null,
+      projectsIndustry: data?.overview?.[0]?.projectsIndustry || null,
+      accountingYear: data?.overview?.[0]?.accountingYear || null,
+      natureofProject: data?.overview?.[0]?.natureofProject || null,
+      EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || null,
       plannedDuration: data?.overview?.[0]?.plannedDuration || 0,
-      actualStartDate: data?.overview?.[0]?.actualStartDate || "",
-      actualEndDate: data?.overview?.[0]?.actualEndDate || "",
+      actualStartDate: data?.overview?.[0]?.actualStartDate || null,
+      actualEndDate: data?.overview?.[0]?.actualEndDate || null,
       actualDuration: data?.overview?.[0]?.actualDuration || 0,
-      successCriteria: data?.overview?.[0]?.successCriteria || "",
-      techStack: data?.overview?.[0]?.techStack || "",
-      description: data?.overview?.[0]?.description || "",
+      successCriteria: data?.overview?.[0]?.successCriteria || null,
+      techStack: data?.overview?.[0]?.techStack || null,
+      description: data?.overview?.[0]?.description || null,
     });
   }, [data]);
 
@@ -135,22 +136,40 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
       return;
     } else {
       if (editMode) {
-        try {
-          const response = await axios.put(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-              data?.overview?.[0]?.companyId
-            }/${data?.overview?.[0]?.projectId}/edit-project`,
-            editedValues
-          );
-          setErrors({});
-          alert(response.data.message);
-          console.log("Data updated successfully:", response.data);
-        } catch (error) {
-          console.error("Error updating data:", error);
-        } finally {
-          setErrors({});
-          setEditMode(false);
-        }
+        toast.promise(
+          (async () => {
+            try {
+              const response = await axios.put(
+                `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+                  data?.overview?.[0]?.companyId
+                }/${data?.overview?.[0]?.projectId}/edit-project`,
+                editedValues
+              );
+              console.log("Data updated successfully:", response.data);
+              if (response.data.success) {
+                setErrors({});
+                fetchData();
+              }
+              return response;
+            } catch (error) {
+              console.error("Error updating data:", error);
+              throw error.response
+                ? error.response
+                : new Error("Network or server error");
+            } finally {
+              setErrors({});
+              setEditMode(false);
+            }
+          })(),
+          {
+            loading: "Editing project details...",
+            success: (response) =>
+              response.data.message || "Project details edited successfully",
+            error: (response) =>
+              response.data.error.message ||
+              "Failed to editing project details.",
+          }
+        );
       } else {
         setEditMode(true);
       }
@@ -240,6 +259,7 @@ function Details({ data, latestUpdateTime, modifiedBy }) {
         milestones={data?.milestones}
         onSaveMilestones={handleSaveMilestones}
       />
+      <Toaster />
     </>
   );
 }
