@@ -1,16 +1,12 @@
 import React, { useState } from "react";
-import {
-  Box,
-  Button,
-  Checkbox,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Checkbox, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import InputBox from "../Common/InputBox";
 import EditIcon from "@mui/icons-material/Edit";
+import toast, { Toaster } from "react-hot-toast";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -90,19 +86,25 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
   });
 
   const EditCompany = async (values) => {
-    try {
-      const response1 = await axios.put(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${data?.companyId}/edit-company`,
+    toast.promise(
+      axios.put(
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${
+          values?.companyId
+        }/edit-company`,
         values
-      );
-      console.log(response1.data.data);
-      if (response1?.data?.success) {
-        setEditMode(false);
+      ),
+      {
+        loading: "Updating company...",
+        success: (response) => {
+          setEditMode(false);
+          return response?.data?.message || "Company successfully updated!";
+        },
+        error: (error) => {
+          console.error(error);
+          return error?.response?.data?.message || "Failed to update company.";
+        },
       }
-      alert(response1?.data?.message);
-    } catch (error) {
-      console.error(error);
-    }
+    );
   };
 
   return (
@@ -227,7 +229,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             name="SLAExpiration"
             formik={addCompanyFormik}
             disabled={!editMode}
-            type="number"
+            type="date"
           />
         </Box>
       </Box>
@@ -307,6 +309,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
           disabled={!editMode} /> */}
         </Box>
       </Box>
+      <Toaster />
     </form>
   );
 }
