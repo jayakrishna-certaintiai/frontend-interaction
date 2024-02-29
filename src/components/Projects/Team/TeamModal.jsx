@@ -138,24 +138,29 @@ const TeamModal = ({ open, handleClose, fetchTeamMembers, details }) => {
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
       addTeamMember(values);
     },
   });
   const addTeamMember = async (values) => {
     toast.promise(
       (async () => {
-        const response = await axios.post(
-          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-            details?.companyId
-          }/${details?.projectId}/add-team-member`,
-          values
-        );
-        if (response.data.success) {
-          handleClose();
-          fetchTeamMembers();
+        try {
+          const response = await axios.post(
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
+              details?.companyId
+            }/${details?.projectId}/add-team-member`,
+            values
+          );
+          if (response.data.success) {
+            handleClose();
+            fetchTeamMembers();
+          }
+          return response;
+        } catch (error) {
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
         }
-        return response;
       })(),
       {
         loading: "Adding New Team Member...",

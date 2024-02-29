@@ -19,6 +19,11 @@ const styles = {
       border: "none",
     },
   },
+  menuPaper: {
+    maxHeight: "250px",
+    width: "200px",
+    overflow: "auto",
+  },
 };
 
 export default function SelectBox({
@@ -43,8 +48,13 @@ export default function SelectBox({
         name={name}
         sx={{ ...styles.inputBase, width: "200px", border: "none" }}
         displayEmpty
+        MenuProps={{
+          PaperProps: {
+            sx: styles.menuPaper,
+          },
+        }}
       >
-        <MenuItem disabled value="">
+        <MenuItem disabled value={null || ""}>
           <span style={{ color: "#00A398" }}>Select {label}</span>
         </MenuItem>
         {selectOptions?.map((option) => (

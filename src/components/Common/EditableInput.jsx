@@ -22,6 +22,11 @@ const styles = {
     fontSize: "14px",
   },
   boxStyle: { display: "flex", flexDirection: "column" },
+  menuPaper: {
+    maxHeight: "250px",
+    width: "200px",
+    overflow: "auto",
+  },
 };
 
 function EditableInput({
@@ -43,9 +48,17 @@ function EditableInput({
           value={value}
           onChange={onChange}
           disabled={disabled}
-          sx={{...styles.inputBase, width:"200px", border:"none"}}
+          sx={{ ...styles.inputBase, width: "200px", border: "none" }}
           displayEmpty
+          MenuProps={{
+            PaperProps: {
+              sx: styles.menuPaper,
+            },
+          }}
         >
+          <MenuItem disabled value={null || ""}>
+            <span style={{ color: "#00A398" }}>Select {label}</span>
+          </MenuItem>
           {selectOptions?.map((option) => (
             <MenuItem key={option?.id} value={option?.id}>
               {option?.name}
