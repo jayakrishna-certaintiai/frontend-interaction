@@ -94,9 +94,9 @@ function Milestones({ milestones: initialMilestones, onSaveMilestones }) {
     setIsEditable(true);
     setShowSaveButton(true);
     const newMilestone = {
-      milestoneName: "",
-      startDate: "",
-      endDate: "",
+      milestoneName: null,
+      startDate: null,
+      endDate: null,
     };
     setMilestones([...milestones, newMilestone]);
   };

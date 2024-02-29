@@ -75,44 +75,52 @@ function Details({ data, latestUpdateTime, modifiedBy, fetchData }) {
   const [errors, setErrors] = useState({});
 
   const [editedValues, setEditedValues] = useState({
-    projectName: data?.overview?.[0]?.projectName || null,
-    status: data?.overview?.[0]?.status || null,
-    companyId: data?.overview?.[0]?.companyId || null,
-    projectPortfolio: data?.overview?.[0]?.projectPortfolio || null,
-    projectManager: data?.overview?.[0]?.projectManager || null,
+    companyId: null,
+    projectName: null,
+    projectCode: null,
+    projectManagerId: null,
     projectType: null,
-    projectsIndustry: data?.overview?.[0]?.projectsIndustry || null,
-    accountingYear: data?.overview?.[0]?.accountingYear || null,
-    natureofProject: data?.overview?.[0]?.natureofProject || null,
-    EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || null,
-    plannedDuration: data?.overview?.[0]?.plannedDuration || 0,
-    actualStartDate: data?.overview?.[0]?.actualStartDate || null,
-    actualEndDate: data?.overview?.[0]?.actualEndDate || null,
-    actualDuration: data?.overview?.[0]?.actualDuration || 0,
-    successCriteria: data?.overview?.[0]?.successCriteria || null,
-    techStack: data?.overview?.[0]?.techStack || null,
-    description: data?.overview?.[0]?.description || null,
+    projectPortfolio: null,
+    notes: null,
+    accountingYear: null,
+    startDate: null,
+    endDate: null,
+    plannedDuration: null,
+    actualStartDate: null,
+    actualEndDate: null,
+    actualDuration: null,
+    projectsIndustry: null,
+    natureofProject: null,
+    EmpBlendedRatePerHour: null,
+    successCriteria: null,
+    techStack: null,
+    status: null,
+    description: null,
   });
 
   useEffect(() => {
     setEditedValues({
-      projectName: data?.overview?.[0]?.projectName || null,
-      companyId: data?.overview?.[0]?.companyId || null,
-      status: data?.overview?.[0]?.status || null,
-      projectPortfolio: data?.overview?.[0]?.projectPortfolio || null,
-      projectManager: data?.overview?.[0]?.projectManager || null,
-      projectType: null,
-      projectsIndustry: data?.overview?.[0]?.projectsIndustry || null,
-      accountingYear: data?.overview?.[0]?.accountingYear || null,
-      natureofProject: data?.overview?.[0]?.natureofProject || null,
-      EmpBlendedRatePerHour: data?.overview?.[0]?.EmpBlendedRatePerHour || null,
-      plannedDuration: data?.overview?.[0]?.plannedDuration || 0,
-      actualStartDate: data?.overview?.[0]?.actualStartDate || null,
-      actualEndDate: data?.overview?.[0]?.actualEndDate || null,
-      actualDuration: data?.overview?.[0]?.actualDuration || 0,
-      successCriteria: data?.overview?.[0]?.successCriteria || null,
-      techStack: data?.overview?.[0]?.techStack || null,
-      description: data?.overview?.[0]?.description || null,
+      companyId: data?.companyId || null,
+      projectName: data?.projectName || null,
+      projectCode: data?.projectCode || null,
+      projectManagerId: data?.projectManagerId || null,
+      projectType: data?.projectType || null,
+      projectPortfolio: data?.projectPortfolio || null,
+      notes: data?.notes || null,
+      accountingYear: data?.accountingYear || null,
+      startDate: data?.startDate || null,
+      endDate: data?.endDate || null,
+      plannedDuration: data?.plannedDuration || null,
+      actualStartDate: data?.actualStartDate || null,
+      actualEndDate: data?.actualEndDate || null,
+      actualDuration: data?.actualDuration || null,
+      projectsIndustry: data?.projectsIndustry || null,
+      natureofProject: data?.natureofProject || null,
+      EmpBlendedRatePerHour: data?.EmpBlendedRatePerHour || null,
+      successCriteria: data?.successCriteria || null,
+      techStack: data?.techStack || null,
+      status: data?.status || null,
+      description: data?.description || null,
     });
   }, [data]);
 
@@ -186,7 +194,7 @@ function Details({ data, latestUpdateTime, modifiedBy, fetchData }) {
           milestone,
           { headers: { "Content-Type": "application/json" } }
         );
-        alert(response.data.message);
+        fetchData();
         console.log("Milestone added successfully:", response.data);
       } catch (error) {
         console.error("Error adding milestone:", error);
