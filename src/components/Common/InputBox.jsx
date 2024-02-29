@@ -4,7 +4,7 @@ import { Box, InputBase, InputLabel } from "@mui/material";
 const styles = {
   inputBase: {
     borderRadius: "20px",
-    height: "32px",
+    height: "40px",
     border: "1px solid #E4E4E4",
     pl: 1,
     mb: 0.5,
@@ -27,6 +27,7 @@ function InputBox({
   formik,
   required = false,
   type = "text",
+  inputProps=""
 }) {
   return (
     <Box sx={{ ...styles.boxStyle, display: display || "auto" }}>
@@ -43,6 +44,7 @@ function InputBox({
         disabled={disabled}
         value={formik.values[name]}
         onChange={formik.handleChange}
+        inputProps={inputProps}
         placeholder={
           label.length > 13
             ? `Enter ${label.slice(0, 13)}...`

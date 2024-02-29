@@ -2,17 +2,31 @@ import React from "react";
 import { InputLabel, Box, Typography } from "@mui/material";
 import CustomAutocomplete from "../../Common/CustomAutocomplete";
 
-const ClientSelect = ({ clients, company, setCompany, disabled, error, fontWeight="600", marBot="5px" }) => {
+const ClientSelect = ({
+  clients,
+  company,
+  setCompany,
+  disabled,
+  error,
+  fontWeight = "600",
+  marBot = "5px",
+  placeholder = "Select Client",
+}) => {
   return (
     <Box>
       <InputLabel
-        sx={{ color: "#404040", fontSize: "14px", fontWeight: fontWeight, mb: marBot }}
+        sx={{
+          color: "#404040",
+          fontSize: "14px",
+          fontWeight: fontWeight,
+          mb: marBot,
+        }}
       >
         Client
       </InputLabel>
       <CustomAutocomplete
         label=""
-        placeholder="Select Client"
+        placeholder={placeholder}
         options={clients?.map((client) => client?.companyName) ?? []}
         value={company}
         onChange={(event, newValue) => {

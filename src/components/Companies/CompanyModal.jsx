@@ -1,17 +1,14 @@
-import {
-  Box,
-  Button,
-  Checkbox,
-  Modal,
-  Paper,
-  Typography
-} from "@mui/material";
+import { Box, Button, Checkbox, Modal, Paper, Typography } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import { default as React } from "react";
+import { default as React, useEffect, useState } from "react";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import InputBox from "../Common/InputBox";
+import toast, { Toaster } from "react-hot-toast";
+import ClientSelect from "../Documents/ModalComponents/ClientSelect";
+import { useContext } from "react";
+import { ClientContext } from "../../context/ClientContext";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -102,6 +99,10 @@ const styles = {
 };
 
 const CompanyModal = ({ open, handleClose, getData }) => {
+  const [isSameAddress, setIsSameAddress] = useState(false);
+  const [company, setCompany] = useState("");
+  const [companyId, setCompanyId] = useState(null);
+  const { clientData } = useContext(ClientContext);
   const addCompanyFormik = useFormik({
     initialValues: {
       companyId: "",
@@ -128,28 +129,82 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      addCompany(values);
+      addCompany(values)
+        .then(() => {
+          addCompanyFormik.resetForm();
+        })
+        .catch((error) => {
+          console.error("Error adding company:", error);
+        });
     },
   });
 
+  useEffect(() => {
+    setCompanyId(
+      clientData?.find((client) => client?.companyName === company)?.companyId
+    );
+  }, [company]);
+
+  useEffect(() => {
+    if (companyId) {
+      addCompanyFormik.setFieldValue("parentCompanyId", companyId);
+    }
+  }, [companyId, addCompanyFormik.setFieldValue]);
+
   const addCompany = async (values) => {
-    try {
-      const response1 = await axios.post(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/create-company`,
-        values
-      );
-      console.log(response1.data.data);
-      if (response1?.data?.success) {
-        handleClose();
-        getData();
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(
+            `${BaseURL}/api/v1/company/${localStorage.getItem(
+              "userid"
+            )}/create-company`,
+            values
+          );
+          if (response.data.success) {
+            handleClose();
+            getData();
+          }
+          return response;
+        } catch (error) {
+          throw error.response || error;
+        }
+      })(),
+      {
+        loading: "Adding New Company...",
+        success: (response) => {
+          return response.data.message || "Company added successfully";
+        },
+        error: (error) => {
+          return error.data?.message || "Failed to add new company.";
+        },
       }
-      alert(response1?.data?.message);
-    } catch (error) {
-      console.error(error);
+    );
+  };
+
+  const handleCheckboxChange = (event) => {
+    setIsSameAddress(event.target.checked);
+    if (event.target.checked) {
+      const { billingAddress, billingCity, billingState, billingCountry } =
+        addCompanyFormik.values;
+      addCompanyFormik.setValues({
+        ...addCompanyFormik.values,
+        shippingAddress: billingAddress,
+        shippingCity: billingCity,
+        shippingState: billingState,
+        shippingCountry: billingCountry,
+      });
+    } else {
+      addCompanyFormik.setValues({
+        ...addCompanyFormik.values,
+        shippingAddress: "",
+        shippingCity: "",
+        shippingState: "",
+        shippingCountry: "",
+      });
     }
   };
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -172,10 +227,13 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 formik={addCompanyFormik}
                 type="number"
               />
-              <InputBox
-                label="Parent Client"
-                name="parentCompanyId"
-                formik={addCompanyFormik}
+              <ClientSelect
+                clients={clientData}
+                company={company}
+                setCompany={setCompany}
+                fontWeight={"400"}
+                marBot={"0px"}
+                placeholder={"Select Parent Client"}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -189,6 +247,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 name="phone"
                 formik={addCompanyFormik}
                 type="tel"
+                inputProps={{ pattern: "[0-9]{10}" }}
               />
               <InputBox
                 label="Email Address"
@@ -228,7 +287,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 label="SLA Expiration"
                 name="SLAExpiration"
                 formik={addCompanyFormik}
-                type="datetime"
+                type="date"
               />
             </Box>
           </Box>
@@ -270,6 +329,8 @@ const CompanyModal = ({ open, handleClose, getData }) => {
             </Typography>
             <Typography sx={{ display: "flex", alignItems: "center", ml: 1 }}>
               <Checkbox
+                checked={isSameAddress}
+                onChange={handleCheckboxChange}
                 sx={{ color: "#00A398", "&.Mui-checked": { color: "#00A398" } }}
               />{" "}
               Same as Billing Address
@@ -318,6 +379,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
             </Button>
           </Box>
         </form>
+        <Toaster />
       </Paper>
     </Modal>
   );
