@@ -12,7 +12,11 @@ import {
 import React, { useEffect, useState } from "react";
 import ClientSelect from "../Documents/ModalComponents/ClientSelect";
 // import SelectBox from "../Common/SelectBox";
+import axios from "axios";
+import CountrySelect from "./ContactModalDropdowns/CountrySelect";
 import LanguageSelect from "./ContactModalDropdowns/LanguageSelect";
+import StateSelect from "./ContactModalDropdowns/StateSelect";
+import CitySelect from "./ContactModalDropdowns/CitySelect";
 
 const styles = {
   paperStyle: {
@@ -92,15 +96,20 @@ const styles = {
 };
 
 const lang = ["English"];
+const countries = ["United States", "Canada"];
 
 const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [errors, setErrors] = useState({});
   const [companyId, setCompanyId] = useState(null);
-  // const [arr, setArr] = useState(null);
+  const [countryStates, setCountryStates] = useState([]);
   const [company, setCompany] = useState("");
   const [language, setLanguage] = useState("");
+  const [country, setCountry] = useState("");
+  const [cities, setCities] = useState([]);
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
   const [contactData, setContactData] = useState({
     contactId: "",
     companyId: "",
@@ -117,7 +126,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
     status: "",
     statusDate: "",
     city: "",
-    country:"",
+    country: "",
     state: "",
     zipcode: "",
     description: "",
@@ -137,8 +146,14 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
     if (companyId) {
       setContactData((prev) => ({ ...prev, companyId: companyId }));
     }
-    setContactData((prev) => ({ ...prev, Language: language }));
-  }, [companyId, language]);
+    setContactData((prev) => ({
+      ...prev,
+      Language: language,
+      country: country,
+      state: state,
+      city: city,
+    }));
+  }, [companyId, language, country, state, city]);
 
   const handleAddContact = () => {
     let newErrors = {};
@@ -165,11 +180,69 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
       clients?.find((client) => client?.companyName === company)?.companyId
     );
   }, [company]);
-  // useEffect(()=>{
-  //   setArr(clients.map((item) => item?.companyName))
-  // }, [clients])
-  // setArr(clients.map((item) => item?.companyName))
-  // console.log("data:",clients)
+
+  useEffect(() => {
+    if (country) {
+      const fetchStates = async () => {
+        const data = JSON.stringify({ country: country });
+        const config = {
+          method: "post",
+          url: "https://countriesnow.space/api/v0.1/countries/states",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          data: data,
+        };
+
+        try {
+          const response = await axios.request(config);
+          setCountryStates(response.data.data.states);
+        } catch (error) {
+          console.error("Failed to fetch states:", error);
+          setCountryStates([]);
+        }
+      };
+
+      fetchStates();
+    }
+  }, [country]);
+
+  useEffect(() => {
+    if (country && state) {
+      const fetchCities = async () => {
+        const data = JSON.stringify({ country: country, state: state });
+        const config = {
+          method: "post",
+          url: "https://countriesnow.space/api/v0.1/countries/state/cities",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          data: data,
+        };
+
+        try {
+          const response = await axios.request(config);
+          if (
+            response.data &&
+            response.data.data &&
+            Array.isArray(response.data.data)
+          ) {
+            setCities(response.data.data);
+          } else {
+            console.log("Unexpected response structure:", response);
+            setCities([]);
+          }
+        } catch (error) {
+          console.error("Failed to fetch cities:", error);
+          setCities([]);
+        }
+      };
+
+      fetchCities();
+    } else {
+      setCities([]);
+    }
+  }, [country, state]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -278,26 +351,17 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
           {detailsVisible && (
             <>
               <Box sx={styles.flexBoxItem}>
-                <Box>
-                  <InputLabel sx={styles.label}>Country</InputLabel>
-                  <InputBase
-                    type="text"
-                    sx={styles.inputBase}
-                    name="country"
-                    value={contactData.country}
-                    onChange={handleChange}
-                  />
-                </Box>
-                <Box>
-                  <InputLabel sx={styles.label}>State</InputLabel>
-                  <InputBase
-                    type="text"
-                    sx={styles.inputBase}
-                    name="state"
-                    value={contactData.state}
-                    onChange={handleChange}
-                  />
-                </Box>
+                <CountrySelect
+                  cntry={countries}
+                  country={country}
+                  setCountry={setCountry}
+                />
+                <StateSelect
+                  states={countryStates}
+                  state={state}
+                  setState={setState}
+                />
+                <CitySelect cities={cities} city={city} setCity={setCity} />
                 <Box>
                   <InputLabel sx={styles.label}>City</InputLabel>
                   <InputBase
