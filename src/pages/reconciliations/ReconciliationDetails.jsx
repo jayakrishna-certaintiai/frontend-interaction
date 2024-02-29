@@ -77,41 +77,51 @@ function ReconciliationDetails() {
   const reconcileId = data?.reconcileId;
   const companyId = data?.companyId;
 
+  const fetchData = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/get-reconciliations`
+      );
+      // console.log(response.data.data);
+      setReconciliationData(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getOverviewData = async () => {
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/${reconcileId}/get-overview`
+      );
+      setOverviewData(response1.data.data.data);
+      setTableData(response1.data.data.uncertainTasks);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getActivityData = async () => {
+    const response2 = await axios.get(
+      `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
+    );
+    setInteractionsData(response2.data.data);
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
-            "userid"
-          )}/${companyId}/get-reconciliations`
-        );
-        // console.log(response.data.data);
-        setReconciliationData(response.data.data);
-
-        if (reconcileId) {
-          const response1 = await axios.get(
-            `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${reconcileId}/get-overview`
-          );
-          setOverviewData(response1.data.data.data);
-          setTableData(response1.data.data.uncertainTasks);
-
-          const response2 = await axios.get(
-            `${BaseURL}/api/v1/interactions/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
-          );
-          console.log(response2.data.data);
-          setInteractionsData(response2.data.data);
-        }
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
     fetchData();
-  }, [reconcileId, companyId]);
+  }, [companyId]);
+
+  useEffect(() => {
+    getOverviewData();
+    getActivityData();
+  }, [companyId, reconcileId]);
 
   const handleSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
@@ -126,6 +136,7 @@ function ReconciliationDetails() {
     };
     try {
       const response = await axios.post(apiUrl, data);
+      getOverviewData();
       console.log("Hours reconciled:", response);
     } catch (error) {
       console.error("Error reconciling data:", error);
