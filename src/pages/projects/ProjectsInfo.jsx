@@ -276,7 +276,7 @@ function ProjectsInfo() {
               )}
               {selectedTab === "Details" && (
                 <Details
-                  data={details}
+                  data={details?.overview[0]}
                   latestUpdateTime={latestDetailUpdateTime}
                   modifiedBy={details?.modifiedBy}
                   fetchData={fetchData}

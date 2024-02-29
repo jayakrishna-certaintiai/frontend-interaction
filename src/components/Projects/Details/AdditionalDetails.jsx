@@ -1,10 +1,5 @@
 import React, { useState } from "react";
-import {
-  Box,
-  TextField,
-  Typography,
-  InputLabel,
-} from "@mui/material";
+import { Box, TextField, Typography, InputLabel } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 const styles = {
@@ -49,12 +44,12 @@ function AdditionalDetails({ data, editMode, editedValues, handleEditChange }) {
   return (
     <Box sx={styles.flexBox}>
       <Typography sx={styles.textStyle} onClick={toggleVisibility}>
-          <ExpandMoreIcon
-            sx={{
-              ...styles.expandMoreIcon,
-              transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
-            }}
-          />
+        <ExpandMoreIcon
+          sx={{
+            ...styles.expandMoreIcon,
+            transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
+          }}
+        />
         Additional Details
       </Typography>
 
@@ -66,11 +61,7 @@ function AdditionalDetails({ data, editMode, editedValues, handleEditChange }) {
             rows={1}
             variant="outlined"
             sx={styles.inputStyle}
-            value={
-              editMode
-                ? editedValues.description
-                : data?.overview?.[0]?.description || ""
-            }
+            value={editedValues.description}
             onChange={(e) => handleEditChange("description", e.target.value)}
             disabled={!editMode}
           />
@@ -81,11 +72,7 @@ function AdditionalDetails({ data, editMode, editedValues, handleEditChange }) {
             rows={1}
             variant="outlined"
             sx={styles.inputStyle}
-            value={
-              editMode
-                ? editedValues.natureofProject
-                : data?.overview?.[0]?.natureofProject || ""
-            }
+            value={editedValues.natureofProject}
             onChange={(e) =>
               handleEditChange("natureofProject", e.target.value)
             }
@@ -98,11 +85,7 @@ function AdditionalDetails({ data, editMode, editedValues, handleEditChange }) {
             rows={1}
             variant="outlined"
             sx={styles.inputStyle}
-            value={
-              editMode
-                ? editedValues.techStack
-                : data?.overview?.[0]?.techStack || ""
-            }
+            value={editedValues.techStack}
             onChange={(e) => handleEditChange("techStack", e.target.value)}
             disabled={!editMode}
           />
@@ -113,11 +96,7 @@ function AdditionalDetails({ data, editMode, editedValues, handleEditChange }) {
             rows={1}
             variant="outlined"
             sx={styles.inputStyle}
-            value={
-              editMode
-                ? editedValues.successCriteria
-                : data?.overview?.[0]?.successCriteria || ""
-            }
+            value={editedValues.successCriteria}
             onChange={(e) =>
               handleEditChange("successCriteria", e.target.value)
             }

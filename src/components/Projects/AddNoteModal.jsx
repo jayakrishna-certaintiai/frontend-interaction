@@ -4,6 +4,7 @@ import * as yup from "yup";
 import { useFormik } from "formik";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
 
 const validationSchema = yup.object({
   notes: yup.string("Enter your Note here").required("Note is required"),
@@ -103,21 +104,35 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
   });
 
   const addNote = async (values) => {
-    try {
-      const response1 = await axios.post(
-        `${BaseURL}/api/v1/notes/${localStorage.getItem(
-          "userid"
-        )}/${comId}/add-new-note`,
-        values
-      );
-      console.log(response1.data.data);
-      if (response1?.data?.success) {
-        handleClose();
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(
+            `${BaseURL}/api/v1/notes/${localStorage.getItem(
+              "userid"
+            )}/${comId}/add-new-note`,
+            values
+          );
+          console.log(response.data.data);
+          if (response.data.success) {
+            handleClose();
+          }
+          return response;
+        } catch (error) {
+          console.error(error);
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
+        }
+      })(),
+      {
+        loading: "Adding Notes...",
+        success: (response) =>
+          response.data.message || "Notes added successfully",
+        error: (response) =>
+          response.data.error.message || "Failed to add notes.",
       }
-      alert(response1?.data?.message);
-    } catch (error) {
-      console.error(error);
-    }
+    );
   };
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -125,12 +140,14 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
         <Typography variant="h6" sx={styles.titleStyle}>
           Add New Note
         </Typography>
-        <form onSubmit={addNoteFormik.handleSubmit} style={{ margin: "auto",width: "90%", }}>
+        <form
+          onSubmit={addNoteFormik.handleSubmit}
+          style={{ margin: "auto", width: "90%" }}
+        >
           <textarea
             name="notes"
             rows={7}
             style={{
-              
               border: "1px solid #E4E4E4",
               padding: "5px",
               borderRadius: "10px",
@@ -162,6 +179,7 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
             </Button>
           </Box>
         </form>
+        <Toaster />
       </Paper>
     </Modal>
   );

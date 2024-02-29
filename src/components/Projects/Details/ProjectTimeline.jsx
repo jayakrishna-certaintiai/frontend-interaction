@@ -57,35 +57,21 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
           <Box sx={styles.flexBoxItem}>
             <EditableInput
               label="Kickoff Date"
-              value={
-                editMode
-                  ? editedValues.kickoffDate
-                  : FormatDatetime(data?.overview?.[0]?.kickoffDate) || ""
-              }
-              onChange={(e) => handleEditChange("kickoffDate", e.target.value)}
+              value={editedValues.startDate}
+              onChange={(e) => handleEditChange("startDate", e.target.value)}
               disabled
               type="date"
-              //   disabled={!editMode}
             />
             <EditableInput
               label="Deadline Date"
-              value={
-                editMode
-                  ? editedValues.deadlineDate
-                  : FormatDatetime(data?.overview?.[0]?.deadlineDate) || ""
-              }
-              onChange={(e) => handleEditChange("deadlineDate", e.target.value)}
+              value={editedValues.endDate}
+              onChange={(e) => handleEditChange("endDate", e.target.value)}
               disabled
               type="date"
-              //   disabled={!editMode}
             />
             <EditableInput
               label="Planned Duration"
-              value={
-                editMode
-                  ? editedValues.plannedDuration
-                  : data?.overview?.[0]?.plannedDuration || 0
-              }
+              value={editedValues.plannedDuration}
               onChange={(e) =>
                 handleEditChange("plannedDuration", e.target.value)
               }
@@ -96,11 +82,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
           <Box sx={styles.flexBoxItem}>
             <EditableInput
               label="Actual Start Date"
-              value={
-                editMode
-                  ? editedValues.actualStartDate
-                  : FormatDatetime(data?.overview?.[0]?.actualStartDate) || ""
-              }
+              value={editedValues.actualStartDate}
               onChange={(e) =>
                 handleEditChange("actualStartDate", e.target.value)
               }
@@ -109,11 +91,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
             />
             <EditableInput
               label="Actual End Date"
-              value={
-                editMode
-                  ? editedValues.actualEndDate
-                  : FormatDatetime(data?.overview?.[0]?.actualEndDate) || ""
-              }
+              value={editedValues.actualEndDate}
               onChange={(e) =>
                 handleEditChange("actualEndDate", e.target.value)
               }
@@ -122,11 +100,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
             />
             <EditableInput
               label="Actual Duration"
-              value={
-                editMode
-                  ? editedValues.actualDuration
-                  : data?.overview?.[0]?.actualDuration || 0
-              }
+              value={editedValues.actualDuration}
               onChange={(e) =>
                 handleEditChange("actualDuration", e.target.value)
               }
