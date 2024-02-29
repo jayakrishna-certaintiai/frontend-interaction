@@ -153,7 +153,7 @@ function BasicDetails({
           <EditableInput
             label="Project Manager"
             value={editedValues.projectManager}
-            onChange={(e) => handleEditChange("projectManager", e.target.value)}
+            onChange={(e) => handleEditChange("projectManagerId", e.target.value)}
             disabled={!editMode}
             type="select"
             selectOptions={Contacts?.map((item) => ({

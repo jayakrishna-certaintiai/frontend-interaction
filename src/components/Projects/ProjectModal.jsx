@@ -199,11 +199,9 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
     initialValues: {
       companyId: null,
       projectName: null,
-      projectCode: null,
       projectManagerId: null,
       projectType: null,
       projectPortfolio: null,
-      notes: null,
       accountingYear: null,
       startDate: null,
       endDate: null,
@@ -229,7 +227,6 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
     initialValues: {
       milestones: [{ milestoneName: "", startDate: "", endDate: "" }],
     },
-
     onSubmit: (values) => {
       console.log("milestones", values);
     },
@@ -243,18 +240,10 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
     ]);
   };
 
-  const handleCombinedSubmit = () => {
-    addProjectFormik.submitForm();
-    addMilestoneFormik.submitForm();
-
-    if (addProjectFormik.isValid && addMilestoneFormik.isValid) {
-      console.log("Both forms submitted successfully");
-    }
-  };
-
   const addProject = async (values) => {
     toast.promise(
       (async () => {
+        try {
         const response = await axios.post(
           `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
             authState?.userInfo?.companyId
@@ -269,6 +258,11 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
           fetchProjects();
         }
         return response;
+      } catch (error) {
+        throw error.response
+          ? error.response
+          : new Error("Network or server error");
+      }
       })(),
       {
         loading: "Adding New Project...",
