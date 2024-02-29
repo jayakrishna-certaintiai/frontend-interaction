@@ -10,6 +10,7 @@ import { PortfolioContext } from "../../context/PortfolioContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import toast, { Toaster } from "react-hot-toast";
 const tableData = {
   columns: [
     "Name",
@@ -88,7 +89,7 @@ function Portfolios() {
       fetchPortfolios(filters);
       setIsPortfolioFilterApplied(true);
     } else {
-      alert("Please select at least one filter before applying.");
+      toast.error("Please select at least one filter.");
     }
   };
   useEffect(() => {
@@ -193,6 +194,7 @@ function Portfolios() {
           changeItemsPerPage={handleChangeItemsPerPage}
           minRows={20}
         />
+        <Toaster />
       </Paper>
     </>
   );
