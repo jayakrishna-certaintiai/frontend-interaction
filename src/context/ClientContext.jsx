@@ -9,14 +9,36 @@ export const ClientProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [clientArray, setClientArray] = useState(null);
+  const [clientFilters, setClientFilters] = useState({
+    location: "",
+    NoOfProjects: [1, 500],
+    type: "",
+  });
+  const [clearClientFilterTrigger, setClearClientFilterTrigger] =
+    useState(false);
+  const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
 
-  const fetchClientData = async () => {
+  const triggerClientClearFilters = () => {
+    setClearClientFilterTrigger((prev) => !prev);
+  };
+
+  const fetchClientData = async (options = {}) => {
     const userId = localStorage.getItem("userid");
+    const queryParams = new URLSearchParams();
+    if (options.companyType)
+      queryParams.append("companyType", options.companyType);
+    if (options.minProjectsCount)
+      queryParams.append("minProjectsCount", options.minProjectsCount);
+    if (options.maxProjectsCount)
+      queryParams.append("maxProjectsCount", options.maxProjectsCount);
+    if (options.location) queryParams.append("location", options.location);
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/company/${userId}/get-company-list${
+      queryString ? `?${queryString}` : ""
+    }`;
     setLoading(true);
     try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/company/${userId}/get-company-list`
-      );
+      const response = await axios.get(url);
       setClientData(response.data.data);
     } catch (error) {
       console.error(error);
@@ -48,6 +70,12 @@ export const ClientProvider = ({ children }) => {
     loading,
     error,
     fetchClientData,
+    isClientFilterApplied,
+    setIsClientFilterApplied,
+    clearClientFilterTrigger,
+    clientFilters,
+    setClientFilters,
+    triggerClientClearFilters
   };
 
   return (

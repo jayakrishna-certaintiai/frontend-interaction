@@ -14,6 +14,7 @@ import { PortfolioContext } from "../../context/PortfolioContext";
 import PortfolioFilters from "../Portfolios/PortfolioFilters";
 import ProjectFilters from "../Projects/ProjectFilters";
 import { ProjectContext } from "../../context/ProjectContext";
+import { ClientContext } from "../../context/ClientContext";
 
 const styles = {
   drawerPaper: {
@@ -136,6 +137,12 @@ function FilterPanel({
     triggerProjectClearFilters,
     setIsProjectFilterApplied,
   } = useContext(ProjectContext);
+  const {
+    clientFilters,
+    setClientFilters,
+    setIsClientFilterApplied,
+    triggerClientClearFilters,
+  } = useContext(ClientContext);
   let documentOptions;
   useEffect(() => {
     const shouldFetchWithFilters =
@@ -168,10 +175,10 @@ function FilterPanel({
         ...(portfolioFilters.companyId.length > 0 && {
           companyIds: portfolioFilters.companyId,
         }),
-        ...(portfolioFilters.projectId && {
+        ...(portfolioFilters.NoOfProjects && {
           minProjects: portfolioFilters.NoOfProjects[0],
         }),
-        ...(portfolioFilters.document && {
+        ...(portfolioFilters.NoOfProjects && {
           maxProjects: portfolioFilters.NoOfProjects[1],
         }),
       };
@@ -198,6 +205,28 @@ function FilterPanel({
       };
     }
   }, [projectFilterState]);
+
+  let clientOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersClient =
+      clientFilters.location || clientFilters.type;
+    if (shouldFetchWithFiltersClient) {
+      clientOptions = {
+        ...(clientFilters.location && {
+          location: clientFilters.location,
+        }),
+        ...(clientFilters.NoOfProjects && {
+          minProjectsCount: clientFilters.NoOfProjects[0],
+        }),
+        ...(clientFilters.NoOfProjects && {
+          maxProjectsCount: clientFilters.NoOfProjects[1],
+        }),
+        ...(clientFilters.type && {
+          companyType: clientFilters.type,
+        }),
+      };
+    }
+  }, [clientFilters]);
 
   const clearFilters = () => {
     if (page === "document") {
@@ -235,6 +264,16 @@ function FilterPanel({
       triggerProjectClearFilters();
       setIsProjectFilterApplied(false);
     }
+    if (page === "company") {
+      setClientFilters({
+        type: "",
+        NoOfProjects: [1, 500],
+        location: "",
+      });
+      onApplyFilters({});
+      triggerClientClearFilters();
+      setIsClientFilterApplied(false);
+    }
   };
 
   const applyFilters = () => {
@@ -246,6 +285,9 @@ function FilterPanel({
     }
     if (page === "project") {
       onApplyFilters(projectsOptions);
+    }
+    if (page === "company") {
+      onApplyFilters(clientOptions);
     }
     // handleClose();
   };

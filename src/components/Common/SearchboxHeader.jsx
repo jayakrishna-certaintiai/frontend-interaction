@@ -14,6 +14,7 @@ import {
   List,
 } from "@mui/material";
 import TableHeaderDropdown from "./TableHeaderDropdown";
+import FilterPanel from "./FilterPanel";
 
 const styles = {
   headerBox: {
@@ -79,6 +80,7 @@ const styles = {
     fontSize: "35px",
     padding: "5px",
     marginRight: "16px",
+    cursor:"pointer",
   },
   keyDownIcon: {
     fontSize: "17px",
@@ -87,9 +89,26 @@ const styles = {
   },
 };
 
-function SearchboxHeader({ type, onSearch, data, latestUpdateTime, items }) {
+function SearchboxHeader({
+  type,
+  onSearch,
+  data,
+  latestUpdateTime,
+  items,
+  page,
+  onApplyFilters,
+}) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(type);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+  const handleFilterClick = () => {
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
 
   const handleSearchInputChange = (event) => {
     onSearch(event.target.value);
@@ -144,7 +163,17 @@ function SearchboxHeader({ type, onSearch, data, latestUpdateTime, items }) {
           }
           sx={styles.inputBase}
         />
-        <HiFilter style={styles.filterIcon} />
+        <HiFilter style={styles.filterIcon} onClick={handleFilterClick} />
+        {filterPanelOpen && (
+          <FilterPanel
+            handleClose={handleFilterClose}
+            open={filterPanelOpen}
+            page={page}
+            // documentClientData={documentClientData}
+            // documentType={documentType}
+            onApplyFilters={onApplyFilters}
+          />
+        )}
       </Box>
     </>
   );

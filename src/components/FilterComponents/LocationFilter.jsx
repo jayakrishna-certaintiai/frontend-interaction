@@ -1,23 +1,22 @@
 import React from "react";
 import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-function LocationFilter({ companyProjects, project, setProject, disabled }) {
+function LocationFilter({ locations, location, setLocation, disabled }) {
   return (
     <>
       <FilterCustomAutocomplete
         label=""
-        placeholder="Select Location"
-        options={companyProjects?.map((project) => project?.projectName) ?? []}
-        value={project}
+        placeholder="Select Billing Country"
+        options={locations?.map((location) => location) ?? []}
+        value={location}
         onChange={(event, newValue) => {
-          setProject(newValue ?? "");
+          setLocation(newValue ?? "");
         }}
-        inputValue={project}
-        onInputChange={(event, newInputValue, reason) => {
-          if (reason === "input") setProject(newInputValue ?? "");
-          if (reason === "clear") setProject("");
+        inputValue={location}
+        onInputChange={(event, newInputValue) => {
+          setLocation(newInputValue ?? "");
         }}
-        heading= {"Location"}
+        heading= {"Billing Country"}
       />
     </>
   );
