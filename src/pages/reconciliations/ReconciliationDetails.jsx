@@ -1,19 +1,18 @@
 import { Box, Paper, Typography } from "@mui/material";
-import React, { useState, useEffect, useContext } from "react";
-import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import SearchboxBody from "../../components/Common/SearchboxBody";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import SearchboxBody from "../../components/Common/SearchboxBody";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import Interactions from "../../components/ReconciliationDetails/Interactions";
+import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
+import Reconcile from "../../components/ReconciliationDetails/Reconcile";
 import ReconciliationInfoboxTable from "../../components/ReconciliationDetails/ReconciliationInfoboxTable";
 import TaskHoursClassification from "../../components/ReconciliationDetails/TaskHoursClassification";
 import TaskList from "../../components/ReconciliationDetails/TaskList";
-import MainPanelHeader from "../../components/Common/MainPanelHeader";
-import Reconcile from "../../components/ReconciliationDetails/Reconcile";
-import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
-import Interactions from "../../components/ReconciliationDetails/Interactions";
 import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
 import { NotificationContext } from "../../context/NotificationContext";
-import { AuthContext } from "../../context/AuthProvider";
 
 const fieldMapping = {
   Field0: "projectId",
@@ -78,42 +77,56 @@ function ReconciliationDetails() {
   const reconcileId = data?.reconcileId;
   const companyId = data?.companyId;
 
+  const fetchData = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/get-reconciliations`
+      );
+      // console.log(response.data.data);
+      setReconciliationData(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getOverviewData = async () => {
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/${reconcileId}/get-overview`
+      );
+      setOverviewData(response1.data.data.data);
+      setTableData(response1.data.data.uncertainTasks);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getActivityData = async () => {
+    const response2 = await axios.get(
+      `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
+    );
+    setInteractionsData(response2.data.data);
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/reconciliations/001/1/get-reconciliations`
-        );
-        // console.log(response.data.data);
-        setReconciliationData(response.data.data);
-
-        if (reconcileId) {
-          const response1 = await axios.get(
-            `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${reconcileId}/get-overview`
-          );
-          setOverviewData(response1.data.data.data);
-          setTableData(response1.data.data.uncertainTasks);
-
-          const response2 = await axios.get(
-            `${BaseURL}/api/v1/interactions/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
-          );
-          console.log(response2.data.data);
-          setInteractionsData(response2.data.data);
-        }
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
     fetchData();
-  }, [reconcileId]);
+  }, [companyId]);
+
+  useEffect(() => {
+    getOverviewData();
+    getActivityData();
+  }, [companyId, reconcileId]);
 
   const handleSubmit = async (formData) => {
-    const apiUrl = `${BaseURL}/api/v1/reconciliations/001/1/${reconcileId}/reconcile-hours`;
+    const apiUrl = `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+      "userid"
+    )}/${companyId}/${reconcileId}/reconcile-hours`;
     const data = {
       rndHours: parseFloat(formData.rndHours),
       routineHours: parseFloat(formData.nonRndHours),
@@ -123,6 +136,7 @@ function ReconciliationDetails() {
     };
     try {
       const response = await axios.post(apiUrl, data);
+      getOverviewData();
       console.log("Hours reconciled:", response);
     } catch (error) {
       console.error("Error reconciling data:", error);
@@ -162,7 +176,7 @@ function ReconciliationDetails() {
     return () => updateAlertCriteria(null, null);
   }, [reconcileId]);
 
-  console.log(overviewData);
+  // console.log(overviewData);
   return (
     <>
       <Box

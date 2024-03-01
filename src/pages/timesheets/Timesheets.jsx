@@ -87,7 +87,9 @@ function Timesheets() {
   const fetchData = async () => {
     try {
       const response = await axios.get(
-        `${BaseURL}/api/v1/timesheets/001/1/timesheet-logs`
+        `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+          "userid"
+        )}/1/timesheet-logs`
       );
       // console.log(response.data.data);
       setData(response.data.data);
@@ -101,7 +103,9 @@ function Timesheets() {
   }, []);
 
   const handleFormSubmit = async (formData) => {
-    const apiUrl = `${BaseURL}/api/v1/timesheets/001/A01/timesheet-upload`;
+    const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+      "userid"
+    )}/A01/timesheet-upload`;
     const data = {
       companyId: formData.company,
       timesheet: formData.file,

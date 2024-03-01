@@ -239,30 +239,30 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
       newMilestone,
     ]);
   };
-
+  const companyId = comId !== "" ? comId : authState?.userInfo?.companyId;
   const addProject = async (values) => {
     toast.promise(
       (async () => {
         try {
-        const response = await axios.post(
-          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-            authState?.userInfo?.companyId
-          }/add-project`,
-          {
-            projectDetails: values,
-            milestones: addMilestoneFormik.values,
+          const response = await axios.post(
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/add-project`,
+            {
+              projectDetails: values,
+              milestones: addMilestoneFormik.values,
+            }
+          );
+          if (response.data.success) {
+            handleClose();
+            fetchProjects();
           }
-        );
-        if (response.data.success) {
-          handleClose();
-          fetchProjects();
+          return response;
+        } catch (error) {
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
         }
-        return response;
-      } catch (error) {
-        throw error.response
-          ? error.response
-          : new Error("Network or server error");
-      }
       })(),
       {
         loading: "Adding New Project...",
