@@ -1,21 +1,20 @@
 import React from "react";
 import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-function TypeFilter({ companyProjects, project, setProject, disabled }) {
+function TypeFilter({ types, type, setType, disabled }) {
   return (
     <>
       <FilterCustomAutocomplete
         label=""
         placeholder="Select Type"
-        options={companyProjects?.map((project) => project?.projectName) ?? []}
-        value={project}
+        options={types?.map((type) => type) ?? []}
+        value={type}
         onChange={(event, newValue) => {
-          setProject(newValue ?? "");
+          setType(newValue ?? "");
         }}
-        inputValue={project}
-        onInputChange={(event, newInputValue, reason) => {
-          if (reason === "input") setProject(newInputValue ?? "");
-          if (reason === "clear") setProject("");
+        inputValue={type}
+        onInputChange={(event, newInputValue) => {
+          setType(newInputValue ?? "");
         }}
         heading={"Type"}
       />

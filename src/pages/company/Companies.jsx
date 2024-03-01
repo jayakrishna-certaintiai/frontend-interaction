@@ -13,6 +13,8 @@ import {
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 import { AuthContext } from "../../context/AuthProvider";
+import { ClientContext } from "../../context/ClientContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const chartPaperStyle = {
   p: 1,
@@ -40,22 +42,36 @@ function Companies() {
   const [timesheets, setTimesheets] = useState(null);
   const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
   const [companyData2, setCompanyData2] = useState(null);
+  const {
+    clientFilters,
+    setIsClientFilterApplied,
+    fetchClientData,
+    clientData,
+  } = useContext(ClientContext);
 
-  const fetchComapnyData = async () => {
-    // Check if data is cached
-
-    try {
-      // Fetch data since it's not cached
-      const response = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/get-company-list`
-      );
-      setData(response.data.data);
-    } catch (error) {
-      console.error(error);
+  useEffect(() => {
+    const shouldFetchWithFiltersClient =
+      clientFilters.location || clientFilters.type;
+    if (shouldFetchWithFiltersClient) {
+      let clientOptions = {
+        ...(clientFilters.location && {
+          location: clientFilters.location,
+        }),
+        ...(clientFilters.NoOfProjects && {
+          minProjectsCount: clientFilters.NoOfProjects[0],
+        }),
+        ...(clientFilters.NoOfProjects && {
+          maxProjectsCount: clientFilters.NoOfProjects[1],
+        }),
+        ...(clientFilters.type && {
+          companyType: clientFilters.type,
+        }),
+      };
+      fetchClientData(clientOptions);
+    } else {
+      fetchClientData();
     }
-  };
+  }, []);
 
   const fetchData = async () => {
     // Check if data is cached
@@ -79,7 +95,6 @@ function Companies() {
   };
 
   useEffect(() => {
-    fetchComapnyData();
     fetchData();
   }, []);
 
@@ -87,6 +102,22 @@ function Companies() {
     const timeDifference = updateTimeDifference(data, "createdTime");
     setLatestUpdateTime(timeDifference);
   }, [data]);
+
+  const appliedFilters = {
+    Type: clientFilters.type,
+    MinimumProjects: clientFilters.NoOfProjects[0],
+    MaximumProjects: clientFilters.NoOfProjects[1],
+    BillingAddress: clientFilters.location
+  };
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchClientData(filters);
+      setIsClientFilterApplied(true);
+    } else {
+      alert("Please select at least one filter before applying.");
+    }
+  };
 
   const customLabel1 = {
     rotation: 0,
@@ -132,9 +163,11 @@ function Companies() {
         sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
       >
         <CompanyTableStack
-          data={data}
-          getData={fetchComapnyData}
+          data={clientData}
+          getData={fetchClientData}
           latestUpdateTime={latestUpdateTime}
+          onApplyFilters={applyFiltersAndFetch}
+          appliedFilters={appliedFilters}
         />
       </Paper>
     </div>

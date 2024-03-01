@@ -99,10 +99,10 @@ function Portfolios() {
         ...(portfolioFilters.companyId.length > 0 && {
           companyIds: portfolioFilters.companyId,
         }),
-        ...(portfolioFilters.projectId && {
+        ...(portfolioFilters.NoOfProjects && {
           minProjects: portfolioFilters.NoOfProjects[0],
         }),
-        ...(portfolioFilters.document && {
+        ...(portfolioFilters.NoOfProjects && {
           maxProjects: portfolioFilters.NoOfProjects[1],
         }),
       };

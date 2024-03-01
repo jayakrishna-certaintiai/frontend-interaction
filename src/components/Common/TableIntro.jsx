@@ -19,6 +19,7 @@ import TableHeaderDropdown from "./TableHeaderDropdown";
 import { formatFilters } from "../../utils/helper/FormatFilters";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { ProjectContext } from "../../context/ProjectContext";
+import { ClientContext } from "../../context/ClientContext";
 
 const styleConstants = {
   pinStyle: {
@@ -113,6 +114,13 @@ function TableIntro({
     isProjectFilterApplied,
     setIsProjectFilterApplied,
   } = useContext(ProjectContext);
+  const {
+    setClientFilters,
+    isClientFilterApplied,
+    setIsClientFilterApplied,
+    triggerClientClearFilters,
+  } = useContext(ClientContext);
+
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
@@ -178,6 +186,16 @@ function TableIntro({
       onApplyFilters({});
       triggerProjectClearFilters();
       setIsProjectFilterApplied(false);
+    }
+    if (page === "company") {
+      setClientFilters({
+        type: "",
+        NoOfProjects: [1, 500],
+        location: "",
+      });
+      onApplyFilters({});
+      triggerClientClearFilters();
+      setIsClientFilterApplied(false);
     }
   };
 
@@ -315,6 +333,26 @@ function TableIntro({
         {page === "project" &&
           areFiltersApplied(appliedFilters) &&
           isProjectFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
+        {page === "company" &&
+          areFiltersApplied(appliedFilters) &&
+          isClientFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span
