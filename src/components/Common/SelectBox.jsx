@@ -1,5 +1,6 @@
-import { Box, InputLabel, MenuItem, Select } from "@mui/material";
-import * as React from "react";
+import React from "react";
+import { Box, InputLabel, TextField } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
 
 const styles = {
   label: {
@@ -9,14 +10,21 @@ const styles = {
   },
   boxStyle: { display: "flex", flexDirection: "column" },
   inputBase: {
-    borderRadius: "20px",
-    height: "32px",
-    border: "1px solid #E4E4E4",
-    pl: 1,
-    mb: 0.5,
-    width: "200px",
-    "&: hover": {
-      border: "none",
+    "& .MuiInputBase-root": {
+      height: "32px",
+      width: "210px",
+      borderRadius: "20px",
+      "& input": {
+        padding: "0 0px",
+        mt: -0.5,
+        "&::placeholder": {
+          color: "#00A398",
+          opacity: 1,
+        },
+      },
+    },
+    "& .MuiAutocomplete-inputRoot": {
+      padding: "0 !important",
     },
   },
   menuPaper: {
@@ -33,36 +41,37 @@ export default function SelectBox({
   formik,
   required = false,
 }) {
+  const handleAutocompleteChange = (event, newValue) => {
+    formik.setFieldValue(name, newValue ? newValue.id : "");
+  };
+
   return (
     <Box sx={styles.boxStyle}>
       <InputLabel>
-        {" "}
         <span style={styles.label}>{label}</span>
         {required && (
           <span style={{ ...styles.label, color: "#FD5707" }}>*</span>
         )}
       </InputLabel>
-      <Select
-        value={formik.values[name]}
-        onChange={formik.handleChange}
+      <Autocomplete
+        value={
+          selectOptions.find((option) => option.id === formik.values[name]) ||
+          null
+        }
+        onChange={handleAutocompleteChange}
+        options={selectOptions}
+        getOptionLabel={(option) => option.name || ""}
+        isOptionEqualToValue={(option, value) => option.id === value.id}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            variant="outlined"
+            sx={styles.inputBase}
+            placeholder={`Select ${label}`}
+          />
+        )}
         name={name}
-        sx={{ ...styles.inputBase, width: "200px", border: "none" }}
-        displayEmpty
-        MenuProps={{
-          PaperProps: {
-            sx: styles.menuPaper,
-          },
-        }}
-      >
-        <MenuItem disabled value={null || ""}>
-          <span style={{ color: "#00A398" }}>Select {label}</span>
-        </MenuItem>
-        {selectOptions?.map((option) => (
-          <MenuItem key={option?.id} value={option?.id}>
-            {option?.name}
-          </MenuItem>
-        ))}
-      </Select>
+      />
       {formik.touched[name] && Boolean(formik.errors[name]) ? (
         <p style={{ color: "red" }}>
           {formik.touched[name] && formik.errors[name]}
