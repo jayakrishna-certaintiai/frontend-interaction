@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import { Box, Typography } from "@mui/material";
-import EditableInput from "../../Common/EditableInput";
-import FormatDatetime from "../../../utils/helper/FormatDatetime";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { Box, InputLabel, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { formattedDateOnly } from "../../../utils/helper/FormatDatetime";
+import EditableInput from "../../Common/EditableInput";
 
 const styles = {
   flexBox: {
@@ -32,6 +32,22 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
+  inputBase: {
+    borderRadius: "20px",
+    height: "32px",
+    border: "1px solid #E4E4E4",
+    width: "200px",
+    paddingLeft: "9px",
+    display: "flex",
+    justifyContent: "start",
+    alignItems: "center",
+    fontSize: "1rem",
+    color: "#00A398",
+  },
+  label: {
+    color: "#404040",
+    fontSize: "14px",
+  },
 };
 
 function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
@@ -40,6 +56,9 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
   const toggleVisibility = () => {
     setVisibility((prevVisibility) => !prevVisibility);
   };
+  useEffect(() => {
+    console.log(editedValues);
+  }, [editedValues]);
 
   return (
     <Box sx={styles.flexBox}>
@@ -55,20 +74,32 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
       {visibility && (
         <>
           <Box sx={styles.flexBoxItem}>
-            <EditableInput
+            <div>
+              <InputLabel sx={styles.label}>Kickoff Date</InputLabel>
+              <span style={styles.inputBase}>
+                {formattedDateOnly(editedValues.startDate)}
+              </span>
+            </div>
+            <div>
+              <InputLabel sx={styles.label}>Deadline Date</InputLabel>
+              <span style={styles.inputBase}>
+                {formattedDateOnly(editedValues.endDate)}
+              </span>
+            </div>
+            {/* <EditableInput
               label="Kickoff Date"
               value={editedValues.startDate}
               onChange={(e) => handleEditChange("startDate", e.target.value)}
-              disabled
+              // disabled
               type="date"
             />
             <EditableInput
               label="Deadline Date"
               value={editedValues.endDate}
               onChange={(e) => handleEditChange("endDate", e.target.value)}
-              disabled
+              // disabled
               type="date"
-            />
+            /> */}
             <EditableInput
               label="Planned Duration"
               value={editedValues.plannedDuration}

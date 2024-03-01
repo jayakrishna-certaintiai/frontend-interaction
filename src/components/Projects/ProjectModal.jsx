@@ -16,9 +16,7 @@ import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
-import { ProjectContext } from "../../context/ProjectContext";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
 
@@ -156,15 +154,13 @@ const AccYears = [
   "2040",
 ];
 
-const ProjectModal = ({ open, handleClose, comId = "" }) => {
+const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
   const [visibility, setVisibility] = useState({
     contact: false,
     additionalDetails: false,
     milestones: false,
-  });
-  const { fetchProjects } = useContext(ProjectContext);
+  });  
   const { clientData } = useContext(ClientContext);
-  const { authState } = useContext(AuthContext);
   const [Contacts, setContacts] = useState([]);
   const [Portfolios, setPortfolios] = useState([]);
 
@@ -214,7 +210,7 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
       EmpBlendedRatePerHour: null,
       successCriteria: null,
       techStack: null,
-      status: null,
+      projectStatus: null,
       description: null,
     },
 
@@ -239,7 +235,7 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
       newMilestone,
     ]);
   };
-  const companyId = comId !== "" ? comId : authState?.userInfo?.companyId;
+  const companyId = comId !== "" ? comId : addProjectFormik.values?.companyId;
   const addProject = async (values) => {
     toast.promise(
       (async () => {
@@ -255,7 +251,7 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
           );
           if (response.data.success) {
             handleClose();
-            fetchProjects();
+            fetchProjectData();
           }
           return response;
         } catch (error) {
@@ -319,12 +315,12 @@ const ProjectModal = ({ open, handleClose, comId = "" }) => {
               />
               {/* <InputBox
                 label="Status"
-                name="status"
+                name="projectStatus"
                 formik={addProjectFormik}
               /> */}
               <SelectBox
                 label="Status"
-                name="status"
+                name="projectStatus"
                 formik={addProjectFormik}
                 selectOptions={["Active", "Deactive"]?.map((item) => ({
                   id: item,

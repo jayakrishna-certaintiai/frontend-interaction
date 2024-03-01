@@ -69,7 +69,7 @@ const styles = {
   },
 };
 
-function Details({ data, latestUpdateTime, modifiedBy, fetchData }) {
+function Details({ data, latestUpdateTime, modifiedBy, fetchData, milestones }) {
   const [editMode, setEditMode] = useState(false);
   const { clientData } = useContext(ClientContext);
   const [errors, setErrors] = useState({});
@@ -94,7 +94,7 @@ function Details({ data, latestUpdateTime, modifiedBy, fetchData }) {
     EmpBlendedRatePerHour: null,
     successCriteria: null,
     techStack: null,
-    status: null,
+    projectStatus: null,
     description: null,
   });
 
@@ -119,7 +119,7 @@ function Details({ data, latestUpdateTime, modifiedBy, fetchData }) {
       EmpBlendedRatePerHour: data?.EmpBlendedRatePerHour || null,
       successCriteria: data?.successCriteria || null,
       techStack: data?.techStack || null,
-      status: data?.status || null,
+      projectStatus: data?.projectStatus || null,
       description: data?.description || null,
     });
   }, [data]);
@@ -149,8 +149,8 @@ function Details({ data, latestUpdateTime, modifiedBy, fetchData }) {
             try {
               const response = await axios.put(
                 `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-                  data?.overview?.[0]?.companyId
-                }/${data?.overview?.[0]?.projectId}/edit-project`,
+                  data?.companyId
+                }/${data?.projectId}/edit-project`,
                 editedValues
               );
               console.log("Data updated successfully:", response.data);
@@ -264,7 +264,7 @@ function Details({ data, latestUpdateTime, modifiedBy, fetchData }) {
         handleEditChange={handleEditChange}
       />
       <Milestones
-        milestones={data?.milestones}
+        milestones={milestones}
         onSaveMilestones={handleSaveMilestones}
       />
       <Toaster />
