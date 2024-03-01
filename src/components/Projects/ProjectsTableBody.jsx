@@ -52,7 +52,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
               </span>
             </TableCell>
             <TableCell sx={cellLinkStyle}>
-              <Link to="/portfolios">{row?.projectPortfolio || ""}</Link>
+              <Link to="/portfolios">{row?.PortfolioName || ""}</Link>
             </TableCell>
             {/* accounting */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
