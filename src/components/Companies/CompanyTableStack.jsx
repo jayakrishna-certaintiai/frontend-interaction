@@ -12,7 +12,7 @@ const tableData = {
     "Client ID",
     "Projects",
     "Portfolios",
-    "Location",
+    "Billing Country",
     "Type",
     "Primary Contact",
     "Phone",
@@ -45,7 +45,13 @@ const tableData = {
   ],
 };
 
-function CompanyTableStack({data, latestUpdateTime, getData}) {
+function CompanyTableStack({
+  data,
+  latestUpdateTime,
+  getData,
+  onApplyFilters,
+  appliedFilters,
+}) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
@@ -60,7 +66,7 @@ function CompanyTableStack({data, latestUpdateTime, getData}) {
 
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
-    // setCurrentPage(1); 
+    // setCurrentPage(1);
   };
 
   const currentData = filteredRows?.slice(
@@ -92,9 +98,11 @@ function CompanyTableStack({data, latestUpdateTime, getData}) {
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.primaryContact?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.primaryContact
+            ?.toLowerCase()
+            ?.includes(search?.toLowerCase()) ||
           task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) 
+          task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
         // task?.reconcileRevision?.toString()?.includes(search)
         // Add more conditions as needed
       );
@@ -116,12 +124,22 @@ function CompanyTableStack({data, latestUpdateTime, getData}) {
         onSearch={handleSearch}
         latestUpdateTime={latestUpdateTime}
         items={["All Clients", "Recently Viewed"]}
+        onApplyFilters={onApplyFilters}
+        appliedFilters={appliedFilters}
       />
-      <CompanyModal open={modalOpen} handleClose={handleModalClose} getData={getData} />
+      <CompanyModal
+        open={modalOpen}
+        handleClose={handleModalClose}
+        getData={getData}
+      />
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
-          <CompanyTableBody filledRows={currentData} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
+          <CompanyTableBody
+            filledRows={currentData}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+          />
         </Table>
       </TableContainer>
       <CustomPagination

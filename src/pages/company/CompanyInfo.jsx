@@ -21,6 +21,8 @@ import {
 import { NotificationContext } from "../../context/NotificationContext";
 import Documents from "../../components/Projects/Documents";
 import { DocumentContext } from "../../context/DocumentContext";
+import { ClientContext } from "../../context/ClientContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const arr = [
   "Highlights",
@@ -42,7 +44,7 @@ const fieldMapping = {
 function CompanyInfo() {
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
-  const [companyData, setCompanyData] = useState(null);
+  
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -64,6 +66,12 @@ function CompanyInfo() {
     useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const [shouldRefetch, setShouldRefetch] = useState(false);
+  const {
+    clientFilters,
+    setIsClientFilterApplied,
+    fetchClientData,
+    clientData,
+  } = useContext(ClientContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -79,19 +87,23 @@ function CompanyInfo() {
     setShouldRefetch(true);
   };
 
-  const fetchData = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/get-company-list`
-      );
-      // console.log(response.data.data);
-      setCompanyData(response.data.data);
-    } catch (error) {
-      console.error(error);
+  const appliedFilters = {
+    Type: clientFilters.type,
+    MinimumProjects: clientFilters.NoOfProjects[0],
+    MaximumProjects: clientFilters.NoOfProjects[1],
+    BillingAddress: clientFilters.location,
+  };
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchClientData(filters);
+      setIsClientFilterApplied(true);
+    } else {
+      alert("Please select at least one filter before applying.");
     }
   };
+
+  
   const fetchCompanyDetails = async () => {
     try {
       const response1 = await axios.get(
@@ -159,10 +171,6 @@ function CompanyInfo() {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
-
-  useEffect(() => {
     if (companyId) {
       fetchCompanyDetails();
       fetchCompanyContacts();
@@ -228,8 +236,8 @@ function CompanyInfo() {
   };
 
   useEffect(() => {
-    if (companyData) {
-      const filteredData = companyData?.filter(
+    if (clientData) {
+      const filteredData = clientData?.filter(
         (task) =>
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -239,12 +247,12 @@ function CompanyInfo() {
       );
       setFilteredRows(filteredData);
     }
-  }, [companyData, search]);
+  }, [clientData, search]);
 
   useEffect(() => {
-    const timeDifference = updateTimeDifference(companyData, "createdTime");
+    const timeDifference = updateTimeDifference(clientData, "createdTime");
     setLatestUpdateTime(timeDifference);
-  }, [companyData]);
+  }, [clientData]);
 
   useEffect(() => {
     const timeDifference = companyDetails?.modifiedTime
@@ -294,6 +302,8 @@ function CompanyInfo() {
             data={filteredRows}
             latestUpdateTime={latestUpdateTime}
             items={["All Clients", "Recently Viewed"]}
+            page="company"
+            onApplyFilters={applyFiltersAndFetch}
           />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody
