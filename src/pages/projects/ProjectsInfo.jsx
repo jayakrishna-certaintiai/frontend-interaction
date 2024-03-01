@@ -280,6 +280,7 @@ function ProjectsInfo() {
                   latestUpdateTime={latestDetailUpdateTime}
                   modifiedBy={details?.modifiedBy}
                   fetchData={fetchData}
+                  milestones={details?.milestones}
                 />
               )}
               {selectedTab === "Team" && (

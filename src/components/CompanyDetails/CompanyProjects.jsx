@@ -32,7 +32,7 @@ const tableData = {
   ],
 };
 
-function CompanyProjects({ data, latestUpdateTime, modifiedBy, comId }) {
+function CompanyProjects({ data, latestUpdateTime, modifiedBy, comId, fetchCompanyProjects }) {
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
@@ -67,7 +67,7 @@ function CompanyProjects({ data, latestUpdateTime, modifiedBy, comId }) {
             <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
             New Project
           </Button>
-          <ProjectModal open={modalOpen} handleClose={handleModalClose} comId={comId}/>
+          <ProjectModal open={modalOpen} handleClose={handleModalClose} comId={comId} fetchProjectData={fetchCompanyProjects} />
         </Box>
       </Box>
       <Box>

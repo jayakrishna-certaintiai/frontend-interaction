@@ -29,11 +29,23 @@ function FormatDatetime(apiDate) {
 export default FormatDatetime;
 
 export function formattedDate(dateString) {
+  if (!dateString) {
+    return "";
+  }
   const formattedDate = moment(dateString).format("DD/MM/YYYY HH:mm:ss");
+  if (formattedDate === "Invalid date") {
+    return "";
+  }
   return formattedDate;
 }
 
 export function formattedDateOnly(dateString) {
+  if (!dateString) {
+    return "";
+  }
   const formattedDate = moment(dateString).format("DD/MM/YYYY");
+  if (formattedDate === "Invalid date") {
+    return "";
+  }
   return formattedDate;
 }

@@ -121,9 +121,9 @@ function CompanyInfo() {
   const fetchCompanyProjects = async () => {
     try {
       const response3 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
+        `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/${companyId}/get-projects-by-company`
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`
       );
       setCompanyProjects(response3.data.data);
     } catch (error) {
@@ -363,6 +363,7 @@ function CompanyInfo() {
                   latestUpdateTime={latestProjectUpdateTime?.difference}
                   modifiedBy={latestContactUpdateTime?.modifiedBy}
                   comId={companyId}
+                  fetchCompanyProjects={fetchCompanyProjects}
                 />
               )}
               {selectedTab === "Workflows" && <ComingSoonTab />}
