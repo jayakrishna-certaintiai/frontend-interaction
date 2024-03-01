@@ -42,7 +42,7 @@ function CompanyProjectsTableBody({ filledRows }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
-              {row?.projectPortfolio || ""}
+              {row?.PortfolioName || ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={cellStyle}>
