@@ -104,7 +104,7 @@ function Documents() {
       fetchDocuments(filters);
       setIsFilterApplied(true);
     } else {
-      alert("Please select at least one filter before applying.");
+      toast.error("Please select at least one filter.");
     }
   };
 

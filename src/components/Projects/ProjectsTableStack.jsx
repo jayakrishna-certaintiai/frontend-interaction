@@ -8,6 +8,7 @@ import TableHeader from "../Common/TableHeader";
 import TableIntro from "../Common/TableIntro";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
+import toast, { Toaster } from "react-hot-toast";
 
 const tableData = {
   columns: [
@@ -69,9 +70,8 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
-      // setIsProjectFilterApplied(true);
     } else {
-      alert("Please select at least one filter before applying.");
+      toast.error("Please select at least one filter.");
     }
   };
 
@@ -151,19 +151,8 @@ function ProjectsTableStack({ latestUpdateTime }) {
         onApplyFilters={applyFiltersAndFetch}
         appliedFilters={appliedFilters}
       />
-      <ProjectModal
-        open={modalOpen}
-        handleClose={handleModalClose}
-      />
-      <TableContainer
-      // sx={{
-      //   scrollbarWidth: "none",
-      //   msOverflowStyle: "none",
-      //   "&::-webkit-scrollbar": {
-      //     display: "none",
-      //   },
-      // }}
-      >
+      <ProjectModal open={modalOpen} handleClose={handleModalClose} />
+      <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           <ProjectsTableBody
@@ -179,6 +168,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
       />
+      <Toaster />
     </>
   );
 }
