@@ -354,7 +354,6 @@ function FilterPanel({
           )}
           {page === "workbench" && <WorkbenchFilters />}
         </Box>
-
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
             <ActionButton
