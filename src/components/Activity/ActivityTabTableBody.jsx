@@ -8,11 +8,13 @@ import {
   TableRow,
   Tooltip,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference.jsx";
 import NavigationWithId from "../Common/NavigationWithId.jsx";
 import OpenIconButton from "../button/OpenIconButton.jsx";
+import { BaseURL } from "../../constants/Baseurl.jsx";
+import axios from "axios";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -36,17 +38,49 @@ const headerCheckboxStyle = {
 
 function ActivityTabTableBody({ data, tab }) {
   const navigate = useNavigate();
+  const [starredInteractions, setStarredInteractions] = useState(new Set());
 
   const handleActivityClick = (interactionID) => {
     navigate(`/activity/info?activityId=${encodeURIComponent(interactionID)}`);
   };
 
   const [starredRows, setStarredRows] = useState([]);
+  useEffect(() => {
+    const initialStarredInteractions = new Set();
+    data?.forEach((row) => {
+      if (row?.IsStarred) {
+        initialStarredInteractions?.add(row?.interactionID);
+      }
+    });
+    setStarredInteractions(initialStarredInteractions);
+  }, [data]);
 
-  const handleStarClick = (rowIndex) => {
-    const updatedStarredRows = [...starredRows];
-    updatedStarredRows[rowIndex] = !updatedStarredRows[rowIndex];
-    setStarredRows(updatedStarredRows);
+  const handleStarClick = async (
+    interactionID,
+    companyId,
+    isCurrentlyStarred
+  ) => {
+    const userId = localStorage.getItem("userid");
+    const newStarredStatus = !isCurrentlyStarred; 
+    const apiUrl = `${BaseURL}/api/v1/interactions/${userId}/${companyId}/${interactionID}`;
+
+    try {
+      await axios.put(apiUrl, {
+        starred: newStarredStatus ? 1 : 0,
+      });
+
+      setStarredInteractions((prev) => {
+        const updated = new Set(prev);
+        if (newStarredStatus) {
+          updated.add(interactionID);
+        } else {
+          updated.delete(interactionID);
+        }
+        return updated;
+      });
+    } catch (error) {
+      console.error("Failed to update starred status:", error);
+    }
   };
 
   return (
@@ -55,8 +89,16 @@ function ActivityTabTableBody({ data, tab }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
-              <IconButton onClick={() => handleStarClick(rowIndex)}>
-                {starredRows[rowIndex] ? (
+              <IconButton
+                onClick={() =>
+                  handleStarClick(
+                    row?.interactionID,
+                    row?.companyId,
+                    starredInteractions.has(row?.interactionID)
+                  )
+                }
+              >
+                {starredInteractions?.has(row?.interactionID) ? (
                   <StarIcon sx={{ color: "#FD5707" }} />
                 ) : (
                   <StarOutlineIcon sx={{ color: "#FD5707" }} />
@@ -98,8 +140,10 @@ function ActivityTabTableBody({ data, tab }) {
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
             {/* <TableCell sx={cellLinkStyle}>{row?.relationId || ""}</TableCell> */}
-            <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>{row?.interactionTo}</TableCell>
-            <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
+              {row?.interactionTo}
+            </TableCell>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               {row?.interactionFrom || ""}
             </TableCell>
             <TableCell align="center" sx={cellLinkStyle}>
