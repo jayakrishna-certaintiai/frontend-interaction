@@ -21,6 +21,9 @@ import {
 // import RnDHistory from "../../components/Projects/RnDHistory";
 import Documents from "../../components/Projects/Documents";
 import { DocumentContext } from "../../context/DocumentContext";
+import toast, { Toaster } from "react-hot-toast";
+import { ProjectContext } from "../../context/ProjectContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -39,8 +42,9 @@ const arr = [
   "R&D Override",
 ];
 function ProjectsInfo() {
+  const { projects, fetchProjects, projectFilterState } =
+    useContext(ProjectContext);
   const [selectedTab, setSelectedTab] = useState("Financial");
-  const [projectsData, setProjectsData] = useState(null);
   const [data, setData] = useState(null);
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
@@ -87,35 +91,22 @@ function ProjectsInfo() {
     setShouldRefetch(false);
   }, [projectId, shouldRefetch]);
   const fetchData = async () => {
-    const userId = localStorage.getItem("userid");
     try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/projects/${userId}/a0ds/get-projects`
-      );
-      setProjectsData(response.data.data);
-
       if (projectId && companyId) {
+        const userId = localStorage.getItem("userid");
         const results = await Promise.allSettled([
           axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-team-members`
+            `${BaseURL}/api/v1/projects/${userId}/${companyId}/${projectId}/get-team-members`
           ),
           axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-project-financials`
+            `${BaseURL}/api/v1/projects/${userId}/${companyId}/${projectId}/get-project-financials`
           ),
 
           axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/project-details`
+            `${BaseURL}/api/v1/projects/${userId}/${companyId}/${projectId}/project-details`
           ),
           axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-timesheets-by-project`
+            `${BaseURL}/api/v1/projects/${userId}/${companyId}/${projectId}/get-timesheets-by-project`
           ),
         ]);
 
@@ -152,8 +143,8 @@ function ProjectsInfo() {
   };
 
   useEffect(() => {
-    if (projectsData) {
-      const filteredData = projectsData?.filter(
+    if (projects) {
+      const filteredData = projects?.filter(
         (task) =>
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -162,10 +153,10 @@ function ProjectsInfo() {
       );
       setFilteredRows(filteredData);
     }
-  }, [projectsData, search]);
+  }, [projects, search]);
 
   useEffect(() => {
-    const timeDifference = getTimeDifference(projectsData, "modifiedTime");
+    const timeDifference = getTimeDifference(projects, "modifiedTime");
     setLatestUpdateTime(timeDifference);
     // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
     // setLatestFinancialUpdateTime(timeDifference1);
@@ -180,7 +171,7 @@ function ProjectsInfo() {
     const timeDifference5 = getTimeDifference(documents, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
     setDocumentLatestUpdateTime(timeDifference5);
-  }, [projectsData, details, financialData, teamData, timesheetData]);
+  }, [projects, details, financialData, teamData, timesheetData]);
   // console.log(totalBudget, totalExpense, rndExpense, date)
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -192,6 +183,20 @@ function ProjectsInfo() {
 
     return () => updateAlertCriteria(null, null);
   }, [projectId]);
+
+  const appliedFilters = {
+    Clients: projectFilterState.company,
+    Projects: projectFilterState.project,
+    AccountingYear: projectFilterState.accYear,
+  };
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchProjects(filters);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
 
   return (
     <>
@@ -209,10 +214,6 @@ function ProjectsInfo() {
             mb: 3,
             overflowY: "hidden",
             boxShadow: "0px 3px 6px #0000001F",
-            // scrollbarWidth: "none",
-            // msOverflowStyle: "none",
-            // "&::-webkit-scrollbar": {
-            //   display: "none",// },
           }}
         >
           <SearchboxHeader
@@ -221,6 +222,8 @@ function ProjectsInfo() {
             data={filteredRows}
             latestUpdateTime={latestUpdateTime?.difference}
             items={["All Projects", "Recently Viewed"]}
+            page="project"
+            onApplyFilters={applyFiltersAndFetch}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
@@ -280,6 +283,7 @@ function ProjectsInfo() {
                   latestUpdateTime={latestDetailUpdateTime}
                   modifiedBy={details?.modifiedBy}
                   fetchData={fetchData}
+                  milestones={details?.milestones}
                 />
               )}
               {selectedTab === "Team" && (
@@ -329,6 +333,7 @@ function ProjectsInfo() {
             </Paper>
           </Box>
         </Box>
+        <Toaster />
       </Box>
     </>
   );

@@ -165,10 +165,12 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
         setSelected([]);
         setLoading(false);
         setCompanyVal(false);
+        setPage(0);
       } else {
         console.error("companyId not available in data object");
         setLoading(false);
         setCompanyProjects([]);
+        setPage(0);
         // setCompanyVal(true);
       }
     } catch (error) {
@@ -176,6 +178,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
       setLoading(false);
       setCompanyProjects([]);
       setCompanyVal(true);
+      setPage(0);
     }
   };
 
@@ -493,6 +496,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                   })}
               </TableBody>
             </Table>
+
             {loading && (
               <div
                 style={{
@@ -503,6 +507,18 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                 }}
               >
                 <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {filteredProject.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No projects found
               </div>
             )}
           </TableContainer>

@@ -151,7 +151,11 @@ function ProjectsTableStack({ latestUpdateTime }) {
         onApplyFilters={applyFiltersAndFetch}
         appliedFilters={appliedFilters}
       />
-      <ProjectModal open={modalOpen} handleClose={handleModalClose} />
+      <ProjectModal
+        open={modalOpen}
+        handleClose={handleModalClose}
+        fetchProjectData={fetchProjects}
+      />
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
