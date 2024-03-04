@@ -1,12 +1,12 @@
 import { Paper, Table, TableContainer } from "@mui/material";
-import React, { useState, useEffect, useContext } from "react";
-import ActivityTableIntro from "../../components/Activity/ActivityTableIntro";
-import TableHeader from "../../components/Common/TableHeader";
-import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody";
-import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
+import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody";
+import TableHeader from "../../components/Common/TableHeader";
 import TableIntro from "../../components/Common/TableIntro";
+import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData1 = {
   columns: [
@@ -107,6 +107,7 @@ function Activity() {
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
   const { authState } = useContext(AuthContext);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -191,6 +192,11 @@ function Activity() {
     }
   }, [data, search]);
 
+  useEffect(() => {
+    const timeDifference = getTimeDifference(data, "modifiedTime");
+    setLatestUpdateTime(timeDifference);
+  }, [data]);
+
   return (
     <>
       <Paper
@@ -215,6 +221,7 @@ function Activity() {
           totalItems={filteredRows?.length || 0}
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
+          latestUpdateTime={latestUpdateTime?.difference}
           // latestUpdateTime={latestUpdateTime}
         />
         <TableContainer>
