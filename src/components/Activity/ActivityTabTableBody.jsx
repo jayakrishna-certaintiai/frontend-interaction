@@ -66,7 +66,7 @@ function ActivityTabTableBody({ data, tab }) {
 
     try {
       await axios.put(apiUrl, {
-        starred: newStarredStatus ? 1 : 0,
+        IsStarred: newStarredStatus ? 1 : 0,
       });
 
       setStarredInteractions((prev) => {

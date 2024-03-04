@@ -7,6 +7,8 @@ import TableIntro from "../../components/Common/TableIntro";
 import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
+import { pinnedString } from "../../constants/PinnedString";
 
 const tableData1 = {
   columns: [
@@ -98,11 +100,13 @@ const tableData2 = {
 };
 
 function Activity() {
+  const pinnedObject = parsePinnedString(pinnedString);
+
   const [selectedTab, setSelectedTab] = useState("Interactions");
   const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-
+  const [currentState, setCurrentState] = useState(pinnedObject?.AI);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
@@ -147,12 +151,13 @@ function Activity() {
   };
 
   useEffect(() => {
+    const queryString = currentState === "Starred" ? "starred=1" : "";
     const fetchData = async () => {
       try {
         const response = await axios.get(
           `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
             authState?.userInfo?.companyId
-          }/get-interactions`
+          }/get-interactions?${queryString}`
         );
         // console.log(response.data.data);
         setData(response.data.data);
@@ -162,7 +167,7 @@ function Activity() {
     };
 
     fetchData();
-  }, []);
+  }, [currentState]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -197,6 +202,12 @@ function Activity() {
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
+  console.log("pinnedObject:", pinnedObject);
+
   return (
     <>
       <Paper
@@ -212,7 +223,7 @@ function Activity() {
         }}
       >
         <TableIntro
-          heading={"All Activity"}
+          heading={pinnedObject?.AI}
           btnName={"New Activity"}
           page={"activity"}
           items={["All Activity", "Starred"]}
@@ -222,7 +233,7 @@ function Activity() {
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime?.difference}
-          // latestUpdateTime={latestUpdateTime}
+          onSelectedItem={handleSelectedHeaderItem}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
