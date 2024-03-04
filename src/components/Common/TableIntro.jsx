@@ -242,7 +242,7 @@ function TableIntro({
             handleMenuItemClick={handleMenuItemClick}
           />
         </Box>
-        {!(page === "reconciliation") && <Box sx={{ flex: 1 }}></Box>}
+        {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
         <Box
           sx={{
             flex: 2,
@@ -251,7 +251,7 @@ function TableIntro({
             justifyContent: "flex-end",
           }}
         >
-          {!(page === "reconciliation" || page === "alerts") && (
+          {!(page === "workbench" || page === "alerts") && (
             <Button
               variant="contained"
               sx={styleConstants.newCompanyButtonStyle}

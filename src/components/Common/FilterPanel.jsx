@@ -15,6 +15,7 @@ import PortfolioFilters from "../Portfolios/PortfolioFilters";
 import ProjectFilters from "../Projects/ProjectFilters";
 import { ProjectContext } from "../../context/ProjectContext";
 import { ClientContext } from "../../context/ClientContext";
+import WorkbenchFilters from "../Reconciliations/WorkbenchFilters";
 
 const styles = {
   drawerPaper: {
@@ -350,6 +351,7 @@ function FilterPanel({
             />
           )}
           {page === "company" && <CompanyFilters />}
+          {page === "workbench" && <WorkbenchFilters />}
           {/* {page === "timesheet" && (
             <>
               <SliderInput
