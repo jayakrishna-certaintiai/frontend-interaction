@@ -15,6 +15,7 @@ import PortfolioFilters from "../Portfolios/PortfolioFilters";
 import ProjectFilters from "../Projects/ProjectFilters";
 import { ProjectContext } from "../../context/ProjectContext";
 import { ClientContext } from "../../context/ClientContext";
+import TimesheetFilters from "../Timesheets/TimesheetFilter";
 
 const styles = {
   drawerPaper: {
@@ -350,41 +351,9 @@ function FilterPanel({
             />
           )}
           {page === "company" && <CompanyFilters />}
-          {/* {page === "timesheet" && (
-            <>
-              <SliderInput
-                label="Non R&D Hours"
-                min={0}
-                max={1000000}
-                value={filters.nonRndHours}
-                onChange={handleFilterChange("nonRndHours")}
-              />
-
-              <SliderInput
-                label="R&D Hours"
-                min={0}
-                max={1000}
-                value={filters.rndHours}
-                onChange={handleFilterChange("rndHours")}
-              />
-
-              <SliderInput
-                label="Uncertain Hours"
-                min={0}
-                max={500}
-                value={filters.uncertainHours}
-                onChange={handleFilterChange("uncertainHours")}
-              />
-
-              <SliderInput
-                label="Reconciled Hours"
-                min={0}
-                max={250}
-                value={filters.reconciledHours}
-                onChange={handleFilterChange("reconciledHours")}
-              />
-            </>
-          )} */}
+          {page === "timesheet" && (
+            <TimesheetFilters clientData={documentClientData} />
+          )}
         </Box>
 
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
