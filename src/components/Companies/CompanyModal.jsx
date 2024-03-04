@@ -375,7 +375,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
               type="submit"
               sx={styles.uploadButtonStyle}
             >
-              Add Company
+              Add Client
             </Button>
           </Box>
         </form>

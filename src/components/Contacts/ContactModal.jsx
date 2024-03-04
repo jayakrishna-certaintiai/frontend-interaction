@@ -372,6 +372,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                     name="phone"
                     value={contactData.phone}
                     onChange={handleChange}
+                    inputProps={{ pattern: "[0-9]{10}" }}
                   />
                 </Box>
                 <Box>
