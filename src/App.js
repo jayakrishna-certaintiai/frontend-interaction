@@ -23,6 +23,7 @@ import LoginLayout from "./components/Routes/LoginLayout";
 import Alerts from "./pages/alerts/Alerts";
 import Portfolios from "./pages/portfolios/Portfolios";
 import Documents from "./pages/documents/Documents";
+import Settings from "./pages/settings/Settings";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -45,6 +46,7 @@ function App() {
       <Route path="/" element={<Wrapper />}>
         <Route index element={<Home />}></Route>
         <Route path="portfolios" element={<Portfolios />} />
+        <Route path="settings" element={<Settings />} />
         <Route path="workflows" element={<ComingSoon />} />
         <Route path="reports" element={<ComingSoon />} />
         <Route path="clients" element={<Companies />} />

@@ -1,20 +1,16 @@
-import React, { useContext, useEffect, useState } from "react";
 import { Box, Paper } from "@mui/material";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
 import BarChart from "../../components/Common/BarChart";
 import CompanyTableStack from "../../components/Companies/CompanyTableStack";
 import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
-import {
-  DiffBwDays,
-  createObjectFromArray,
-} from "../../utils/helper/DiffBwDays";
-import {
-  getMonthYear,
-  updateTimeDifference,
-} from "../../utils/helper/UpdateTimeDifference";
 import { AuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import {
+  updateTimeDifference
+} from "../../utils/helper/UpdateTimeDifference";
+import toast, { Toaster } from "react-hot-toast";
 
 const chartPaperStyle = {
   p: 1,
@@ -115,7 +111,7 @@ function Companies() {
       fetchClientData(filters);
       setIsClientFilterApplied(true);
     } else {
-      alert("Please select at least one filter before applying.");
+      toast.error("Please select at least one filter.");
     }
   };
 
@@ -170,6 +166,7 @@ function Companies() {
           appliedFilters={appliedFilters}
         />
       </Paper>
+      <Toaster/>
     </div>
   );
 }

@@ -156,7 +156,7 @@ function Reconciliations() {
               ? "Open Workbench"
               : "Closed Workbench"
           }
-          page={"reconciliation"}
+          page={"workbench"}
           totalItems={filteredRows?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
