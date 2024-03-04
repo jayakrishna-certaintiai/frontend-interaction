@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { Paper, Table, TableContainer } from "@mui/material";
-import TableHeader from "../../components/Common/TableHeader";
+import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import ReconciliationTableBody from "../../components/Reconciliations/ReconciliationTableBody";
 import CustomPagination from "../../components/Common/CustomPagination";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
+import { pinnedString } from "../../constants/PinnedString";
 
 const tableData = {
   columns: [
+    "S.No.",
     "Workbench ID",
     "Revisions",
     "Timesheet",
@@ -40,11 +43,20 @@ const tableData = {
 };
 
 function Reconciliations() {
+  const pinnedObject = parsePinnedString(pinnedString);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [currentPinState, setCurrentPinState] = useState(false);
+  const [currentState, setCurrentState] = useState(
+    pinnedObject?.WB === "ALL"
+      ? "All Workbench"
+      : pinnedObject?.WB === "OPEN"
+      ? "Open Workbench"
+      : "Closed Workbench"
+  );
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -68,10 +80,18 @@ function Reconciliations() {
   }
 
   useEffect(() => {
+    let queryString;
+    if (currentState === "All Workbench") {
+      queryString = "";
+    } else if (currentState === "Open Workbench") {
+      queryString = "reconcileStatus=['Open']";
+    } else {
+      queryString = "reconcileStatus=['Closed']";
+    }
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/reconciliations/001/1/get-reconciliations`
+          `${BaseURL}/api/v1/reconciliations/001/1/get-reconciliations?${queryString}`
         );
         console.log(response.data.data);
         setData(response.data.data);
@@ -81,7 +101,7 @@ function Reconciliations() {
     };
 
     fetchData();
-  }, []);
+  }, [currentState]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -106,6 +126,14 @@ function Reconciliations() {
     }
   }, [data, search]);
 
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
+  const handlePinChange = (isPinned) => {
+    setCurrentPinState(isPinned);
+  };
+
   return (
     <>
       <Paper
@@ -121,14 +149,22 @@ function Reconciliations() {
         }}
       >
         <TableIntro
-          heading={"Open Workbench"}
-          page={"reconciliation"}
+          heading={
+            pinnedObject?.WB === "ALL"
+              ? "All Workbench"
+              : pinnedObject?.WB === "OPEN"
+              ? "Open Workbench"
+              : "Closed Workbench"
+          }
+          page={"workbench"}
           totalItems={filteredRows?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           // onUploadClick={handleUploadClick}
           onSearch={handleSearch}
           items={["All Workbench", "Open Workbench", "Close Workbench"]}
+          onSelectedItem={handleSelectedHeaderItem}
+          onPinChange={handlePinChange}
         />
         <TableContainer
         // sx={{
@@ -140,7 +176,7 @@ function Reconciliations() {
         // }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader tableData={tableData} />
+            <TableHeader2 tableData={tableData} />
             <ReconciliationTableBody
               data={currentData}
               currentPage={currentPage}

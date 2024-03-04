@@ -93,8 +93,12 @@ function Header() {
   const handleNotificationClick = () => {
     navigate("/alerts");
   };
+  const handleSettingsClick = () => {
+    navigate("/settings");
+  };
 
   const isOnAlertsPage = location.pathname === "/alerts";
+  const isOnSettingsPage = location.pathname === "/settings";
 
   return (
     <>
@@ -153,7 +157,18 @@ function Header() {
               onClick={handleNotificationClick}
             />
           </Link>
-          <SettingsIcon sx={iconStyle} />
+          <Link
+            to={isOnSettingsPage ? "#" : "/settings"}
+            style={{ textDecoration: "none" }}
+          >
+            <SettingsIcon
+              sx={{
+                ...iconStyle,
+                color: isOnSettingsPage ? "#00A398" : "#404040",
+              }}
+              onClick={handleSettingsClick}
+            />
+          </Link>
           <Box sx={iconStyle} onClick={handleBoxClick}>
             <AccountCircleIcon />
             <KeyboardArrowDownIcon sx={keyboardArrowIconStyle} />

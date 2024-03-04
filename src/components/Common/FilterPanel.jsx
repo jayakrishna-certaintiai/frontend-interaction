@@ -4,17 +4,15 @@ import React, { useContext, useEffect, useState } from "react";
 import { DocumentContext } from "../../context/DocumentContext";
 import CompanyFilters from "../Companies/CompanyFilters";
 import DocumentFilters from "../Documents/DocumentFilters";
-import AccYearSelector from "../FilterComponents/AccYearSelector";
 import ActionButton from "../FilterComponents/ActionButton";
-import PortfolioSelector from "../FilterComponents/PortfolioSelector";
-import SliderInput from "../FilterComponents/SliderInput";
 // import TitleSelector from "../FilterComponents/TitleSelector";
 // import MonthSelector from "../FilterComponents/MonthSelector";
+import { ClientContext } from "../../context/ClientContext";
 import { PortfolioContext } from "../../context/PortfolioContext";
+import { ProjectContext } from "../../context/ProjectContext";
 import PortfolioFilters from "../Portfolios/PortfolioFilters";
 import ProjectFilters from "../Projects/ProjectFilters";
-import { ProjectContext } from "../../context/ProjectContext";
-import { ClientContext } from "../../context/ClientContext";
+import WorkbenchFilters from "../Reconciliations/WorkbenchFilters";
 import TimesheetFilters from "../Timesheets/TimesheetFilter";
 
 const styles = {
@@ -354,6 +352,7 @@ function FilterPanel({
           {page === "timesheet" && (
             <TimesheetFilters clientData={documentClientData} />
           )}
+          {page === "workbench" && <WorkbenchFilters />}
         </Box>
 
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>

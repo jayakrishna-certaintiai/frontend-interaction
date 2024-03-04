@@ -12,71 +12,14 @@ import React, { useContext, useState } from "react";
 import { GiPin } from "react-icons/gi";
 import { GoUpload } from "react-icons/go";
 import { HiFilter } from "react-icons/hi";
+import { ClientContext } from "../../context/ClientContext";
 import { DocumentContext } from "../../context/DocumentContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import FilterPanel from "./FilterPanel";
-import TableHeaderDropdown from "./TableHeaderDropdown";
-import { formatFilters } from "../../utils/helper/FormatFilters";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { ProjectContext } from "../../context/ProjectContext";
-import { ClientContext } from "../../context/ClientContext";
-
-const styleConstants = {
-  pinStyle: {
-    borderRadius: "50%",
-    border: "1px solid #00A398",
-    padding: "5px",
-    fontSize: "28px",
-    color: "#00A398",
-  },
-  inputStyle: {
-    borderRadius: "20px",
-    width: "50%",
-    height: "40px",
-    border: "1px solid #9F9F9F",
-    mr: 2,
-  },
-  searchIconStyle: {
-    color: "#9F9F9F",
-    ml: "3px",
-    mr: "-3px",
-    width: "20px",
-    height: "20px",
-  },
-  filterDownloadStyle: {
-    color: "white",
-    borderRadius: "50%",
-    backgroundColor: "#00A398",
-    fontSize: "28px",
-    padding: "5px",
-    marginRight: "16px",
-    cursor: "pointer",
-  },
-  titleStyle: {
-    display: "flex",
-    alignItems: "center",
-    fontSize: "25px",
-    color: "#404040",
-    ml: 2,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  subTitleStyle: {
-    fontSize: "13px",
-    color: "#9F9F9F",
-    ml: 2,
-  },
-  newCompanyButtonStyle: {
-    textTransform: "capitalize",
-    borderRadius: "20px",
-    backgroundColor: "#00A398",
-    mr: 2,
-    "&:hover": {
-      backgroundColor: "#00A398",
-    },
-  },
-  iconStyle: { fontSize: "17px", marginRight: "3px" },
-};
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { formatFilters } from "../../utils/helper/FormatFilters";
+import FilterPanel from "./FilterPanel";
+import TableHeaderDropdown from "./TableHeaderDropdown";
 
 function TableIntro({
   heading,
@@ -93,6 +36,8 @@ function TableIntro({
   documentType = "",
   onApplyFilters,
   appliedFilters = "",
+  onSelectedItem,
+  onPinChange,
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -124,6 +69,74 @@ function TableIntro({
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [isPinned, setIsPinned] = useState(false);
+
+  const styleConstants = {
+    pinStyle: {
+      borderRadius: "50%",
+      border: "1px solid #00A398",
+      padding: "5px",
+      fontSize: "28px",
+      color: isPinned ? "white" : "#00A398",
+      backgroundColor: isPinned ? "#00A398" : "transparent",
+      transform: isPinned ? "rotate(-45deg)" : "none",
+      transition: "transform 0.5s, color 0.5s, background-color 0.5s",
+      cursor: "pointer",
+    },
+    inputStyle: {
+      borderRadius: "20px",
+      width: "50%",
+      height: "40px",
+      border: "1px solid #9F9F9F",
+      mr: 2,
+    },
+    searchIconStyle: {
+      color: "#9F9F9F",
+      ml: "3px",
+      mr: "-3px",
+      width: "20px",
+      height: "20px",
+    },
+    filterDownloadStyle: {
+      color: "white",
+      borderRadius: "50%",
+      backgroundColor: "#00A398",
+      fontSize: "28px",
+      padding: "5px",
+      marginRight: "16px",
+      cursor: "pointer",
+    },
+    titleStyle: {
+      display: "flex",
+      alignItems: "center",
+      fontSize: "25px",
+      color: "#404040",
+      ml: 2,
+      fontWeight: 600,
+      cursor: "pointer",
+    },
+    subTitleStyle: {
+      fontSize: "13px",
+      color: "#9F9F9F",
+      ml: 2,
+    },
+    newCompanyButtonStyle: {
+      textTransform: "capitalize",
+      borderRadius: "20px",
+      backgroundColor: "#00A398",
+      mr: 2,
+      "&:hover": {
+        backgroundColor: "#00A398",
+      },
+    },
+    iconStyle: { fontSize: "17px", marginRight: "3px" },
+  };
+
+  const handlePinClick = () => {
+    const newIsPinned = !isPinned;
+    setIsPinned(newIsPinned);
+    onPinChange(newIsPinned);
+  };
 
   const handleFilterClick = () => {
     setFilterPanelOpen(!filterPanelOpen);
@@ -143,8 +156,8 @@ function TableIntro({
 
   const handleMenuItemClick = (selectedItem) => {
     setSelectedItem(selectedItem);
-    console.log("Selected Item:", selectedItem);
     handleClose();
+    onSelectedItem(selectedItem);
   };
 
   const handleSearchInputChange = (event) => {
@@ -200,10 +213,11 @@ function TableIntro({
   };
 
   console.log("applied filters:", appliedFilters);
+
   return (
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
-        <Box sx={{ flex: 1, display: "flex" }}>
+        <Box sx={{ flex: 1, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
             onClick={
@@ -216,11 +230,10 @@ function TableIntro({
                 <KeyboardArrowDownIcon
                   sx={{ fontSize: "17px", ml: 0.5, mr: 1 }}
                 />
-                <GiPin style={styleConstants.pinStyle} />
               </>
             )}
           </Typography>
-
+          <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
           <TableHeaderDropdown
             open={Boolean(anchorEl)}
             onClose={handleClose}
@@ -229,7 +242,7 @@ function TableIntro({
             handleMenuItemClick={handleMenuItemClick}
           />
         </Box>
-        {!(page === "reconciliation") && <Box sx={{ flex: 1 }}></Box>}
+        {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
         <Box
           sx={{
             flex: 2,
@@ -238,7 +251,7 @@ function TableIntro({
             justifyContent: "flex-end",
           }}
         >
-          {!(page === "reconciliation" || page === "alerts") && (
+          {!(page === "workbench" || page === "alerts") && (
             <Button
               variant="contained"
               sx={styleConstants.newCompanyButtonStyle}
