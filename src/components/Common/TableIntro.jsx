@@ -37,6 +37,7 @@ function TableIntro({
   onApplyFilters,
   appliedFilters = "",
   onSelectedItem,
+  onPinChange,
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -132,7 +133,9 @@ function TableIntro({
   };
 
   const handlePinClick = () => {
-    setIsPinned(!isPinned);
+    const newIsPinned = !isPinned;
+    setIsPinned(newIsPinned);
+    onPinChange(newIsPinned);
   };
 
   const handleFilterClick = () => {

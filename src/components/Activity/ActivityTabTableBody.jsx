@@ -22,6 +22,7 @@ const cellStyle = {
   textAlign: "left",
   fontSize: "13px",
   py: 0,
+  height: "40px",
 };
 
 const cellLinkStyle = {
@@ -31,20 +32,11 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-const headerCheckboxStyle = {
-  color: "#00A398",
-  "&.Mui-checked": { color: "#00A398" },
-};
+const iconStyle = { color: "#FD5707", fontSize: "23px" };
 
 function ActivityTabTableBody({ data, tab }) {
-  const navigate = useNavigate();
   const [starredInteractions, setStarredInteractions] = useState(new Set());
 
-  const handleActivityClick = (interactionID) => {
-    navigate(`/activity/info?activityId=${encodeURIComponent(interactionID)}`);
-  };
-
-  const [starredRows, setStarredRows] = useState([]);
   useEffect(() => {
     const initialStarredInteractions = new Set();
     data?.forEach((row) => {
@@ -61,7 +53,7 @@ function ActivityTabTableBody({ data, tab }) {
     isCurrentlyStarred
   ) => {
     const userId = localStorage.getItem("userid");
-    const newStarredStatus = !isCurrentlyStarred; 
+    const newStarredStatus = !isCurrentlyStarred;
     const apiUrl = `${BaseURL}/api/v1/interactions/${userId}/${companyId}/${interactionID}`;
 
     try {
@@ -89,24 +81,27 @@ function ActivityTabTableBody({ data, tab }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
-              <IconButton
-                onClick={() =>
-                  handleStarClick(
-                    row?.interactionID,
-                    row?.companyId,
-                    starredInteractions.has(row?.interactionID)
-                  )
-                }
-              >
-                {starredInteractions?.has(row?.interactionID) ? (
-                  <StarIcon sx={{ color: "#FD5707" }} />
-                ) : (
-                  <StarOutlineIcon sx={{ color: "#FD5707" }} />
-                )}
-              </IconButton>
+              {row?.interactionID && (
+                <IconButton
+                  onClick={() =>
+                    handleStarClick(
+                      row?.interactionID,
+                      row?.companyId,
+                      starredInteractions.has(row?.interactionID)
+                    )
+                  }
+                >
+                  {starredInteractions?.has(row?.interactionID) ? (
+                    <StarIcon sx={iconStyle} />
+                  ) : (
+                    <StarOutlineIcon sx={iconStyle} />
+                  )}
+                </IconButton>
+              )}
             </TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {getDateWithTime(row?.interactionTime) || ""}
+              {(row?.interactionID && getDateWithTime(row?.interactionTime)) ||
+                ""}
             </TableCell>
             <TableCell
               sx={{
@@ -152,7 +147,7 @@ function ActivityTabTableBody({ data, tab }) {
                   row?.interactionID
                 )}`}
               >
-                <OpenIconButton />
+                {row?.interactionID && <OpenIconButton />}
               </NavigationWithId>
             </TableCell>
           </TableRow>
