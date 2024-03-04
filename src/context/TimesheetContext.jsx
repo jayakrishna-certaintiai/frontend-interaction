@@ -9,14 +9,17 @@ export const TimesheetProvider = ({ children }) => {
   const [timesheetFilterState, setTimesheetFilterState] = useState({
     companyId: [],
     company: "",
-    month: "",
+    monthName: "",
+    month: [],
     nonRnDHours: [1, 5000],
     rnDHours: [1, 5000],
     uncertainHours: [1, 5000],
     reconciledHours: [1, 5000],
   });
-  const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] = useState(false);
-  const [isTimesheetFilterApplied, setIsTimesheetFilterApplied] = useState(false);
+  const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] =
+    useState(false);
+  const [isTimesheetFilterApplied, setIsTimesheetFilterApplied] =
+    useState(false);
 
   const triggerTimesheetClearFilters = () => {
     setClearTimesheetFilterTrigger((prev) => !prev);
@@ -25,16 +28,31 @@ export const TimesheetProvider = ({ children }) => {
   const fetchTimesheets = async (options = {}) => {
     const userId = localStorage.getItem("userid");
     const queryParams = new URLSearchParams();
-    if (options.companyIds)
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.minProjects)
-      queryParams.append("minProjects", options.minProjects);
-    if (options.maxProjects)
-      queryParams.append("maxProjects", options.maxProjects);
+    if (options.client)
+      queryParams.append("client", JSON.stringify(options.client));
+    if (options.month)
+      queryParams.append("month", JSON.stringify(options.month));
+    if (options.nonRnDHoursMin)
+      queryParams.append("nonRnDHoursMin", options.nonRnDHoursMin);
+    if (options.nonRnDHoursMax)
+      queryParams.append("nonRnDHoursMax", options.nonRnDHoursMax);
+      if (options.rnDHoursMin)
+      queryParams.append("rnDHoursMin", options.rnDHoursMin);
+    if (options.rnDHoursMax)
+      queryParams.append("rnDHoursMax", options.rnDHoursMax);
+      if (options.uncertainHoursMin)
+      queryParams.append("uncertainHoursMin", options.uncertainHoursMin);
+    if (options.uncertainHoursMax)
+      queryParams.append("uncertainHoursMax", options.uncertainHoursMax);
+      if (options.reconciledHoursMin)
+      queryParams.append("reconciledHoursMin", options.reconciledHoursMin);
+    if (options.reconciledHoursMax)
+      queryParams.append("reconciledHoursMax", options.reconciledHoursMax);
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/timesheets/${userId}/1/timesheet-logs${
       queryString ? `?${queryString}` : ""
     }`;
+    setIsTimesheetFilterApplied(queryString);
     console.log(queryString);
     try {
       const response = await axios.get(url);

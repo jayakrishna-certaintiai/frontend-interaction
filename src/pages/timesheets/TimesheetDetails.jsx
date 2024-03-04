@@ -17,6 +17,8 @@ import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfobox
 import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { TimesheetContext } from "../../context/TimesheetContext";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -83,6 +85,8 @@ const tableData = {
 };
 
 function TimesheetDetails() {
+  const { fetchTimesheets, timesheetFilterState } =
+    useContext(TimesheetContext);
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
@@ -204,6 +208,26 @@ function TimesheetDetails() {
     return () => updateAlertCriteria(null, null);
   }, [timesheetId]);
 
+  const appliedFilters = {
+    Clients: timesheetFilterState.company,
+    Month: timesheetFilterState.month,
+    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
+    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
+    MinimumRnDHours: timesheetFilterState.rnDHours[0],
+    MaximumRnDHours: timesheetFilterState.rnDHours[1],
+    MinimumUncertainHours: timesheetFilterState.uncertainHours[0],
+    MaximumUncertainHours: timesheetFilterState.uncertainHours[1],
+    MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
+    MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
+  };
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchTimesheets(filters);
+    } else {
+      console.log("Please select at least one filter.");
+    }
+  };
+
   return (
     <>
       <Box
@@ -228,6 +252,8 @@ function TimesheetDetails() {
             data={Tsdata}
             latestUpdateTime={latestUpdateTime}
             items={["All Timesheets", "Recently Viewed"]}
+            page="timesheet"
+            onApplyFilters={applyFiltersAndFetch}
           />
           <Box
             sx={{

@@ -11,6 +11,8 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 // import { AuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
 import { ClientContext } from "../../context/ClientContext";
+import { TimesheetContext } from "../../context/TimesheetContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const tableData = {
   columns: [
@@ -44,17 +46,16 @@ const tableData = {
 };
 
 function Timesheets() {
+  const { timesheets, fetchTimesheets, timesheetFilterState } =
+    useContext(TimesheetContext);
+  const { clientData, fetchClientData } = useContext(ClientContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [timesheetData, setTimesheetData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
-  const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-
-  // const { authState } = useContext(AuthContext);
-  const { clientData } = useContext(ClientContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -84,22 +85,69 @@ function Timesheets() {
     setModalOpen(false);
   };
 
-  const fetchData = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
-          "userid"
-        )}/1/timesheet-logs`
-      );
-      // console.log(response.data.data);
-      setData(response.data.data);
-    } catch (error) {
-      console.error(error);
+  const appliedFilters = {
+    Clients: timesheetFilterState.company,
+    Month: timesheetFilterState.month,
+    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
+    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
+    MinimumRnDHours: timesheetFilterState.rnDHours[0],
+    MaximumRnDHours: timesheetFilterState.rnDHours[1],
+    MinimumUncertainHours: timesheetFilterState.uncertainHours[0],
+    MaximumUncertainHours: timesheetFilterState.uncertainHours[1],
+    MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
+    MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
+  };
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchTimesheets(filters);
+    } else {
+      toast.error("Please select at least one filter.");
     }
   };
+  useEffect(() => {
+    const shouldFetchWithFiltersTimesheet =
+      timesheetFilterState.companyId.length > 0;
+    if (shouldFetchWithFiltersTimesheet) {
+      let timesheetOptions = {
+        ...(timesheetFilterState.companyId.length > 0 && {
+          client: timesheetFilterState.companyId,
+        }),
+        ...(timesheetFilterState.month.length > 0 && {
+          month: timesheetFilterState.month,
+        }),
+        ...(timesheetFilterState.nonRnDHours && {
+          nonRnDHoursMin: timesheetFilterState.nonRnDHours[0],
+        }),
+        ...(timesheetFilterState.nonRnDHours && {
+          nonRnDHoursMax: timesheetFilterState.nonRnDHours[1],
+        }),
+        ...(timesheetFilterState.rnDHours && {
+          rnDHoursMin: timesheetFilterState.rnDHours[0],
+        }),
+        ...(timesheetFilterState.rnDHours && {
+          rnDHoursMax: timesheetFilterState.rnDHours[1],
+        }),
+        ...(timesheetFilterState.uncertainHours && {
+          uncertainHoursMin: timesheetFilterState.uncertainHours[0],
+        }),
+        ...(timesheetFilterState.uncertainHours && {
+          uncertainHoursMax: timesheetFilterState.uncertainHours[1],
+        }),
+        ...(timesheetFilterState.reconciledHours && {
+          reconciledHoursMin: timesheetFilterState.reconciledHours[0],
+        }),
+        ...(timesheetFilterState.reconciledHours && {
+          reconciledHoursMax: timesheetFilterState.reconciledHours[1],
+        }),
+      };
+      fetchTimesheets(timesheetOptions);
+    } else {
+      fetchTimesheets();
+    }
+  }, []);
 
   useEffect(() => {
-    fetchData();
+    fetchClientData();
   }, []);
 
   const handleFormSubmit = async (formData) => {
@@ -121,7 +169,7 @@ function Timesheets() {
           },
         });
         setTimesheetData(response.data.data);
-        fetchData();
+        fetchTimesheets();
         handleModalClose();
         return response; // Return response for toast.promise
       })(),
@@ -143,8 +191,8 @@ function Timesheets() {
   };
 
   useEffect(() => {
-    if (data) {
-      const filteredData = data?.filter(
+    if (timesheets) {
+      const filteredData = timesheets?.filter(
         (task) =>
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -158,12 +206,12 @@ function Timesheets() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [data, search]);
+  }, [timesheets, search]);
 
   useEffect(() => {
-    const timeDifference = updateTimeDifference(data, "uploadedOn");
+    const timeDifference = updateTimeDifference(timesheets, "uploadedOn");
     setLatestUpdateTime(timeDifference);
-  }, [data]);
+  }, [timesheets]);
 
   return (
     <>
@@ -190,6 +238,8 @@ function Timesheets() {
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime}
           items={["All Timesheets", "Recently Viewed"]}
+          onApplyFilters={applyFiltersAndFetch}
+          appliedFilters={appliedFilters}
         />
         <ModalForm
           open={modalOpen}
@@ -198,15 +248,7 @@ function Timesheets() {
           type={"upload"}
           clients={clientData}
         />
-        <TableContainer
-        // sx={{
-        //   scrollbarWidth: "none",
-        //   msOverflowStyle: "none",
-        //   "&::-webkit-scrollbar": {
-        //     display: "none",
-        //   },
-        // }}
-        >
+        <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
             <TimesheetTableBody
