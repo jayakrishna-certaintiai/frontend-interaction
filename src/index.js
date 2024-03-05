@@ -11,14 +11,15 @@ import { DocumentProvider } from "./context/DocumentContext";
 import { PortfolioProvider } from "./context/PortfolioContext";
 import { WorkbenchProvider } from "./context/WorkbenchContext";
 import { FilterListProvider } from "./context/FiltersListContext";
+import { TimesheetProvider } from "./context/TimesheetContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <FilterListProvider>
-          <ClientProvider>
+  <BrowserRouter>
+    <AuthProvider>
+      <FilterListProvider>
+        <ClientProvider>
+          <TimesheetProvider>
             <PortfolioProvider>
               <ProjectProvider>
                 <WorkbenchProvider>
@@ -30,9 +31,9 @@ root.render(
                 </WorkbenchProvider>
               </ProjectProvider>
             </PortfolioProvider>
-          </ClientProvider>
-        </FilterListProvider>
-      </AuthProvider>
-    </BrowserRouter>
-  </React.StrictMode>
+          </TimesheetProvider>
+        </ClientProvider>
+      </FilterListProvider>
+    </AuthProvider>
+  </BrowserRouter>
 );

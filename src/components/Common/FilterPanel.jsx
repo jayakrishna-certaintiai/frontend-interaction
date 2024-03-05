@@ -4,19 +4,18 @@ import React, { useContext, useEffect, useState } from "react";
 import { DocumentContext } from "../../context/DocumentContext";
 import CompanyFilters from "../Companies/CompanyFilters";
 import DocumentFilters from "../Documents/DocumentFilters";
-import AccYearSelector from "../FilterComponents/AccYearSelector";
 import ActionButton from "../FilterComponents/ActionButton";
-import PortfolioSelector from "../FilterComponents/PortfolioSelector";
-import SliderInput from "../FilterComponents/SliderInput";
 // import TitleSelector from "../FilterComponents/TitleSelector";
 // import MonthSelector from "../FilterComponents/MonthSelector";
+import { ClientContext } from "../../context/ClientContext";
 import { PortfolioContext } from "../../context/PortfolioContext";
+import { ProjectContext } from "../../context/ProjectContext";
 import PortfolioFilters from "../Portfolios/PortfolioFilters";
 import ProjectFilters from "../Projects/ProjectFilters";
-import { ProjectContext } from "../../context/ProjectContext";
-import { ClientContext } from "../../context/ClientContext";
 import WorkbenchFilters from "../Reconciliations/WorkbenchFilters";
 import { FilterListContext } from "../../context/FiltersListContext";
+import TimesheetFilters from "../Timesheets/TimesheetFilter";
+import { TimesheetContext } from "../../context/TimesheetContext";
 
 const styles = {
   drawerPaper: {
@@ -145,6 +144,12 @@ function FilterPanel({
     setIsClientFilterApplied,
     triggerClientClearFilters,
   } = useContext(ClientContext);
+  const {
+    timesheetFilterState,
+    setTimesheetFilterState,
+    triggerTimesheetClearFilters,
+    setIsTimesheetFilterApplied,
+  } = useContext(TimesheetContext);
   let documentOptions;
   useEffect(() => {
     const shouldFetchWithFilters =
@@ -230,6 +235,46 @@ function FilterPanel({
     }
   }, [clientFilters]);
 
+  let timesheetOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersTimesheet =
+      timesheetFilterState.companyId.length > 0;
+    if (shouldFetchWithFiltersTimesheet) {
+      timesheetOptions = {
+        ...(timesheetFilterState.companyId.length > 0 && {
+          client: timesheetFilterState.companyId,
+        }),
+        ...(timesheetFilterState.month.length > 0 && {
+          month: timesheetFilterState.month,
+        }),
+        ...(timesheetFilterState.nonRnDHours && {
+          nonRnDHoursMin: timesheetFilterState.nonRnDHours[0],
+        }),
+        ...(timesheetFilterState.nonRnDHours && {
+          nonRnDHoursMax: timesheetFilterState.nonRnDHours[1],
+        }),
+        ...(timesheetFilterState.rnDHours && {
+          rnDHoursMin: timesheetFilterState.rnDHours[0],
+        }),
+        ...(timesheetFilterState.rnDHours && {
+          rnDHoursMax: timesheetFilterState.rnDHours[1],
+        }),
+        ...(timesheetFilterState.uncertainHours && {
+          uncertainHoursMin: timesheetFilterState.uncertainHours[0],
+        }),
+        ...(timesheetFilterState.uncertainHours && {
+          uncertainHoursMax: timesheetFilterState.uncertainHours[1],
+        }),
+        ...(timesheetFilterState.reconciledHours && {
+          reconciledHoursMin: timesheetFilterState.reconciledHours[0],
+        }),
+        ...(timesheetFilterState.reconciledHours && {
+          reconciledHoursMax: timesheetFilterState.reconciledHours[1],
+        }),
+      };
+    }
+  }, [timesheetFilterState]);
+
   const clearFilters = () => {
     if (page === "document") {
       setDocFilterState({
@@ -276,6 +321,22 @@ function FilterPanel({
       triggerClientClearFilters();
       setIsClientFilterApplied(false);
     }
+    if (page === "timesheet") {
+      setTimesheetFilterState({
+        ...timesheetFilterState,
+        companyId: [],
+        company: "",
+        monthName: "",
+        month: [],
+        nonRnDHours: [1, 5000],
+        rnDHours: [1, 5000],
+        uncertainHours: [1, 5000],
+        reconciledHours: [1, 5000],
+      });
+      onApplyFilters({});
+      triggerTimesheetClearFilters();
+      setIsTimesheetFilterApplied(false);
+    }
   };
 
   const applyFilters = () => {
@@ -291,7 +352,9 @@ function FilterPanel({
     if (page === "company") {
       onApplyFilters(clientOptions);
     }
-    // handleClose();
+    if (page === "timesheet") {
+      onApplyFilters(timesheetOptions);
+    }
   };
   return (
     <Drawer
@@ -349,43 +412,8 @@ function FilterPanel({
           )}
           {page === "company" && <CompanyFilters />}
           {page === "workbench" && <WorkbenchFilters clientData={clientList} />}
-          {/* {page === "timesheet" && (
-            <>
-              <SliderInput
-                label="Non R&D Hours"
-                min={0}
-                max={1000000}
-                value={filters.nonRndHours}
-                onChange={handleFilterChange("nonRndHours")}
-              />
-
-              <SliderInput
-                label="R&D Hours"
-                min={0}
-                max={1000}
-                value={filters.rndHours}
-                onChange={handleFilterChange("rndHours")}
-              />
-
-              <SliderInput
-                label="Uncertain Hours"
-                min={0}
-                max={500}
-                value={filters.uncertainHours}
-                onChange={handleFilterChange("uncertainHours")}
-              />
-
-              <SliderInput
-                label="Reconciled Hours"
-                min={0}
-                max={250}
-                value={filters.reconciledHours}
-                onChange={handleFilterChange("reconciledHours")}
-              />
-            </>
-          )} */}
+          {page === "timesheet" && <TimesheetFilters clientData={clientList} />}
         </Box>
-
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
             <ActionButton

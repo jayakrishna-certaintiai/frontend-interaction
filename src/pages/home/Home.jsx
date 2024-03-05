@@ -3,10 +3,10 @@ import React, { useContext, useEffect, useState } from "react";
 import BarChart from "../../components/Common/BarChart";
 import ActivitySection from "../../components/Homepage/ActivitySection";
 import Alerts from "../../components/Homepage/AlertsSection";
-import DonutChart from "../../components/Homepage/DonutChart";
 // import News from "../../components/Homepage/News";
 import axios from "axios";
 import Notification from "../../components/Homepage/Notification";
+import ResetPasswordModal from "../../components/Homepage/ResetPasswordModal";
 import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
@@ -75,11 +75,16 @@ function Home() {
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [timesheets, setTimesheets] = useState(null);
   const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
+  const [noteModal, setNoteModal] = useState(false);
   const { parentFunction } = useContext(FilterListContext);
 
   useEffect(() => {
     parentFunction();
   }, []);
+
+  const handleNoteModalClose = () => {
+    setNoteModal(false);
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -191,6 +196,7 @@ function Home() {
           <News />
         </Paper>
       </Box> */}
+      <ResetPasswordModal open={noteModal} handleClose={handleNoteModalClose} />
     </div>
   );
 }

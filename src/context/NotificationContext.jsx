@@ -35,23 +35,12 @@ export const NotificationProvider = ({ children }) => {
 
   const getAndSetAlerts = async () => {
     try {
-      // Determine the API endpoint based on the presence of page and relation ID
-      const fetchAlerts = clientIds?.map((clientId) => {
-        let endpoint = `${BaseURL}/api/v1/alerts/${localStorage.getItem(
+      const results = await axios.get(
+        `${BaseURL}/api/v1/alerts/${localStorage.getItem(
           "userid"
-        )}/${clientId}`;
-        if (currentPage && currentRelationId) {
-          // endpoint += `/get-alerts-with-filters?relatedTo=${currentPage}&relationId=${currentRelationId}`;
-          endpoint += `/get-alerts`;
-        } else {
-          endpoint += `/get-alerts`;
-        }
-        return axios.get(endpoint);
-      });
-
-      const results = await Promise.all(fetchAlerts);
-      const allAlerts = results?.flatMap((result) => result.data.data);
-      setAlerts(allAlerts);
+        )}/0ads/get-alerts`
+      );
+      setAlerts(results.data.data);
     } catch (error) {
       console.error(error);
     }
@@ -59,7 +48,7 @@ export const NotificationProvider = ({ children }) => {
 
   useEffect(() => {
     getAndSetAlerts();
-  }, [clientIds, currentPage, currentRelationId]);
+  }, []);
 
   const hideNotification = () => {
     setNotificationVisible(false);

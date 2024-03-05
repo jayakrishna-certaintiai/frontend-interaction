@@ -1,15 +1,14 @@
-import React, { useContext, useState } from "react";
 import { Box, Button, Table, TableContainer } from "@mui/material";
-import UpdationDetails2 from "../Common/UpdationDetails2";
-import MiniTableHeader from "../Common/MiniTableHeader";
-import { GoUpload } from "react-icons/go";
-import DocumentTableBody from "./DocumentTableBody";
-import DocumentsModal from "../Documents/DocumentsModal";
-import { ClientContext } from "../../context/ClientContext";
-import { BaseURL } from "../../constants/Baseurl";
-import { DocumentContext } from "../../context/DocumentContext";
 import axios from "axios";
+import React, { useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import { GoUpload } from "react-icons/go";
+import { BaseURL } from "../../constants/Baseurl";
+import { FilterListContext } from "../../context/FiltersListContext";
+import MiniTableHeader from "../Common/MiniTableHeader";
+import UpdationDetails2 from "../Common/UpdationDetails2";
+import DocumentsModal from "../Documents/DocumentsModal";
+import DocumentTableBody from "./DocumentTableBody";
 
 const tableData = {
   columns: ["Name", "Category", "Uploaded On", "Uploaded By", ""],
@@ -38,7 +37,7 @@ function Documents({
   modifiedBy,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
-  const { clientData } = useContext(ClientContext);
+  const { clientList } = useContext(FilterListContext);
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -132,7 +131,7 @@ function Documents({
           open={modalOpen}
           handleClose={handleModalClose}
           type={"upload"}
-          clients={clientData}
+          clients={clientList}
           docType={documentType}
           handleSubmit={handleFormSubmit}
           page={page}

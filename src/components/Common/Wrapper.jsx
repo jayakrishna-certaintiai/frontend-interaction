@@ -14,6 +14,9 @@ function Wrapper() {
   if (!(authState?.isLoggedIn)) {
     return <Navigate to="/login" />;
   }
+  // if (!(authState?.isResetPassword)) {
+  //   return <Navigate to="/" />;
+  // }
   return (
     <>
       <Header />
