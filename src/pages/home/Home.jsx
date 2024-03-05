@@ -10,6 +10,7 @@ import Notification from "../../components/Homepage/Notification";
 import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const paperContainerStyle = {
   width: "98%",
@@ -74,6 +75,11 @@ function Home() {
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [timesheets, setTimesheets] = useState(null);
   const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
+  const { parentFunction } = useContext(FilterListContext);
+
+  useEffect(() => {
+    parentFunction();
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {

@@ -9,23 +9,29 @@ import { ClientProvider } from "./context/ClientContext";
 import { ProjectProvider } from "./context/ProjectContext";
 import { DocumentProvider } from "./context/DocumentContext";
 import { PortfolioProvider } from "./context/PortfolioContext";
+import { WorkbenchProvider } from "./context/WorkbenchContext";
+import { FilterListProvider } from "./context/FiltersListContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <ClientProvider>
-          <PortfolioProvider>
-            <ProjectProvider>
-              <DocumentProvider>
-                <NotificationProvider>
-                  <App />
-                </NotificationProvider>
-              </DocumentProvider>
-            </ProjectProvider>
-          </PortfolioProvider>
-        </ClientProvider>
+        <FilterListProvider>
+          <ClientProvider>
+            <PortfolioProvider>
+              <ProjectProvider>
+                <WorkbenchProvider>
+                  <DocumentProvider>
+                    <NotificationProvider>
+                      <App />
+                    </NotificationProvider>
+                  </DocumentProvider>
+                </WorkbenchProvider>
+              </ProjectProvider>
+            </PortfolioProvider>
+          </ClientProvider>
+        </FilterListProvider>
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>

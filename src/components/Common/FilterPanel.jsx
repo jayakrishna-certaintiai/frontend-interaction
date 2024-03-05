@@ -16,6 +16,7 @@ import ProjectFilters from "../Projects/ProjectFilters";
 import { ProjectContext } from "../../context/ProjectContext";
 import { ClientContext } from "../../context/ClientContext";
 import WorkbenchFilters from "../Reconciliations/WorkbenchFilters";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const styles = {
   drawerPaper: {
@@ -108,7 +109,6 @@ function FilterPanel({
   handleClose,
   open,
   page,
-  documentClientData,
   documentType,
   onApplyFilters,
 }) {
@@ -118,7 +118,8 @@ function FilterPanel({
     // console.log(`Changing ${field} to:`, value);
     setFilters((prev) => ({ ...prev, [field]: value }));
   };
-  console.log("documentClientData", documentClientData);
+  const { clientList } = useContext(FilterListContext);
+  console.log("clientList", clientList);
   const {
     docFilterState,
     setDocFilterState,
@@ -337,21 +338,17 @@ function FilterPanel({
             p: 2,
           }}
         >
-          {page === "project" && (
-            <ProjectFilters clientData={documentClientData} />
-          )}
+          {page === "project" && <ProjectFilters clientData={clientList} />}
 
-          {page === "portfolio" && (
-            <PortfolioFilters clientData={documentClientData} />
-          )}
+          {page === "portfolio" && <PortfolioFilters clientData={clientList} />}
           {page === "document" && (
             <DocumentFilters
-              documentClientData={documentClientData}
+              documentClientData={clientList}
               documentType={documentType}
             />
           )}
           {page === "company" && <CompanyFilters />}
-          {page === "workbench" && <WorkbenchFilters />}
+          {page === "workbench" && <WorkbenchFilters clientData={clientList} />}
           {/* {page === "timesheet" && (
             <>
               <SliderInput

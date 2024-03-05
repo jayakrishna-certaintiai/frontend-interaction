@@ -8,6 +8,23 @@ export const WorkbenchProvider = ({ children }) => {
   const [workbenchData, setWorkbenchData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [workbenchFilterState, setWorkbenchFilterState] = useState({
+    companyId: "",
+    projectId: "",
+    timesheetId: "",
+    month: "",
+    company: "",
+    project: "",
+  });
+
+  const [clearWorkbenchFilterTrigger, setClearWorkbenchFilterTrigger] =
+    useState(false);
+  const [isWorkbenchFilterApplied, setIsWorkbenchFilterApplied] =
+    useState(false);
+
+  const triggerWorkbenchClearFilters = () => {
+    setClearWorkbenchFilterTrigger((prev) => !prev);
+  };
 
   useEffect(() => {
     const fetchWorkbenchData = async (options = {}) => {
@@ -44,7 +61,20 @@ export const WorkbenchProvider = ({ children }) => {
   }, []);
 
   return (
-    <WorkbenchContext.Provider value={{ workbenchData, loading, error }}>
+    <WorkbenchContext.Provider
+      value={{
+        workbenchData,
+        loading,
+        error,
+        workbenchFilterState,
+        setClearWorkbenchFilterTrigger,
+        setWorkbenchFilterState,
+        setIsWorkbenchFilterApplied,
+        clearWorkbenchFilterTrigger,
+        isWorkbenchFilterApplied,
+        triggerWorkbenchClearFilters
+      }}
+    >
       {children}
     </WorkbenchContext.Provider>
   );
