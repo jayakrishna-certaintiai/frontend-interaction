@@ -32,7 +32,6 @@ function TableIntro({
   onSearch,
   latestUpdateTime,
   items,
-  documentClientData,
   documentType = "",
   onApplyFilters,
   appliedFilters = "",
@@ -294,7 +293,6 @@ function TableIntro({
             handleClose={handleFilterClose}
             open={filterPanelOpen}
             page={page}
-            documentClientData={documentClientData}
             documentType={documentType}
             onApplyFilters={onApplyFilters}
           />

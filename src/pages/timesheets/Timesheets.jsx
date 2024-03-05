@@ -1,16 +1,16 @@
-import React, { useState, useEffect, useContext } from "react";
-import TableIntro from "../../components/Common/TableIntro";
-import { Table, TableContainer, Paper } from "@mui/material";
-import TableHeader from "../../components/Common/TableHeader";
-import TimesheetTableBody from "../../components/Timesheets/TimesheetTableBody";
-import ModalForm from "../../components/Timesheets/ModalForm";
+import { Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
+import TableHeader from "../../components/Common/TableHeader";
+import TableIntro from "../../components/Common/TableIntro";
+import ModalForm from "../../components/Timesheets/ModalForm";
+import TimesheetTableBody from "../../components/Timesheets/TimesheetTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 // import { AuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
-import { ClientContext } from "../../context/ClientContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
@@ -48,7 +48,7 @@ const tableData = {
 function Timesheets() {
   const { timesheets, fetchTimesheets, timesheetFilterState } =
     useContext(TimesheetContext);
-  const { clientData, fetchClientData } = useContext(ClientContext);
+  const { clientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [timesheetData, setTimesheetData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -144,10 +144,6 @@ function Timesheets() {
     } else {
       fetchTimesheets();
     }
-  }, []);
-
-  useEffect(() => {
-    fetchClientData();
   }, []);
 
   const handleFormSubmit = async (formData) => {
@@ -246,7 +242,7 @@ function Timesheets() {
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
           type={"upload"}
-          clients={clientData}
+          clients={clientList}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">

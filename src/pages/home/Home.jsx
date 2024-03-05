@@ -10,6 +10,7 @@ import ResetPasswordModal from "../../components/Homepage/ResetPasswordModal";
 import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const paperContainerStyle = {
   width: "98%",
@@ -75,6 +76,11 @@ function Home() {
   const [timesheets, setTimesheets] = useState(null);
   const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
   const [noteModal, setNoteModal] = useState(false);
+  const { parentFunction } = useContext(FilterListContext);
+
+  useEffect(() => {
+    parentFunction();
+  }, []);
 
   const handleNoteModalClose = () => {
     setNoteModal(false);

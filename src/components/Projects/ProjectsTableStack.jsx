@@ -1,6 +1,6 @@
 import { Table, TableContainer } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
-import { ClientContext } from "../../context/ClientContext";
+import toast, { Toaster } from "react-hot-toast";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import CustomPagination from "../Common/CustomPagination";
@@ -8,7 +8,6 @@ import TableHeader from "../Common/TableHeader";
 import TableIntro from "../Common/TableIntro";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
-import toast, { Toaster } from "react-hot-toast";
 
 const tableData = {
   columns: [
@@ -27,7 +26,6 @@ const tableData = {
 function ProjectsTableStack({ latestUpdateTime }) {
   const { projects, fetchProjects, projectFilterState } =
     useContext(ProjectContext);
-  const { clientData, fetchClientData } = useContext(ClientContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
@@ -70,10 +68,6 @@ function ProjectsTableStack({ latestUpdateTime }) {
       toast.error("Please select at least one filter.");
     }
   };
-
-  useEffect(() => {
-    fetchClientData();
-  }, []);
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -143,7 +137,6 @@ function ProjectsTableStack({ latestUpdateTime }) {
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}
-        documentClientData={clientData}
         onApplyFilters={applyFiltersAndFetch}
         appliedFilters={appliedFilters}
       />

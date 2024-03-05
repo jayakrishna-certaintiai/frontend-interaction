@@ -1,16 +1,15 @@
 import { Paper, Table, TableContainer } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import AddPortfolioModal from "../../components/Portfolios/AddPortfolioModal";
 import PortfoliosTableBody from "../../components/Portfolios/PortfoliosTableBody";
-import { ClientContext } from "../../context/ClientContext";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import toast, { Toaster } from "react-hot-toast";
 const tableData = {
   columns: [
     "Name",
@@ -48,7 +47,6 @@ function Portfolios() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { clientData, fetchClientData } = useContext(ClientContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleUploadClick = () => {
@@ -113,10 +111,6 @@ function Portfolios() {
     }
   }, []);
 
-  useEffect(() => {
-    fetchClientData();
-  }, []);
-
   const handleSearch = (input) => {
     setSearch(input);
   };
@@ -174,7 +168,6 @@ function Portfolios() {
           items={["All Portfolios", "Recently Viewed"]}
           onApplyFilters={applyFiltersAndFetch}
           appliedFilters={appliedFilters}
-          documentClientData={clientData}
         />
         <AddPortfolioModal
           open={modalOpen}

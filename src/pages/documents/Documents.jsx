@@ -1,18 +1,18 @@
 import { Paper, Table, TableContainer } from "@mui/material";
+import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
-import DocumentsTableBody from "../../components/Documents/DocumentsTableBody";
-import { ClientContext } from "../../context/ClientContext";
-import { DocumentContext } from "../../context/DocumentContext";
 import DocumentsModal from "../../components/Documents/DocumentsModal";
+import DocumentsTableBody from "../../components/Documents/DocumentsTableBody";
 import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
-import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import toast, { Toaster } from "react-hot-toast";
-import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { DocumentContext } from "../../context/DocumentContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData = {
   columns: [
@@ -53,7 +53,7 @@ function Documents() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
-  const { clientData } = useContext(ClientContext);
+  const { clientList } = useContext(FilterListContext);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
@@ -219,7 +219,6 @@ function Documents() {
           onUploadClick={handleUploadClick}
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime?.difference}
-          documentClientData={clientData}
           documentType={documentType}
           onApplyFilters={applyFiltersAndFetch}
           appliedFilters={appliedFilters}
@@ -229,7 +228,7 @@ function Documents() {
           handleClose={handleModalClose}
           handleSubmit={handleFormSubmit}
           type={"upload"}
-          clients={clientData}
+          clients={clientList}
           docType={documentType}
           page="document"
         />

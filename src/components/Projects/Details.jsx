@@ -1,15 +1,14 @@
-import React, { useContext, useEffect, useState } from "react";
-import UpdationDetails from "../Common/UpdationDetails";
-import { Box, Button, Typography } from "@mui/material";
-import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
-import BasicDetails from "./Details/BasicDetails";
-import ProjectTimeline from "./Details/ProjectTimeline";
-import AdditionalDetails from "./Details/AdditionalDetails";
-import Milestones from "./Details/Milestones";
-import { ClientContext } from "../../context/ClientContext";
 import EditIcon from "@mui/icons-material/Edit";
+import { Box, Button, Typography } from "@mui/material";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import { BaseURL } from "../../constants/Baseurl";
+import { FilterListContext } from "../../context/FiltersListContext";
+import AdditionalDetails from "./Details/AdditionalDetails";
+import BasicDetails from "./Details/BasicDetails";
+import Milestones from "./Details/Milestones";
+import ProjectTimeline from "./Details/ProjectTimeline";
 
 const styles = {
   mainBox: {
@@ -71,7 +70,7 @@ const styles = {
 
 function Details({ data, latestUpdateTime, modifiedBy, fetchData, milestones }) {
   const [editMode, setEditMode] = useState(false);
-  const { clientData } = useContext(ClientContext);
+  const { clientList } = useContext(FilterListContext);
   const [errors, setErrors] = useState({});
 
   const [editedValues, setEditedValues] = useState({
@@ -246,7 +245,7 @@ function Details({ data, latestUpdateTime, modifiedBy, fetchData, milestones }) 
         editMode={editMode}
         editedValues={editedValues}
         handleEditChange={handleEditChange}
-        clientData={clientData}
+        clientData={clientList}
         errors={errors}
       />
       <ProjectTimeline

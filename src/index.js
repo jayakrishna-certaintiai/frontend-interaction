@@ -9,25 +9,31 @@ import { ClientProvider } from "./context/ClientContext";
 import { ProjectProvider } from "./context/ProjectContext";
 import { DocumentProvider } from "./context/DocumentContext";
 import { PortfolioProvider } from "./context/PortfolioContext";
+import { WorkbenchProvider } from "./context/WorkbenchContext";
+import { FilterListProvider } from "./context/FiltersListContext";
 import { TimesheetProvider } from "./context/TimesheetContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <BrowserRouter>
     <AuthProvider>
-      <ClientProvider>
-        <TimesheetProvider>
-          <PortfolioProvider>
-            <ProjectProvider>
-              <DocumentProvider>
-                <NotificationProvider>
-                  <App />
-                </NotificationProvider>
-              </DocumentProvider>
-            </ProjectProvider>
-          </PortfolioProvider>
-        </TimesheetProvider>
-      </ClientProvider>
+      <FilterListProvider>
+        <ClientProvider>
+          <TimesheetProvider>
+            <PortfolioProvider>
+              <ProjectProvider>
+                <WorkbenchProvider>
+                  <DocumentProvider>
+                    <NotificationProvider>
+                      <App />
+                    </NotificationProvider>
+                  </DocumentProvider>
+                </WorkbenchProvider>
+              </ProjectProvider>
+            </PortfolioProvider>
+          </TimesheetProvider>
+        </ClientProvider>
+      </FilterListProvider>
     </AuthProvider>
   </BrowserRouter>
 );

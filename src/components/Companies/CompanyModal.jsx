@@ -1,14 +1,13 @@
 import { Box, Button, Checkbox, Modal, Paper, Typography } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import { default as React, useEffect, useState } from "react";
+import { default as React, useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
+import { FilterListContext } from "../../context/FiltersListContext";
 import InputBox from "../Common/InputBox";
-import toast, { Toaster } from "react-hot-toast";
 import ClientSelect from "../Documents/ModalComponents/ClientSelect";
-import { useContext } from "react";
-import { ClientContext } from "../../context/ClientContext";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -102,7 +101,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
   const [isSameAddress, setIsSameAddress] = useState(false);
   const [company, setCompany] = useState("");
   const [companyId, setCompanyId] = useState(null);
-  const { clientData } = useContext(ClientContext);
+  const { clientList } = useContext(FilterListContext);
   const addCompanyFormik = useFormik({
     initialValues: {
       companyId: "",
@@ -141,7 +140,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
 
   useEffect(() => {
     setCompanyId(
-      clientData?.find((client) => client?.companyName === company)?.companyId
+      clientList?.find((client) => client?.companyName === company)?.companyId
     );
   }, [company]);
 
@@ -228,7 +227,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 type="number"
               />
               <ClientSelect
-                clients={clientData}
+                clients={clientList}
                 company={company}
                 setCompany={setCompany}
                 fontWeight={"400"}
