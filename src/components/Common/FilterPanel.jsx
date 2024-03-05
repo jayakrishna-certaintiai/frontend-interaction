@@ -18,6 +18,7 @@ import TimesheetFilters from "../Timesheets/TimesheetFilter";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import ContactFilters from "../Contacts/ContactFilters";
+import ActivityFilter from "../Activity/ActivityFilter";
 
 const styles = {
   drawerPaper: {
@@ -464,6 +465,7 @@ function FilterPanel({
           {page === "workbench" && <WorkbenchFilters />}
           {page === "timesheet" && <TimesheetFilters clientData={clientList} />}
           {page === "contact" && <ContactFilters />}
+          {page === "activity" && <ActivityFilter />}
         </Box>
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
