@@ -9,13 +9,14 @@ import { ClientProvider } from "./context/ClientContext";
 import { ProjectProvider } from "./context/ProjectContext";
 import { DocumentProvider } from "./context/DocumentContext";
 import { PortfolioProvider } from "./context/PortfolioContext";
+import { TimesheetProvider } from "./context/TimesheetContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <ClientProvider>
+  <BrowserRouter>
+    <AuthProvider>
+      <ClientProvider>
+        <TimesheetProvider>
           <PortfolioProvider>
             <ProjectProvider>
               <DocumentProvider>
@@ -25,8 +26,8 @@ root.render(
               </DocumentProvider>
             </ProjectProvider>
           </PortfolioProvider>
-        </ClientProvider>
-      </AuthProvider>
-    </BrowserRouter>
-  </React.StrictMode>
+        </TimesheetProvider>
+      </ClientProvider>
+    </AuthProvider>
+  </BrowserRouter>
 );

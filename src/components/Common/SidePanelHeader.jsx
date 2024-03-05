@@ -91,68 +91,68 @@ function SidePanelHeader({ type, id }) {
     });
   };
 
-  useEffect(() => {
-    const getAndSetAlerts = async () => {
-      try {
-        const res = await axios.get(
-          `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-alerts-with-filters`,
-          {
-            params: {
-              relatedTo: type,
-              relationId: id,
-            },
-          }
-        );
-        // setAlerts(res.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-    const getAndSetActivity = async () => {
-      try {
-        const res = await axios.get(
-          `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-activity-with-filters`,
-          {
-            params: {
-              relatedTo: type,
-              relationId: id,
-            },
-          }
-        );
-        setActivity(res.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-    const getAndSetNotes = async () => {
-      try {
-        const res = await axios.get(
-          `${BaseURL}/api/v1/notes/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-notes`
-        );
-        setNotes(res.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-    const setRequiredData = async () => {
-      if (selectedButton === "Alerts") {
-        getAndSetAlerts();
-      }
-      if (selectedButton === "Activity") {
-        getAndSetActivity();
-      }
-      if (selectedButton === "Notes") {
-        getAndSetNotes();
-      }
-    };
-    setRequiredData();
-  }, [
-    selectedButton,
-    rolesInfo.companyId,
-    authState?.userInfo?.userId,
-    type,
-    id,
-  ]);
+  // useEffect(() => {
+  //   const getAndSetAlerts = async () => {
+  //     try {
+  //       const res = await axios.get(
+  //         `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-alerts-with-filters`,
+  //         {
+  //           params: {
+  //             relatedTo: type,
+  //             relationId: id,
+  //           },
+  //         }
+  //       );
+  //       // setAlerts(res.data.data);
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   };
+  //   const getAndSetActivity = async () => {
+  //     try {
+  //       const res = await axios.get(
+  //         `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-activity-with-filters`,
+  //         {
+  //           params: {
+  //             relatedTo: type,
+  //             relationId: id,
+  //           },
+  //         }
+  //       );
+  //       setActivity(res.data.data);
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   };
+  //   const getAndSetNotes = async () => {
+  //     try {
+  //       const res = await axios.get(
+  //         `${BaseURL}/api/v1/notes/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-notes`
+  //       );
+  //       setNotes(res.data.data);
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   };
+  //   const setRequiredData = async () => {
+  //     if (selectedButton === "Alerts") {
+  //       getAndSetAlerts();
+  //     }
+  //     if (selectedButton === "Activity") {
+  //       getAndSetActivity();
+  //     }
+  //     if (selectedButton === "Notes") {
+  //       getAndSetNotes();
+  //     }
+  //   };
+  //   setRequiredData();
+  // }, [
+  //   selectedButton,
+  //   rolesInfo.companyId,
+  //   authState?.userInfo?.userId,
+  //   type,
+  //   id,
+  // ]);
 
   const renderActivity = () => {
     return activity.map((a) => {

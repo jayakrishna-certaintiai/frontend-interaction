@@ -1,12 +1,11 @@
 import { Box } from "@mui/material";
+import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import { BaseURL } from "../../constants/Baseurl";
 import { ProjectContext } from "../../context/ProjectContext";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import PortfolioSelector from "../FilterComponents/PortfolioSelector";
-import { PortfolioContext } from "../../context/PortfolioContext";
-import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
 
 function ProjectFilters({ clientData }) {
   const {

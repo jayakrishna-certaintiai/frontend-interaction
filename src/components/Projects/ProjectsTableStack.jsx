@@ -25,12 +25,8 @@ const tableData = {
 };
 
 function ProjectsTableStack({ latestUpdateTime }) {
-  const {
-    projects,
-    fetchProjects,
-    projectFilterState,
-    setIsProjectFilterApplied,
-  } = useContext(ProjectContext);
+  const { projects, fetchProjects, projectFilterState } =
+    useContext(ProjectContext);
   const { clientData, fetchClientData } = useContext(ClientContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
