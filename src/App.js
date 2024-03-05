@@ -66,7 +66,7 @@ function App() {
         <Route path="users" element={<ComingSoon />} />
         <Route path="alerts" element={<Alerts />} />
       </Route>
-        <Route path="*" element={<PageNotFound />} />
+      <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 }
