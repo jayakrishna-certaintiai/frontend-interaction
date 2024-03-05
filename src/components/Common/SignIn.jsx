@@ -82,161 +82,12 @@ function SignIn() {
 
   const handleFormSubmit = async (values) => {
     try {
-      // const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
-      //   email: values.Email,
-      //   password: values.Password,
-      // });
+      const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
+        email: values.Email,
+        password: values.Password,
+      });
 
-      const response = {
-        success: true,
-        message: "Login successfull",
-        data: {
-          tokens: {
-            accessToken:
-              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjI3NWYzN2ZlYzExNDExZWViZjE4MDI0MmFjMTEwMDAyIiwiaWF0IjoxNzA5NTQ2OTY2LCJleHAiOjE3MDk2MzMzNjZ9.KMaTqlfQ55X13l6fSp_FddJcuPlQxUeNvz2TgvPILGk",
-            refreshToken:
-              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjI3NWYzN2ZlYzExNDExZWViZjE4MDI0MmFjMTEwMDAyIiwiaWF0IjoxNzA5NTQ2OTY2LCJleHAiOjE3NDExMDQ1NjZ9.mxyAH64n8mjDzzYuS2dHwYHR9dp05PdkLxleMiAUTgw",
-          },
-          userInfo: {
-            userId: "275f37fec11411eebf180242ac110002",
-            companyId: "CM0001",
-            sourceUserId: "275f37fec11411eebf180242ac110002",
-            UserType: "user",
-            firstName: "Certinity",
-            middleName: ".",
-            lastName: "AI",
-            email: "consultant@certainti.ai",
-            phone: "1111",
-            userBaseRegion: "India",
-            userPreferedLanguage: "English",
-            userTimezone: "IST",
-            lastLogin: "2024-11-01T00:00:00.000Z",
-            createdBy: "Raunak",
-            modifiedBy: "Raunak",
-          },
-          rolesInfo: [
-            {
-              role: "Consultant",
-              roleId: "9b8549cc48f64a4482d6e58e4447dcb3",
-              companyId: "584f227ada8d401c9d180c3adbebcab8",
-              companyName: "Microsoft",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "679e1b45a8004bfeba8855151d71e79b",
-              companyId: "e089b001827a47ca8d2ebb80c5b328af",
-              companyName: "Algo8",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "0840ce368cbe489d8569d6412985b195",
-              companyId: "1fbcdbc4d53c4115a3cfa66be175bf68",
-              companyName: "TechNew",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "3dec6605988449e9b6805043c302bf6f",
-              companyId: "CM0003",
-              companyName: "Infinity Solutions - United States of America",
-              description: "c",
-              status: "active",
-              statusDate: "2024-02-03T00:00:00.000Z",
-            },
-            {
-              role: "Consultant",
-              roleId: "026237e8465c42abb7ae33ab1688d3af",
-              companyId: "b671d4aa59a0410f84d953a36eb8c8c0",
-              companyName: "BJP",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "26e400790182496ca2a587b5b6f0b3f5",
-              companyId: "CM0001",
-              companyName: "Infinity Solutions - Canada",
-              description: "c",
-              status: "active",
-              statusDate: "2024-02-02T00:00:00.000Z",
-            },
-            {
-              role: "Consultant",
-              roleId: "0cf0a6ffcc0e4b178f3ce42851b17349",
-              companyId: "dd348414bf4d469cab1fdbeb1bc2daa5",
-              companyName: "Vishal Solutions",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "0e4caf3b43cc458f92f770a058e3fafd",
-              companyId: "cc3ce0d418e3402195745b4cd4335915",
-              companyName: "Levi Ackerman",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "1cfd242c3cb549a5ab595efe4c3fe66c",
-              companyId: "4cc9907ad2ad4ee38dbefb7835738900",
-              companyName: "Google",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "f8aa5a95dfc24d449ba48dc2ae110e92",
-              companyId: "3fa745df53574358bc6c073e6d9bc7e3",
-              companyName: "Testfinal29 Inc.",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "2c7c0f4759674aef9f443d12bc3c351d",
-              companyId: "c0fbd42bc50f4df094d970e52a04f348",
-              companyName: "E2E Test",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "327c053037a6467c88df2dab6c8c582d",
-              companyId: "CM0004",
-              companyName: "Raunak LLC.",
-              description: "Defualt role set to consultant.",
-              status: null,
-              statusDate: null,
-            },
-            {
-              role: "Consultant",
-              roleId: "c6e418f7c16d11eebf180292ac150003",
-              companyId: "CM0002",
-              companyName: "Infinity Solutions - United Kingdom",
-              description: "c",
-              status: "active",
-              statusDate: "2024-02-03T00:00:00.000Z",
-            },
-          ],
-        },
-      };
-
-      const { rolesInfo, userInfo, tokens } = response.data;
+      const { rolesInfo, userInfo, tokens } = response.data.data;
       login();
       localStorage.setItem("userid", userInfo?.userId);
       localStorage.setItem("tokens", JSON.stringify(tokens));
@@ -342,7 +193,9 @@ function SignIn() {
 
         <div className="form-btn" style={styles.formBtn}>
           <p style={styles.forgotPassword}>Forgot Password</p>
-          <button style={styles.signInButton}>Sign In</button>
+          <button type="submit" style={styles.signInButton}>
+            Sign In
+          </button>
         </div>
         {loginError && <p style={styles.error}>{loginError}</p>}
       </form>
