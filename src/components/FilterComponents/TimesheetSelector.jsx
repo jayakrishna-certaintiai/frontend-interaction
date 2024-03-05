@@ -13,7 +13,7 @@ function TimesheetSelector({
       <FilterCustomAutocomplete
         label=""
         placeholder="Select Timesheet"
-        options={timesheets?.map((timesheet) => timesheet) ?? []}
+        options={timesheets?.map((timesheet) => timesheet?.timesheetId) ?? []}
         value={timesheet}
         onChange={(event, newValue) => {
           setTimesheet(newValue ?? "");

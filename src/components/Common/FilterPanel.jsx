@@ -16,6 +16,8 @@ import WorkbenchFilters from "../Reconciliations/WorkbenchFilters";
 import { FilterListContext } from "../../context/FiltersListContext";
 import TimesheetFilters from "../Timesheets/TimesheetFilter";
 import { TimesheetContext } from "../../context/TimesheetContext";
+import { WorkbenchContext } from "../../context/WorkbenchContext";
+import ContactFilters from "../Contacts/ContactFilters";
 
 const styles = {
   drawerPaper: {
@@ -150,6 +152,13 @@ function FilterPanel({
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
+  const {
+    workbenchFilterState,
+    setWorkbenchFilterState,
+    triggerWorkbenchClearFilters,
+    setIsWorkbenchFilterApplied,
+  } = useContext(WorkbenchContext);
+
   let documentOptions;
   useEffect(() => {
     const shouldFetchWithFilters =
@@ -275,6 +284,31 @@ function FilterPanel({
     }
   }, [timesheetFilterState]);
 
+  let workbenchOptions;
+  useEffect(() => {
+    const shouldFetchWithFilters =
+      workbenchFilterState.companyId.length > 0 ||
+      workbenchFilterState.projectId.length > 0 ||
+      workbenchFilterState.month.length > 0 ||
+      workbenchFilterState.timesheetId.length > 0;
+    if (shouldFetchWithFilters) {
+      workbenchOptions = {
+        ...(workbenchFilterState.companyId.length > 0 && {
+          companyId: workbenchFilterState.companyId,
+        }),
+        ...(workbenchFilterState.projectId.length > 0 && {
+          projectId: workbenchFilterState.projectId,
+        }),
+        ...(workbenchFilterState.timesheetId.length > 0 && {
+          timesheetId: workbenchFilterState.timesheetId,
+        }),
+        ...(workbenchFilterState.month.length > 0 && {
+          timesheetMonth: workbenchFilterState.month,
+        }),
+      };
+    }
+  }, [workbenchFilterState]);
+
   const clearFilters = () => {
     if (page === "document") {
       setDocFilterState({
@@ -337,6 +371,19 @@ function FilterPanel({
       triggerTimesheetClearFilters();
       setIsTimesheetFilterApplied(false);
     }
+    if (page === "workbench") {
+      setWorkbenchFilterState({
+        companyId: [],
+        projectId: [],
+        timesheetId: [],
+        month: [],
+        company: "",
+        project: "",
+      });
+      onApplyFilters({});
+      triggerWorkbenchClearFilters();
+      setIsWorkbenchFilterApplied(false);
+    }
   };
 
   const applyFilters = () => {
@@ -354,6 +401,9 @@ function FilterPanel({
     }
     if (page === "timesheet") {
       onApplyFilters(timesheetOptions);
+    }
+    if (page === "workbench") {
+      onApplyFilters(workbenchOptions);
     }
   };
   return (
@@ -411,8 +461,9 @@ function FilterPanel({
             />
           )}
           {page === "company" && <CompanyFilters />}
-          {page === "workbench" && <WorkbenchFilters clientData={clientList} />}
+          {page === "workbench" && <WorkbenchFilters />}
           {page === "timesheet" && <TimesheetFilters clientData={clientList} />}
+          {page === "contact" && <ContactFilters />}
         </Box>
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
