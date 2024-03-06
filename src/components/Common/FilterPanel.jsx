@@ -20,6 +20,7 @@ import { WorkbenchContext } from "../../context/WorkbenchContext";
 import ContactFilters from "../Contacts/ContactFilters";
 import ActivityFilter from "../Activity/ActivityFilter";
 import { ContactContext } from "../../context/ContactContext";
+import { ActivityContext } from "../../context/ActivityContext";
 
 const styles = {
   drawerPaper: {
@@ -166,6 +167,12 @@ function FilterPanel({
     triggerContactClearFilters,
     setIsContactFilterApplied,
   } = useContext(ContactContext);
+  const {
+    activityFilterState,
+    setActivityFilterState,
+    triggerActivityClearFilters,
+    setIsActivityFilterApplied,
+  } = useContext(ActivityContext);
 
   let documentOptions;
   useEffect(() => {
@@ -334,6 +341,31 @@ function FilterPanel({
     }
   }, [contactFilterState]);
 
+  let activityOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersActivity =
+      activityFilterState.interactionActivityType.length > 0 ||
+      activityFilterState.interactionTo.length > 0 ||
+      activityFilterState.status !== "" ||
+      activityFilterState.modifiedTime.length > 0;
+    if (shouldFetchWithFiltersActivity) {
+      activityOptions = {
+        ...(activityFilterState.interactionActivityType.length > 0 && {
+          interactionActivityType: activityFilterState.interactionActivityType,
+        }),
+        ...(activityFilterState.interactionTo.length > 0 && {
+          interactionTo: activityFilterState.interactionTo,
+        }),
+        ...(activityFilterState.modifiedTime.length > 0 && {
+          modifiedTime: activityFilterState.modifiedTime,
+        }),
+        ...(activityFilterState.status !== "" && {
+          status: [activityFilterState.status],
+        }),
+      };
+    }
+  }, [activityFilterState]);
+
   const clearFilters = () => {
     if (page === "document") {
       setDocFilterState({
@@ -422,6 +454,21 @@ function FilterPanel({
       triggerContactClearFilters();
       setIsContactFilterApplied(false);
     }
+    if (page === "activity") {
+      setActivityFilterState({
+        interactionActivityType: [],
+        interactionTo: [],
+        modifiedTime: [],
+        activityStatus: [],
+        activityType: "",
+        sentTo: "",
+        date: "",
+        status: "",
+      });
+      onApplyFilters({});
+      triggerActivityClearFilters();
+      setIsActivityFilterApplied(false);
+    }
   };
 
   const applyFilters = () => {
@@ -445,6 +492,10 @@ function FilterPanel({
     }
     if (page === "contact") {
       onApplyFilters(contactOptions);
+    }
+    if (page === "activity") {
+      // onApplyFilters(activityOptions);
+      console.log("options:", activityOptions);
     }
   };
   return (

@@ -22,6 +22,7 @@ import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import { ContactContext } from "../../context/ContactContext";
+import { ActivityContext } from "../../context/ActivityContext";
 
 function TableIntro({
   heading,
@@ -78,6 +79,12 @@ function TableIntro({
     setIsContactFilterApplied,
     triggerContactClearFilters,
   } = useContext(ContactContext);
+  const {
+    setActivityFilterState,
+    isActivityFilterApplied,
+    setIsActivityFilterApplied,
+    triggerActivityClearFilters,
+  } = useContext(ActivityContext);
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
@@ -248,6 +255,21 @@ function TableIntro({
       onApplyFilters({});
       triggerContactClearFilters();
       setIsContactFilterApplied(false);
+    }
+    if (page === "activity") {
+      setActivityFilterState({
+        interactionActivityType: [],
+        interactionTo: [],
+        modifiedTime: [],
+        activityStatus: [],
+        activityType: "",
+        sentTo: "",
+        date: "",
+        status: "",
+      });
+      onApplyFilters({});
+      triggerActivityClearFilters();
+      setIsActivityFilterApplied(false);
     }
   };
 
@@ -444,6 +466,26 @@ function TableIntro({
         {page === "contact" &&
           areFiltersApplied(appliedFilters) &&
           isContactFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
+        {page === "activity" &&
+          areFiltersApplied(appliedFilters) &&
+          isActivityFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span
