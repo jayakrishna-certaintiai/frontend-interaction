@@ -1,14 +1,12 @@
-import React, { createContext, useState, useEffect, useContext } from "react";
 import axios from "axios";
+import React, { createContext, useEffect, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
-import { AuthContext } from "./AuthProvider";
 
 export const NotificationContext = createContext();
 
 export const NotificationProvider = ({ children }) => {
   const [notifData, setNotifData] = useState(null);
   const [isNotificationVisible, setNotificationVisible] = useState(true);
-  const { clientIds } = useContext(AuthContext);
   const [alerts, setAlerts] = useState([]);
   const [currentPage, setCurrentPage] = useState(null);
   const [currentRelationId, setCurrentRelationId] = useState(null);

@@ -8,7 +8,7 @@ import axios from "axios";
 import Notification from "../../components/Homepage/Notification";
 import ResetPasswordModal from "../../components/Homepage/ResetPasswordModal";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
+import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
 
 const paperContainerStyle = {
@@ -66,7 +66,7 @@ const subTextStyle = {
 
 function Home() {
   const { notifData, alerts } = useContext(NotificationContext);
-  const { authState } = useContext(AuthContext);
+  const { authState } = useAuthContext();
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
   const [rndExpenses, setRndExpenses] = useState(null);

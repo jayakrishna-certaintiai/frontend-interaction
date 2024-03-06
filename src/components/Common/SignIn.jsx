@@ -7,11 +7,11 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
+import { useAuthContext } from "../../context/AuthProvider";
 
 const validationSchema = yup.object({
   Email: yup.string("Enter your email").required("Email is required"),
@@ -65,7 +65,7 @@ function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);
-  const { login, setAuthState } = useContext(AuthContext);
+  const { login, setAuthState } = useAuthContext();
   const navigate = useNavigate();
 
   const formik = useFormik({

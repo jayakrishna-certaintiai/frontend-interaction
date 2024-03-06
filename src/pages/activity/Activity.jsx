@@ -1,15 +1,15 @@
 import { Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody";
+import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
-import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
 import { pinnedString } from "../../constants/PinnedString";
-import CustomPagination from "../../components/Common/CustomPagination";
+import { useAuthContext } from "../../context/AuthProvider";
+import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData1 = {
   columns: [
@@ -113,7 +113,7 @@ function Activity() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
-  const { authState } = useContext(AuthContext);
+  const { authState } = useAuthContext();
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);

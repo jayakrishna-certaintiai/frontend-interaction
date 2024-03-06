@@ -1,9 +1,9 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import { AuthContext } from "../../context/AuthProvider";
+import { useAuthContext } from "../../context/AuthProvider";
  
 const LoginLayout = () => {
-    const { authState } = useContext(AuthContext);
+    const { authState } = useAuthContext();
  
   if (authState?.isLoggedIn) {
     return <Navigate to="/" />;

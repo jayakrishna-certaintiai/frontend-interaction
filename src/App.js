@@ -1,34 +1,34 @@
+import { useContext, useEffect } from "react";
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
-import { Routes, Route } from "react-router-dom";
-import Login from "./pages/login/Login";
-import Home from "./pages/home/Home";
-import Companies from "./pages/company/Companies";
-import CompanyInfo from "./pages/company/CompanyInfo";
-import Projects from "./pages/projects/Projects";
-import ProjectsInfo from "./pages/projects/ProjectsInfo";
-import Timesheets from "./pages/timesheets/Timesheets";
-import Contacts from "./pages/contacts/Contacts";
-import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
-import ContactDetails from "./pages/contacts/ContactDetails";
-import ComingSoon from "./pages/filler/ComingSoon";
-import PageNotFound from "./pages/filler/PageNotFound";
-import Reconciliations from "./pages/reconciliations/Reconciliations";
-import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails";
 import Wrapper from "./components/Common/Wrapper";
+import LoginLayout from "./components/Routes/LoginLayout";
+import { useAuthContext } from "./context/AuthProvider";
+import { FilterListContext } from "./context/FiltersListContext";
 import Activity from "./pages/activity/Activity";
 import ActivityInfo from "./pages/activity/ActivityInfo";
-import { useContext, useEffect } from "react";
-import { AuthContext } from "./context/AuthProvider";
-import LoginLayout from "./components/Routes/LoginLayout";
 import Alerts from "./pages/alerts/Alerts";
-import Portfolios from "./pages/portfolios/Portfolios";
+import Companies from "./pages/company/Companies";
+import CompanyInfo from "./pages/company/CompanyInfo";
+import ContactDetails from "./pages/contacts/ContactDetails";
+import Contacts from "./pages/contacts/Contacts";
 import Documents from "./pages/documents/Documents";
+import ComingSoon from "./pages/filler/ComingSoon";
+import PageNotFound from "./pages/filler/PageNotFound";
+import Home from "./pages/home/Home";
+import Login from "./pages/login/Login";
+import Portfolios from "./pages/portfolios/Portfolios";
+import Projects from "./pages/projects/Projects";
+import ProjectsInfo from "./pages/projects/ProjectsInfo";
+import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails";
+import Reconciliations from "./pages/reconciliations/Reconciliations";
 import Settings from "./pages/settings/Settings";
-import { FilterListContext } from "./context/FiltersListContext";
+import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
+import Timesheets from "./pages/timesheets/Timesheets";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
-  const { authState, setAuthState } = useContext(AuthContext);
+  const { authState, setAuthState } = useAuthContext();
   useEffect(() => {
     const data = JSON.parse(localStorage.getItem("role"));
     setAuthState({
