@@ -20,6 +20,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
+import { WorkbenchContext } from "../../context/WorkbenchContext";
 
 function TableIntro({
   heading,
@@ -64,6 +65,12 @@ function TableIntro({
     setIsClientFilterApplied,
     triggerClientClearFilters,
   } = useContext(ClientContext);
+  const {
+    setWorkbenchFilterState,
+    isWorkbenchFilterApplied,
+    setIsWorkbenchFilterApplied,
+    triggerWorkbenchClearFilters,
+  } = useContext(WorkbenchContext);
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
@@ -208,6 +215,19 @@ function TableIntro({
       onApplyFilters({});
       triggerClientClearFilters();
       setIsClientFilterApplied(false);
+    }
+    if (page === "workbench") {
+      setWorkbenchFilterState({
+        companyId: [],
+        projectId: [],
+        timesheetId: [],
+        month: [],
+        company: "",
+        project: "",
+      });
+      onApplyFilters({});
+      triggerWorkbenchClearFilters();
+      setIsWorkbenchFilterApplied(false);
     }
   };
 
@@ -364,6 +384,26 @@ function TableIntro({
         {page === "company" &&
           areFiltersApplied(appliedFilters) &&
           isClientFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
+        {page === "workbench" &&
+          areFiltersApplied(appliedFilters) &&
+          isWorkbenchFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span
