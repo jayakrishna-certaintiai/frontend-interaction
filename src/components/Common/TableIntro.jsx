@@ -224,6 +224,8 @@ function TableIntro({
         month: [],
         company: "",
         project: "",
+        timesheet: "",
+        monthName: "",
       });
       onApplyFilters({});
       triggerWorkbenchClearFilters();

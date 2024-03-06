@@ -1,6 +1,7 @@
 import { Box, Paper, Typography } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
@@ -13,6 +14,8 @@ import TaskHoursClassification from "../../components/ReconciliationDetails/Task
 import TaskList from "../../components/ReconciliationDetails/TaskList";
 import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
+import { WorkbenchContext } from "../../context/WorkbenchContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const fieldMapping = {
   Field0: "projectId",
@@ -64,6 +67,12 @@ function ReconciliationDetails() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [interactionsData, setInteractionsData] = useState(null);
   // const overviewDataRef = useRef(null);
+  const {
+    workbenchFilterState,
+    setIsWorkbenchFilterApplied,
+    fetchWorkbenchData,
+    workbenchData,
+  } = useContext(WorkbenchContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -76,6 +85,22 @@ function ReconciliationDetails() {
 
   const reconcileId = data?.reconcileId;
   const companyId = data?.companyId;
+
+  const appliedFilters = {
+    Clients: workbenchFilterState.company,
+    Projects: workbenchFilterState.project,
+    Timesheet: workbenchFilterState.timesheet,
+    Month: workbenchFilterState.monthName,
+  };
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchWorkbenchData(filters);
+      setIsWorkbenchFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
 
   const fetchData = async () => {
     try {
@@ -106,12 +131,16 @@ function ReconciliationDetails() {
   };
 
   const getActivityData = async () => {
-    const response2 = await axios.get(
-      `${BaseURL}/api/v1/interactions/${localStorage.getItem(
-        "userid"
-      )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
-    );
-    setInteractionsData(response2.data.data);
+    try {
+      const response2 = await axios.get(
+        `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/get-activity-with-filters?relatedTo=workbench&relationId=${reconcileId}`
+      );
+      setInteractionsData(response2.data.data);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   useEffect(() => {
@@ -148,8 +177,8 @@ function ReconciliationDetails() {
   };
 
   useEffect(() => {
-    if (reconciliationData) {
-      const filteredData = reconciliationData?.filter(
+    if (workbenchData) {
+      const filteredData = workbenchData?.filter(
         (task) =>
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.reconcileId?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -163,7 +192,7 @@ function ReconciliationDetails() {
       );
       setFilteredRows(filteredData);
     }
-  }, [reconciliationData, search]);
+  }, [workbenchData, search]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -199,6 +228,8 @@ function ReconciliationDetails() {
             data={filteredRows}
             onSearch={handleSearch}
             items={["All Workbench", "Open Workbench", "Close Workbench"]}
+            page="workbench"
+            onApplyFilters={applyFiltersAndFetch}
           />
           <Box
             sx={{
@@ -327,6 +358,7 @@ function ReconciliationDetails() {
           </Box>
         </Box>
       </Box>
+      <Toaster />
     </>
   );
 }

@@ -64,8 +64,8 @@ function Reconciliations() {
   const appliedFilters = {
     Clients: workbenchFilterState.company,
     Projects: workbenchFilterState.project,
-    Timesheet: workbenchFilterState.timesheetId,
-    Month: workbenchFilterState.month,
+    Timesheet: workbenchFilterState.timesheet,
+    Month: workbenchFilterState.monthName,
   };
 
   const handleChangePage = (newPage) => {
@@ -91,7 +91,7 @@ function Reconciliations() {
     const shouldFetchWithFilters =
       workbenchFilterState.companyId.length > 0 ||
       workbenchFilterState.projectId.length > 0 ||
-      workbenchFilterState.month.length > 0 ||
+      workbenchFilterState.monthName !== "" ||
       workbenchFilterState.timesheetId.length > 0;
     if (shouldFetchWithFilters) {
       let options = {
@@ -104,8 +104,8 @@ function Reconciliations() {
         ...(workbenchFilterState.timesheetId.length > 0 && {
           timesheetId: workbenchFilterState.timesheetId,
         }),
-        ...(workbenchFilterState.month.length > 0 && {
-          timesheetMonth: workbenchFilterState.month,
+        ...(workbenchFilterState.monthName !== "" && {
+          timesheetMonth: [workbenchFilterState.monthName],
         }),
       };
       fetchWorkbenchData(options);

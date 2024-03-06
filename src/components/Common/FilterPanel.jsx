@@ -290,7 +290,7 @@ function FilterPanel({
     const shouldFetchWithFilters =
       workbenchFilterState.companyId.length > 0 ||
       workbenchFilterState.projectId.length > 0 ||
-      workbenchFilterState.month.length > 0 ||
+      workbenchFilterState.monthName !== "" ||
       workbenchFilterState.timesheetId.length > 0;
     if (shouldFetchWithFilters) {
       workbenchOptions = {
@@ -303,8 +303,8 @@ function FilterPanel({
         ...(workbenchFilterState.timesheetId.length > 0 && {
           timesheetId: workbenchFilterState.timesheetId,
         }),
-        ...(workbenchFilterState.month.length > 0 && {
-          timesheetMonth: workbenchFilterState.month,
+        ...(workbenchFilterState.monthName !== "" && {
+          timesheetMonth: [workbenchFilterState.monthName],
         }),
       };
     }
@@ -380,6 +380,8 @@ function FilterPanel({
         month: [],
         company: "",
         project: "",
+        timesheet: "",
+        monthName: "",
       });
       onApplyFilters({});
       triggerWorkbenchClearFilters();
