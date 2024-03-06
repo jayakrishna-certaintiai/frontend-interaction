@@ -24,6 +24,7 @@ import Alerts from "./pages/alerts/Alerts";
 import Portfolios from "./pages/portfolios/Portfolios";
 import Documents from "./pages/documents/Documents";
 import Settings from "./pages/settings/Settings";
+import { FilterListContext } from "./context/FiltersListContext";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -37,6 +38,11 @@ function App() {
       tokens: data?.tokens,
       rolesInfo: data?.rolesInfo,
     });
+  }, []);
+  const { parentFunction } = useContext(FilterListContext);
+
+  useEffect(() => {
+    parentFunction();
   }, []);
   return (
     <Routes>

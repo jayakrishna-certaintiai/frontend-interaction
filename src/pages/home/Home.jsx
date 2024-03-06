@@ -10,7 +10,6 @@ import ResetPasswordModal from "../../components/Homepage/ResetPasswordModal";
 import { BaseURL } from "../../constants/Baseurl";
 import { AuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
-import { FilterListContext } from "../../context/FiltersListContext";
 
 const paperContainerStyle = {
   width: "98%",
@@ -75,12 +74,50 @@ function Home() {
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [timesheets, setTimesheets] = useState(null);
   const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
-  const [noteModal, setNoteModal] = useState(false);
-  const { parentFunction } = useContext(FilterListContext);
+  const [noteModal, setNoteModal] = useState(
+    authState?.userInfo?.isPassResetRequired
+  );
+
+  const accessInfo = [
+    {
+      roleFeaturesId: "RF004",
+      roleId: "9cb44d8b87134c838c865b7ead5c94ac",
+      featureId: "F002",
+      permissionId: "P002",
+      status: 0,
+      statusDate: "2024-03-03T00:00:00.000Z",
+      createdBy: "Raunak",
+      createdTime: "2024-03-03T00:00:00.000Z",
+      modifiedBy: "Raunak",
+      modifiedTime: "2024-03-03T00:00:00.000Z",
+      sysModTime: "2024-03-03T00:00:00.000Z",
+      featureName: "platformusersprovidingaccess",
+      description: "desc",
+      permissionName: "List view",
+      role: "Consultant Admin",
+    },
+    {
+      roleFeaturesId: "RF005",
+      roleId: "9cb44d8b87134c838c865b7ead5c94ac",
+      featureId: "F003",
+      permissionId: "P001",
+      status: 1,
+      statusDate: "2024-03-03T00:00:00.000Z",
+      createdBy: "Raunak",
+      createdTime: "2024-03-03T00:00:00.000Z",
+      modifiedBy: "Raunak",
+      modifiedTime: "2024-03-03T00:00:00.000Z",
+      sysModTime: "2024-03-03T00:00:00.000Z",
+      featureName: "standarddasboard",
+      description: "homepage",
+      permissionName: "Search",
+      role: "Consultant Admin",
+    },
+  ];
 
   useEffect(() => {
-    parentFunction();
-  }, []);
+    console.log(authState);
+  }, [authState]);
 
   const handleNoteModalClose = () => {
     setNoteModal(false);
