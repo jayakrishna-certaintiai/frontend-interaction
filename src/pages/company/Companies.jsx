@@ -9,6 +9,7 @@ import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import toast, { Toaster } from "react-hot-toast";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const chartPaperStyle = {
   p: 1,
@@ -153,17 +154,19 @@ function Companies() {
           />
         </Paper>
       </Box>
-      <Paper
-        sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
-      >
-        <CompanyTableStack
-          data={clientData}
-          getData={fetchClientData}
-          latestUpdateTime={latestUpdateTime}
-          onApplyFilters={applyFiltersAndFetch}
-          appliedFilters={appliedFilters}
-        />
-      </Paper>
+      {useHasAccessToFeature("F005", "P000000008") && (
+        <Paper
+          sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
+        >
+          <CompanyTableStack
+            data={clientData}
+            getData={fetchClientData}
+            latestUpdateTime={latestUpdateTime}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
+          />
+        </Paper>
+      )}
       <Toaster />
     </div>
   );

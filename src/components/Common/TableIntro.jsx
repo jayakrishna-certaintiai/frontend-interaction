@@ -38,6 +38,8 @@ function TableIntro({
   appliedFilters = "",
   onSelectedItem,
   onPinChange,
+  createPermission = true,
+  searchPermission = true,
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -270,7 +272,7 @@ function TableIntro({
             justifyContent: "flex-end",
           }}
         >
-          {!(page === "workbench" || page === "alerts") && (
+          {!(page === "workbench" || page === "alerts") && createPermission && (
             <Button
               variant="contained"
               sx={styleConstants.newCompanyButtonStyle}
@@ -288,17 +290,19 @@ function TableIntro({
               {btnName}
             </Button>
           )}
-          <InputBase
-            type="text"
-            placeholder="Search..."
-            onChange={handleSearchInputChange}
-            startAdornment={
-              <InputAdornment position="start">
-                <SearchIcon sx={styleConstants.searchIconStyle} />
-              </InputAdornment>
-            }
-            sx={styleConstants.inputStyle}
-          />
+          {searchPermission && (
+            <InputBase
+              type="text"
+              placeholder="Search..."
+              onChange={handleSearchInputChange}
+              startAdornment={
+                <InputAdornment position="start">
+                  <SearchIcon sx={styleConstants.searchIconStyle} />
+                </InputAdornment>
+              }
+              sx={styleConstants.inputStyle}
+            />
+          )}
           <HiFilter
             style={{
               ...styleConstants.filterDownloadStyle,

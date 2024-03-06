@@ -1,6 +1,7 @@
-import React from "react";
-import { useNavigate, Link } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
+import React from "react";
+import { Link } from "react-router-dom";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -18,33 +19,31 @@ const cellLinkStyle = {
 };
 
 function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
-  const navigate = useNavigate();
-
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
-  };
-
   return (
     <>
-      <TableBody> 
+      <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <span 
-                onClick={() => handleCompanyClick(row?.companyId)}
-              >
-                {row?.companyName || ""}
-              </span>
+            <TableCell sx={cellStyle}>
+              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell>
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/projects">{row?.projectsCount || ""}</Link></TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/portfolios">{row?.portfoliosCount || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/projects">{row?.projectsCount || ""}</Link>
+            </TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/portfolios">{row?.portfoliosCount || ""}</Link>
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.companyType || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}><Link to="/contacts/info">{row?.primaryContact || ""}</Link></TableCell>
+            <TableCell sx={cellLinkStyle}>
+              <Link to="/contacts/info">{row?.primaryContact || ""}</Link>
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.email || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {row?.email || ""}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

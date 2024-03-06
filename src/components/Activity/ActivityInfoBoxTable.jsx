@@ -5,12 +5,12 @@ import {
   TableCell,
   TableContainer,
   TableHead,
-  TableRow,
-  Tooltip,
+  TableRow
 } from "@mui/material";
 import React from "react";
-import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
 import { useNavigate } from "react-router-dom";
+import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const styles = {
   boxStyle: {
@@ -39,10 +39,6 @@ function ActivityInfoboxTable({ data }) {
   const navigate = useNavigate();
   const handleProjectClick = (projectId) => {
     navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
-  };
-
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
   };
   return (
     <>
@@ -80,18 +76,10 @@ function ActivityInfoboxTable({ data }) {
                 >
                   {data?.relatedTo || ""}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span onClick={() => handleCompanyClick(data?.companyId)}>
-                    {data?.companyName || ""}
-                  </span>
-                </TableCell>
+                <CompanyTableCell
+                  id={data?.companyId}
+                  name={data?.companyName}
+                />
                 <TableCell
                   sx={{
                     ...styles.tableCell,

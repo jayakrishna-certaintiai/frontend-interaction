@@ -1,15 +1,16 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import {
-  TableBody,
-  TableCell,
-  TableRow,
   IconButton,
   Menu,
   MenuItem,
+  TableBody,
+  TableCell,
+  TableRow,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import CompanyTableCell from "../Common/CompanyTableCell";
 import ContactDeleteModal from "./ContactDeleteModal";
 
 const cellStyle = {
@@ -55,10 +56,6 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
     navigate(`/contacts/info?contactId=${encodeURIComponent(companyId)}`);
   };
 
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
-  };
-
   return (
     <>
       <TableBody>
@@ -75,13 +72,11 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
               </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>
-              <span onClick={() => handleCompanyClick(row?.companyId)}>
-                {row?.companyName || ""}
-              </span>
-            </TableCell>
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.email || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {row?.email || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.companyId && (
                 <IconButton onClick={(e) => handleClick(e)} sx={{ padding: 0 }}>

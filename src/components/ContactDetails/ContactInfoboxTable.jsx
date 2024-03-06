@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Box,
   Table,
@@ -8,7 +7,8 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import React from "react";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const styles = {
   boxStyle: {
@@ -34,13 +34,6 @@ const styles = {
 };
 
 function ContactInfoboxTable({ data }) {
-
-  const navigate = useNavigate();
-
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
-  };
-
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -59,18 +52,10 @@ function ContactInfoboxTable({ data }) {
                 <TableCell sx={styles.tableCell}>
                   {data?.employeeTitle}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span onClick={() => handleCompanyClick(data?.companyId)}>
-                    {data?.companyName || ""}
-                  </span>
-                </TableCell>
+                <CompanyTableCell
+                  id={data?.companyId}
+                  name={data?.companyName}
+                />
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -85,7 +70,7 @@ function ContactInfoboxTable({ data }) {
                     ...styles.tableCell,
                     color: "#00A398",
                     textDecoration: "underline",
-                    textAlign:"left"
+                    textAlign: "left",
                   }}
                 >
                   {data?.email}

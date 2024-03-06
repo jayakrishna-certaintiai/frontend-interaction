@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -24,10 +25,6 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
     navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
   };
 
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
-  };
-
   const handleManagerClick = (id) => {
     navigate(`/contacts/info?contactId=${encodeURIComponent(id)}`);
   };
@@ -45,12 +42,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
               </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row.projectIdentifier || ""}</TableCell>
-            {/* company */}
-            <TableCell sx={cellLinkStyle}>
-              <span onClick={() => handleCompanyClick(row?.companyId)}>
-                {row?.companyName || ""}
-              </span>
-            </TableCell>
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellLinkStyle}>
               <Link to="/portfolios">{row?.PortfolioName || ""}</Link>
             </TableCell>
