@@ -85,7 +85,7 @@ const tableData = {
 };
 
 function TimesheetDetails() {
-  const { fetchTimesheets, timesheetFilterState } =
+  const { fetchTimesheets, timesheetFilterState, timesheets } =
     useContext(TimesheetContext);
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
@@ -181,8 +181,8 @@ function TimesheetDetails() {
       );
       setFilteredRows(filteredData);
     }
-    if (Tsdata) {
-      const filteredData = Tsdata?.filter(
+    if (timesheets) {
+      const filteredData = timesheets?.filter(
         (task) =>
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toString()?.includes(search)
@@ -190,7 +190,7 @@ function TimesheetDetails() {
       );
       setFilteredData(filteredData);
     }
-  }, [timesheetData, searchInput, Tsdata, search]);
+  }, [timesheetData, searchInput, timesheets, search]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(Tsdata, "uploadedOn");

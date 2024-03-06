@@ -1,26 +1,13 @@
 import React from "react";
 import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-function MonthSelector({ month, setMonth, disabled, error }) {
+function MonthSelector({ monthNames, month, setMonth, disabled, error }) {
   return (
     <>
       <FilterCustomAutocomplete
         label=""
         placeholder="Select Month"
-        options={[
-          "Jan",
-          "Feb",
-          "Mar",
-          "Apr",
-          "May",
-          "Jun",
-          "Jul",
-          "Aug",
-          "Sep",
-          "Oct",
-          "Nov",
-          "Dec",
-        ]}
+        options={monthNames?.map((month) => month) ?? []}
         value={month}
         onChange={(event, newValue) => {
           setMonth(newValue ?? "");
