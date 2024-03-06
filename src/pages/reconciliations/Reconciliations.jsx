@@ -1,13 +1,14 @@
-import React, { useState, useEffect } from "react";
 import { Paper, Table, TableContainer } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
+import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import ReconciliationTableBody from "../../components/Reconciliations/ReconciliationTableBody";
-import CustomPagination from "../../components/Common/CustomPagination";
-import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
-import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
 import { pinnedString } from "../../constants/PinnedString";
+import { WorkbenchContext } from "../../context/WorkbenchContext";
+import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const tableData = {
   columns: [
@@ -44,21 +45,28 @@ const tableData = {
 
 function Reconciliations() {
   const pinnedObject = parsePinnedString(pinnedString);
+  const {
+    workbenchData,
+    fetchWorkbenchData,
+    workbenchFilterState,
+    setIsWorkbenchFilterApplied,
+    currentState,
+    setCurrentState,
+  } = useContext(WorkbenchContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
-  const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [currentPinState, setCurrentPinState] = useState(false);
-  const [currentState, setCurrentState] = useState(
-    pinnedObject?.WB === "ALL"
-      ? "All Workbench"
-      : pinnedObject?.WB === "OPEN"
-      ? "Open Workbench"
-      : "Closed Workbench"
-  );
 
-  const totalPages = Math.ceil(data?.length / itemsPerPage);
+  const totalPages = Math.ceil(workbenchData?.length / itemsPerPage);
+
+  const appliedFilters = {
+    Clients: workbenchFilterState.company,
+    Projects: workbenchFilterState.project,
+    Timesheet: workbenchFilterState.timesheetId,
+    Month: workbenchFilterState.month,
+  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -80,28 +88,40 @@ function Reconciliations() {
   }
 
   useEffect(() => {
-    let queryString;
-    if (currentState === "All Workbench") {
-      queryString = "";
-    } else if (currentState === "Open Workbench") {
-      queryString = "reconcileStatus=['Open']";
+    const shouldFetchWithFilters =
+      workbenchFilterState.companyId.length > 0 ||
+      workbenchFilterState.projectId.length > 0 ||
+      workbenchFilterState.month.length > 0 ||
+      workbenchFilterState.timesheetId.length > 0;
+    if (shouldFetchWithFilters) {
+      let options = {
+        ...(workbenchFilterState.companyId.length > 0 && {
+          companyId: workbenchFilterState.companyId,
+        }),
+        ...(workbenchFilterState.projectId.length > 0 && {
+          projectId: workbenchFilterState.projectId,
+        }),
+        ...(workbenchFilterState.timesheetId.length > 0 && {
+          timesheetId: workbenchFilterState.timesheetId,
+        }),
+        ...(workbenchFilterState.month.length > 0 && {
+          timesheetMonth: workbenchFilterState.month,
+        }),
+      };
+      fetchWorkbenchData(options);
     } else {
-      queryString = "reconcileStatus=['Closed']";
+      fetchWorkbenchData();
     }
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/reconciliations/001/1/get-reconciliations?${queryString}`
-        );
-        console.log(response.data.data);
-        setData(response.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchData();
   }, [currentState]);
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchWorkbenchData(filters);
+      setIsWorkbenchFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -109,8 +129,8 @@ function Reconciliations() {
   };
 
   useEffect(() => {
-    if (data) {
-      const filteredData = data?.filter(
+    if (workbenchData) {
+      const filteredData = workbenchData?.filter(
         (task) =>
           task?.reconcileId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -124,7 +144,7 @@ function Reconciliations() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [data, search]);
+  }, [workbenchData, search]);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
@@ -165,6 +185,8 @@ function Reconciliations() {
           items={["All Workbench", "Open Workbench", "Close Workbench"]}
           onSelectedItem={handleSelectedHeaderItem}
           onPinChange={handlePinChange}
+          onApplyFilters={applyFiltersAndFetch}
+          appliedFilters={appliedFilters}
         />
         <TableContainer
         // sx={{
@@ -192,6 +214,7 @@ function Reconciliations() {
           minRows={20}
         />
       </Paper>
+      <Toaster />
     </>
   );
 }
