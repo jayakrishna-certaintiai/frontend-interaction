@@ -39,7 +39,6 @@ export const WorkbenchProvider = ({ children }) => {
   };
 
   const fetchWorkbenchData = async (options = {}) => {
-    console.log("options:", options);
     const userId = localStorage.getItem("userid");
     const queryParams = new URLSearchParams();
     

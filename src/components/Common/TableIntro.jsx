@@ -21,6 +21,7 @@ import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
+import { ContactContext } from "../../context/ContactContext";
 
 function TableIntro({
   heading,
@@ -71,6 +72,12 @@ function TableIntro({
     setIsWorkbenchFilterApplied,
     triggerWorkbenchClearFilters,
   } = useContext(WorkbenchContext);
+  const {
+    setContactFilterState,
+    isContactFilterApplied,
+    setIsContactFilterApplied,
+    triggerContactClearFilters,
+  } = useContext(ContactContext);
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
@@ -230,6 +237,17 @@ function TableIntro({
       onApplyFilters({});
       triggerWorkbenchClearFilters();
       setIsWorkbenchFilterApplied(false);
+    }
+    if (page === "contact") {
+      setContactFilterState({
+        companyId: [],
+        title: [],
+        company: "",
+        titleName: "",
+      });
+      onApplyFilters({});
+      triggerContactClearFilters();
+      setIsContactFilterApplied(false);
     }
   };
 
@@ -406,6 +424,26 @@ function TableIntro({
         {page === "workbench" &&
           areFiltersApplied(appliedFilters) &&
           isWorkbenchFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
+        {page === "contact" &&
+          areFiltersApplied(appliedFilters) &&
+          isContactFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span

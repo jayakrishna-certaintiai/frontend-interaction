@@ -19,6 +19,7 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import ContactFilters from "../Contacts/ContactFilters";
 import ActivityFilter from "../Activity/ActivityFilter";
+import { ContactContext } from "../../context/ContactContext";
 
 const styles = {
   drawerPaper: {
@@ -159,6 +160,12 @@ function FilterPanel({
     triggerWorkbenchClearFilters,
     setIsWorkbenchFilterApplied,
   } = useContext(WorkbenchContext);
+  const {
+    contactFilterState,
+    setContactFilterState,
+    triggerContactClearFilters,
+    setIsContactFilterApplied,
+  } = useContext(ContactContext);
 
   let documentOptions;
   useEffect(() => {
@@ -310,6 +317,23 @@ function FilterPanel({
     }
   }, [workbenchFilterState]);
 
+  let contactOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersContact =
+      contactFilterState.companyId.length > 0 ||
+      contactFilterState.titleName !== "";
+    if (shouldFetchWithFiltersContact) {
+      contactOptions = {
+        ...(contactFilterState.companyId.length > 0 && {
+          companyIds: contactFilterState.companyId,
+        }),
+        ...(contactFilterState.titleName !== "" && {
+          employeeTitles: [contactFilterState.titleName],
+        }),
+      };
+    }
+  }, [contactFilterState]);
+
   const clearFilters = () => {
     if (page === "document") {
       setDocFilterState({
@@ -387,6 +411,17 @@ function FilterPanel({
       triggerWorkbenchClearFilters();
       setIsWorkbenchFilterApplied(false);
     }
+    if (page === "contact") {
+      setContactFilterState({
+        companyId: [],
+        title: [],
+        company: "",
+        titleName: "",
+      });
+      onApplyFilters({});
+      triggerContactClearFilters();
+      setIsContactFilterApplied(false);
+    }
   };
 
   const applyFilters = () => {
@@ -407,6 +442,9 @@ function FilterPanel({
     }
     if (page === "workbench") {
       onApplyFilters(workbenchOptions);
+    }
+    if (page === "contact") {
+      onApplyFilters(contactOptions);
     }
   };
   return (
