@@ -1,5 +1,5 @@
 import { CircularProgress, Grid } from "@mui/material";
-import React, { createContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext(null);
 
@@ -11,7 +11,6 @@ const AuthProvider = ({ children }) => {
     rolesInfo: null,
   });
   const [loading, setLoading] = useState(true);
-  const [clientIds, setClientIds] = useState([]);
 
   useEffect(() => {
     const storedTokens = JSON.parse(localStorage.getItem("tokens"));
@@ -24,13 +23,6 @@ const AuthProvider = ({ children }) => {
     }
     setLoading(false);
   }, []);
-
-  useEffect(() => {
-    if (authState?.rolesInfo) {
-      const ids = authState?.rolesInfo?.map((role) => role?.companyId);
-      setClientIds(ids);
-    }
-  }, [authState?.rolesInfo]);
 
   if (loading) {
     return (
@@ -64,10 +56,11 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ authState, setAuthState, login, logout, clientIds }}>
+    <AuthContext.Provider value={{ authState, setAuthState, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 };
 
 export { AuthContext, AuthProvider };
+// export const useAuthContext = () => useContext(AuthContext);
