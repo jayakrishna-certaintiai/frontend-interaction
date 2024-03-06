@@ -18,6 +18,9 @@ import {
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 import { NotificationContext } from "../../context/NotificationContext";
+import { ContactContext } from "../../context/ContactContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import toast, { Toaster } from "react-hot-toast";
 
 const arr = ["Details", "Projects", "R&D Expense", "Salary"];
 
@@ -31,7 +34,6 @@ const fieldMapping = {
 function ContactDetails() {
   const [selectedTab, setSelectedTab] = useState("Details");
   const [data, setData] = useState(null);
-  const [contactData, setContactData] = useState(null);
   const [contactDetails, setContactDetails] = useState(null);
   const [contactProjects, setContactProjects] = useState(null);
   const [contactSalary, setContactSalary] = useState(null);
@@ -45,7 +47,12 @@ function ContactDetails() {
     useState("Just now");
   const [latestSalaryUpdateTime, setLatestSalaryUpdateTime] =
     useState("Just now");
-
+  const {
+    contactFilterState,
+    setIsContactFilterApplied,
+    fetchContactData,
+    contactData,
+  } = useContext(ContactContext);
   const [latestRnDUpdateTime, setLatestRnDUpdateTime] = useState("Just now");
 
   const handleSelectedItem = (selectedItemData) => {
@@ -59,15 +66,23 @@ function ContactDetails() {
 
   const contactId = data?.contactId;
 
+  const appliedFilters = {
+    Clients: contactFilterState.company,
+    Title: contactFilterState.titleName,
+  };
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchContactData(filters);
+      setIsContactFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/get-contacts`
-        );
-        // console.log(response.data.data);
-        setContactData(response.data.data);
-
         if (contactId) {
           const response1 = await axios.get(
             `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
@@ -191,6 +206,8 @@ function ContactDetails() {
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Contacts", "Recently Viewed"]}
+            page="contact"
+            onApplyFilters={applyFiltersAndFetch}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
@@ -275,6 +292,7 @@ function ContactDetails() {
           </Box>
         </Box>
       </Box>
+      <Toaster />
     </>
   );
 }

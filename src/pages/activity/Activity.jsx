@@ -1,15 +1,15 @@
 import { Paper, Table, TableContainer } from "@mui/material";
-import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody";
+import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
-import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
-import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
 import { pinnedString } from "../../constants/PinnedString";
-import CustomPagination from "../../components/Common/CustomPagination";
+import { ActivityContext } from "../../context/ActivityContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData1 = {
   columns: [
@@ -103,20 +103,32 @@ const tableData2 = {
 
 function Activity() {
   const pinnedObject = parsePinnedString(pinnedString);
-
+  const {
+    activityData,
+    fetchActivityData,
+    activityFilterState,
+    setIsActivityFilterApplied,
+    currentState,
+    setCurrentState,
+  } = useContext(ActivityContext);
   const [selectedTab, setSelectedTab] = useState("Interactions");
-  const [data, setData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [currentState, setCurrentState] = useState(pinnedObject?.AI);
+
   const [currentPinState, setCurrentPinState] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
-  const { authState } = useContext(AuthContext);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
-  const totalPages = Math.ceil(data?.length / itemsPerPage);
+  const totalPages = Math.ceil(activityData?.length / itemsPerPage);
+
+  const appliedFilters = {
+    ActivityType: activityFilterState.company,
+    SentTo: activityFilterState.project,
+    Date: activityFilterState.timesheet,
+    ActivityStatus: activityFilterState.monthName,
+  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -136,6 +148,42 @@ function Activity() {
     currentData?.push({}); // Push an empty object or a placeholder object
   }
 
+  useEffect(() => {
+    const shouldFetchWithFiltersActivity =
+      activityFilterState.interactionActivityType.length > 0 ||
+      activityFilterState.interactionTo.length > 0 ||
+      activityFilterState.status !== "" ||
+      activityFilterState.modifiedTime.length > 0;
+    if (shouldFetchWithFiltersActivity) {
+      let options = {
+        ...(activityFilterState.interactionActivityType.length > 0 && {
+          interactionActivityType: activityFilterState.interactionActivityType,
+        }),
+        ...(activityFilterState.interactionTo.length > 0 && {
+          interactionTo: activityFilterState.interactionTo,
+        }),
+        ...(activityFilterState.modifiedTime.length > 0 && {
+          modifiedTime: activityFilterState.modifiedTime,
+        }),
+        ...(activityFilterState.status !== "" && {
+          status: [activityFilterState.status],
+        }),
+      };
+      fetchActivityData(options);
+    } else {
+      fetchActivityData();
+    }
+  }, [currentState]);
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchActivityData(filters);
+      setIsActivityFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
+
   const handleUploadClick = () => {
     setModalOpen(true);
   };
@@ -153,33 +201,14 @@ function Activity() {
     setSelectedTab(tab);
   };
 
-  useEffect(() => {
-    const queryString = currentState === "Starred" ? "starred=1" : "";
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
-            authState?.userInfo?.companyId
-          }/get-interactions?${queryString}`
-        );
-        // console.log(response.data.data);
-        setData(response.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchData();
-  }, [currentState]);
-
   const handleSearch = (input) => {
     setSearch(input);
     // console.log(search)
   };
 
   useEffect(() => {
-    if (data) {
-      const filteredData = data?.filter(
+    if (activityData) {
+      const filteredData = activityData?.filter(
         (task) =>
           task?.interactionID?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.interactionActivityType
@@ -198,12 +227,12 @@ function Activity() {
       );
       setFilteredRows(filteredData);
     }
-  }, [data, search]);
+  }, [activityData, search]);
 
   useEffect(() => {
-    const timeDifference = getTimeDifference(data, "modifiedTime");
+    const timeDifference = getTimeDifference(activityData, "modifiedTime");
     setLatestUpdateTime(timeDifference);
-  }, [data]);
+  }, [activityData]);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
@@ -240,6 +269,8 @@ function Activity() {
           latestUpdateTime={latestUpdateTime?.difference}
           onSelectedItem={handleSelectedHeaderItem}
           onPinChange={handlePinChange}
+          onApplyFilters={applyFiltersAndFetch}
+          appliedFilters={appliedFilters}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
@@ -255,6 +286,7 @@ function Activity() {
           minRows={20}
         />
       </Paper>
+      <Toaster />
     </>
   );
 }

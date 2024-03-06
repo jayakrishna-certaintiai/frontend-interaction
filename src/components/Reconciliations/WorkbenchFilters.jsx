@@ -104,9 +104,6 @@ function WorkbenchFilters() {
     }
   }, [clearWorkbenchFilterTrigger]);
 
-  useEffect(() => {
-    console.log("filters:", workbenchFilterState);
-  }, [workbenchFilterState]);
   return (
     <Box>
       <CompanySelector

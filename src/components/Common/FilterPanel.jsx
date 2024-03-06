@@ -19,6 +19,8 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import ContactFilters from "../Contacts/ContactFilters";
 import ActivityFilter from "../Activity/ActivityFilter";
+import { ContactContext } from "../../context/ContactContext";
+import { ActivityContext } from "../../context/ActivityContext";
 
 const styles = {
   drawerPaper: {
@@ -159,6 +161,18 @@ function FilterPanel({
     triggerWorkbenchClearFilters,
     setIsWorkbenchFilterApplied,
   } = useContext(WorkbenchContext);
+  const {
+    contactFilterState,
+    setContactFilterState,
+    triggerContactClearFilters,
+    setIsContactFilterApplied,
+  } = useContext(ContactContext);
+  const {
+    activityFilterState,
+    setActivityFilterState,
+    triggerActivityClearFilters,
+    setIsActivityFilterApplied,
+  } = useContext(ActivityContext);
 
   let documentOptions;
   useEffect(() => {
@@ -310,6 +324,48 @@ function FilterPanel({
     }
   }, [workbenchFilterState]);
 
+  let contactOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersContact =
+      contactFilterState.companyId.length > 0 ||
+      contactFilterState.titleName !== "";
+    if (shouldFetchWithFiltersContact) {
+      contactOptions = {
+        ...(contactFilterState.companyId.length > 0 && {
+          companyIds: contactFilterState.companyId,
+        }),
+        ...(contactFilterState.titleName !== "" && {
+          employeeTitles: [contactFilterState.titleName],
+        }),
+      };
+    }
+  }, [contactFilterState]);
+
+  let activityOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersActivity =
+      activityFilterState.interactionActivityType.length > 0 ||
+      activityFilterState.interactionTo.length > 0 ||
+      activityFilterState.status !== "" ||
+      activityFilterState.modifiedTime.length > 0;
+    if (shouldFetchWithFiltersActivity) {
+      activityOptions = {
+        ...(activityFilterState.interactionActivityType.length > 0 && {
+          interactionActivityType: activityFilterState.interactionActivityType,
+        }),
+        ...(activityFilterState.interactionTo.length > 0 && {
+          interactionTo: activityFilterState.interactionTo,
+        }),
+        ...(activityFilterState.modifiedTime.length > 0 && {
+          modifiedTime: activityFilterState.modifiedTime,
+        }),
+        ...(activityFilterState.status !== "" && {
+          status: [activityFilterState.status],
+        }),
+      };
+    }
+  }, [activityFilterState]);
+
   const clearFilters = () => {
     if (page === "document") {
       setDocFilterState({
@@ -387,6 +443,32 @@ function FilterPanel({
       triggerWorkbenchClearFilters();
       setIsWorkbenchFilterApplied(false);
     }
+    if (page === "contact") {
+      setContactFilterState({
+        companyId: [],
+        title: [],
+        company: "",
+        titleName: "",
+      });
+      onApplyFilters({});
+      triggerContactClearFilters();
+      setIsContactFilterApplied(false);
+    }
+    if (page === "activity") {
+      setActivityFilterState({
+        interactionActivityType: [],
+        interactionTo: [],
+        modifiedTime: [],
+        activityStatus: [],
+        activityType: "",
+        sentTo: "",
+        date: "",
+        status: "",
+      });
+      onApplyFilters({});
+      triggerActivityClearFilters();
+      setIsActivityFilterApplied(false);
+    }
   };
 
   const applyFilters = () => {
@@ -407,6 +489,13 @@ function FilterPanel({
     }
     if (page === "workbench") {
       onApplyFilters(workbenchOptions);
+    }
+    if (page === "contact") {
+      onApplyFilters(contactOptions);
+    }
+    if (page === "activity") {
+      // onApplyFilters(activityOptions);
+      console.log("options:", activityOptions);
     }
   };
   return (

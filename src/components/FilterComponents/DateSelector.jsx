@@ -26,7 +26,7 @@ function DateSelector({ name, value, onChange }) {
       <InputBase
         sx={styles.inputBase}
         name={name}
-        type="date"
+        type="datetime-local"
         value={value}
         onChange={onChange}
       />
