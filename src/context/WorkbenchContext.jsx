@@ -25,6 +25,8 @@ export const WorkbenchProvider = ({ children }) => {
     month: [],
     company: "",
     project: "",
+    timesheet:"",
+    monthName:""
   });
 
   const [clearWorkbenchFilterTrigger, setClearWorkbenchFilterTrigger] =
@@ -37,38 +39,35 @@ export const WorkbenchProvider = ({ children }) => {
   };
 
   const fetchWorkbenchData = async (options = {}) => {
-    console.log("options:", options);
     const userId = localStorage.getItem("userid");
     const queryParams = new URLSearchParams();
-    let queryStr;
-    if (currentState === "All Workbench") {
-      queryStr = "";
-    } else if (currentState === "Open Workbench") {
-      queryStr = "reconcileStatus=['Open']";
-    } else {
-      queryStr = "reconcileStatus=['Closed']";
-    }
-    const isValidValue = (value) =>
-      value !== null &&
-      value !== undefined &&
-      !(Array.isArray(value) && value.length === 0);
+    
 
-    if (isValidValue(options.companyId))
+    if (options.companyId)
       queryParams.append("companyId", JSON.stringify(options.companyId));
-    if (isValidValue(options.timesheetId))
+    if (options.timesheetId)
       queryParams.append("timesheetId", JSON.stringify(options.timesheetId));
-    if (isValidValue(options.projectId))
+    if (options.projectId)
       queryParams.append("projectId", JSON.stringify(options.projectId));
-    if (isValidValue(options.timesheetMonth))
+    if (options.timesheetMonth)
       queryParams.append(
         "timesheetMonth",
         JSON.stringify(options.timesheetMonth)
       );
 
+    let queryStr = "";
+    if (currentState === "Open Workbench") {
+      queryStr = "reconcileStatus=['Open']";
+    } else if (currentState === "Closed Workbench") {
+      queryStr = "reconcileStatus=['Closed']";
+    }
+
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/reconciliations/${userId}/1/get-reconciliations${
-      queryString ? `?${queryString}` : `?${queryStr}`
-    }`;
+    const finalQueryString = queryString
+      ? `${queryString}&${queryStr}`
+      : queryStr;
+
+    const url = `${BaseURL}/api/v1/reconciliations/${userId}/1/get-reconciliations?${finalQueryString}`;
 
     try {
       const response = await axios.get(url);

@@ -5,7 +5,7 @@ const StatusSelector = ({ statuses, status, setStatus }) => (
   <>
     <FilterCustomAutocomplete
       label=""
-      placeholder="Select Status"
+      placeholder="Select Activity Status"
       options={statuses?.map((status) => status) ?? []}
       value={status}
       onChange={(event, newValue) => {
@@ -15,7 +15,7 @@ const StatusSelector = ({ statuses, status, setStatus }) => (
       onInputChange={(event, newInputValue) => {
         setStatus(newInputValue ?? "");
       }}
-      heading={"Status"}
+      heading={"Activity Status"}
     />
   </>
 );

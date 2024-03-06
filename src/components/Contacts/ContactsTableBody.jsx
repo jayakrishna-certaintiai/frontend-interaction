@@ -71,7 +71,9 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
                   : ""}
               </span>
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {row?.employeeTitle || ""}
+            </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>

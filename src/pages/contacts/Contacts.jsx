@@ -1,6 +1,6 @@
 import { Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader from "../../components/Common/TableHeader";
@@ -9,6 +9,8 @@ import ContactModal from "../../components/Contacts/ContactModal";
 import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { ContactContext } from "../../context/ContactContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const tableData = {
   columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
@@ -29,7 +31,6 @@ const tableData = {
 
 function Contacts() {
   const [clientsData, setClientsData] = useState(null);
-  const [data, setData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
@@ -37,8 +38,47 @@ function Contacts() {
   const [filteredRows, setFilteredRows] = useState([]);
   // const [dummy, setDummy] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const {
+    contactData,
+    fetchContactData,
+    contactFilterState,
+    setIsContactFilterApplied,
+  } = useContext(ContactContext);
 
-  const totalPages = Math.ceil(data?.length / itemsPerPage);
+  const totalPages = Math.ceil(contactData?.length / itemsPerPage);
+
+  const appliedFilters = {
+    Clients: contactFilterState.company,
+    Title: contactFilterState.titleName,
+  };
+
+  useEffect(() => {
+    const shouldFetchWithFiltersContact =
+      contactFilterState.companyId.length > 0 ||
+      contactFilterState.titleName !== "";
+    if (shouldFetchWithFiltersContact) {
+      let contactOptions = {
+        ...(contactFilterState.companyId.length > 0 && {
+          companyIds: contactFilterState.companyId,
+        }),
+        ...(contactFilterState.titleName !== "" && {
+          employeeTitles: [contactFilterState.titleName],
+        }),
+      };
+      fetchContactData(contactOptions);
+    } else {
+      fetchContactData();
+    }
+  }, []);
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchContactData(filters);
+      setIsContactFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -60,20 +100,6 @@ function Contacts() {
     currentData.push(placeholderRow);
   }
 
-  const fetchData = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-          "userid"
-        )}/1/get-contacts`
-      );
-      // console.log(response.data.data);
-      setData(response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   const fetchCompanyData = async () => {
     try {
       const response1 = await axios.get(
@@ -88,7 +114,6 @@ function Contacts() {
   };
 
   useEffect(() => {
-    fetchData();
     fetchCompanyData();
   }, []);
 
@@ -122,7 +147,7 @@ function Contacts() {
           error.response?.data?.error?.message || "Failed to add contact.",
       })
       .then(() => {
-        fetchData();
+        fetchContactData();
       })
       .catch((error) => {
         console.error("Contact addition failed:", error);
@@ -135,8 +160,8 @@ function Contacts() {
   };
 
   useEffect(() => {
-    if (data) {
-      const filteredData = data?.filter(
+    if (contactData) {
+      const filteredData = contactData?.filter(
         (task) =>
           task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -147,12 +172,12 @@ function Contacts() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [data, search]);
+  }, [contactData, search]);
 
   useEffect(() => {
-    const timeDifference = updateTimeDifference(data, "modifiedTime");
+    const timeDifference = updateTimeDifference(contactData, "modifiedTime");
     setLatestUpdateTime(timeDifference);
-  }, [data]);
+  }, [contactData]);
 
   return (
     <>
@@ -172,7 +197,7 @@ function Contacts() {
           heading={"All Contacts"}
           btnName={"New Contact"}
           page={"contact"}
-          data={data}
+          data={contactData}
           totalItems={filteredRows?.length || 0}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
@@ -180,6 +205,8 @@ function Contacts() {
           onSearch={handleSearch}
           latestUpdateTime={latestUpdateTime}
           items={["All Contacts", "Recently Viewed"]}
+          onApplyFilters={applyFiltersAndFetch}
+          appliedFilters={appliedFilters}
         />
         <ContactModal
           open={modalOpen}

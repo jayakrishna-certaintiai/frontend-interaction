@@ -1,15 +1,52 @@
 import { Box } from "@mui/material";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { ContactContext } from "../../context/ContactContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import TitleSelector from "../FilterComponents/TitleSelector";
 
-const titles = ["Title1", "Title2", "Title3"];
+const titles = [
+  "CTO",
+  "President",
+  "VP",
+  "Director",
+  "Manager",
+  "Team Lead",
+  "Senior Engineer",
+  "Engineer",
+  "Consultant",
+  "Intern",
+];
 
 function ContactFilters() {
+  const {
+    contactFilterState,
+    setContactFilterState,
+    triggerContactClearFilters,
+  } = useContext(ContactContext);
   const { clientList } = useContext(FilterListContext);
-  const [company, setCompany] = useState("");
-  const [title, setTitle] = useState("");
+  const [company, setCompany] = useState(contactFilterState.company);
+  const [title, setTitle] = useState(contactFilterState.titleName);
+
+  useEffect(() => {
+    setContactFilterState({
+      ...contactFilterState,
+      companyId: [
+        clientList?.find((client) => client?.companyName === company)
+          ?.companyId,
+      ],
+      company: company,
+    });
+  }, [company]);
+
+  useEffect(() => {
+    setContactFilterState({
+      ...contactFilterState,
+      title: [title],
+      titleName: title,
+    });
+  }, [title]);
+
 
   return (
     <Box>
