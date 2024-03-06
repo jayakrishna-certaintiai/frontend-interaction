@@ -1,5 +1,3 @@
-import React, { useContext, useState } from "react";
-import { Paper, InputBase, InputAdornment, Box, Link } from "@mui/material";
 import {
   AccountCircle as AccountCircleIcon,
   Help as HelpIcon,
@@ -10,10 +8,12 @@ import {
   Search as SearchIcon,
   Settings as SettingsIcon,
 } from "@mui/icons-material";
+import { Box, InputAdornment, InputBase, Link, Paper } from "@mui/material";
+import React, { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import CertaintiLogo from "../../assets/Certainti.png";
 import CertaintiIcon from "../../assets/login-certainti.png";
-import { AuthContext } from "../../context/AuthProvider";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useAuthContext } from "../../context/AuthProvider";
 
 const containerStyle = {
   display: "flex",
@@ -78,7 +78,7 @@ const iconStyle2 = {
 
 function Header() {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
-  const { logout } = useContext(AuthContext);
+  const { logout } = useAuthContext();
   const navigate = useNavigate();
   const location = useLocation();
 

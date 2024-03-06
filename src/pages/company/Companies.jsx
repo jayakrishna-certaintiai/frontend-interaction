@@ -4,13 +4,12 @@ import React, { useContext, useEffect, useState } from "react";
 import BarChart from "../../components/Common/BarChart";
 import CompanyTableStack from "../../components/Companies/CompanyTableStack";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
+import { AuthContext, useAuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import {
-  updateTimeDifference
-} from "../../utils/helper/UpdateTimeDifference";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import toast, { Toaster } from "react-hot-toast";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const chartPaperStyle = {
   p: 1,
@@ -32,7 +31,7 @@ function Companies() {
   const [data, setData] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { authState } = useContext(AuthContext);
+  const { authState } = useAuthContext();
   const [companyData1, setCompanyData1] = useState(null);
   const [percentageRnd, setPercentageRnd] = useState(null);
   const [timesheets, setTimesheets] = useState(null);
@@ -103,7 +102,7 @@ function Companies() {
     Type: clientFilters.type,
     MinimumProjects: clientFilters.NoOfProjects[0],
     MaximumProjects: clientFilters.NoOfProjects[1],
-    BillingAddress: clientFilters.location
+    BillingAddress: clientFilters.location,
   };
 
   const applyFiltersAndFetch = (filters) => {
@@ -155,18 +154,20 @@ function Companies() {
           />
         </Paper>
       </Box>
-      <Paper
-        sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
-      >
-        <CompanyTableStack
-          data={clientData}
-          getData={fetchClientData}
-          latestUpdateTime={latestUpdateTime}
-          onApplyFilters={applyFiltersAndFetch}
-          appliedFilters={appliedFilters}
-        />
-      </Paper>
-      <Toaster/>
+      {useHasAccessToFeature("F005", "P000000008") && (
+        <Paper
+          sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
+        >
+          <CompanyTableStack
+            data={clientData}
+            getData={fetchClientData}
+            latestUpdateTime={latestUpdateTime}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
+          />
+        </Paper>
+      )}
+      <Toaster />
     </div>
   );
 }

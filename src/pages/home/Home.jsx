@@ -8,8 +8,9 @@ import axios from "axios";
 import Notification from "../../components/Homepage/Notification";
 import ResetPasswordModal from "../../components/Homepage/ResetPasswordModal";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext } from "../../context/AuthProvider";
+import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const paperContainerStyle = {
   width: "98%",
@@ -66,7 +67,7 @@ const subTextStyle = {
 
 function Home() {
   const { notifData, alerts } = useContext(NotificationContext);
-  const { authState } = useContext(AuthContext);
+  const { authState } = useAuthContext();
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
   const [rndExpenses, setRndExpenses] = useState(null);
@@ -77,43 +78,6 @@ function Home() {
   const [noteModal, setNoteModal] = useState(
     authState?.userInfo?.isPassResetRequired
   );
-
-  const accessInfo = [
-    {
-      roleFeaturesId: "RF004",
-      roleId: "9cb44d8b87134c838c865b7ead5c94ac",
-      featureId: "F002",
-      permissionId: "P002",
-      status: 0,
-      statusDate: "2024-03-03T00:00:00.000Z",
-      createdBy: "Raunak",
-      createdTime: "2024-03-03T00:00:00.000Z",
-      modifiedBy: "Raunak",
-      modifiedTime: "2024-03-03T00:00:00.000Z",
-      sysModTime: "2024-03-03T00:00:00.000Z",
-      featureName: "platformusersprovidingaccess",
-      description: "desc",
-      permissionName: "List view",
-      role: "Consultant Admin",
-    },
-    {
-      roleFeaturesId: "RF005",
-      roleId: "9cb44d8b87134c838c865b7ead5c94ac",
-      featureId: "F003",
-      permissionId: "P001",
-      status: 1,
-      statusDate: "2024-03-03T00:00:00.000Z",
-      createdBy: "Raunak",
-      createdTime: "2024-03-03T00:00:00.000Z",
-      modifiedBy: "Raunak",
-      modifiedTime: "2024-03-03T00:00:00.000Z",
-      sysModTime: "2024-03-03T00:00:00.000Z",
-      featureName: "standarddasboard",
-      description: "homepage",
-      permissionName: "Search",
-      role: "Consultant Admin",
-    },
-  ];
 
   useEffect(() => {
     console.log(authState);
@@ -190,43 +154,49 @@ function Home() {
         </Box>
         <Notification tasks={alerts} />
       </Paper>
-      <Box sx={layoutBoxStyle}>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"R&D Expense By Company (% of Total Expense)"}
-            data={rndExpenses}
-            categories={companies}
-            redirect={false}
-            customLabel={customLabel1}
-            dataType={"percentage"}
-          />
-        </Paper>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"Total Uncertain Hours By Project"}
-            data={uncertainHrs}
-            categories={projects}
-            redirect={false}
-            customLabel={customLabel}
-          />
-        </Paper>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"Total Uncertain Hours By Timesheet (in hrs)"}
-            data={totalUncertainHrs}
-            categories={timesheets}
-            redirect={false}
-            customLabel={customLabel3}
-          />
-        </Paper>
-      </Box>
+      {useHasAccessToFeature("F039", "P000000008") && (
+        <Box sx={layoutBoxStyle}>
+          <Paper sx={chartPaperStyle}>
+            <BarChart
+              title={"R&D Expense By Company (% of Total Expense)"}
+              data={rndExpenses}
+              categories={companies}
+              redirect={false}
+              customLabel={customLabel1}
+              dataType={"percentage"}
+            />
+          </Paper>
+          <Paper sx={chartPaperStyle}>
+            <BarChart
+              title={"Total Uncertain Hours By Project"}
+              data={uncertainHrs}
+              categories={projects}
+              redirect={false}
+              customLabel={customLabel}
+            />
+          </Paper>
+          <Paper sx={chartPaperStyle}>
+            <BarChart
+              title={"Total Uncertain Hours By Timesheet (in hrs)"}
+              data={totalUncertainHrs}
+              categories={timesheets}
+              redirect={false}
+              customLabel={customLabel3}
+            />
+          </Paper>
+        </Box>
+      )}
       <Box sx={{ ...layoutBoxStyle, mb: 2 }}>
-        <Paper sx={newsPaperStyle}>
-          <ActivitySection data={data} />
-        </Paper>
-        <Paper sx={newsPaperStyle}>
-          <Alerts data={alerts} />
-        </Paper>
+        {useHasAccessToFeature("F040", "P000000008") && (
+          <Paper sx={newsPaperStyle}>
+            <ActivitySection data={data} />
+          </Paper>
+        )}
+        {useHasAccessToFeature("F041", "P000000008") && (
+          <Paper sx={newsPaperStyle}>
+            <Alerts data={alerts} />
+          </Paper>
+        )}
       </Box>
       {/* <Box sx={{ ...layoutBoxStyle, mb: 5 }}>
         <Paper sx={newsPaperStyle}>

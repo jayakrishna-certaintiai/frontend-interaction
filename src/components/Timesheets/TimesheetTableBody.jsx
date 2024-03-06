@@ -2,6 +2,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -27,10 +28,6 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
     );
   };
 
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
-  };
-
   return (
     <>
       <TableBody>
@@ -47,12 +44,7 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>
               {row?.month && row?.year ? row?.month + " " + row?.year : ""}
             </TableCell>
-            {/* <TableCell sx={cellLinkStyle}>{row?.userId || ""}</TableCell> */}
-            <TableCell sx={cellLinkStyle}>
-              <span onClick={() => handleCompanyClick(row?.companyId)}>
-                {row?.companyName || ""}
-              </span>
-            </TableCell>
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>

@@ -1,18 +1,15 @@
-import React, { useState, useContext, useEffect } from "react";
-import { Toolbar, Button } from "@mui/material";
-import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
-import { AuthContext } from "../../context/AuthProvider";
-import moment from "moment";
-import { Link } from "react-router-dom";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import MailIcon from "@mui/icons-material/Mail";
-import { Typography } from "@mui/material";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { Button, Toolbar, Typography } from "@mui/material";
+import moment from "moment";
+import React, { useContext, useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
 
 const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
 function SidePanelHeader({ type, id }) {
-  const { authState } = useContext(AuthContext);
+  const { authState } = useAuthContext();
   const { alerts } = useContext(NotificationContext);
   let rolesInfo =
     Array.isArray(authState?.rolesInfo) && (authState?.rolesInfo).length > 0

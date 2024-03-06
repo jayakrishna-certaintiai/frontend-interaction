@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -35,9 +36,6 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
   const handleProjectClick = (projectId) => {
     navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
   };
-  const handleCompanyClick = (clientId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(clientId)}`);
-  };
   return (
     <>
       <TableBody>
@@ -62,25 +60,17 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
                 ? row?.timesheetMonth + "/" + row?.timesheetYear
                 : ""}
             </TableCell>
-            <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               <span onClick={() => handleProjectClick(row?.projectId)}>
                 {row?.projectName}
               </span>
             </TableCell>
-            <TableCell sx={{...cellLinkStyle, textAlign:"left"}}>
-              <span onClick={() => handleCompanyClick(row?.companyId)}>
-                {row?.companyName}
-              </span>
-            </TableCell>
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             {/* <TableCell sx={cellLinkStyle}>
               <Link to="contacts/info">{row?.projectManager || ""}</Link>
             </TableCell> */}
-            <TableCell sx={cellStyle}>
-              {row?.routineHours || ""}
-            </TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.rndHours || ""}
-            </TableCell>
+            <TableCell sx={cellStyle}>{row?.routineHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.uncertainHours || ""}
             </TableCell>
