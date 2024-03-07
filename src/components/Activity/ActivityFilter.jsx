@@ -13,7 +13,7 @@ function ActivityFilter() {
   const {
     activityFilterState,
     setActivityFilterState,
-    triggerActivityClearFilters,
+    clearActivityFilterCounter
   } = useContext(ActivityContext);
   const [activity, setActivity] = useState("");
   const [status, setStatus] = useState("");
@@ -53,14 +53,12 @@ function ActivityFilter() {
     });
   }, [status]);
 
-  // useEffect(() => {
-  //   if (triggerActivityClearFilters) {
-  //     setActivity("");
-  //     setStatus("");
-  //     setSentTo("");
-  //     setSelectedDate("");
-  //   }
-  // }, [triggerActivityClearFilters]);
+  useEffect(() => {
+    setActivity("");
+    setStatus("");
+    setSentTo("");
+    setSelectedDate("");
+  }, [clearActivityFilterCounter]);
 
   return (
     <Box>
