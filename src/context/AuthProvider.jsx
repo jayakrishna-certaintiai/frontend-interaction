@@ -3,7 +3,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext(null);
 
-const AuthProvider = ({ children }) => {
+export const AuthProvider = ({ children }) => {
   const [authState, setAuthState] = useState({
     isLoggedIn: false,
     userInfo: null,
@@ -62,5 +62,5 @@ const AuthProvider = ({ children }) => {
   );
 };
 
-export { AuthContext, AuthProvider };
-// export const useAuthContext = () => useContext(AuthContext);
+// export { AuthContext, AuthProvider };
+export const useAuthContext = () => useContext(AuthContext);

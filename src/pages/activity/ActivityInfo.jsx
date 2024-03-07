@@ -1,32 +1,28 @@
 import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import { MdOutlineReply } from "react-icons/md";
+import { TiArrowForward } from "react-icons/ti";
 import ActivityInfoboxTable from "../../components/Activity/ActivityInfoBoxTable";
 import ActivityInfoHeader from "../../components/Activity/ActivityInfoHeader";
+import ReplyModal from "../../components/Activity/ReplyModal";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import RichTextEditor from "../../components/Common/RichTextEditor";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import FilledButton from "../../components/button/FilledButton";
 import { BaseURL } from "../../constants/Baseurl";
+import { useAuthContext } from "../../context/AuthProvider";
+import { NotificationContext } from "../../context/NotificationContext";
 import {
   getDateWithTime,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import FilledButton from "../../components/button/FilledButton";
-import { TiArrowForward } from "react-icons/ti";
-import { MdOutlineReply } from "react-icons/md";
-import AddNoteModal from "../../components/Projects/AddNoteModal";
-import ReplyModal from "../../components/Activity/ReplyModal";
-import { AuthContext } from "../../context/AuthProvider";
-import { NotificationContext } from "../../context/NotificationContext";
-import RichTextEditor from "../../components/Common/RichTextEditor";
 import { ActivityContext } from "../../context/ActivityContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import toast, { Toaster } from "react-hot-toast";
 
-const arr = [
-  "Interaction",
-  // "Event", "Task"
-];
+const arr = [{ name: "Interactions", isAuth: true }];
 
 const fieldMapping = {
   Field0: "interactionCategory",
@@ -44,7 +40,7 @@ function ActivityInfo() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { authState } = useContext(AuthContext);
+  const { authState } = useAuthContext();
   const {
     activityFilterState,
     setIsActivityFilterApplied,
@@ -225,7 +221,7 @@ function ActivityInfo() {
             >
               <MainPanelHeader
                 arr={arr}
-                first={arr[0]}
+                first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
                 page={"contact-details"}
               />
@@ -270,10 +266,11 @@ function ActivityInfo() {
                               }}
                             >
                               <div className="body-text">
-                                To : {}
-                                {JSON.parse(
-                                  item?.interactionTo?.replace(/'/g, '"')
-                                )?.join(" ")}
+                                To :
+                                {item?.interactionTo &&
+                                  JSON.parse(
+                                    item?.interactionTo?.replace(/'/g, '"')
+                                  )?.join(" ")}
                               </div>
                               <div className="body-text">
                                 {getDateWithTime(item?.interactionTime)}
@@ -281,9 +278,10 @@ function ActivityInfo() {
                             </div>
                             <div className="body-text">
                               CC:{" "}
-                              {JSON.parse(
-                                item?.ccRecipients?.replace(/'/g, '"')
-                              )?.join(" ")}
+                              {item?.ccRecipients &&
+                                JSON.parse(
+                                  item?.ccRecipients?.replace(/'/g, '"')
+                                )?.join(" ")}
                             </div>
                             <div
                               className="body-text"

@@ -5,6 +5,7 @@ import TableHeader from "../Common/TableHeader";
 import CompanyTableBody from "./CompanyTableBody";
 import CustomPagination from "../Common/CustomPagination";
 import CompanyModal from "./CompanyModal";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
@@ -126,6 +127,8 @@ function CompanyTableStack({
         items={["All Clients", "Recently Viewed"]}
         onApplyFilters={onApplyFilters}
         appliedFilters={appliedFilters}
+        createPermission={useHasAccessToFeature("F005", "P000000007")}
+        searchPermission={useHasAccessToFeature("F005", "P000000009")}
       />
       <CompanyModal
         open={modalOpen}

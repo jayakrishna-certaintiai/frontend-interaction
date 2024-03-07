@@ -55,7 +55,11 @@ const tableData2 = [
   },
 ];
 
-const arr = ["Reconcile", "Past Revisions", "Interactions"];
+const arr = [
+  { name: "Reconcile", isAuth: true },
+  { name: "Past Revisions", isAuth: true },
+  { name: "Interactions", isAuth: true },
+];
 
 function ReconciliationDetails() {
   const [selectedTab, setSelectedTab] = useState("Reconcile");
@@ -338,7 +342,7 @@ function ReconciliationDetails() {
             >
               <MainPanelHeader
                 arr={arr}
-                first={arr[0]}
+                first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
                 page={"reconciliation"}
               />

@@ -1,9 +1,10 @@
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { IconButton, TableBody, TableCell, TableRow } from "@mui/material";
 import React, { useContext } from "react";
-import { formattedDate } from "../../utils/helper/FormatDatetime";
-import { ProjectContext } from "../../context/ProjectContext";
 import { useNavigate } from "react-router-dom";
+import { ProjectContext } from "../../context/ProjectContext";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -33,10 +34,6 @@ function PortfoliosTableBody({ data }) {
     });
     navigate(`/projects`);
   };
-
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
-  };
   return (
     <>
       <TableBody>
@@ -49,11 +46,7 @@ function PortfoliosTableBody({ data }) {
               <span>{row?.name || ""}</span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.projects || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>
-              <span onClick={() => handleCompanyClick(row?.clientId)}>
-                {row?.client || ""}
-              </span>
-            </TableCell>
+            <CompanyTableCell id={row?.clientId} name={row?.client} />
             <TableCell sx={cellStyle}>
               {row?.createdOn ? formattedDate(row?.createdOn) : ""}
             </TableCell>

@@ -7,7 +7,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { GoDownload } from "react-icons/go";
 
 // const arr = ["System Activity", "Interactions", "Tasks"];
-const arr = ["Interactions"];
+const arr = [{ name: "Interactions", isAuth: true }];
 
 const styleConstants = {
   pinStyle: {
@@ -89,7 +89,7 @@ function ActivityTableIntro({ onSelectedTab, tab, onSearch }) {
       >
         <MainPanelHeader
           arr={arr}
-          first={arr[0]}
+          first={arr[0]?.name}
           onSelectedChange={handleSelectedTab}
           page={"activity"}
         />

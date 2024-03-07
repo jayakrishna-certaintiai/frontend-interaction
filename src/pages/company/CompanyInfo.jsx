@@ -23,17 +23,7 @@ import Documents from "../../components/Projects/Documents";
 import { DocumentContext } from "../../context/DocumentContext";
 import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-
-const arr = [
-  "Highlights",
-  "Details",
-  "Contacts",
-  "Projects",
-  "Documents",
-  "Workflows",
-  "Users",
-  "Configuration",
-];
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -42,9 +32,19 @@ const fieldMapping = {
 };
 
 function CompanyInfo() {
+  const arr = [
+    { name: "Highlights", isAuth: useHasAccessToFeature("F006", "P000000003") },
+    { name: "Details", isAuth: useHasAccessToFeature("F007", "P000000003") },
+    { name: "Contacts", isAuth: useHasAccessToFeature("F011", "P000000003") },
+    { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
+    { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
+    { name: "Workflows", isAuth: useHasAccessToFeature("F009", "P000000003") },
+    { name: "Users", isAuth: true },
+    { name: "Configuration", isAuth: true },
+  ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
-  
+
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -103,7 +103,6 @@ function CompanyInfo() {
     }
   };
 
-  
   const fetchCompanyDetails = async () => {
     try {
       const response1 = await axios.get(
@@ -339,58 +338,64 @@ function CompanyInfo() {
             >
               <MainPanelHeader
                 arr={arr}
-                first={arr[0]}
+                first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
               />
-              {selectedTab === "Highlights" && (
-                <Highlights
-                  data={companyHighlights}
-                  totalBudget={sortedData?.sortedTotalBudgets}
-                  totalExpense={sortedData?.sortedTotalExpenses}
-                  rndExpense={sortedData?.sortedRndExpenses}
-                  date={sortedData?.sortedDates}
-                />
-              )}
-              {selectedTab === "Details" && (
-                <CompanyDetails
-                  data={companyDetails}
-                  latestUpdateTime={latestDetailUpdateTime}
-                  modifiedBy={companyDetails?.modifiedBy}
-                />
-              )}
-              {selectedTab === "Contacts" && (
-                <CompanyContacts
-                  data={companyContacts}
-                  latestUpdateTime={latestContactUpdateTime?.difference}
-                  modifiedBy={latestContactUpdateTime?.modifiedBy}
-                  comId={companyId}
-                  fetchCompanyContacts={fetchCompanyContacts}
-                />
-              )}
-              {selectedTab === "Projects" && (
-                <CompanyProjects
-                  data={companyProjects}
-                  latestUpdateTime={latestProjectUpdateTime?.difference}
-                  modifiedBy={latestContactUpdateTime?.modifiedBy}
-                  comId={companyId}
-                  fetchCompanyProjects={fetchCompanyProjects}
-                />
-              )}
-              {selectedTab === "Workflows" && <ComingSoonTab />}
+              {useHasAccessToFeature("F006", "P000000003") &&
+                selectedTab === "Highlights" && (
+                  <Highlights
+                    data={companyHighlights}
+                    totalBudget={sortedData?.sortedTotalBudgets}
+                    totalExpense={sortedData?.sortedTotalExpenses}
+                    rndExpense={sortedData?.sortedRndExpenses}
+                    date={sortedData?.sortedDates}
+                  />
+                )}
+              {useHasAccessToFeature("F007", "P000000003") &&
+                selectedTab === "Details" && (
+                  <CompanyDetails
+                    data={companyDetails}
+                    latestUpdateTime={latestDetailUpdateTime}
+                    modifiedBy={companyDetails?.modifiedBy}
+                  />
+                )}
+              {useHasAccessToFeature("F011", "P000000003") &&
+                selectedTab === "Contacts" && (
+                  <CompanyContacts
+                    data={companyContacts}
+                    latestUpdateTime={latestContactUpdateTime?.difference}
+                    modifiedBy={latestContactUpdateTime?.modifiedBy}
+                    comId={companyId}
+                    fetchCompanyContacts={fetchCompanyContacts}
+                  />
+                )}
+              {useHasAccessToFeature("F008", "P000000003") &&
+                selectedTab === "Projects" && (
+                  <CompanyProjects
+                    data={companyProjects}
+                    latestUpdateTime={latestProjectUpdateTime?.difference}
+                    modifiedBy={latestContactUpdateTime?.modifiedBy}
+                    comId={companyId}
+                    fetchCompanyProjects={fetchCompanyProjects}
+                  />
+                )}
+              {useHasAccessToFeature("F009", "P000000003") &&
+                selectedTab === "Workflows" && <ComingSoonTab />}
               {selectedTab === "Users" && <ComingSoonTab />}
               {selectedTab === "Configuration" && <ComingSoonTab />}
-              {/* {selectedTab === "Workflows" && <CompanyWorkflows />} */}
-              {selectedTab === "Documents" && (
-                <Documents
-                  data={documents}
-                  onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
-                  page="company"
-                  comId={companyId}
-                  comName={data?.companyName}
-                  latestUpdateTime={latestDocumentUpdateTime?.difference}
-                  modifiedBy={latestDocumentUpdateTime?.modifiedBy}
-                />
-              )}
+              {/* {useHasAccessToFeature("F006", "P000000003") && selectedTab === "Workflows" && <CompanyWorkflows />} */}
+              {useHasAccessToFeature("F010", "P000000003") &&
+                selectedTab === "Documents" && (
+                  <Documents
+                    data={documents}
+                    onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
+                    page="company"
+                    comId={companyId}
+                    comName={data?.companyName}
+                    latestUpdateTime={latestDocumentUpdateTime?.difference}
+                    modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                  />
+                )}
               {/* {selectedTab === "Users" && <CompanyUsers />}
               {selectedTab === "Configuration" && <Configuration />} */}
             </Paper>

@@ -8,10 +8,9 @@ import {
   TableRow,
 } from "@mui/material";
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
-import {
-  formattedDate
-} from "../../utils/helper/FormatDatetime";
+import { Link } from "react-router-dom";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const styles = {
   boxStyle: {
@@ -37,12 +36,6 @@ const styles = {
 };
 
 function TimesheetInfoboxTable({ info }) {
-  const navigate = useNavigate();
-
-  const handleCompanyClick = (companyId) => {
-    navigate(`/clients/info?clientId=${encodeURIComponent(companyId)}`);
-  };
-
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -61,18 +54,10 @@ function TimesheetInfoboxTable({ info }) {
                 <TableCell sx={styles.tableCell}>
                   {info?.month?.substring(0, 3) + " " + info?.year}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span onClick={() => handleCompanyClick(info?.companyId)}>
-                    {info?.companyName || ""}
-                  </span>
-                </TableCell>
+                <CompanyTableCell
+                  id={info?.companyId}
+                  name={info?.companyName}
+                />
                 <TableCell sx={styles.tableCell}>
                   {formattedDate(info?.uploadedOn)}
                 </TableCell>

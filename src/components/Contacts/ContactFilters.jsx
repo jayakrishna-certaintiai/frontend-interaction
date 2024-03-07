@@ -47,10 +47,10 @@ function ContactFilters() {
     });
   }, [title]);
 
-  useEffect(() => {
-    setCompany("");
-    setTitle("");
-  }, [clearContactFilterCounter]);
+  // useEffect(() => {
+  //   setCompany("");
+  //   setTitle("");
+  // }, [clearContactFilterCounter]);
 
   return (
     <Box>
