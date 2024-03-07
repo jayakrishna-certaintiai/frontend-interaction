@@ -31,15 +31,14 @@ const fieldMapping = {
   Field2: "projectManager",
   Field3: "projectName",
 };
-
 const arr = [
-  "Financial",
-  "Details",
-  "Team",
-  "Timesheets",
-  "Documents",
-  "R&D History",
-  "R&D Override",
+  { name: "Financial", isAuth: true },
+  { name: "Details", isAuth: true },
+  { name: "Team", isAuth: true },
+  { name: "Timesheets", isAuth: true },
+  { name: "Documents", isAuth: true },
+  { name: "R&D History", isAuth: true },
+  { name: "R&D Override", isAuth: true },
 ];
 function ProjectsInfo() {
   const { projects, fetchProjects, projectFilterState } =
@@ -262,7 +261,7 @@ function ProjectsInfo() {
             >
               <MainPanelHeader
                 arr={arr}
-                first={arr[0]}
+                first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />

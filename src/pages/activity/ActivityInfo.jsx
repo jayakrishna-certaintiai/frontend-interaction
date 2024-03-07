@@ -19,10 +19,7 @@ import {
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 
-const arr = [
-  "Interaction",
-  // "Event", "Task"
-];
+const arr = [{ name: "Interactions", isAuth: true }];
 
 const fieldMapping = {
   Field0: "interactionCategory",
@@ -197,7 +194,7 @@ function ActivityInfo() {
             >
               <MainPanelHeader
                 arr={arr}
-                first={arr[0]}
+                first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
                 page={"contact-details"}
               />
@@ -242,10 +239,11 @@ function ActivityInfo() {
                               }}
                             >
                               <div className="body-text">
-                                To : {}
-                                {JSON.parse(
-                                  item?.interactionTo?.replace(/'/g, '"')
-                                )?.join(" ")}
+                                To :
+                                {item?.interactionTo &&
+                                  JSON.parse(
+                                    item?.interactionTo?.replace(/'/g, '"')
+                                  )?.join(" ")}
                               </div>
                               <div className="body-text">
                                 {getDateWithTime(item?.interactionTime)}
@@ -253,9 +251,10 @@ function ActivityInfo() {
                             </div>
                             <div className="body-text">
                               CC:{" "}
-                              {JSON.parse(
-                                item?.ccRecipients?.replace(/'/g, '"')
-                              )?.join(" ")}
+                              {item?.ccRecipients &&
+                                JSON.parse(
+                                  item?.ccRecipients?.replace(/'/g, '"')
+                                )?.join(" ")}
                             </div>
                             <div
                               className="body-text"

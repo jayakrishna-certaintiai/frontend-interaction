@@ -37,33 +37,21 @@ function MainPanelHeader({ arr, first, onSelectedChange, page, selectedTab }) {
 
   return (
     <>
-      <Toolbar
-        variant="dense"
-        sx={{
-          // justifyContent: "space-evenly",
-          // justifyContent:
-          //   page === "contact-details" ||
-          //   page === "reconciliation" ||
-          //   page === "activity"
-          //     ? "flex-start"
-          //     : "space-evenly",
-          // gap:
-          //   page === "contact-details" ||
-          //   page === "reconciliation" ||
-          //   page === "activity"
-          //     ? "10px"
-          //     : "0px",
-        }}
-      >
-        {arr.map((buttonName) => (
-          <Button
-            key={buttonName}
-            sx={buttonStyle(buttonName)}
-            onClick={() => handleButtonClick(buttonName)}
-          >
-            {buttonName}
-          </Button>
-        ))}
+      <Toolbar variant="dense">
+        {arr.map(({ name, isAuth }) => {
+          if (isAuth) {
+            return (
+              <Button
+                key={name}
+                sx={buttonStyle(name)}
+                onClick={() => handleButtonClick(name)}
+              >
+                {name}
+              </Button>
+            );
+          }
+          return null;
+        })}
       </Toolbar>
     </>
   );
