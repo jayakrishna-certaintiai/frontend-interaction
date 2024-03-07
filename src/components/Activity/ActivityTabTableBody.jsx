@@ -136,7 +136,8 @@ function ActivityTabTableBody({ data, tab }) {
             <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
             {/* <TableCell sx={cellLinkStyle}>{row?.relationId || ""}</TableCell> */}
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              {row?.interactionTo}
+              {row?.interactionTo &&
+                JSON.parse(row?.interactionTo?.replace(/'/g, '"'))?.join(" ")}
             </TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               {row?.interactionFrom || ""}

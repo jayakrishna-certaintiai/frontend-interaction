@@ -15,7 +15,9 @@ export const NotificationProvider = ({ children }) => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/home/002/welcome-alerts`
+          `${BaseURL}/api/v1/home/${localStorage.getItem(
+            "userid"
+          )}/welcome-alerts`
         );
         setNotifData(response.data.data);
       } catch (error) {

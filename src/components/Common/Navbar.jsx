@@ -67,7 +67,7 @@ const Navbar = () => {
           >
             {buttonName}
             {[
-              "Companies",
+              "Clients",
               "Projects",
               "Contacts",
               "Portfolios",

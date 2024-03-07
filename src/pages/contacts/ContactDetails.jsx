@@ -22,7 +22,14 @@ import { ContactContext } from "../../context/ContactContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import toast, { Toaster } from "react-hot-toast";
 
-const arr = ["Details", "Projects", "R&D Expense", "Salary"];
+// const arr = ["Details", "Projects", "R&D Expense", "Salary"];
+
+const arr = [
+  { name: "Details", isAuth: true },
+  { name: "Projects", isAuth: true },
+  { name: "R&D Expense", isAuth: true },
+  { name: "Salary", isAuth: true },
+];
 
 const fieldMapping = {
   Field0: "companyName",
@@ -246,7 +253,7 @@ function ContactDetails() {
             >
               <MainPanelHeader
                 arr={arr}
-                first={arr[0]}
+                first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
                 page={"contact-details"}
               />
