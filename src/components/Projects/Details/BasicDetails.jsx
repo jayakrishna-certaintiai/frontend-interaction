@@ -117,7 +117,7 @@ function BasicDetails({
             onChange={(e) => handleEditChange("projectStatus", e.target.value)}
             disabled={!editMode}
             type="select"
-            selectOptions={["Active", "Deactive"]?.map((client) => ({
+            selectOptions={["Active", "Inactive"]?.map((client) => ({
               id: client,
               name: client,
             }))}
