@@ -9,16 +9,16 @@ const Navbar = () => {
   const NavbarButtons = [
     { name: "Home", isAuth: true },
     { name: "Clients", isAuth: useHasAccessToFeature("F005", "P000000003") },
-    { name: "Contacts", isAuth: true },
-    { name: "Portfolios", isAuth: true },
+    { name: "Contacts", isAuth: useHasAccessToFeature("F033", "P000000003") },
+    { name: "Portfolios", isAuth: useHasAccessToFeature("F032", "P000000003") },
     { name: "Projects", isAuth: true },
     { name: "Workflows", isAuth: true },
     { name: "Reports", isAuth: true },
     { name: "Activity", isAuth: true },
     { name: "Timesheets", isAuth: true },
-    { name: "Workbench", isAuth: true },
+    { name: "Workbench", isAuth: useHasAccessToFeature("F030", "P000000003") },
     { name: "News", isAuth: true },
-    { name: "Documents", isAuth: true },
+    { name: "Documents", isAuth: useHasAccessToFeature("F029", "P000000003") },
     // { name: "Users", isAuth: true }, // Commented out as per the original array
   ];
   const [selectedButton, setSelectedButton] = useState("Home");

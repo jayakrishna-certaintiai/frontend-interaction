@@ -47,7 +47,11 @@ function App() {
   }, []);
 
   const routeConfigs = [
-    { path: "portfolios", element: <Portfolios />, isAuth: true },
+    {
+      path: "portfolios",
+      element: <Portfolios />,
+      isAuth: useHasAccessToFeature("F032", "P000000003"),
+    },
     { path: "settings", element: <Settings />, isAuth: true },
     { path: "workflows", element: <ComingSoon />, isAuth: true },
     { path: "reports", element: <ComingSoon />, isAuth: true },
@@ -65,9 +69,17 @@ function App() {
     { path: "projects/info", element: <ProjectsInfo />, isAuth: true },
     { path: "timesheets", element: <Timesheets />, isAuth: true },
     { path: "timesheets/details", element: <TimesheetDetails />, isAuth: true },
-    { path: "contacts", element: <Contacts />, isAuth: true },
+    {
+      path: "contacts",
+      element: <Contacts />,
+      isAuth: useHasAccessToFeature("F033", "P000000003"),
+    },
     { path: "contacts/info", element: <ContactDetails />, isAuth: true },
-    { path: "workbench", element: <Reconciliations />, isAuth: true },
+    {
+      path: "workbench",
+      element: <Reconciliations />,
+      isAuth: useHasAccessToFeature("F030", "P000000003"),
+    },
     {
       path: "workbench/details",
       element: <ReconciliationDetails />,
@@ -76,7 +88,11 @@ function App() {
     { path: "activity", element: <Activity />, isAuth: true },
     { path: "activity/info", element: <ActivityInfo />, isAuth: true },
     { path: "news", element: <ComingSoon />, isAuth: true },
-    { path: "documents", element: <Documents />, isAuth: true },
+    {
+      path: "documents",
+      element: <Documents />,
+      isAuth: useHasAccessToFeature("F029", "P000000003"),
+    },
     { path: "users", element: <ComingSoon />, isAuth: true },
     { path: "alerts", element: <Alerts />, isAuth: true },
   ];

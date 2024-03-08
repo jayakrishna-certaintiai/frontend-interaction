@@ -27,7 +27,7 @@ const ContactTableCell = ({ id, name }) => {
     navigate(`/contacts/info?contactId=${encodeURIComponent(id)}`);
   };
 
-  const hasAccess = useHasAccessToFeature("F011", "P000000004");
+  const hasAccess = useHasAccessToFeature("F033", "P000000004");
 
   return (
     <TableCell sx={hasAccess ? cellLinkStyle : cellStyle}>
