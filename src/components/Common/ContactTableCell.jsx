@@ -22,7 +22,7 @@ const cellLinkStyle = {
 const ContactTableCell = ({ id, name }) => {
   const navigate = useNavigate();
 
-  const handleContactClick = (e, id) => {
+  const handleClick = (e, id) => {
     e.stopPropagation();
     navigate(`/contacts/info?contactId=${encodeURIComponent(id)}`);
   };
@@ -34,7 +34,7 @@ const ContactTableCell = ({ id, name }) => {
       {hasAccess ? (
         <button
           style={{ all: "unset", cursor: "pointer" }}
-          onClick={(e) => handleContactClick(e, id)}
+          onClick={(e) => handleClick(e, id)}
         >
           {name}
         </button>

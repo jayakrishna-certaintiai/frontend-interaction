@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import ContactTableCell from "../Common/ContactTableCell";
+import ProjectTableCell from "../Common/ProjectTableCell";
 
 const styles = {
   boxStyle: {
@@ -50,10 +51,6 @@ function ReconciliationInfoboxTable({ data }) {
     navigate(
       `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
     );
-  };
-
-  const handleProjectClick = (projectId) => {
-    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
   };
 
   return (
@@ -117,18 +114,7 @@ function ReconciliationInfoboxTable({ data }) {
                       data?.timesheetYear
                     : ""}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span onClick={() => handleProjectClick(data?.projectId)}>
-                    {data?.projectId}
-                  </span>
-                </TableCell>
+                <ProjectTableCell id={data?.projectId} name={data?.projectId} />
                 <TableCell
                   sx={{
                     ...styles.tableCell,

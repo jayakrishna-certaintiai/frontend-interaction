@@ -1,7 +1,7 @@
-import React from "react";
-import { TableBody, TableRow, TableCell } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { useNavigate } from "react-router";
+import { TableBody, TableCell, TableRow } from "@mui/material";
+import React from "react";
+import ProjectTableCell from "../Common/ProjectTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -24,23 +24,13 @@ function ContactsProjectsTableBody({ filledRows }) {
       ? filledRows
       : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
 
-  const navigate = useNavigate();
-
-  const handleProjectClick = (projectId) => {
-    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
-  };
-
   return (
     <>
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign:"left" }}>
-              <span onClick={() => handleProjectClick(row?.projectId)}>
-                {row?.projectId || ""}
-              </span>
-            </TableCell>
+            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.startDate || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.endDate || ""}</TableCell>
