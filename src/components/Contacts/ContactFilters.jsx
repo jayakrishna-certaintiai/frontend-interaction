@@ -22,7 +22,7 @@ function ContactFilters() {
   const {
     contactFilterState,
     setContactFilterState,
-    triggerContactClearFilters,
+    clearContactFilterCounter
   } = useContext(ContactContext);
   const { clientList } = useContext(FilterListContext);
   const [company, setCompany] = useState(contactFilterState.company);
@@ -47,6 +47,10 @@ function ContactFilters() {
     });
   }, [title]);
 
+  // useEffect(() => {
+  //   setCompany("");
+  //   setTitle("");
+  // }, [clearContactFilterCounter]);
 
   return (
     <Box>

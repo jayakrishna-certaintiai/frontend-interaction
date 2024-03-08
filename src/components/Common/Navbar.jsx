@@ -2,9 +2,25 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { AppBar, Button, Toolbar } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 // import { AuthContext } from "../../context/AuthProvider";
 
 const Navbar = () => {
+  const NavbarButtons = [
+    { name: "Home", isAuth: true },
+    { name: "Clients", isAuth: useHasAccessToFeature("F005", "P000000003") },
+    { name: "Contacts", isAuth: useHasAccessToFeature("F033", "P000000003") },
+    { name: "Portfolios", isAuth: useHasAccessToFeature("F032", "P000000003") },
+    { name: "Projects", isAuth: useHasAccessToFeature("F026", "P000000003") },
+    { name: "Workflows", isAuth: true },
+    { name: "Reports", isAuth: true },
+    { name: "Activity", isAuth: true },
+    { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
+    { name: "Workbench", isAuth: useHasAccessToFeature("F030", "P000000003") },
+    { name: "News", isAuth: true },
+    { name: "Documents", isAuth: useHasAccessToFeature("F029", "P000000003") },
+    // { name: "Users", isAuth: true }, // Commented out as per the original array
+  ];
   const [selectedButton, setSelectedButton] = useState("Home");
   const location = useLocation();
   // const { authState } = useContext(AuthContext);
@@ -43,42 +59,33 @@ const Navbar = () => {
   return (
     <AppBar position="static" sx={appStyle}>
       <Toolbar variant="dense">
-        {[
-          "Home",
-          "Clients",
-          "Contacts",
-          "Portfolios",
-          "Projects",
-          "Workflows",
-          "Reports",
-          "Activity",
-          "Timesheets",
-          "Workbench",
-          "News",
-          "Documents",
-          // "Users",
-        ].map((buttonName, index) => (
-          <Button
-            key={buttonName}
-            sx={buttonStyle(buttonName)}
-            component={Link}
-            to={buttonName === "Home" ? "/" : `/${buttonName.toLowerCase()}`}
-            onClick={() => setSelectedButton(buttonName)}
-          >
-            {buttonName}
-            {[
-              "Clients",
-              "Projects",
-              "Contacts",
-              "Portfolios",
-              "Workflows",
-              "Reports",
-              "Timesheets",
-              "Documents",
-              // "Users",
-            ].includes(buttonName) && <KeyboardArrowDownIcon sx={iconStyle} />}
-          </Button>
-        ))}
+        {NavbarButtons.map(({ name, isAuth }) => {
+          if (isAuth) {
+            return (
+              <Button
+                key={name}
+                sx={buttonStyle(name)}
+                component={Link}
+                to={name === "Home" ? "/" : `/${name.toLowerCase()}`}
+                onClick={() => setSelectedButton(name)}
+              >
+                {name}
+                {[
+                  "Clients",
+                  "Projects",
+                  "Contacts",
+                  "Portfolios",
+                  "Workflows",
+                  "Reports",
+                  "Timesheets",
+                  "Documents",
+                  // "Users",
+                ].includes(name) && <KeyboardArrowDownIcon sx={iconStyle} />}
+              </Button>
+            );
+          }
+          return null;
+        })}
       </Toolbar>
     </AppBar>
   );

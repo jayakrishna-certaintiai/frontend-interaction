@@ -7,14 +7,20 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
+import toast, { Toaster } from "react-hot-toast";
+import { NotificationContext } from "../../context/NotificationContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const validationSchema = yup.object({
-  Email: yup.string("Enter your email").required("Email is required"),
+  Email: yup
+    .string("Enter your email")
+    .required("Email is required")
+    .email("Email is not valid"),
   Password: yup
     .string("Enter your password")
     .matches(
@@ -64,8 +70,9 @@ const styles = {
 function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
-  const [loginError, setLoginError] = useState(null);
   const { login, setAuthState } = useAuthContext();
+  const { fetchAlertData } = useContext(NotificationContext);
+  const { parentFunction } = useContext(FilterListContext);
   const navigate = useNavigate();
 
   const formik = useFormik({
@@ -81,39 +88,53 @@ function SignIn() {
   });
 
   const handleFormSubmit = async (values) => {
-    try {
-      const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
-        email: values.Email,
-        password: values.Password,
-      });
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
+            email: values.Email,
+            password: values.Password,
+          });
 
-      const { rolesInfo, userInfo, tokens } = response.data.data;
-      login();
-      localStorage.setItem("userid", userInfo?.userId);
-      localStorage.setItem("tokens", JSON.stringify(tokens));
-      localStorage.setItem(
-        "role",
-        JSON.stringify({
-          isLoggedIn: true,
-          userInfo,
-          tokens,
-          rolesInfo,
-        })
-      );
-      setAuthState({
-        isLoggedIn: true,
-        userInfo,
-        tokens,
-        rolesInfo,
-      });
-      navigate("/");
-    } catch (error) {
-      console.error(
-        "Login error",
-        error.response?.data || "Something went wrong"
-      );
-      setLoginError("Invalid username or password");
-    }
+          const { rolesInfo, userInfo, tokens } = response.data.data;
+          login();
+          localStorage.setItem("userid", userInfo?.userId);
+          localStorage.setItem("tokens", JSON.stringify(tokens));
+          localStorage.setItem(
+            "role",
+            JSON.stringify({
+              isLoggedIn: true,
+              userInfo,
+              tokens,
+              rolesInfo,
+            })
+          );
+          setAuthState({
+            isLoggedIn: true,
+            userInfo,
+            tokens,
+            rolesInfo,
+          });
+          navigate("/");
+          parentFunction();
+          fetchAlertData();
+        } catch (error) {
+          console.error(
+            "Login error",
+            error.response?.data || "Something went wrong"
+          );
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
+        }
+      })(),
+      {
+        loading: "Login...",
+        success: (response) => response.data.message || "Login successfull",
+        error: (response) =>
+          response.data?.error?.message || "Failed to login.",
+      }
+    );
   };
 
   const handleClickShowPassword = () => {
@@ -197,8 +218,8 @@ function SignIn() {
             Sign In
           </button>
         </div>
-        {loginError && <p style={styles.error}>{loginError}</p>}
       </form>
+      <Toaster />
     </div>
   );
 }

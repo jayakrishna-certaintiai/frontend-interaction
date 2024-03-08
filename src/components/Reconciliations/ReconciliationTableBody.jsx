@@ -2,6 +2,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import CompanyTableCell from "../Common/CompanyTableCell";
+import ProjectTableCell from "../Common/ProjectTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -33,9 +34,6 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
     );
   };
 
-  const handleProjectClick = (projectId) => {
-    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
-  };
   return (
     <>
       <TableBody>
@@ -60,11 +58,7 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
                 ? row?.timesheetMonth + "/" + row?.timesheetYear
                 : ""}
             </TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <span onClick={() => handleProjectClick(row?.projectId)}>
-                {row?.projectName}
-              </span>
-            </TableCell>
+            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             {/* <TableCell sx={cellLinkStyle}>
               <Link to="contacts/info">{row?.projectManager || ""}</Link>

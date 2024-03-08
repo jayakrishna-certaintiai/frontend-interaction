@@ -296,7 +296,9 @@ function TableIntro({
               </>
             )}
           </Typography>
-          <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
+          {!(page === "alerts") && (
+            <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
+          )}
           <TableHeaderDropdown
             open={Boolean(anchorEl)}
             onClose={handleClose}
@@ -333,25 +335,29 @@ function TableIntro({
             </Button>
           )}
           {searchPermission && (
-            <InputBase
-              type="text"
-              placeholder="Search..."
-              onChange={handleSearchInputChange}
-              startAdornment={
-                <InputAdornment position="start">
-                  <SearchIcon sx={styleConstants.searchIconStyle} />
-                </InputAdornment>
-              }
-              sx={styleConstants.inputStyle}
-            />
+            <>
+              <InputBase
+                type="text"
+                placeholder="Search..."
+                onChange={handleSearchInputChange}
+                startAdornment={
+                  <InputAdornment position="start">
+                    <SearchIcon sx={styleConstants.searchIconStyle} />
+                  </InputAdornment>
+                }
+                sx={styleConstants.inputStyle}
+              />
+              {!(page === "alerts") && (
+                <HiFilter
+                  style={{
+                    ...styleConstants.filterDownloadStyle,
+                    marginRight: "16px",
+                  }}
+                  onClick={handleFilterClick}
+                />
+              )}
+            </>
           )}
-          <HiFilter
-            style={{
-              ...styleConstants.filterDownloadStyle,
-              marginRight: "16px",
-            }}
-            onClick={handleFilterClick}
-          />
           {/* <GoDownload style={styleConstants.filterDownloadStyle} /> */}
         </Box>
         {filterPanelOpen && (

@@ -1,6 +1,7 @@
+import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
-import { TableBody, TableRow, TableCell } from "@mui/material";
-import { useNavigate } from "react-router";
+import { Link } from "react-router-dom";
+import ProjectTableCell from "../Common/ProjectTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -23,26 +24,16 @@ function CompanyProjectsTableBody({ filledRows }) {
       ? filledRows
       : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
 
-  const navigate = useNavigate();
-
-  const handleProjectClick = (projectId) => {
-    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
-  };
-
   return (
     <>
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <span onClick={() => handleProjectClick(row?.projectId)}>
-                {row?.projectName || ""}
-              </span>
-            </TableCell>
+            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle }}>
-              {row?.PortfolioName || ""}
+              <Link to={"/portfolios"}>{row?.PortfolioName || ""}</Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={cellStyle}>

@@ -166,13 +166,13 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const userId = localStorage.getItem("userid");
+      
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${userId}/1/get-contacts`
+          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`
         );
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/portfolios/${userId}/get-portfolios`
+          `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`
         );
         // console.log(response.data.data);
         setContacts(response.data.data);

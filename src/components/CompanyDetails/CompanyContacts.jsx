@@ -8,6 +8,7 @@ import MiniTableHeader from "../Common/MiniTableHeader";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import ContactModal from "../Contacts/ContactModal";
 import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: ["Name", "Title", "Phone", "Email Address", ""],
@@ -97,22 +98,24 @@ function CompanyContacts({
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
-          <Button
-            sx={{
-              textTransform: "capitalize",
-              borderRadius: "20px",
-              backgroundColor: "#00A398",
-              color: "white",
-              mr: 2,
-              "&:hover": {
+          {useHasAccessToFeature("F011", "P000000007") && (
+            <Button
+              sx={{
+                textTransform: "capitalize",
+                borderRadius: "20px",
                 backgroundColor: "#00A398",
-              },
-            }}
-            onClick={() => setModalOpen(!modalOpen)}
-          >
-            <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-            New Contact
-          </Button>
+                color: "white",
+                mr: 2,
+                "&:hover": {
+                  backgroundColor: "#00A398",
+                },
+              }}
+              onClick={() => setModalOpen(!modalOpen)}
+            >
+              <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
+              New Contact
+            </Button>
+          )}
           <ContactModal
             open={modalOpen}
             handleClose={handleModalClose}

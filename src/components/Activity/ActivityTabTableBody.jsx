@@ -52,9 +52,9 @@ function ActivityTabTableBody({ data, tab }) {
     companyId,
     isCurrentlyStarred
   ) => {
-    const userId = localStorage.getItem("userid");
+    
     const newStarredStatus = !isCurrentlyStarred;
-    const apiUrl = `${BaseURL}/api/v1/interactions/${userId}/${companyId}/${interactionID}`;
+    const apiUrl = `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${companyId}/${interactionID}`;
 
     try {
       await axios.put(apiUrl, {

@@ -9,6 +9,8 @@ import {
   TableRow,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import ContactTableCell from "../Common/ContactTableCell";
+import ProjectTableCell from "../Common/ProjectTableCell";
 
 const styles = {
   boxStyle: {
@@ -49,14 +51,6 @@ function ReconciliationInfoboxTable({ data }) {
     navigate(
       `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
     );
-  };
-
-  const handleProjectClick = (projectId) => {
-    navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
-  };
-
-  const handleContactClick = (contactId) => {
-    navigate(`/contacts/info?contactId=${encodeURIComponent(contactId)}`);
   };
 
   return (
@@ -120,18 +114,7 @@ function ReconciliationInfoboxTable({ data }) {
                       data?.timesheetYear
                     : ""}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span onClick={() => handleProjectClick(data?.projectId)}>
-                    {data?.projectId}
-                  </span>
-                </TableCell>
+                <ProjectTableCell id={data?.projectId} name={data?.projectId} />
                 <TableCell
                   sx={{
                     ...styles.tableCell,
@@ -142,22 +125,14 @@ function ReconciliationInfoboxTable({ data }) {
                 >
                   {data?.companyName || ""}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span
-                    onClick={() => handleContactClick(data?.contactId)}
-                  >
-                    {data?.firstName && data?.lastName
+                <ContactTableCell
+                  id={data?.contactId}
+                  name={
+                    data?.firstName && data?.lastName
                       ? data?.firstName + " " + data?.lastName
-                      : ""}
-                  </span>
-                </TableCell>
+                      : ""
+                  }
+                />
               </TableRow>
             </TableBody>
           </Table>

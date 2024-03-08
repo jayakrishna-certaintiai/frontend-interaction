@@ -12,6 +12,8 @@ export const ActivityProvider = ({ children }) => {
   const [activityData, setActivityData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [clearActivityFilterCounter, setClearActivityFilterCounter] =
+    useState(0);
   const [activityFilterState, setActivityFilterState] = useState({
     interactionActivityType: [],
     interactionTo: [],
@@ -28,11 +30,11 @@ export const ActivityProvider = ({ children }) => {
   const [isActivityFilterApplied, setIsActivityFilterApplied] = useState(false);
 
   const triggerActivityClearFilters = () => {
-    setClearActivityFilterTrigger((prev) => !prev);
+    setClearActivityFilterCounter((prevCounter) => prevCounter + 1);
   };
 
   const fetchActivityData = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
 
     if (options.interactionActivityType)
@@ -57,7 +59,7 @@ export const ActivityProvider = ({ children }) => {
       ? `${queryString}&${queryStr}`
       : queryStr;
 
-    const url = `${BaseURL}/api/v1/interactions/${userId}/1/get-interactions?${finalQueryString}`;
+    const url = `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/1/get-interactions?${finalQueryString}`;
 
     try {
       const response = await axios.get(url);
@@ -80,6 +82,7 @@ export const ActivityProvider = ({ children }) => {
         error,
         activityFilterState,
         setClearActivityFilterTrigger,
+        clearActivityFilterCounter,
         setActivityFilterState,
         setIsActivityFilterApplied,
         clearActivityFilterTrigger,

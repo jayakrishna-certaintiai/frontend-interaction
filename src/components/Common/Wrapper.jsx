@@ -14,7 +14,8 @@ function Wrapper() {
   if (!authState?.isLoggedIn) {
     return <Navigate to="/login" />;
   }
-  // if (!(authState?.isResetPassword)) {
+  // console.log(authState.userInfo.isPassResetRequired);
+  // if (authState.userInfo.isPassResetRequired) {
   //   return <Navigate to="/" />;
   // }
   return (
