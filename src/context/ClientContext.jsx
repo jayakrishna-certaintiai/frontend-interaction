@@ -22,7 +22,7 @@ export const ClientProvider = ({ children }) => {
   };
 
   const fetchClientData = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
     if (options.companyType)
       queryParams.append("companyType", options.companyType);
@@ -47,17 +47,6 @@ export const ClientProvider = ({ children }) => {
     }
   };
 
-  useEffect(() => {
-    const userId = localStorage.getItem("userid");
-    if (!userId) {
-      // console.error("User ID not found.");
-      setError("User ID not found.");
-      setLoading(false);
-      return;
-    }
-
-    fetchClientData();
-  }, []);
 
 
   const contextValue = {

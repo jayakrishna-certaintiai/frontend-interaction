@@ -92,7 +92,7 @@ function ProjectsInfo() {
   const fetchData = async () => {
     try {
       if (projectId && companyId) {
-        const userId = localStorage.getItem("userid");
+        
         const results = await Promise.allSettled([
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/get-team-members`

@@ -52,7 +52,7 @@ function ProjectFilters({ clientData }) {
   }, [projectFilterState]);
 
   const fetchPortfolioList = async () => {
-    const userId = localStorage.getItem("userid");
+    
     let url;
     if (projectFilterState.companyId.length > 0) {
       url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios?companyIds=${JSON.stringify(

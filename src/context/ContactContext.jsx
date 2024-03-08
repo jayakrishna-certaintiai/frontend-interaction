@@ -26,7 +26,7 @@ export const ContactProvider = ({ children }) => {
   };
 
   const fetchContactData = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
 
     if (options.companyIds)

@@ -34,7 +34,7 @@ export const ActivityProvider = ({ children }) => {
   };
 
   const fetchActivityData = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
 
     if (options.interactionActivityType)

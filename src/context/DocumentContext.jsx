@@ -21,7 +21,7 @@ export const DocumentProvider = ({ children }) => {
   };
 
   const fetchDocuments = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
     if (options.companyIds)
       queryParams.append("companyIds", JSON.stringify(options.companyIds));

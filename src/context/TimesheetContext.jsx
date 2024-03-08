@@ -26,7 +26,7 @@ export const TimesheetProvider = ({ children }) => {
   };
 
   const fetchTimesheets = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
     if (options.client)
       queryParams.append("client", JSON.stringify(options.client));

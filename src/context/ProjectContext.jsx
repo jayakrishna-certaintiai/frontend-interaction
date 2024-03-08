@@ -23,7 +23,7 @@ export const ProjectProvider = ({ children }) => {
   };
 
   const fetchProjects = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
     if (options.companyId)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
