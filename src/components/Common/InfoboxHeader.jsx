@@ -11,6 +11,7 @@ import { GoDownload } from "react-icons/go";
 import { BaseURL } from "../../constants/Baseurl";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const theme = createTheme({
   components: {
@@ -186,15 +187,16 @@ function InfoboxHeader({ head, page, projectId, comId, fetchCompanyContacts }) {
               Summary
             </Button>
           )}
-          {page === "companies" && (
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={() => setModalOpen(!modalOpen)}
-            >
-              <AddIcon /> New Contact
-            </Button>
-          )}
+          {useHasAccessToFeature("F033", "P000000007") &&
+            page === "companies" && (
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                onClick={() => setModalOpen(!modalOpen)}
+              >
+                <AddIcon /> New Contact
+              </Button>
+            )}
           <ContactModal
             open={modalOpen}
             handleClose={handleModalClose}

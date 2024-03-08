@@ -303,6 +303,7 @@ function CompanyInfo() {
             items={["All Clients", "Recently Viewed"]}
             page="company"
             onApplyFilters={applyFiltersAndFetch}
+            searchPermission={useHasAccessToFeature("F005", "P000000009")}
           />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody

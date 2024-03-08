@@ -7,6 +7,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import InputBox from "../Common/InputBox";
 import EditIcon from "@mui/icons-material/Edit";
 import toast, { Toaster } from "react-hot-toast";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -118,28 +119,36 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             Updated by: {modifiedBy}
           </Typography>
         </Box>
-        {editMode ? (
-          <div style={{ display: "flex", gap: "20px" }}>
-            <Button
-              variant="contained"
-              sx={styles.editButton}
-              onClick={() => setEditMode(false)}
-            >
-              Cancel
-            </Button>
-            <Button variant="contained" sx={styles.editButton} type="submit">
-              Save Changes
-            </Button>
-          </div>
-        ) : (
-          <Button
-            variant="contained"
-            startIcon={<EditIcon sx={styles.editIcon} />}
-            sx={styles.editButton}
-            onClick={() => setEditMode(true)}
-          >
-            Edit
-          </Button>
+        {useHasAccessToFeature("F007", "P000000001") && (
+          <>
+            {editMode ? (
+              <div style={{ display: "flex", gap: "20px" }}>
+                <Button
+                  variant="contained"
+                  sx={styles.editButton}
+                  onClick={() => setEditMode(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  sx={styles.editButton}
+                  type="submit"
+                >
+                  Save Changes
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="contained"
+                startIcon={<EditIcon sx={styles.editIcon} />}
+                sx={styles.editButton}
+                onClick={() => setEditMode(true)}
+              >
+                Edit
+              </Button>
+            )}
+          </>
         )}
       </Box>
       <Box sx={styles.flexBox}>

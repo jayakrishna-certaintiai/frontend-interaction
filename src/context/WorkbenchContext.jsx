@@ -39,7 +39,7 @@ export const WorkbenchProvider = ({ children }) => {
   };
 
   const fetchWorkbenchData = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
     
 
@@ -67,7 +67,7 @@ export const WorkbenchProvider = ({ children }) => {
       ? `${queryString}&${queryStr}`
       : queryStr;
 
-    const url = `${BaseURL}/api/v1/reconciliations/${userId}/1/get-reconciliations?${finalQueryString}`;
+    const url = `${BaseURL}/api/v1/reconciliations/${localStorage.getItem("userid")}/1/get-reconciliations?${finalQueryString}`;
 
     try {
       const response = await axios.get(url);

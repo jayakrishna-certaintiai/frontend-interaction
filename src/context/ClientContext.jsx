@@ -8,7 +8,6 @@ export const ClientProvider = ({ children }) => {
   const [clientData, setClientData] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [clientArray, setClientArray] = useState(null);
   const [clientFilters, setClientFilters] = useState({
     location: "",
     NoOfProjects: [1, 500],
@@ -23,7 +22,7 @@ export const ClientProvider = ({ children }) => {
   };
 
   const fetchClientData = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
     if (options.companyType)
       queryParams.append("companyType", options.companyType);
@@ -33,7 +32,7 @@ export const ClientProvider = ({ children }) => {
       queryParams.append("maxProjectsCount", options.maxProjectsCount);
     if (options.location) queryParams.append("location", options.location);
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/company/${userId}/get-company-list${
+    const url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list${
       queryString ? `?${queryString}` : ""
     }`;
     setLoading(true);
@@ -48,25 +47,10 @@ export const ClientProvider = ({ children }) => {
     }
   };
 
-  useEffect(() => {
-    const userId = localStorage.getItem("userid");
-    if (!userId) {
-      console.error("User ID not found.");
-      setError("User ID not found.");
-      setLoading(false);
-      return;
-    }
 
-    fetchClientData();
-  }, []);
-
-  useEffect(() => {
-    setClientArray(clientData.map((item) => item?.companyName));
-  }, [clientData]);
 
   const contextValue = {
     clientData,
-    clientArray,
     loading,
     error,
     fetchClientData,

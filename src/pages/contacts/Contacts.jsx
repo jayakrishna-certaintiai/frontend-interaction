@@ -11,6 +11,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { ContactContext } from "../../context/ContactContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const tableData = {
   columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
@@ -30,7 +31,7 @@ const tableData = {
 };
 
 function Contacts() {
-  const [clientsData, setClientsData] = useState(null);
+  const { clientList } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
@@ -99,23 +100,6 @@ function Contacts() {
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow);
   }
-
-  const fetchCompanyData = async () => {
-    try {
-      const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/get-company-list`
-      );
-      setClientsData(response1.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    fetchCompanyData();
-  }, []);
 
   const handleUploadClick = () => {
     setModalOpen(true);
@@ -212,7 +196,7 @@ function Contacts() {
           open={modalOpen}
           handleClose={handleModalClose}
           onAddContact={handleAddContact}
-          clients={clientsData}
+          clients={clientList}
         />
         <TableContainer>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">

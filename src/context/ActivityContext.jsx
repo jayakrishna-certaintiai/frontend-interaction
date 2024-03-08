@@ -34,7 +34,7 @@ export const ActivityProvider = ({ children }) => {
   };
 
   const fetchActivityData = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
 
     if (options.interactionActivityType)
@@ -59,7 +59,7 @@ export const ActivityProvider = ({ children }) => {
       ? `${queryString}&${queryStr}`
       : queryStr;
 
-    const url = `${BaseURL}/api/v1/interactions/${userId}/1/get-interactions?${finalQueryString}`;
+    const url = `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/1/get-interactions?${finalQueryString}`;
 
     try {
       const response = await axios.get(url);

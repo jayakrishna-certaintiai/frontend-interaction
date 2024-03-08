@@ -21,7 +21,7 @@ export const DocumentProvider = ({ children }) => {
   };
 
   const fetchDocuments = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
     if (options.companyIds)
       queryParams.append("companyIds", JSON.stringify(options.companyIds));
@@ -34,7 +34,7 @@ export const DocumentProvider = ({ children }) => {
       queryParams.append("documentType", options.documentType);
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/documents/${userId}/get-docs${
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${
       queryString ? `?${queryString}` : ""
     }`;
     try {

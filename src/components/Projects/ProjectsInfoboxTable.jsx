@@ -9,7 +9,7 @@ import {
   TableRow,
 } from "@mui/material";
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import ContactTableCell from "../Common/ContactTableCell";
 
 const styles = {
   boxStyle: {
@@ -50,13 +50,9 @@ const styles = {
 };
 
 function ProjectsInfoboxTable({ info, onSelectedChange }) {
-  const navigate = useNavigate();
   const handleClick = (tab) => {
     console.log(tab);
     onSelectedChange(tab);
-  };
-  const handleManagerClick = (id) => {
-    navigate(`/contacts/info?contactId=${encodeURIComponent(id)}`);
   };
   return (
     <>
@@ -109,11 +105,14 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   {info?.uncertainHoursCumulative}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
-                <TableCell sx={styles.cellLinkStyle}>
-                  <span onClick={() => handleManagerClick(info?.contactId)}>
-                    {info?.firstName} {info?.lastName}
-                  </span>
-                </TableCell>
+                <ContactTableCell
+                  id={info?.contactId}
+                  name={
+                    info?.firstName && info?.lastName
+                      ? info?.firstName + " " + info?.lastName
+                      : ""
+                  }
+                />
                 <TableCell sx={styles.tableCell}>
                   {info?.accountingYear}
                 </TableCell>

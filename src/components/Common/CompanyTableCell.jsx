@@ -22,7 +22,7 @@ const cellLinkStyle = {
 const CompanyTableCell = ({ id, name }) => {
   const navigate = useNavigate();
 
-  const handleCompanyClick = (e, id) => {
+  const handleClick = (e, id) => {
     e.stopPropagation();
     navigate(`/clients/info?clientId=${encodeURIComponent(id)}`);
   };
@@ -34,7 +34,7 @@ const CompanyTableCell = ({ id, name }) => {
       {hasAccess ? (
         <button
           style={{ all: "unset", cursor: "pointer" }}
-          onClick={(e) => handleCompanyClick(e, id)}
+          onClick={(e) => handleClick(e, id)}
         >
           {name}
         </button>

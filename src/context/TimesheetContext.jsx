@@ -26,7 +26,7 @@ export const TimesheetProvider = ({ children }) => {
   };
 
   const fetchTimesheets = async (options = {}) => {
-    const userId = localStorage.getItem("userid");
+    
     const queryParams = new URLSearchParams();
     if (options.client)
       queryParams.append("client", JSON.stringify(options.client));
@@ -49,7 +49,7 @@ export const TimesheetProvider = ({ children }) => {
     if (options.reconciledHoursMax)
       queryParams.append("reconciledHoursMax", options.reconciledHoursMax);
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/timesheets/${userId}/1/timesheet-logs${
+    const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem("userid")}/1/timesheet-logs${
       queryString ? `?${queryString}` : ""
     }`;
     setIsTimesheetFilterApplied(queryString);
