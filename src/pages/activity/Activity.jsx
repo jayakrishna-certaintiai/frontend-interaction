@@ -124,10 +124,10 @@ function Activity() {
   const totalPages = Math.ceil(activityData?.length / itemsPerPage);
 
   const appliedFilters = {
-    ActivityType: activityFilterState.company,
-    SentTo: activityFilterState.project,
-    Date: activityFilterState.timesheet,
-    ActivityStatus: activityFilterState.monthName,
+    ActivityType: activityFilterState.activityType,
+    SentTo: activityFilterState.sentTo,
+    Date: activityFilterState.date,
+    ActivityStatus: activityFilterState.status,
   };
 
   const handleChangePage = (newPage) => {

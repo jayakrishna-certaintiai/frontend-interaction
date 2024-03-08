@@ -14,13 +14,15 @@ export const ContactProvider = ({ children }) => {
     company: "",
     titleName: "",
   });
+  const [clearContactFilterCounter, setClearContactFilterCounter] =
+    useState(0);
 
   const [clearContactFilterTrigger, setClearContactFilterTrigger] =
     useState(false);
   const [isContactFilterApplied, setIsContactFilterApplied] = useState(false);
 
   const triggerContactClearFilters = () => {
-    setClearContactFilterTrigger((prev) => !prev);
+    setClearContactFilterCounter((prevCounter) => prevCounter + 1);
   };
 
   const fetchContactData = async (options = {}) => {
@@ -64,6 +66,7 @@ export const ContactProvider = ({ children }) => {
         clearContactFilterTrigger,
         isContactFilterApplied,
         triggerContactClearFilters,
+        clearContactFilterCounter
       }}
     >
       {children}
