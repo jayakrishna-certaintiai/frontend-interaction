@@ -25,6 +25,7 @@ import Reconciliations from "./pages/reconciliations/Reconciliations";
 import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
+import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -44,6 +45,42 @@ function App() {
   useEffect(() => {
     parentFunction();
   }, []);
+
+  const routeConfigs = [
+    { path: "portfolios", element: <Portfolios />, isAuth: true },
+    { path: "settings", element: <Settings />, isAuth: true },
+    { path: "workflows", element: <ComingSoon />, isAuth: true },
+    { path: "reports", element: <ComingSoon />, isAuth: true },
+    {
+      path: "clients",
+      element: <Companies />,
+      isAuth: useHasAccessToFeature("F005", "P000000003"),
+    },
+    {
+      path: "clients/info",
+      element: <CompanyInfo />,
+      isAuth: useHasAccessToFeature("F006", "P000000003"),
+    },
+    { path: "projects", element: <Projects />, isAuth: true },
+    { path: "projects/info", element: <ProjectsInfo />, isAuth: true },
+    { path: "timesheets", element: <Timesheets />, isAuth: true },
+    { path: "timesheets/details", element: <TimesheetDetails />, isAuth: true },
+    { path: "contacts", element: <Contacts />, isAuth: true },
+    { path: "contacts/info", element: <ContactDetails />, isAuth: true },
+    { path: "workbench", element: <Reconciliations />, isAuth: true },
+    {
+      path: "workbench/details",
+      element: <ReconciliationDetails />,
+      isAuth: true,
+    },
+    { path: "activity", element: <Activity />, isAuth: true },
+    { path: "activity/info", element: <ActivityInfo />, isAuth: true },
+    { path: "news", element: <ComingSoon />, isAuth: true },
+    { path: "documents", element: <Documents />, isAuth: true },
+    { path: "users", element: <ComingSoon />, isAuth: true },
+    { path: "alerts", element: <Alerts />, isAuth: true },
+  ];
+
   return (
     <Routes>
       <Route path="/login" element={<LoginLayout />}>
@@ -51,7 +88,13 @@ function App() {
       </Route>
       <Route path="/" element={<Wrapper />}>
         <Route index element={<Home />}></Route>
-        <Route path="portfolios" element={<Portfolios />} />
+        {routeConfigs.map(({ path, element, isAuth }) => {
+          if (isAuth) {
+            return <Route key={path} path={path} element={element} />;
+          }
+          return null;
+        })}
+        {/* <Route path="portfolios" element={<Portfolios />} />
         <Route path="settings" element={<Settings />} />
         <Route path="workflows" element={<ComingSoon />} />
         <Route path="reports" element={<ComingSoon />} />
@@ -70,7 +113,7 @@ function App() {
         <Route path="news" element={<ComingSoon />} />
         <Route path="documents" element={<Documents />} />
         <Route path="users" element={<ComingSoon />} />
-        <Route path="alerts" element={<Alerts />} />
+        <Route path="alerts" element={<Alerts />} /> */}
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>

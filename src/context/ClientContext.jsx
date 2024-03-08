@@ -51,7 +51,7 @@ export const ClientProvider = ({ children }) => {
   useEffect(() => {
     const userId = localStorage.getItem("userid");
     if (!userId) {
-      console.error("User ID not found.");
+      // console.error("User ID not found.");
       setError("User ID not found.");
       setLoading(false);
       return;

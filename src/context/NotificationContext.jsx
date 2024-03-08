@@ -11,20 +11,19 @@ export const NotificationProvider = ({ children }) => {
   const [currentPage, setCurrentPage] = useState(null);
   const [currentRelationId, setCurrentRelationId] = useState(null);
 
+  const fetchData = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/home/${localStorage.getItem(
+          "userid"
+        )}/welcome-alerts`
+      );
+      setNotifData(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/home/${localStorage.getItem(
-            "userid"
-          )}/welcome-alerts`
-        );
-        setNotifData(response.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
     fetchData();
   }, []);
 
@@ -47,7 +46,9 @@ export const NotificationProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    getAndSetAlerts();
+    if (localStorage.getItem("userid")) {
+      getAndSetAlerts();
+    }
   }, []);
 
   const hideNotification = () => {
