@@ -95,17 +95,17 @@ function ProjectsInfo() {
         const userId = localStorage.getItem("userid");
         const results = await Promise.allSettled([
           axios.get(
-            `${BaseURL}/api/v1/projects/${userId}/${companyId}/${projectId}/get-team-members`
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/get-team-members`
           ),
           axios.get(
-            `${BaseURL}/api/v1/projects/${userId}/${companyId}/${projectId}/get-project-financials`
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/get-project-financials`
           ),
 
           axios.get(
-            `${BaseURL}/api/v1/projects/${userId}/${companyId}/${projectId}/project-details`
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/project-details`
           ),
           axios.get(
-            `${BaseURL}/api/v1/projects/${userId}/${companyId}/${projectId}/get-timesheets-by-project`
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/get-timesheets-by-project`
           ),
         ]);
 

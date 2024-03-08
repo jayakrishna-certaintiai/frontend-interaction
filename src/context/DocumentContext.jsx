@@ -34,7 +34,7 @@ export const DocumentProvider = ({ children }) => {
       queryParams.append("documentType", options.documentType);
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/documents/${userId}/get-docs${
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${
       queryString ? `?${queryString}` : ""
     }`;
     try {

@@ -11,45 +11,31 @@ export const NotificationProvider = ({ children }) => {
   const [currentPage, setCurrentPage] = useState(null);
   const [currentRelationId, setCurrentRelationId] = useState(null);
 
-  const fetchData = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/home/${localStorage.getItem(
-          "userid"
-        )}/welcome-alerts`
-      );
-      setNotifData(response.data.data);
-    } catch (error) {
-      console.error(error);
+  const fetchAlertData = async () => {
+    if (localStorage.getItem("userid")) {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/home/${localStorage.getItem(
+            "userid"
+          )}/welcome-alerts`
+        );
+        setNotifData(response.data.data);
+        const results = await axios.get(
+          `${BaseURL}/api/v1/alerts/${localStorage.getItem(
+            "userid"
+          )}/0ads/get-alerts`
+        );
+        setAlerts(results.data.data);
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
-  useEffect(() => {
-    fetchData();
-  }, []);
 
   const updateAlertCriteria = (page, relationId) => {
     setCurrentPage(page);
     setCurrentRelationId(relationId);
   };
-
-  const getAndSetAlerts = async () => {
-    try {
-      const results = await axios.get(
-        `${BaseURL}/api/v1/alerts/${localStorage.getItem(
-          "userid"
-        )}/0ads/get-alerts`
-      );
-      setAlerts(results.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    if (localStorage.getItem("userid")) {
-      getAndSetAlerts();
-    }
-  }, []);
 
   const hideNotification = () => {
     setNotificationVisible(false);
@@ -66,6 +52,7 @@ export const NotificationProvider = ({ children }) => {
     showNotification,
     alerts,
     updateAlertCriteria,
+    fetchAlertData,
   };
 
   return (

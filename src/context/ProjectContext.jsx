@@ -36,7 +36,7 @@ export const ProjectProvider = ({ children }) => {
       );
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/projects/${userId}/a0ds/get-projects${
+    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/a0ds/get-projects${
       queryString ? `?${queryString}` : ""
     }`;
     setIsProjectFilterApplied(queryString);

@@ -8,38 +8,49 @@ export const FilterListProvider = ({ children }) => {
   const [timesheetList, setTimesheetList] = useState([]);
   const [clientList, setClientList] = useState([]);
   const [contactList, setContactList] = useState([]);
-  const userId = localStorage.getItem("userid");
 
   const fetchTimesheetList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/timesheets/${userId}/1/timesheet-logs`
-      );
-      setTimesheetList(response.data.data);
-    } catch (error) {
-      console.error(error);
+    if (localStorage.getItem("userid")) {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+            "userid"
+          )}/1/timesheet-logs`
+        );
+        setTimesheetList(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
 
   const fetchClientList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/company/${userId}/get-company-list`
-      );
-      setClientList(response.data.data);
-    } catch (error) {
-      console.error(error);
+    if (localStorage.getItem("userid")) {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/company/${localStorage.getItem(
+            "userid"
+          )}/get-company-list`
+        );
+        setClientList(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
 
   const fetchContactList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/contacts/${userId}/1/get-contacts`
-      );
-      setContactList(response.data.data);
-    } catch (error) {
-      console.error(error);
+    if (localStorage.getItem("userid")) {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+            "userid"
+          )}/1/get-contacts`
+        );
+        setContactList(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
 

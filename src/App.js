@@ -26,6 +26,7 @@ import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
 import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
+import { NotificationContext } from "./context/NotificationContext";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -41,9 +42,10 @@ function App() {
     });
   }, []);
   const { parentFunction } = useContext(FilterListContext);
-
+  const { fetchAlertData } = useContext(NotificationContext);
   useEffect(() => {
     parentFunction();
+    fetchAlertData();
   }, []);
 
   const routeConfigs = [
@@ -52,9 +54,6 @@ function App() {
       element: <Portfolios />,
       isAuth: useHasAccessToFeature("F032", "P000000003"),
     },
-    { path: "settings", element: <Settings />, isAuth: true },
-    { path: "workflows", element: <ComingSoon />, isAuth: true },
-    { path: "reports", element: <ComingSoon />, isAuth: true },
     {
       path: "clients",
       element: <Companies />,
@@ -63,18 +62,38 @@ function App() {
     {
       path: "clients/info",
       element: <CompanyInfo />,
-      isAuth: useHasAccessToFeature("F006", "P000000003"),
+      isAuth: useHasAccessToFeature("F005", "P000000004"),
     },
-    { path: "projects", element: <Projects />, isAuth: true },
-    { path: "projects/info", element: <ProjectsInfo />, isAuth: true },
-    { path: "timesheets", element: <Timesheets />, isAuth: true },
-    { path: "timesheets/details", element: <TimesheetDetails />, isAuth: true },
+    {
+      path: "projects",
+      element: <Projects />,
+      isAuth: useHasAccessToFeature("F026", "P000000003"),
+    },
+    {
+      path: "projects/info",
+      element: <ProjectsInfo />,
+      isAuth: true,
+    },
+    {
+      path: "timesheets",
+      element: <Timesheets />,
+      isAuth: useHasAccessToFeature("F018", "P000000003"),
+    },
+    {
+      path: "timesheets/details",
+      element: <TimesheetDetails />,
+      isAuth: true,
+    },
     {
       path: "contacts",
       element: <Contacts />,
       isAuth: useHasAccessToFeature("F033", "P000000003"),
     },
-    { path: "contacts/info", element: <ContactDetails />, isAuth: true },
+    {
+      path: "contacts/info",
+      element: <ContactDetails />,
+      isAuth: true,
+    },
     {
       path: "workbench",
       element: <Reconciliations />,
@@ -87,12 +106,15 @@ function App() {
     },
     { path: "activity", element: <Activity />, isAuth: true },
     { path: "activity/info", element: <ActivityInfo />, isAuth: true },
-    { path: "news", element: <ComingSoon />, isAuth: true },
     {
       path: "documents",
       element: <Documents />,
       isAuth: useHasAccessToFeature("F029", "P000000003"),
     },
+    { path: "news", element: <ComingSoon />, isAuth: true },
+    { path: "settings", element: <Settings />, isAuth: true },
+    { path: "workflows", element: <ComingSoon />, isAuth: true },
+    { path: "reports", element: <ComingSoon />, isAuth: true },
     { path: "users", element: <ComingSoon />, isAuth: true },
     { path: "alerts", element: <Alerts />, isAuth: true },
   ];

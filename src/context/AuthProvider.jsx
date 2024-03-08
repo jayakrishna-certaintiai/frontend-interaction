@@ -1,9 +1,11 @@
 import { CircularProgress, Grid } from "@mui/material";
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
+  const navigate = useNavigate();
   const [authState, setAuthState] = useState({
     isLoggedIn: false,
     userInfo: null,
@@ -44,6 +46,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    navigate("/login");
     localStorage.removeItem("tokens");
     localStorage.removeItem("role");
     localStorage.removeItem("userid");

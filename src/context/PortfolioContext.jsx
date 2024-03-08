@@ -28,7 +28,7 @@ export const PortfolioProvider = ({ children }) => {
     if (options.maxProjects)
       queryParams.append("maxProjects", options.maxProjects);
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/portfolios/${userId}/get-portfolios${
+    const url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios${
       queryString ? `?${queryString}` : ""
     }`;
     console.log(queryString);

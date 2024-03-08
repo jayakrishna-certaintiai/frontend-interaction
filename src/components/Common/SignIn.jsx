@@ -7,12 +7,14 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
+import { NotificationContext } from "../../context/NotificationContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const validationSchema = yup.object({
   Email: yup
@@ -69,6 +71,8 @@ function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const { login, setAuthState } = useAuthContext();
+  const { fetchAlertData } = useContext(NotificationContext);
+  const { parentFunction } = useContext(FilterListContext);
   const navigate = useNavigate();
 
   const formik = useFormik({
@@ -112,6 +116,8 @@ function SignIn() {
             rolesInfo,
           });
           navigate("/");
+          parentFunction();
+          fetchAlertData();
         } catch (error) {
           console.error(
             "Login error",
@@ -125,7 +131,8 @@ function SignIn() {
       {
         loading: "Login...",
         success: (response) => response.data.message || "Login successfull",
-        error: (response) => response.data?.error?.message || "Failed to login.",
+        error: (response) =>
+          response.data?.error?.message || "Failed to login.",
       }
     );
   };
