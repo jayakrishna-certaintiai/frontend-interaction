@@ -80,7 +80,7 @@ const styles = {
     fontSize: "35px",
     padding: "5px",
     marginRight: "16px",
-    cursor:"pointer",
+    cursor: "pointer",
   },
   keyDownIcon: {
     fontSize: "17px",
@@ -97,6 +97,7 @@ function SearchboxHeader({
   items,
   page,
   onApplyFilters,
+  searchPermission = true,
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(type);
@@ -151,30 +152,32 @@ function SearchboxHeader({
           <KeyboardArrowDownIcon sx={styles.arrowIcon} />
         </Box>
       </Box>
-      <Box sx={styles.searchBox}>
-        <InputBase
-          type="text"
-          placeholder="Search..."
-          onChange={handleSearchInputChange}
-          startAdornment={
-            <InputAdornment position="start">
-              <SearchIcon sx={styles.searchIcon} />
-            </InputAdornment>
-          }
-          sx={styles.inputBase}
-        />
-        <HiFilter style={styles.filterIcon} onClick={handleFilterClick} />
-        {filterPanelOpen && (
-          <FilterPanel
-            handleClose={handleFilterClose}
-            open={filterPanelOpen}
-            page={page}
-            // documentClientData={documentClientData}
-            // documentType={documentType}
-            onApplyFilters={onApplyFilters}
+      {searchPermission && (
+        <Box sx={styles.searchBox}>
+          <InputBase
+            type="text"
+            placeholder="Search..."
+            onChange={handleSearchInputChange}
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styles.searchIcon} />
+              </InputAdornment>
+            }
+            sx={styles.inputBase}
           />
-        )}
-      </Box>
+          <HiFilter style={styles.filterIcon} onClick={handleFilterClick} />
+          {filterPanelOpen && (
+            <FilterPanel
+              handleClose={handleFilterClose}
+              open={filterPanelOpen}
+              page={page}
+              // documentClientData={documentClientData}
+              // documentType={documentType}
+              onApplyFilters={onApplyFilters}
+            />
+          )}
+        </Box>
+      )}
     </>
   );
 }

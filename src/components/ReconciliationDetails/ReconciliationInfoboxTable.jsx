@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import ContactTableCell from "../Common/ContactTableCell";
 
 const styles = {
   boxStyle: {
@@ -53,10 +54,6 @@ function ReconciliationInfoboxTable({ data }) {
 
   const handleProjectClick = (projectId) => {
     navigate(`/projects/info?projectId=${encodeURIComponent(projectId)}`);
-  };
-
-  const handleContactClick = (contactId) => {
-    navigate(`/contacts/info?contactId=${encodeURIComponent(contactId)}`);
   };
 
   return (
@@ -142,22 +139,14 @@ function ReconciliationInfoboxTable({ data }) {
                 >
                   {data?.companyName || ""}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span
-                    onClick={() => handleContactClick(data?.contactId)}
-                  >
-                    {data?.firstName && data?.lastName
+                <ContactTableCell
+                  id={data?.contactId}
+                  name={
+                    data?.firstName && data?.lastName
                       ? data?.firstName + " " + data?.lastName
-                      : ""}
-                  </span>
-                </TableCell>
+                      : ""
+                  }
+                />
               </TableRow>
             </TableBody>
           </Table>

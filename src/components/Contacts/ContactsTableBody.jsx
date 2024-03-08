@@ -9,8 +9,8 @@ import {
   TableRow,
 } from "@mui/material";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
+import ContactTableCell from "../Common/ContactTableCell";
 import ContactDeleteModal from "./ContactDeleteModal";
 
 const cellStyle = {
@@ -50,12 +50,6 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
     setModalOpen(false);
   };
 
-  const navigate = useNavigate();
-
-  const handleContactClick = (companyId) => {
-    navigate(`/contacts/info?contactId=${encodeURIComponent(companyId)}`);
-  };
-
   return (
     <>
       <TableBody>
@@ -64,13 +58,14 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <span onClick={() => handleContactClick(row?.contactId)}>
-                {row?.firstName && row?.lastName
+            <ContactTableCell
+              id={row?.contactId}
+              name={
+                row?.firstName && row?.lastName
                   ? row?.firstName + " " + row?.lastName
-                  : ""}
-              </span>
-            </TableCell>
+                  : ""
+              }
+            />
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.employeeTitle || ""}
             </TableCell>

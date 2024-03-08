@@ -1,9 +1,9 @@
-import React from "react";
 import { TableBody, TableCell, TableRow } from "@mui/material";
+import React from "react";
 import FormatDatetime, {
   formattedDateOnly,
 } from "../../../utils/helper/FormatDatetime";
-import { useNavigate } from "react-router-dom";
+import ContactTableCell from "../../Common/ContactTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -21,16 +21,10 @@ const cellLinkStyle = {
 };
 
 function PanelTableBody({ filledRows }) {
-  const navigate = useNavigate();
-
   const rows =
     filledRows?.length > 10
       ? filledRows
       : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
-
-  const handleContactClick = (contactId) => {
-    navigate(`/contacts/info?contactId=${encodeURIComponent(contactId)}`);
-  };
 
   return (
     <>
@@ -58,13 +52,14 @@ function PanelTableBody({ filledRows }) {
             >
               {row?.taskDescription || ""}
             </TableCell>
-            <TableCell sx={{ ...cellLinkStyle }}>
-              <span onClick={() => handleContactClick(row?.contactId)}>
-                {row?.firstName && row?.lastName
+            <ContactTableCell
+              id={row?.contactId}
+              name={
+                row?.firstName && row?.lastName
                   ? row?.firstName + " " + row?.lastName
-                  : ""}
-              </span>
-            </TableCell>
+                  : ""
+              }
+            />
             <TableCell sx={cellStyle}>
               {row?.taskClassification || ""}
             </TableCell>

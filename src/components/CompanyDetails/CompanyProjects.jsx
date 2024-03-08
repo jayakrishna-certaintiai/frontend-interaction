@@ -1,10 +1,11 @@
-import React, { useState } from "react";
-import { Box, Button, Table, TableContainer } from "@mui/material";
-import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
+import { Box, Button, Table, TableContainer } from "@mui/material";
+import React, { useState } from "react";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import MiniTableHeader from "../Common/MiniTableHeader";
-import CompanyProjectsTableBody from "./CompanyProjectsTableBody";
+import UpdationDetails2 from "../Common/UpdationDetails2";
 import ProjectModal from "../Projects/ProjectModal";
+import CompanyProjectsTableBody from "./CompanyProjectsTableBody";
 
 const tableData = {
   columns: [
@@ -32,7 +33,13 @@ const tableData = {
   ],
 };
 
-function CompanyProjects({ data, latestUpdateTime, modifiedBy, comId, fetchCompanyProjects }) {
+function CompanyProjects({
+  data,
+  latestUpdateTime,
+  modifiedBy,
+  comId,
+  fetchCompanyProjects,
+}) {
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
@@ -50,24 +57,35 @@ function CompanyProjects({ data, latestUpdateTime, modifiedBy, comId, fetchCompa
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={data?.length} latestUpdateTime={latestUpdateTime} modifiedBy={modifiedBy}/>
-          <Button
-            sx={{
-              textTransform: "capitalize",
-              borderRadius: "20px",
-              backgroundColor: "#00A398",
-              color: "white",
-              mr: 2,
-              "&:hover": {
+          <UpdationDetails2
+            items={data?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
+          />
+          {useHasAccessToFeature("F013", "P000000007") && (
+            <Button
+              sx={{
+                textTransform: "capitalize",
+                borderRadius: "20px",
                 backgroundColor: "#00A398",
-              },
-            }}
-            onClick={() => setModalOpen(!modalOpen)}
-          >
-            <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-            New Project
-          </Button>
-          <ProjectModal open={modalOpen} handleClose={handleModalClose} comId={comId} fetchProjectData={fetchCompanyProjects} />
+                color: "white",
+                mr: 2,
+                "&:hover": {
+                  backgroundColor: "#00A398",
+                },
+              }}
+              onClick={() => setModalOpen(!modalOpen)}
+            >
+              <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
+              New Project
+            </Button>
+          )}
+          <ProjectModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            comId={comId}
+            fetchProjectData={fetchCompanyProjects}
+          />
         </Box>
       </Box>
       <Box>
@@ -75,7 +93,7 @@ function CompanyProjects({ data, latestUpdateTime, modifiedBy, comId, fetchCompa
           sx={{
             width: "100%",
             overflowX: "auto",
-            maxHeight:"50vh"
+            maxHeight: "50vh",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
