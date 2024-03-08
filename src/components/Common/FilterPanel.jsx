@@ -494,7 +494,7 @@ function FilterPanel({
       onApplyFilters(contactOptions);
     }
     if (page === "activity") {
-      // onApplyFilters(activityOptions);
+      onApplyFilters(activityOptions);
       console.log("options:", activityOptions);
     }
   };

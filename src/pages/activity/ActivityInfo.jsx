@@ -18,6 +18,9 @@ import {
   getDateWithTime,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { ActivityContext } from "../../context/ActivityContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import toast, { Toaster } from "react-hot-toast";
 
 const arr = [{ name: "Interactions", isAuth: true }];
 
@@ -38,6 +41,12 @@ function ActivityInfo() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const { authState } = useAuthContext();
+  const {
+    activityFilterState,
+    setIsActivityFilterApplied,
+    fetchActivityData,
+    activityData,
+  } = useContext(ActivityContext);
 
   const handleNoteModalClose = () => {
     setNoteModal(false);
@@ -52,6 +61,22 @@ function ActivityInfo() {
   };
 
   const activityId = data?.interactionID;
+
+  const appliedFilters = {
+    ActivityType: activityFilterState.activityType,
+    SentTo: activityFilterState.sentTo,
+    Date: activityFilterState.date,
+    ActivityStatus: activityFilterState.status,
+  };
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchActivityData(filters);
+      setIsActivityFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -103,8 +128,8 @@ function ActivityInfo() {
   };
 
   useEffect(() => {
-    if (ActivityData) {
-      const filteredData = ActivityData?.filter(
+    if (activityData) {
+      const filteredData = activityData?.filter(
         (task) =>
           task?.interactionSubject
             ?.toLowerCase()
@@ -118,7 +143,7 @@ function ActivityInfo() {
       );
       setFilteredRows(filteredData);
     }
-  }, [ActivityData, search]);
+  }, [activityData, search]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -159,6 +184,8 @@ function ActivityInfo() {
             data={filteredRows}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime?.difference}
+            page="activity"
+            onApplyFilters={applyFiltersAndFetch}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
@@ -295,6 +322,7 @@ function ActivityInfo() {
           </Box>
         </Box>
       </Box>
+      <Toaster />
     </>
   );
 }

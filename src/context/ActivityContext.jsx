@@ -12,6 +12,8 @@ export const ActivityProvider = ({ children }) => {
   const [activityData, setActivityData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [clearActivityFilterCounter, setClearActivityFilterCounter] =
+    useState(0);
   const [activityFilterState, setActivityFilterState] = useState({
     interactionActivityType: [],
     interactionTo: [],
@@ -28,7 +30,7 @@ export const ActivityProvider = ({ children }) => {
   const [isActivityFilterApplied, setIsActivityFilterApplied] = useState(false);
 
   const triggerActivityClearFilters = () => {
-    setClearActivityFilterTrigger((prev) => !prev);
+    setClearActivityFilterCounter((prevCounter) => prevCounter + 1);
   };
 
   const fetchActivityData = async (options = {}) => {
@@ -80,6 +82,7 @@ export const ActivityProvider = ({ children }) => {
         error,
         activityFilterState,
         setClearActivityFilterTrigger,
+        clearActivityFilterCounter,
         setActivityFilterState,
         setIsActivityFilterApplied,
         clearActivityFilterTrigger,
