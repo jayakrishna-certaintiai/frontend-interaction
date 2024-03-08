@@ -10,18 +10,18 @@ import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHe
 import TableHeader2 from "../../components/Common/TableHeader2";
 
 const tableData = {
-  columns: ["Timestamp", "Alert", ""],
+  columns: ["Timestamp", "Alert"],
 };
 
 function Alerts() {
-  const { notifData, alerts } = useContext(NotificationContext);
+  const { alerts } = useContext(NotificationContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
 
-  const totalPages = Math.ceil(notifData?.tasks?.length / itemsPerPage);
+  const totalPages = Math.ceil(alerts?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -54,9 +54,8 @@ function Alerts() {
 
   useEffect(() => {
     if (alerts) {
-      const filteredData = alerts?.filter(
-        (task) =>
-          task?.alertDesc?.toLowerCase()?.includes(search?.toLowerCase())
+      const filteredData = alerts?.filter((task) =>
+        task?.alertDesc?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

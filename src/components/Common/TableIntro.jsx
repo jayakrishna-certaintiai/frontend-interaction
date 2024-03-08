@@ -296,7 +296,9 @@ function TableIntro({
               </>
             )}
           </Typography>
-          <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
+          {!(page === "alerts") && (
+            <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
+          )}
           <TableHeaderDropdown
             open={Boolean(anchorEl)}
             onClose={handleClose}
@@ -345,13 +347,15 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              <HiFilter
-                style={{
-                  ...styleConstants.filterDownloadStyle,
-                  marginRight: "16px",
-                }}
-                onClick={handleFilterClick}
-              />
+              {!(page === "alerts") && (
+                <HiFilter
+                  style={{
+                    ...styleConstants.filterDownloadStyle,
+                    marginRight: "16px",
+                  }}
+                  onClick={handleFilterClick}
+                />
+              )}
             </>
           )}
           {/* <GoDownload style={styleConstants.filterDownloadStyle} /> */}

@@ -30,10 +30,12 @@ function AlertsTableBody({ data }) {
           ) : (
             <TableCell sx={cellStyle} />
           )}
-          <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.alertDesc || ""}</TableCell>
-          <TableCell sx={cellStyle}>
-            {row?.modifiedTime && <OpenIconButton />}
+          <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+            {row?.alertDesc || ""}
           </TableCell>
+          {/* <TableCell sx={cellStyle}>
+            {row?.modifiedTime && <OpenIconButton />}
+          </TableCell> */}
         </TableRow>
       ))}
     </TableBody>
