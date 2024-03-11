@@ -7,11 +7,11 @@ import {
   Typography,
 } from "@mui/material";
 import React from "react";
-import FilledButton from "../button/FilledButton";
+import FilledButton from "../../button/FilledButton";
 import SearchIcon from "@mui/icons-material/Search";
 import { HiFilter } from "react-icons/hi";
-import TableHeader2 from "../Common/TableHeader2";
-import { userRoleTableData } from "../../constants/userRoleTableData";
+import TableHeader2 from "../../Common/TableHeader2";
+import { userRoleTableData } from "../../../constants/userRoleTableData";
 import UserManagementTableBody from "./UserManagementTableBody";
 
 const styles = {

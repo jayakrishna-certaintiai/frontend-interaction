@@ -6,7 +6,7 @@ import {
   Checkbox,
   Typography,
 } from "@mui/material";
-import { wrapText } from "../../utils/helper/WrapText";
+import { wrapText } from "../../../utils/helper/WrapText";
 
 const cellStyle = {
   whiteSpace: "nowrap",
