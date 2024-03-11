@@ -1,7 +1,10 @@
-import { Box, Paper, Typography } from "@mui/material";
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
+import { Box, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useState } from "react";
+import UserRoleManagement from "../../components/Settings/UserRoleManagement";
+import ToolSettings from "../../components/Settings/ToolSettings";
+import UserManagement from "../../components/Settings/UserManagement";
+import AlertManagement from "../../components/Settings/AlertManagement";
+import CompanyProfileManagement from "../../components/Settings/CompanyProfileManagement";
 
 function Settings() {
   const [selectedTab, setSelectedTab] = useState(0);
@@ -10,158 +13,103 @@ function Settings() {
     setSelectedTab(newValue);
   };
 
+  const tabStyles = {
+    tabContainer: {
+      display: "flex",
+      width: "98%",
+      mx: "auto",
+      gap: "20px",
+    },
+    paper: {
+      boxShadow: "0px 3px 6px #0000001F",
+      display: "flex",
+      flexDirection: "column",
+      width: "23%",
+      borderRadius: "20px",
+      height: "100vh",
+      overflowY: "auto",
+    },
+    getTabStyle: (isSelected) => ({
+      fontSize: "13px",
+      fontWeight: 500,
+      borderBottom: 1,
+      borderColor: "divider",
+      backgroundColor: isSelected ? "rgba(0,163,152, 0.1)" : "#FFFFFF",
+      justifyContent: "flex-end",
+      display: "flex",
+      flexDirection: "row-reverse",
+      textTransform: "capitalize",
+      whiteSpace: "nowrap",
+      maxWidth: "100%",
+    }),
+    tabContent: {
+      boxShadow: "0px 3px 6px #0000001F",
+      display: "flex",
+      flexDirection: "column",
+      width: "77%",
+      borderRadius: "20px",
+      height: "100vh",
+      overflowY: "auto",
+    },
+    boxStyle: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      width: "100%",
+      mt: 3,
+      mb: 3,
+    },
+    heading: {
+      px: 2,
+      fontWeight: 500,
+      py: 2,
+      borderBottom: "2px solid #ddd",
+      fontSize: "13px",
+    },
+    tabStyle: {
+      borderRight: 1,
+      borderColor: "divider",
+      justifyContent: "flex-start",
+    },
+  };
+
+  const tabLabels = [
+    "Tool Settings",
+    "User Management",
+    "User Role Management",
+    "Alert Management",
+    "Company Profile Management",
+  ];
+
   return (
     <>
-      <Box
-        sx={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", mt: 3 }}
-      >
-        <Box
-          sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px" }}
-        >
-          <Paper
-            sx={{
-              boxShadow: "0px 3px 6px #0000001F",
-              display: "flex",
-              flexDirection: "column",
-              width: "20%",
-              borderRadius: "20px",
-              height: "100vh",
-              overflowY: "auto",
-            }}
-          >
-            <Typography variant="h5" gutterBottom>
-              Settings
-            </Typography>
+      <Box sx={tabStyles.boxStyle}>
+        <Box sx={tabStyles.tabContainer}>
+          <Paper sx={tabStyles.paper}>
+            <Typography sx={tabStyles.heading}>Settings</Typography>
             <Tabs
               orientation="vertical"
               value={selectedTab}
               onChange={handleTabChange}
-              sx={{ borderRight: 1, borderColor: 'divider', justifyContent: 'flex-start' }}
+              sx={tabStyles.tabStyle}
               textColor="#404040"
-              indicatorColor="rgba(0,163,152, 0.1)"
+              indicatorColor="primary"
             >
-              <Tab
-                label="Tool Settings"
-                sx={{
-                  typography: 'body1',
-                  borderBottom: 1,
-                  borderColor: 'divider',
-                  bgcolor: selectedTab === 0 ? 'rgba(0,163,152, 0.1)' : 'inherit',
-                  justifyContent: 'start',
-                  display: 'flex',
-                  flexDirection: 'row-reverse',
-                }}
-                style={{
-                  textTransform: 'capitalize'
-                }}
-              />
-              <Tab
-                label="User Management"
-                sx={{
-                  typography: 'body1',
-                  borderBottom: 1,
-                  borderColor: 'divider',
-                  bgcolor: selectedTab === 1 ? 'rgba(0,163,152, 0.1)' : 'inherit',
-                  justifyContent: 'start',
-                  display: 'flex',
-                  flexDirection: 'row-reverse',
-                }}
-                style={{
-                  textTransform: 'capitalize'
-                }}
-              />
-              <Tab
-                label="User Role Management"
-                sx={{
-                  typography: 'body1',
-                  borderBottom: 1,
-                  borderColor: 'divider',
-                  bgcolor: selectedTab === 2 ? 'rgba(0,163,152, 0.1)' : 'inherit',
-                  justifyContent: 'start',
-                  display: 'flex',
-                  flexDirection: 'row-reverse',
-                }}
-                style={{
-                  textTransform: 'capitalize'
-                }}
-              />
-              <Tab
-                label="Alert Management"
-                sx={{
-                  typography: 'body1',
-                  borderBottom: 1,
-                  borderColor: 'divider',
-                  bgcolor: selectedTab === 3 ? 'rgba(0,163,152, 0.1)' : 'inherit',
-                  justifyContent: 'start',
-                  display: 'flex',
-                  flexDirection: 'row-reverse',
-                }}
-                style={{
-                  textTransform: 'capitalize'
-                }}
-              />
-              <Tab
-                label="Company Profile Management"
-                sx={{
-                  typography: 'body1',
-                  borderBottom: 1,
-                  borderColor: 'divider',
-                  bgcolor: selectedTab === 4 ? 'rgba(0,163,152, 0.1)' : 'inherit',
-                  textAlign: 'left',
-                  justifyContent: 'start',
-                  display: 'flex',
-                  flexDirection: 'row-reverse',
-                }}
-                style={{
-                  textTransform: 'capitalize'
-                }}
-              />
-              {/* Add more tabs as needed */}
+              {tabLabels.map((label, index) => (
+                <Tab
+                  key={label}
+                  label={label}
+                  sx={tabStyles.getTabStyle(selectedTab === index)}
+                />
+              ))}
             </Tabs>
           </Paper>
-          <Paper
-            sx={{
-              boxShadow: "0px 3px 6px #0000001F",
-              display: "flex",
-              flexDirection: "column",
-              width: "80%",
-              borderRadius: "20px",
-              height: "100vh",
-              overflowY: "auto",
-            }}
-          >
-            {/* Content of the selected tab */}
-            {selectedTab === 0 && (
-              <div>
-                <Typography variant="h6">Tool Settings</Typography>
-                <Typography variant="body1">Coming Soon</Typography>
-              </div>
-            )}
-            {selectedTab === 1 && (
-              <div>
-                <Typography variant="h6">User Management</Typography>
-                <Typography variant="body1">Coming Soon</Typography>
-              </div>
-            )}
-            {selectedTab === 2 && (
-              <div>
-                <Typography variant="h6">User Role Management</Typography>
-                <Typography variant="body1">Coming Soon</Typography>
-              </div>
-            )}
-            {selectedTab === 3 && (
-              <div>
-                <Typography variant="h6">Alert Management</Typography>
-                <Typography variant="body1">Coming Soon</Typography>
-              </div>
-            )}
-            {selectedTab === 4 && (
-              <div>
-                <Typography variant="h6">Company Profile Management</Typography>
-                <Typography variant="body1">Coming Soon</Typography>
-              </div>
-            )}
-            {/* Add more content for each tab */}
+          <Paper sx={tabStyles.tabContent}>
+            {selectedTab === 0 && <ToolSettings />}
+            {selectedTab === 1 && <UserManagement />}
+            {selectedTab === 2 && <UserRoleManagement />}
+            {selectedTab === 3 && <AlertManagement />}
+            {selectedTab === 4 && <CompanyProfileManagement />}
           </Paper>
         </Box>
       </Box>
