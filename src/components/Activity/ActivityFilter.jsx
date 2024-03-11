@@ -6,7 +6,7 @@ import DateSelector from "../FilterComponents/DateSelector";
 import StatusSelector from "../FilterComponents/StatusSelector";
 import { ActivityContext } from "../../context/ActivityContext";
 
-const statuses = ["Open", "Closed"];
+const statuses = ["Active", "Inactive"];
 const activities = ["Interactions"];
 
 function ActivityFilter() {
