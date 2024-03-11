@@ -40,8 +40,8 @@ function ActivityTabTableBody({ data, tab }) {
   useEffect(() => {
     const initialStarredInteractions = new Set();
     data?.forEach((row) => {
-      if (row?.IsStarred) {
-        initialStarredInteractions?.add(row?.interactionID);
+      if (row?.isStarred === 1) {
+        initialStarredInteractions.add(row?.interactionID);
       }
     });
     setStarredInteractions(initialStarredInteractions);

@@ -1,0 +1,178 @@
+import {
+  Box,
+  InputAdornment,
+  InputBase,
+  Table,
+  TableContainer,
+  Typography,
+} from "@mui/material";
+import React, { useState } from "react";
+import FilledButton from "../button/FilledButton";
+import SelectBox from "../Common/SelectBox";
+import * as yup from "yup";
+import { useFormik } from "formik";
+import EditIcon from "@mui/icons-material/Edit";
+import SearchIcon from "@mui/icons-material/Search";
+import TableHeader2 from "../Common/TableHeader2";
+import { userRoleTableData } from "../../constants/userRoleTableData";
+import UserRoleManagementTableBody from "./UserRoleManagementTableBody";
+
+const validationSchema = yup.object({
+  userRole: yup
+    .string("Select Your User Role")
+    .required("User Role is required"),
+});
+
+const styles = {
+  box1Style: {
+    display: "flex",
+    justifyContent: "space-between",
+    p: 2,
+    borderBottom: "1px solid #E4E4E4",
+    alignItems: "center",
+  },
+  newCompanyButtonStyle: {
+    textTransform: "capitalize",
+    borderRadius: "20px",
+    backgroundColor: "#00A398",
+    mr: 2,
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
+  },
+  iconStyle: { fontSize: "17px", marginRight: "3px" },
+  searchIconStyle: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+  inputStyle: {
+    borderRadius: "20px",
+    width: "30%",
+    height: "40px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+};
+
+const titles = [
+  "CTO",
+  "President",
+  "VP",
+  "Director",
+  "Manager",
+  "Team Lead",
+  "Senior Engineer",
+  "Engineer",
+  "Consultant",
+  "Intern",
+];
+
+function UserRoleManagement() {
+  const [isEditMode, setIsEditMode] = useState(false);
+
+  const handleEditClick = () => {
+    setIsEditMode(true);
+  };
+
+  const handleCancelClick = () => {
+    setIsEditMode(false);
+  };
+
+  const handleSaveChangesClick = () => {
+    setIsEditMode(false);
+  };
+
+  const addUserRoleFormik = useFormik({
+    initialValues: {
+      userRole: null,
+    },
+
+    validationSchema: validationSchema,
+    onSubmit: (values) => {
+      console.log(values);
+    },
+  });
+
+  return (
+    <>
+      <Box sx={styles.box1Style}>
+        <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
+          User Role Management
+        </Typography>
+        <FilledButton btnname={"Create New User Role"} />
+      </Box>
+      <Box sx={styles.box1Style}>
+        <SelectBox
+          label="User Role"
+          name="userRole"
+          formik={addUserRoleFormik}
+          selectOptions={titles?.map((item) => ({
+            id: item,
+            name: item,
+          }))}
+        />
+        {!isEditMode ? (
+          <FilledButton
+            btnname={"Edit"}
+            onClick={handleEditClick}
+            Icon={<EditIcon />}
+          />
+        ) : (
+          <>
+            <Box sx={{ display: 'flex', gap: '10px' }}>
+              <FilledButton
+                btnname={"Cancel"}
+                onClick={handleCancelClick}
+                color="#9F9F9F"
+              />
+              <FilledButton
+                btnname={"Save Changes"}
+                onClick={handleSaveChangesClick}
+              />
+            </Box>
+          </>
+        )}
+      </Box>
+      <Box>
+        <Box sx={{ ...styles.box1Style, py: 1 }}>
+          <Typography sx={{ fontSize: "13px", fontWeight: 500 }}>
+            Modify Access
+          </Typography>
+          <InputBase
+            type="text"
+            placeholder="Search Feature..."
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styles.searchIconStyle} />
+              </InputAdornment>
+            }
+            sx={styles.inputStyle}
+          />
+        </Box>
+        <Box>
+          <TableContainer
+            sx={{
+              width: "100%",
+              maxHeight: "66.5vh",
+              overflowX: "auto",
+            }}
+          >
+            <Table
+              sx={{ minWidth: 650 }}
+              aria-label="simple table"
+              stickyHeader
+            >
+              <TableHeader2 tableData={userRoleTableData} />
+              <UserRoleManagementTableBody filledRows={userRoleTableData} />
+            </Table>
+          </TableContainer>
+        </Box>
+      </Box>
+    </>
+  );
+}
+
+export default UserRoleManagement;
