@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Table, TableContainer } from "@mui/material";
 import TableIntro from "../Common/TableIntro";
 import TableHeader from "../Common/TableHeader";
@@ -6,6 +6,7 @@ import CompanyTableBody from "./CompanyTableBody";
 import CustomPagination from "../Common/CustomPagination";
 import CompanyModal from "./CompanyModal";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { ClientContext } from "../../context/ClientContext";
 
 const tableData = {
   columns: [
@@ -58,6 +59,7 @@ function CompanyTableStack({
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const { setCurrentState, currentState } = useContext(ClientContext);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -112,6 +114,14 @@ function CompanyTableStack({
     }
   }, [data, search]);
 
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
+  useEffect(() => {
+    console.log("currentState:", currentState);
+  }, [currentState]);
+
   return (
     <>
       <TableIntro
@@ -129,6 +139,7 @@ function CompanyTableStack({
         appliedFilters={appliedFilters}
         createPermission={useHasAccessToFeature("F005", "P000000007")}
         searchPermission={useHasAccessToFeature("F005", "P000000009")}
+        onSelectedItem={handleSelectedHeaderItem}
       />
       <CompanyModal
         open={modalOpen}

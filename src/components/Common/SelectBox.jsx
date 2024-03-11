@@ -18,7 +18,7 @@ const styles = {
         padding: "0 0px",
         mt: -0.5,
         "&::placeholder": {
-          color: "#00A398",
+          color: "#bbbbbb",
           opacity: 1,
         },
       },

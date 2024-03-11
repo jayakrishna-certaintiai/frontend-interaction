@@ -16,6 +16,7 @@ export const ClientProvider = ({ children }) => {
   const [clearClientFilterTrigger, setClearClientFilterTrigger] =
     useState(false);
   const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
+  const [currentState, setCurrentState] = useState("All Clients");
 
   const triggerClientClearFilters = () => {
     setClearClientFilterTrigger((prev) => !prev);
@@ -59,7 +60,9 @@ export const ClientProvider = ({ children }) => {
     clearClientFilterTrigger,
     clientFilters,
     setClientFilters,
-    triggerClientClearFilters
+    triggerClientClearFilters,
+    setCurrentState,
+    currentState
   };
 
   return (

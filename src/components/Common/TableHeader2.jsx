@@ -4,10 +4,11 @@ import React from "react";
 const headerCellStyle = {
   fontSize: "13px",
   // fontWeight: 600,
-  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   whiteSpace: "nowrap",
   py: 1,
   textAlign: "center",
+  backgroundColor:"#ececec",
 };
 
 const headerRowStyle = {

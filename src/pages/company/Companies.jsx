@@ -42,7 +42,9 @@ function Companies() {
     setIsClientFilterApplied,
     fetchClientData,
     clientData,
+    currentState,
   } = useContext(ClientContext);
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
@@ -68,6 +70,20 @@ function Companies() {
     }
   }, []);
 
+  const fetchRecentlyViewedClientList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
+          "userid"
+        )}/get-recently-viewed?recentlyViewedFilters=['company']`
+      );
+      setRecentlyViewed(response.data.data);
+      console.log("recentlyViewed:", response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   const fetchData = async () => {
     // Check if data is cached
 
@@ -92,6 +108,10 @@ function Companies() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  useEffect(() => {
+    fetchRecentlyViewedClientList();
+  }, [currentState]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(data, "createdTime");

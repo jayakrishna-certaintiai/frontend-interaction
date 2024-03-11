@@ -322,7 +322,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 label="Status"
                 name="projectStatus"
                 formik={addProjectFormik}
-                selectOptions={["Active", "Deactive"]?.map((item) => ({
+                selectOptions={["Active", "Inactive"]?.map((item) => ({
                   id: item,
                   name: item,
                 }))}
