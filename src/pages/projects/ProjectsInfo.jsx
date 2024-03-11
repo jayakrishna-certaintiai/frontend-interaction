@@ -19,11 +19,12 @@ import {
   updateTimeDiff,
 } from "../../utils/helper/UpdateTimeDifference";
 // import RnDHistory from "../../components/Projects/RnDHistory";
+import toast, { Toaster } from "react-hot-toast";
 import Documents from "../../components/Projects/Documents";
 import { DocumentContext } from "../../context/DocumentContext";
-import toast, { Toaster } from "react-hot-toast";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -31,16 +32,23 @@ const fieldMapping = {
   Field2: "projectManager",
   Field3: "projectName",
 };
-const arr = [
-  { name: "Financial", isAuth: true },
-  { name: "Details", isAuth: true },
-  { name: "Team", isAuth: true },
-  { name: "Timesheets", isAuth: true },
-  { name: "Documents", isAuth: true },
-  { name: "R&D History", isAuth: true },
-  { name: "R&D Override", isAuth: true },
-];
+
 function ProjectsInfo() {
+  const arr = [
+    { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
+    { name: "Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
+    { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
+    { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
+    { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
+    {
+      name: "R&D History",
+      isAuth: useHasAccessToFeature("F022", "P000000003"),
+    },
+    {
+      name: "R&D Override",
+      isAuth: useHasAccessToFeature("F019", "P000000003"),
+    },
+  ];
   const { projects, fetchProjects, projectFilterState } =
     useContext(ProjectContext);
   const [selectedTab, setSelectedTab] = useState("Financial");
@@ -92,20 +100,27 @@ function ProjectsInfo() {
   const fetchData = async () => {
     try {
       if (projectId && companyId) {
-        
         const results = await Promise.allSettled([
           axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/get-team-members`
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${projectId}/get-team-members`
           ),
           axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/get-project-financials`
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${projectId}/get-project-financials`
           ),
 
           axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/project-details`
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${projectId}/project-details`
           ),
           axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/get-timesheets-by-project`
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+              "userid"
+            )}/${companyId}/${projectId}/get-timesheets-by-project`
           ),
         ]);
 
@@ -265,60 +280,65 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
-              {selectedTab === "Financial" && (
-                <Financial
-                  data={details?.overview}
-                  totalBudget={totalExpense}
-                  totalExpense={totalExpense}
-                  rndExpense={rndExpense}
-                  date={date}
-                  latestUpdateTime={latestDetailUpdateTime}
-                  modifiedBy={details?.modifiedBy}
-                />
-              )}
-              {selectedTab === "Details" && (
-                <Details
-                  data={details?.overview[0]}
-                  latestUpdateTime={latestDetailUpdateTime}
-                  modifiedBy={details?.modifiedBy}
-                  fetchData={fetchData}
-                  milestones={details?.milestones}
-                />
-              )}
-              {selectedTab === "Team" && (
-                <Team
-                  data={teamData}
-                  latestUpdateTime={latestTeamUpdateTime?.difference}
-                  modifiedBy={latestTeamUpdateTime?.modifiedBy}
-                  fetchTeamMembers={fetchData}
-                  details={details?.overview[0]}
-                />
-              )}
-              {selectedTab === "Timesheets" && (
-                <Timesheet
-                  data={timesheetData}
-                  latestUpdateTime={latestTimesheetUpdateTime?.difference}
-                  modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
-                />
-              )}
-              {selectedTab === "R&D History" && <ComingSoonTab />}
-              {selectedTab === "Documents" && (
-                <Documents
-                  data={documents}
-                  page="project"
-                  onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
-                  comId={companyId}
-                  comName={data?.companyName}
-                  projId={projectId}
-                  projName={data?.projectName}
-                  latestUpdateTime={latestDocumentUpdateTime?.difference}
-                  modifiedBy={latestDocumentUpdateTime?.modifiedBy}
-                />
-              )}
-              {selectedTab === "R&D Override" && <ComingSoonTab />}
-
-              {/* {selectedTab === "R&D History" && <RnDHistory />}
-              {selectedTab === "Documents" && <Documents />} */}
+              {useHasAccessToFeature("F014", "P000000003") &&
+                selectedTab === "Financial" && (
+                  <Financial
+                    data={details?.overview}
+                    totalBudget={totalExpense}
+                    totalExpense={totalExpense}
+                    rndExpense={rndExpense}
+                    date={date}
+                    latestUpdateTime={latestDetailUpdateTime}
+                    modifiedBy={details?.modifiedBy}
+                  />
+                )}
+              {useHasAccessToFeature("F015", "P000000003") &&
+                selectedTab === "Details" && (
+                  <Details
+                    data={details?.overview[0]}
+                    latestUpdateTime={latestDetailUpdateTime}
+                    modifiedBy={details?.modifiedBy}
+                    fetchData={fetchData}
+                    milestones={details?.milestones}
+                  />
+                )}
+              {useHasAccessToFeature("F017", "P000000003") &&
+                selectedTab === "Team" && (
+                  <Team
+                    data={teamData}
+                    latestUpdateTime={latestTeamUpdateTime?.difference}
+                    modifiedBy={latestTeamUpdateTime?.modifiedBy}
+                    fetchTeamMembers={fetchData}
+                    details={details?.overview[0]}
+                  />
+                )}
+              {useHasAccessToFeature("F018", "P000000003") &&
+                selectedTab === "Timesheets" && (
+                  <Timesheet
+                    data={timesheetData}
+                    latestUpdateTime={latestTimesheetUpdateTime?.difference}
+                    modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
+                  />
+                )}
+              {useHasAccessToFeature("F022", "P000000003") &&
+                selectedTab === "R&D History" && <ComingSoonTab />}
+              {useHasAccessToFeature("F021", "P000000003") &&
+                selectedTab === "Documents" && (
+                  <Documents
+                    data={documents}
+                    page="project"
+                    onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
+                    comId={companyId}
+                    comName={data?.companyName}
+                    projId={projectId}
+                    projName={data?.projectName}
+                    latestUpdateTime={latestDocumentUpdateTime?.difference}
+                    modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                  />
+                )}
+              {useHasAccessToFeature("F019", "P000000003") &&
+                selectedTab === "R&D Override" && <ComingSoonTab />}
+              {/* {selectedTab === "R&D History" && <RnDHistory />}*/}
             </Paper>
             <Paper
               sx={{

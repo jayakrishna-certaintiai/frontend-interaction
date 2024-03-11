@@ -5,6 +5,7 @@ import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import TeamTableBody from "./TeamTableBody";
 import TeamModal from "./Team/TeamModal";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
@@ -35,7 +36,13 @@ const tableData = {
   ],
 };
 
-function Team({ data, latestUpdateTime, modifiedBy, fetchTeamMembers, details }) {
+function Team({
+  data,
+  latestUpdateTime,
+  modifiedBy,
+  fetchTeamMembers,
+  details,
+}) {
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
@@ -57,22 +64,24 @@ function Team({ data, latestUpdateTime, modifiedBy, fetchTeamMembers, details })
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
-          <Button
-            sx={{
-              textTransform: "capitalize",
-              borderRadius: "20px",
-              backgroundColor: "#00A398",
-              color: "white",
-              mr: 2,
-              "&:hover": {
+          {useHasAccessToFeature("F017", "P000000007") && (
+            <Button
+              sx={{
+                textTransform: "capitalize",
+                borderRadius: "20px",
                 backgroundColor: "#00A398",
-              },
-            }}
-            onClick={() => setModalOpen(!modalOpen)}
-          >
-            <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-            New Team Member
-          </Button>
+                color: "white",
+                mr: 2,
+                "&:hover": {
+                  backgroundColor: "#00A398",
+                },
+              }}
+              onClick={() => setModalOpen(!modalOpen)}
+            >
+              <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
+              New Team Member
+            </Button>
+          )}
           <TeamModal
             fetchTeamMembers={fetchTeamMembers}
             open={modalOpen}

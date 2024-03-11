@@ -1,7 +1,6 @@
-import React from "react";
-import { Box, Button, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
-import SaveIcon from "@mui/icons-material/Save";
+import { Box, Button, Typography } from "@mui/material";
+import React from "react";
 
 const styles = {
   updateInfo: {
@@ -27,6 +26,7 @@ function UpdationDetails({
   edit,
   latestUpdateTime,
   modifiedBy,
+  isAuth = true,
 }) {
   return (
     <>
@@ -39,42 +39,37 @@ function UpdationDetails({
             Updated by: {modifiedBy}
           </Typography>
         </Box>
-        {edit ? (
-          <div style={{ display: "flex", gap: "20px" }}>
-            <Button
-              variant="contained"
-              sx={styles.editButton}
-              onClick={handleEditClick}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="contained"
-              sx={styles.editButton}
-              onClick={handleEditClick}
-            >
-              Save Changes
-            </Button>
-          </div>
-        ) : (
-          <Button
-            variant="contained"
-            startIcon={<EditIcon sx={styles.editIcon} />}
-            sx={styles.editButton}
-            onClick={handleEditClick}
-          >
-            Edit
-          </Button>
+        {isAuth && (
+          <>
+            {edit ? (
+              <div style={{ display: "flex", gap: "20px" }}>
+                <Button
+                  variant="contained"
+                  sx={styles.editButton}
+                  onClick={handleEditClick}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  sx={styles.editButton}
+                  onClick={handleEditClick}
+                >
+                  Save Changes
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="contained"
+                startIcon={<EditIcon sx={styles.editIcon} />}
+                sx={styles.editButton}
+                onClick={handleEditClick}
+              >
+                Edit
+              </Button>
+            )}
+          </>
         )}
-        {/* <Button
-            variant="contained"
-            sx={styles.editButton}
-            onClick={handleEditClick}
-          >
-            {!edit && <EditIcon sx={styles.editIcon} />}
-            {edit && <SaveIcon sx={styles.editIcon} />}
-            {edit ? "Save" : "Edit"}
-          </Button> */}
       </Box>
     </>
   );

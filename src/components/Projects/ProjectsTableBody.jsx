@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import ContactTableCell from "../Common/ContactTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
+import PortfolioTableCell from "../Common/PortfolioTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -32,9 +33,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <TableCell sx={cellStyle}>{row.projectIdentifier || ""}</TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
-            <TableCell sx={cellLinkStyle}>
-              <Link to="/portfolios">{row?.PortfolioName || ""}</Link>
-            </TableCell>
+            <PortfolioTableCell name={row?.PortfolioName || ""} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <ContactTableCell
               id={row?.contactId}

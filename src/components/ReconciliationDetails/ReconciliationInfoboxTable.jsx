@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Box,
   Table,
@@ -8,9 +7,10 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import React from "react";
 import ContactTableCell from "../Common/ContactTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
+import TimesheetTableCell from "../Common/TimesheetTableCell";
 
 const styles = {
   boxStyle: {
@@ -45,14 +45,6 @@ const styles = {
 };
 
 function ReconciliationInfoboxTable({ data }) {
-  const navigate = useNavigate();
-
-  const handleTimesheetClick = (timesheetId) => {
-    navigate(
-      `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
-    );
-  };
-
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -95,18 +87,10 @@ function ReconciliationInfoboxTable({ data }) {
                 <TableCell sx={styles.tableCell}>
                   {data?.reconcileRevision}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span onClick={() => handleTimesheetClick(data?.timesheetId)}>
-                    {data?.timesheetId}
-                  </span>
-                </TableCell>
+                <TimesheetTableCell
+                  name={data?.timesheetId}
+                  id={data?.timesheetId}
+                />
                 <TableCell sx={styles.tableCell}>
                   {data?.timesheetMonth && data?.timesheetYear
                     ? data?.timesheetMonth?.substring(0, 3) +

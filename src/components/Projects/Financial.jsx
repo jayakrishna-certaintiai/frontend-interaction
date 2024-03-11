@@ -1,5 +1,6 @@
-import React from "react";
 import { Box, InputBase, InputLabel } from "@mui/material";
+import React from "react";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import LineChart from "../Common/LineChart";
 import UpdationDetails from "../Common/UpdationDetails";
 
@@ -18,12 +19,24 @@ const styles = {
   },
 };
 
-function Financial({ data, totalExpense, totalBudget, rndExpense, date, latestUpdateTime, modifiedBy }) {
+function Financial({
+  data,
+  totalExpense,
+  totalBudget,
+  rndExpense,
+  date,
+  latestUpdateTime,
+  modifiedBy,
+}) {
   // console.log("data:", data)
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
-        <UpdationDetails latestUpdateTime={latestUpdateTime} modifiedBy={modifiedBy}/>
+        <UpdationDetails
+          isAuth={useHasAccessToFeature("F014", "P000000001")}
+          latestUpdateTime={latestUpdateTime}
+          modifiedBy={modifiedBy}
+        />
         <Box
           sx={{
             display: "flex",
@@ -38,7 +51,9 @@ function Financial({ data, totalExpense, totalBudget, rndExpense, date, latestUp
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${Number(data?.[0]?.TotalBudget)?.toLocaleString() || ""}`}
+              value={`$ ${
+                Number(data?.[0]?.TotalBudget)?.toLocaleString() || ""
+              }`}
               disabled
               // startAdornment={
               //   <InputAdornment position="start">$</InputAdornment>
@@ -50,7 +65,9 @@ function Financial({ data, totalExpense, totalBudget, rndExpense, date, latestUp
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${Number(data?.[0]?.TotalExpense)?.toLocaleString() || ""}`}
+              value={`$ ${
+                Number(data?.[0]?.TotalExpense)?.toLocaleString() || ""
+              }`}
               disabled
             />
           </Box>
@@ -59,7 +76,9 @@ function Financial({ data, totalExpense, totalBudget, rndExpense, date, latestUp
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${Number(data?.[0]?.RnDExpenseCumulative)?.toLocaleString() || ""}`}
+              value={`$ ${
+                Number(data?.[0]?.RnDExpenseCumulative)?.toLocaleString() || ""
+              }`}
               disabled
             />
           </Box>

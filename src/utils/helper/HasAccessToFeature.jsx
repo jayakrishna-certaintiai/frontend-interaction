@@ -23,7 +23,215 @@ const permissionMapingData = {
   Search: "P000000009",
 };
 
-// implement search permission on filter 
+const featureMappingData = [
+  {
+    featureId: "F001",
+    featureIdentifier: "platformusers",
+    featureTitle: "Platform Users",
+  },
+  {
+    featureId: "F002",
+    featureIdentifier: "platformusersprovidingaccess",
+    featureTitle: "Platform Users - Providing Access",
+  },
+  {
+    featureId: "F003",
+    featureIdentifier: "standarddasboard",
+    featureTitle: "Standard Dashboard",
+  },
+  {
+    featureId: "F004",
+    featureIdentifier: "platformcompanyaccountinfo",
+    featureTitle: "Platform Company account Info",
+  },
+  {
+    featureId: "F005",
+    featureIdentifier: "client",
+    featureTitle: "Client",
+  },
+  {
+    featureId: "F006",
+    featureIdentifier: "clienthighlights",
+    featureTitle: "Client Highlights",
+  },
+  {
+    featureId: "F007",
+    featureIdentifier: "clientdetails",
+    featureTitle: "Client Details",
+  },
+  {
+    featureId: "F008",
+    featureIdentifier: "clientprojects",
+    featureTitle: "Client Projects",
+  },
+  {
+    featureId: "F009",
+    featureIdentifier: "clientworkflows",
+    featureTitle: "Client Workflows",
+  },
+  {
+    featureId: "F010",
+    featureIdentifier: "clientdocuments",
+    featureTitle: "Client Documents",
+  },
+  {
+    featureId: "F011",
+    featureIdentifier: "clientcontacts",
+    featureTitle: "Client Contacts",
+  },
+  {
+    featureId: "F012",
+    featureIdentifier: "clientcontactfinance",
+    featureTitle: "Client Contact Finance",
+  },
+  {
+    featureId: "F013",
+    featureIdentifier: "project",
+    featureTitle: "Project",
+  },
+  {
+    featureId: "F014",
+    featureIdentifier: "projectfinancials",
+    featureTitle: "Project Financials",
+  },
+  {
+    featureId: "F015",
+    featureIdentifier: "projectdetails",
+    featureTitle: "Project Details",
+  },
+  {
+    featureId: "F016",
+    featureIdentifier: "projecthistory",
+    featureTitle: "Project History",
+  },
+  {
+    featureId: "F017",
+    featureIdentifier: "projectteammembers",
+    featureTitle: "Project Team Members",
+  },
+  {
+    featureId: "F018",
+    featureIdentifier: "projecttimesheet",
+    featureTitle: "Project Timesheet",
+  },
+  {
+    featureId: "F019",
+    featureIdentifier: "projectrndoverride",
+    featureTitle: "Project R&D Override",
+  },
+  {
+    featureId: "F020",
+    featureIdentifier: "projectjournal",
+    featureTitle: "Project Journal",
+  },
+  {
+    featureId: "F021",
+    featureIdentifier: "projectdocuments",
+    featureTitle: "Project Documents",
+  },
+  {
+    featureId: "F022",
+    featureIdentifier: "projectrndhistory",
+    featureTitle: "Project R&D History",
+  },
+  {
+    featureId: "F023",
+    featureIdentifier: "interactions",
+    featureTitle: "Interactions",
+  },
+  {
+    featureId: "F024",
+    featureIdentifier: "tasks",
+    featureTitle: "Tasks",
+  },
+  {
+    featureId: "F025",
+    featureIdentifier: "claims",
+    featureTitle: "Claims",
+  },
+  {
+    featureId: "F026",
+    featureIdentifier: "claimsrelatedprojects",
+    featureTitle: "Claims Related Projects",
+  },
+  {
+    featureId: "F027",
+    featureIdentifier: "claimssummary",
+    featureTitle: "Claims Summary",
+  },
+  {
+    featureId: "F028",
+    featureIdentifier: "standardreports",
+    featureTitle: "Standard Reports",
+  },
+  {
+    featureId: "F029",
+    featureIdentifier: "documents",
+    featureTitle: "Documents",
+  },
+  {
+    featureId: "F030",
+    featureIdentifier: "workbench",
+    featureTitle: "Workbench",
+  },
+  {
+    featureId: "F031",
+    featureIdentifier: "standardworkflows",
+    featureTitle: "Standard Workflows",
+  },
+  {
+    featureId: "F032",
+    featureIdentifier: "portfolio",
+    featureTitle: "Portfolio",
+  },
+  {
+    featureId: "F033",
+    featureIdentifier: "contacts",
+    featureTitle: "Contacts",
+  },
+  {
+    featureId: "F034",
+    featureIdentifier: "contactsdetails",
+    featureTitle: "Contacts Details",
+  },
+  {
+    featureId: "F035",
+    featureIdentifier: "contactsprojects",
+    featureTitle: "Contacts Projects",
+  },
+  {
+    featureId: "F036",
+    featureIdentifier: "contactsrdexpense",
+    featureTitle: "Contacts R&D Expense",
+  },
+  {
+    featureId: "F037",
+    featureIdentifier: "contactsalary",
+    featureTitle: "Contact Salary",
+  },
+  {
+    featureId: "F038",
+    featureIdentifier: "trainingdocumentation",
+    featureTitle: "Training & Documentation",
+  },
+  {
+    featureId: "F039",
+    featureIdentifier: "homepagekpis",
+    featureTitle: "Home Page - KPIs",
+  },
+  {
+    featureId: "F040",
+    featureIdentifier: "homepageactivitysection",
+    featureTitle: "Home Page - Activity section",
+  },
+  {
+    featureId: "F041",
+    featureIdentifier: "homepagealertssection",
+    featureTitle: "Home Page - Alerts section",
+  },
+];
+
+// implement search permission on filter
 
 const data = [
   {
