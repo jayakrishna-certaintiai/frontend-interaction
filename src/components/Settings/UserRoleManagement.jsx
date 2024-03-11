@@ -127,10 +127,12 @@ function UserRoleManagement() {
                 btnname={"Cancel"}
                 onClick={handleCancelClick}
                 color="#9F9F9F"
+                Icon={<></>}
               />
               <FilledButton
                 btnname={"Save Changes"}
                 onClick={handleSaveChangesClick}
+                Icon={<></>}
               />
             </Box>
           </>

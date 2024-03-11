@@ -1,9 +1,132 @@
-import React from 'react'
+import {
+  Box,
+  InputAdornment,
+  InputBase,
+  Table,
+  TableContainer,
+  Typography,
+} from "@mui/material";
+import React from "react";
+import FilledButton from "../button/FilledButton";
+import SearchIcon from "@mui/icons-material/Search";
+import { HiFilter } from "react-icons/hi";
+import TableHeader2 from "../Common/TableHeader2";
+import { userRoleTableData } from "../../constants/userRoleTableData";
+import UserManagementTableBody from "./UserManagementTableBody";
+
+const styles = {
+  box1Style: {
+    display: "flex",
+    justifyContent: "space-between",
+    p: 2,
+    borderBottom: "1px solid #E4E4E4",
+    alignItems: "center",
+  },
+  newCompanyButtonStyle: {
+    textTransform: "capitalize",
+    borderRadius: "20px",
+    backgroundColor: "#00A398",
+    mr: 2,
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
+  },
+  iconStyle: { fontSize: "17px", marginRight: "3px" },
+  searchIconStyle: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+  inputStyle: {
+    borderRadius: "20px",
+    width: "55%",
+    height: "32px",
+    border: "1px solid #9F9F9F",
+  },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    cursor: "pointer",
+  },
+};
+
+const tableData = {
+  columns: [
+    "Name",
+    "Client",
+    "Title",
+    "User Role",
+    "Status",
+    "Email Address",
+    "Last Signin Activity",
+    "Session",
+    "",
+  ],
+  rows: [
+    {
+      id: 1,
+      name: "Adam Smith",
+      client: "Apple Inc.",
+      title: "Finance Head",
+      userRole: "Admin",
+      status: "Activation Pending",
+      email: "adam.smith@apple.com",
+      lastSignin: "Signed out 18/11/2023 12:34:26",
+      session: "",
+    },
+  ],
+};
 
 function UserManagement() {
   return (
-    <div>UserManagement</div>
-  )
+    <>
+      <Box sx={styles.box1Style}>
+        <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
+          User Role Management
+        </Typography>
+        <Box
+          sx={{
+            display: "flex",
+            gap: "10px",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <FilledButton btnname={"New User"} />
+          <InputBase
+            type="text"
+            placeholder="Search..."
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styles.searchIconStyle} />
+              </InputAdornment>
+            }
+            sx={styles.inputStyle}
+          />
+          <HiFilter style={styles.filterDownloadStyle} />
+        </Box>
+      </Box>
+      <Box>
+        <TableContainer
+          sx={{
+            width: "100%",
+            maxHeight: "89.5vh",
+            overflowX: "auto",
+          }}
+        >
+          <Table sx={{ minWidth: 650 }} aria-label="simple table" stickyHeader>
+            <TableHeader2 tableData={tableData} />
+            <UserManagementTableBody filledRows={tableData.rows} />
+          </Table>
+        </TableContainer>
+      </Box>
+    </>
+  );
 }
 
-export default UserManagement
+export default UserManagement;
