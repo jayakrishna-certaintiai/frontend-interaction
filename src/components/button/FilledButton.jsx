@@ -1,7 +1,8 @@
 import { Button } from "@mui/material";
 import React from "react";
+import AddIcon from "@mui/icons-material/Add";
 
-const FilledButton = ({ btnname, onClick, Icon, color = "#00A398" }) => {
+const FilledButton = ({ btnname, onClick, Icon = <AddIcon />, color = "#00A398" }) => {
   return (
     <Button
       variant="contained"
@@ -13,6 +14,7 @@ const FilledButton = ({ btnname, onClick, Icon, color = "#00A398" }) => {
         textTransform: "none",
         "&:hover": { backgroundColor: color },
         fontSize: "0.82rem",
+        height: "32px"
       }}
       startIcon={Icon}
       onClick={onClick}
