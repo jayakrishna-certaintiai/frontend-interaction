@@ -8,6 +8,7 @@ import TableHeader from "../Common/TableHeader";
 import TableIntro from "../Common/TableIntro";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
@@ -139,6 +140,8 @@ function ProjectsTableStack({ latestUpdateTime }) {
         latestUpdateTime={latestUpdateTime}
         onApplyFilters={applyFiltersAndFetch}
         appliedFilters={appliedFilters}
+        createPermission={useHasAccessToFeature("F013", "P000000007")}
+        searchPermission={useHasAccessToFeature("F013", "P000000009")}
       />
       <ProjectModal
         open={modalOpen}

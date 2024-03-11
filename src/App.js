@@ -62,12 +62,12 @@ function App() {
     {
       path: "clients/info",
       element: <CompanyInfo />,
-      isAuth: useHasAccessToFeature("F005", "P000000004"),
+      isAuth: true,
     },
     {
       path: "projects",
       element: <Projects />,
-      isAuth: useHasAccessToFeature("F026", "P000000003"),
+      isAuth: useHasAccessToFeature("F013", "P000000003"),
     },
     {
       path: "projects/info",
@@ -77,7 +77,7 @@ function App() {
     {
       path: "timesheets",
       element: <Timesheets />,
-      isAuth: useHasAccessToFeature("F018", "P000000003"),
+      isAuth: true,
     },
     {
       path: "timesheets/details",

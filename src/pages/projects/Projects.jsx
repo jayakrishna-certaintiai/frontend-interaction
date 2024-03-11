@@ -13,6 +13,7 @@ import {
   getMonthYear,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const chartPaperStyle = {
   p: 1,
@@ -126,18 +127,20 @@ function Projects() {
           />
         </Paper>
       </Box>
-      <Paper
-        sx={{
-          width: "98%",
-          mx: "auto",
-          mt: 2,
-          borderRadius: "25px",
-          mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
-        }}
-      >
-        <ProjectsTableStack latestUpdateTime={latestUpdateTime?.difference} />
-      </Paper>
+      {useHasAccessToFeature("F013", "P000000008") && (
+        <Paper
+          sx={{
+            width: "98%",
+            mx: "auto",
+            mt: 2,
+            borderRadius: "25px",
+            mb: 3,
+            boxShadow: "0px 3px 6px #0000001F",
+          }}
+        >
+          <ProjectsTableStack latestUpdateTime={latestUpdateTime?.difference} />
+        </Paper>
+      )}
     </>
   );
 }

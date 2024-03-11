@@ -9,6 +9,7 @@ import MiniTableHeader from "../Common/MiniTableHeader";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import DocumentsModal from "../Documents/DocumentsModal";
 import DocumentTableBody from "./DocumentTableBody";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: ["Name", "Category", "Uploaded On", "Uploaded By", ""],
@@ -110,22 +111,24 @@ function Documents({
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
-          <Button
-            sx={{
-              textTransform: "capitalize",
-              borderRadius: "20px",
-              backgroundColor: "#00A398",
-              color: "white",
-              mr: 2,
-              "&:hover": {
+          {useHasAccessToFeature("F021", "P000000002") && (
+            <Button
+              sx={{
+                textTransform: "capitalize",
+                borderRadius: "20px",
                 backgroundColor: "#00A398",
-              },
-            }}
-            onClick={handleUploadClick}
-          >
-            <GoUpload style={{ fontSize: "17px", marginRight: "3px" }} />
-            Upload
-          </Button>
+                color: "white",
+                mr: 2,
+                "&:hover": {
+                  backgroundColor: "#00A398",
+                },
+              }}
+              onClick={handleUploadClick}
+            >
+              <GoUpload style={{ fontSize: "17px", marginRight: "3px" }} />
+              Upload
+            </Button>
+          )}
         </Box>
         <DocumentsModal
           open={modalOpen}

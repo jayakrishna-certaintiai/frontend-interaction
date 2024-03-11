@@ -1,8 +1,9 @@
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
+import React from "react";
+import { Link } from "react-router-dom";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
 import CompanyTableCell from "../Common/CompanyTableCell";
+import TimesheetTableCell from "../Common/TimesheetTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -20,14 +21,6 @@ const cellLinkStyle = {
 };
 
 function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
-  const navigate = useNavigate();
-
-  const handleTimesheetClick = (timesheetId) => {
-    navigate(
-      `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
-    );
-  };
-
   return (
     <>
       <TableBody>
@@ -36,11 +29,10 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <span onClick={() => handleTimesheetClick(row?.timesheetId)}>
-                {row?.timesheetIdentifier || ""}
-              </span>
-            </TableCell>
+            <TimesheetTableCell
+              name={row?.timesheetIdentifier}
+              id={row?.timesheetId}
+            />
             <TableCell sx={cellStyle}>
               {row?.month && row?.year ? row?.month + " " + row?.year : ""}
             </TableCell>
@@ -51,7 +43,9 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellLinkStyle}>
               <Link to="/contacts/info">{row?.uploadedBy || ""}</Link>
             </TableCell>
-            <TableCell sx={cellStyle}>{row.timesheetNonRnDHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row.timesheetNonRnDHours || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row.timesheetRnDHours || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row.timesheetUncertainHours || ""}
