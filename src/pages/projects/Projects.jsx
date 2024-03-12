@@ -32,7 +32,7 @@ const layoutBoxStyle = {
 };
 
 function Projects() {
-  const { projects } = useContext(ProjectContext);
+  const { projects, currentState } = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
   const [projectTtc, setProjectTtc] = useState(null);
   const [projectUnc, setProjectUnc] = useState(null);
@@ -41,6 +41,7 @@ function Projects() {
   const [uncertainHours, setUncertainHours] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [labelObj, setLabelObj] = useState(null);
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const fetchProjectKPIData = async () => {
     try {
@@ -59,9 +60,28 @@ function Projects() {
       console.error(error);
     }
   };
+
+  const fetchRecentlyViewedProjectsList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
+          "userid"
+        )}/get-recently-viewed?recentlyViewedFilters=projects`
+      );
+      setRecentlyViewed(response.data.data);
+      console.log("recentlyViewed:", response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useEffect(() => {
     fetchProjectKPIData();
   }, []);
+
+  useEffect(() => {
+    fetchRecentlyViewedProjectsList();
+  }, [currentState]);
 
   useEffect(() => {
     const timeDifference = getTimeDifference(projects, "modifiedTime");
@@ -93,7 +113,7 @@ function Projects() {
     format: "{text}",
     overflow: "justify",
   };
-  // console.log("ttc", ttc);
+
   return (
     <>
       <Box sx={layoutBoxStyle}>
@@ -138,7 +158,10 @@ function Projects() {
             boxShadow: "0px 3px 6px #0000001F",
           }}
         >
-          <ProjectsTableStack latestUpdateTime={latestUpdateTime?.difference} />
+          <ProjectsTableStack
+            latestUpdateTime={latestUpdateTime?.difference}
+            recentlyViewed={recentlyViewed}
+          />
         </Paper>
       )}
     </>

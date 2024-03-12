@@ -13,6 +13,7 @@ import { ContactContext } from "../../context/ContactContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const tableData = {
   columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
@@ -45,7 +46,10 @@ function Contacts() {
     fetchContactData,
     contactFilterState,
     setIsContactFilterApplied,
+    setCurrentState,
+    currentState,
   } = useContext(ContactContext);
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
 
@@ -53,6 +57,28 @@ function Contacts() {
     Clients: contactFilterState.company,
     Title: contactFilterState.titleName,
   };
+
+  useEffect(() => {
+    const shouldFetchWithFiltersContact =
+      contactFilterState.companyId.length > 0 ||
+      contactFilterState.titleName !== "";
+    if (shouldFetchWithFiltersContact) {
+      let contactOptions = {
+        ...(contactFilterState.companyId.length > 0 && {
+          companyIds: contactFilterState.companyId,
+        }),
+        ...(contactFilterState.titleName !== "" && {
+          employeeTitles: [contactFilterState.titleName],
+        }),
+      };
+      fetchContactData(contactOptions);
+    } else {
+      fetchContactData();
+    }
+    setCurrentState(
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+    );
+  }, []);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -62,6 +88,24 @@ function Contacts() {
       toast.error("Please select at least one filter.");
     }
   };
+
+  const fetchRecentlyViewedContactsList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
+          "userid"
+        )}/get-recently-viewed?recentlyViewedFilters=contact`
+      );
+      setRecentlyViewed(response.data.data);
+      console.log("recentlyViewed:", response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchRecentlyViewedContactsList();
+  }, [currentState]);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -126,8 +170,10 @@ function Contacts() {
   };
 
   useEffect(() => {
-    if (contactData) {
-      const filteredData = contactData?.filter(
+    let currentData =
+      currentState === "All Contacts" ? contactData : recentlyViewed;
+    if (currentData) {
+      const filteredData = currentData?.filter(
         (task) =>
           task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -138,7 +184,7 @@ function Contacts() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [contactData, search]);
+  }, [contactData, search, recentlyViewed]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(contactData, "modifiedTime");
@@ -166,6 +212,9 @@ function Contacts() {
 
   const isCreate = useHasAccessToFeature("F033", "P000000007");
   const isSearch = useHasAccessToFeature("F033", "P000000009");
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
 
   return (
     <>
@@ -198,6 +247,7 @@ function Contacts() {
             appliedFilters={appliedFilters}
             createPermission={isCreate}
             searchPermission={isSearch}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <ContactModal
             open={modalOpen}

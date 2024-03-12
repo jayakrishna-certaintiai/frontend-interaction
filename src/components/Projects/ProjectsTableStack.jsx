@@ -9,6 +9,7 @@ import TableIntro from "../Common/TableIntro";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const tableData = {
   columns: [
@@ -24,9 +25,14 @@ const tableData = {
   ],
 };
 
-function ProjectsTableStack({ latestUpdateTime }) {
-  const { projects, fetchProjects, projectFilterState } =
-    useContext(ProjectContext);
+function ProjectsTableStack({ latestUpdateTime, recentlyViewed }) {
+  const {
+    projects,
+    fetchProjects,
+    projectFilterState,
+    setCurrentState,
+    currentState,
+  } = useContext(ProjectContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [modalOpen, setModalOpen] = useState(false);
@@ -104,8 +110,9 @@ function ProjectsTableStack({ latestUpdateTime }) {
   };
 
   useEffect(() => {
-    if (projects) {
-      const filteredData = projects?.filter(
+    let currentData = currentState==="All Projects" ? projects : recentlyViewed
+    if (currentData) {
+      const filteredData = currentData?.filter(
         (task) =>
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -118,16 +125,28 @@ function ProjectsTableStack({ latestUpdateTime }) {
           task?.accountingYear?.toString()?.includes(search) ||
           task?.TotalExpense?.toString()?.includes(search) ||
           task?.RnDExpenseCumulative?.toString()?.includes(search)
-        // Add more conditions as needed TotalExpense RnDExpenseCumulative
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [projects, search]);
+  }, [projects, search, recentlyViewed]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
+    );
+  }, []);
+
   return (
     <>
       <TableIntro
-        heading={"All Projects"}
+        heading={
+          pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
+        }
         btnName={"New Project"}
         page={"project"}
         data={projects}
@@ -142,6 +161,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         appliedFilters={appliedFilters}
         createPermission={useHasAccessToFeature("F013", "P000000007")}
         searchPermission={useHasAccessToFeature("F013", "P000000009")}
+        onSelectedItem={handleSelectedHeaderItem}
       />
       <ProjectModal
         open={modalOpen}
@@ -152,7 +172,9 @@ function ProjectsTableStack({ latestUpdateTime }) {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           <ProjectsTableBody
-            data={currentData}
+            data={
+              currentState === "All Projects" ? currentData : recentlyViewed
+            }
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
           />

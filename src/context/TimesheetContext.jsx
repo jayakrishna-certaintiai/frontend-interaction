@@ -1,6 +1,7 @@
 import React, { createContext, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import axios from "axios";
+import { pinnedObject } from "../constants/PinnedString";
 
 export const TimesheetContext = createContext();
 
@@ -20,6 +21,9 @@ export const TimesheetProvider = ({ children }) => {
     useState(false);
   const [isTimesheetFilterApplied, setIsTimesheetFilterApplied] =
     useState(false);
+    const [currentState, setCurrentState] = useState(
+      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    );
 
   const triggerTimesheetClearFilters = () => {
     setClearTimesheetFilterTrigger((prev) => !prev);
@@ -73,6 +77,8 @@ export const TimesheetProvider = ({ children }) => {
         clearTimesheetFilterTrigger,
         isTimesheetFilterApplied,
         setIsTimesheetFilterApplied,
+        currentState,
+        setCurrentState,
       }}
     >
       {children}

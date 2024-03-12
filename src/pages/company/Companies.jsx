@@ -10,6 +10,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import toast, { Toaster } from "react-hot-toast";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const chartPaperStyle = {
   p: 1,
@@ -43,6 +44,7 @@ function Companies() {
     fetchClientData,
     clientData,
     currentState,
+    setCurrentState
   } = useContext(ClientContext);
   const [recentlyViewed, setRecentlyViewed] = useState([]);
 
@@ -75,7 +77,7 @@ function Companies() {
       const response = await axios.get(
         `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
           "userid"
-        )}/get-recently-viewed?recentlyViewedFilters=['company']`
+        )}/get-recently-viewed?recentlyViewedFilters=company`
       );
       setRecentlyViewed(response.data.data);
       console.log("recentlyViewed:", response.data.data);
@@ -85,8 +87,6 @@ function Companies() {
   };
 
   const fetchData = async () => {
-    // Check if data is cached
-
     try {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${
@@ -107,6 +107,9 @@ function Companies() {
 
   useEffect(() => {
     fetchData();
+    setCurrentState(
+      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
+    );
   }, []);
 
   useEffect(() => {
@@ -179,7 +182,7 @@ function Companies() {
           sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
         >
           <CompanyTableStack
-            data={clientData}
+            data={currentState === "All Clients" ? clientData : recentlyViewed}
             getData={fetchClientData}
             latestUpdateTime={latestUpdateTime}
             onApplyFilters={applyFiltersAndFetch}

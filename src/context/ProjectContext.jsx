@@ -1,6 +1,7 @@
 import React, { createContext, useState, useEffect } from "react";
 import axios from "axios";
 import { BaseURL } from "../constants/Baseurl";
+import { pinnedObject } from "../constants/PinnedString";
 
 export const ProjectContext = createContext();
 
@@ -17,13 +18,15 @@ export const ProjectProvider = ({ children }) => {
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] =
     useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
+  const [currentState, setCurrentState] = useState(
+    pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
+  );
 
   const triggerProjectClearFilters = () => {
     setClearProjectFilterTrigger((prev) => !prev);
   };
 
   const fetchProjects = async (options = {}) => {
-    
     const queryParams = new URLSearchParams();
     if (options.companyId)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
@@ -36,9 +39,9 @@ export const ProjectProvider = ({ children }) => {
       );
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/a0ds/get-projects${
-      queryString ? `?${queryString}` : ""
-    }`;
+    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+      "userid"
+    )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
       const response = await axios.get(url);
@@ -59,6 +62,8 @@ export const ProjectProvider = ({ children }) => {
         clearProjectFilterTrigger,
         isProjectFilterApplied,
         setIsProjectFilterApplied,
+        setCurrentState,
+        currentState,
       }}
     >
       {children}
