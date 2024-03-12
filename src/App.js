@@ -77,7 +77,7 @@ function App() {
     {
       path: "timesheets",
       element: <Timesheets />,
-      isAuth: true,
+      isAuth: useHasAccessToFeature("F018", "P000000003"),
     },
     {
       path: "timesheets/details",
@@ -111,10 +111,10 @@ function App() {
       element: <Documents />,
       isAuth: useHasAccessToFeature("F029", "P000000003"),
     },
-    { path: "news", element: <ComingSoon />, isAuth: true },
+    { path: "news", element: <ComingSoon />, isAuth: false },
     { path: "settings", element: <Settings />, isAuth: true },
-    { path: "workflows", element: <ComingSoon />, isAuth: true },
-    { path: "reports", element: <ComingSoon />, isAuth: true },
+    { path: "workflows", element: <ComingSoon />, isAuth: false },
+    { path: "reports", element: <ComingSoon />, isAuth: false },
     { path: "users", element: <ComingSoon />, isAuth: true },
     { path: "alerts", element: <Alerts />, isAuth: true },
   ];

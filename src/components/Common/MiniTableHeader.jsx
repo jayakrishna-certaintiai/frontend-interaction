@@ -7,7 +7,7 @@ const headerCellStyle = {
   borderRight: "1px solid #ddd",
   whiteSpace: "nowrap",
   px: 0.5,
-  py: 0,
+  py: 1,
   textAlign: "center",
   backgroundColor:"#ececec",
 };
@@ -27,7 +27,8 @@ function MiniTableHeader({ tableData }) {
       <TableHead>
         <TableRow sx={headerRowStyle}>
           <TableCell sx={headerCellStyle}>
-            <Checkbox sx={headerCheckboxStyle} />
+            {/* <Checkbox sx={headerCheckboxStyle} /> */}
+            {/* Sl. No. */}
           </TableCell>
           {tableData.columns.map((column, index) => (
             <TableCell key={index} sx={headerCellStyle}>

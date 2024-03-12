@@ -211,7 +211,28 @@ function ProjectsInfo() {
       toast.error("Please select at least one filter.");
     }
   };
-
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState.companyId.length > 0 ||
+      projectFilterState.portfolioId.length > 0 ||
+      projectFilterState.accountingYear.length > 0;
+    if (shouldFetchWithFiltersProjects) {
+      let options = {
+        ...(projectFilterState.companyId.length > 0 && {
+          companyId: projectFilterState.companyId,
+        }),
+        ...(projectFilterState.portfolioId.length > 0 && {
+          portfolioId: projectFilterState.portfolioId,
+        }),
+        ...(projectFilterState.accountingYear.length > 0 && {
+          accountingYear: projectFilterState.accountingYear,
+        }),
+      };
+      fetchProjects(options);
+    } else {
+      fetchProjects();
+    }
+  }, []);
   return (
     <>
       <Box

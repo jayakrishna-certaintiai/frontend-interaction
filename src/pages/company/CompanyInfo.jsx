@@ -103,6 +103,30 @@ function CompanyInfo() {
     }
   };
 
+  useEffect(() => {
+    const shouldFetchWithFiltersClient =
+      clientFilters.location || clientFilters.type;
+    if (shouldFetchWithFiltersClient) {
+      let clientOptions = {
+        ...(clientFilters.location && {
+          location: clientFilters.location,
+        }),
+        ...(clientFilters.NoOfProjects && {
+          minProjectsCount: clientFilters.NoOfProjects[0],
+        }),
+        ...(clientFilters.NoOfProjects && {
+          maxProjectsCount: clientFilters.NoOfProjects[1],
+        }),
+        ...(clientFilters.type && {
+          companyType: clientFilters.type,
+        }),
+      };
+      fetchClientData(clientOptions);
+    } else {
+      fetchClientData();
+    }
+  }, []);
+
   const fetchCompanyDetails = async () => {
     try {
       const response1 = await axios.get(

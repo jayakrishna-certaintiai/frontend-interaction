@@ -182,11 +182,11 @@ function InfoboxHeader({ head, page, projectId, comId, fetchCompanyContacts }) {
           </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
-          {page === "projects" && (
+          {/* {page === "projects" && (
             <Button variant="contained" sx={styles.buttonStyle}>
               Summary
             </Button>
-          )}
+          )} */}
           {useHasAccessToFeature("F033", "P000000007") &&
             page === "companies" && (
               <Button
