@@ -7,6 +7,7 @@ import CustomPagination from "../Common/CustomPagination";
 import CompanyModal from "./CompanyModal";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { ClientContext } from "../../context/ClientContext";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const tableData = {
   columns: [
@@ -125,7 +126,9 @@ function CompanyTableStack({
   return (
     <>
       <TableIntro
-        heading={"All Clients"}
+        heading={
+          pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+        }
         btnName={"New Client"}
         page={"company"}
         currentPage={currentPage}
