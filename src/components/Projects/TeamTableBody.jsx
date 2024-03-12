@@ -31,12 +31,12 @@ function TeamTableBody({ filledRows }) {
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <Link to="/projects/info">
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {/* <Link to="/projects/info"> */}
                 {row?.contactFirstName && row?.contactLastName
                   ? row.contactFirstName + " " + row.contactLastName
                   : ""}
-              </Link>
+              {/* </Link> */}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>

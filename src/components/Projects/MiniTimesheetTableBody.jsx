@@ -1,7 +1,7 @@
+import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { TableBody, TableRow, TableCell } from "@mui/material";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
+import TimesheetTableCell from "../Common/TimesheetTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -21,17 +21,10 @@ const cellLinkStyle = {
 };
 
 function MiniTimesheetTableBody({ filledRows }) {
-  const navigate = useNavigate();
   const rows = Array.from(
     { length: 10 },
     (_, index) => filledRows?.[index] || null
   );
-
-  const handleTimesheetClick = (timesheetId) => {
-    navigate(
-      `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
-    );
-  };
 
   return (
     <>
@@ -40,13 +33,13 @@ function MiniTimesheetTableBody({ filledRows }) {
           <TableRow key={rowIndex}>
             {/* <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell> */}
             <TableCell sx={cellStyle}>
-              <Link to="/projects/info">
-                {row?.timesheetMonth && row?.timesheetYear
-                  ? row?.timesheetMonth?.substring(0, 3) +
-                    " " +
-                    row?.timesheetYear
-                  : ""}
-              </Link>
+              {/* <Link to="/projects/info"> */}
+              {row?.timesheetMonth && row?.timesheetYear
+                ? row?.timesheetMonth?.substring(0, 3) +
+                  " " +
+                  row?.timesheetYear
+                : ""}
+              {/* </Link> */}
             </TableCell>
             <TableCell
               sx={{
@@ -57,11 +50,7 @@ function MiniTimesheetTableBody({ filledRows }) {
             >
               {row?.reconcileStatus || ""}
             </TableCell>
-            <TableCell sx={{ ...cellLinkStyle }}>
-              <span onClick={() => handleTimesheetClick(row?.timesheetId)}>
-                {row?.timesheetId}
-              </span>
-            </TableCell>
+            <TimesheetTableCell name={row?.timesheetId} id={row?.timesheetId} />
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>

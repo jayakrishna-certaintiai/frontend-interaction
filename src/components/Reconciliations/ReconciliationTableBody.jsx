@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
+import TimesheetTableCell from "../Common/TimesheetTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -28,12 +29,6 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
     );
   };
 
-  const handleTimesheetClick = (timesheetId) => {
-    navigate(
-      `/timesheets/details?timesheetId=${encodeURIComponent(timesheetId)}`
-    );
-  };
-
   return (
     <>
       <TableBody>
@@ -48,11 +43,7 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
               </span>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.reconcileRevision || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>
-              <span onClick={() => handleTimesheetClick(row?.timesheetId)}>
-                {row?.timesheetId}
-              </span>
-            </TableCell>
+            <TimesheetTableCell name={row?.timesheetId} id={row?.timesheetId} />
             <TableCell sx={cellStyle}>
               {row?.timesheetMonth && row?.timesheetYear
                 ? row?.timesheetMonth + "/" + row?.timesheetYear

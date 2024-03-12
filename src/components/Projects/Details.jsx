@@ -9,6 +9,7 @@ import AdditionalDetails from "./Details/AdditionalDetails";
 import BasicDetails from "./Details/BasicDetails";
 import Milestones from "./Details/Milestones";
 import ProjectTimeline from "./Details/ProjectTimeline";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const styles = {
   mainBox: {
@@ -68,7 +69,13 @@ const styles = {
   },
 };
 
-function Details({ data, latestUpdateTime, modifiedBy, fetchData, milestones }) {
+function Details({
+  data,
+  latestUpdateTime,
+  modifiedBy,
+  fetchData,
+  milestones,
+}) {
   const [editMode, setEditMode] = useState(false);
   const { clientList } = useContext(FilterListContext);
   const [errors, setErrors] = useState({});
@@ -211,35 +218,38 @@ function Details({ data, latestUpdateTime, modifiedBy, fetchData, milestones }) 
             Updated by: {modifiedBy}
           </Typography>
         </Box>
-        {editMode ? (
-          <div style={{ display: "flex", gap: "20px" }}>
-            <Button
-              variant="contained"
-              sx={styles.editButton}
-              onClick={() => setEditMode(false)}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="contained"
-              sx={styles.editButton}
-              onClick={() => handleEditClick()}
-            >
-              Save Changes
-            </Button>
-          </div>
-        ) : (
-          <Button
-            variant="contained"
-            startIcon={<EditIcon sx={styles.editIcon} />}
-            sx={styles.editButton}
-            onClick={() => setEditMode(true)}
-          >
-            Edit
-          </Button>
+        {useHasAccessToFeature("F015", "P000000001") && (
+          <>
+            {editMode ? (
+              <div style={{ display: "flex", gap: "20px" }}>
+                <Button
+                  variant="contained"
+                  sx={styles.editButton}
+                  onClick={() => setEditMode(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  sx={styles.editButton}
+                  onClick={() => handleEditClick()}
+                >
+                  Save Changes
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="contained"
+                startIcon={<EditIcon sx={styles.editIcon} />}
+                sx={styles.editButton}
+                onClick={() => setEditMode(true)}
+              >
+                Edit
+              </Button>
+            )}
+          </>
         )}
       </Box>
-
       <BasicDetails
         data={data}
         editMode={editMode}

@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@mui/material";
 import React from "react";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactTableCell from "../Common/ContactTableCell";
 
 const styles = {
@@ -67,18 +68,24 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                 <TableCell sx={styles.tableHeadCell}>
                   R&D Expenses Cumulated
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableHeadCell,
-                    color: "#FD5707",
-                    display: "flex",
-                    alignItems: "center",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => handleClick("Timesheets")}
-                >
-                  Uncertain Hours <ChevronRightIcon sx={styles.iconStyle} />
-                </TableCell>
+                {useHasAccessToFeature("F018", "P000000003") ? (
+                  <TableCell
+                    sx={{
+                      ...styles.tableHeadCell,
+                      color: "#FD5707",
+                      display: "flex",
+                      alignItems: "center",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => handleClick("Timesheets")}
+                  >
+                    Uncertain Hours <ChevronRightIcon sx={styles.iconStyle} />
+                  </TableCell>
+                ) : (
+                  <TableCell sx={styles.tableHeadCell}>
+                    Uncertain Hours
+                  </TableCell>
+                )}
                 <TableCell sx={styles.tableHeadCell}>Client</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project Manager</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Accounting Year</TableCell>
@@ -94,16 +101,22 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                     ? `$` + Number(info?.RnDExpenseCumulative)?.toLocaleString()
                     : ""}
                 </TableCell>
-                <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#FD5707",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
-                >
-                  {info?.uncertainHoursCumulative}
-                </TableCell>
+                {useHasAccessToFeature("F018", "P000000003") ? (
+                  <TableCell
+                    sx={{
+                      ...styles.tableCell,
+                      color: "#FD5707",
+                      textDecoration: "underline",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {info?.uncertainHoursCumulative}
+                  </TableCell>
+                ) : (
+                  <TableCell sx={styles.tableCell}>
+                    {info?.uncertainHoursCumulative}
+                  </TableCell>
+                )}
                 <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
                 <ContactTableCell
                   id={info?.contactId}

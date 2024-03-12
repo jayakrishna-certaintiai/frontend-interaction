@@ -2,6 +2,7 @@ import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
 import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
+import PortfolioTableCell from "../Common/PortfolioTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -32,9 +33,7 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
             <TableCell sx={cellLinkStyle}>
               <Link to="/projects">{row?.projectsCount || ""}</Link>
             </TableCell>
-            <TableCell sx={cellLinkStyle}>
-              <Link to="/portfolios">{row?.portfoliosCount || ""}</Link>
-            </TableCell>
+            <PortfolioTableCell name={row?.portfoliosCount || ""} />
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.companyType || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
