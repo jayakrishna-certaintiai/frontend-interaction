@@ -7,15 +7,16 @@ import {
   Typography,
 } from "@mui/material";
 import React, { useState } from "react";
-import FilledButton from "../button/FilledButton";
-import SelectBox from "../Common/SelectBox";
+import FilledButton from "../../button/FilledButton";
+import SelectBox from "../../Common/SelectBox";
 import * as yup from "yup";
 import { useFormik } from "formik";
 import EditIcon from "@mui/icons-material/Edit";
 import SearchIcon from "@mui/icons-material/Search";
-import TableHeader2 from "../Common/TableHeader2";
-import { userRoleTableData } from "../../constants/userRoleTableData";
+import TableHeader2 from "../../Common/TableHeader2";
+import { userRoleTableData } from "../../../constants/userRoleTableData";
 import UserRoleManagementTableBody from "./UserRoleManagementTableBody";
+import UserRoleManagementModal from "./UserRoleManagementModal";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -72,6 +73,7 @@ const titles = [
 
 function UserRoleManagement() {
   const [isEditMode, setIsEditMode] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const handleEditClick = () => {
     setIsEditMode(true);
@@ -83,6 +85,14 @@ function UserRoleManagement() {
 
   const handleSaveChangesClick = () => {
     setIsEditMode(false);
+  };
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
   };
 
   const addUserRoleFormik = useFormik({
@@ -102,7 +112,14 @@ function UserRoleManagement() {
         <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
           User Role Management
         </Typography>
-        <FilledButton btnname={"Create New User Role"} />
+        <FilledButton
+          btnname={"Create New User Role"}
+          onClick={handleUploadClick}
+        />
+        <UserRoleManagementModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+        />
       </Box>
       <Box sx={styles.box1Style}>
         <SelectBox
@@ -122,7 +139,7 @@ function UserRoleManagement() {
           />
         ) : (
           <>
-            <Box sx={{ display: 'flex', gap: '10px' }}>
+            <Box sx={{ display: "flex", gap: "10px" }}>
               <FilledButton
                 btnname={"Cancel"}
                 onClick={handleCancelClick}
