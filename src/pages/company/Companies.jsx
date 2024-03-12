@@ -10,6 +10,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import toast, { Toaster } from "react-hot-toast";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const chartPaperStyle = {
   p: 1,
@@ -43,6 +44,7 @@ function Companies() {
     fetchClientData,
     clientData,
     currentState,
+    setCurrentState
   } = useContext(ClientContext);
   const [recentlyViewed, setRecentlyViewed] = useState([]);
 
@@ -105,6 +107,9 @@ function Companies() {
 
   useEffect(() => {
     fetchData();
+    setCurrentState(
+      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
+    );
   }, []);
 
   useEffect(() => {

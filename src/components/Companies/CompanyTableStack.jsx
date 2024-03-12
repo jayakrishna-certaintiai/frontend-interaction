@@ -60,7 +60,7 @@ function CompanyTableStack({
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const { setCurrentState, currentState } = useContext(ClientContext);
+  const { setCurrentState } = useContext(ClientContext);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -118,10 +118,6 @@ function CompanyTableStack({
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
   };
-
-  useEffect(() => {
-    console.log("currentState:", currentState);
-  }, [currentState]);
 
   return (
     <>
