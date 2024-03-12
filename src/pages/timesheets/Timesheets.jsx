@@ -13,6 +13,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const tableData = {
   columns: [
@@ -46,8 +47,13 @@ const tableData = {
 };
 
 function Timesheets() {
-  const { timesheets, fetchTimesheets, timesheetFilterState } =
-    useContext(TimesheetContext);
+  const {
+    timesheets,
+    fetchTimesheets,
+    timesheetFilterState,
+    currentState,
+    setCurrentState,
+  } = useContext(TimesheetContext);
   const { clientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [timesheetData, setTimesheetData] = useState(null);
@@ -56,6 +62,7 @@ function Timesheets() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -144,6 +151,9 @@ function Timesheets() {
     } else {
       fetchTimesheets();
     }
+    setCurrentState(
+      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    );
   }, []);
 
   const handleFormSubmit = async (formData) => {
@@ -180,6 +190,24 @@ function Timesheets() {
     );
   };
 
+  const fetchRecentlyViewedTimesheetsList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
+          "userid"
+        )}/get-recently-viewed?recentlyViewedFilters=timesheet`
+      );
+      setRecentlyViewed(response.data.data);
+      console.log("recentlyViewed:", response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchRecentlyViewedTimesheetsList();
+  }, [currentState]);
+
   const handleSearch = (input) => {
     setSearch(input);
     console.log(timesheetData);
@@ -187,8 +215,10 @@ function Timesheets() {
   };
 
   useEffect(() => {
-    if (timesheets) {
-      const filteredData = timesheets?.filter(
+    let currentData =
+      currentState === "All Timesheets" ? timesheets : recentlyViewed;
+    if (currentData) {
+      const filteredData = currentData?.filter(
         (task) =>
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -202,12 +232,16 @@ function Timesheets() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [timesheets, search]);
+  }, [timesheets, search, recentlyViewed]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(timesheets, "uploadedOn");
     setLatestUpdateTime(timeDifference);
   }, [timesheets]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
 
   return (
     <>
@@ -224,7 +258,7 @@ function Timesheets() {
         }}
       >
         <TableIntro
-          heading={"All Timesheets"}
+          heading={pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"}
           btnName={"Upload"}
           page={"timesheet"}
           totalItems={filteredRows?.length || 0}
@@ -236,6 +270,7 @@ function Timesheets() {
           items={["All Timesheets", "Recently Viewed"]}
           onApplyFilters={applyFiltersAndFetch}
           appliedFilters={appliedFilters}
+          onSelectedItem={handleSelectedHeaderItem}
         />
         <ModalForm
           open={modalOpen}
