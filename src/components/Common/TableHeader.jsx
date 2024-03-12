@@ -6,7 +6,7 @@ const headerCellStyle = {
   // fontWeight: 600,
   borderRight: "1px solid #ddd",
   whiteSpace: "nowrap",
-  py:0,
+  py:1,
   textAlign:"center",
 };
 
@@ -25,7 +25,8 @@ function TableHeader({ tableData, page }) {
       <TableHead>
         <TableRow sx={headerRowStyle}>
           <TableCell sx={{...headerCellStyle, textAlign: page==="activity" ? "left" : "center"}}>
-            <Checkbox sx={headerCheckboxStyle} />
+            {/* <Checkbox sx={headerCheckboxStyle} /> */}
+            {/* Sl. No. */}
           </TableCell>
           {tableData.columns.map((column, index) => (
             <TableCell

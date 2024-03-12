@@ -12,6 +12,7 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { ContactContext } from "../../context/ContactContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { pinnedObject } from "../../constants/PinnedString";
 
 const tableData = {
@@ -190,65 +191,90 @@ function Contacts() {
     setLatestUpdateTime(timeDifference);
   }, [contactData]);
 
+  useEffect(() => {
+    const shouldFetchWithFiltersContact =
+      contactFilterState.companyId.length > 0 ||
+      contactFilterState.titleName !== "";
+    if (shouldFetchWithFiltersContact) {
+      let contactOptions = {
+        ...(contactFilterState.companyId.length > 0 && {
+          companyIds: contactFilterState.companyId,
+        }),
+        ...(contactFilterState.titleName !== "" && {
+          employeeTitles: [contactFilterState.titleName],
+        }),
+      };
+      fetchContactData(contactOptions);
+    } else {
+      fetchContactData();
+    }
+  }, []);
+
+  const isCreate = useHasAccessToFeature("F033", "P000000007");
+  const isSearch = useHasAccessToFeature("F033", "P000000009");
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
   };
 
   return (
     <>
-      <Paper
-        sx={{
-          display: "flex",
-          width: "98%",
-          mx: "auto",
-          mt: 2,
-          flexDirection: "column",
-          borderRadius: "20px",
-          mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
-        }}
-      >
-        <TableIntro
-          heading={pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"}
-          btnName={"New Contact"}
-          page={"contact"}
-          data={contactData}
-          totalItems={filteredRows?.length || 0}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          onUploadClick={handleUploadClick}
-          onSearch={handleSearch}
-          latestUpdateTime={latestUpdateTime}
-          items={["All Contacts", "Recently Viewed"]}
-          onApplyFilters={applyFiltersAndFetch}
-          appliedFilters={appliedFilters}
-          onSelectedItem={handleSelectedHeaderItem}
-        />
-        <ContactModal
-          open={modalOpen}
-          handleClose={handleModalClose}
-          onAddContact={handleAddContact}
-          clients={clientList}
-        />
-        <TableContainer>
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader tableData={tableData} />
-            <ContactsTableBody
-              data={currentData}
-              currentPage={currentPage}
-              itemsPerPage={itemsPerPage}
-            />
-          </Table>
-        </TableContainer>
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          changePage={handleChangePage}
-          changeItemsPerPage={handleChangeItemsPerPage}
-          minRows={20}
-        />
-        <Toaster />
-      </Paper>
+      {useHasAccessToFeature("F033", "P000000008") && (
+        <Paper
+          sx={{
+            display: "flex",
+            width: "98%",
+            mx: "auto",
+            mt: 2,
+            flexDirection: "column",
+            borderRadius: "20px",
+            mb: 3,
+            boxShadow: "0px 3px 6px #0000001F",
+          }}
+        >
+          <TableIntro
+            heading={"All Contacts"}
+            btnName={"New Contact"}
+            page={"contact"}
+            data={contactData}
+            totalItems={filteredRows?.length || 0}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            onUploadClick={handleUploadClick}
+            onSearch={handleSearch}
+            latestUpdateTime={latestUpdateTime}
+            items={["All Contacts", "Recently Viewed"]}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
+            createPermission={isCreate}
+            searchPermission={isSearch}
+            onSelectedItem={handleSelectedHeaderItem}
+          />
+          <ContactModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            onAddContact={handleAddContact}
+            clients={clientList}
+          />
+          <TableContainer>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHeader tableData={tableData} />
+              <ContactsTableBody
+                data={currentData}
+                currentPage={currentPage}
+                itemsPerPage={itemsPerPage}
+              />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+          <Toaster />
+        </Paper>
+      )}
     </>
   );
 }

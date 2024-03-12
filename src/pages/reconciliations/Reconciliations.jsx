@@ -12,7 +12,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const tableData = {
   columns: [
-    "S.No.",
+    "",
     "Workbench ID",
     "Revisions",
     "Timesheet",

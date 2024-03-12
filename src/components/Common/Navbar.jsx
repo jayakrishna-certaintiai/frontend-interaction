@@ -12,12 +12,12 @@ const Navbar = () => {
     { name: "Contacts", isAuth: useHasAccessToFeature("F033", "P000000003") },
     { name: "Portfolios", isAuth: useHasAccessToFeature("F032", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F013", "P000000003") },
-    { name: "Workflows", isAuth: true },
-    { name: "Reports", isAuth: true },
+    { name: "Workflows", isAuth: false },
+    { name: "Reports", isAuth: false },
     { name: "Activity", isAuth: true },
-    { name: "Timesheets", isAuth: true },
+    { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Workbench", isAuth: useHasAccessToFeature("F030", "P000000003") },
-    { name: "News", isAuth: true },
+    { name: "News", isAuth: false },
     { name: "Documents", isAuth: useHasAccessToFeature("F029", "P000000003") },
     // { name: "Users", isAuth: true }, // Commented out as per the original array
   ];
