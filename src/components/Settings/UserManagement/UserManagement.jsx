@@ -1,3 +1,4 @@
+import SearchIcon from "@mui/icons-material/Search";
 import {
   Box,
   InputAdornment,
@@ -6,12 +7,11 @@ import {
   TableContainer,
   Typography,
 } from "@mui/material";
-import React from "react";
-import FilledButton from "../../button/FilledButton";
-import SearchIcon from "@mui/icons-material/Search";
+import React, { useState } from "react";
 import { HiFilter } from "react-icons/hi";
 import TableHeader2 from "../../Common/TableHeader2";
-import { userRoleTableData } from "../../../constants/userRoleTableData";
+import FilledButton from "../../button/FilledButton";
+import UserManagementModal from "./UserManagementModal";
 import UserManagementTableBody from "./UserManagementTableBody";
 
 const styles = {
@@ -83,6 +83,16 @@ const tableData = {
 };
 
 function UserManagement() {
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
   return (
     <>
       <Box sx={styles.box1Style}>
@@ -97,7 +107,7 @@ function UserManagement() {
             justifyContent: "space-between",
           }}
         >
-          <FilledButton btnname={"New User"} />
+          <FilledButton btnname={"New User"} onClick={handleUploadClick} />
           <InputBase
             type="text"
             placeholder="Search..."
@@ -110,6 +120,7 @@ function UserManagement() {
           />
           <HiFilter style={styles.filterDownloadStyle} />
         </Box>
+        <UserManagementModal open={modalOpen} handleClose={handleModalClose} />
       </Box>
       <Box>
         <TableContainer
