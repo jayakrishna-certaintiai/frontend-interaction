@@ -12,6 +12,7 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { ContactContext } from "../../context/ContactContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const tableData = {
   columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
@@ -44,7 +45,10 @@ function Contacts() {
     fetchContactData,
     contactFilterState,
     setIsContactFilterApplied,
+    setCurrentState,
+    currentState,
   } = useContext(ContactContext);
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
 
@@ -70,6 +74,9 @@ function Contacts() {
     } else {
       fetchContactData();
     }
+    setCurrentState(
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+    );
   }, []);
 
   const applyFiltersAndFetch = (filters) => {
@@ -80,6 +87,24 @@ function Contacts() {
       toast.error("Please select at least one filter.");
     }
   };
+
+  const fetchRecentlyViewedContactsList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
+          "userid"
+        )}/get-recently-viewed?recentlyViewedFilters=contact`
+      );
+      setRecentlyViewed(response.data.data);
+      console.log("recentlyViewed:", response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchRecentlyViewedContactsList();
+  }, [currentState]);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -144,8 +169,10 @@ function Contacts() {
   };
 
   useEffect(() => {
-    if (contactData) {
-      const filteredData = contactData?.filter(
+    let currentData =
+      currentState === "All Contacts" ? contactData : recentlyViewed;
+    if (currentData) {
+      const filteredData = currentData?.filter(
         (task) =>
           task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -156,12 +183,16 @@ function Contacts() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [contactData, search]);
+  }, [contactData, search, recentlyViewed]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(contactData, "modifiedTime");
     setLatestUpdateTime(timeDifference);
   }, [contactData]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
 
   return (
     <>
@@ -178,7 +209,7 @@ function Contacts() {
         }}
       >
         <TableIntro
-          heading={"All Contacts"}
+          heading={pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"}
           btnName={"New Contact"}
           page={"contact"}
           data={contactData}
@@ -191,6 +222,7 @@ function Contacts() {
           items={["All Contacts", "Recently Viewed"]}
           onApplyFilters={applyFiltersAndFetch}
           appliedFilters={appliedFilters}
+          onSelectedItem={handleSelectedHeaderItem}
         />
         <ContactModal
           open={modalOpen}

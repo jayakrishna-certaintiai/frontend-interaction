@@ -2,6 +2,8 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { TableCell } from "@mui/material";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -22,9 +24,38 @@ const cellLinkStyle = {
 const ContactTableCell = ({ id, name }) => {
   const navigate = useNavigate();
 
+  const postRecentlyViewed = async (viewedId) => {
+    const data = JSON.stringify({
+      viewedId,
+      viewedEntity: "contact",
+      viewedUITime: new Date().toISOString(),
+    });
+
+    const config = {
+      method: "post",
+      url: `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
+        "userid"
+      )}/create-recently-viewed`,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      data: data,
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log("Recently viewed posted successfully:", response.data);
+    } catch (error) {
+      console.error("Error posting recently viewed:", error);
+    }
+  };
+
   const handleClick = (e, id) => {
     e.stopPropagation();
-    navigate(`/contacts/info?contactId=${encodeURIComponent(id)}`);
+    (async () => {
+      await postRecentlyViewed(id);
+      navigate(`/contacts/info?contactId=${encodeURIComponent(id)}`);
+    })();
   };
 
   const hasAccess = useHasAccessToFeature("F033", "P000000004");
