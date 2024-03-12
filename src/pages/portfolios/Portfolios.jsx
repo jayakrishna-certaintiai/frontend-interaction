@@ -10,6 +10,7 @@ import { PortfolioContext } from "../../context/PortfolioContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 const tableData = {
   columns: [
     "Name",
@@ -141,54 +142,61 @@ function Portfolios() {
     setLatestUpdateTime(timeDifference);
   }, [portfolios]);
 
+  const isCreate = useHasAccessToFeature("F032", "P000000007");
+  const isSearch = useHasAccessToFeature("F032", "P000000009");
+
   return (
     <>
-      <Paper
-        sx={{
-          display: "flex",
-          width: "98%",
-          mx: "auto",
-          mt: 2,
-          flexDirection: "column",
-          borderRadius: "20px",
-          mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
-        }}
-      >
-        <TableIntro
-          heading={"All Portfolios"}
-          btnName={"New Portfolio"}
-          page={"portfolio"}
-          totalItems={filteredRows?.length || 0}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          onUploadClick={handleUploadClick}
-          onSearch={handleSearch}
-          latestUpdateTime={latestUpdateTime?.difference}
-          items={["All Portfolios", "Recently Viewed"]}
-          onApplyFilters={applyFiltersAndFetch}
-          appliedFilters={appliedFilters}
-        />
-        <AddPortfolioModal
-          open={modalOpen}
-          handleClose={handleModalClose}
-          fetchParentData={fetchPortfolios}
-        />
-        <TableContainer>
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader2 tableData={tableData} />
-            <PortfoliosTableBody data={currentData} />
-          </Table>
-        </TableContainer>
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          changePage={handleChangePage}
-          changeItemsPerPage={handleChangeItemsPerPage}
-          minRows={20}
-        />
-        <Toaster />
-      </Paper>
+      {useHasAccessToFeature("F032", "P000000008") && (
+        <Paper
+          sx={{
+            display: "flex",
+            width: "98%",
+            mx: "auto",
+            mt: 2,
+            flexDirection: "column",
+            borderRadius: "20px",
+            mb: 3,
+            boxShadow: "0px 3px 6px #0000001F",
+          }}
+        >
+          <TableIntro
+            heading={"All Portfolios"}
+            btnName={"New Portfolio"}
+            page={"portfolio"}
+            totalItems={filteredRows?.length || 0}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            onUploadClick={handleUploadClick}
+            onSearch={handleSearch}
+            latestUpdateTime={latestUpdateTime?.difference}
+            items={["All Portfolios", "Recently Viewed"]}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
+            createPermission={isCreate}
+            searchPermission={isSearch}
+          />
+          <AddPortfolioModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            fetchParentData={fetchPortfolios}
+          />
+          <TableContainer>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHeader2 tableData={tableData} />
+              <PortfoliosTableBody data={currentData} />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+          <Toaster />
+        </Paper>
+      )}
     </>
   );
 }

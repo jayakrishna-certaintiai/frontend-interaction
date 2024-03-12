@@ -12,6 +12,7 @@ import React, { useState } from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import ContactTableCell from "../Common/ContactTableCell";
 import ContactDeleteModal from "./ContactDeleteModal";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -49,6 +50,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
   const handleModalClose = () => {
     setModalOpen(false);
   };
+  const isEdit = useHasAccessToFeature("F033", "P000000005");
 
   return (
     <>
@@ -75,7 +77,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
               {row?.email || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.companyId && (
+              {isEdit && row?.companyId && (
                 <IconButton onClick={(e) => handleClick(e)} sx={{ padding: 0 }}>
                   <MoreVertIcon sx={{ color: "#9F9F9F" }} />
                 </IconButton>
