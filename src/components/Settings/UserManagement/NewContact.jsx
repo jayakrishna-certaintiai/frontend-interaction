@@ -1,9 +1,10 @@
-import { Box, Typography } from "@mui/material";
+import { Box, InputLabel, TextField, Typography } from "@mui/material";
 import { useFormik } from "formik";
-import React from "react";
+import React, { useState } from "react";
 import * as yup from "yup";
 import InputBox from "../../Common/InputBox";
 import SelectBox from "../../Common/SelectBox";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 const styles = {
   paperStyle: {
@@ -79,7 +80,7 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
-  sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
+  sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer", mb: -1, pb: 1 },
 };
 
 const titles = [
@@ -112,6 +113,9 @@ const validationSchema = yup.object({
 });
 
 function NewContact() {
+  const [detailsVisible, setDetailsVisible] = useState(true);
+  const [detailsVisible2, setDetailsVisible2] = useState(true);
+
   const addNewContactFormik = useFormik({
     initialValues: {
       firstName: null,
@@ -123,6 +127,10 @@ function NewContact() {
       country: null,
       state: null,
       city: null,
+      phone: null,
+      Address: null,
+      zipcode: null,
+      description: null,
     },
 
     validationSchema: validationSchema,
@@ -132,7 +140,13 @@ function NewContact() {
   });
 
   return (
-    <>
+    <Box
+      sx={{
+        display: "flex",
+        overflowY: "scroll",
+        flexDirection: "column",
+      }}
+    >
       <Box sx={styles.flexBox}>
         <Typography sx={styles.sectionStyle}>General</Typography>
         <Box sx={styles.flexBoxItem}>
@@ -185,57 +199,105 @@ function NewContact() {
       </Box>
 
       <Box sx={styles.flexBox}>
-        <Typography sx={styles.sectionStyle}>Contact</Typography>
-        <Box sx={styles.flexBoxItem}>
-          <SelectBox
-            label="Country"
-            name="country"
-            formik={addNewContactFormik}
-            selectOptions={countries?.map((item) => ({
-              id: item,
-              name: item,
-            }))}
+        <Typography
+          sx={styles.sectionStyle}
+          onClick={() => setDetailsVisible(!detailsVisible)}
+        >
+          <ExpandMoreIcon
+            sx={{
+              ...styles.expandMoreIcon,
+              transform: detailsVisible ? "rotate(180deg)" : "rotate(0deg)",
+            }}
           />
-          <SelectBox
-            label="State"
-            name="state"
-            formik={addNewContactFormik}
-            selectOptions={countries?.map((item) => ({
-              id: item,
-              name: item,
-            }))}
-          />
-          <SelectBox
-            label="City"
-            name="city"
-            formik={addNewContactFormik}
-            selectOptions={countries?.map((item) => ({
-              id: item,
-              name: item,
-            }))}
-          />
-        </Box>
-        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-          <InputBox
-            label="Phone"
-            name="phone"
-            formik={addNewContactFormik}
-            type="tel"
-            inputProps={{ pattern: "[0-9]{10}" }}
-          />
-          <InputBox
-            label="Address Line"
-            name="Address"
-            formik={addNewContactFormik}
-          />
-          <InputBox
-            label="Zip Code"
-            name="zipcode"
-            formik={addNewContactFormik}
-          />
-        </Box>
+          Contact
+        </Typography>
+        {detailsVisible && (
+          <>
+            <Box sx={styles.flexBoxItem}>
+              <SelectBox
+                label="Country"
+                name="country"
+                formik={addNewContactFormik}
+                selectOptions={countries?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              />
+              <SelectBox
+                label="State"
+                name="state"
+                formik={addNewContactFormik}
+                selectOptions={countries?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              />
+              <SelectBox
+                label="City"
+                name="city"
+                formik={addNewContactFormik}
+                selectOptions={countries?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              />
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <InputBox
+                label="Phone"
+                name="phone"
+                formik={addNewContactFormik}
+                type="tel"
+                inputProps={{ pattern: "[0-9]{10}" }}
+              />
+              <InputBox
+                label="Address Line"
+                name="Address"
+                formik={addNewContactFormik}
+              />
+              <InputBox
+                label="Zip Code"
+                name="zipcode"
+                formik={addNewContactFormik}
+              />
+            </Box>
+          </>
+        )}
       </Box>
-    </>
+
+      <Box sx={{ ...styles.flexBox, border: "none" }}>
+        <Typography
+          sx={styles.sectionStyle}
+          onClick={() => setDetailsVisible2(!detailsVisible2)}
+        >
+          <ExpandMoreIcon
+            sx={{
+              ...styles.expandMoreIcon,
+              transform: detailsVisible2 ? "rotate(180deg)" : "rotate(0deg)",
+            }}
+          />
+          Additional Details
+        </Typography>
+        {detailsVisible2 && (
+          <Box sx={{ px: 2, mt: 1 }}>
+            <InputLabel sx={styles.label}>Description</InputLabel>
+            <TextField
+              multiline
+              rows={1}
+              sx={{ width: "100%" }}
+              InputProps={{
+                style: {
+                  borderRadius: "20px",
+                },
+              }}
+              name="description"
+              //   value={contactData.description}
+              //   onChange={handleChange}
+            />
+          </Box>
+        )}
+      </Box>
+    </Box>
   );
 }
 

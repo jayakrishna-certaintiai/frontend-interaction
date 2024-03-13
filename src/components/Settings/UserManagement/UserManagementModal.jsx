@@ -9,19 +9,10 @@ import {
   Typography,
 } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { useFormik } from "formik";
-import React, { useContext, useState } from "react";
-import * as yup from "yup";
+import React, { useContext, useEffect, useState } from "react";
 import { FilterListContext } from "../../../context/FiltersListContext";
-import SelectBox from "../../Common/SelectBox";
 import ExistingContact from "./ExistingContact";
 import NewContact from "./NewContact";
-
-const validationSchema = yup.object({
-  userRole: yup
-    .string("Select Your User Role")
-    .required("User Role is required"),
-});
 
 const theme = createTheme({
   components: {
@@ -53,13 +44,22 @@ const theme = createTheme({
 });
 
 const UserManagementModal = ({ open, handleClose }) => {
-  const [alignment, setAlignment] = useState("existing");
   const { contactList } = useContext(FilterListContext);
+  const [alignment, setAlignment] = useState("existing");
+  const [opacity, setOpacity] = useState(1);
+
   const handleChange = (event, newAlignment) => {
     if (newAlignment !== null) {
-      setAlignment(newAlignment);
+      setOpacity(0); 
+      setTimeout(() => {
+        setAlignment(newAlignment); 
+      }, 100); 
     }
   };
+
+  useEffect(() => {
+    setOpacity(1); 
+  }, [alignment]);
 
   const styles = {
     paperStyle: {
@@ -164,6 +164,10 @@ const UserManagementModal = ({ open, handleClose }) => {
       height: "32px",
       textTransform: "capitalize",
     },
+    transitionStyles: {
+      transition: "opacity 0.1s ease-in",
+      opacity: opacity,
+    },
   };
 
   return (
@@ -179,6 +183,7 @@ const UserManagementModal = ({ open, handleClose }) => {
                 color: "#9F9F9F",
                 cursor: "pointer",
                 "&: hover": { color: "#FD5707" },
+                transition: "",
               }}
               onClick={handleClose}
             />
@@ -197,7 +202,7 @@ const UserManagementModal = ({ open, handleClose }) => {
               </ToggleButton>
             </ToggleButtonGroup>
           </Box>
-          <Box>
+          <Box sx={styles.transitionStyles}>
             {alignment === "existing" && (
               <ExistingContact contactList={contactList} />
             )}
