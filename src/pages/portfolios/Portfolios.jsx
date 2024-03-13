@@ -6,14 +6,13 @@ import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import AddPortfolioModal from "../../components/Portfolios/AddPortfolioModal";
 import PortfoliosTableBody from "../../components/Portfolios/PortfoliosTableBody";
+import { pinnedObject } from "../../constants/PinnedString";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
-import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { pinnedObject } from "../../constants/PinnedString";
-import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 const tableData = {
   columns: [
     "Name",
@@ -122,22 +121,8 @@ function Portfolios() {
     );
   }, []);
 
-  const fetchRecentlyViewedPortfoliosList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
-          "userid"
-        )}/get-recently-viewed?recentlyViewedFilters=portfolio`
-      );
-      setRecentlyViewed(response.data.data);
-      console.log("recentlyViewed:", response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
-    fetchRecentlyViewedPortfoliosList();
+    fetchRecentlyViewed("portfolio").then(setRecentlyViewed);
   }, [currentState]);
 
   const handleSearch = (input) => {
@@ -195,7 +180,9 @@ function Portfolios() {
           }}
         >
           <TableIntro
-            heading={pinnedObject?.PORT === "RV" ? "Recently Viewed" : "All Portfolios"}
+            heading={
+              pinnedObject?.PORT === "RV" ? "Recently Viewed" : "All Portfolios"
+            }
             btnName={"New Portfolio"}
             page={"portfolio"}
             totalItems={filteredRows?.length || 0}

@@ -8,12 +8,13 @@ import TableIntro from "../../components/Common/TableIntro";
 import ContactModal from "../../components/Contacts/ContactModal";
 import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
 import { BaseURL } from "../../constants/Baseurl";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { ContactContext } from "../../context/ContactContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { FilterListContext } from "../../context/FiltersListContext";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { pinnedObject } from "../../constants/PinnedString";
+import { ContactContext } from "../../context/ContactContext";
+import { FilterListContext } from "../../context/FiltersListContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData = {
   columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
@@ -89,22 +90,8 @@ function Contacts() {
     }
   };
 
-  const fetchRecentlyViewedContactsList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
-          "userid"
-        )}/get-recently-viewed?recentlyViewedFilters=contact`
-      );
-      setRecentlyViewed(response.data.data);
-      console.log("recentlyViewed:", response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
-    fetchRecentlyViewedContactsList();
+    fetchRecentlyViewed("contact").then(setRecentlyViewed);
   }, [currentState]);
 
   const handleChangePage = (newPage) => {
@@ -232,7 +219,9 @@ function Contacts() {
           }}
         >
           <TableIntro
-            heading={pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"}
+            heading={
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+            }
             btnName={"New Contact"}
             page={"contact"}
             data={contactData}
