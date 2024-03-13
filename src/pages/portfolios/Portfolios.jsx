@@ -9,7 +9,6 @@ import PortfoliosTableBody from "../../components/Portfolios/PortfoliosTableBody
 import { pinnedObject } from "../../constants/PinnedString";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
@@ -52,7 +51,6 @@ function Portfolios() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -78,7 +76,6 @@ function Portfolios() {
     currentPage * itemsPerPage
   );
 
-  // Ensuring currentData always has 20 items
   const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow);
@@ -97,32 +94,33 @@ function Portfolios() {
       toast.error("Please select at least one filter.");
     }
   };
+
+  let portfolioOptions = {
+    ...(portfolioFilters.companyId.length > 0 && {
+      companyIds: portfolioFilters.companyId,
+    }),
+    ...(portfolioFilters.NoOfProjects && {
+      minProjects: portfolioFilters.NoOfProjects[0],
+    }),
+    ...(portfolioFilters.NoOfProjects && {
+      maxProjects: portfolioFilters.NoOfProjects[1],
+    }),
+  };
+
   useEffect(() => {
-    const shouldFetchWithFiltersPortfolio =
-      portfolioFilters.companyId.length > 0;
-    if (shouldFetchWithFiltersPortfolio) {
-      let portfolioOptions = {
-        ...(portfolioFilters.companyId.length > 0 && {
-          companyIds: portfolioFilters.companyId,
-        }),
-        ...(portfolioFilters.NoOfProjects && {
-          minProjects: portfolioFilters.NoOfProjects[0],
-        }),
-        ...(portfolioFilters.NoOfProjects && {
-          maxProjects: portfolioFilters.NoOfProjects[1],
-        }),
-      };
-      fetchPortfolios(portfolioOptions);
-    } else {
-      fetchPortfolios();
-    }
     setCurrentState(
       pinnedObject?.PORT === "RV" ? "Recently Viewed" : "All Portfolios"
     );
   }, []);
 
   useEffect(() => {
-    fetchRecentlyViewed("portfolio").then(setRecentlyViewed);
+    const shouldFetchWithFiltersPortfolio =
+      portfolioFilters.companyId.length > 0;
+    if (shouldFetchWithFiltersPortfolio) {
+      fetchPortfolios(portfolioOptions);
+    } else {
+      fetchPortfolios();
+    }
   }, [currentState]);
 
   const handleSearch = (input) => {
@@ -130,10 +128,8 @@ function Portfolios() {
   };
 
   useEffect(() => {
-    let currentData =
-      currentState === "All Portfolios" ? portfolios : recentlyViewed;
-    if (currentData) {
-      const filteredData = currentData?.filter(
+    if (portfolios) {
+      const filteredData = portfolios?.filter(
         (task) =>
           task?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -150,7 +146,7 @@ function Portfolios() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [portfolios, search, recentlyViewed]);
+  }, [portfolios, search]);
 
   useEffect(() => {
     const timeDifference = getTimeDifference(portfolios, "createdOn");

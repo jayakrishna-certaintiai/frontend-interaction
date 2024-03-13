@@ -97,7 +97,7 @@ function UserManagement() {
     <>
       <Box sx={styles.box1Style}>
         <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
-          User Role Management
+          User Management
         </Typography>
         <Box
           sx={{
