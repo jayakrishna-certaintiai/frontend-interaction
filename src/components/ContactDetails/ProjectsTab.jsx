@@ -4,6 +4,7 @@ import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import ContactsProjectsTableBody from "./ContactsProjectsTableBody";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: ["Project ID", "Role", "Start Date", "End Date", ""],
@@ -42,21 +43,23 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
-          <Button
-            sx={{
-              textTransform: "capitalize",
-              borderRadius: "20px",
-              backgroundColor: "#00A398",
-              color: "white",
-              mr: 2,
-              "&:hover": {
+          {useHasAccessToFeature("F035", "P000000007") && (
+            <Button
+              sx={{
+                textTransform: "capitalize",
+                borderRadius: "20px",
                 backgroundColor: "#00A398",
-              },
-            }}
-          >
-            <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-            Assign
-          </Button>
+                color: "white",
+                mr: 2,
+                "&:hover": {
+                  backgroundColor: "#00A398",
+                },
+              }}
+            >
+              <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
+              Assign
+            </Button>
+          )}
         </Box>
       </Box>
       <Box>

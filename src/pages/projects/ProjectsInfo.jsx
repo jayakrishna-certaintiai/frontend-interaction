@@ -259,6 +259,7 @@ function ProjectsInfo() {
             items={["All Projects", "Recently Viewed"]}
             page="project"
             onApplyFilters={applyFiltersAndFetch}
+            searchPermission={useHasAccessToFeature("F013", "P000000009")}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
