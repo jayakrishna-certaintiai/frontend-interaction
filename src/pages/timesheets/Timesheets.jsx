@@ -10,10 +10,11 @@ import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 // import { AuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
+import { pinnedObject } from "../../constants/PinnedString";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { pinnedObject } from "../../constants/PinnedString";
+import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
 
 const tableData = {
   columns: [
@@ -190,22 +191,8 @@ function Timesheets() {
     );
   };
 
-  const fetchRecentlyViewedTimesheetsList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
-          "userid"
-        )}/get-recently-viewed?recentlyViewedFilters=timesheet`
-      );
-      setRecentlyViewed(response.data.data);
-      console.log("recentlyViewed:", response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
-    fetchRecentlyViewedTimesheetsList();
+    fetchRecentlyViewed("timesheet").then(setRecentlyViewed);
   }, [currentState]);
 
   const handleSearch = (input) => {
@@ -258,7 +245,11 @@ function Timesheets() {
         }}
       >
         <TableIntro
-          heading={pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"}
+          heading={
+            pinnedObject?.TIMESHEETS === "RV"
+              ? "Recently Viewed"
+              : "All Timesheets"
+          }
           btnName={"Upload"}
           page={"timesheet"}
           totalItems={filteredRows?.length || 0}
