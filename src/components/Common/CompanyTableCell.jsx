@@ -1,9 +1,8 @@
+import { TableCell } from "@mui/material";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { TableCell } from "@mui/material";
-import axios from "axios";
-import { BaseURL } from "../../constants/Baseurl";
+import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -24,37 +23,11 @@ const cellLinkStyle = {
 const CompanyTableCell = ({ id, name }) => {
   const navigate = useNavigate();
 
-  const postRecentlyViewed = async (viewedId) => {
-    const data = JSON.stringify({
-      viewedId,
-      viewedEntity: "company",
-      viewedUITime: new Date().toISOString(),
-    });
-
-    const config = {
-      method: "post",
-      url: `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
-        "userid"
-      )}/create-recently-viewed`,
-      headers: {
-        "Content-Type": "application/json",
-      },
-      data: data,
-    };
-
-    try {
-      const response = await axios.request(config);
-      console.log("Recently viewed posted successfully:", response.data);
-    } catch (error) {
-      console.error("Error posting recently viewed:", error);
-    }
-  };
-
   const handleClick = (e, id) => {
     e.stopPropagation();
 
     (async () => {
-      await postRecentlyViewed(id);
+      await postRecentlyViewed(id, "company");
       navigate(`/clients/info?clientId=${encodeURIComponent(id)}`);
     })();
   };

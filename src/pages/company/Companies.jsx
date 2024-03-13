@@ -1,16 +1,17 @@
 import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import BarChart from "../../components/Common/BarChart";
 import CompanyTableStack from "../../components/Companies/CompanyTableStack";
 import { BaseURL } from "../../constants/Baseurl";
-import { AuthContext, useAuthContext } from "../../context/AuthProvider";
+import { pinnedObject } from "../../constants/PinnedString";
+import { useAuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import toast, { Toaster } from "react-hot-toast";
+import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { pinnedObject } from "../../constants/PinnedString";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const chartPaperStyle = {
   p: 1,
@@ -44,7 +45,7 @@ function Companies() {
     fetchClientData,
     clientData,
     currentState,
-    setCurrentState
+    setCurrentState,
   } = useContext(ClientContext);
   const [recentlyViewed, setRecentlyViewed] = useState([]);
 
@@ -71,20 +72,6 @@ function Companies() {
       fetchClientData();
     }
   }, []);
-
-  const fetchRecentlyViewedClientList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
-          "userid"
-        )}/get-recently-viewed?recentlyViewedFilters=company`
-      );
-      setRecentlyViewed(response.data.data);
-      console.log("recentlyViewed:", response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
 
   const fetchData = async () => {
     try {
@@ -113,7 +100,7 @@ function Companies() {
   }, []);
 
   useEffect(() => {
-    fetchRecentlyViewedClientList();
+    fetchRecentlyViewed("company").then(setRecentlyViewed);
   }, [currentState]);
 
   useEffect(() => {
