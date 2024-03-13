@@ -9,11 +9,12 @@ import {
   DiffBwDays,
   createObjectFromArray,
 } from "../../utils/helper/DiffBwDays";
+import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import {
   getMonthYear,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const chartPaperStyle = {
   p: 1,
@@ -61,26 +62,12 @@ function Projects() {
     }
   };
 
-  const fetchRecentlyViewedProjectsList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
-          "userid"
-        )}/get-recently-viewed?recentlyViewedFilters=projects`
-      );
-      setRecentlyViewed(response.data.data);
-      console.log("recentlyViewed:", response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
     fetchProjectKPIData();
   }, []);
 
   useEffect(() => {
-    fetchRecentlyViewedProjectsList();
+    fetchRecentlyViewed("projects").then(setRecentlyViewed);
   }, [currentState]);
 
   useEffect(() => {

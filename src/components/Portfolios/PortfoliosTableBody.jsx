@@ -4,6 +4,7 @@ import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { ProjectContext } from "../../context/ProjectContext";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 import CompanyTableCell from "../Common/CompanyTableCell";
 
 const cellStyle = {
@@ -26,7 +27,10 @@ function PortfoliosTableBody({ data }) {
   const navigate = useNavigate();
   const { projectFilterState, setProjectFilterState } =
     useContext(ProjectContext);
-  const RedirectToProject = (val) => {
+
+  const RedirectToProject = async (val) => {
+    await postRecentlyViewed(val.portfolioId, "portfolio");
+
     setProjectFilterState({
       ...projectFilterState,
       portfolioId: [val.portfolioId],
@@ -34,6 +38,7 @@ function PortfoliosTableBody({ data }) {
     });
     navigate(`/projects`);
   };
+
   return (
     <>
       <TableBody>
