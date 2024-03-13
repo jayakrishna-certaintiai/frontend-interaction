@@ -232,7 +232,7 @@ function Contacts() {
           }}
         >
           <TableIntro
-            heading={"All Contacts"}
+            heading={pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"}
             btnName={"New Contact"}
             page={"contact"}
             data={contactData}

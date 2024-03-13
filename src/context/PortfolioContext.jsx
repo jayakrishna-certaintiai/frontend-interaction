@@ -1,6 +1,7 @@
 import React, { createContext, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import axios from "axios";
+import { pinnedObject } from "../constants/PinnedString";
 
 export const PortfolioContext = createContext();
 
@@ -13,6 +14,9 @@ export const PortfolioProvider = ({ children }) => {
   });
   const [clearPortfolioFilterTrigger, setClearPortfolioFilterTrigger] = useState(false);
   const [isPortfolioFilterApplied, setIsPortfolioFilterApplied] = useState(false);
+  const [currentState, setCurrentState] = useState(
+    pinnedObject?.PORT === "RV" ? "Recently Viewed" : "All Portfolios"
+  );
 
   const triggerPortfolioClearFilters = () => {
     setClearPortfolioFilterTrigger((prev) => !prev);
@@ -51,6 +55,8 @@ export const PortfolioProvider = ({ children }) => {
         clearPortfolioFilterTrigger,
         isPortfolioFilterApplied,
         setIsPortfolioFilterApplied,
+        currentState,
+        setCurrentState,
       }}
     >
       {children}

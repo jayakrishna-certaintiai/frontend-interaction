@@ -11,6 +11,9 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { pinnedObject } from "../../constants/PinnedString";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 const tableData = {
   columns: [
     "Name",
@@ -41,6 +44,8 @@ function Portfolios() {
     portfolios,
     fetchPortfolios,
     setIsPortfolioFilterApplied,
+    setCurrentState,
+    currentState,
   } = useContext(PortfolioContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -48,6 +53,8 @@ function Portfolios() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
+
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleUploadClick = () => {
@@ -110,15 +117,38 @@ function Portfolios() {
     } else {
       fetchPortfolios();
     }
+    setCurrentState(
+      pinnedObject?.PORT === "RV" ? "Recently Viewed" : "All Portfolios"
+    );
   }, []);
+
+  const fetchRecentlyViewedPortfoliosList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/recently-viewed/${localStorage.getItem(
+          "userid"
+        )}/get-recently-viewed?recentlyViewedFilters=portfolio`
+      );
+      setRecentlyViewed(response.data.data);
+      console.log("recentlyViewed:", response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchRecentlyViewedPortfoliosList();
+  }, [currentState]);
 
   const handleSearch = (input) => {
     setSearch(input);
   };
 
   useEffect(() => {
-    if (portfolios) {
-      const filteredData = portfolios?.filter(
+    let currentData =
+      currentState === "All Portfolios" ? portfolios : recentlyViewed;
+    if (currentData) {
+      const filteredData = currentData?.filter(
         (task) =>
           task?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -135,7 +165,7 @@ function Portfolios() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [portfolios, search]);
+  }, [portfolios, search, recentlyViewed]);
 
   useEffect(() => {
     const timeDifference = getTimeDifference(portfolios, "createdOn");
@@ -144,6 +174,10 @@ function Portfolios() {
 
   const isCreate = useHasAccessToFeature("F032", "P000000007");
   const isSearch = useHasAccessToFeature("F032", "P000000009");
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
 
   return (
     <>
@@ -161,7 +195,7 @@ function Portfolios() {
           }}
         >
           <TableIntro
-            heading={"All Portfolios"}
+            heading={pinnedObject?.PORT === "RV" ? "Recently Viewed" : "All Portfolios"}
             btnName={"New Portfolio"}
             page={"portfolio"}
             totalItems={filteredRows?.length || 0}
@@ -175,6 +209,7 @@ function Portfolios() {
             appliedFilters={appliedFilters}
             createPermission={isCreate}
             searchPermission={isSearch}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <AddPortfolioModal
             open={modalOpen}
