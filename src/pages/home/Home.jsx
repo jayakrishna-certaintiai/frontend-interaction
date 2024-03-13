@@ -184,7 +184,7 @@ function Home() {
         </Box>
       )}
       <Box sx={{ ...layoutBoxStyle, mb: 2 }}>
-        {useHasAccessToFeature("F040", "P000000008") && (
+        {useHasAccessToFeature("F023", "P000000008") && (
           <Paper sx={newsPaperStyle}>
             <ActivitySection data={data} />
           </Paper>

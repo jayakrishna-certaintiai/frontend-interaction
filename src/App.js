@@ -104,7 +104,7 @@ function App() {
       element: <ReconciliationDetails />,
       isAuth: true,
     },
-    { path: "activity", element: <Activity />, isAuth: true },
+    { path: "activity", element: <Activity />, isAuth: useHasAccessToFeature("F023", "P000000003") },
     { path: "activity/info", element: <ActivityInfo />, isAuth: true },
     {
       path: "documents",

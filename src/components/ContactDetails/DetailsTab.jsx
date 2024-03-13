@@ -14,6 +14,7 @@ import ContactSection from "./DetailsTab/ContactSection";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const styles = {
   paperStyle: {
@@ -161,8 +162,8 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
           `${BaseURL}/api/v1/contacts/001/1/update-contact/${data?.contactId}`,
           editedValues
         );
-        alert(response.data.message)
-        setErrors({}); 
+        alert(response.data.message);
+        setErrors({});
       } catch (error) {
         console.error("Error updating data:", error);
       } finally {
@@ -172,7 +173,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
       setEditMode(true);
     }
   };
-console.log("clientData:", clientData);
+  console.log("clientData:", clientData);
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
       <UpdationDetails
@@ -180,6 +181,7 @@ console.log("clientData:", clientData);
         handleEditClick={handleEditClick}
         latestUpdateTime={latestUpdateTime}
         modifiedBy={modifiedBy}
+        isAuth={useHasAccessToFeature("F034", "P000000001")}
       />
       <Box sx={styles.flexBox}>
         <GeneralDetails
