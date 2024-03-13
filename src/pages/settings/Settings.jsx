@@ -74,11 +74,11 @@ function Settings() {
   };
 
   const tabLabels = [
-    "Tool Settings",
+    // "Tool Settings",
     "User Management",
     "User Role Management",
-    "Alert Management",
-    "Company Profile Management",
+    // "Alert Management",
+    // "Company Profile Management",
   ];
 
   return (
@@ -105,11 +105,11 @@ function Settings() {
             </Tabs>
           </Paper>
           <Paper sx={tabStyles.tabContent}>
-            {selectedTab === 0 && <ToolSettings />}
-            {selectedTab === 1 && <UserManagement />}
-            {selectedTab === 2 && <UserRoleManagement />}
-            {selectedTab === 3 && <AlertManagement />}
-            {selectedTab === 4 && <CompanyProfileManagement />}
+            {/* {selectedTab === 0 && <ToolSettings />} */}
+            {selectedTab === 0 && <UserManagement />}
+            {selectedTab === 1 && <UserRoleManagement />}
+            {/* {selectedTab === 3 && <AlertManagement />}
+            {selectedTab === 4 && <CompanyProfileManagement />} */}
           </Paper>
         </Box>
       </Box>

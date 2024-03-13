@@ -8,7 +8,7 @@ const styles = {
     border: "1px solid #E4E4E4",
     pl: 1,
     mb: 0.5,
-    width: "200px",
+    width: "210px",
   },
   label: {
     color: "#404040",
