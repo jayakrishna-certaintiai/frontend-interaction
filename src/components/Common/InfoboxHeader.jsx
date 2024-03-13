@@ -95,7 +95,14 @@ const styles = {
   },
 };
 
-function InfoboxHeader({ head, page, projectId, comId, fetchCompanyContacts }) {
+function InfoboxHeader({
+  head,
+  page,
+  projectId,
+  comId,
+  fetchCompanyContacts,
+  downloadPermission = true,
+}) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
   const [clientsData, setClientsData] = useState(null);
@@ -235,7 +242,7 @@ function InfoboxHeader({ head, page, projectId, comId, fetchCompanyContacts }) {
               <AddIcon /> New Interaction
             </Button>
           )}
-          <GoDownload style={styles.goDownloadIcon} />
+          {downloadPermission && <GoDownload style={styles.goDownloadIcon} />}
         </Box>
         <Toaster />
       </Box>

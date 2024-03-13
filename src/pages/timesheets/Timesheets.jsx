@@ -15,6 +15,7 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
@@ -230,64 +231,71 @@ function Timesheets() {
     setCurrentState(item);
   };
 
+  const isUpload = useHasAccessToFeature("F018", "P000000002");
+  const isSearch = useHasAccessToFeature("F018", "P000000009");
+
   return (
     <>
-      <Paper
-        sx={{
-          display: "flex",
-          width: "98%",
-          mx: "auto",
-          mt: 2,
-          flexDirection: "column",
-          borderRadius: "20px",
-          mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
-        }}
-      >
-        <TableIntro
-          heading={
-            pinnedObject?.TIMESHEETS === "RV"
-              ? "Recently Viewed"
-              : "All Timesheets"
-          }
-          btnName={"Upload"}
-          page={"timesheet"}
-          totalItems={filteredRows?.length || 0}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          onUploadClick={handleUploadClick}
-          onSearch={handleSearch}
-          latestUpdateTime={latestUpdateTime}
-          items={["All Timesheets", "Recently Viewed"]}
-          onApplyFilters={applyFiltersAndFetch}
-          appliedFilters={appliedFilters}
-          onSelectedItem={handleSelectedHeaderItem}
-        />
-        <ModalForm
-          open={modalOpen}
-          handleClose={handleModalClose}
-          handleSubmit={handleFormSubmit}
-          type={"upload"}
-          clients={clientList}
-        />
-        <TableContainer>
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader tableData={tableData} />
-            <TimesheetTableBody
-              data={currentData}
-              currentPage={currentPage}
-              itemsPerPage={itemsPerPage}
-            />
-          </Table>
-        </TableContainer>
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          changePage={handleChangePage}
-          changeItemsPerPage={handleChangeItemsPerPage}
-          minRows={20}
-        />
-      </Paper>
+      {useHasAccessToFeature("F018", "P000000008") && (
+        <Paper
+          sx={{
+            display: "flex",
+            width: "98%",
+            mx: "auto",
+            mt: 2,
+            flexDirection: "column",
+            borderRadius: "20px",
+            mb: 3,
+            boxShadow: "0px 3px 6px #0000001F",
+          }}
+        >
+          <TableIntro
+            heading={
+              pinnedObject?.TIMESHEETS === "RV"
+                ? "Recently Viewed"
+                : "All Timesheets"
+            }
+            btnName={"Upload"}
+            page={"timesheet"}
+            totalItems={filteredRows?.length || 0}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            onUploadClick={handleUploadClick}
+            onSearch={handleSearch}
+            latestUpdateTime={latestUpdateTime}
+            items={["All Timesheets", "Recently Viewed"]}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
+            createPermission={isUpload}
+            searchPermission={isSearch}
+            onSelectedItem={handleSelectedHeaderItem}
+          />
+          <ModalForm
+            open={modalOpen}
+            handleClose={handleModalClose}
+            handleSubmit={handleFormSubmit}
+            type={"upload"}
+            clients={clientList}
+          />
+          <TableContainer>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHeader tableData={tableData} />
+              <TimesheetTableBody
+                data={currentData}
+                currentPage={currentPage}
+                itemsPerPage={itemsPerPage}
+              />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+        </Paper>
+      )}
       <Toaster />
     </>
   );

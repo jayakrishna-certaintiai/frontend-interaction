@@ -37,11 +37,11 @@ const styles = {
   spanStyle: { fontWeight: 500 },
 };
 
-function PanelHeader({ data, onSearchInput }) {
+function PanelHeader({ data, onSearchInput, searchPermission = true }) {
   const handleSearchInputChange = (event) => {
     onSearchInput(event.target.value);
   };
-// console.log("data", data);
+  // console.log("data", data);
   return (
     <>
       <Box
@@ -67,23 +67,27 @@ function PanelHeader({ data, onSearchInput }) {
         </Typography>
         <Typography sx={styles.typography}>
           Reconciled Hours :{" "}
-          <span style={{ ...styles.spanStyle, color: "#00A398" }}>{data?.timesheetReconciledHours}</span>
+          <span style={{ ...styles.spanStyle, color: "#00A398" }}>
+            {data?.timesheetReconciledHours}
+          </span>
         </Typography>
-        <Box sx={styles.searchBox}>
-          <InputBase
-            type="text"
-            placeholder="Search..."
-            // value={searchInput}
-            onChange={handleSearchInputChange}
-            startAdornment={
-              <InputAdornment position="start">
-                <SearchIcon sx={styles.searchIcon} />
-              </InputAdornment>
-            }
-            sx={styles.inputBase}
-          />
-          <HiFilter style={styles.filterIcon} />
-        </Box>
+        {searchPermission && (
+          <Box sx={styles.searchBox}>
+            <InputBase
+              type="text"
+              placeholder="Search..."
+              // value={searchInput}
+              onChange={handleSearchInputChange}
+              startAdornment={
+                <InputAdornment position="start">
+                  <SearchIcon sx={styles.searchIcon} />
+                </InputAdornment>
+              }
+              sx={styles.inputBase}
+            />
+            <HiFilter style={styles.filterIcon} />
+          </Box>
+        )}
       </Box>
     </>
   );
