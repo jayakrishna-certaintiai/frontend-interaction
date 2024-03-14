@@ -37,6 +37,8 @@ export const ProjectProvider = ({ children }) => {
         "accountingYears",
         JSON.stringify(options.accountingYear)
       );
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
 
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(

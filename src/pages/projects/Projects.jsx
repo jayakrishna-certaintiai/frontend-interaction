@@ -9,7 +9,6 @@ import {
   DiffBwDays,
   createObjectFromArray,
 } from "../../utils/helper/DiffBwDays";
-import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import {
   getMonthYear,
@@ -33,7 +32,7 @@ const layoutBoxStyle = {
 };
 
 function Projects() {
-  const { projects, currentState } = useContext(ProjectContext);
+  const { projects } = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
   const [projectTtc, setProjectTtc] = useState(null);
   const [projectUnc, setProjectUnc] = useState(null);
@@ -42,7 +41,6 @@ function Projects() {
   const [uncertainHours, setUncertainHours] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [labelObj, setLabelObj] = useState(null);
-  const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const fetchProjectKPIData = async () => {
     try {
@@ -65,10 +63,6 @@ function Projects() {
   useEffect(() => {
     fetchProjectKPIData();
   }, []);
-
-  useEffect(() => {
-    fetchRecentlyViewed("projects").then(setRecentlyViewed);
-  }, [currentState]);
 
   useEffect(() => {
     const timeDifference = getTimeDifference(projects, "modifiedTime");
@@ -147,7 +141,6 @@ function Projects() {
         >
           <ProjectsTableStack
             latestUpdateTime={latestUpdateTime?.difference}
-            recentlyViewed={recentlyViewed}
           />
         </Paper>
       )}

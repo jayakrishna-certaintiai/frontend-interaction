@@ -25,7 +25,7 @@ const tableData = {
   ],
 };
 
-function ProjectsTableStack({ latestUpdateTime, recentlyViewed }) {
+function ProjectsTableStack({ latestUpdateTime }) {
   const {
     projects,
     fetchProjects,
@@ -66,7 +66,7 @@ function ProjectsTableStack({ latestUpdateTime, recentlyViewed }) {
     } else {
       fetchProjects();
     }
-  }, []);
+  }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -110,9 +110,8 @@ function ProjectsTableStack({ latestUpdateTime, recentlyViewed }) {
   };
 
   useEffect(() => {
-    let currentData = currentState==="All Projects" ? projects : recentlyViewed
-    if (currentData) {
-      const filteredData = currentData?.filter(
+    if (projects) {
+      const filteredData = projects?.filter(
         (task) =>
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -129,7 +128,7 @@ function ProjectsTableStack({ latestUpdateTime, recentlyViewed }) {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [projects, search, recentlyViewed]);
+  }, [projects, search]);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
@@ -172,9 +171,7 @@ function ProjectsTableStack({ latestUpdateTime, recentlyViewed }) {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           <ProjectsTableBody
-            data={
-              currentState === "All Projects" ? currentData : recentlyViewed
-            }
+            data={currentData}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
           />
