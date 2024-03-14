@@ -14,7 +14,6 @@ import { pinnedObject } from "../../constants/PinnedString";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
@@ -64,7 +63,6 @@ function Timesheets() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [recentlyViewed, setRecentlyViewed] = useState([]);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -113,6 +111,13 @@ function Timesheets() {
       toast.error("Please select at least one filter.");
     }
   };
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    );
+  }, []);
+
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId.length > 0;
@@ -153,10 +158,7 @@ function Timesheets() {
     } else {
       fetchTimesheets();
     }
-    setCurrentState(
-      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
-    );
-  }, []);
+  }, [currentState]);
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
@@ -192,10 +194,6 @@ function Timesheets() {
     );
   };
 
-  useEffect(() => {
-    fetchRecentlyViewed("timesheet").then(setRecentlyViewed);
-  }, [currentState]);
-
   const handleSearch = (input) => {
     setSearch(input);
     console.log(timesheetData);
@@ -203,10 +201,8 @@ function Timesheets() {
   };
 
   useEffect(() => {
-    let currentData =
-      currentState === "All Timesheets" ? timesheets : recentlyViewed;
-    if (currentData) {
-      const filteredData = currentData?.filter(
+    if (timesheets) {
+      const filteredData = timesheets?.filter(
         (task) =>
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -220,7 +216,7 @@ function Timesheets() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [timesheets, search, recentlyViewed]);
+  }, [timesheets, search]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(timesheets, "uploadedOn");
