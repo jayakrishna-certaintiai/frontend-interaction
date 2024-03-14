@@ -16,6 +16,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "projectId",
@@ -55,13 +56,18 @@ const tableData2 = [
   },
 ];
 
-const arr = [
-  { name: "Reconcile", isAuth: true },
-  { name: "Past Revisions", isAuth: true },
-  { name: "Interactions", isAuth: true },
-];
-
 function ReconciliationDetails() {
+  const arr = [
+    { name: "Reconcile", isAuth: useHasAccessToFeature("F030", "P000000007") },
+    {
+      name: "Past Revisions",
+      isAuth: useHasAccessToFeature("F030", "P000000007"),
+    },
+    {
+      name: "Interactions",
+      isAuth: useHasAccessToFeature("F023", "P000000003"),
+    },
+  ];
   const [selectedTab, setSelectedTab] = useState("Reconcile");
   const [reconciliationData, setReconciliationData] = useState(null);
   const [data, setData] = useState(null);
@@ -76,6 +82,7 @@ function ReconciliationDetails() {
     setIsWorkbenchFilterApplied,
     fetchWorkbenchData,
     workbenchData,
+    currentState,
   } = useContext(WorkbenchContext);
 
   const handleSelectedTab = (tab) => {
@@ -96,7 +103,32 @@ function ReconciliationDetails() {
     Timesheet: workbenchFilterState.timesheet,
     Month: workbenchFilterState.monthName,
   };
-
+  useEffect(() => {
+    const shouldFetchWithFilters =
+      workbenchFilterState.companyId.length > 0 ||
+      workbenchFilterState.projectId.length > 0 ||
+      workbenchFilterState.monthName !== "" ||
+      workbenchFilterState.timesheetId.length > 0;
+    if (shouldFetchWithFilters) {
+      let options = {
+        ...(workbenchFilterState.companyId.length > 0 && {
+          companyId: workbenchFilterState.companyId,
+        }),
+        ...(workbenchFilterState.projectId.length > 0 && {
+          projectId: workbenchFilterState.projectId,
+        }),
+        ...(workbenchFilterState.timesheetId.length > 0 && {
+          timesheetId: workbenchFilterState.timesheetId,
+        }),
+        ...(workbenchFilterState.monthName !== "" && {
+          timesheetMonth: [workbenchFilterState.monthName],
+        }),
+      };
+      fetchWorkbenchData(options);
+    } else {
+      fetchWorkbenchData();
+    }
+  }, [currentState]);
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchWorkbenchData(filters);
@@ -208,6 +240,7 @@ function ReconciliationDetails() {
 
     return () => updateAlertCriteria(null, null);
   }, [reconcileId]);
+  const isDownload = useHasAccessToFeature("F030", "P000000006");
 
   // console.log(overviewData);
   return (
@@ -234,6 +267,7 @@ function ReconciliationDetails() {
             items={["All Workbench", "Open Workbench", "Close Workbench"]}
             page="workbench"
             onApplyFilters={applyFiltersAndFetch}
+            searchPermission={useHasAccessToFeature("F030", "P000000009")}
           />
           <Box
             sx={{
@@ -259,6 +293,7 @@ function ReconciliationDetails() {
             <InfoboxHeader
               head={data?.reconciliationIdentifier}
               page={"reconciliations"}
+              downloadPermission={isDownload}
             />
             <ReconciliationInfoboxTable data={overviewData} />
           </Paper>
@@ -346,18 +381,21 @@ function ReconciliationDetails() {
                 onSelectedChange={handleSelectedTab}
                 page={"reconciliation"}
               />
-              {selectedTab === "Reconcile" && (
-                <Reconcile
-                  data={overviewData?.uncertainHours}
-                  handleSubmit={handleSubmit}
-                />
-              )}
-              {selectedTab === "Past Revisions" && (
-                <PastRevisions columns={columnsTable3} data={tableData2} />
-              )}
-              {selectedTab === "Interactions" && (
-                <Interactions data={interactionsData} />
-              )}
+              {useHasAccessToFeature("F030", "P000000007") &&
+                selectedTab === "Reconcile" && (
+                  <Reconcile
+                    data={overviewData?.uncertainHours}
+                    handleSubmit={handleSubmit}
+                  />
+                )}
+              {useHasAccessToFeature("F030", "P000000007") &&
+                selectedTab === "Past Revisions" && (
+                  <PastRevisions columns={columnsTable3} data={tableData2} />
+                )}
+              {useHasAccessToFeature("F023", "P000000003") &&
+                selectedTab === "Interactions" && (
+                  <Interactions data={interactionsData} />
+                )}
             </Paper>
           </Box>
         </Box>

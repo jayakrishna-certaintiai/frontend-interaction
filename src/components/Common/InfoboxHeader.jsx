@@ -224,24 +224,26 @@ function InfoboxHeader({
             handleClose={handleNoteModalClose}
             comId={comId}
           />
-          {page === "contacts" && (
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              // onClick={() => setNoteModal(!noteModal)}
-            >
-              <AddIcon /> New Activity
-            </Button>
-          )}
-          {page === "reconciliations" && (
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              // onClick={() => setNoteModal(!noteModal)}
-            >
-              <AddIcon /> New Interaction
-            </Button>
-          )}
+          {useHasAccessToFeature("F023", "P000000007") &&
+            page === "contacts" && (
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                // onClick={() => setNoteModal(!noteModal)}
+              >
+                <AddIcon /> New Activity
+              </Button>
+            )}
+          {useHasAccessToFeature("F023", "P000000007") &&
+            page === "reconciliations" && (
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                // onClick={() => setNoteModal(!noteModal)}
+              >
+                <AddIcon /> New Interaction
+              </Button>
+            )}
           {downloadPermission && <GoDownload style={styles.goDownloadIcon} />}
         </Box>
         <Toaster />

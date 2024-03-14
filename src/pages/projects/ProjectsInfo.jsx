@@ -233,6 +233,8 @@ function ProjectsInfo() {
       fetchProjects();
     }
   }, []);
+
+  const isDownload = useHasAccessToFeature("F013", "P000000006");
   return (
     <>
       <Box
@@ -282,6 +284,7 @@ function ProjectsInfo() {
               head={data?.projectName}
               projectId={data?.projectIdentifier}
               page={"projects"}
+              downloadPermission={isDownload}
             />
             <ProjectsInfoboxTable
               info={data}

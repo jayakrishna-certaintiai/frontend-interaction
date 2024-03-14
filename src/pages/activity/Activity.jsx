@@ -10,6 +10,7 @@ import { ActivityContext } from "../../context/ActivityContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData1 = {
   columns: [
@@ -32,51 +33,6 @@ const tableData1 = {
       interactionFrom: "Adam Smith",
       assignee: "Prabhu Balakrishnan",
       assigner: "Adam Smith",
-      relatedTo: "Contact - Adam Smith",
-      project: "PR-000000049",
-      interactionSubject: "Information Pending",
-      interactionDesc:
-        "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
-    },
-    {
-      id: 2,
-      interactionTime: "2024-01-24T04:24:09.000Z",
-      interactionActivityType: "Meeting",
-      status: "Pending",
-      interactionTo: "Adam Smith",
-      interactionFrom: "Prabhu Balakrishnan",
-      assignee: "Adam Smith",
-      assigner: "Prabhu Balakrishnan",
-      relatedTo: "Document",
-      project: "PR-000000049",
-      interactionSubject: "Document POC",
-      interactionDesc:
-        "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
-    },
-    {
-      id: 3,
-      interactionTime: "2024-01-24T07:46:44.000Z",
-      interactionActivityType: "Call",
-      status: "Pending",
-      interactionTo: "Adam Smith",
-      interactionFrom: "Prabhu Balakrishnan",
-      assignee: "Adam Smith",
-      assigner: "Prabhu Balakrishnan",
-      relatedTo: "Apple Inc.",
-      project: "PR-000000049",
-      interactionSubject: "Information Pending",
-      interactionDesc:
-        "Lorem ipsum dolor sit amet lorem ipsum dolor sit amet lor…",
-    },
-    {
-      id: 4,
-      interactionTime: "2024-01-25T02:22:34.000Z",
-      interactionActivityType: "Email",
-      status: "Pending",
-      interactionTo: "Adam Smith",
-      interactionFrom: "Prabhu Balakrishnan",
-      assignee: "Adam Smith",
-      assigner: "Prabhu Balakrishnan",
       relatedTo: "Contact - Adam Smith",
       project: "PR-000000049",
       interactionSubject: "Information Pending",
@@ -242,50 +198,57 @@ function Activity() {
     setCurrentPinState(isPinned);
   };
 
+  const isCreate = useHasAccessToFeature("F023", "P000000007");
+  const isSearch = useHasAccessToFeature("F023", "P000000009");
+
   return (
     <>
-      <Paper
-        sx={{
-          display: "flex",
-          width: "98%",
-          mx: "auto",
-          mt: 2,
-          flexDirection: "column",
-          borderRadius: "20px",
-          mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
-        }}
-      >
-        <TableIntro
-          heading={pinnedObject?.AI}
-          btnName={"New Activity"}
-          page={"activity"}
-          items={["All Activity", "Starred"]}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          totalItems={filteredRows?.length || 0}
-          onUploadClick={handleUploadClick}
-          onSearch={handleSearch}
-          latestUpdateTime={latestUpdateTime?.difference}
-          onSelectedItem={handleSelectedHeaderItem}
-          onPinChange={handlePinChange}
-          onApplyFilters={applyFiltersAndFetch}
-          appliedFilters={appliedFilters}
-        />
-        <TableContainer>
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader2 tableData={tableData2} page={"activity"} />
-            <ActivityTabTableBody data={currentData} tab={"Interactions"} />
-          </Table>
-        </TableContainer>
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          changePage={handleChangePage}
-          changeItemsPerPage={handleChangeItemsPerPage}
-          minRows={20}
-        />
-      </Paper>
+      {useHasAccessToFeature("F023", "P000000008") && (
+        <Paper
+          sx={{
+            display: "flex",
+            width: "98%",
+            mx: "auto",
+            mt: 2,
+            flexDirection: "column",
+            borderRadius: "20px",
+            mb: 3,
+            boxShadow: "0px 3px 6px #0000001F",
+          }}
+        >
+          <TableIntro
+            heading={pinnedObject?.AI}
+            btnName={"New Activity"}
+            page={"activity"}
+            items={["All Activity", "Starred"]}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            totalItems={filteredRows?.length || 0}
+            onUploadClick={handleUploadClick}
+            onSearch={handleSearch}
+            latestUpdateTime={latestUpdateTime?.difference}
+            onSelectedItem={handleSelectedHeaderItem}
+            onPinChange={handlePinChange}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
+            createPermission={isCreate}
+            searchPermission={isSearch}
+          />
+          <TableContainer>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHeader2 tableData={tableData2} page={"activity"} />
+              <ActivityTabTableBody data={currentData} tab={"Interactions"} />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+        </Paper>
+      )}
       <Toaster />
     </>
   );

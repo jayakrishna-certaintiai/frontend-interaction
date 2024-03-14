@@ -4,6 +4,7 @@ import React from "react";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { iconMapping } from "../../utils/icons/IconMapping";
 import { getType } from "../../utils/helper/GetType";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -22,6 +23,7 @@ const cellLinkStyle = {
 };
 
 function DocumentsTableBody({ data }) {
+  const isDownload = useHasAccessToFeature("F029", "P000000006");
   return (
     <>
       <TableBody>
@@ -31,21 +33,26 @@ function DocumentsTableBody({ data }) {
               {getType(row?.documentName) &&
                 iconMapping[getType(row?.documentName)?.toLowerCase()]}
             </TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <a
-                href={row?.documentPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{color:"#00A398"}}
-              >
-                <span>{row?.documentName || ""}</span>
-              </a>
-            </TableCell>
-
+            {isDownload ? (
+              <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
+                <a
+                  href={row?.documentPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "#00A398" }}
+                >
+                  <span>{row?.documentName || ""}</span>
+                </a>
+              </TableCell>
+            ) : (
+              <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+                {row?.documentName || ""}
+              </TableCell>
+            )}
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.RnDScope || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>
+            <TableCell sx={cellStyle}>
               <span>{row?.relatedTo || ""}</span>
             </TableCell>
             <TableCell sx={cellStyle}>
