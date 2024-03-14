@@ -125,7 +125,7 @@ function Header() {
           />
         </div>
         <div style={{ ...divStyle, flex: 2.5 }}>
-          <InputBase
+          {/* <InputBase
             type="text"
             placeholder="Search..."
             startAdornment={
@@ -134,7 +134,7 @@ function Header() {
               </InputAdornment>
             }
             sx={inputStyle}
-          />
+          /> */}
         </div>
         <div
           style={{
