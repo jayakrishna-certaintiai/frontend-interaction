@@ -55,7 +55,11 @@ function PortfoliosTableBody({ data }) {
             <TableCell sx={cellStyle}>
               {row?.createdOn ? formattedDate(row?.createdOn) : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.contactFirstName && row?.contactLastName
+                ? row?.contactFirstName + " " + row?.contactLastName
+                : ""}
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.RnDExpenseCumulative || ""}
             </TableCell>

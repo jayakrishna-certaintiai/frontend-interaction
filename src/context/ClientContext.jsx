@@ -26,7 +26,6 @@ export const ClientProvider = ({ children }) => {
   };
 
   const fetchClientData = async (options = {}) => {
-    
     const queryParams = new URLSearchParams();
     if (options.companyType)
       queryParams.append("companyType", options.companyType);
@@ -35,10 +34,13 @@ export const ClientProvider = ({ children }) => {
     if (options.maxProjectsCount)
       queryParams.append("maxProjectsCount", options.maxProjectsCount);
     if (options.location) queryParams.append("location", options.location);
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
+
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list${
-      queryString ? `?${queryString}` : ""
-    }`;
+    const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
+      "userid"
+    )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     setLoading(true);
     try {
       const response = await axios.get(url);
@@ -50,8 +52,6 @@ export const ClientProvider = ({ children }) => {
       setLoading(false);
     }
   };
-
-
 
   const contextValue = {
     clientData,
@@ -65,7 +65,7 @@ export const ClientProvider = ({ children }) => {
     setClientFilters,
     triggerClientClearFilters,
     setCurrentState,
-    currentState
+    currentState,
   };
 
   return (
