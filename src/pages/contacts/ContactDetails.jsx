@@ -21,15 +21,7 @@ import { NotificationContext } from "../../context/NotificationContext";
 import { ContactContext } from "../../context/ContactContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import toast, { Toaster } from "react-hot-toast";
-
-// const arr = ["Details", "Projects", "R&D Expense", "Salary"];
-
-const arr = [
-  { name: "Details", isAuth: true },
-  { name: "Projects", isAuth: true },
-  { name: "R&D Expense", isAuth: true },
-  { name: "Salary", isAuth: true },
-];
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -39,6 +31,15 @@ const fieldMapping = {
 };
 
 function ContactDetails() {
+  const arr = [
+    { name: "Details", isAuth: useHasAccessToFeature("F034", "P000000003") },
+    { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
+    {
+      name: "R&D Expense",
+      isAuth: useHasAccessToFeature("F036", "P000000003"),
+    },
+    { name: "Salary", isAuth: useHasAccessToFeature("F037", "P000000003") },
+  ];
   const [selectedTab, setSelectedTab] = useState("Details");
   const [data, setData] = useState(null);
   const [contactDetails, setContactDetails] = useState(null);
@@ -77,6 +78,25 @@ function ContactDetails() {
     Clients: contactFilterState.company,
     Title: contactFilterState.titleName,
   };
+
+  useEffect(() => {
+    const shouldFetchWithFiltersContact =
+      contactFilterState.companyId.length > 0 ||
+      contactFilterState.titleName !== "";
+    if (shouldFetchWithFiltersContact) {
+      let contactOptions = {
+        ...(contactFilterState.companyId.length > 0 && {
+          companyIds: contactFilterState.companyId,
+        }),
+        ...(contactFilterState.titleName !== "" && {
+          employeeTitles: [contactFilterState.titleName],
+        }),
+      };
+      fetchContactData(contactOptions);
+    } else {
+      fetchContactData();
+    }
+  }, []);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -200,11 +220,6 @@ function ContactDetails() {
             mb: 3,
             overflowY: "hidden",
             boxShadow: "0px 3px 6px #0000001F",
-            // scrollbarWidth: "none",
-            // msOverflowStyle: "none",
-            // "&::-webkit-scrollbar": {
-            //   display: "none",
-            // },
           }}
         >
           <SearchboxHeader
@@ -215,6 +230,7 @@ function ContactDetails() {
             items={["All Contacts", "Recently Viewed"]}
             page="contact"
             onApplyFilters={applyFiltersAndFetch}
+            searchPermission={useHasAccessToFeature("F033", "P000000009")}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
@@ -257,34 +273,38 @@ function ContactDetails() {
                 onSelectedChange={handleSelectedTab}
                 page={"contact-details"}
               />
-              {selectedTab === "Details" && (
-                <DetailsTab
-                  data={contactDetails}
-                  latestUpdateTime={latestDetailUpdateTime}
-                  modifiedBy={contactDetails?.modifiedBy}
-                />
-              )}
-              {selectedTab === "Projects" && (
-                <ProjectsTab
-                  data={contactProjects}
-                  modifiedBy={latestProjectUpdateTime?.modifiedBy}
-                  latestUpdateTime={latestProjectUpdateTime?.difference}
-                />
-              )}
-              {selectedTab === "R&D Expense" && (
-                <RndExpenseTab
-                  data={contactRnd}
-                  // modifiedBy={contactRnd?.modifiedBy}
-                  // latestUpdateTime={latestRnDUpdateTime?.difference}
-                />
-              )}
-              {selectedTab === "Salary" && (
-                <Salary
-                  data={contactSalary}
-                  modifiedBy={contactSalary?.modifiedBy}
-                  latestUpdateTime={latestSalaryUpdateTime}
-                />
-              )}
+              {useHasAccessToFeature("F034", "P000000003") &&
+                selectedTab === "Details" && (
+                  <DetailsTab
+                    data={contactDetails}
+                    latestUpdateTime={latestDetailUpdateTime}
+                    modifiedBy={contactDetails?.modifiedBy}
+                  />
+                )}
+              {useHasAccessToFeature("F035", "P000000003") &&
+                selectedTab === "Projects" && (
+                  <ProjectsTab
+                    data={contactProjects}
+                    modifiedBy={latestProjectUpdateTime?.modifiedBy}
+                    latestUpdateTime={latestProjectUpdateTime?.difference}
+                  />
+                )}
+              {useHasAccessToFeature("F036", "P000000003") &&
+                selectedTab === "R&D Expense" && (
+                  <RndExpenseTab
+                    data={contactRnd}
+                    // modifiedBy={contactRnd?.modifiedBy}
+                    // latestUpdateTime={latestRnDUpdateTime?.difference}
+                  />
+                )}
+              {useHasAccessToFeature("F037", "P000000003") &&
+                selectedTab === "Salary" && (
+                  <Salary
+                    data={contactSalary}
+                    modifiedBy={contactSalary?.modifiedBy}
+                    latestUpdateTime={latestSalaryUpdateTime}
+                  />
+                )}
             </Paper>
             <Paper
               sx={{

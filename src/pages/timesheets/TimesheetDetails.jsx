@@ -19,6 +19,8 @@ import { NotificationContext } from "../../context/NotificationContext";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { TimesheetContext } from "../../context/TimesheetContext";
+import { pinnedObject } from "../../constants/PinnedString";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -57,35 +59,11 @@ const tableData = {
       totalExpense: "$ 560.00",
       rndExpense: "$ 560.00",
     },
-    {
-      id: 2,
-      taskDate: "18/10/2023",
-      taskID: "23568",
-      taskDesc: "Task Description",
-      employee: "Ezra Romero",
-      rndClassification: "Non R&D",
-      hourlyRate: "$ 70.00",
-      taskEffort: "9.00",
-      totalExpense: "$ 630.00",
-      rndExpense: "$ 0.00",
-    },
-    {
-      id: 3,
-      taskDate: "20/10/2023",
-      taskID: "43768",
-      taskDesc: "Task Description",
-      employee: "Ezra Romero",
-      rndClassification: "Uncertain",
-      hourlyRate: "$ 70.00",
-      taskEffort: "8.00",
-      totalExpense: "$ 0.00",
-      rndExpense: "$ 0.00",
-    },
   ],
 };
 
 function TimesheetDetails() {
-  const { fetchTimesheets, timesheetFilterState, timesheets } =
+  const { fetchTimesheets, timesheetFilterState, timesheets, setCurrentState } =
     useContext(TimesheetContext);
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
@@ -220,6 +198,51 @@ function TimesheetDetails() {
     MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
     MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
   };
+
+  useEffect(() => {
+    const shouldFetchWithFiltersTimesheet =
+      timesheetFilterState.companyId.length > 0;
+    if (shouldFetchWithFiltersTimesheet) {
+      let timesheetOptions = {
+        ...(timesheetFilterState.companyId.length > 0 && {
+          client: timesheetFilterState.companyId,
+        }),
+        ...(timesheetFilterState.month.length > 0 && {
+          month: timesheetFilterState.month,
+        }),
+        ...(timesheetFilterState.nonRnDHours && {
+          nonRnDHoursMin: timesheetFilterState.nonRnDHours[0],
+        }),
+        ...(timesheetFilterState.nonRnDHours && {
+          nonRnDHoursMax: timesheetFilterState.nonRnDHours[1],
+        }),
+        ...(timesheetFilterState.rnDHours && {
+          rnDHoursMin: timesheetFilterState.rnDHours[0],
+        }),
+        ...(timesheetFilterState.rnDHours && {
+          rnDHoursMax: timesheetFilterState.rnDHours[1],
+        }),
+        ...(timesheetFilterState.uncertainHours && {
+          uncertainHoursMin: timesheetFilterState.uncertainHours[0],
+        }),
+        ...(timesheetFilterState.uncertainHours && {
+          uncertainHoursMax: timesheetFilterState.uncertainHours[1],
+        }),
+        ...(timesheetFilterState.reconciledHours && {
+          reconciledHoursMin: timesheetFilterState.reconciledHours[0],
+        }),
+        ...(timesheetFilterState.reconciledHours && {
+          reconciledHoursMax: timesheetFilterState.reconciledHours[1],
+        }),
+      };
+      fetchTimesheets(timesheetOptions);
+    } else {
+      fetchTimesheets();
+    }
+    setCurrentState(
+      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    );
+  }, []);
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);
@@ -227,6 +250,10 @@ function TimesheetDetails() {
       console.log("Please select at least one filter.");
     }
   };
+
+  const isDownload = useHasAccessToFeature("F018", "P000000006");
+  const isSearchTask = useHasAccessToFeature("F024", "P000000009");
+  const isReUpload = useHasAccessToFeature("F018", "P000000002");
 
   return (
     <>
@@ -254,6 +281,7 @@ function TimesheetDetails() {
             items={["All Timesheets", "Recently Viewed"]}
             page="timesheet"
             onApplyFilters={applyFiltersAndFetch}
+            searchPermission={useHasAccessToFeature("F018", "P000000009")}            
           />
           <Box
             sx={{
@@ -287,6 +315,8 @@ function TimesheetDetails() {
             <TimesheetInfoboxHeader
               head={data?.timesheetIdentifier}
               data={data}
+              downloadPermission={isDownload}
+              uploadPermission={isReUpload}
             />
             <TimesheetInfoboxTable info={data} />
           </Paper>
@@ -297,26 +327,31 @@ function TimesheetDetails() {
               mb: 3,
             }}
           >
-            <PanelHeader data={data} onSearchInput={handleSearchInput} />
-            <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
-              <Table stickyHeader aria-label="sticky table">
-                <PanelTableHeader tableData={tableData} />
-
-                {!isLoading && <PanelTableBody filledRows={filteredRows} />}
-              </Table>
-              {isLoading && (
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    marginTop: "50px",
-                    minHeight: "47vh",
-                  }}
-                >
-                  <CircularProgress sx={{ color: "#00A398" }} />
-                </div>
-              )}
-            </TableContainer>
+            <PanelHeader
+              data={data}
+              onSearchInput={handleSearchInput}
+              searchPermission={isSearchTask}
+            />
+            {useHasAccessToFeature("F024", "P000000008") && (
+              <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
+                <Table stickyHeader aria-label="sticky table">
+                  <PanelTableHeader tableData={tableData} />
+                  {!isLoading && <PanelTableBody filledRows={filteredRows} />}
+                </Table>
+                {isLoading && (
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      marginTop: "50px",
+                      minHeight: "47vh",
+                    }}
+                  >
+                    <CircularProgress sx={{ color: "#00A398" }} />
+                  </div>
+                )}
+              </TableContainer>
+            )}
             {/* <CustomPagination
               currentPage={page}
               totalPages={totalPages}

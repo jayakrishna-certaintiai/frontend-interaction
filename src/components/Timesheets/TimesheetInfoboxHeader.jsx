@@ -65,7 +65,12 @@ const styles = {
   },
 };
 
-function TimesheetInfoboxHeader({ head, data }) {
+function TimesheetInfoboxHeader({
+  head,
+  data,
+  downloadPermission = true,
+  uploadPermission = true,
+}) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => {
     setIsModalOpen(true);
@@ -83,13 +88,12 @@ function TimesheetInfoboxHeader({ head, data }) {
     };
 
     try {
-      
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
       });
-      console.log(response)
+      console.log(response);
 
       handleModalClose();
     } catch (error) {
@@ -107,7 +111,7 @@ function TimesheetInfoboxHeader({ head, data }) {
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
-            Timesheets &gt; 
+            Timesheets &gt;
             <span style={styles.appleSpan}>{head}</span>
           </Typography>
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
@@ -125,13 +129,15 @@ function TimesheetInfoboxHeader({ head, data }) {
           >
             <ConstructionIcon /> Open Reconciliation
           </Button> */}
-          <Button
-            variant="contained"
-            sx={styles.buttonStyle}
-            onClick={openModal}
-          >
-            <GoUpload style={{ fontSize: "20px" }} /> Reupload
-          </Button>
+          {uploadPermission && (
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              onClick={openModal}
+            >
+              <GoUpload style={{ fontSize: "20px" }} /> Reupload
+            </Button>
+          )}
           <ModalForm
             open={isModalOpen}
             handleClose={handleModalClose}
@@ -139,7 +145,7 @@ function TimesheetInfoboxHeader({ head, data }) {
             data={data}
             handleSubmit={handleFormSubmit}
           />
-          <GoDownload style={styles.goDownloadIcon} />
+          {downloadPermission && <GoDownload style={styles.goDownloadIcon} />}
         </Box>
       </Box>
     </>

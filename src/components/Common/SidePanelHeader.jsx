@@ -6,6 +6,7 @@ import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
 function SidePanelHeader({ type, id }) {
@@ -329,19 +330,30 @@ function SidePanelHeader({ type, id }) {
       </div>
     );
   };
+  const arr = [
+    { name: "Alerts", isAuth: useHasAccessToFeature("F041", "P000000003") },
+    { name: "Activity", isAuth: useHasAccessToFeature("F023", "P000000003") },
+    { name: "Notes", isAuth: true },
+    { name: "History", isAuth: true },
+  ];
 
   return (
     <>
       <Toolbar variant="dense">
-        {["Alerts", "Activity", "Notes", "History"].map((buttonName) => (
-          <Button
-            key={buttonName}
-            sx={buttonStyle(buttonName)}
-            onClick={() => setSelectedButton(buttonName)}
-          >
-            {buttonName}
-          </Button>
-        ))}
+        {arr.map(({ name, isAuth }) => {
+          if (isAuth) {
+            return (
+              <Button
+                key={name}
+                sx={buttonStyle(name)}
+                onClick={() => setSelectedButton(name)}
+              >
+                {name}
+              </Button>
+            );
+          }
+          return null;
+        })}
       </Toolbar>
       <div
         style={{
@@ -351,8 +363,12 @@ function SidePanelHeader({ type, id }) {
           overflow: "auto",
         }}
       >
-        {selectedButton === "Alerts" && renderAlerts()}
-        {selectedButton === "Activity" && renderActivity()}
+        {useHasAccessToFeature("F041", "P000000003") &&
+          selectedButton === "Alerts" &&
+          renderAlerts()}
+        {useHasAccessToFeature("F023", "P000000003") &&
+          selectedButton === "Activity" &&
+          renderActivity()}
         {selectedButton === "Notes" && renderNotes()}
         {selectedButton === "History" && renderHistory()}
       </div>

@@ -4,6 +4,7 @@ import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import { HiFilter } from "react-icons/hi";
 import ContactsRndTableBody from "./ContactsRndTableBody";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
@@ -25,7 +26,6 @@ const tableData = {
       hourlyRate: "",
       rndExpense: "",
     },
-    
   ],
 };
 
@@ -55,7 +55,9 @@ function RndExpenseTab(data, modifiedBy, latestUpdateTime) {
             // latestUpdateTime={latestUpdateTime}
             // modifiedBy={modifiedBy}
           />
-          <HiFilter style={filterIcon} />
+          {useHasAccessToFeature("F036", "P000000009") && (
+            <HiFilter style={filterIcon} />
+          )}
         </Box>
       </Box>
       <Box>

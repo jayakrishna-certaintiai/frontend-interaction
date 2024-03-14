@@ -7,6 +7,7 @@ import {
 } from "@mui/material";
 import UpdationDetails from "../Common/UpdationDetails";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const styles = {
   flexBox: {
@@ -36,7 +37,10 @@ const styles = {
 function Salary({ data, modifiedBy }) {
   return (
     <Box sx={{ px: 1, borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails modifiedBy={modifiedBy} />
+      <UpdationDetails
+        modifiedBy={modifiedBy}
+        isAuth={useHasAccessToFeature("F037", "P000000001")}
+      />
       <Box sx={styles.flexBox}>
         <Box sx={styles.flexBoxItem}>
           <Box>
