@@ -21,16 +21,15 @@ export const TimesheetProvider = ({ children }) => {
     useState(false);
   const [isTimesheetFilterApplied, setIsTimesheetFilterApplied] =
     useState(false);
-    const [currentState, setCurrentState] = useState(
-      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
-    );
+  const [currentState, setCurrentState] = useState(
+    pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+  );
 
   const triggerTimesheetClearFilters = () => {
     setClearTimesheetFilterTrigger((prev) => !prev);
   };
 
   const fetchTimesheets = async (options = {}) => {
-    
     const queryParams = new URLSearchParams();
     if (options.client)
       queryParams.append("client", JSON.stringify(options.client));
@@ -40,22 +39,25 @@ export const TimesheetProvider = ({ children }) => {
       queryParams.append("nonRnDHoursMin", options.nonRnDHoursMin);
     if (options.nonRnDHoursMax)
       queryParams.append("nonRnDHoursMax", options.nonRnDHoursMax);
-      if (options.rnDHoursMin)
+    if (options.rnDHoursMin)
       queryParams.append("rnDHoursMin", options.rnDHoursMin);
     if (options.rnDHoursMax)
       queryParams.append("rnDHoursMax", options.rnDHoursMax);
-      if (options.uncertainHoursMin)
+    if (options.uncertainHoursMin)
       queryParams.append("uncertainHoursMin", options.uncertainHoursMin);
     if (options.uncertainHoursMax)
       queryParams.append("uncertainHoursMax", options.uncertainHoursMax);
-      if (options.reconciledHoursMin)
+    if (options.reconciledHoursMin)
       queryParams.append("reconciledHoursMin", options.reconciledHoursMin);
     if (options.reconciledHoursMax)
       queryParams.append("reconciledHoursMax", options.reconciledHoursMax);
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
+
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem("userid")}/1/timesheet-logs${
-      queryString ? `?${queryString}` : ""
-    }`;
+    const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+      "userid"
+    )}/1/timesheet-logs${queryString ? `?${queryString}` : ""}`;
     setIsTimesheetFilterApplied(queryString);
     console.log(queryString);
     try {
