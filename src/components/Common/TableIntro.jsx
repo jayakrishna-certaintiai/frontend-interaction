@@ -325,6 +325,7 @@ function TableIntro({
               {(page === "company" ||
                 page === "project" ||
                 page === "contact" ||
+                page === "activity" ||
                 page === "portfolio") && (
                 <AddIcon style={styleConstants.iconStyle} />
               )}{" "}

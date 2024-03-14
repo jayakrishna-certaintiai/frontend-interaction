@@ -9,6 +9,7 @@ import { pinnedString } from "../../constants/PinnedString";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
@@ -154,66 +155,63 @@ function Reconciliations() {
     setCurrentPinState(isPinned);
   };
 
+  const isSearch = useHasAccessToFeature("F030", "P000000009");
+
   return (
     <>
-      <Paper
-        sx={{
-          display: "flex",
-          width: "98%",
-          mx: "auto",
-          mt: 2,
-          flexDirection: "column",
-          borderRadius: "20px",
-          mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
-        }}
-      >
-        <TableIntro
-          heading={
-            pinnedObject?.WB === "ALL"
-              ? "All Workbench"
-              : pinnedObject?.WB === "OPEN"
-              ? "Open Workbench"
-              : "Closed Workbench"
-          }
-          page={"workbench"}
-          totalItems={filteredRows?.length || 0}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          // onUploadClick={handleUploadClick}
-          onSearch={handleSearch}
-          items={["All Workbench", "Open Workbench", "Close Workbench"]}
-          onSelectedItem={handleSelectedHeaderItem}
-          onPinChange={handlePinChange}
-          onApplyFilters={applyFiltersAndFetch}
-          appliedFilters={appliedFilters}
-        />
-        <TableContainer
-        // sx={{
-        //   scrollbarWidth: "none",
-        //   msOverflowStyle: "none",
-        //   "&::-webkit-scrollbar": {
-        //     display: "none",
-        //   },
-        // }}
+      {useHasAccessToFeature("F030", "P000000008") && (
+        <Paper
+          sx={{
+            display: "flex",
+            width: "98%",
+            mx: "auto",
+            mt: 2,
+            flexDirection: "column",
+            borderRadius: "20px",
+            mb: 3,
+            boxShadow: "0px 3px 6px #0000001F",
+          }}
         >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader2 tableData={tableData} />
-            <ReconciliationTableBody
-              data={currentData}
-              currentPage={currentPage}
-              itemsPerPage={itemsPerPage}
-            />
-          </Table>
-        </TableContainer>
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          changePage={handleChangePage}
-          changeItemsPerPage={handleChangeItemsPerPage}
-          minRows={20}
-        />
-      </Paper>
+          <TableIntro
+            heading={
+              pinnedObject?.WB === "ALL"
+                ? "All Workbench"
+                : pinnedObject?.WB === "OPEN"
+                ? "Open Workbench"
+                : "Closed Workbench"
+            }
+            page={"workbench"}
+            totalItems={filteredRows?.length || 0}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            // onUploadClick={handleUploadClick}
+            onSearch={handleSearch}
+            items={["All Workbench", "Open Workbench", "Close Workbench"]}
+            onSelectedItem={handleSelectedHeaderItem}
+            onPinChange={handlePinChange}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
+            searchPermission={isSearch}
+          />
+          <TableContainer>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHeader2 tableData={tableData} />
+              <ReconciliationTableBody
+                data={currentData}
+                currentPage={currentPage}
+                itemsPerPage={itemsPerPage}
+              />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+        </Paper>
+      )}
       <Toaster />
     </>
   );

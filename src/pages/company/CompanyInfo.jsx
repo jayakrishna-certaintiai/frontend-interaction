@@ -302,6 +302,8 @@ function CompanyInfo() {
     return () => updateAlertCriteria(null, null);
   }, [companyId]);
 
+  const isDownload = useHasAccessToFeature("F005", "P000000006");
+
   return (
     <>
       <Box
@@ -350,6 +352,7 @@ function CompanyInfo() {
               page={"companies"}
               comId={companyId}
               fetchCompanyContacts={fetchCompanyContacts}
+              downloadPermission={isDownload}
             />
             <CompanyInfoboxTable info={data} />
           </Paper>

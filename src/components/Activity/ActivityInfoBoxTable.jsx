@@ -25,6 +25,7 @@ const styles = {
     paddingBottom: 0,
     fontWeight: 600,
     fontSize: "13px",
+    whiteSpace: "nowrap",
   },
   tableRow: {
     "&:last-child td, &:last-child th": { border: 0 },
@@ -32,6 +33,7 @@ const styles = {
   tableCell: {
     fontSize: "13px",
     width: "16%",
+    whiteSpace: "nowrap",
   },
 };
 
@@ -54,21 +56,23 @@ function ActivityInfoboxTable({ data }) {
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                  }}
+                  sx={styles.tableCell}
+                  // sx={{
+                  //   ...styles.tableCell,
+                  //   color: "#00A398",
+                  //   textDecoration: "underline",
+                  // }}
                 >
                   {data?.interactionActivityType}
                 </TableCell>
                 <TableCell
-                  sx={{
-                    ...styles.tableCell,
-                    color: "#00A398",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
+                  sx={styles.tableCell}
+                  // sx={{
+                  //   ...styles.tableCell,
+                  //   color: "#00A398",
+                  //   textDecoration: "underline",
+                  //   cursor: "pointer",
+                  // }}
                 >
                   {data?.relatedTo || ""}
                 </TableCell>

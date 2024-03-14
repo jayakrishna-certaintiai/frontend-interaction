@@ -13,6 +13,7 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
@@ -195,57 +196,64 @@ function Documents() {
     );
   };
 
+  const isUpload = useHasAccessToFeature("F029", "P000000002");
+  const isSearch = useHasAccessToFeature("F029", "P000000009");
+
   return (
     <>
-      <Paper
-        sx={{
-          display: "flex",
-          width: "98%",
-          mx: "auto",
-          mt: 2,
-          flexDirection: "column",
-          borderRadius: "20px",
-          mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
-        }}
-      >
-        <TableIntro
-          heading={"All Documents"}
-          btnName={"Upload"}
-          page={"document"}
-          totalItems={filteredRows?.length || 0}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          onUploadClick={handleUploadClick}
-          onSearch={handleSearch}
-          latestUpdateTime={latestUpdateTime?.difference}
-          documentType={documentType}
-          onApplyFilters={applyFiltersAndFetch}
-          appliedFilters={appliedFilters}
-        />
-        <DocumentsModal
-          open={modalOpen}
-          handleClose={handleModalClose}
-          handleSubmit={handleFormSubmit}
-          type={"upload"}
-          clients={clientList}
-          docType={documentType}
-          page="document"
-        />
-        <TableContainer>
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader2 tableData={tableData} page={"document"} />
-            <DocumentsTableBody data={currentData} />
-          </Table>
-        </TableContainer>
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          changePage={handleChangePage}
-          changeItemsPerPage={handleChangeItemsPerPage}
-          minRows={20}
-        />
-      </Paper>
+      {useHasAccessToFeature("F029", "P000000008") && (
+        <Paper
+          sx={{
+            display: "flex",
+            width: "98%",
+            mx: "auto",
+            mt: 2,
+            flexDirection: "column",
+            borderRadius: "20px",
+            mb: 3,
+            boxShadow: "0px 3px 6px #0000001F",
+          }}
+        >
+          <TableIntro
+            heading={"All Documents"}
+            btnName={"Upload"}
+            page={"document"}
+            totalItems={filteredRows?.length || 0}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            onUploadClick={handleUploadClick}
+            onSearch={handleSearch}
+            latestUpdateTime={latestUpdateTime?.difference}
+            documentType={documentType}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
+            createPermission={isUpload}
+            searchPermission={isSearch}
+          />
+          <DocumentsModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            handleSubmit={handleFormSubmit}
+            type={"upload"}
+            clients={clientList}
+            docType={documentType}
+            page="document"
+          />
+          <TableContainer>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHeader2 tableData={tableData} page={"document"} />
+              <DocumentsTableBody data={currentData} />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+        </Paper>
+      )}
       <Toaster />
     </>
   );
