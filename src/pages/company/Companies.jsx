@@ -9,7 +9,6 @@ import { pinnedObject } from "../../constants/PinnedString";
 import { useAuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
@@ -47,7 +46,6 @@ function Companies() {
     currentState,
     setCurrentState,
   } = useContext(ClientContext);
-  const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
@@ -71,7 +69,7 @@ function Companies() {
     } else {
       fetchClientData();
     }
-  }, []);
+  }, [currentState]);
 
   const fetchData = async () => {
     try {
@@ -98,10 +96,6 @@ function Companies() {
       pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
     );
   }, []);
-
-  useEffect(() => {
-    fetchRecentlyViewed("company").then(setRecentlyViewed);
-  }, [currentState]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(data, "createdTime");
@@ -169,7 +163,7 @@ function Companies() {
           sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
         >
           <CompanyTableStack
-            data={currentState === "All Clients" ? clientData : recentlyViewed}
+            data={clientData}
             getData={fetchClientData}
             latestUpdateTime={latestUpdateTime}
             onApplyFilters={applyFiltersAndFetch}

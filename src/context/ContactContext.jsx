@@ -38,7 +38,9 @@ export const ContactProvider = ({ children }) => {
         "employeeTitles",
         JSON.stringify(options.employeeTitles)
       );
-
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
+    
     const queryString = queryParams.toString();
     const finalQueryString = queryString ? `${queryString}` : "";
 

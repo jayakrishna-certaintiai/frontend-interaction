@@ -12,7 +12,6 @@ import { pinnedObject } from "../../constants/PinnedString";
 import { ContactContext } from "../../context/ContactContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { fetchRecentlyViewed } from "../../utils/helper/FetchRecentlyViewed";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
@@ -50,7 +49,6 @@ function Contacts() {
     setCurrentState,
     currentState,
   } = useContext(ContactContext);
-  const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
 
@@ -58,6 +56,12 @@ function Contacts() {
     Clients: contactFilterState.company,
     Title: contactFilterState.titleName,
   };
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+    );
+  }, []);
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =
@@ -76,10 +80,7 @@ function Contacts() {
     } else {
       fetchContactData();
     }
-    setCurrentState(
-      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
-    );
-  }, []);
+  }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -89,10 +90,6 @@ function Contacts() {
       toast.error("Please select at least one filter.");
     }
   };
-
-  useEffect(() => {
-    fetchRecentlyViewed("contact").then(setRecentlyViewed);
-  }, [currentState]);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -157,10 +154,8 @@ function Contacts() {
   };
 
   useEffect(() => {
-    let currentData =
-      currentState === "All Contacts" ? contactData : recentlyViewed;
-    if (currentData) {
-      const filteredData = currentData?.filter(
+    if (contactData) {
+      const filteredData = contactData?.filter(
         (task) =>
           task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -171,31 +166,12 @@ function Contacts() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [contactData, search, recentlyViewed]);
+  }, [contactData, search]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(contactData, "modifiedTime");
     setLatestUpdateTime(timeDifference);
   }, [contactData]);
-
-  useEffect(() => {
-    const shouldFetchWithFiltersContact =
-      contactFilterState.companyId.length > 0 ||
-      contactFilterState.titleName !== "";
-    if (shouldFetchWithFiltersContact) {
-      let contactOptions = {
-        ...(contactFilterState.companyId.length > 0 && {
-          companyIds: contactFilterState.companyId,
-        }),
-        ...(contactFilterState.titleName !== "" && {
-          employeeTitles: [contactFilterState.titleName],
-        }),
-      };
-      fetchContactData(contactOptions);
-    } else {
-      fetchContactData();
-    }
-  }, []);
 
   const isCreate = useHasAccessToFeature("F033", "P000000007");
   const isSearch = useHasAccessToFeature("F033", "P000000009");
