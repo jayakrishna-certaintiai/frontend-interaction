@@ -7,8 +7,8 @@ import TableHeader from "../../components/Common/TableHeader";
 import TableIntro from "../../components/Common/TableIntro";
 import ContactModal from "../../components/Contacts/ContactModal";
 import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../../constants/Baseurl";
-import { pinnedObject } from "../../constants/PinnedString";
 import { ContactContext } from "../../context/ContactContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -33,6 +33,7 @@ const tableData = {
 };
 
 function Contacts() {
+  const { pinnedObject } = usePinnedData();
   const { clientList } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);

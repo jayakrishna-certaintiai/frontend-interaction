@@ -11,6 +11,7 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import RichTextEditor from "../../components/Common/RichTextEditor";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import FilledButton from "../../components/button/FilledButton";
 import { BaseURL } from "../../constants/Baseurl";
 import { ActivityContext } from "../../context/ActivityContext";
@@ -22,7 +23,6 @@ import {
   getDateWithTime,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import { pinnedObject } from "../../constants/PinnedString";
 
 const fieldMapping = {
   Field0: "interactionCategory",
@@ -38,6 +38,7 @@ function ActivityInfo() {
       isAuth: useHasAccessToFeature("F023", "P000000003"),
     },
   ];
+  const { pinnedObject } = usePinnedData();
   const [noteModal, setNoteModal] = useState(false);
   const [selectedTab, setSelectedTab] = useState("Interaction");
   const [data, setData] = useState(null);
@@ -225,7 +226,7 @@ function ActivityInfo() {
           }}
         >
           <SearchboxHeader
-            type={pinnedObject?.AI}
+            type={pinnedObject?.AI === "ALL" ? "All Activity" : "Starred"}
             items={["All Activity", "Starred"]}
             data={filteredRows}
             onSearch={handleSearch}

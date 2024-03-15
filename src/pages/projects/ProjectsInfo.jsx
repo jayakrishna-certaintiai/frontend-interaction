@@ -20,12 +20,12 @@ import {
 } from "../../utils/helper/UpdateTimeDifference";
 // import RnDHistory from "../../components/Projects/RnDHistory";
 import toast, { Toaster } from "react-hot-toast";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Documents from "../../components/Projects/Documents";
 import { DocumentContext } from "../../context/DocumentContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { pinnedObject } from "../../constants/PinnedString";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -50,6 +50,7 @@ function ProjectsInfo() {
       isAuth: useHasAccessToFeature("F019", "P000000003"),
     },
   ];
+  const { pinnedObject } = usePinnedData();
   const {
     projects,
     fetchProjects,

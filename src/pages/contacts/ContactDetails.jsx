@@ -12,8 +12,8 @@ import DetailsTab from "../../components/ContactDetails/DetailsTab";
 import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
 import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../../constants/Baseurl";
-import { pinnedObject } from "../../constants/PinnedString";
 import { ContactContext } from "../../context/ContactContext";
 import { NotificationContext } from "../../context/NotificationContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -41,6 +41,7 @@ function ContactDetails() {
     },
     { name: "Salary", isAuth: useHasAccessToFeature("F037", "P000000003") },
   ];
+  const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Details");
   const [data, setData] = useState(null);
   const [contactDetails, setContactDetails] = useState(null);
@@ -238,7 +239,9 @@ function ContactDetails() {
           }}
         >
           <SearchboxHeader
-            type={"All Contacts"}
+            type={
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+            }
             data={filteredRows}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}

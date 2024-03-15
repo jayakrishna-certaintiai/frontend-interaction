@@ -4,8 +4,8 @@ import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import BarChart from "../../components/Common/BarChart";
 import CompanyTableStack from "../../components/Companies/CompanyTableStack";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../../constants/Baseurl";
-import { pinnedObject } from "../../constants/PinnedString";
 import { useAuthContext } from "../../context/AuthProvider";
 import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -29,6 +29,7 @@ const layoutBoxStyle = {
 };
 
 function Companies() {
+  const { pinnedObject } = usePinnedData();
   const [data, setData] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");

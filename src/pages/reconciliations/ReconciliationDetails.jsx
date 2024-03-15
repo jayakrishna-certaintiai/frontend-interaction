@@ -6,6 +6,7 @@ import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Interactions from "../../components/ReconciliationDetails/Interactions";
 import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
 import Reconcile from "../../components/ReconciliationDetails/Reconcile";
@@ -13,7 +14,6 @@ import ReconciliationInfoboxTable from "../../components/ReconciliationDetails/R
 import TaskHoursClassification from "../../components/ReconciliationDetails/TaskHoursClassification";
 import TaskList from "../../components/ReconciliationDetails/TaskList";
 import { BaseURL } from "../../constants/Baseurl";
-import { pinnedObject } from "../../constants/PinnedString";
 import { NotificationContext } from "../../context/NotificationContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -69,6 +69,7 @@ function ReconciliationDetails() {
       isAuth: useHasAccessToFeature("F023", "P000000003"),
     },
   ];
+  const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Reconcile");
   const [reconciliationData, setReconciliationData] = useState(null);
   const [data, setData] = useState(null);
@@ -112,7 +113,7 @@ function ReconciliationDetails() {
         ? "All Workbench"
         : pinnedObject?.WB === "OPEN"
         ? "Open Workbench"
-        : "Closed Workbench"
+        : "Close Workbench"
     );
   }, []);
 
@@ -280,7 +281,13 @@ function ReconciliationDetails() {
           }}
         >
           <SearchboxHeader
-            type={"Open Workbench"}
+            type={
+              pinnedObject?.WB === "ALL"
+                ? "All Workbench"
+                : pinnedObject?.WB === "OPEN"
+                ? "Open Workbench"
+                : "Close Workbench"
+            }
             data={filteredRows}
             onSearch={handleSearch}
             items={["All Workbench", "Open Workbench", "Close Workbench"]}

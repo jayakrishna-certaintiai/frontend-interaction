@@ -1,13 +1,12 @@
 import axios from "axios";
 import React, { createContext, useState } from "react";
+import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
-import { pinnedString } from "../constants/PinnedString";
-import { parsePinnedString } from "../utils/helper/ParsePinnedString";
 
 export const WorkbenchContext = createContext();
 
 export const WorkbenchProvider = ({ children }) => {
-  const pinnedObject = parsePinnedString(pinnedString);
+  const { pinnedObject } = usePinnedData();
   const [workbenchData, setWorkbenchData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -16,7 +15,7 @@ export const WorkbenchProvider = ({ children }) => {
       ? "All Workbench"
       : pinnedObject?.WB === "OPEN"
       ? "Open Workbench"
-      : "Closed Workbench"
+      : "Close Workbench"
   );
   const [workbenchFilterState, setWorkbenchFilterState] = useState({
     companyId: [],

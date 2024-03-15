@@ -9,6 +9,7 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
 import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
@@ -16,11 +17,10 @@ import TimesheetInfoboxHeader from "../../components/Timesheets/TimesheetInfobox
 import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { TimesheetContext } from "../../context/TimesheetContext";
-import { pinnedObject } from "../../constants/PinnedString";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -63,6 +63,7 @@ const tableData = {
 };
 
 function TimesheetDetails() {
+  const { pinnedObject } = usePinnedData();
   const {
     fetchTimesheets,
     timesheetFilterState,
@@ -287,7 +288,11 @@ function TimesheetDetails() {
           }}
         >
           <SearchboxHeader
-            type={"All Timesheets"}
+            type={
+              pinnedObject?.TIMESHEETS === "RV"
+                ? "Recently Viewed"
+                : "All Timesheets"
+            }
             onSearch={handleSearch}
             data={filteredData}
             latestUpdateTime={latestUpdateTime}

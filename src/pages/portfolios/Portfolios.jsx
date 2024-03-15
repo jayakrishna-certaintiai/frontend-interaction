@@ -4,9 +4,9 @@ import toast, { Toaster } from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import AddPortfolioModal from "../../components/Portfolios/AddPortfolioModal";
 import PortfoliosTableBody from "../../components/Portfolios/PortfoliosTableBody";
-import { pinnedObject } from "../../constants/PinnedString";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
@@ -51,6 +51,7 @@ function Portfolios() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const { pinnedObject } = usePinnedData();
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 

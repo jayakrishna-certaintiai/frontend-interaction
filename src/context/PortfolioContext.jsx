@@ -1,11 +1,12 @@
-import React, { createContext, useState } from "react";
-import { BaseURL } from "../constants/Baseurl";
 import axios from "axios";
-import { pinnedObject } from "../constants/PinnedString";
+import React, { createContext, useState } from "react";
+import usePinnedData from "../components/CustomHooks/usePinnedData";
+import { BaseURL } from "../constants/Baseurl";
 
 export const PortfolioContext = createContext();
 
 export const PortfolioProvider = ({ children }) => {
+  const { pinnedObject } = usePinnedData();
   const [portfolios, setPortfolios] = useState([]);
   const [portfolioFilters, setPortfolioFilters] = useState({
     companyId: [],

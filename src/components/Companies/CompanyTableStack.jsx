@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useContext } from "react";
 import { Table, TableContainer } from "@mui/material";
-import TableIntro from "../Common/TableIntro";
-import TableHeader from "../Common/TableHeader";
-import CompanyTableBody from "./CompanyTableBody";
-import CustomPagination from "../Common/CustomPagination";
-import CompanyModal from "./CompanyModal";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
-import { pinnedObject } from "../../constants/PinnedString";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import CustomPagination from "../Common/CustomPagination";
+import TableHeader from "../Common/TableHeader";
+import TableIntro from "../Common/TableIntro";
+import usePinnedData from "../CustomHooks/usePinnedData";
+import CompanyModal from "./CompanyModal";
+import CompanyTableBody from "./CompanyTableBody";
 
 const tableData = {
   columns: [
@@ -61,6 +61,7 @@ function CompanyTableStack({
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const { setCurrentState } = useContext(ClientContext);
+  const { pinnedObject } = usePinnedData();
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 

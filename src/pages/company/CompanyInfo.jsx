@@ -1,5 +1,7 @@
 import { Box, Paper } from "@mui/material";
+import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
@@ -10,21 +12,19 @@ import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
 import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
 import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
 import Highlights from "../../components/CompanyDetails/Highlights";
-import axios from "axios";
-import ComingSoonTab from "../../components/Common/ComingSoonTab";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
+import Documents from "../../components/Projects/Documents";
 import { BaseURL } from "../../constants/Baseurl";
+import { ClientContext } from "../../context/ClientContext";
+import { DocumentContext } from "../../context/DocumentContext";
+import { NotificationContext } from "../../context/NotificationContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import {
   getTimeDifference,
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import { NotificationContext } from "../../context/NotificationContext";
-import Documents from "../../components/Projects/Documents";
-import { DocumentContext } from "../../context/DocumentContext";
-import { ClientContext } from "../../context/ClientContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { pinnedObject } from "../../constants/PinnedString";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -45,7 +45,7 @@ function CompanyInfo() {
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
-
+  const { pinnedObject } = usePinnedData();
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -335,7 +335,9 @@ function CompanyInfo() {
           }}
         >
           <SearchboxHeader
-            type={"All Clients"}
+            type={
+              pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+            }
             onSearch={handleSearch}
             data={filteredRows}
             latestUpdateTime={latestUpdateTime}
