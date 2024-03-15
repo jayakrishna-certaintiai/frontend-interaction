@@ -24,6 +24,7 @@ import { DocumentContext } from "../../context/DocumentContext";
 import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -71,6 +72,8 @@ function CompanyInfo() {
     setIsClientFilterApplied,
     fetchClientData,
     clientData,
+    setCurrentState,
+    currentState,
   } = useContext(ClientContext);
 
   const handleSelectedTab = (tab) => {
@@ -104,6 +107,12 @@ function CompanyInfo() {
   };
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
+    );
+  }, []);
+
+  useEffect(() => {
     const shouldFetchWithFiltersClient =
       clientFilters.location || clientFilters.type;
     if (shouldFetchWithFiltersClient) {
@@ -125,7 +134,7 @@ function CompanyInfo() {
     } else {
       fetchClientData();
     }
-  }, []);
+  }, [currentState]);
 
   const fetchCompanyDetails = async () => {
     try {
@@ -302,6 +311,10 @@ function CompanyInfo() {
     return () => updateAlertCriteria(null, null);
   }, [companyId]);
 
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F005", "P000000006");
 
   return (
@@ -330,6 +343,7 @@ function CompanyInfo() {
             page="company"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F005", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody

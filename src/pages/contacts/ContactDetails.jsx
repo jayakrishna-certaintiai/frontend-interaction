@@ -84,7 +84,7 @@ function ContactDetails() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Projects"
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
     );
   }, []);
 
