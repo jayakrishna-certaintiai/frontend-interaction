@@ -25,6 +25,7 @@ import { DocumentContext } from "../../context/DocumentContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { pinnedObject } from "../../constants/PinnedString";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -49,8 +50,13 @@ function ProjectsInfo() {
       isAuth: useHasAccessToFeature("F019", "P000000003"),
     },
   ];
-  const { projects, fetchProjects, projectFilterState } =
-    useContext(ProjectContext);
+  const {
+    projects,
+    fetchProjects,
+    projectFilterState,
+    setCurrentState,
+    currentState,
+  } = useContext(ProjectContext);
   const [selectedTab, setSelectedTab] = useState("Financial");
   const [data, setData] = useState(null);
   const [teamData, setTeamData] = useState(null);
@@ -97,6 +103,7 @@ function ProjectsInfo() {
     });
     setShouldRefetch(false);
   }, [projectId, shouldRefetch]);
+
   const fetchData = async () => {
     try {
       if (projectId && companyId) {
@@ -124,8 +131,8 @@ function ProjectsInfo() {
           ),
         ]);
 
-        const [response1, response2, response3, response4] = results.map(
-          (result) => (result.status === "fulfilled" ? result.value : null)
+        const [response1, response2, response3, response4] = results?.map(
+          (result) => (result?.status === "fulfilled" ? result?.value : null)
         );
         setTeamData(response1.data.data);
 
@@ -211,28 +218,40 @@ function ProjectsInfo() {
       toast.error("Please select at least one filter.");
     }
   };
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
+    );
+  }, []);
+
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyId.length > 0 ||
-      projectFilterState.portfolioId.length > 0 ||
-      projectFilterState.accountingYear.length > 0;
+      projectFilterState?.companyId?.length > 0 ||
+      projectFilterState?.portfolioId?.length > 0 ||
+      projectFilterState?.accountingYear?.length > 0;
     if (shouldFetchWithFiltersProjects) {
       let options = {
-        ...(projectFilterState.companyId.length > 0 && {
-          companyId: projectFilterState.companyId,
+        ...(projectFilterState?.companyId?.length > 0 && {
+          companyId: projectFilterState?.companyId,
         }),
-        ...(projectFilterState.portfolioId.length > 0 && {
-          portfolioId: projectFilterState.portfolioId,
+        ...(projectFilterState?.portfolioId?.length > 0 && {
+          portfolioId: projectFilterState?.portfolioId,
         }),
-        ...(projectFilterState.accountingYear.length > 0 && {
-          accountingYear: projectFilterState.accountingYear,
+        ...(projectFilterState?.accountingYear?.length > 0 && {
+          accountingYear: projectFilterState?.accountingYear,
         }),
       };
       fetchProjects(options);
     } else {
       fetchProjects();
     }
-  }, []);
+  }, [currentState]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   return (
     <>
       <Box
@@ -252,7 +271,9 @@ function ProjectsInfo() {
           }}
         >
           <SearchboxHeader
-            type={"All Projects"}
+            type={
+              pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
+            }
             onSearch={handleSearch}
             data={filteredRows}
             latestUpdateTime={latestUpdateTime?.difference}
@@ -260,6 +281,7 @@ function ProjectsInfo() {
             page="project"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F013", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
@@ -298,7 +320,7 @@ function ProjectsInfo() {
             >
               <MainPanelHeader
                 arr={arr}
-                first={arr[0]?.name}
+                first={arr?.[0]?.name}
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
