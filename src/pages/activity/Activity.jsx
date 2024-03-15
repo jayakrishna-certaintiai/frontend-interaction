@@ -105,6 +105,12 @@ function Activity() {
   }
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.AI === "Starred" ? "Starred" : "All Activity"
+    );
+  }, []);
+  
+  useEffect(() => {
     const shouldFetchWithFiltersActivity =
       activityFilterState.interactionActivityType.length > 0 ||
       activityFilterState.interactionTo.length > 0 ||
