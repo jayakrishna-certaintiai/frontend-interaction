@@ -1,8 +1,8 @@
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { TableBody, TableCell, TableRow } from "@mui/material";
+import React from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
+import ReconciliationTableCell from "../Common/ReconciliationTableCell";
 import TimesheetTableCell from "../Common/TimesheetTableCell";
 
 const cellStyle = {
@@ -13,22 +13,7 @@ const cellStyle = {
   py: 1,
 };
 
-const cellLinkStyle = {
-  ...cellStyle,
-  color: "#00A398",
-  textDecoration: "underline",
-  cursor: "pointer",
-};
-
 function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
-  const navigate = useNavigate();
-
-  const handleReconciliationClick = (reconciliationId) => {
-    navigate(
-      `/workbench/details?workbenchId=${encodeURIComponent(reconciliationId)}`
-    );
-  };
-
   return (
     <>
       <TableBody>
@@ -37,11 +22,10 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <span onClick={() => handleReconciliationClick(row?.reconcileId)}>
-                {row?.reconciliationIdentifier || ""}
-              </span>
-            </TableCell>
+            <ReconciliationTableCell
+              name={row?.reconciliationIdentifier || ""}
+              id={row?.reconcileId}
+            />
             <TableCell sx={cellStyle}>{row?.reconcileRevision || ""}</TableCell>
             <TimesheetTableCell name={row?.timesheetId} id={row?.timesheetId} />
             <TableCell sx={cellStyle}>

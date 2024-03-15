@@ -205,6 +205,8 @@ function ContactDetails() {
     return () => updateAlertCriteria(null, null);
   }, [contactId]);
 
+  const isDownload = useHasAccessToFeature("F033", "P000000006");
+
   return (
     <>
       <Box
@@ -256,6 +258,7 @@ function ContactDetails() {
                   : ""
               }
               page={"contacts"}
+              downloadPermission={isDownload}
             />
             <ContactInfoboxTable data={data} />
           </Paper>

@@ -21,8 +21,7 @@ import {
 import { ActivityContext } from "../../context/ActivityContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import toast, { Toaster } from "react-hot-toast";
-
-const arr = [{ name: "Interactions", isAuth: true }];
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "interactionCategory",
@@ -32,6 +31,12 @@ const fieldMapping = {
 };
 
 function ActivityInfo() {
+  const arr = [
+    {
+      name: "Interactions",
+      isAuth: useHasAccessToFeature("F023", "P000000003"),
+    },
+  ];
   const [noteModal, setNoteModal] = useState(false);
   const [selectedTab, setSelectedTab] = useState("Interaction");
   const [data, setData] = useState(null);
@@ -46,6 +51,7 @@ function ActivityInfo() {
     setIsActivityFilterApplied,
     fetchActivityData,
     activityData,
+    currentState,
   } = useContext(ActivityContext);
 
   const handleNoteModalClose = () => {
@@ -68,6 +74,33 @@ function ActivityInfo() {
     Date: activityFilterState.date,
     ActivityStatus: activityFilterState.status,
   };
+
+  useEffect(() => {
+    const shouldFetchWithFiltersActivity =
+      activityFilterState.interactionActivityType.length > 0 ||
+      activityFilterState.interactionTo.length > 0 ||
+      activityFilterState.status !== "" ||
+      activityFilterState.modifiedTime.length > 0;
+    if (shouldFetchWithFiltersActivity) {
+      let options = {
+        ...(activityFilterState.interactionActivityType.length > 0 && {
+          interactionActivityType: activityFilterState.interactionActivityType,
+        }),
+        ...(activityFilterState.interactionTo.length > 0 && {
+          interactionTo: activityFilterState.interactionTo,
+        }),
+        ...(activityFilterState.modifiedTime.length > 0 && {
+          modifiedTime: activityFilterState.modifiedTime,
+        }),
+        ...(activityFilterState.status !== "" && {
+          status: [activityFilterState.status],
+        }),
+      };
+      fetchActivityData(options);
+    } else {
+      fetchActivityData();
+    }
+  }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -155,7 +188,7 @@ function ActivityInfo() {
 
     return () => updateAlertCriteria(null, null);
   }, [activityId]);
-
+  const isDownload = useHasAccessToFeature("F023", "P000000006");
   return (
     <>
       <Box
@@ -186,6 +219,7 @@ function ActivityInfo() {
             latestUpdateTime={latestUpdateTime?.difference}
             page="activity"
             onApplyFilters={applyFiltersAndFetch}
+            searchPermission={useHasAccessToFeature("F023", "P000000009")}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
@@ -193,6 +227,7 @@ function ActivityInfo() {
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
               page={"activity"}
+              downloadPermission={isDownload}
             />
           </Box>
         </Paper>
@@ -225,98 +260,101 @@ function ActivityInfo() {
                 onSelectedChange={handleSelectedTab}
                 page={"contact-details"}
               />
-              {selectedTab === "Interaction" && (
-                <div
-                  style={{
-                    maxHeight: "61vh",
-                    overflowY: "scroll",
-                    margin: "10px 24px",
-                  }}
-                >
-                  {InteractionData?.length === 0 ? (
-                    <div
-                      style={{
-                        fontSize: "1.2rem",
-                        fontWeight: "500",
-                        color: "#FD5707",
-                        textAlign: "center",
-                        marginTop: "2rem",
-                      }}
-                    >
-                      No Interaction available for this activity.
-                    </div>
-                  ) : (
-                    <>
-                      {InteractionData?.map((item, index) => {
-                        return (
-                          <div
-                            key={item}
-                            style={{
-                              padding: "10px",
-                              marginBottom: "10px",
-                              borderRadius: "10px",
-                              backgroundColor:
-                                index % 2 ? "#E5F7F5" : "#e4e4e4",
-                            }}
-                          >
-                            <div
-                              style={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                              }}
-                            >
-                              <div className="body-text">
-                                To :
-                                {item?.interactionTo &&
-                                  JSON.parse(
-                                    item?.interactionTo?.replace(/'/g, '"')
-                                  )?.join(" ")}
-                              </div>
-                              <div className="body-text">
-                                {getDateWithTime(item?.interactionTime)}
-                              </div>
-                            </div>
-                            <div className="body-text">
-                              CC:{" "}
-                              {item?.ccRecipients &&
-                                JSON.parse(
-                                  item?.ccRecipients?.replace(/'/g, '"')
-                                )?.join(" ")}
-                            </div>
-                            <div
-                              className="body-text"
-                              style={{ marginBottom: "10px" }}
-                            >
-                              Subject: {item?.interactionSubject}
-                            </div>
-                            <div className="body-text">
-                              <RichTextEditor content={item?.interactionDesc} />
-                            </div>
-                          </div>
-                        );
-                      })}
+              {useHasAccessToFeature("F023", "P000000003") &&
+                selectedTab === "Interaction" && (
+                  <div
+                    style={{
+                      maxHeight: "61vh",
+                      overflowY: "scroll",
+                      margin: "10px 24px",
+                    }}
+                  >
+                    {InteractionData?.length === 0 ? (
                       <div
                         style={{
-                          display: "flex",
-                          gap: "20px",
-                          margin: "20px",
+                          fontSize: "1.2rem",
+                          fontWeight: "500",
+                          color: "#FD5707",
+                          textAlign: "center",
+                          marginTop: "2rem",
                         }}
                       >
-                        <FilledButton
-                          btnname="Reply"
-                          onClick={() => setNoteModal(!noteModal)}
-                          Icon={<MdOutlineReply />}
-                        />
-                        <FilledButton
-                          btnname="Forward"
-                          onClick={() => console.log("first")}
-                          Icon={<TiArrowForward />}
-                        />
+                        No Interaction available for this activity.
                       </div>
-                    </>
-                  )}
-                </div>
-              )}
+                    ) : (
+                      <>
+                        {InteractionData?.map((item, index) => {
+                          return (
+                            <div
+                              key={item}
+                              style={{
+                                padding: "10px",
+                                marginBottom: "10px",
+                                borderRadius: "10px",
+                                backgroundColor:
+                                  index % 2 ? "#E5F7F5" : "#e4e4e4",
+                              }}
+                            >
+                              <div
+                                style={{
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                }}
+                              >
+                                <div className="body-text">
+                                  To :
+                                  {item?.interactionTo &&
+                                    JSON.parse(
+                                      item?.interactionTo?.replace(/'/g, '"')
+                                    )?.join(" ")}
+                                </div>
+                                <div className="body-text">
+                                  {getDateWithTime(item?.interactionTime)}
+                                </div>
+                              </div>
+                              <div className="body-text">
+                                CC:{" "}
+                                {item?.ccRecipients &&
+                                  JSON.parse(
+                                    item?.ccRecipients?.replace(/'/g, '"')
+                                  )?.join(" ")}
+                              </div>
+                              <div
+                                className="body-text"
+                                style={{ marginBottom: "10px" }}
+                              >
+                                Subject: {item?.interactionSubject}
+                              </div>
+                              <div className="body-text">
+                                <RichTextEditor
+                                  content={item?.interactionDesc}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                        <div
+                          style={{
+                            display: "flex",
+                            gap: "20px",
+                            margin: "20px",
+                          }}
+                        >
+                          <FilledButton
+                            btnname="Reply"
+                            onClick={() => setNoteModal(!noteModal)}
+                            Icon={<MdOutlineReply />}
+                          />
+                          <FilledButton
+                            btnname="Forward"
+                            onClick={() => console.log("first")}
+                            Icon={<TiArrowForward />}
+                          />
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
             </Paper>
             <ReplyModal open={noteModal} handleClose={handleNoteModalClose} />
           </Box>
