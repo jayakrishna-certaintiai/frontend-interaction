@@ -63,8 +63,13 @@ const tableData = {
 };
 
 function TimesheetDetails() {
-  const { fetchTimesheets, timesheetFilterState, timesheets, setCurrentState } =
-    useContext(TimesheetContext);
+  const {
+    fetchTimesheets,
+    timesheetFilterState,
+    timesheets,
+    setCurrentState,
+    currentState,
+  } = useContext(TimesheetContext);
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
@@ -200,6 +205,12 @@ function TimesheetDetails() {
   };
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    );
+  }, []);
+
+  useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
@@ -239,10 +250,8 @@ function TimesheetDetails() {
     } else {
       fetchTimesheets();
     }
-    setCurrentState(
-      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
-    );
-  }, []);
+  }, [currentState]);
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);
@@ -254,6 +263,10 @@ function TimesheetDetails() {
   const isDownload = useHasAccessToFeature("F018", "P000000006");
   const isSearchTask = useHasAccessToFeature("F024", "P000000009");
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
 
   return (
     <>
@@ -276,12 +289,13 @@ function TimesheetDetails() {
           <SearchboxHeader
             type={"All Timesheets"}
             onSearch={handleSearch}
-            data={Tsdata}
+            data={filteredData}
             latestUpdateTime={latestUpdateTime}
             items={["All Timesheets", "Recently Viewed"]}
             page="timesheet"
             onApplyFilters={applyFiltersAndFetch}
-            searchPermission={useHasAccessToFeature("F018", "P000000009")}            
+            searchPermission={useHasAccessToFeature("F018", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box
             sx={{
