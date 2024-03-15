@@ -13,6 +13,7 @@ import ReconciliationInfoboxTable from "../../components/ReconciliationDetails/R
 import TaskHoursClassification from "../../components/ReconciliationDetails/TaskHoursClassification";
 import TaskList from "../../components/ReconciliationDetails/TaskList";
 import { BaseURL } from "../../constants/Baseurl";
+import { pinnedObject } from "../../constants/PinnedString";
 import { NotificationContext } from "../../context/NotificationContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -83,6 +84,7 @@ function ReconciliationDetails() {
     fetchWorkbenchData,
     workbenchData,
     currentState,
+    setCurrentState,
   } = useContext(WorkbenchContext);
 
   const handleSelectedTab = (tab) => {
@@ -103,6 +105,17 @@ function ReconciliationDetails() {
     Timesheet: workbenchFilterState.timesheet,
     Month: workbenchFilterState.monthName,
   };
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.WB === "ALL"
+        ? "All Workbench"
+        : pinnedObject?.WB === "OPEN"
+        ? "Open Workbench"
+        : "Closed Workbench"
+    );
+  }, []);
+
   useEffect(() => {
     const shouldFetchWithFilters =
       workbenchFilterState.companyId.length > 0 ||
@@ -129,6 +142,7 @@ function ReconciliationDetails() {
       fetchWorkbenchData();
     }
   }, [currentState]);
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchWorkbenchData(filters);
@@ -240,6 +254,11 @@ function ReconciliationDetails() {
 
     return () => updateAlertCriteria(null, null);
   }, [reconcileId]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F030", "P000000006");
 
   // console.log(overviewData);
@@ -268,6 +287,7 @@ function ReconciliationDetails() {
             page="workbench"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F030", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box
             sx={{

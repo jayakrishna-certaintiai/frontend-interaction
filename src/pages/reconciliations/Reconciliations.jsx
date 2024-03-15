@@ -89,6 +89,16 @@ function Reconciliations() {
   }
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.WB === "ALL"
+        ? "All Workbench"
+        : pinnedObject?.WB === "OPEN"
+        ? "Open Workbench"
+        : "Closed Workbench"
+    );
+  }, []);
+  
+  useEffect(() => {
     const shouldFetchWithFilters =
       workbenchFilterState.companyId.length > 0 ||
       workbenchFilterState.projectId.length > 0 ||

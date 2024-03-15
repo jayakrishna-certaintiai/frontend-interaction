@@ -25,8 +25,8 @@ export const WorkbenchProvider = ({ children }) => {
     month: [],
     company: "",
     project: "",
-    timesheet:"",
-    monthName:""
+    timesheet: "",
+    monthName: "",
   });
 
   const [clearWorkbenchFilterTrigger, setClearWorkbenchFilterTrigger] =
@@ -39,9 +39,7 @@ export const WorkbenchProvider = ({ children }) => {
   };
 
   const fetchWorkbenchData = async (options = {}) => {
-    
     const queryParams = new URLSearchParams();
-    
 
     if (options.companyId)
       queryParams.append("companyId", JSON.stringify(options.companyId));
@@ -58,7 +56,7 @@ export const WorkbenchProvider = ({ children }) => {
     let queryStr = "";
     if (currentState === "Open Workbench") {
       queryStr = "reconcileStatus=['Open']";
-    } else if (currentState === "Closed Workbench") {
+    } else if (currentState === "Close Workbench") {
       queryStr = "reconcileStatus=['Closed']";
     }
 
@@ -67,8 +65,9 @@ export const WorkbenchProvider = ({ children }) => {
       ? `${queryString}&${queryStr}`
       : queryStr;
 
-    const url = `${BaseURL}/api/v1/reconciliations/${localStorage.getItem("userid")}/1/get-reconciliations?${finalQueryString}`;
-
+    const url = `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+      "userid"
+    )}/1/get-reconciliations?${finalQueryString}`;
     try {
       const response = await axios.get(url);
       setWorkbenchData(response.data.data);
