@@ -7,15 +7,15 @@ import {
   TableContainer,
   Typography,
 } from "@mui/material";
+import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { HiFilter } from "react-icons/hi";
+import { BaseURL } from "../../../constants/Baseurl";
+import CustomPagination from "../../Common/CustomPagination";
 import TableHeader2 from "../../Common/TableHeader2";
 import FilledButton from "../../button/FilledButton";
 import UserManagementModal from "./UserManagementModal";
 import UserManagementTableBody from "./UserManagementTableBody";
-import CustomPagination from "../../Common/CustomPagination";
-import { BaseURL } from "../../../constants/Baseurl";
-import axios from "axios";
 
 const styles = {
   box1Style: {
@@ -89,8 +89,10 @@ function UserManagement() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [userList, setUserList] = useState([]);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
 
-  const totalPages = Math.ceil(userList?.length / itemsPerPage);
+  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -101,7 +103,7 @@ function UserManagement() {
     setCurrentPage(1);
   };
 
-  let currentData = userList?.slice(
+  let currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -137,7 +139,24 @@ function UserManagement() {
     setModalOpen(false);
   };
 
-  console.log("userlist:", userList);
+  const handleSearch = (e) => {
+    setSearch(e.target.value);
+  };
+
+  useEffect(() => {
+    if (userList) {
+      const filteredData = userList?.filter(
+        (task) =>
+          task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.status?.toLowerCase()?.includes(search?.toLowerCase())
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }
+  }, [userList, search]);
 
   return (
     <>
@@ -157,6 +176,7 @@ function UserManagement() {
           <InputBase
             type="text"
             placeholder="Search..."
+            onChange={handleSearch}
             startAdornment={
               <InputAdornment position="start">
                 <SearchIcon sx={styles.searchIconStyle} />
