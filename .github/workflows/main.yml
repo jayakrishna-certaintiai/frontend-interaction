@@ -2,7 +2,7 @@ name: certainti-ai-frontend
 on:
   push:
     branches:
-      - 'release/*-dev'
+      - '*-dev'
       - develop
   
   workflow_dispatch:
