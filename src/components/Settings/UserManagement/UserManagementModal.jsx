@@ -50,15 +50,15 @@ const UserManagementModal = ({ open, handleClose }) => {
 
   const handleChange = (event, newAlignment) => {
     if (newAlignment !== null) {
-      setOpacity(0); 
+      setOpacity(0);
       setTimeout(() => {
-        setAlignment(newAlignment); 
-      }, 100); 
+        setAlignment(newAlignment);
+      }, 100);
     }
   };
 
   useEffect(() => {
-    setOpacity(1); 
+    setOpacity(1);
   }, [alignment]);
 
   const styles = {
@@ -204,21 +204,12 @@ const UserManagementModal = ({ open, handleClose }) => {
           </Box>
           <Box sx={styles.transitionStyles}>
             {alignment === "existing" && (
-              <ExistingContact contactList={contactList} />
+              <ExistingContact
+                contactList={contactList}
+                handleClose={handleClose}
+              />
             )}
-            {alignment === "new" && <NewContact />}
-          </Box>
-          <Box sx={styles.buttonBox}>
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={handleClose}
-            >
-              Cancel
-            </Button>
-            <Button variant="contained" sx={styles.uploadButtonStyle}>
-              Add User
-            </Button>
+            {alignment === "new" && <NewContact handleClose={handleClose} />}
           </Box>
         </Paper>
       </Modal>

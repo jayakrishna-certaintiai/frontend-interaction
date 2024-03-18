@@ -16,6 +16,7 @@ import FilledButton from "../../components/button/FilledButton";
 import { BaseURL } from "../../constants/Baseurl";
 import { ActivityContext } from "../../context/ActivityContext";
 import { useAuthContext } from "../../context/AuthProvider";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { NotificationContext } from "../../context/NotificationContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -56,6 +57,11 @@ function ActivityInfo() {
     currentState,
     setCurrentState,
   } = useContext(ActivityContext);
+  const { fetchUserDetails } = useContext(FilterListContext);
+  const [pinStates, setPinStates] = useState({
+    "All Activity": false,
+    Starred: false,
+  });
 
   const handleNoteModalClose = () => {
     setNoteModal(false);
@@ -203,6 +209,82 @@ function ActivityInfo() {
   };
 
   const isDownload = useHasAccessToFeature("F023", "P000000006");
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Activity": pinnedObject.AI === "ALL",
+      Starred: pinnedObject.AI === "Starred",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.AI]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse = !newState["All Activity"] && !newState["Starred"];
+      if (allFalse) {
+        newState["All Activity"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      AI: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Activity" ? "ALL" : "Starred";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       <Box
@@ -235,6 +317,8 @@ function ActivityInfo() {
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F023", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody

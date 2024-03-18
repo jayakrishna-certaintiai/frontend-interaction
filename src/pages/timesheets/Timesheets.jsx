@@ -56,7 +56,7 @@ function Timesheets() {
     currentState,
     setCurrentState,
   } = useContext(TimesheetContext);
-  const { clientList } = useContext(FilterListContext);
+  const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [timesheetData, setTimesheetData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -64,6 +64,11 @@ function Timesheets() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [pinStates, setPinStates] = useState({
+    "All Timesheets": false,
+    "Recently Viewed": false,
+  });
+
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -118,6 +123,14 @@ function Timesheets() {
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
     );
   }, []);
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Timesheets": pinnedObject.TIMESHEETS === "ALL",
+      "Recently Viewed": pinnedObject.TIMESHEETS === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.TIMESHEETS]);
 
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
@@ -231,6 +244,74 @@ function Timesheets() {
   const isUpload = useHasAccessToFeature("F018", "P000000002");
   const isSearch = useHasAccessToFeature("F018", "P000000009");
 
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Timesheets"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Timesheets"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      TIMESHEETS: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Timesheets" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       {useHasAccessToFeature("F018", "P000000008") && (
@@ -266,6 +347,8 @@ function Timesheets() {
             createPermission={isUpload}
             searchPermission={isSearch}
             onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <ModalForm
             open={modalOpen}
