@@ -16,6 +16,7 @@ import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHe
 import TimesheetInfoboxHeader from "../../components/Timesheets/TimesheetInfoboxHeader";
 import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { NotificationContext } from "../../context/NotificationContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -83,6 +84,11 @@ function TimesheetDetails() {
   const [itemsPerPage, setItemsPerPage] = useState(10); // New state for items per page
   const [totalPages, setTotalPages] = useState(0);
   const [isLoading, setisLoading] = useState(false);
+  const { fetchUserDetails } = useContext(FilterListContext);
+  const [pinStates, setPinStates] = useState({
+    "All Timesheets": false,
+    "Recently Viewed": false,
+  });
 
   useEffect(() => {
     const fetchData = async () => {
@@ -269,6 +275,82 @@ function TimesheetDetails() {
     setCurrentState(item);
   };
 
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Timesheets": pinnedObject.TIMESHEETS === "ALL",
+      "Recently Viewed": pinnedObject.TIMESHEETS === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.TIMESHEETS]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Timesheets"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Timesheets"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      TIMESHEETS: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Timesheets" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       <Box
@@ -301,6 +383,8 @@ function TimesheetDetails() {
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F018", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box
             sx={{
