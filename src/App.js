@@ -27,6 +27,7 @@ import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
 import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 import { NotificationContext } from "./context/NotificationContext";
+import ProfileSettings from "./components/ProfileSettings";
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {
@@ -113,6 +114,7 @@ function App() {
     },
     { path: "news", element: <ComingSoon />, isAuth: false },
     { path: "settings", element: <Settings />, isAuth: true },
+    { path: "profile-settings", element: <ProfileSettings />, isAuth: true },
     { path: "workflows", element: <ComingSoon />, isAuth: false },
     { path: "reports", element: <ComingSoon />, isAuth: false },
     { path: "users", element: <ComingSoon />, isAuth: true },
