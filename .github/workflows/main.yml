@@ -3,7 +3,7 @@ on: [push]
 
 jobs:
   build-and-push:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/develop'
     steps:
       - name: 'Checkout GitHub Action'
