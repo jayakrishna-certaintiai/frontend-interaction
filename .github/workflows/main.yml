@@ -1,11 +1,10 @@
 name: certainti-ai-frontend
-on: 
-  push:
+on: [push]
 
 jobs:
   build-and-push:
     runs-on: self-hosted
-    if: github.ref == 'develop'
+    if: github.ref == 'refs/heads/develop'
     steps:
       - name: 'Checkout GitHub Action'
         uses: actions/checkout@main
