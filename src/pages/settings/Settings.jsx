@@ -5,6 +5,7 @@ import UserManagement from "../../components/Settings/UserManagement/UserManagem
 import AlertManagement from "../../components/Settings/AlertManagement";
 import CompanyProfileManagement from "../../components/Settings/CompanyProfileManagement";
 import UserRoleManagement from "../../components/Settings/UserRoleManagement/UserRoleManagement";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 function Settings() {
   const [selectedTab, setSelectedTab] = useState(0);
@@ -74,11 +75,17 @@ function Settings() {
   };
 
   const tabLabels = [
-    // "Tool Settings",
-    "User Management",
-    "User Role Management",
-    // "Alert Management",
-    // "Company Profile Management",
+    // { name: "Tool Settings", isAuth: false },
+    {
+      name: "User Management",
+      isAuth: useHasAccessToFeature("F001", "P000000003"),
+    },
+    {
+      name: "User Role Management",
+      isAuth: useHasAccessToFeature("F002", "P000000003"),
+    },
+    // { name: "Alert Management", isAuth: false },
+    // { name: "Company Profile Management", isAuth: false },
   ];
 
   return (
@@ -95,19 +102,26 @@ function Settings() {
               textColor="#404040"
               indicatorColor="primary"
             >
-              {tabLabels.map((label, index) => (
-                <Tab
-                  key={label}
-                  label={label}
-                  sx={tabStyles.getTabStyle(selectedTab === index)}
-                />
-              ))}
+              {tabLabels.map((label, index) => {
+                if (label.isAuth) {
+                  return (
+                    <Tab
+                      key={label.name}
+                      label={label.name}
+                      sx={tabStyles.getTabStyle(selectedTab === index)}
+                    />
+                  );
+                }
+                return null;
+              })}
             </Tabs>
           </Paper>
           <Paper sx={tabStyles.tabContent}>
             {/* {selectedTab === 0 && <ToolSettings />} */}
-            {selectedTab === 0 && <UserManagement />}
-            {selectedTab === 1 && <UserRoleManagement />}
+            {useHasAccessToFeature("F001", "P000000003") &&
+              selectedTab === 0 && <UserManagement />}
+            {useHasAccessToFeature("F002", "P000000003") &&
+              selectedTab === 1 && <UserRoleManagement />}
             {/* {selectedTab === 3 && <AlertManagement />}
             {selectedTab === 4 && <CompanyProfileManagement />} */}
           </Paper>

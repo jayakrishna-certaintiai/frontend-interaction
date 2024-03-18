@@ -8,6 +8,7 @@ import CustomPagination from "../../components/Common/CustomPagination";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 import TableHeader2 from "../../components/Common/TableHeader2";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: ["Timestamp", "Alert"],
@@ -62,43 +63,48 @@ function Alerts() {
     }
   }, [alerts, search]);
 
+  const isSearch = useHasAccessToFeature("F041", "P000000009");
+
   return (
     <>
-      <Paper
-        sx={{
-          display: "flex",
-          width: "98%",
-          mx: "auto",
-          mt: 2,
-          flexDirection: "column",
-          borderRadius: "20px",
-          mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
-        }}
-      >
-        <TableIntro
-          heading={"Alerts"}
-          page={"alerts"}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          totalItems={alerts?.length || 0}
-          latestUpdateTime={latestUpdateTime}
-          onSearch={handleSearch}
-        />
-        <TableContainer>
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHeader2 tableData={tableData} page={"alerts"} />
-            <AlertsTableBody data={currentData} />
-          </Table>
-        </TableContainer>
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          changePage={handleChangePage}
-          changeItemsPerPage={handleChangeItemsPerPage}
-          minRows={20}
-        />
-      </Paper>
+      {useHasAccessToFeature("F041", "P000000008") && (
+        <Paper
+          sx={{
+            display: "flex",
+            width: "98%",
+            mx: "auto",
+            mt: 2,
+            flexDirection: "column",
+            borderRadius: "20px",
+            mb: 3,
+            boxShadow: "0px 3px 6px #0000001F",
+          }}
+        >
+          <TableIntro
+            heading={"Alerts"}
+            page={"alerts"}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            totalItems={alerts?.length || 0}
+            latestUpdateTime={latestUpdateTime}
+            onSearch={handleSearch}
+            searchPermission={isSearch}
+          />
+          <TableContainer>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHeader2 tableData={tableData} page={"alerts"} />
+              <AlertsTableBody data={currentData} />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+        </Paper>
+      )}
     </>
   );
 }
