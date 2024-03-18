@@ -1,0 +1,19 @@
+name: certainti-ai-frontend
+on:
+  push:
+    branches: [ "develop" ]
+  
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Checkout GitHub Action'
+        uses: actions/checkout@main
+      - name: 'Login via Azure CLI'
+        uses: azure/login@v1
+          with:
+            creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: Run Azure CLI Command
+          run: az acr build --registry $ACR_NAME --image fe-image:develop .
