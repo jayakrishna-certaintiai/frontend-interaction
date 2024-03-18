@@ -56,7 +56,6 @@ export const ActivityProvider = ({ children }) => {
     const finalQueryString = queryString
       ? `${queryString}&${queryStr}`
       : queryStr;
-    console.log("curr state:", currentState);
     const url = `${BaseURL}/api/v1/interactions/${localStorage.getItem(
       "userid"
     )}/1/get-interactions?${finalQueryString}`;
