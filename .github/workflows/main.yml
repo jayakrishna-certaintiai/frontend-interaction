@@ -18,4 +18,4 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
       - name: Run Azure CLI Command
-        run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${{ matrix.version }} .
+        run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${GITHUB_REF#refs/*/} .
