@@ -1,8 +1,11 @@
-import React, { useEffect } from "react";
-import * as yup from "yup";
-import { useFormik } from "formik";
-import SelectBox from "../../Common/SelectBox";
 import { Box, Button } from "@mui/material";
+import axios from "axios";
+import { useFormik } from "formik";
+import React, { useEffect } from "react";
+import toast, { Toaster } from "react-hot-toast";
+import * as yup from "yup";
+import { BaseURL } from "../../../constants/Baseurl";
+import SelectBox from "../../Common/SelectBox";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -60,13 +63,50 @@ function ExistingContact({ contactList, handleClose }) {
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+      addExistingContact(values)
+        .then(() => {
+          addExistingContactFormik.resetForm();
+        })
+        .catch((error) => {
+          console.error("Error adding user:", error);
+        });
     },
   });
 
   useEffect(() => {
     console.log(addExistingContactFormik.values);
   }, [addExistingContactFormik.values]);
+
+  const addExistingContact = async (values) => {
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(
+            `${BaseURL}/api/v1/users/${localStorage.getItem(
+              "userid"
+            )}/CM0001/create-user`,
+            values
+          );
+          if (response.data.success) {
+            handleClose();
+            // fetchProjectData();
+          }
+          return response;
+        } catch (error) {
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
+        }
+      })(),
+      {
+        loading: "Adding New User...",
+        success: (response) =>
+          response.data.message || "User added successfully",
+        error: (response) =>
+          response.data.error.message || "Failed to adding new user.",
+      }
+    );
+  };
 
   return (
     <form onSubmit={addExistingContactFormik.handleSubmit}>
@@ -103,6 +143,7 @@ function ExistingContact({ contactList, handleClose }) {
           Add User
         </Button>
       </Box>
+      <Toaster />
     </form>
   );
 }
