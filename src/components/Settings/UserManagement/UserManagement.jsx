@@ -16,6 +16,7 @@ import TableHeader2 from "../../Common/TableHeader2";
 import FilledButton from "../../button/FilledButton";
 import UserManagementModal from "./UserManagementModal";
 import UserManagementTableBody from "./UserManagementTableBody";
+import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 
 const styles = {
   box1Style: {
@@ -158,6 +159,9 @@ function UserManagement() {
     }
   }, [userList, search]);
 
+  const isCreate = useHasAccessToFeature("F001", "P000000007");
+  const isSearch = useHasAccessToFeature("F001", "P000000009");
+
   return (
     <>
       <Box sx={styles.box1Style}>
@@ -172,43 +176,55 @@ function UserManagement() {
             justifyContent: "space-between",
           }}
         >
-          <FilledButton btnname={"New User"} onClick={handleUploadClick} />
-          <InputBase
-            type="text"
-            placeholder="Search..."
-            onChange={handleSearch}
-            startAdornment={
-              <InputAdornment position="start">
-                <SearchIcon sx={styles.searchIconStyle} />
-              </InputAdornment>
-            }
-            sx={styles.inputStyle}
-          />
-          <HiFilter style={styles.filterDownloadStyle} />
+          {isCreate && (
+            <FilledButton btnname={"New User"} onClick={handleUploadClick} />
+          )}
+          {isSearch && (
+            <>
+              <InputBase
+                type="text"
+                placeholder="Search..."
+                onChange={handleSearch}
+                startAdornment={
+                  <InputAdornment position="start">
+                    <SearchIcon sx={styles.searchIconStyle} />
+                  </InputAdornment>
+                }
+                sx={styles.inputStyle}
+              />
+              <HiFilter style={styles.filterDownloadStyle} />
+            </>
+          )}
         </Box>
         <UserManagementModal open={modalOpen} handleClose={handleModalClose} />
       </Box>
-      <Box>
-        <TableContainer
-          sx={{
-            width: "100%",
-            maxHeight: "89.5vh",
-            overflowX: "auto",
-          }}
-        >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table" stickyHeader>
-            <TableHeader2 tableData={tableData} />
-            <UserManagementTableBody filledRows={currentData} />
-          </Table>
-        </TableContainer>
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          changePage={handleChangePage}
-          changeItemsPerPage={handleChangeItemsPerPage}
-          minRows={20}
-        />
-      </Box>
+      {useHasAccessToFeature("F001", "P000000008") && (
+        <Box>
+          <TableContainer
+            sx={{
+              width: "100%",
+              maxHeight: "89.5vh",
+              overflowX: "auto",
+            }}
+          >
+            <Table
+              sx={{ minWidth: 650 }}
+              aria-label="simple table"
+              stickyHeader
+            >
+              <TableHeader2 tableData={tableData} />
+              <UserManagementTableBody filledRows={currentData} />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+        </Box>
+      )}
     </>
   );
 }
