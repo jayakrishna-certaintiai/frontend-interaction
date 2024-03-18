@@ -17,6 +17,7 @@ import TableHeader2 from "../../Common/TableHeader2";
 import { userRoleTableData } from "../../../constants/userRoleTableData";
 import UserRoleManagementTableBody from "./UserRoleManagementTableBody";
 import UserRoleManagementModal from "./UserRoleManagementModal";
+import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -106,52 +107,64 @@ function UserRoleManagement() {
     },
   });
 
+  const isCreate = useHasAccessToFeature("F002", "P000000007");
+  const isUpdate = useHasAccessToFeature("F002", "P000000001");
+  const isSearch = useHasAccessToFeature("F002", "P000000009");
+
   return (
     <>
       <Box sx={styles.box1Style}>
         <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
           User Role Management
         </Typography>
-        <FilledButton
-          btnname={"Create New User Role"}
-          onClick={handleUploadClick}
-        />
+        {isCreate && (
+          <FilledButton
+            btnname={"Create New User Role"}
+            onClick={handleUploadClick}
+          />
+        )}
         <UserRoleManagementModal
           open={modalOpen}
           handleClose={handleModalClose}
         />
       </Box>
       <Box sx={styles.box1Style}>
-        <SelectBox
-          label="User Role"
-          name="userRole"
-          formik={addUserRoleFormik}
-          selectOptions={titles?.map((item) => ({
-            id: item,
-            name: item,
-          }))}
-        />
-        {!isEditMode ? (
-          <FilledButton
-            btnname={"Edit"}
-            onClick={handleEditClick}
-            Icon={<EditIcon />}
+        {useHasAccessToFeature("F002", "P000000008") && (
+          <SelectBox
+            label="User Role"
+            name="userRole"
+            formik={addUserRoleFormik}
+            selectOptions={titles?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
           />
-        ) : (
+        )}
+        {isUpdate && (
           <>
-            <Box sx={{ display: "flex", gap: "10px" }}>
+            {!isEditMode ? (
               <FilledButton
-                btnname={"Cancel"}
-                onClick={handleCancelClick}
-                color="#9F9F9F"
-                Icon={<></>}
+                btnname={"Edit"}
+                onClick={handleEditClick}
+                Icon={<EditIcon />}
               />
-              <FilledButton
-                btnname={"Save Changes"}
-                onClick={handleSaveChangesClick}
-                Icon={<></>}
-              />
-            </Box>
+            ) : (
+              <>
+                <Box sx={{ display: "flex", gap: "10px" }}>
+                  <FilledButton
+                    btnname={"Cancel"}
+                    onClick={handleCancelClick}
+                    color="#9F9F9F"
+                    Icon={<></>}
+                  />
+                  <FilledButton
+                    btnname={"Save Changes"}
+                    onClick={handleSaveChangesClick}
+                    Icon={<></>}
+                  />
+                </Box>
+              </>
+            )}
           </>
         )}
       </Box>
@@ -160,35 +173,39 @@ function UserRoleManagement() {
           <Typography sx={{ fontSize: "13px", fontWeight: 500 }}>
             Modify Access
           </Typography>
-          <InputBase
-            type="text"
-            placeholder="Search Feature..."
-            startAdornment={
-              <InputAdornment position="start">
-                <SearchIcon sx={styles.searchIconStyle} />
-              </InputAdornment>
-            }
-            sx={styles.inputStyle}
-          />
+          {isSearch && (
+            <InputBase
+              type="text"
+              placeholder="Search Feature..."
+              startAdornment={
+                <InputAdornment position="start">
+                  <SearchIcon sx={styles.searchIconStyle} />
+                </InputAdornment>
+              }
+              sx={styles.inputStyle}
+            />
+          )}
         </Box>
-        <Box>
-          <TableContainer
-            sx={{
-              width: "100%",
-              maxHeight: "66.5vh",
-              overflowX: "auto",
-            }}
-          >
-            <Table
-              sx={{ minWidth: 650 }}
-              aria-label="simple table"
-              stickyHeader
+        {useHasAccessToFeature("F002", "P000000008") && (
+          <Box>
+            <TableContainer
+              sx={{
+                width: "100%",
+                maxHeight: "66.5vh",
+                overflowX: "auto",
+              }}
             >
-              <TableHeader2 tableData={userRoleTableData} />
-              <UserRoleManagementTableBody filledRows={userRoleTableData} />
-            </Table>
-          </TableContainer>
-        </Box>
+              <Table
+                sx={{ minWidth: 650 }}
+                aria-label="simple table"
+                stickyHeader
+              >
+                <TableHeader2 tableData={userRoleTableData} />
+                <UserRoleManagementTableBody filledRows={userRoleTableData} />
+              </Table>
+            </TableContainer>
+          </Box>
+        )}
       </Box>
     </>
   );
