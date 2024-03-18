@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@main
       - name: 'Login via Azure CLI'
         uses: azure/login@v1
-          with:
-            creds: ${{ secrets.AZURE_CREDENTIALS }}
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
       - name: Run Azure CLI Command
           run: az acr build --registry $ACR_NAME --image fe-image:develop .
