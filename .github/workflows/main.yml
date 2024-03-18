@@ -5,7 +5,7 @@ on:
 jobs:
   build-and-push:
     runs-on: self-hosted
-    if: always() && github.repository == 'develop'
+    if: github.ref == 'develop'
     steps:
       - name: 'Checkout GitHub Action'
         uses: actions/checkout@main
