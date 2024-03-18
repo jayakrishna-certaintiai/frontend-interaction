@@ -16,4 +16,4 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
       - name: Run Azure CLI Command
-          run: az acr build --registry $ACR_NAME --image fe-image:develop .
+        run: az acr build --registry $ACR_NAME --image fe-image:develop .
