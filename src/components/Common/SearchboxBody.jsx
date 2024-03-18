@@ -33,8 +33,13 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   );
 
   const handleSelect = (index) => {
-    const idKey = page === "workbench" ? "reconcileId" : page==="activity" ? "interactionID" : `${page}Id`;
-    const selectedId = data[index][idKey];
+    const idKey =
+      page === "workbench"
+        ? "reconcileId"
+        : page === "activity"
+        ? "interactionID"
+        : `${page}Id`;
+    const selectedId = data?.[index]?.[idKey];
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.set(page + "Id", selectedId);
     navigate(`?${newSearchParams.toString()}`, { replace: true });
@@ -43,9 +48,14 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
 
   const initialIndex = useMemo(() => {
     if (!data || data?.length === 0) return -1;
-    const idKey = page === "workbench" ? "reconcileId" : page==="activity" ? "interactionID" : `${page}Id`;
+    const idKey =
+      page === "workbench"
+        ? "reconcileId"
+        : page === "activity"
+        ? "interactionID"
+        : `${page}Id`;
     if (specificId) {
-      return data.findIndex((item) => item[idKey] === specificId);
+      return data?.findIndex((item) => item?.[idKey] === specificId);
     }
     return 0;
   }, [data, specificId, page]);
@@ -57,7 +67,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   }, [initialIndex]);
 
   useEffect(() => {
-    if (data && data.length > 0) {
+    if (data && data?.length > 0) {
       if (specificId) {
         const idKey =
           page === "workbench"
@@ -65,7 +75,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
             : page === "activity"
             ? "interactionID"
             : `${page}Id`;
-        const newIndex = data.findIndex((item) => item[idKey] === specificId);
+        const newIndex = data?.findIndex((item) => item[idKey] === specificId);
         setSelectedIndex(newIndex >= 0 ? newIndex : 0);
       } else {
         setSelectedIndex(0);
@@ -74,8 +84,8 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   }, [data, specificId, page]);
 
   useEffect(() => {
-    if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
-      onItemSelected(data[selectedIndex]);
+    if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
+      onItemSelected(data?.[selectedIndex]);
     }
   }, [selectedIndex, data, onItemSelected]);
 
@@ -88,24 +98,28 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           onClick={() => handleSelect(index)}
         >
           <Box sx={styles.detailBox}>
-            {fieldMapping.Field1 && (
+            {fieldMapping?.Field1 && (
               <span style={styles.projectTypography}>
-                {item[fieldMapping.Field1] ? item[fieldMapping.Field1]?.substring(0, 15) +
-                  (page === "workbench"
-                    ? ""
-                    : item?.lastName
-                    ? " " + item.lastName
-                    : "") : ""}
+                {item?.[fieldMapping?.Field1]
+                  ? item?.[fieldMapping?.Field1]?.substring(0, 15) +
+                    (page === "workbench"
+                      ? ""
+                      : item?.lastName
+                      ? " " + item?.lastName
+                      : "")
+                  : ""}
               </span>
             )}
-            {!(page === "project") && fieldMapping.Field2 && (
+            {!(page === "project") && fieldMapping?.Field2 && (
               <span style={styles.detailText}>
-                {item[fieldMapping.Field2] ? item[fieldMapping.Field2] +
-                  (page === "workbench" ? " hours" : "") : ""}
+                {item?.[fieldMapping?.Field2]
+                  ? item?.[fieldMapping?.Field2] +
+                    (page === "workbench" ? " hours" : "")
+                  : ""}
               </span>
             )}
             {page === "project" && <span style={styles.detailText}>{""}</span>}
-            {!fieldMapping.Field2 && (
+            {!fieldMapping?.Field2 && (
               <span style={styles.detailText}>
                 {item?.month && item?.year
                   ? item?.month?.substring(0, 3) + " " + item?.year
@@ -113,13 +127,13 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
               </span>
             )}
           </Box>
-          {fieldMapping.Field3 && (
+          {fieldMapping?.Field3 && (
             <Typography sx={styles.detailText}>
-              {item[fieldMapping.Field3] || ""}
+              {item?.[fieldMapping?.Field3] || ""}
             </Typography>
           )}
           <Typography sx={styles.detailText}>
-            {item[fieldMapping.Field0] || ""}
+            {item?.[fieldMapping?.Field0] || ""}
           </Typography>
         </Box>
       ))}

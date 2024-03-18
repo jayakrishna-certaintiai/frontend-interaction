@@ -10,7 +10,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 // import { AuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
-import { pinnedObject } from "../../constants/PinnedString";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -48,6 +48,7 @@ const tableData = {
 };
 
 function Timesheets() {
+  const { pinnedObject } = usePinnedData();
   const {
     timesheets,
     fetchTimesheets,

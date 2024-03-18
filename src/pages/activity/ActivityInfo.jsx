@@ -1,6 +1,7 @@
 import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import { MdOutlineReply } from "react-icons/md";
 import { TiArrowForward } from "react-icons/ti";
 import ActivityInfoboxTable from "../../components/Activity/ActivityInfoBoxTable";
@@ -10,18 +11,18 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import RichTextEditor from "../../components/Common/RichTextEditor";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import FilledButton from "../../components/button/FilledButton";
 import { BaseURL } from "../../constants/Baseurl";
+import { ActivityContext } from "../../context/ActivityContext";
 import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import {
   getDateWithTime,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import { ActivityContext } from "../../context/ActivityContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import toast, { Toaster } from "react-hot-toast";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "interactionCategory",
@@ -37,6 +38,7 @@ function ActivityInfo() {
       isAuth: useHasAccessToFeature("F023", "P000000003"),
     },
   ];
+  const { pinnedObject } = usePinnedData();
   const [noteModal, setNoteModal] = useState(false);
   const [selectedTab, setSelectedTab] = useState("Interaction");
   const [data, setData] = useState(null);
@@ -52,6 +54,7 @@ function ActivityInfo() {
     fetchActivityData,
     activityData,
     currentState,
+    setCurrentState,
   } = useContext(ActivityContext);
 
   const handleNoteModalClose = () => {
@@ -74,6 +77,12 @@ function ActivityInfo() {
     Date: activityFilterState.date,
     ActivityStatus: activityFilterState.status,
   };
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.AI === "Starred" ? "Starred" : "All Activity"
+    );
+  }, []);
 
   useEffect(() => {
     const shouldFetchWithFiltersActivity =
@@ -188,6 +197,11 @@ function ActivityInfo() {
 
     return () => updateAlertCriteria(null, null);
   }, [activityId]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F023", "P000000006");
   return (
     <>
@@ -212,7 +226,7 @@ function ActivityInfo() {
           }}
         >
           <SearchboxHeader
-            type={"All Activity"}
+            type={pinnedObject?.AI === "ALL" ? "All Activity" : "Starred"}
             items={["All Activity", "Starred"]}
             data={filteredRows}
             onSearch={handleSearch}
@@ -220,6 +234,7 @@ function ActivityInfo() {
             page="activity"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F023", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody

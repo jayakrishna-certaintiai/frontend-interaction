@@ -5,12 +5,11 @@ import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
-import { pinnedString } from "../../constants/PinnedString";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { ActivityContext } from "../../context/ActivityContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
-import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData1 = {
   columns: [
@@ -58,7 +57,7 @@ const tableData2 = {
 };
 
 function Activity() {
-  const pinnedObject = parsePinnedString(pinnedString);
+  const { pinnedObject } = usePinnedData();
   const {
     activityData,
     fetchActivityData,
@@ -103,6 +102,12 @@ function Activity() {
   while (currentData?.length < itemsPerPage) {
     currentData?.push({}); // Push an empty object or a placeholder object
   }
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.AI === "Starred" ? "Starred" : "All Activity"
+    );
+  }, []);
 
   useEffect(() => {
     const shouldFetchWithFiltersActivity =
@@ -217,7 +222,7 @@ function Activity() {
           }}
         >
           <TableIntro
-            heading={pinnedObject?.AI}
+            heading={pinnedObject?.AI === "ALL" ? "All Activity" : "Starred"}
             btnName={"New Activity"}
             page={"activity"}
             items={["All Activity", "Starred"]}

@@ -3,13 +3,13 @@ import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CustomPagination from "../Common/CustomPagination";
 import TableHeader from "../Common/TableHeader";
 import TableIntro from "../Common/TableIntro";
+import usePinnedData from "../CustomHooks/usePinnedData";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { pinnedObject } from "../../constants/PinnedString";
 
 const tableData = {
   columns: [
@@ -38,6 +38,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const { pinnedObject } = usePinnedData();
 
   const appliedFilters = {
     Clients: projectFilterState.company,

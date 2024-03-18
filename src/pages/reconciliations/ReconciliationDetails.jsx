@@ -6,6 +6,7 @@ import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Interactions from "../../components/ReconciliationDetails/Interactions";
 import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
 import Reconcile from "../../components/ReconciliationDetails/Reconcile";
@@ -68,6 +69,7 @@ function ReconciliationDetails() {
       isAuth: useHasAccessToFeature("F023", "P000000003"),
     },
   ];
+  const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Reconcile");
   const [reconciliationData, setReconciliationData] = useState(null);
   const [data, setData] = useState(null);
@@ -83,6 +85,7 @@ function ReconciliationDetails() {
     fetchWorkbenchData,
     workbenchData,
     currentState,
+    setCurrentState,
   } = useContext(WorkbenchContext);
 
   const handleSelectedTab = (tab) => {
@@ -103,6 +106,17 @@ function ReconciliationDetails() {
     Timesheet: workbenchFilterState.timesheet,
     Month: workbenchFilterState.monthName,
   };
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.WB === "ALL"
+        ? "All Workbench"
+        : pinnedObject?.WB === "OPEN"
+        ? "Open Workbench"
+        : "Close Workbench"
+    );
+  }, []);
+
   useEffect(() => {
     const shouldFetchWithFilters =
       workbenchFilterState.companyId.length > 0 ||
@@ -129,6 +143,7 @@ function ReconciliationDetails() {
       fetchWorkbenchData();
     }
   }, [currentState]);
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchWorkbenchData(filters);
@@ -240,6 +255,11 @@ function ReconciliationDetails() {
 
     return () => updateAlertCriteria(null, null);
   }, [reconcileId]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F030", "P000000006");
 
   // console.log(overviewData);
@@ -261,13 +281,20 @@ function ReconciliationDetails() {
           }}
         >
           <SearchboxHeader
-            type={"Open Workbench"}
+            type={
+              pinnedObject?.WB === "ALL"
+                ? "All Workbench"
+                : pinnedObject?.WB === "OPEN"
+                ? "Open Workbench"
+                : "Close Workbench"
+            }
             data={filteredRows}
             onSearch={handleSearch}
             items={["All Workbench", "Open Workbench", "Close Workbench"]}
             page="workbench"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F030", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box
             sx={{

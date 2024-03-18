@@ -98,6 +98,7 @@ function SearchboxHeader({
   page,
   onApplyFilters,
   searchPermission = true,
+  onSelectedItem,
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(type);
@@ -118,6 +119,7 @@ function SearchboxHeader({
   const handleMenuItemClick = (selectedItem) => {
     setSelectedItem(selectedItem);
     handleClose();
+    onSelectedItem(selectedItem);
   };
 
   const handleClick = (event) => {

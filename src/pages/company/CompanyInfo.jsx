@@ -1,5 +1,7 @@
 import { Box, Paper } from "@mui/material";
+import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
@@ -10,20 +12,19 @@ import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
 import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
 import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
 import Highlights from "../../components/CompanyDetails/Highlights";
-import axios from "axios";
-import ComingSoonTab from "../../components/Common/ComingSoonTab";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
+import Documents from "../../components/Projects/Documents";
 import { BaseURL } from "../../constants/Baseurl";
+import { ClientContext } from "../../context/ClientContext";
+import { DocumentContext } from "../../context/DocumentContext";
+import { NotificationContext } from "../../context/NotificationContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import {
   getTimeDifference,
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import { NotificationContext } from "../../context/NotificationContext";
-import Documents from "../../components/Projects/Documents";
-import { DocumentContext } from "../../context/DocumentContext";
-import { ClientContext } from "../../context/ClientContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -44,7 +45,7 @@ function CompanyInfo() {
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
-
+  const { pinnedObject } = usePinnedData();
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -71,6 +72,8 @@ function CompanyInfo() {
     setIsClientFilterApplied,
     fetchClientData,
     clientData,
+    setCurrentState,
+    currentState,
   } = useContext(ClientContext);
 
   const handleSelectedTab = (tab) => {
@@ -104,6 +107,12 @@ function CompanyInfo() {
   };
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
+    );
+  }, []);
+
+  useEffect(() => {
     const shouldFetchWithFiltersClient =
       clientFilters.location || clientFilters.type;
     if (shouldFetchWithFiltersClient) {
@@ -125,7 +134,7 @@ function CompanyInfo() {
     } else {
       fetchClientData();
     }
-  }, []);
+  }, [currentState]);
 
   const fetchCompanyDetails = async () => {
     try {
@@ -302,6 +311,10 @@ function CompanyInfo() {
     return () => updateAlertCriteria(null, null);
   }, [companyId]);
 
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F005", "P000000006");
 
   return (
@@ -322,7 +335,9 @@ function CompanyInfo() {
           }}
         >
           <SearchboxHeader
-            type={"All Clients"}
+            type={
+              pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+            }
             onSearch={handleSearch}
             data={filteredRows}
             latestUpdateTime={latestUpdateTime}
@@ -330,6 +345,7 @@ function CompanyInfo() {
             page="company"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F005", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody

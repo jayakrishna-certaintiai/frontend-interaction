@@ -1,13 +1,12 @@
 import axios from "axios";
 import React, { createContext, useState } from "react";
+import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
-import { parsePinnedString } from "../utils/helper/ParsePinnedString";
-import { pinnedString } from "../constants/PinnedString";
 
 export const ActivityContext = createContext();
 
 export const ActivityProvider = ({ children }) => {
-  const pinnedObject = parsePinnedString(pinnedString);
+  const { pinnedObject } = usePinnedData();
   const [currentState, setCurrentState] = useState(pinnedObject?.AI);
   const [activityData, setActivityData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -34,7 +33,6 @@ export const ActivityProvider = ({ children }) => {
   };
 
   const fetchActivityData = async (options = {}) => {
-    
     const queryParams = new URLSearchParams();
 
     if (options.interactionActivityType)
@@ -58,8 +56,10 @@ export const ActivityProvider = ({ children }) => {
     const finalQueryString = queryString
       ? `${queryString}&${queryStr}`
       : queryStr;
-
-    const url = `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/1/get-interactions?${finalQueryString}`;
+    console.log("curr state:", currentState);
+    const url = `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+      "userid"
+    )}/1/get-interactions?${finalQueryString}`;
 
     try {
       const response = await axios.get(url);

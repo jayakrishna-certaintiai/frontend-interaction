@@ -1,27 +1,28 @@
-import React, { useState, useEffect, useContext } from "react";
-import MainPanelHeader from "../../components/Common/MainPanelHeader";
-import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import { Box, Paper } from "@mui/material";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
-import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import ContactInfoboxTable from "../../components/ContactDetails/ContactInfoboxTable";
 import DetailsTab from "../../components/ContactDetails/DetailsTab";
 import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
 import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
+import { ContactContext } from "../../context/ContactContext";
+import { NotificationContext } from "../../context/NotificationContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import {
   getTimeDifference,
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import { NotificationContext } from "../../context/NotificationContext";
-import { ContactContext } from "../../context/ContactContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import toast, { Toaster } from "react-hot-toast";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -40,6 +41,7 @@ function ContactDetails() {
     },
     { name: "Salary", isAuth: useHasAccessToFeature("F037", "P000000003") },
   ];
+  const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Details");
   const [data, setData] = useState(null);
   const [contactDetails, setContactDetails] = useState(null);
@@ -60,6 +62,8 @@ function ContactDetails() {
     setIsContactFilterApplied,
     fetchContactData,
     contactData,
+    setCurrentState,
+    currentState,
   } = useContext(ContactContext);
   const [latestRnDUpdateTime, setLatestRnDUpdateTime] = useState("Just now");
 
@@ -80,6 +84,12 @@ function ContactDetails() {
   };
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+    );
+  }, []);
+
+  useEffect(() => {
     const shouldFetchWithFiltersContact =
       contactFilterState.companyId.length > 0 ||
       contactFilterState.titleName !== "";
@@ -96,7 +106,7 @@ function ContactDetails() {
     } else {
       fetchContactData();
     }
-  }, []);
+  }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -205,6 +215,10 @@ function ContactDetails() {
     return () => updateAlertCriteria(null, null);
   }, [contactId]);
 
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F033", "P000000006");
 
   return (
@@ -225,7 +239,9 @@ function ContactDetails() {
           }}
         >
           <SearchboxHeader
-            type={"All Contacts"}
+            type={
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+            }
             data={filteredRows}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
@@ -233,6 +249,7 @@ function ContactDetails() {
             page="contact"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F033", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody

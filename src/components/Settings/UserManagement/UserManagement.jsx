@@ -7,8 +7,11 @@ import {
   TableContainer,
   Typography,
 } from "@mui/material";
-import React, { useState } from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 import { HiFilter } from "react-icons/hi";
+import { BaseURL } from "../../../constants/Baseurl";
+import CustomPagination from "../../Common/CustomPagination";
 import TableHeader2 from "../../Common/TableHeader2";
 import FilledButton from "../../button/FilledButton";
 import UserManagementModal from "./UserManagementModal";
@@ -64,7 +67,6 @@ const tableData = {
     "Status",
     "Email Address",
     "Last Signin Activity",
-    "Session",
     "",
   ],
   rows: [
@@ -84,6 +86,50 @@ const tableData = {
 
 function UserManagement() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [userList, setUserList] = useState([]);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+
+  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
+
+  const handleChangePage = (newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (items) => {
+    setItemsPerPage(items);
+    setCurrentPage(1);
+  };
+
+  let currentData = filteredRows?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // Ensuring currentData always has 20 items
+  const placeholderRow = {};
+  while (currentData?.length < itemsPerPage) {
+    currentData.push(placeholderRow);
+  }
+
+  const fetchUsersList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/users/${localStorage.getItem(
+          "userid"
+        )}/1/get-user-list`
+      );
+      setUserList(response.data.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchUsersList();
+  }, []);
 
   const handleUploadClick = () => {
     setModalOpen(true);
@@ -92,6 +138,25 @@ function UserManagement() {
   const handleModalClose = () => {
     setModalOpen(false);
   };
+
+  const handleSearch = (e) => {
+    setSearch(e.target.value);
+  };
+
+  useEffect(() => {
+    if (userList) {
+      const filteredData = userList?.filter(
+        (task) =>
+          task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.status?.toLowerCase()?.includes(search?.toLowerCase())
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }
+  }, [userList, search]);
 
   return (
     <>
@@ -111,6 +176,7 @@ function UserManagement() {
           <InputBase
             type="text"
             placeholder="Search..."
+            onChange={handleSearch}
             startAdornment={
               <InputAdornment position="start">
                 <SearchIcon sx={styles.searchIconStyle} />
@@ -132,9 +198,16 @@ function UserManagement() {
         >
           <Table sx={{ minWidth: 650 }} aria-label="simple table" stickyHeader>
             <TableHeader2 tableData={tableData} />
-            <UserManagementTableBody filledRows={tableData.rows} />
+            <UserManagementTableBody filledRows={currentData} />
           </Table>
         </TableContainer>
+        <CustomPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+          minRows={20}
+        />
       </Box>
     </>
   );

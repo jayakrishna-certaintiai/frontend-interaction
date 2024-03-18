@@ -4,10 +4,9 @@ import toast, { Toaster } from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import ReconciliationTableBody from "../../components/Reconciliations/ReconciliationTableBody";
-import { pinnedString } from "../../constants/PinnedString";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
-import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
@@ -45,7 +44,7 @@ const tableData = {
 };
 
 function Reconciliations() {
-  const pinnedObject = parsePinnedString(pinnedString);
+  const { pinnedObject } = usePinnedData();
   const {
     workbenchData,
     fetchWorkbenchData,
@@ -88,6 +87,16 @@ function Reconciliations() {
     currentData.push(placeholderRow);
   }
 
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.WB === "ALL"
+        ? "All Workbench"
+        : pinnedObject?.WB === "OPEN"
+        ? "Open Workbench"
+        : "Close Workbench"
+    );
+  }, []);
+  
   useEffect(() => {
     const shouldFetchWithFilters =
       workbenchFilterState.companyId.length > 0 ||
@@ -178,7 +187,7 @@ function Reconciliations() {
                 ? "All Workbench"
                 : pinnedObject?.WB === "OPEN"
                 ? "Open Workbench"
-                : "Closed Workbench"
+                : "Close Workbench"
             }
             page={"workbench"}
             totalItems={filteredRows?.length || 0}

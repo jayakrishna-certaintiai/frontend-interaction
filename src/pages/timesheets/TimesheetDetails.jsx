@@ -9,6 +9,7 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
 import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
@@ -16,11 +17,10 @@ import TimesheetInfoboxHeader from "../../components/Timesheets/TimesheetInfobox
 import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { TimesheetContext } from "../../context/TimesheetContext";
-import { pinnedObject } from "../../constants/PinnedString";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -63,8 +63,14 @@ const tableData = {
 };
 
 function TimesheetDetails() {
-  const { fetchTimesheets, timesheetFilterState, timesheets, setCurrentState } =
-    useContext(TimesheetContext);
+  const { pinnedObject } = usePinnedData();
+  const {
+    fetchTimesheets,
+    timesheetFilterState,
+    timesheets,
+    setCurrentState,
+    currentState,
+  } = useContext(TimesheetContext);
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
@@ -200,6 +206,12 @@ function TimesheetDetails() {
   };
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    );
+  }, []);
+
+  useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
@@ -239,10 +251,8 @@ function TimesheetDetails() {
     } else {
       fetchTimesheets();
     }
-    setCurrentState(
-      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
-    );
-  }, []);
+  }, [currentState]);
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);
@@ -254,6 +264,10 @@ function TimesheetDetails() {
   const isDownload = useHasAccessToFeature("F018", "P000000006");
   const isSearchTask = useHasAccessToFeature("F024", "P000000009");
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
 
   return (
     <>
@@ -274,14 +288,19 @@ function TimesheetDetails() {
           }}
         >
           <SearchboxHeader
-            type={"All Timesheets"}
+            type={
+              pinnedObject?.TIMESHEETS === "RV"
+                ? "Recently Viewed"
+                : "All Timesheets"
+            }
             onSearch={handleSearch}
-            data={Tsdata}
+            data={filteredData}
             latestUpdateTime={latestUpdateTime}
             items={["All Timesheets", "Recently Viewed"]}
             page="timesheet"
             onApplyFilters={applyFiltersAndFetch}
-            searchPermission={useHasAccessToFeature("F018", "P000000009")}            
+            searchPermission={useHasAccessToFeature("F018", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <Box
             sx={{

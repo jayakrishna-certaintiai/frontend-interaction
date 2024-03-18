@@ -1,11 +1,12 @@
-import React, { createContext, useState } from "react";
-import { BaseURL } from "../constants/Baseurl";
 import axios from "axios";
-import { pinnedObject } from "../constants/PinnedString";
+import React, { createContext, useState } from "react";
+import usePinnedData from "../components/CustomHooks/usePinnedData";
+import { BaseURL } from "../constants/Baseurl";
 
 export const TimesheetContext = createContext();
 
 export const TimesheetProvider = ({ children }) => {
+  const { pinnedObject } = usePinnedData();
   const [timesheets, setTimesheets] = useState([]);
   const [timesheetFilterState, setTimesheetFilterState] = useState({
     companyId: [],
