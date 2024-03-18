@@ -15,6 +15,7 @@ import Salary from "../../components/ContactDetails/Salary";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../../constants/Baseurl";
 import { ContactContext } from "../../context/ContactContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { NotificationContext } from "../../context/NotificationContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -66,6 +67,11 @@ function ContactDetails() {
     currentState,
   } = useContext(ContactContext);
   const [latestRnDUpdateTime, setLatestRnDUpdateTime] = useState("Just now");
+  const [pinStates, setPinStates] = useState({
+    "All Contacts": false,
+    "Recently Viewed": false,
+  });
+  const { fetchUserDetails } = useContext(FilterListContext);
 
   const handleSelectedItem = (selectedItemData) => {
     // console.log("Selected Item Data:", selectedItemData);
@@ -221,6 +227,82 @@ function ContactDetails() {
 
   const isDownload = useHasAccessToFeature("F033", "P000000006");
 
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Contacts": pinnedObject.CONT === "ALL",
+      "Recently Viewed": pinnedObject.CONT === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.CONT]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Contacts"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Contacts"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      CONT: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Contacts" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       <Box
@@ -250,6 +332,8 @@ function ContactDetails() {
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F033", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody

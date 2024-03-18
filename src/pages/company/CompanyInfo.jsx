@@ -25,6 +25,7 @@ import {
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -75,6 +76,11 @@ function CompanyInfo() {
     setCurrentState,
     currentState,
   } = useContext(ClientContext);
+  const [pinStates, setPinStates] = useState({
+    "All Clients": false,
+    "Recently Viewed": false,
+  });
+  const { fetchUserDetails } = useContext(FilterListContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -317,6 +323,81 @@ function CompanyInfo() {
 
   const isDownload = useHasAccessToFeature("F005", "P000000006");
 
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Clients": pinnedObject.CLNT === "ALL",
+      "Recently Viewed": pinnedObject.CLNT === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.CLNT]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse = !newState["All Clients"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Clients"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      CLNT: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Clients" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       <Box
@@ -346,6 +427,8 @@ function CompanyInfo() {
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F005", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody

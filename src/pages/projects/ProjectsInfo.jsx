@@ -23,6 +23,7 @@ import toast, { Toaster } from "react-hot-toast";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Documents from "../../components/Projects/Documents";
 import { DocumentContext } from "../../context/DocumentContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -80,6 +81,12 @@ function ProjectsInfo() {
     useState("Just now");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
+  const { fetchUserDetails } = useContext(FilterListContext);
+  const [pinStates, setPinStates] = useState({
+    "All Projects": false,
+    "Recently Viewed": false,
+  });
+
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
@@ -255,6 +262,82 @@ function ProjectsInfo() {
 
   const isDownload = useHasAccessToFeature("F013", "P000000006");
 
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Projects": pinnedObject.PROJ === "ALL",
+      "Recently Viewed": pinnedObject.PROJ === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.PROJ]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Projects"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Projects"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      PROJ: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Projects" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       <Box
@@ -285,6 +368,8 @@ function ProjectsInfo() {
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F013", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody
