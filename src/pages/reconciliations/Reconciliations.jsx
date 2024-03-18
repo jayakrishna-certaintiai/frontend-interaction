@@ -1,4 +1,5 @@
 import { Paper, Table, TableContainer } from "@mui/material";
+import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
@@ -6,6 +7,8 @@ import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import ReconciliationTableBody from "../../components/Reconciliations/ReconciliationTableBody";
+import { BaseURL } from "../../constants/Baseurl";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -53,11 +56,16 @@ function Reconciliations() {
     currentState,
     setCurrentState,
   } = useContext(WorkbenchContext);
+  const { fetchUserDetails } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [currentPinState, setCurrentPinState] = useState(false);
+  const [pinStates, setPinStates] = useState({
+    "All Workbench": false,
+    "Open Workbench": false,
+    "Close Workbench": false,
+  });
 
   const totalPages = Math.ceil(workbenchData?.length / itemsPerPage);
 
@@ -67,6 +75,15 @@ function Reconciliations() {
     Timesheet: workbenchFilterState.timesheet,
     Month: workbenchFilterState.monthName,
   };
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Workbench": pinnedObject.WB === "ALL",
+      "Open Workbench": pinnedObject.WB === "OPEN",
+      "Close Workbench": pinnedObject.WB === "CLOSE",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.WB]);
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -96,7 +113,7 @@ function Reconciliations() {
         : "Close Workbench"
     );
   }, []);
-  
+
   useEffect(() => {
     const shouldFetchWithFilters =
       workbenchFilterState.companyId.length > 0 ||
@@ -160,12 +177,82 @@ function Reconciliations() {
     setCurrentState(item);
   };
 
-  const handlePinChange = (isPinned) => {
-    setCurrentPinState(isPinned);
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Workbench"] &&
+        !newState["Open Workbench"] &&
+        !newState["Close Workbench"];
+      if (allFalse) {
+        newState["All Workbench"] = true;
+      }
+
+      return newState;
+    });
   };
 
-  const isSearch = useHasAccessToFeature("F030", "P000000009");
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      WB: newState,
+    };
 
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue =
+        newState === "All Workbench"
+          ? "ALL"
+          : newState === "Open Workbench"
+          ? "OPEN"
+          : "CLOSE";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
+  const isSearch = useHasAccessToFeature("F030", "P000000009");
   return (
     <>
       {useHasAccessToFeature("F030", "P000000008") && (
@@ -197,10 +284,11 @@ function Reconciliations() {
             onSearch={handleSearch}
             items={["All Workbench", "Open Workbench", "Close Workbench"]}
             onSelectedItem={handleSelectedHeaderItem}
-            onPinChange={handlePinChange}
             onApplyFilters={applyFiltersAndFetch}
             appliedFilters={appliedFilters}
             searchPermission={isSearch}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
