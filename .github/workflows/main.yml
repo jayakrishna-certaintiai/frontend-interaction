@@ -3,12 +3,12 @@ on:
   push:
     branches:
       - '*-dev'
-      - develop
+      # - develop
   
   workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  build-and-push:
     runs-on: ubuntu-latest
     steps:
       - name: 'Checkout GitHub Action'
