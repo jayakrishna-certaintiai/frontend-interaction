@@ -1,5 +1,6 @@
 name: certainti-ai-frontend
-on: [push]
+on: 
+  push:
 
 jobs:
   build-and-push:
@@ -17,7 +18,10 @@ jobs:
 
   # deploy-on-server:
   #   runs-on: self-hosted
-  #   if: github.repository == 'develop'
+  #   on:
+  #     push:
+  #       branches:
+  #         - '*-dev'
   #   steps:
   #     - name: 'Login via Azure CLI'
   #       uses: azure/login@v1
