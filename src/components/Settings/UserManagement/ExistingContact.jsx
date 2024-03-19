@@ -1,11 +1,12 @@
 import { Box, Button } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React, { useEffect } from "react";
+import React from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../../constants/Baseurl";
 import SelectBox from "../../Common/SelectBox";
+import { timeZones } from "../../../constants/Timezones";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -17,7 +18,7 @@ const styles = {
   box1Style: {
     display: "flex",
     justifyContent: "space-between",
-    p: 2,
+    px: 2,
     alignItems: "center",
   },
   buttonBox: {
@@ -41,6 +42,7 @@ const styles = {
     "&:hover": { backgroundColor: "#00A398" },
   },
 };
+
 const titles = [
   "CTO",
   "President",
@@ -54,11 +56,15 @@ const titles = [
   "Intern",
 ];
 
+const userTypes = ["Consultant", "Client"];
+
 function ExistingContact({ contactList, handleClose }) {
   const addExistingContactFormik = useFormik({
     initialValues: {
       userRole: null,
       contact: null,
+      userType: null,
+      timezone: null,
     },
 
     validationSchema: validationSchema,
@@ -72,10 +78,6 @@ function ExistingContact({ contactList, handleClose }) {
         });
     },
   });
-
-  useEffect(() => {
-    console.log(addExistingContactFormik.values);
-  }, [addExistingContactFormik.values]);
 
   const addExistingContact = async (values) => {
     toast.promise(
@@ -129,6 +131,26 @@ function ExistingContact({ contactList, handleClose }) {
             name: item,
           }))}
           required={true}
+        />
+      </Box>
+      <Box sx={styles.box1Style}>
+        <SelectBox
+          label="User Type"
+          name="userType"
+          formik={addExistingContactFormik}
+          selectOptions={userTypes?.map((item) => ({
+            id: item,
+            name: item,
+          }))}
+        />
+        <SelectBox
+          label="Time Zone"
+          name="timezone"
+          formik={addExistingContactFormik}
+          selectOptions={timeZones?.map((item) => ({
+            id: item,
+            name: item,
+          }))}
         />
       </Box>
       <Box sx={styles.buttonBox}>

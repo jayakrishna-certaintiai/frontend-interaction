@@ -1,8 +1,11 @@
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Box, Button, InputLabel, TextField, Typography } from "@mui/material";
 import { useFormik } from "formik";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import * as yup from "yup";
+import { timeZones } from "../../../constants/Timezones";
+import { fetchCitiesForStateAndCountry } from "../../../utils/helper/FetchCitiesForStateAndCountry ";
+import { fetchStatesForCountry } from "../../../utils/helper/FetchStatesForCountry ";
 import InputBox from "../../Common/InputBox";
 import SelectBox from "../../Common/SelectBox";
 
@@ -101,6 +104,7 @@ const styles = {
     backgroundColor: "#00A398",
     "&:hover": { backgroundColor: "#00A398" },
   },
+  formStyle: { maxHeight: "73vh", overflowY: "auto" },
 };
 
 const titles = [
@@ -120,6 +124,8 @@ const countries = ["United States", "Canada"];
 
 const languages = ["English"];
 
+const userTypes = ["Consultant", "Client"];
+
 const validationSchema = yup.object({
   firstName: yup
     .string("Enter your First Name")
@@ -132,18 +138,23 @@ const validationSchema = yup.object({
     .required("User Role is required"),
 });
 
-function NewContact({handleClose}) {
+function NewContact({ handleClose }) {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
+  const [cities, setCities] = useState([]);
+  const [countryStates, setCountryStates] = useState([]);
 
   const addNewContactFormik = useFormik({
     initialValues: {
       firstName: null,
+      middleName: null,
       lastName: null,
       email: null,
       employeeTitle: null, //
+      userType: null,
       userRole: null, //
       userPreferedLanguage: null,
+      timezone: null,
       country: null, //
       state: null, //
       city: null, //
@@ -159,8 +170,32 @@ function NewContact({handleClose}) {
     },
   });
 
+  useEffect(() => {
+    if (addNewContactFormik.values?.country) {
+      fetchStatesForCountry(addNewContactFormik.values?.country).then(
+        (statesArray) => {
+          setCountryStates(statesArray);
+        }
+      );
+    }
+  }, [addNewContactFormik.values?.country]);
+
+  useEffect(() => {
+    if (
+      addNewContactFormik.values?.country &&
+      addNewContactFormik.values?.state
+    ) {
+      fetchCitiesForStateAndCountry(
+        addNewContactFormik.values?.country,
+        addNewContactFormik.values?.state
+      ).then((citiesArray) => {
+        setCities(citiesArray);
+      });
+    }
+  }, [addNewContactFormik.values?.country, addNewContactFormik.values?.state]);
+
   return (
-    <form onSubmit={addNewContactFormik.handleSubmit}>
+    <form onSubmit={addNewContactFormik.handleSubmit} style={styles.formStyle}>
       <Box
         sx={{
           display: "flex",
@@ -178,10 +213,26 @@ function NewContact({handleClose}) {
               required={true}
             />
             <InputBox
+              label="Middle Name"
+              name="middleName"
+              formik={addNewContactFormik}
+            />
+            <InputBox
               label="Last Name"
               name="lastName"
               formik={addNewContactFormik}
               required={true}
+            />
+          </Box>
+          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+            <SelectBox
+              label="User Type"
+              name="userType"
+              formik={addNewContactFormik}
+              selectOptions={userTypes?.map((item) => ({
+                id: item,
+                name: item,
+              }))}
             />
             <SelectBox
               label="User Role"
@@ -193,13 +244,13 @@ function NewContact({handleClose}) {
               }))}
               required={true}
             />
-          </Box>
-          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <InputBox
               label="Title"
               name="employeeTitle"
               formik={addNewContactFormik}
             />
+          </Box>
+          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
             <InputBox
               label="Email Address"
               name="email"
@@ -209,9 +260,18 @@ function NewContact({handleClose}) {
             />
             <SelectBox
               label="Preferred Language"
-              name="Language"
+              name="userPreferedLanguage"
               formik={addNewContactFormik}
               selectOptions={languages?.map((item) => ({
+                id: item,
+                name: item,
+              }))}
+            />
+            <SelectBox
+              label="Time Zone"
+              name="timezone"
+              formik={addNewContactFormik}
+              selectOptions={timeZones?.map((item) => ({
                 id: item,
                 name: item,
               }))}
@@ -248,16 +308,16 @@ function NewContact({handleClose}) {
                   label="State"
                   name="state"
                   formik={addNewContactFormik}
-                  selectOptions={countries?.map((item) => ({
-                    id: item,
-                    name: item,
+                  selectOptions={countryStates?.map((item) => ({
+                    id: item?.name,
+                    name: item?.name,
                   }))}
                 />
                 <SelectBox
                   label="City"
                   name="city"
                   formik={addNewContactFormik}
-                  selectOptions={countries?.map((item) => ({
+                  selectOptions={cities?.map((item) => ({
                     id: item,
                     name: item,
                   }))}
@@ -312,8 +372,8 @@ function NewContact({handleClose}) {
                   },
                 }}
                 name="description"
-                //   value={contactData.description}
-                //   onChange={handleChange}
+                value={addNewContactFormik.values?.description}
+                onChange={addNewContactFormik.handleChange}
               />
             </Box>
           )}
