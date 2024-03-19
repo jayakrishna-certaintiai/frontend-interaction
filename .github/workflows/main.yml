@@ -17,6 +17,7 @@ jobs:
 
   deploy-on-server:
     runs-on: self-hosted
+    needs: build-and-push
     if: github.ref == 'refs/heads/develop'
     steps:
       - name: 'Login via Azure CLI'
