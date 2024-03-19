@@ -16,7 +16,7 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
       - name: building and pushing container images into azure container registry
-        run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${GITHUB_REF#refs/heads/release/}.
+        run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${GITHUB_REF#refs/heads/release/} .
 
   deploy-on-server:
     runs-on: self-hosted
