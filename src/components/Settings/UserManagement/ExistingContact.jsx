@@ -5,8 +5,8 @@ import React from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../../constants/Baseurl";
-import SelectBox from "../../Common/SelectBox";
 import { timeZones } from "../../../constants/Timezones";
+import SelectBox from "../../Common/SelectBox";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -43,22 +43,9 @@ const styles = {
   },
 };
 
-const titles = [
-  "CTO",
-  "President",
-  "VP",
-  "Director",
-  "Manager",
-  "Team Lead",
-  "Senior Engineer",
-  "Engineer",
-  "Consultant",
-  "Intern",
-];
-
 const userTypes = ["Consultant", "Client"];
 
-function ExistingContact({ contactList, handleClose }) {
+function ExistingContact({ contactList, handleClose, userRolesList }) {
   const addExistingContactFormik = useFormik({
     initialValues: {
       userRole: null,
@@ -126,9 +113,9 @@ function ExistingContact({ contactList, handleClose }) {
           label="User Role"
           name="userRole"
           formik={addExistingContactFormik}
-          selectOptions={titles?.map((item) => ({
-            id: item,
-            name: item,
+          selectOptions={userRolesList?.map((item) => ({
+            id: item?.roleId,
+            name: item?.role,
           }))}
           required={true}
         />

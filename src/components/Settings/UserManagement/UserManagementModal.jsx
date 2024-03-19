@@ -44,7 +44,7 @@ const theme = createTheme({
 });
 
 const UserManagementModal = ({ open, handleClose }) => {
-  const { contactList } = useContext(FilterListContext);
+  const { contactList, userRolesList } = useContext(FilterListContext);
   const [alignment, setAlignment] = useState("existing");
   const [opacity, setOpacity] = useState(1);
 
@@ -207,9 +207,15 @@ const UserManagementModal = ({ open, handleClose }) => {
               <ExistingContact
                 contactList={contactList}
                 handleClose={handleClose}
+                userRolesList={userRolesList}
               />
             )}
-            {alignment === "new" && <NewContact handleClose={handleClose} />}
+            {alignment === "new" && (
+              <NewContact
+                handleClose={handleClose}
+                userRolesList={userRolesList}
+              />
+            )}
           </Box>
         </Paper>
       </Modal>

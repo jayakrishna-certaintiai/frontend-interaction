@@ -107,19 +107,6 @@ const styles = {
   formStyle: { maxHeight: "73vh", overflowY: "auto" },
 };
 
-const titles = [
-  "CTO",
-  "President",
-  "VP",
-  "Director",
-  "Manager",
-  "Team Lead",
-  "Senior Engineer",
-  "Engineer",
-  "Consultant",
-  "Intern",
-];
-
 const countries = ["United States", "Canada"];
 
 const languages = ["English"];
@@ -138,7 +125,7 @@ const validationSchema = yup.object({
     .required("User Role is required"),
 });
 
-function NewContact({ handleClose }) {
+function NewContact({ handleClose, userRolesList }) {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [cities, setCities] = useState([]);
@@ -238,9 +225,9 @@ function NewContact({ handleClose }) {
               label="User Role"
               name="userRole"
               formik={addNewContactFormik}
-              selectOptions={titles?.map((item) => ({
-                id: item,
-                name: item,
+              selectOptions={userRolesList?.map((item) => ({
+                id: item?.roleId,
+                name: item?.role,
               }))}
               required={true}
             />
