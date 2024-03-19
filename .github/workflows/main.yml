@@ -1,5 +1,5 @@
 name: certainti-ai-frontend
-on: [push]
+on: create
 
 jobs:
   build-and-push:
