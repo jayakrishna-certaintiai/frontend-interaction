@@ -6,25 +6,31 @@ jobs:
     runs-on: self-hosted
     if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '-dev')
     steps:
-      - name: 'Checkout GitHub Action'
-        uses: actions/checkout@main
-      - name: 'Login via Azure CLI'
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-      - name: building and pushing container images into azure container registry
-        run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${GITHUB_REF#refs/release/*/} .
+      - name: Extract branch name
+        id: branch_name
+        run: echo "BRANCH_NAME=$(echo ${GITHUB_REF#refs/heads/} | sed 's/\//-/g')"
+      # - name: Log extracted branch name
+      #   run: echo "Branch Name is ${{ env.BRANCH_NAME }}"
+      
+  #     - name: 'Checkout GitHub Action'
+  #       uses: actions/checkout@main
+  #     - name: 'Login via Azure CLI'
+  #       uses: azure/login@v1
+  #       with:
+  #         creds: ${{ secrets.AZURE_CREDENTIALS }}
+  #     - name: building and pushing container images into azure container registry
+  #       run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${GITHUB_REF#refs/release/*/} .
 
-  deploy-on-server:
-    runs-on: self-hosted
-    needs: build-and-push
-    if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '-dev')
-    steps:
-      - name: install ssh keys
-        run: |
-          install -m 600 -D /dev/null ~/.ssh/id_rsa
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-          ssh-keyscan -H ${{ secrets.DEV_SERVER }} > ~/.ssh/known_hosts
-      - name: connect and pull
-        run: ssh ${{ secrets.SSH_USER }}@${{ secrets.DEV_SERVER }} "cd ~/pro-certainti/certainti.ai-product-fe && docker kill demo-fe-container && docker rm demo-fe-container && docker pull ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/release/*/} && docker run -p 80:80 --env-file=.env --name=demo-fe-container -d ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/release/*/} && docker system prune -f && exit"
-      # run: ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd ~/pro-certainti/certainti.ai-product-fe && docker kill demo-fe-container && docker rm demo-fe-container && docker pull ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/*/} && docker run -p 80:80 --env-file=.env --name=demo-fe-container -d ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/*/} && docker system prune -f"
+  # deploy-on-server:
+  #   runs-on: self-hosted
+  #   needs: build-and-push
+  #   if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '-dev')
+  #   steps:
+  #     - name: install ssh keys
+  #       run: |
+  #         install -m 600 -D /dev/null ~/.ssh/id_rsa
+  #         echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+  #         ssh-keyscan -H ${{ secrets.DEV_SERVER }} > ~/.ssh/known_hosts
+  #     - name: connect and pull
+  #       run: ssh ${{ secrets.SSH_USER }}@${{ secrets.DEV_SERVER }} "cd ~/pro-certainti/certainti.ai-product-fe && docker kill demo-fe-container && docker rm demo-fe-container && docker pull ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/release/*/} && docker run -p 80:80 --env-file=.env --name=demo-fe-container -d ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/release/*/} && docker system prune -f && exit"
+    
