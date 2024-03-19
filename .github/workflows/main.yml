@@ -1,28 +1,30 @@
 name: certainti-ai-frontend
 on: [push]
 
-jobs:
-  build-and-push:
-    runs-on: self-hosted
-    if: github.ref == 'refs/heads/develop'
-    steps:
-      - name: 'Checkout GitHub Action'
-        uses: actions/checkout@main
-      - name: 'Login via Azure CLI'
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-      - name: building and pushing container images into azure container registry
-        run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${GITHUB_REF#refs/*/} .
+# jobs:
+#   build-and-push:
+#     runs-on: self-hosted
+#     if: github.ref == 'refs/heads/develop'
+#     steps:
+#       - name: 'Checkout GitHub Action'
+#         uses: actions/checkout@main
+#       - name: 'Login via Azure CLI'
+#         uses: azure/login@v1
+#         with:
+#           creds: ${{ secrets.AZURE_CREDENTIALS }}
+#       - name: building and pushing container images into azure container registry
+#         run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${GITHUB_REF#refs/*/} .
 
   deploy-on-server:
     runs-on: self-hosted
-    needs: build-and-push
+    # needs: build-and-push
     if: github.ref == 'refs/heads/develop'
     steps:
-      - name: 'Login via Azure CLI'
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-      - name: deploying container images on dev server
-        run: az ssh vm --ip ${{ secrets.DEV_SERVER }} "cd ~/pro-certainti/certainti.ai-product-fe && docker kill demo-fe-container && docker rm demo-fe-container && docker pull ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/*/} && docker run -p 80:80 --env-file=.env --name=demo-fe-container -d ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/*/}"
+      - name: install ssh keys
+      run: |
+        install -m 600 -D /dev/null ~/.ssh/id_rsa
+        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        ssh-keyscan -H ${{ secrets.DEV_SERVER }} > ~/.ssh/known_hosts
+    - name: connect and pull
+      run: ssh ${{ secrets.SSH_USER }}@${{ secrets.DEV_SERVER }} "ls -la && echo ${USER}"
+      # run: ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd ~/pro-certainti/certainti.ai-product-fe && docker kill demo-fe-container && docker rm demo-fe-container && docker pull ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/*/} && docker run -p 80:80 --env-file=.env --name=demo-fe-container -d ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/*/}"
