@@ -1,7 +1,7 @@
 name: certainti-ai-frontend
 on: [push]
 
-# jobs:
+jobs:
 #   build-and-push:
 #     runs-on: self-hosted
 #     if: github.ref == 'refs/heads/develop'
