@@ -8,6 +8,9 @@ import { fetchCitiesForStateAndCountry } from "../../../utils/helper/FetchCities
 import { fetchStatesForCountry } from "../../../utils/helper/FetchStatesForCountry ";
 import InputBox from "../../Common/InputBox";
 import SelectBox from "../../Common/SelectBox";
+import toast, { Toaster } from "react-hot-toast";
+import { BaseURL } from "../../../constants/Baseurl";
+import axios from "axios";
 
 const styles = {
   paperStyle: {
@@ -15,7 +18,6 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: 2,
-    boxShadow: 3,
     borderRadius: "20px",
     margin: "auto",
     maxWidth: "90%",
@@ -84,26 +86,6 @@ const styles = {
     transition: "transform 0.3s ease",
   },
   sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer", mb: -1, pb: 1 },
-  buttonBox: {
-    mt: 1,
-    display: "flex",
-    justifyContent: "flex-end",
-    px: 2,
-    mb: 2,
-  },
-  buttonStyle: {
-    mr: 1,
-    borderRadius: "20px",
-    textTransform: "capitalize",
-    backgroundColor: "#9F9F9F",
-    "&:hover": { backgroundColor: "#9F9F9F" },
-  },
-  uploadButtonStyle: {
-    borderRadius: "20px",
-    textTransform: "capitalize",
-    backgroundColor: "#00A398",
-    "&:hover": { backgroundColor: "#00A398" },
-  },
   formStyle: { maxHeight: "73vh", overflowY: "auto" },
 };
 
@@ -120,12 +102,10 @@ const validationSchema = yup.object({
   lastName: yup
     .string("Enter your Last Name")
     .required("Last Name is required"),
-  userRole: yup
-    .string("Select Your User Role")
-    .required("User Role is required"),
+  roleId: yup.string("Select Your User Role").required("User Role is required"),
 });
 
-function NewContact({ handleClose, userRolesList }) {
+function NewContact({ handleClose, userRolesList, fetchUsersList }) {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [cities, setCities] = useState([]);
@@ -138,10 +118,10 @@ function NewContact({ handleClose, userRolesList }) {
       lastName: null,
       email: null,
       employeeTitle: null, //
-      userType: null,
-      userRole: null, //
+      UserType: null,
+      roleId: null, //
       userPreferedLanguage: null,
-      timezone: null,
+      userTimezone: null,
       country: null, //
       state: null, //
       city: null, //
@@ -149,11 +129,13 @@ function NewContact({ handleClose, userRolesList }) {
       Address: null, //
       zipcode: null, //
       description: null,
+      company: "['CM0001', 'CM0002', 'CM0003','CM0004']",
     },
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+      addNewContact(values);
+      console.log("Values:", values);
     },
   });
 
@@ -181,204 +163,247 @@ function NewContact({ handleClose, userRolesList }) {
     }
   }, [addNewContactFormik.values?.country, addNewContactFormik.values?.state]);
 
+  const addNewContact = async (values) => {
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(
+            `${BaseURL}/api/v1/users/${localStorage.getItem(
+              "userid"
+            )}/CM0001/create-user`,
+            values
+          );
+          if (response.data.success) {
+            handleClose();
+            fetchUsersList();
+          }
+          return response;
+        } catch (error) {
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
+        }
+      })(),
+      {
+        loading: "Adding New User...",
+        success: (response) =>
+          response.data.message || "User added successfully",
+        error: (response) =>
+          response.data.error.message || "Failed to adding new user.",
+      }
+    );
+  };
+
   return (
-    <form onSubmit={addNewContactFormik.handleSubmit} style={styles.formStyle}>
-      <Box
-        sx={{
-          display: "flex",
-          overflowY: "scroll",
-          flexDirection: "column",
-        }}
+    <>
+      <form
+        onSubmit={addNewContactFormik.handleSubmit}
+        style={styles.formStyle}
       >
-        <Box sx={styles.flexBox}>
-          <Typography sx={styles.sectionStyle}>General</Typography>
-          <Box sx={styles.flexBoxItem}>
-            <InputBox
-              label="First Name"
-              name="firstName"
-              formik={addNewContactFormik}
-              required={true}
-            />
-            <InputBox
-              label="Middle Name"
-              name="middleName"
-              formik={addNewContactFormik}
-            />
-            <InputBox
-              label="Last Name"
-              name="lastName"
-              formik={addNewContactFormik}
-              required={true}
-            />
-          </Box>
-          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-            <SelectBox
-              label="User Type"
-              name="userType"
-              formik={addNewContactFormik}
-              selectOptions={userTypes?.map((item) => ({
-                id: item,
-                name: item,
-              }))}
-            />
-            <SelectBox
-              label="User Role"
-              name="userRole"
-              formik={addNewContactFormik}
-              selectOptions={userRolesList?.map((item) => ({
-                id: item?.roleId,
-                name: item?.role,
-              }))}
-              required={true}
-            />
-            <InputBox
-              label="Title"
-              name="employeeTitle"
-              formik={addNewContactFormik}
-            />
-          </Box>
-          <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-            <InputBox
-              label="Email Address"
-              name="email"
-              formik={addNewContactFormik}
-              required={true}
-              type="email"
-            />
-            <SelectBox
-              label="Preferred Language"
-              name="userPreferedLanguage"
-              formik={addNewContactFormik}
-              selectOptions={languages?.map((item) => ({
-                id: item,
-                name: item,
-              }))}
-            />
-            <SelectBox
-              label="Time Zone"
-              name="timezone"
-              formik={addNewContactFormik}
-              selectOptions={timeZones?.map((item) => ({
-                id: item,
-                name: item,
-              }))}
-            />
-          </Box>
-        </Box>
-
-        <Box sx={styles.flexBox}>
-          <Typography
-            sx={styles.sectionStyle}
-            onClick={() => setDetailsVisible(!detailsVisible)}
-          >
-            <ExpandMoreIcon
-              sx={{
-                ...styles.expandMoreIcon,
-                transform: detailsVisible ? "rotate(180deg)" : "rotate(0deg)",
-              }}
-            />
-            Contact
-          </Typography>
-          {detailsVisible && (
-            <>
-              <Box sx={styles.flexBoxItem}>
-                <SelectBox
-                  label="Country"
-                  name="country"
-                  formik={addNewContactFormik}
-                  selectOptions={countries?.map((item) => ({
-                    id: item,
-                    name: item,
-                  }))}
-                />
-                <SelectBox
-                  label="State"
-                  name="state"
-                  formik={addNewContactFormik}
-                  selectOptions={countryStates?.map((item) => ({
-                    id: item?.name,
-                    name: item?.name,
-                  }))}
-                />
-                <SelectBox
-                  label="City"
-                  name="city"
-                  formik={addNewContactFormik}
-                  selectOptions={cities?.map((item) => ({
-                    id: item,
-                    name: item,
-                  }))}
-                />
-              </Box>
-              <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-                <InputBox
-                  label="Phone"
-                  name="phone"
-                  formik={addNewContactFormik}
-                  type="tel"
-                  inputProps={{ pattern: "[0-9]{10}" }}
-                />
-                <InputBox
-                  label="Address Line"
-                  name="Address"
-                  formik={addNewContactFormik}
-                />
-                <InputBox
-                  label="Zip Code"
-                  name="zipcode"
-                  formik={addNewContactFormik}
-                />
-              </Box>
-            </>
-          )}
-        </Box>
-
-        <Box sx={{ ...styles.flexBox, border: "none" }}>
-          <Typography
-            sx={styles.sectionStyle}
-            onClick={() => setDetailsVisible2(!detailsVisible2)}
-          >
-            <ExpandMoreIcon
-              sx={{
-                ...styles.expandMoreIcon,
-                transform: detailsVisible2 ? "rotate(180deg)" : "rotate(0deg)",
-              }}
-            />
-            Additional Details
-          </Typography>
-          {detailsVisible2 && (
-            <Box sx={{ px: 2, mt: 1 }}>
-              <InputLabel sx={styles.label}>Description</InputLabel>
-              <TextField
-                multiline
-                rows={1}
-                sx={{ width: "100%" }}
-                InputProps={{
-                  style: {
-                    borderRadius: "20px",
-                  },
-                }}
-                name="description"
-                value={addNewContactFormik.values?.description}
-                onChange={addNewContactFormik.handleChange}
+        <Box
+          sx={{
+            display: "flex",
+            overflowY: "scroll",
+            flexDirection: "column",
+          }}
+        >
+          <Box sx={styles.flexBox}>
+            <Typography sx={styles.sectionStyle}>General</Typography>
+            <Box sx={styles.flexBoxItem}>
+              <InputBox
+                label="First Name"
+                name="firstName"
+                formik={addNewContactFormik}
+                required={true}
+              />
+              <InputBox
+                label="Middle Name"
+                name="middleName"
+                formik={addNewContactFormik}
+              />
+              <InputBox
+                label="Last Name"
+                name="lastName"
+                formik={addNewContactFormik}
+                required={true}
               />
             </Box>
-          )}
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <SelectBox
+                label="User Type"
+                name="UserType"
+                formik={addNewContactFormik}
+                selectOptions={userTypes?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              />
+              <SelectBox
+                label="User Role"
+                name="roleId"
+                formik={addNewContactFormik}
+                selectOptions={userRolesList?.map((item) => ({
+                  id: item?.roleId,
+                  name: item?.role,
+                }))}
+                required={true}
+              />
+              <InputBox
+                label="Title"
+                name="employeeTitle"
+                formik={addNewContactFormik}
+              />
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <InputBox
+                label="Email Address"
+                name="email"
+                formik={addNewContactFormik}
+                required={true}
+                type="email"
+              />
+              <SelectBox
+                label="Preferred Language"
+                name="userPreferedLanguage"
+                formik={addNewContactFormik}
+                selectOptions={languages?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              />
+              <SelectBox
+                label="Time Zone"
+                name="userTimezone"
+                formik={addNewContactFormik}
+                selectOptions={timeZones?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              />
+            </Box>
+          </Box>
+
+          <Box sx={styles.flexBox}>
+            <Typography
+              sx={styles.sectionStyle}
+              onClick={() => setDetailsVisible(!detailsVisible)}
+            >
+              <ExpandMoreIcon
+                sx={{
+                  ...styles.expandMoreIcon,
+                  transform: detailsVisible ? "rotate(180deg)" : "rotate(0deg)",
+                }}
+              />
+              Contact
+            </Typography>
+            {detailsVisible && (
+              <>
+                <Box sx={styles.flexBoxItem}>
+                  <SelectBox
+                    label="Country"
+                    name="country"
+                    formik={addNewContactFormik}
+                    selectOptions={countries?.map((item) => ({
+                      id: item,
+                      name: item,
+                    }))}
+                  />
+                  <SelectBox
+                    label="State"
+                    name="state"
+                    formik={addNewContactFormik}
+                    selectOptions={countryStates?.map((item) => ({
+                      id: item?.name,
+                      name: item?.name,
+                    }))}
+                  />
+                  <SelectBox
+                    label="City"
+                    name="city"
+                    formik={addNewContactFormik}
+                    selectOptions={cities?.map((item) => ({
+                      id: item,
+                      name: item,
+                    }))}
+                  />
+                </Box>
+                <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+                  <InputBox
+                    label="Phone"
+                    name="phone"
+                    formik={addNewContactFormik}
+                    type="tel"
+                    inputProps={{ pattern: "[0-9]{10}" }}
+                  />
+                  <InputBox
+                    label="Address Line"
+                    name="Address"
+                    formik={addNewContactFormik}
+                  />
+                  <InputBox
+                    label="Zip Code"
+                    name="zipcode"
+                    formik={addNewContactFormik}
+                  />
+                </Box>
+              </>
+            )}
+          </Box>
+
+          <Box sx={{ ...styles.flexBox, border: "none" }}>
+            <Typography
+              sx={styles.sectionStyle}
+              onClick={() => setDetailsVisible2(!detailsVisible2)}
+            >
+              <ExpandMoreIcon
+                sx={{
+                  ...styles.expandMoreIcon,
+                  transform: detailsVisible2
+                    ? "rotate(180deg)"
+                    : "rotate(0deg)",
+                }}
+              />
+              Additional Details
+            </Typography>
+            {detailsVisible2 && (
+              <Box sx={{ px: 2, mt: 1 }}>
+                <InputLabel sx={styles.label}>Description</InputLabel>
+                <TextField
+                  multiline
+                  rows={1}
+                  sx={{ width: "100%" }}
+                  InputProps={{
+                    style: {
+                      borderRadius: "20px",
+                    },
+                  }}
+                  name="description"
+                  value={addNewContactFormik.values?.description}
+                  onChange={addNewContactFormik.handleChange}
+                />
+              </Box>
+            )}
+          </Box>
         </Box>
-      </Box>
-      <Box sx={styles.buttonBox}>
-        <Button
-          variant="contained"
-          sx={styles.buttonStyle}
-          onClick={handleClose}
-        >
-          Cancel
-        </Button>
-        <Button variant="contained" sx={styles.uploadButtonStyle} type="submit">
-          Add User
-        </Button>
-      </Box>
-    </form>
+        <Box sx={styles.buttonBox}>
+          <Button
+            variant="contained"
+            sx={styles.buttonStyle}
+            onClick={handleClose}
+          >
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            sx={styles.uploadButtonStyle}
+            type="submit"
+          >
+            Add User
+          </Button>
+        </Box>
+      </form>
+      <Toaster />
+    </>
   );
 }
 

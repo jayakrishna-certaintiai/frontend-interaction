@@ -43,7 +43,7 @@ const theme = createTheme({
   },
 });
 
-const UserManagementModal = ({ open, handleClose }) => {
+const UserManagementModal = ({ open, handleClose, fetchUsersList }) => {
   const { contactList, userRolesList } = useContext(FilterListContext);
   const [alignment, setAlignment] = useState("existing");
   const [opacity, setOpacity] = useState(1);
@@ -208,12 +208,14 @@ const UserManagementModal = ({ open, handleClose }) => {
                 contactList={contactList}
                 handleClose={handleClose}
                 userRolesList={userRolesList}
+                fetchUsersList={fetchUsersList}
               />
             )}
             {alignment === "new" && (
               <NewContact
                 handleClose={handleClose}
                 userRolesList={userRolesList}
+                fetchUsersList={fetchUsersList}
               />
             )}
           </Box>

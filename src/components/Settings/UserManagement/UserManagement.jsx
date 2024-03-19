@@ -196,7 +196,7 @@ function UserManagement() {
             </>
           )}
         </Box>
-        <UserManagementModal open={modalOpen} handleClose={handleModalClose} />
+        <UserManagementModal open={modalOpen} handleClose={handleModalClose} fetchUsersList={fetchUsersList}/>
       </Box>
       {useHasAccessToFeature("F001", "P000000008") && (
         <Box>
