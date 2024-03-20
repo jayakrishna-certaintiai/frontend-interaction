@@ -130,6 +130,7 @@ function ExistingContact({
             name: item?.companyName,
           }))}
           required={true}
+          width="465px"
         />
       </Box>
       <Box sx={styles.box1Style}>

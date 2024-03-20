@@ -7,16 +7,15 @@ import {
   TableContainer,
   Typography,
 } from "@mui/material";
-import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { HiFilter } from "react-icons/hi";
-import { BaseURL } from "../../../constants/Baseurl";
+import { UserManagementContext } from "../../../context/UserManagementContext";
+import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 import CustomPagination from "../../Common/CustomPagination";
 import TableHeader2 from "../../Common/TableHeader2";
 import FilledButton from "../../button/FilledButton";
 import UserManagementModal from "./UserManagementModal";
 import UserManagementTableBody from "./UserManagementTableBody";
-import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 
 const styles = {
   box1Style: {
@@ -89,10 +88,9 @@ function UserManagement() {
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
-  const [userList, setUserList] = useState([]);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-
+  const { userList, fetchUsers } = useContext(UserManagementContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -114,23 +112,6 @@ function UserManagement() {
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow);
   }
-
-  const fetchUsersList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/users/${localStorage.getItem(
-          "userid"
-        )}/1/get-user-list`
-      );
-      setUserList(response.data.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    fetchUsersList();
-  }, []);
 
   const handleUploadClick = () => {
     setModalOpen(true);
@@ -196,7 +177,11 @@ function UserManagement() {
             </>
           )}
         </Box>
-        <UserManagementModal open={modalOpen} handleClose={handleModalClose} fetchUsersList={fetchUsersList}/>
+        <UserManagementModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+          fetchUsersList={fetchUsers}
+        />
       </Box>
       {useHasAccessToFeature("F001", "P000000008") && (
         <Box>
