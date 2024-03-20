@@ -17,6 +17,8 @@ import CountrySelect from "./ContactModalDropdowns/CountrySelect";
 import LanguageSelect from "./ContactModalDropdowns/LanguageSelect";
 import StateSelect from "./ContactModalDropdowns/StateSelect";
 import CitySelect from "./ContactModalDropdowns/CitySelect";
+import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
+import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
 
 const styles = {
   paperStyle: {
@@ -183,64 +185,17 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
 
   useEffect(() => {
     if (country) {
-      const fetchStates = async () => {
-        const data = JSON.stringify({ country: country });
-        const config = {
-          method: "post",
-          url: "https://countriesnow.space/api/v0.1/countries/states",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          data: data,
-        };
-
-        try {
-          const response = await axios.request(config);
-          setCountryStates(response.data.data.states);
-        } catch (error) {
-          console.error("Failed to fetch states:", error);
-          setCountryStates([]);
-        }
-      };
-
-      fetchStates();
+      fetchStatesForCountry(country).then((statesArray) => {
+        setCountryStates(statesArray);
+      });
     }
   }, [country]);
 
   useEffect(() => {
     if (country && state) {
-      const fetchCities = async () => {
-        const data = JSON.stringify({ country: country, state: state });
-        const config = {
-          method: "post",
-          url: "https://countriesnow.space/api/v0.1/countries/state/cities",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          data: data,
-        };
-
-        try {
-          const response = await axios.request(config);
-          if (
-            response.data &&
-            response.data.data &&
-            Array.isArray(response.data.data)
-          ) {
-            setCities(response.data.data);
-          } else {
-            console.log("Unexpected response structure:", response);
-            setCities([]);
-          }
-        } catch (error) {
-          console.error("Failed to fetch cities:", error);
-          setCities([]);
-        }
-      };
-
-      fetchCities();
-    } else {
-      setCities([]);
+      fetchCitiesForStateAndCountry(country, state).then((citiesArray) => {
+        setCities(citiesArray);
+      });
     }
   }, [country, state]);
 

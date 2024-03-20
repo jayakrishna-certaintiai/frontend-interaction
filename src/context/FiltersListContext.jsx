@@ -9,6 +9,7 @@ export const FilterListProvider = ({ children }) => {
   const [clientList, setClientList] = useState([]);
   const [contactList, setContactList] = useState([]);
   const [userDetails, setUserDetails] = useState([]);
+  const [userRolesList, setUserRolesList] = useState([]);
 
   const fetchTimesheetList = async () => {
     if (localStorage.getItem("userid")) {
@@ -70,11 +71,23 @@ export const FilterListProvider = ({ children }) => {
     }
   };
 
+  const fetchUserRolesList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/users/settings/get-roles-list`
+      );
+      setUserRolesList(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   const parentFunction = () => {
     fetchTimesheetList();
     fetchClientList();
     fetchContactList();
     fetchUserDetails();
+    fetchUserRolesList();
   };
 
   return (
@@ -88,6 +101,8 @@ export const FilterListProvider = ({ children }) => {
         contactList,
         fetchUserDetails,
         userDetails,
+        userRolesList,
+        fetchUserRolesList,
         parentFunction,
       }}
     >
