@@ -243,7 +243,7 @@ function NewContact({
                 name: item?.companyName,
               }))}
               required={true}
-              width="660px"
+              width="650px"
             />
           </Box>
           <Box sx={styles.flexBox}>
