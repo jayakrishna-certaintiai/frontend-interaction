@@ -4,14 +4,21 @@ import { useFormik } from "formik";
 import React from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
+import { mixed } from "yup";
 import { BaseURL } from "../../../constants/Baseurl";
 import { timeZones } from "../../../constants/Timezones";
 import SelectBox from "../../Common/SelectBox";
+import MultiSelectBox from "../../Common/MultiSelectBox";
 
 const validationSchema = yup.object({
-  userRole: yup
-    .string("Select Your User Role")
-    .required("User Role is required"),
+  roleId: yup.string("Select Your User Role").required("User Role is required"),
+  company: mixed()
+    .test(
+      "is-non-empty-array",
+      "Client(s) is/are required",
+      (value) => Array.isArray(value) && value.length > 0
+    )
+    .required("Client(s) is/are required"),
 });
 
 const styles = {
@@ -45,18 +52,30 @@ const styles = {
 
 const userTypes = ["Consultant", "Client"];
 
-function ExistingContact({ contactList, handleClose, userRolesList }) {
+function ExistingContact({
+  contactList,
+  handleClose,
+  userRolesList,
+  clientList,
+  fetchUsersList,
+}) {
   const addExistingContactFormik = useFormik({
     initialValues: {
-      userRole: null,
+      roleId: null,
       contact: null,
-      userType: null,
-      timezone: null,
+      UserType: null,
+      userTimezone: null,
+      company: null,
     },
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      addExistingContact(values)
+      const submitValues = {
+        ...values,
+        company: JSON.stringify(values.company),
+      };
+      console.log("values:", submitValues);
+      addExistingContact(submitValues)
         .then(() => {
           addExistingContactFormik.resetForm();
         })
@@ -73,12 +92,14 @@ function ExistingContact({ contactList, handleClose, userRolesList }) {
           const response = await axios.post(
             `${BaseURL}/api/v1/users/${localStorage.getItem(
               "userid"
-            )}/CM0001/create-user`,
+            )}/0/create-user-with-contactId/${
+              addExistingContactFormik.values?.contact
+            }`,
             values
           );
           if (response.data.success) {
             handleClose();
-            // fetchProjectData();
+            fetchUsersList();
           }
           return response;
         } catch (error) {
@@ -88,17 +109,29 @@ function ExistingContact({ contactList, handleClose, userRolesList }) {
         }
       })(),
       {
-        loading: "Adding New User...",
+        loading: "Adding Existing User...",
         success: (response) =>
           response.data.message || "User added successfully",
         error: (response) =>
-          response.data.error.message || "Failed to adding new user.",
+          response.data.error.message || "Failed to add existing user.",
       }
     );
   };
 
   return (
     <form onSubmit={addExistingContactFormik.handleSubmit}>
+      <Box sx={{ mx: "auto", mb: 1, px: 2 }}>
+        <MultiSelectBox
+          label="Client(s)"
+          name="company"
+          formik={addExistingContactFormik}
+          selectOptions={clientList?.map((item) => ({
+            id: item?.companyId,
+            name: item?.companyName,
+          }))}
+          required={true}
+        />
+      </Box>
       <Box sx={styles.box1Style}>
         <SelectBox
           label="Pick a Contact"
@@ -111,7 +144,7 @@ function ExistingContact({ contactList, handleClose, userRolesList }) {
         />
         <SelectBox
           label="User Role"
-          name="userRole"
+          name="roleId"
           formik={addExistingContactFormik}
           selectOptions={userRolesList?.map((item) => ({
             id: item?.roleId,
@@ -123,7 +156,7 @@ function ExistingContact({ contactList, handleClose, userRolesList }) {
       <Box sx={styles.box1Style}>
         <SelectBox
           label="User Type"
-          name="userType"
+          name="UserType"
           formik={addExistingContactFormik}
           selectOptions={userTypes?.map((item) => ({
             id: item,
@@ -132,7 +165,7 @@ function ExistingContact({ contactList, handleClose, userRolesList }) {
         />
         <SelectBox
           label="Time Zone"
-          name="timezone"
+          name="userTimezone"
           formik={addExistingContactFormik}
           selectOptions={timeZones?.map((item) => ({
             id: item,

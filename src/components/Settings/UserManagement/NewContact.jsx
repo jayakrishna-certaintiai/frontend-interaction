@@ -1,18 +1,18 @@
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Box, Button, InputLabel, TextField, Typography } from "@mui/material";
+import axios from "axios";
 import { useFormik } from "formik";
 import React, { useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { mixed } from "yup";
+import { BaseURL } from "../../../constants/Baseurl";
 import { timeZones } from "../../../constants/Timezones";
 import { fetchCitiesForStateAndCountry } from "../../../utils/helper/FetchCitiesForStateAndCountry ";
 import { fetchStatesForCountry } from "../../../utils/helper/FetchStatesForCountry ";
 import InputBox from "../../Common/InputBox";
-import SelectBox from "../../Common/SelectBox";
-import toast, { Toaster } from "react-hot-toast";
-import { BaseURL } from "../../../constants/Baseurl";
-import axios from "axios";
 import MultiSelectBox from "../../Common/MultiSelectBox";
+import SelectBox from "../../Common/SelectBox";
 
 const styles = {
   paperStyle: {
@@ -152,8 +152,13 @@ function NewContact({
         ...values,
         company: JSON.stringify(values.company),
       };
-      console.log("Values:", submitValues);
-      addNewContact(submitValues);
+      addNewContact(submitValues)
+        .then(() => {
+          addNewContactFormik.resetForm();
+        })
+        .catch((error) => {
+          console.error("Error adding user:", error);
+        });
     },
   });
 
@@ -187,7 +192,7 @@ function NewContact({
         .post(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/CM0001/create-user`,
+          )}/0/create-user`,
           values
         )
         .then((response) => {
@@ -228,6 +233,19 @@ function NewContact({
             flexDirection: "column",
           }}
         >
+          <Box sx={{ mx: "auto", mb: 1, px: 2 }}>
+            <MultiSelectBox
+              label="Client(s)"
+              name="company"
+              formik={addNewContactFormik}
+              selectOptions={clientList?.map((item) => ({
+                id: item?.companyId,
+                name: item?.companyName,
+              }))}
+              required={true}
+              width="660px"
+            />
+          </Box>
           <Box sx={styles.flexBox}>
             <Typography sx={styles.sectionStyle}>General</Typography>
             <Box sx={styles.flexBoxItem}>
@@ -300,18 +318,6 @@ function NewContact({
                   id: item,
                   name: item,
                 }))}
-              />
-            </Box>
-            <Box sx={{ mx: "auto", mb: 1, px: 2 }}>
-              <MultiSelectBox
-                label="Clients"
-                name="company"
-                formik={addNewContactFormik}
-                selectOptions={clientList?.map((item) => ({
-                  id: item?.companyId,
-                  name: item?.companyName,
-                }))}
-                required={true}
               />
             </Box>
           </Box>

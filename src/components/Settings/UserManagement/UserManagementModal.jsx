@@ -180,10 +180,10 @@ const UserManagementModal = ({ open, handleClose, fetchUsersList }) => {
               onChange={handleChange}
             >
               <ToggleButton value="existing" sx={styles.toggleButton}>
-                Existing Contact
+                Existing User
               </ToggleButton>
               <ToggleButton value="new" sx={styles.toggleButton}>
-                New Contact
+                New User
               </ToggleButton>
             </ToggleButtonGroup>
           </Box>
@@ -194,6 +194,7 @@ const UserManagementModal = ({ open, handleClose, fetchUsersList }) => {
                 handleClose={handleClose}
                 userRolesList={userRolesList}
                 fetchUsersList={fetchUsersList}
+                clientList={clientList}
               />
             )}
             {alignment === "new" && (
