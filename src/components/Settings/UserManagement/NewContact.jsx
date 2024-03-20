@@ -3,6 +3,7 @@ import { Box, Button, InputLabel, TextField, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import React, { useEffect, useState } from "react";
 import * as yup from "yup";
+import { mixed } from "yup";
 import { timeZones } from "../../../constants/Timezones";
 import { fetchCitiesForStateAndCountry } from "../../../utils/helper/FetchCitiesForStateAndCountry ";
 import { fetchStatesForCountry } from "../../../utils/helper/FetchStatesForCountry ";
@@ -11,6 +12,7 @@ import SelectBox from "../../Common/SelectBox";
 import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import axios from "axios";
+import MultiSelectBox from "../../Common/MultiSelectBox";
 
 const styles = {
   paperStyle: {
@@ -103,9 +105,21 @@ const validationSchema = yup.object({
     .string("Enter your Last Name")
     .required("Last Name is required"),
   roleId: yup.string("Select Your User Role").required("User Role is required"),
+  company: mixed()
+    .test(
+      "is-non-empty-array",
+      "Client(s) is/are required",
+      (value) => Array.isArray(value) && value.length > 0
+    )
+    .required("Client(s) is/are required"),
 });
 
-function NewContact({ handleClose, userRolesList, fetchUsersList }) {
+function NewContact({
+  handleClose,
+  userRolesList,
+  fetchUsersList,
+  clientList,
+}) {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [cities, setCities] = useState([]);
@@ -129,13 +143,17 @@ function NewContact({ handleClose, userRolesList, fetchUsersList }) {
       Address: null, //
       zipcode: null, //
       description: null,
-      company: "['CM0001', 'CM0002', 'CM0003','CM0004']",
+      company: null,
     },
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      addNewContact(values);
-      console.log("Values:", values);
+      const submitValues = {
+        ...values,
+        company: JSON.stringify(values.company),
+      };
+      console.log("Values:", submitValues);
+      addNewContact(submitValues);
     },
   });
 
@@ -165,31 +183,34 @@ function NewContact({ handleClose, userRolesList, fetchUsersList }) {
 
   const addNewContact = async (values) => {
     toast.promise(
-      (async () => {
-        try {
-          const response = await axios.post(
-            `${BaseURL}/api/v1/users/${localStorage.getItem(
-              "userid"
-            )}/CM0001/create-user`,
-            values
-          );
+      axios
+        .post(
+          `${BaseURL}/api/v1/users/${localStorage.getItem(
+            "userid"
+          )}/CM0001/create-user`,
+          values
+        )
+        .then((response) => {
           if (response.data.success) {
             handleClose();
             fetchUsersList();
+            return response.data;
+          } else {
+            throw new Error(response.data.message || "Unknown error occurred");
           }
-          return response;
-        } catch (error) {
+        })
+        .catch((error) => {
           throw error.response
-            ? error.response
+            ? error.response.data
             : new Error("Network or server error");
-        }
-      })(),
+        }),
       {
         loading: "Adding New User...",
-        success: (response) =>
-          response.data.message || "User added successfully",
-        error: (response) =>
-          response.data.error.message || "Failed to adding new user.",
+        success: "User added successfully",
+        error: (err) => {
+          console.error("Error adding new user:", err);
+          return err.message || "Failed to add new user.";
+        },
       }
     );
   };
@@ -279,6 +300,18 @@ function NewContact({ handleClose, userRolesList, fetchUsersList }) {
                   id: item,
                   name: item,
                 }))}
+              />
+            </Box>
+            <Box sx={{ mx: "auto", mb: 1, px: 2 }}>
+              <MultiSelectBox
+                label="Clients"
+                name="company"
+                formik={addNewContactFormik}
+                selectOptions={clientList?.map((item) => ({
+                  id: item?.companyId,
+                  name: item?.companyName,
+                }))}
+                required={true}
               />
             </Box>
           </Box>
