@@ -21,6 +21,7 @@ import ContactFilters from "../Contacts/ContactFilters";
 import ActivityFilter from "../Activity/ActivityFilter";
 import { ContactContext } from "../../context/ContactContext";
 import { ActivityContext } from "../../context/ActivityContext";
+import UserManagementFilters from "../Settings/UserManagement/UserManagementFilters";
 
 const styles = {
   drawerPaper: {
@@ -557,6 +558,7 @@ function FilterPanel({
           {page === "timesheet" && <TimesheetFilters clientData={clientList} />}
           {page === "contact" && <ContactFilters />}
           {page === "activity" && <ActivityFilter />}
+          {page === "user management" && <UserManagementFilters />}
         </Box>
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
