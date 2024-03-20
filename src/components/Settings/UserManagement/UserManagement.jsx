@@ -16,6 +16,7 @@ import TableHeader2 from "../../Common/TableHeader2";
 import FilledButton from "../../button/FilledButton";
 import UserManagementModal from "./UserManagementModal";
 import UserManagementTableBody from "./UserManagementTableBody";
+import FilterPanel from "../../Common/FilterPanel";
 
 const styles = {
   box1Style: {
@@ -90,6 +91,7 @@ function UserManagement() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const { userList, fetchUsers } = useContext(UserManagementContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -143,6 +145,14 @@ function UserManagement() {
   const isCreate = useHasAccessToFeature("F001", "P000000007");
   const isSearch = useHasAccessToFeature("F001", "P000000009");
 
+  const handleFilterClick = () => {
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
+
   return (
     <>
       <Box sx={styles.box1Style}>
@@ -173,7 +183,18 @@ function UserManagement() {
                 }
                 sx={styles.inputStyle}
               />
-              <HiFilter style={styles.filterDownloadStyle} />
+              <HiFilter
+                style={styles.filterDownloadStyle}
+                onClick={handleFilterClick}
+              />
+              {filterPanelOpen && (
+                <FilterPanel
+                  handleClose={handleFilterClose}
+                  open={filterPanelOpen}
+                  page={"user management"}
+                  // onApplyFilters={onApplyFilters}
+                />
+              )}
             </>
           )}
         </Box>
