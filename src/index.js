@@ -1,19 +1,20 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "./index.css";
-import App from "./App";
 import { BrowserRouter } from "react-router-dom";
-import { NotificationProvider } from "./context/NotificationContext";
-import { ClientProvider } from "./context/ClientContext";
-import { ProjectProvider } from "./context/ProjectContext";
-import { DocumentProvider } from "./context/DocumentContext";
-import { PortfolioProvider } from "./context/PortfolioContext";
-import { WorkbenchProvider } from "./context/WorkbenchContext";
-import { FilterListProvider } from "./context/FiltersListContext";
-import { TimesheetProvider } from "./context/TimesheetContext";
-import { AuthProvider } from "./context/AuthProvider";
-import { ContactProvider } from "./context/ContactContext";
+import App from "./App";
 import { ActivityProvider } from "./context/ActivityContext";
+import { AuthProvider } from "./context/AuthProvider";
+import { ClientProvider } from "./context/ClientContext";
+import { ContactProvider } from "./context/ContactContext";
+import { DocumentProvider } from "./context/DocumentContext";
+import { FilterListProvider } from "./context/FiltersListContext";
+import { NotificationProvider } from "./context/NotificationContext";
+import { PortfolioProvider } from "./context/PortfolioContext";
+import { ProjectProvider } from "./context/ProjectContext";
+import { TimesheetProvider } from "./context/TimesheetContext";
+import { UserManagementProvider } from "./context/UserManagementContext";
+import { WorkbenchProvider } from "./context/WorkbenchContext";
+import "./index.css";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -22,21 +23,23 @@ root.render(
       <FilterListProvider>
         <ClientProvider>
           <ContactProvider>
-            <TimesheetProvider>
-              <PortfolioProvider>
-                <ProjectProvider>
-                  <WorkbenchProvider>
-                    <ActivityProvider>
-                      <DocumentProvider>
-                        <NotificationProvider>
-                          <App />
-                        </NotificationProvider>
-                      </DocumentProvider>
-                    </ActivityProvider>
-                  </WorkbenchProvider>
-                </ProjectProvider>
-              </PortfolioProvider>
-            </TimesheetProvider>
+            <UserManagementProvider>
+              <TimesheetProvider>
+                <PortfolioProvider>
+                  <ProjectProvider>
+                    <WorkbenchProvider>
+                      <ActivityProvider>
+                        <DocumentProvider>
+                          <NotificationProvider>
+                            <App />
+                          </NotificationProvider>
+                        </DocumentProvider>
+                      </ActivityProvider>
+                    </WorkbenchProvider>
+                  </ProjectProvider>
+                </PortfolioProvider>
+              </TimesheetProvider>
+            </UserManagementProvider>
           </ContactProvider>
         </ClientProvider>
       </FilterListProvider>
