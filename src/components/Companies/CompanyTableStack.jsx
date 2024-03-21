@@ -1,13 +1,16 @@
-import React, { useState, useEffect, useContext } from "react";
 import { Table, TableContainer } from "@mui/material";
-import TableIntro from "../Common/TableIntro";
-import TableHeader from "../Common/TableHeader";
-import CompanyTableBody from "./CompanyTableBody";
-import CustomPagination from "../Common/CustomPagination";
-import CompanyModal from "./CompanyModal";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
-import { pinnedObject } from "../../constants/PinnedString";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import CustomPagination from "../Common/CustomPagination";
+import TableHeader from "../Common/TableHeader";
+import TableIntro from "../Common/TableIntro";
+import usePinnedData from "../CustomHooks/usePinnedData";
+import CompanyModal from "./CompanyModal";
+import CompanyTableBody from "./CompanyTableBody";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const tableData = {
   columns: [
@@ -60,7 +63,13 @@ function CompanyTableStack({
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const { setCurrentState } = useContext(ClientContext);
+  const { currentState, setCurrentState } = useContext(ClientContext);
+  const { pinnedObject } = usePinnedData();
+  const [pinStates, setPinStates] = useState({
+    "All Clients": false,
+    "Recently Viewed": false,
+  });
+  const { fetchUserDetails } = useContext(FilterListContext);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -119,6 +128,81 @@ function CompanyTableStack({
     setCurrentState(item);
   };
 
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Clients": pinnedObject.CLNT === "ALL",
+      "Recently Viewed": pinnedObject.CLNT === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.CLNT]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse = !newState["All Clients"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Clients"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      CLNT: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Clients" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       <TableIntro
@@ -139,6 +223,8 @@ function CompanyTableStack({
         createPermission={useHasAccessToFeature("F005", "P000000007")}
         searchPermission={useHasAccessToFeature("F005", "P000000009")}
         onSelectedItem={handleSelectedHeaderItem}
+        isPinnedState={pinStates[currentState]}
+        onPinClicked={() => togglePinState(currentState)}
       />
       <CompanyModal
         open={modalOpen}

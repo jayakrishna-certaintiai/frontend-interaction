@@ -7,12 +7,16 @@ import {
   TableContainer,
   Typography,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { HiFilter } from "react-icons/hi";
+import { UserManagementContext } from "../../../context/UserManagementContext";
+import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
+import CustomPagination from "../../Common/CustomPagination";
 import TableHeader2 from "../../Common/TableHeader2";
 import FilledButton from "../../button/FilledButton";
 import UserManagementModal from "./UserManagementModal";
 import UserManagementTableBody from "./UserManagementTableBody";
+import FilterPanel from "../../Common/FilterPanel";
 
 const styles = {
   box1Style: {
@@ -64,7 +68,6 @@ const tableData = {
     "Status",
     "Email Address",
     "Last Signin Activity",
-    "Session",
     "",
   ],
   rows: [
@@ -84,6 +87,33 @@ const tableData = {
 
 function UserManagement() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const { userList, fetchUsers } = useContext(UserManagementContext);
+  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
+
+  const handleChangePage = (newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (items) => {
+    setItemsPerPage(items);
+    setCurrentPage(1);
+  };
+
+  let currentData = filteredRows?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // Ensuring currentData always has 20 items
+  const placeholderRow = {};
+  while (currentData?.length < itemsPerPage) {
+    currentData.push(placeholderRow);
+  }
 
   const handleUploadClick = () => {
     setModalOpen(true);
@@ -91,6 +121,36 @@ function UserManagement() {
 
   const handleModalClose = () => {
     setModalOpen(false);
+  };
+
+  const handleSearch = (e) => {
+    setSearch(e.target.value);
+  };
+
+  useEffect(() => {
+    if (userList) {
+      const filteredData = userList?.filter(
+        (task) =>
+          task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.status?.toLowerCase()?.includes(search?.toLowerCase())
+      );
+      setFilteredRows(filteredData);
+      setCurrentPage(1);
+    }
+  }, [userList, search]);
+
+  const isCreate = useHasAccessToFeature("F001", "P000000007");
+  const isSearch = useHasAccessToFeature("F001", "P000000009");
+
+  const handleFilterClick = () => {
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
   };
 
   return (
@@ -107,35 +167,70 @@ function UserManagement() {
             justifyContent: "space-between",
           }}
         >
-          <FilledButton btnname={"New User"} onClick={handleUploadClick} />
-          <InputBase
-            type="text"
-            placeholder="Search..."
-            startAdornment={
-              <InputAdornment position="start">
-                <SearchIcon sx={styles.searchIconStyle} />
-              </InputAdornment>
-            }
-            sx={styles.inputStyle}
-          />
-          <HiFilter style={styles.filterDownloadStyle} />
+          {isCreate && (
+            <FilledButton btnname={"New User"} onClick={handleUploadClick} />
+          )}
+          {isSearch && (
+            <>
+              <InputBase
+                type="text"
+                placeholder="Search..."
+                onChange={handleSearch}
+                startAdornment={
+                  <InputAdornment position="start">
+                    <SearchIcon sx={styles.searchIconStyle} />
+                  </InputAdornment>
+                }
+                sx={styles.inputStyle}
+              />
+              <HiFilter
+                style={styles.filterDownloadStyle}
+                onClick={handleFilterClick}
+              />
+              {filterPanelOpen && (
+                <FilterPanel
+                  handleClose={handleFilterClose}
+                  open={filterPanelOpen}
+                  page={"user management"}
+                  // onApplyFilters={onApplyFilters}
+                />
+              )}
+            </>
+          )}
         </Box>
-        <UserManagementModal open={modalOpen} handleClose={handleModalClose} />
+        <UserManagementModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+          fetchUsersList={fetchUsers}
+        />
       </Box>
-      <Box>
-        <TableContainer
-          sx={{
-            width: "100%",
-            maxHeight: "89.5vh",
-            overflowX: "auto",
-          }}
-        >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table" stickyHeader>
-            <TableHeader2 tableData={tableData} />
-            <UserManagementTableBody filledRows={tableData.rows} />
-          </Table>
-        </TableContainer>
-      </Box>
+      {useHasAccessToFeature("F001", "P000000008") && (
+        <Box>
+          <TableContainer
+            sx={{
+              width: "100%",
+              maxHeight: "89.5vh",
+              overflowX: "auto",
+            }}
+          >
+            <Table
+              sx={{ minWidth: 650 }}
+              aria-label="simple table"
+              stickyHeader
+            >
+              <TableHeader2 tableData={tableData} />
+              <UserManagementTableBody filledRows={currentData} />
+            </Table>
+          </TableContainer>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            changePage={handleChangePage}
+            changeItemsPerPage={handleChangeItemsPerPage}
+            minRows={20}
+          />
+        </Box>
+      )}
     </>
   );
 }

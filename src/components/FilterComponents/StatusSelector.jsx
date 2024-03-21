@@ -1,11 +1,17 @@
 import React from "react";
 import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-const StatusSelector = ({ statuses, status, setStatus }) => (
+const StatusSelector = ({
+  statuses,
+  status,
+  setStatus,
+  placeholder = "Select Activity Status",
+  heading = "Activity Status",
+}) => (
   <>
     <FilterCustomAutocomplete
       label=""
-      placeholder="Select Activity Status"
+      placeholder={placeholder}
       options={statuses?.map((status) => status) ?? []}
       value={status}
       onChange={(event, newValue) => {
@@ -15,7 +21,7 @@ const StatusSelector = ({ statuses, status, setStatus }) => (
       onInputChange={(event, newInputValue) => {
         setStatus(newInputValue ?? "");
       }}
-      heading={"Activity Status"}
+      heading={heading}
     />
   </>
 );

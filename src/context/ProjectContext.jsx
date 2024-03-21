@@ -1,11 +1,12 @@
-import React, { createContext, useState, useEffect } from "react";
 import axios from "axios";
+import React, { createContext, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
-import { pinnedObject } from "../constants/PinnedString";
+import usePinnedData from "../components/CustomHooks/usePinnedData";
 
 export const ProjectContext = createContext();
 
 export const ProjectProvider = ({ children }) => {
+  const { pinnedObject } = usePinnedData();
   const [projects, setProjects] = useState([]);
   const [projectFilterState, setProjectFilterState] = useState({
     companyId: [],

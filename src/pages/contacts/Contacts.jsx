@@ -7,8 +7,8 @@ import TableHeader from "../../components/Common/TableHeader";
 import TableIntro from "../../components/Common/TableIntro";
 import ContactModal from "../../components/Contacts/ContactModal";
 import ContactsTableBody from "../../components/Contacts/ContactsTableBody";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../../constants/Baseurl";
-import { pinnedObject } from "../../constants/PinnedString";
 import { ContactContext } from "../../context/ContactContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -33,7 +33,8 @@ const tableData = {
 };
 
 function Contacts() {
-  const { clientList } = useContext(FilterListContext);
+  const { pinnedObject } = usePinnedData();
+  const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
@@ -49,6 +50,10 @@ function Contacts() {
     setCurrentState,
     currentState,
   } = useContext(ContactContext);
+  const [pinStates, setPinStates] = useState({
+    "All Contacts": false,
+    "Recently Viewed": false,
+  });
 
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
 
@@ -62,6 +67,14 @@ function Contacts() {
       pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
     );
   }, []);
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Contacts": pinnedObject.CONT === "ALL",
+      "Recently Viewed": pinnedObject.CONT === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.CONT]);
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =
@@ -179,6 +192,74 @@ function Contacts() {
     setCurrentState(item);
   };
 
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Contacts"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Contacts"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      CONT: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Contacts" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       {useHasAccessToFeature("F033", "P000000008") && (
@@ -213,6 +294,8 @@ function Contacts() {
             createPermission={isCreate}
             searchPermission={isSearch}
             onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <ContactModal
             open={modalOpen}

@@ -1,5 +1,7 @@
 import { Box, Paper } from "@mui/material";
+import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
@@ -10,20 +12,20 @@ import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
 import CompanyDetails from "../../components/CompanyDetails/CompanyDetails";
 import CompanyProjects from "../../components/CompanyDetails/CompanyProjects";
 import Highlights from "../../components/CompanyDetails/Highlights";
-import axios from "axios";
-import ComingSoonTab from "../../components/Common/ComingSoonTab";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
+import Documents from "../../components/Projects/Documents";
 import { BaseURL } from "../../constants/Baseurl";
+import { ClientContext } from "../../context/ClientContext";
+import { DocumentContext } from "../../context/DocumentContext";
+import { NotificationContext } from "../../context/NotificationContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import {
   getTimeDifference,
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import { NotificationContext } from "../../context/NotificationContext";
-import Documents from "../../components/Projects/Documents";
-import { DocumentContext } from "../../context/DocumentContext";
-import { ClientContext } from "../../context/ClientContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -44,7 +46,7 @@ function CompanyInfo() {
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
-
+  const { pinnedObject } = usePinnedData();
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -71,7 +73,14 @@ function CompanyInfo() {
     setIsClientFilterApplied,
     fetchClientData,
     clientData,
+    setCurrentState,
+    currentState,
   } = useContext(ClientContext);
+  const [pinStates, setPinStates] = useState({
+    "All Clients": false,
+    "Recently Viewed": false,
+  });
+  const { fetchUserDetails } = useContext(FilterListContext);
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -104,6 +113,12 @@ function CompanyInfo() {
   };
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
+    );
+  }, []);
+
+  useEffect(() => {
     const shouldFetchWithFiltersClient =
       clientFilters.location || clientFilters.type;
     if (shouldFetchWithFiltersClient) {
@@ -125,7 +140,7 @@ function CompanyInfo() {
     } else {
       fetchClientData();
     }
-  }, []);
+  }, [currentState]);
 
   const fetchCompanyDetails = async () => {
     try {
@@ -302,7 +317,86 @@ function CompanyInfo() {
     return () => updateAlertCriteria(null, null);
   }, [companyId]);
 
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F005", "P000000006");
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Clients": pinnedObject.CLNT === "ALL",
+      "Recently Viewed": pinnedObject.CLNT === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.CLNT]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse = !newState["All Clients"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Clients"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      CLNT: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Clients" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
 
   return (
     <>
@@ -322,7 +416,9 @@ function CompanyInfo() {
           }}
         >
           <SearchboxHeader
-            type={"All Clients"}
+            type={
+              pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+            }
             onSearch={handleSearch}
             data={filteredRows}
             latestUpdateTime={latestUpdateTime}
@@ -330,6 +426,9 @@ function CompanyInfo() {
             page="company"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F005", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box sx={{ overflowY: "auto" }}>
             <CompanySearchboxBody

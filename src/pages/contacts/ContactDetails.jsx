@@ -1,27 +1,29 @@
-import React, { useState, useEffect, useContext } from "react";
-import MainPanelHeader from "../../components/Common/MainPanelHeader";
-import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import { Box, Paper } from "@mui/material";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
-import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
+import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import ContactInfoboxTable from "../../components/ContactDetails/ContactInfoboxTable";
 import DetailsTab from "../../components/ContactDetails/DetailsTab";
 import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
 import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../../constants/Baseurl";
-import axios from "axios";
+import { ContactContext } from "../../context/ContactContext";
+import { FilterListContext } from "../../context/FiltersListContext";
+import { NotificationContext } from "../../context/NotificationContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import {
   getTimeDifference,
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
-import { NotificationContext } from "../../context/NotificationContext";
-import { ContactContext } from "../../context/ContactContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import toast, { Toaster } from "react-hot-toast";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -40,6 +42,7 @@ function ContactDetails() {
     },
     { name: "Salary", isAuth: useHasAccessToFeature("F037", "P000000003") },
   ];
+  const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Details");
   const [data, setData] = useState(null);
   const [contactDetails, setContactDetails] = useState(null);
@@ -60,8 +63,15 @@ function ContactDetails() {
     setIsContactFilterApplied,
     fetchContactData,
     contactData,
+    setCurrentState,
+    currentState,
   } = useContext(ContactContext);
   const [latestRnDUpdateTime, setLatestRnDUpdateTime] = useState("Just now");
+  const [pinStates, setPinStates] = useState({
+    "All Contacts": false,
+    "Recently Viewed": false,
+  });
+  const { fetchUserDetails } = useContext(FilterListContext);
 
   const handleSelectedItem = (selectedItemData) => {
     // console.log("Selected Item Data:", selectedItemData);
@@ -80,6 +90,12 @@ function ContactDetails() {
   };
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+    );
+  }, []);
+
+  useEffect(() => {
     const shouldFetchWithFiltersContact =
       contactFilterState.companyId.length > 0 ||
       contactFilterState.titleName !== "";
@@ -96,7 +112,7 @@ function ContactDetails() {
     } else {
       fetchContactData();
     }
-  }, []);
+  }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -205,7 +221,87 @@ function ContactDetails() {
     return () => updateAlertCriteria(null, null);
   }, [contactId]);
 
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F033", "P000000006");
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Contacts": pinnedObject.CONT === "ALL",
+      "Recently Viewed": pinnedObject.CONT === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.CONT]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Contacts"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Contacts"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      CONT: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Contacts" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
 
   return (
     <>
@@ -225,7 +321,9 @@ function ContactDetails() {
           }}
         >
           <SearchboxHeader
-            type={"All Contacts"}
+            type={
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+            }
             data={filteredRows}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
@@ -233,6 +331,9 @@ function ContactDetails() {
             page="contact"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F033", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box sx={{ overflowY: "auto" }}>
             <SearchboxBody

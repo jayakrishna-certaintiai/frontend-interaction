@@ -1,15 +1,18 @@
 import { Table, TableContainer } from "@mui/material";
+import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import { BaseURL } from "../../constants/Baseurl";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CustomPagination from "../Common/CustomPagination";
 import TableHeader from "../Common/TableHeader";
 import TableIntro from "../Common/TableIntro";
+import usePinnedData from "../CustomHooks/usePinnedData";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { pinnedObject } from "../../constants/PinnedString";
 
 const tableData = {
   columns: [
@@ -38,12 +41,26 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const { pinnedObject } = usePinnedData();
+  const { fetchUserDetails } = useContext(FilterListContext);
+  const [pinStates, setPinStates] = useState({
+    "All Projects": false,
+    "Recently Viewed": false,
+  });
 
   const appliedFilters = {
     Clients: projectFilterState.company,
     Projects: projectFilterState.project,
     AccountingYear: projectFilterState.accYear,
   };
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Projects": pinnedObject.PROJ === "ALL",
+      "Recently Viewed": pinnedObject.PROJ === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.PROJ]);
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
@@ -140,6 +157,74 @@ function ProjectsTableStack({ latestUpdateTime }) {
     );
   }, []);
 
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Projects"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Projects"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      PROJ: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Projects" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       <TableIntro
@@ -161,6 +246,8 @@ function ProjectsTableStack({ latestUpdateTime }) {
         createPermission={useHasAccessToFeature("F013", "P000000007")}
         searchPermission={useHasAccessToFeature("F013", "P000000009")}
         onSelectedItem={handleSelectedHeaderItem}
+        isPinnedState={pinStates[currentState]}
+        onPinClicked={() => togglePinState(currentState)}
       />
       <ProjectModal
         open={modalOpen}
