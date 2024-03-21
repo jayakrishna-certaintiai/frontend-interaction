@@ -2,6 +2,9 @@ import WarningIcon from "@mui/icons-material/Warning";
 import { Box, Modal, Paper, Typography } from "@mui/material";
 import React from "react";
 import FilledButton from "../../button/FilledButton";
+import { BaseURL } from "../../../constants/Baseurl";
+import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
   paperStyle: {
@@ -69,35 +72,67 @@ const styles = {
   sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
-const UserDeactivateModal = ({ open, handleClose }) => {
-  return (
-    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
-      <Paper sx={styles.paperStyle}>
-        <Typography variant="h6" sx={styles.titleStyle}>
-          <WarningIcon sx={{ color: "#FD5707", mr: 0.5, fontSize: "18px" }} />
-          Remove User
-        </Typography>
-        <Typography sx={{ px: 2, color: "#404040", fontSize: "13px" }}>
-          This action will permanently remove this user. Are you sure you want
-          to remove this user?
-        </Typography>
+const UserDeactivateModal = ({
+  open,
+  handleClose,
+  userToBeDeleted,
+  fetchUsers,
+}) => {
+  const handleRemoveUser = () => {
+    let config = {
+      method: "delete",
+      maxBodyLength: Infinity,
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/0/delete-user/${userToBeDeleted}`,
+      headers: {},
+    };
 
-        <Box sx={styles.buttonBox}>
-          <FilledButton
-            btnname={"Cancel"}
-            onClick={handleClose}
-            color={"#9F9F9F"}
-            Icon={<></>}
-          />
-          <FilledButton
-            btnname={"Remove User"}
-            onClick={handleClose}
-            color={"#FD5707"}
-            Icon={<></>}
-          />
-        </Box>
-      </Paper>
-    </Modal>
+    axios
+      .request(config)
+      .then((response) => {
+        console.log(JSON.stringify(response.data));
+        fetchUsers();
+        handleClose();
+        toast.success("User successfully removed");
+      })
+      .catch((error) => {
+        console.log(error);
+        toast.error("User deactivation failed!");
+      });
+  };
+
+  return (
+    <>
+      <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+        <Paper sx={styles.paperStyle}>
+          <Typography variant="h6" sx={styles.titleStyle}>
+            <WarningIcon sx={{ color: "#FD5707", mr: 0.5, fontSize: "18px" }} />
+            Remove User
+          </Typography>
+          <Typography sx={{ px: 2, color: "#404040", fontSize: "13px" }}>
+            This action will permanently remove this user. Are you sure you want
+            to remove this user?
+          </Typography>
+
+          <Box sx={styles.buttonBox}>
+            <FilledButton
+              btnname={"Cancel"}
+              onClick={handleClose}
+              color={"#9F9F9F"}
+              Icon={<></>}
+            />
+            <FilledButton
+              btnname={"Remove User"}
+              onClick={handleRemoveUser}
+              color={"#FD5707"}
+              Icon={<></>}
+            />
+          </Box>
+        </Paper>
+      </Modal>
+      <Toaster />
+    </>
   );
 };
 

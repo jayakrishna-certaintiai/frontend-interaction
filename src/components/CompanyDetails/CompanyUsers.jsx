@@ -79,7 +79,10 @@ function CompanyUsers({ userList, latestUpdateTime, modifiedBy, fetchUsers }) {
         >
           <Table stickyHeader aria-label="simple table">
             <PanelTableHeader tableData={tableData} />
-            <CompanyUsersTableBody filledRows={userList} />
+            <CompanyUsersTableBody
+              filledRows={userList}
+              fetchUsers={fetchUsers}
+            />
           </Table>
         </TableContainer>
       </Box>

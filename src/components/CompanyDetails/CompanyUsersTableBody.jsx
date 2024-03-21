@@ -19,6 +19,7 @@ const cellStyle = {
   textAlign: "center",
   py: 0.5,
   fontSize: "12px",
+  height: "32px",
 };
 
 const cellLinkStyle = {
@@ -36,12 +37,14 @@ const menuitemStyle = {
 
 const iconStyle = { fontSize: "18px", mr: 0.5 };
 
-function CompanyUsersTableBody({ filledRows }) {
+function CompanyUsersTableBody({ filledRows, fetchUsers }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [modal2Open, setModal2Open] = useState(false);
+  const [currUserId, setcurrUserId] = useState(null);
 
-  const handleClick = (event) => {
+  const handleClick = (event, contactId) => {
+    setcurrUserId(contactId);
     setAnchorEl(event.currentTarget);
   };
 
@@ -66,7 +69,6 @@ function CompanyUsersTableBody({ filledRows }) {
               {row?.firstName && row?.lastName
                 ? row?.firstName + " " + row?.lastName
                 : ""}
-              F
             </TableCell>
             <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
@@ -77,7 +79,10 @@ function CompanyUsersTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>{row?.lastLogin || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.firstName && (
-                <IconButton onClick={(e) => handleClick(e)} sx={{ padding: 0 }}>
+                <IconButton
+                  onClick={(e) => handleClick(e, row?.userId)}
+                  sx={{ padding: 0 }}
+                >
                   <MoreVertIcon sx={{ color: "#9F9F9F" }} />
                 </IconButton>
               )}
@@ -108,7 +113,12 @@ function CompanyUsersTableBody({ filledRows }) {
         </MenuItem>
       </Menu>
       <EditUserModal open={modal2Open} handleClose={handleModal2Close} />
-      <UserDeactivateModal open={modalOpen} handleClose={handleModalClose} />
+      <UserDeactivateModal
+        open={modalOpen}
+        handleClose={handleModalClose}
+        userToBeDeleted={currUserId}
+        fetchUsers={fetchUsers}
+      />
     </>
   );
 }
