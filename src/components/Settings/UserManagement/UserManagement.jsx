@@ -219,7 +219,10 @@ function UserManagement() {
               stickyHeader
             >
               <TableHeader2 tableData={tableData} />
-              <UserManagementTableBody filledRows={currentData} />
+              <UserManagementTableBody
+                filledRows={currentData}
+                fetchUsers={fetchUsers}
+              />
             </Table>
           </TableContainer>
           <CustomPagination
