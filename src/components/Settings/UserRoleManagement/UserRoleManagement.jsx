@@ -6,7 +6,7 @@ import {
   TableContainer,
   Typography,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import FilledButton from "../../button/FilledButton";
 import SelectBox from "../../Common/SelectBox";
 import * as yup from "yup";
@@ -18,6 +18,9 @@ import { userRoleTableData } from "../../../constants/userRoleTableData";
 import UserRoleManagementTableBody from "./UserRoleManagementTableBody";
 import UserRoleManagementModal from "./UserRoleManagementModal";
 import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
+import { FilterListContext } from "../../../context/FiltersListContext";
+import axios from "axios";
+import { BaseURL } from "../../../constants/Baseurl";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -59,22 +62,12 @@ const styles = {
   },
 };
 
-const titles = [
-  "CTO",
-  "President",
-  "VP",
-  "Director",
-  "Manager",
-  "Team Lead",
-  "Senior Engineer",
-  "Engineer",
-  "Consultant",
-  "Intern",
-];
-
 function UserRoleManagement() {
+  const { userRolesList } = useContext(FilterListContext);
   const [isEditMode, setIsEditMode] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [userRolesInfo, setUserRolesInfo] = useState([]);
+  const [selectedRole, setSelectedRole] = useState([]);
 
   const handleEditClick = () => {
     setIsEditMode(true);
@@ -95,21 +88,53 @@ function UserRoleManagement() {
   const handleModalClose = () => {
     setModalOpen(false);
   };
-
-  const addUserRoleFormik = useFormik({
+  const selectRoleFormik = useFormik({
     initialValues: {
+      // userRole: "R00000001",
       userRole: null,
     },
-
+    enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: (values) => {
       console.log(values);
     },
   });
+  
+
+  const fetchUserRolesInfo = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/users/settings/get-roles-info`
+      );
+      setUserRolesInfo(response.data.data);
+      selectRoleFormik.setFieldValue(
+        "userRole",
+        response.data.data[0]?.roleId
+      );
+      console.log(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchUserRolesInfo();
+  }, []);
 
   const isCreate = useHasAccessToFeature("F002", "P000000007");
   const isUpdate = useHasAccessToFeature("F002", "P000000001");
   const isSearch = useHasAccessToFeature("F002", "P000000009");
+
+  useEffect(() => {
+    if (userRolesInfo.length > 0) {
+      console.log(selectRoleFormik.values.userRole);
+      const selectedRoleObj = userRolesInfo?.find(
+        (item) => item?.roleId === selectRoleFormik.values.userRole
+      );
+      setSelectedRole(selectedRoleObj ? selectedRoleObj?.roleFeatures : []);
+      console.log(selectedRoleObj?.roleFeatures);
+    }
+  }, [selectRoleFormik.values.userRole]);
 
   return (
     <>
@@ -133,10 +158,10 @@ function UserRoleManagement() {
           <SelectBox
             label="User Role"
             name="userRole"
-            formik={addUserRoleFormik}
-            selectOptions={titles?.map((item) => ({
-              id: item,
-              name: item,
+            formik={selectRoleFormik}
+            selectOptions={userRolesList?.map((item) => ({
+              id: item.roleId,
+              name: item.role,
             }))}
           />
         )}
@@ -201,7 +226,11 @@ function UserRoleManagement() {
                 stickyHeader
               >
                 <TableHeader2 tableData={userRoleTableData} />
-                <UserRoleManagementTableBody filledRows={userRoleTableData} />
+                <UserRoleManagementTableBody
+                  edit={isEditMode}
+                  // filledRows={userRoleTableData}
+                  selectedRole={selectedRole}
+                />
               </Table>
             </TableContainer>
           </Box>
