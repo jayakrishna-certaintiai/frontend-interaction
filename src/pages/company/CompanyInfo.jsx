@@ -26,6 +26,8 @@ import {
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 import { FilterListContext } from "../../context/FiltersListContext";
+import CompanyUsers from "../../components/CompanyDetails/CompanyUsers";
+import { UserManagementContext } from "../../context/UserManagementContext";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -40,13 +42,14 @@ function CompanyInfo() {
     { name: "Contacts", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    { name: "Workflows", isAuth: useHasAccessToFeature("F009", "P000000003") },
     { name: "Users", isAuth: true },
+    { name: "Workflows", isAuth: useHasAccessToFeature("F009", "P000000003") },
     { name: "Configuration", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
   const { pinnedObject } = usePinnedData();
+  const { userList, fetchUsers } = useContext(UserManagementContext);
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -66,6 +69,7 @@ function CompanyInfo() {
     useState("Just now");
   const [latestDocumentUpdateTime, setLatestDocumentUpdateTime] =
     useState("Just now");
+  const [latestUserUpdateTime, setLatestUserUpdateTime] = useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const {
@@ -302,8 +306,10 @@ function CompanyInfo() {
     setLatestProjectUpdateTime(timeDifference1);
     const timeDifference2 = getTimeDifference(companyContacts, "modifiedTime");
     const timeDifference3 = getTimeDifference(documents, "modifiedTime");
+    const timeDifference4 = getTimeDifference(userList, "modifiedTime");
     setLatestDocumentUpdateTime(timeDifference3);
     setLatestContactUpdateTime(timeDifference2);
+    setLatestUserUpdateTime(timeDifference4);
   }, [companyDetails, companyProjects, companyContacts, documents]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
@@ -508,7 +514,7 @@ function CompanyInfo() {
                 )}
               {useHasAccessToFeature("F009", "P000000003") &&
                 selectedTab === "Workflows" && <ComingSoonTab />}
-              {selectedTab === "Users" && <ComingSoonTab />}
+              {/* {selectedTab === "Users" && <ComingSoonTab />} */}
               {selectedTab === "Configuration" && <ComingSoonTab />}
               {/* {useHasAccessToFeature("F006", "P000000003") && selectedTab === "Workflows" && <CompanyWorkflows />} */}
               {useHasAccessToFeature("F010", "P000000003") &&
@@ -523,8 +529,15 @@ function CompanyInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {/* {selectedTab === "Users" && <CompanyUsers />}
-              {selectedTab === "Configuration" && <Configuration />} */}
+              {selectedTab === "Users" && (
+                <CompanyUsers
+                  userList={userList}
+                  latestUpdateTime={latestUserUpdateTime?.difference}
+                  modifiedBy={latestUserUpdateTime?.modifiedBy}
+                  fetchUsers={fetchUsers}
+                />
+              )}
+              {/* {selectedTab === "Configuration" && <Configuration />} */}
             </Paper>
             <Paper
               sx={{

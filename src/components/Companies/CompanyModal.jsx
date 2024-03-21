@@ -208,7 +208,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Typography variant="h6" sx={styles.titleStyle}>
-          Add New Company
+          Add New Client
         </Typography>
         <form onSubmit={addCompanyFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
