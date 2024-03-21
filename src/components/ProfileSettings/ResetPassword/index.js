@@ -1,13 +1,72 @@
-
-import { useState } from "react";
-import EditableInput from "../../Common/EditableInput";
+import InputBox from "../../Common/InputBox";
 import { Box, Typography, Button } from "@mui/material";
-
+import { useFormik } from "formik";
+import * as yup from "yup";
+import toast, { Toaster } from "react-hot-toast";
+import axios from "axios";
+import { BaseURL } from "../../../constants/Baseurl";
 
 const ResetPassword = () =>{
-    const [oldPassword, setOldPassword] = useState("");
-    const [newPassword, setNewPassword] = useState("");
-    const [confirmNewPassword, setConfirmNewPasssword] = useState("");
+    const validationSchema = yup.object({
+      email: yup
+        .string("Email")
+        .required("Email is required")
+        .email("Email is not valid"),
+      oldPassword: yup
+        .string("Enter your old password")
+        .required("Old Password is required"),
+      newPassword: yup
+        .string("Enter your new password")
+        .required("new password is required"),
+      confirmNewPassword: yup
+        .string("Confirm your new password")
+        .required("confirm new password is required"),
+    });
+
+    const resetPasswordFormik = useFormik({
+      initialValues: {
+        email: "test@algo8.ai",
+        oldPassword: "",
+        newPassword: "",
+        confirmNewPassword: ""
+      },  
+       // validationSchema: validationSchema,
+      onSubmit: (values) => {
+        console.log(values);
+        handleResetFormSubmit(values)
+      },
+    });
+
+    const handleResetFormSubmit = async (values) => {
+      toast.promise(
+        (async () => {
+          try {
+            const response = await axios.post(`${BaseURL}/api/v1/auth/reset-password`, {
+              email: "test@algo8.ai", 
+              password: values.oldPassword, 
+              newPassword: values.newPassword, 
+              confirmNewPassword: values.confirmNewPassword
+            });
+            return response.data.data
+          } catch (error) {
+            console.error(
+              "Login error",
+              error.response?.data || "Something went wrong"
+            );
+            throw error.response
+              ? error.response
+              : new Error("Network or server error");
+          }
+        })(),
+        {
+          loading: "Loading...",
+          success: (response) => response.data.message || "Password updated successfully",
+          error: (response) =>
+            response.data?.error?.message || "Failed to change.",
+        }
+      );
+    };
+
     const styles = {
         tabContainer: {
           display: "flex",
@@ -89,7 +148,7 @@ const ResetPassword = () =>{
         },
       };
     return(
-    <>
+    <  >
         <Box sx={styles.boxStyle}>
             <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
                 Reset Password
@@ -104,45 +163,39 @@ const ResetPassword = () =>{
                 <Button
                     variant="contained"
                     sx={styles.buttonStyle2}
-                    // onClick={() => setModalOpen(!modalOpen)}
                 >
                   Forgot password
                 </Button>
                 <Button
                     variant="contained"
                     sx={styles.buttonStyle}
-                    // onClick={() => setModalOpen(!modalOpen)}
+                    type="submit"
+                    onClick={resetPasswordFormik.handleSubmit}
                 >
                   Update password
                 </Button>
                 <button> </button>
             </Box>
         </Box>
-    <Box sx={{px:2, pb:1}}>
-        <EditableInput
-            label="Old Password"
-            value={oldPassword}
-            onChange={(e) => setOldPassword(e.target.value)}
-            required={true}
-            type="password"
+        <Box sx={{px:2, pb:1}}>
+          <InputBox 
+            label="Old Password" 
+            name="oldPassword" 
+            formik={resetPasswordFormik}
           />
-          <EditableInput
-            label="New Password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            required={true}
-            type="password"
+          <InputBox 
+            label="New Password" 
+            name="newPassword" 
+            formik={resetPasswordFormik} 
           />
-          
-          <EditableInput
-            label="Confirm New Password"
-            value={confirmNewPassword}
-            onChange={(e) => setConfirmNewPasssword(e.target.value)}
-            required={true}
-            type="password"
+          <InputBox 
+            label="Confirm New Password" 
+            name="confirmNewPassword" 
+            formik={resetPasswordFormik} 
           />
-    </Box>
-    </>
+        </Box>      
+        <Toaster />
+      </>
     )
 }
 
