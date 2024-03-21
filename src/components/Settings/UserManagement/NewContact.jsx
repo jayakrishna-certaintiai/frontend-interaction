@@ -104,6 +104,9 @@ const validationSchema = yup.object({
   lastName: yup
     .string("Enter your Last Name")
     .required("Last Name is required"),
+  email: yup
+    .string("Enter your Email Address")
+    .required("Email Address is required"),
   roleId: yup.string("Select Your User Role").required("User Role is required"),
   company: mixed()
     .test(
@@ -152,6 +155,7 @@ function NewContact({
         ...values,
         company: JSON.stringify(values.company),
       };
+      console.log("values:", submitValues)
       addNewContact(submitValues)
         .then(() => {
           addNewContactFormik.resetForm();

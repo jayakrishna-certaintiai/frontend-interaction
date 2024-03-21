@@ -111,107 +111,95 @@ function EditUser({
   userRolesList,
   fetchUsersList,
   clientList,
+  data,
+  userToBeEdited,
 }) {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [cities, setCities] = useState([]);
   const [countryStates, setCountryStates] = useState([]);
 
-  const addNewContactFormik = useFormik({
+  const editContactFormik = useFormik({
     initialValues: {
-      firstName: null,
-      middleName: null,
-      lastName: null,
-      email: null,
-      employeeTitle: null, //
-      userPreferedLanguage: null,
-      userTimezone: null,
-      country: null, //
-      state: null, //
-      city: null, //
-      phone: null,
-      Address: null, //
-      zipcode: null, //
-      description: null,
+      firstName: data?.firstName,
+      middleName: data?.middleName,
+      lastName: data?.lastName,
+      email: data?.email,
+      employeeTitle: data?.employeeTitle, //
+      UserType: data?.UserType,
+      roleId: data?.roleId, //
+      userPreferedLanguage: data?.userPreferedLanguage,
+      userTimezone: data?.userTimezone,
+      country: data?.userBaseRegion, //
+      state: data?.state, //
+      city: data?.city, //
+      phone: data?.phone,
+      Address: data?.Address, //
+      zipcode: data?.zipcode, //
+      description: data?.description,
     },
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
-      //   addNewContact(values)
-      //     .then(() => {
-      //       addNewContactFormik.resetForm();
-      //     })
-      //     .catch((error) => {
-      //       console.error("Error adding user:", error);
-      //     });
+      console.log("values:", values);
+      editContact(values)
+        .then(() => {
+          editContactFormik.resetForm();
+        })
+        .catch((error) => {
+          console.error("Error adding user:", error);
+        });
     },
   });
 
   useEffect(() => {
-    if (addNewContactFormik.values?.country) {
-      fetchStatesForCountry(addNewContactFormik.values?.country).then(
+    if (editContactFormik.values?.country) {
+      fetchStatesForCountry(editContactFormik.values?.country).then(
         (statesArray) => {
           setCountryStates(statesArray);
         }
       );
     }
-  }, [addNewContactFormik.values?.country]);
+  }, [editContactFormik.values?.country]);
 
   useEffect(() => {
-    if (
-      addNewContactFormik.values?.country &&
-      addNewContactFormik.values?.state
-    ) {
+    if (editContactFormik.values?.country && editContactFormik.values?.state) {
       fetchCitiesForStateAndCountry(
-        addNewContactFormik.values?.country,
-        addNewContactFormik.values?.state
+        editContactFormik.values?.country,
+        editContactFormik.values?.state
       ).then((citiesArray) => {
         setCities(citiesArray);
       });
     }
-  }, [addNewContactFormik.values?.country, addNewContactFormik.values?.state]);
+  }, [editContactFormik.values?.country, editContactFormik.values?.state]);
 
-  const addNewContact = async (values) => {
-    toast.promise(
-      axios
-        .post(
-          `${BaseURL}/api/v1/users/${localStorage.getItem(
-            "userid"
-          )}/0/create-user`,
-          values
-        )
-        .then((response) => {
-          if (response.data.success) {
-            handleClose();
-            fetchUsersList();
-            return response.data;
-          } else {
-            throw new Error(response.data.message || "Unknown error occurred");
-          }
-        })
-        .catch((error) => {
-          throw error.response
-            ? error.response.data
-            : new Error("Network or server error");
-        }),
-      {
-        loading: "Adding New User...",
-        success: "User added successfully",
-        error: (err) => {
-          console.error("Error adding new user:", err);
-          return err.message || "Failed to add new user.";
-        },
-      }
-    );
+  const editContact = async (values) => {
+    let config = {
+      method: "put",
+      maxBodyLength: Infinity,
+      url: `${BaseURL}/api/v1/users/${userToBeEdited}/edit-user`,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      data: values,
+    };
+
+    axios
+      .request(config)
+      .then((response) => {
+        console.log(JSON.stringify(response.data));
+        fetchUsersList();
+        toast.success("User Edited Successfully!");
+      })
+      .catch((error) => {
+        console.log(error);
+        toast.error("Error Editing the User");
+      });
   };
 
   return (
     <>
-      <form
-        onSubmit={addNewContactFormik.handleSubmit}
-        style={styles.formStyle}
-      >
+      <form onSubmit={editContactFormik.handleSubmit} style={styles.formStyle}>
         <Box
           sx={{
             display: "flex",
@@ -225,46 +213,54 @@ function EditUser({
               <InputBox
                 label="First Name"
                 name="firstName"
-                formik={addNewContactFormik}
+                formik={editContactFormik}
                 required={true}
               />
               <InputBox
                 label="Middle Name"
                 name="middleName"
-                formik={addNewContactFormik}
+                formik={editContactFormik}
               />
               <InputBox
                 label="Last Name"
                 name="lastName"
-                formik={addNewContactFormik}
+                formik={editContactFormik}
                 required={true}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <InputBox
+                label="User Type"
+                name="UserType"
+                formik={editContactFormik}
+                disabled={true}
+              />
+              <InputBox
                 label="User Role"
                 name="roleId"
-                formik={addNewContactFormik}
+                formik={editContactFormik}
+                required={true}
                 disabled={true}
               />
               <InputBox
                 label="Title"
                 name="employeeTitle"
-                formik={addNewContactFormik}
+                formik={editContactFormik}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <InputBox
                 label="Email Address"
                 name="email"
-                formik={addNewContactFormik}
+                formik={editContactFormik}
                 required={true}
                 type="email"
+                disabled={true}
               />
               <SelectBox
                 label="Preferred Language"
                 name="userPreferedLanguage"
-                formik={addNewContactFormik}
+                formik={editContactFormik}
                 selectOptions={languages?.map((item) => ({
                   id: item,
                   name: item,
@@ -273,7 +269,7 @@ function EditUser({
               <SelectBox
                 label="Time Zone"
                 name="userTimezone"
-                formik={addNewContactFormik}
+                formik={editContactFormik}
                 selectOptions={timeZones?.map((item) => ({
                   id: item,
                   name: item,
@@ -301,7 +297,7 @@ function EditUser({
                   <SelectBox
                     label="Country"
                     name="country"
-                    formik={addNewContactFormik}
+                    formik={editContactFormik}
                     selectOptions={countries?.map((item) => ({
                       id: item,
                       name: item,
@@ -310,7 +306,7 @@ function EditUser({
                   <SelectBox
                     label="State"
                     name="state"
-                    formik={addNewContactFormik}
+                    formik={editContactFormik}
                     selectOptions={countryStates?.map((item) => ({
                       id: item?.name,
                       name: item?.name,
@@ -319,7 +315,7 @@ function EditUser({
                   <SelectBox
                     label="City"
                     name="city"
-                    formik={addNewContactFormik}
+                    formik={editContactFormik}
                     selectOptions={cities?.map((item) => ({
                       id: item,
                       name: item,
@@ -330,19 +326,19 @@ function EditUser({
                   <InputBox
                     label="Phone"
                     name="phone"
-                    formik={addNewContactFormik}
+                    formik={editContactFormik}
                     type="tel"
                     inputProps={{ pattern: "[0-9]{10}" }}
                   />
                   <InputBox
                     label="Address Line"
                     name="Address"
-                    formik={addNewContactFormik}
+                    formik={editContactFormik}
                   />
                   <InputBox
                     label="Zip Code"
                     name="zipcode"
-                    formik={addNewContactFormik}
+                    formik={editContactFormik}
                   />
                 </Box>
               </>
@@ -377,8 +373,8 @@ function EditUser({
                     },
                   }}
                   name="description"
-                  value={addNewContactFormik.values?.description}
-                  onChange={addNewContactFormik.handleChange}
+                  value={editContactFormik.values?.description}
+                  onChange={editContactFormik.handleChange}
                 />
               </Box>
             )}
@@ -397,7 +393,7 @@ function EditUser({
             sx={styles.uploadButtonStyle}
             type="submit"
           >
-            Edit User
+            Add User
           </Button>
         </Box>
       </form>
