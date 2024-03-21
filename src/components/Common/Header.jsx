@@ -97,6 +97,10 @@ function Header() {
   const handleSettingsClick = () => {
     navigate("/settings");
   };
+  const handleProfileSettingClick = () =>{
+    navigate("/profile-settings");
+
+  }
 
   const isOnAlertsPage = location.pathname === "/alerts";
   const isOnSettingsPage = location.pathname === "/settings";
@@ -183,7 +187,7 @@ function Header() {
       </div>
       {isDropdownVisible && (
         <Paper sx={paperStyle}>
-          <Box sx={boxStyle}>
+          <Box sx={boxStyle} onClick={handleProfileSettingClick}>
             <ManageAccountsIcon sx={iconStyle2} /> Profile Settings
           </Box>
           <Box sx={boxStyle}>
