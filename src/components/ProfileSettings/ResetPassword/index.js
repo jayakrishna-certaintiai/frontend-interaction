@@ -25,7 +25,7 @@ const ResetPassword = () =>{
 
     const resetPasswordFormik = useFormik({
       initialValues: {
-        email: "test@algo8.ai",
+        email: "consultant@certainti.ai",
         oldPassword: "",
         newPassword: "",
         confirmNewPassword: ""
@@ -42,7 +42,7 @@ const ResetPassword = () =>{
         (async () => {
           try {
             const response = await axios.post(`${BaseURL}/api/v1/auth/reset-password`, {
-              email: "test@algo8.ai", 
+              email: "consultant@certainti.ai", 
               password: values.oldPassword, 
               newPassword: values.newPassword, 
               confirmNewPassword: values.confirmNewPassword
@@ -160,12 +160,6 @@ const ResetPassword = () =>{
                 justifyContent: "space-between",
             }}
             >
-                <Button
-                    variant="contained"
-                    sx={styles.buttonStyle2}
-                >
-                  Forgot password
-                </Button>
                 <Button
                     variant="contained"
                     sx={styles.buttonStyle}
