@@ -14,6 +14,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import CertaintiLogo from "../../assets/Certainti.png";
 import CertaintiIcon from "../../assets/login-certainti.png";
 import { useAuthContext } from "../../context/AuthProvider";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const containerStyle = {
   display: "flex",
@@ -104,6 +105,9 @@ function Header() {
   const isOnAlertsPage = location.pathname === "/alerts";
   const isOnSettingsPage = location.pathname === "/settings";
 
+  const userAccess = useHasAccessToFeature("F001", "P000000003");
+  const roleAccess = useHasAccessToFeature("F002", "P000000003");
+
   return (
     <>
       <div style={containerStyle}>
@@ -161,18 +165,20 @@ function Header() {
               onClick={handleNotificationClick}
             />
           </Link>
-          <Link
-            to={isOnSettingsPage ? "#" : "/settings"}
-            style={{ textDecoration: "none" }}
-          >
-            <SettingsIcon
-              sx={{
-                ...iconStyle,
-                color: isOnSettingsPage ? "#00A398" : "#404040",
-              }}
-              onClick={handleSettingsClick}
-            />
-          </Link>
+          {userAccess || roleAccess ? (
+            <Link
+              to={isOnSettingsPage ? "#" : "/settings"}
+              style={{ textDecoration: "none" }}
+            >
+              <SettingsIcon
+                sx={{
+                  ...iconStyle,
+                  color: isOnSettingsPage ? "#00A398" : "#404040",
+                }}
+                onClick={handleSettingsClick}
+              />
+            </Link>
+          ) : null}
           <Box sx={iconStyle} onClick={handleBoxClick}>
             <AccountCircleIcon />
             <KeyboardArrowDownIcon sx={keyboardArrowIconStyle} />

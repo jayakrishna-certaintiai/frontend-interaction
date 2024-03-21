@@ -1,93 +1,11 @@
-import React, { useState } from "react";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { GiPin } from "react-icons/gi";
 import SearchIcon from "@mui/icons-material/Search";
+import { Box, InputAdornment, InputBase, Typography } from "@mui/material";
+import React, { useState } from "react";
+import { GiPin } from "react-icons/gi";
 import { HiFilter } from "react-icons/hi";
-import {
-  Box,
-  Typography,
-  InputBase,
-  InputAdornment,
-  Popover,
-  ListItemText,
-  ListItem,
-  List,
-} from "@mui/material";
-import TableHeaderDropdown from "./TableHeaderDropdown";
 import FilterPanel from "./FilterPanel";
-
-const styles = {
-  headerBox: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    // mb: 1,
-    p: 1,
-  },
-  titleTypography: {
-    display: "flex",
-    alignItems: "center",
-    fontSize: "13px",
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  subtitleTypography: {
-    color: "#9F9F9F",
-    fontSize: "10px",
-  },
-  pinIcon: {
-    borderRadius: "50%",
-    border: "1px solid #00A398",
-    padding: "5px",
-    fontSize: "30px",
-    color: "#00A398",
-    marginLeft: "8px",
-  },
-  arrowIcon: {
-    borderRadius: "50%",
-    border: "1px solid #00A398",
-    padding: "2px",
-    fontSize: "30px",
-    backgroundColor: "#00A398",
-    color: "white",
-    ml: 1,
-  },
-  searchBox: {
-    // mt: 1,
-    alignItems: "center",
-    display: "flex",
-    p: 1,
-    borderBottom: "1px solid gray",
-  },
-  inputBase: {
-    borderRadius: "20px",
-    width: "80%",
-    height: "35px",
-    border: "1px solid #9F9F9F",
-    mr: 2,
-  },
-  searchIcon: {
-    color: "#9F9F9F",
-    ml: "3px",
-    mr: "-3px",
-    width: "20px",
-    height: "20px",
-  },
-  filterIcon: {
-    color: "white",
-    borderRadius: "50%",
-    backgroundColor: "#00A398",
-    fontSize: "35px",
-    padding: "5px",
-    marginRight: "16px",
-    cursor: "pointer",
-  },
-  keyDownIcon: {
-    fontSize: "17px",
-    ml: 0.2,
-    mr: 1,
-  },
-};
+import TableHeaderDropdown from "./TableHeaderDropdown";
 
 function SearchboxHeader({
   type,
@@ -98,10 +16,90 @@ function SearchboxHeader({
   page,
   onApplyFilters,
   searchPermission = true,
+  onSelectedItem,
+  onPinClicked,
+  isPinnedState,
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(type);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+  const styles = {
+    headerBox: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      // mb: 1,
+      p: 1,
+    },
+    titleTypography: {
+      display: "flex",
+      alignItems: "center",
+      fontSize: "13px",
+      fontWeight: 600,
+      cursor: "pointer",
+    },
+    subtitleTypography: {
+      color: "#9F9F9F",
+      fontSize: "10px",
+    },
+    pinIcon: {
+      borderRadius: "50%",
+      border: "1px solid #00A398",
+      padding: "5px",
+      fontSize: "28px",
+      color: isPinnedState ? "white" : "#00A398",
+      backgroundColor: isPinnedState ? "#00A398" : "transparent",
+      transform: isPinnedState ? "rotate(-45deg)" : "none",
+      transition: "transform 0.5s, color 0.5s, background-color 0.5s",
+      cursor: "pointer",
+      marginLeft: "8px",
+    },
+    arrowIcon: {
+      borderRadius: "50%",
+      border: "1px solid #00A398",
+      padding: "2px",
+      fontSize: "30px",
+      backgroundColor: "#00A398",
+      color: "white",
+      ml: 1,
+    },
+    searchBox: {
+      // mt: 1,
+      alignItems: "center",
+      display: "flex",
+      p: 1,
+      borderBottom: "1px solid gray",
+    },
+    inputBase: {
+      borderRadius: "20px",
+      width: "80%",
+      height: "35px",
+      border: "1px solid #9F9F9F",
+      mr: 2,
+    },
+    searchIcon: {
+      color: "#9F9F9F",
+      ml: "3px",
+      mr: "-3px",
+      width: "20px",
+      height: "20px",
+    },
+    filterIcon: {
+      color: "white",
+      borderRadius: "50%",
+      backgroundColor: "#00A398",
+      fontSize: "35px",
+      padding: "5px",
+      marginRight: "16px",
+      cursor: "pointer",
+    },
+    keyDownIcon: {
+      fontSize: "17px",
+      ml: 0.2,
+      mr: 1,
+    },
+  };
 
   const handleFilterClick = () => {
     setFilterPanelOpen(!filterPanelOpen);
@@ -118,6 +116,7 @@ function SearchboxHeader({
   const handleMenuItemClick = (selectedItem) => {
     setSelectedItem(selectedItem);
     handleClose();
+    onSelectedItem(selectedItem);
   };
 
   const handleClick = (event) => {
@@ -126,6 +125,12 @@ function SearchboxHeader({
 
   const handleClose = () => {
     setAnchorEl(null);
+  };
+
+  const handlePinClick = () => {
+    if (onPinClicked) {
+      onPinClicked(type);
+    }
   };
 
   return (
@@ -148,7 +153,7 @@ function SearchboxHeader({
           </Typography>
         </Box>
         <Box>
-          <GiPin style={styles.pinIcon} />
+          <GiPin style={styles.pinIcon} onClick={handlePinClick} />
           <KeyboardArrowDownIcon sx={styles.arrowIcon} />
         </Box>
       </Box>

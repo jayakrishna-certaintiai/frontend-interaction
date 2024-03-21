@@ -1,11 +1,12 @@
 import axios from "axios";
 import React, { createContext, useState } from "react";
+import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
-import { pinnedObject } from "../constants/PinnedString";
 
 export const ContactContext = createContext();
 
 export const ContactProvider = ({ children }) => {
+  const { pinnedObject } = usePinnedData();
   const [contactData, setContactData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

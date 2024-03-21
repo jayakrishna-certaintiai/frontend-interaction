@@ -5,12 +5,14 @@ import ActivityTabTableBody from "../../components/Activity/ActivityTabTableBody
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
-import { pinnedString } from "../../constants/PinnedString";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { ActivityContext } from "../../context/ActivityContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { parsePinnedString } from "../../utils/helper/ParsePinnedString";
-import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { FilterListContext } from "../../context/FiltersListContext";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const tableData1 = {
   columns: [
@@ -58,7 +60,7 @@ const tableData2 = {
 };
 
 function Activity() {
-  const pinnedObject = parsePinnedString(pinnedString);
+  const { pinnedObject } = usePinnedData();
   const {
     activityData,
     fetchActivityData,
@@ -70,12 +72,16 @@ function Activity() {
   const [selectedTab, setSelectedTab] = useState("Interactions");
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-
   const [currentPinState, setCurrentPinState] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const { fetchUserDetails } = useContext(FilterListContext);
+  const [pinStates, setPinStates] = useState({
+    "All Activity": false,
+    Starred: false,
+  });
 
   const totalPages = Math.ceil(activityData?.length / itemsPerPage);
 
@@ -103,6 +109,20 @@ function Activity() {
   while (currentData?.length < itemsPerPage) {
     currentData?.push({}); // Push an empty object or a placeholder object
   }
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.AI === "Starred" ? "Starred" : "All Activity"
+    );
+  }, []);
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Activity": pinnedObject.AI === "ALL",
+      Starred: pinnedObject.AI === "Starred",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.AI]);
 
   useEffect(() => {
     const shouldFetchWithFiltersActivity =
@@ -201,6 +221,73 @@ function Activity() {
   const isCreate = useHasAccessToFeature("F023", "P000000007");
   const isSearch = useHasAccessToFeature("F023", "P000000009");
 
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse = !newState["All Activity"] && !newState["Starred"];
+      if (allFalse) {
+        newState["All Activity"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      AI: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Activity" ? "ALL" : "Starred";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       {useHasAccessToFeature("F023", "P000000008") && (
@@ -217,7 +304,7 @@ function Activity() {
           }}
         >
           <TableIntro
-            heading={pinnedObject?.AI}
+            heading={pinnedObject?.AI === "ALL" ? "All Activity" : "Starred"}
             btnName={"New Activity"}
             page={"activity"}
             items={["All Activity", "Starred"]}
@@ -233,6 +320,8 @@ function Activity() {
             appliedFilters={appliedFilters}
             createPermission={isCreate}
             searchPermission={isSearch}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">

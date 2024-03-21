@@ -22,23 +22,27 @@ const headerCheckboxStyle = {
   "&.Mui-checked": { color: "#00A398" },
 };
 
-function UserRoleManagementTableBody({ filledRows }) {
+function UserRoleManagementTableBody({ selectedRole = [], edit }) {
   return (
     <>
       <TableBody>
-        {filledRows?.rows?.map((row, rowIndex) => (
+        {selectedRole?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               <Typography sx={{ color: "#404040", fontSize: "13px" }}>
                 {row?.feature}
               </Typography>
-              <Typography sx={{ color: "#9F9F9F", fontSize: "13px" }}>
+              {/* <Typography sx={{ color: "#9F9F9F", fontSize: "13px" }}>
                 {wrapText(row?.description)}
-              </Typography>
+              </Typography> */}
             </TableCell>
-            {[...Array(9)].map((_, index) => (
+            {row?.permissions?.map((item, index) => (
               <TableCell key={index} sx={cellStyle}>
-                <Checkbox sx={headerCheckboxStyle} />
+                <Checkbox
+                  sx={headerCheckboxStyle}
+                  checked={item.status}
+                  disabled={!edit}
+                />
               </TableCell>
             ))}
           </TableRow>

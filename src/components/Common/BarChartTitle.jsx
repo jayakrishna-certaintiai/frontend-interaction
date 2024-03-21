@@ -64,14 +64,14 @@ function BarChartTitle({
         {title}
         {icon && <NorthIcon sx={northIconStyle} onClick={onSortClick} />}
       </Typography>
-      {redirect && (
+      {/* {redirect && (
         <Link to="/reports">
           <Typography sx={detailsTextStyle}>
             View More Details
             <ChevronRightIcon sx={chevronRightIconStyle} />
           </Typography>
         </Link>
-      )}
+      )} */}
     </>
   );
 }

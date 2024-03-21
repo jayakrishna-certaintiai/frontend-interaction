@@ -6,6 +6,7 @@ import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Interactions from "../../components/ReconciliationDetails/Interactions";
 import PastRevisions from "../../components/ReconciliationDetails/PastRevisions";
 import Reconcile from "../../components/ReconciliationDetails/Reconcile";
@@ -13,6 +14,7 @@ import ReconciliationInfoboxTable from "../../components/ReconciliationDetails/R
 import TaskHoursClassification from "../../components/ReconciliationDetails/TaskHoursClassification";
 import TaskList from "../../components/ReconciliationDetails/TaskList";
 import { BaseURL } from "../../constants/Baseurl";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { NotificationContext } from "../../context/NotificationContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
@@ -68,6 +70,8 @@ function ReconciliationDetails() {
       isAuth: useHasAccessToFeature("F023", "P000000003"),
     },
   ];
+  const { fetchUserDetails } = useContext(FilterListContext);
+  const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Reconcile");
   const [reconciliationData, setReconciliationData] = useState(null);
   const [data, setData] = useState(null);
@@ -83,7 +87,13 @@ function ReconciliationDetails() {
     fetchWorkbenchData,
     workbenchData,
     currentState,
+    setCurrentState,
   } = useContext(WorkbenchContext);
+  const [pinStates, setPinStates] = useState({
+    "All Workbench": false,
+    "Open Workbench": false,
+    "Close Workbench": false,
+  });
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -103,6 +113,17 @@ function ReconciliationDetails() {
     Timesheet: workbenchFilterState.timesheet,
     Month: workbenchFilterState.monthName,
   };
+
+  useEffect(() => {
+    setCurrentState(
+      pinnedObject?.WB === "ALL"
+        ? "All Workbench"
+        : pinnedObject?.WB === "OPEN"
+        ? "Open Workbench"
+        : "Close Workbench"
+    );
+  }, []);
+
   useEffect(() => {
     const shouldFetchWithFilters =
       workbenchFilterState.companyId.length > 0 ||
@@ -129,6 +150,7 @@ function ReconciliationDetails() {
       fetchWorkbenchData();
     }
   }, [currentState]);
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchWorkbenchData(filters);
@@ -240,7 +262,96 @@ function ReconciliationDetails() {
 
     return () => updateAlertCriteria(null, null);
   }, [reconcileId]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
   const isDownload = useHasAccessToFeature("F030", "P000000006");
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Workbench": pinnedObject.WB === "ALL",
+      "Open Workbench": pinnedObject.WB === "OPEN",
+      "Close Workbench": pinnedObject.WB === "CLOSE",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.WB]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Workbench"] &&
+        !newState["Open Workbench"] &&
+        !newState["Close Workbench"];
+      if (allFalse) {
+        newState["All Workbench"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      WB: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue =
+        newState === "All Workbench"
+          ? "ALL"
+          : newState === "Open Workbench"
+          ? "OPEN"
+          : "CLOSE";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
 
   // console.log(overviewData);
   return (
@@ -261,13 +372,22 @@ function ReconciliationDetails() {
           }}
         >
           <SearchboxHeader
-            type={"Open Workbench"}
+            type={
+              pinnedObject?.WB === "ALL"
+                ? "All Workbench"
+                : pinnedObject?.WB === "OPEN"
+                ? "Open Workbench"
+                : "Close Workbench"
+            }
             data={filteredRows}
             onSearch={handleSearch}
             items={["All Workbench", "Open Workbench", "Close Workbench"]}
             page="workbench"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F030", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box
             sx={{

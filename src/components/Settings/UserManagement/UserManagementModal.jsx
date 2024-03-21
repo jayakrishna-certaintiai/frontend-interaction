@@ -1,7 +1,6 @@
 import CancelIcon from "@mui/icons-material/Cancel";
 import {
   Box,
-  Button,
   Modal,
   Paper,
   ToggleButton,
@@ -43,22 +42,23 @@ const theme = createTheme({
   },
 });
 
-const UserManagementModal = ({ open, handleClose }) => {
-  const { contactList } = useContext(FilterListContext);
+const UserManagementModal = ({ open, handleClose, fetchUsersList }) => {
+  const { contactList, userRolesList, clientList } =
+    useContext(FilterListContext);
   const [alignment, setAlignment] = useState("existing");
   const [opacity, setOpacity] = useState(1);
 
   const handleChange = (event, newAlignment) => {
     if (newAlignment !== null) {
-      setOpacity(0); 
+      setOpacity(0);
       setTimeout(() => {
-        setAlignment(newAlignment); 
-      }, 100); 
+        setAlignment(newAlignment);
+      }, 100);
     }
   };
 
   useEffect(() => {
-    setOpacity(1); 
+    setOpacity(1);
   }, [alignment]);
 
   const styles = {
@@ -66,7 +66,6 @@ const UserManagementModal = ({ open, handleClose }) => {
       boxShadow: "0px 3px 6px #0000001F",
       display: "flex",
       flexDirection: "column",
-      boxShadow: 3,
       borderRadius: "20px",
       margin: "auto",
       maxWidth: "90%",
@@ -104,20 +103,6 @@ const UserManagementModal = ({ open, handleClose }) => {
       display: "flex",
       flexDirection: "column",
       borderBottom: "1px solid #E4E4E4",
-    },
-    buttonBox: {
-      mt: 1,
-      display: "flex",
-      justifyContent: "flex-end",
-      px: 2,
-      mb: 2,
-    },
-    buttonStyle: {
-      mr: 1,
-      borderRadius: "20px",
-      textTransform: "capitalize",
-      backgroundColor: "#9F9F9F",
-      "&:hover": { backgroundColor: "#9F9F9F" },
     },
     flexBoxItem: {
       display: "flex",
@@ -195,30 +180,31 @@ const UserManagementModal = ({ open, handleClose }) => {
               onChange={handleChange}
             >
               <ToggleButton value="existing" sx={styles.toggleButton}>
-                Existing Contact
+                Existing User
               </ToggleButton>
               <ToggleButton value="new" sx={styles.toggleButton}>
-                New Contact
+                New User
               </ToggleButton>
             </ToggleButtonGroup>
           </Box>
           <Box sx={styles.transitionStyles}>
             {alignment === "existing" && (
-              <ExistingContact contactList={contactList} />
+              <ExistingContact
+                contactList={contactList}
+                handleClose={handleClose}
+                userRolesList={userRolesList}
+                fetchUsersList={fetchUsersList}
+                clientList={clientList}
+              />
             )}
-            {alignment === "new" && <NewContact />}
-          </Box>
-          <Box sx={styles.buttonBox}>
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={handleClose}
-            >
-              Cancel
-            </Button>
-            <Button variant="contained" sx={styles.uploadButtonStyle}>
-              Add User
-            </Button>
+            {alignment === "new" && (
+              <NewContact
+                handleClose={handleClose}
+                userRolesList={userRolesList}
+                fetchUsersList={fetchUsersList}
+                clientList={clientList}
+              />
+            )}
           </Box>
         </Paper>
       </Modal>

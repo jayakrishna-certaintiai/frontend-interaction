@@ -4,14 +4,17 @@ import toast, { Toaster } from "react-hot-toast";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader2 from "../../components/Common/TableHeader2";
 import TableIntro from "../../components/Common/TableIntro";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import AddPortfolioModal from "../../components/Portfolios/AddPortfolioModal";
 import PortfoliosTableBody from "../../components/Portfolios/PortfoliosTableBody";
-import { pinnedObject } from "../../constants/PinnedString";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { FilterListContext } from "../../context/FiltersListContext";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 const tableData = {
   columns: [
     "Name",
@@ -51,6 +54,12 @@ function Portfolios() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const { pinnedObject } = usePinnedData();
+  const { fetchUserDetails } = useContext(FilterListContext);
+  const [pinStates, setPinStates] = useState({
+    "All Portfolios": false,
+    "Recently Viewed": false,
+  });
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -114,6 +123,14 @@ function Portfolios() {
   }, []);
 
   useEffect(() => {
+    const updatedPinStates = {
+      "All Portfolios": pinnedObject.PORT === "ALL",
+      "Recently Viewed": pinnedObject.PORT === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.PORT]);
+
+  useEffect(() => {
     const shouldFetchWithFiltersPortfolio =
       portfolioFilters.companyId.length > 0;
     if (shouldFetchWithFiltersPortfolio) {
@@ -160,6 +177,74 @@ function Portfolios() {
     setCurrentState(item);
   };
 
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Portfolios"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Portfolios"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      PORT: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Portfolios" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
+
   return (
     <>
       {useHasAccessToFeature("F032", "P000000008") && (
@@ -193,6 +278,8 @@ function Portfolios() {
             createPermission={isCreate}
             searchPermission={isSearch}
             onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <AddPortfolioModal
             open={modalOpen}

@@ -39,9 +39,10 @@ function TableIntro({
   onApplyFilters,
   appliedFilters = "",
   onSelectedItem,
-  onPinChange,
   createPermission = true,
   searchPermission = true,
+  isPinnedState,
+  onPinClicked,
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -91,7 +92,6 @@ function TableIntro({
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [isPinned, setIsPinned] = useState(false);
 
   const styleConstants = {
     pinStyle: {
@@ -99,9 +99,9 @@ function TableIntro({
       border: "1px solid #00A398",
       padding: "5px",
       fontSize: "28px",
-      color: isPinned ? "white" : "#00A398",
-      backgroundColor: isPinned ? "#00A398" : "transparent",
-      transform: isPinned ? "rotate(-45deg)" : "none",
+      color: isPinnedState ? "white" : "#00A398",
+      backgroundColor: isPinnedState ? "#00A398" : "transparent",
+      transform: isPinnedState ? "rotate(-45deg)" : "none",
       transition: "transform 0.5s, color 0.5s, background-color 0.5s",
       cursor: "pointer",
     },
@@ -155,9 +155,9 @@ function TableIntro({
   };
 
   const handlePinClick = () => {
-    const newIsPinned = !isPinned;
-    setIsPinned(newIsPinned);
-    onPinChange(newIsPinned);
+    if (onPinClicked) {
+      onPinClicked(heading);
+    }
   };
 
   const handleFilterClick = () => {
@@ -296,7 +296,7 @@ function TableIntro({
               </>
             )}
           </Typography>
-          {!(page === "alerts") && (
+          {!(page === "alerts"|| page === "document") && (
             <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
           )}
           <TableHeaderDropdown

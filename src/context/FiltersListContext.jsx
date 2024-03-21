@@ -1,5 +1,5 @@
-import React, { createContext, useEffect, useState } from "react";
 import axios from "axios";
+import React, { createContext, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
 
 export const FilterListContext = createContext();
@@ -8,6 +8,8 @@ export const FilterListProvider = ({ children }) => {
   const [timesheetList, setTimesheetList] = useState([]);
   const [clientList, setClientList] = useState([]);
   const [contactList, setContactList] = useState([]);
+  const [userDetails, setUserDetails] = useState([]);
+  const [userRolesList, setUserRolesList] = useState([]);
 
   const fetchTimesheetList = async () => {
     if (localStorage.getItem("userid")) {
@@ -54,10 +56,38 @@ export const FilterListProvider = ({ children }) => {
     }
   };
 
+  const fetchUserDetails = async () => {
+    if (localStorage.getItem("userid")) {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/users/${localStorage.getItem(
+            "userid"
+          )}/1/get-user-details?userIds=['${localStorage.getItem("userid")}']`
+        );
+        setUserDetails(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
+
+  const fetchUserRolesList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/users/settings/get-roles-list`
+      );
+      setUserRolesList(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   const parentFunction = () => {
     fetchTimesheetList();
     fetchClientList();
     fetchContactList();
+    fetchUserDetails();
+    fetchUserRolesList();
   };
 
   return (
@@ -69,6 +99,10 @@ export const FilterListProvider = ({ children }) => {
         clientList,
         fetchContactList,
         contactList,
+        fetchUserDetails,
+        userDetails,
+        userRolesList,
+        fetchUserRolesList,
         parentFunction,
       }}
     >

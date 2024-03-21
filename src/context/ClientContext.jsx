@@ -1,13 +1,12 @@
-import React, { createContext, useState, useEffect } from "react";
 import axios from "axios";
+import React, { createContext, useState } from "react";
+import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
-import { parsePinnedString } from "../utils/helper/ParsePinnedString";
-import { pinnedString } from "../constants/PinnedString";
 
 export const ClientContext = createContext();
 
 export const ClientProvider = ({ children }) => {
-  const pinnedObject = parsePinnedString(pinnedString);
+  const { pinnedObject } = usePinnedData();
   const [clientData, setClientData] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);

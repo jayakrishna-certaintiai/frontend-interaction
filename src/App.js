@@ -49,6 +49,9 @@ function App() {
     fetchAlertData();
   }, []);
 
+  const userAccess = useHasAccessToFeature("F001", "P000000003");
+  const roleAccess = useHasAccessToFeature("F002", "P000000003");
+
   const routeConfigs = [
     {
       path: "portfolios",
@@ -105,7 +108,11 @@ function App() {
       element: <ReconciliationDetails />,
       isAuth: true,
     },
-    { path: "activity", element: <Activity />, isAuth: useHasAccessToFeature("F023", "P000000003") },
+    {
+      path: "activity",
+      element: <Activity />,
+      isAuth: useHasAccessToFeature("F023", "P000000003"),
+    },
     { path: "activity/info", element: <ActivityInfo />, isAuth: true },
     {
       path: "documents",
@@ -113,12 +120,20 @@ function App() {
       isAuth: useHasAccessToFeature("F029", "P000000003"),
     },
     { path: "news", element: <ComingSoon />, isAuth: false },
-    { path: "settings", element: <Settings />, isAuth: true },
     { path: "profile-settings", element: <ProfileSettings />, isAuth: true },
+    {
+      path: "settings",
+      element: <Settings />,
+      isAuth: userAccess || roleAccess,
+    },
     { path: "workflows", element: <ComingSoon />, isAuth: false },
     { path: "reports", element: <ComingSoon />, isAuth: false },
     { path: "users", element: <ComingSoon />, isAuth: true },
-    { path: "alerts", element: <Alerts />, isAuth: true },
+    {
+      path: "alerts",
+      element: <Alerts />,
+      isAuth: useHasAccessToFeature("F041", "P000000003"),
+    },
   ];
 
   return (

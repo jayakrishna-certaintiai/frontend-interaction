@@ -9,18 +9,19 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
 import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 import TimesheetInfoboxHeader from "../../components/Timesheets/TimesheetInfoboxHeader";
 import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
+import { FilterListContext } from "../../context/FiltersListContext";
 import { NotificationContext } from "../../context/NotificationContext";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { TimesheetContext } from "../../context/TimesheetContext";
-import { pinnedObject } from "../../constants/PinnedString";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -63,8 +64,14 @@ const tableData = {
 };
 
 function TimesheetDetails() {
-  const { fetchTimesheets, timesheetFilterState, timesheets, setCurrentState } =
-    useContext(TimesheetContext);
+  const { pinnedObject } = usePinnedData();
+  const {
+    fetchTimesheets,
+    timesheetFilterState,
+    timesheets,
+    setCurrentState,
+    currentState,
+  } = useContext(TimesheetContext);
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
@@ -77,6 +84,11 @@ function TimesheetDetails() {
   const [itemsPerPage, setItemsPerPage] = useState(10); // New state for items per page
   const [totalPages, setTotalPages] = useState(0);
   const [isLoading, setisLoading] = useState(false);
+  const { fetchUserDetails } = useContext(FilterListContext);
+  const [pinStates, setPinStates] = useState({
+    "All Timesheets": false,
+    "Recently Viewed": false,
+  });
 
   useEffect(() => {
     const fetchData = async () => {
@@ -200,6 +212,12 @@ function TimesheetDetails() {
   };
 
   useEffect(() => {
+    setCurrentState(
+      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    );
+  }, []);
+
+  useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
@@ -239,10 +257,8 @@ function TimesheetDetails() {
     } else {
       fetchTimesheets();
     }
-    setCurrentState(
-      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
-    );
-  }, []);
+  }, [currentState]);
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);
@@ -254,6 +270,86 @@ function TimesheetDetails() {
   const isDownload = useHasAccessToFeature("F018", "P000000006");
   const isSearchTask = useHasAccessToFeature("F024", "P000000009");
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Timesheets": pinnedObject.TIMESHEETS === "ALL",
+      "Recently Viewed": pinnedObject.TIMESHEETS === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.TIMESHEETS]);
+
+  const togglePinState = (selectedHeading) => {
+    setPinStates((prevStates) => {
+      const resetStates = Object.keys(prevStates).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {});
+
+      const newState = {
+        ...resetStates,
+        [selectedHeading]: !prevStates[selectedHeading],
+      };
+
+      const allFalse =
+        !newState["All Timesheets"] && !newState["Recently Viewed"];
+      if (allFalse) {
+        newState["All Timesheets"] = true;
+      }
+
+      return newState;
+    });
+  };
+
+  const updatePinState = async (newState) => {
+    const newPinnedObject = {
+      ...pinnedObject,
+      TIMESHEETS: newState,
+    };
+
+    const pinString = Object.entries(newPinnedObject)
+      .map(([key, value]) => `${key}:${value}`)
+      .join("|");
+
+    const config = {
+      method: "put",
+      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
+        "userid"
+      )}/edit-user`,
+      headers: { "Content-Type": "application/json" },
+      data: JSON.stringify({ pin: pinString }),
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(response.data);
+      fetchUserDetails();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    const newState = Object.keys(pinStates).find(
+      (key) => pinStates[key] === true
+    );
+
+    if (newState) {
+      const newStateValue = newState === "All Timesheets" ? "ALL" : "RV";
+
+      updatePinState(newStateValue)
+        .then(() => {
+          console.log(`Pin state updated to ${newStateValue}`);
+        })
+        .catch((error) => {
+          console.error("Failed to update pin state:", error);
+        });
+    }
+  }, [pinStates]);
 
   return (
     <>
@@ -274,14 +370,21 @@ function TimesheetDetails() {
           }}
         >
           <SearchboxHeader
-            type={"All Timesheets"}
+            type={
+              pinnedObject?.TIMESHEETS === "RV"
+                ? "Recently Viewed"
+                : "All Timesheets"
+            }
             onSearch={handleSearch}
-            data={Tsdata}
+            data={filteredData}
             latestUpdateTime={latestUpdateTime}
             items={["All Timesheets", "Recently Viewed"]}
             page="timesheet"
             onApplyFilters={applyFiltersAndFetch}
-            searchPermission={useHasAccessToFeature("F018", "P000000009")}            
+            searchPermission={useHasAccessToFeature("F018", "P000000009")}
+            onSelectedItem={handleSelectedHeaderItem}
+            isPinnedState={pinStates[currentState]}
+            onPinClicked={() => togglePinState(currentState)}
           />
           <Box
             sx={{
