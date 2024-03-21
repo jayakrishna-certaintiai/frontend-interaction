@@ -1,6 +1,7 @@
-import React from "react";
-import { Modal, Button, Box, Typography, Paper } from "@mui/material";
 import WarningIcon from "@mui/icons-material/Warning";
+import { Box, Modal, Paper, Typography } from "@mui/material";
+import React from "react";
+import FilledButton from "../button/FilledButton";
 
 const styles = {
   paperStyle: {
@@ -47,6 +48,7 @@ const styles = {
     justifyContent: "flex-end",
     px: 2,
     mb: 2,
+    gap: "10px",
   },
   flexBox: {
     display: "flex",
@@ -96,20 +98,18 @@ const ContactDeleteModal = ({ open, handleClose }) => {
         </Typography>
 
         <Box sx={styles.buttonBox}>
-          <Button
-            variant="contained"
-            sx={styles.buttonStyle}
+          <FilledButton
+            btnname={"Cancel"}
             onClick={handleClose}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            sx={styles.uploadButtonStyle}
-            // onClick={handleAddContact}
-          >
-            Delete Contact
-          </Button>
+            color={"#9F9F9F"}
+            Icon={<></>}
+          />
+          <FilledButton
+            btnname={"Delete Contact"}
+            onClick={handleClose}
+            color={"#FD5707"}
+            Icon={<></>}
+          />
         </Box>
       </Paper>
     </Modal>

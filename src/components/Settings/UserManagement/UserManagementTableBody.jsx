@@ -1,6 +1,17 @@
-import React from "react";
-import { TableBody, TableRow, TableCell } from "@mui/material";
+import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
+import EditIcon from "@mui/icons-material/Edit";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import {
+  IconButton,
+  Menu,
+  MenuItem,
+  TableBody,
+  TableCell,
+  TableRow,
+} from "@mui/material";
+import React, { useState } from "react";
+import EditUserModal from "./EditUserModal";
+import UserDeactivateModal from "./UserDeactivateModal";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -17,11 +28,35 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
+const menuitemStyle = {
+  mx: 0.5,
+  fontSize: "13px",
+  "&:hover": { backgroundColor: "rgba(253, 87, 7, 0.1)" },
+};
+
+const iconStyle = { fontSize: "18px", mr: 0.5 };
+
 function UserManagementTableBody({ filledRows }) {
-  // const rows = Array.from(
-  //   { length: 20 },
-  //   (_, index) => filledRows?.[index] || null
-  // );
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modal2Open, setModal2Open] = useState(false);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
+  const handleModal2Close = () => {
+    setModal2Open(false);
+  };
+
   return (
     <>
       <TableBody>
@@ -39,11 +74,39 @@ function UserManagementTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.lastSignin || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              <MoreVertIcon sx={{ color: "#9F9F9F" }} />
+              {row?.firstName && (
+                <IconButton onClick={(e) => handleClick(e)} sx={{ padding: 0 }}>
+                  <MoreVertIcon sx={{ color: "#9F9F9F" }} />
+                </IconButton>
+              )}
             </TableCell>
           </TableRow>
         ))}
       </TableBody>
+      <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+        <MenuItem
+          onClick={() => {
+            setModal2Open(!modal2Open);
+            handleClose();
+          }}
+          sx={menuitemStyle}
+        >
+          <EditIcon sx={iconStyle} />
+          Edit User
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
+            setModalOpen(!modalOpen);
+            handleClose();
+          }}
+          sx={menuitemStyle}
+        >
+          <DeleteForeverIcon sx={iconStyle} />
+          Deactivate User
+        </MenuItem>
+      </Menu>
+      <EditUserModal open={modal2Open} handleClose={handleModal2Close} />
+      <UserDeactivateModal open={modalOpen} handleClose={handleModalClose} />
     </>
   );
 }
