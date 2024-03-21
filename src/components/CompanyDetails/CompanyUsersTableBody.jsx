@@ -18,23 +18,28 @@ const cellLinkStyle = {
 };
 
 function CompanyUsersTableBody({ filledRows }) {
-  const rows = Array.from(
-    { length: 10 },
-    (_, index) => filledRows?.[index] || null
-  );
+  // const rows = Array.from(
+  //   { length: 10 },
+  //   (_, index) => filledRows?.[index] || null
+  // );
 
   return (
     <>
       <TableBody>
-        {rows?.map((row, rowIndex) => (
+        {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={{ ...cellLinkStyle}}>
-              {row?.name}
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
+              {row?.firstName && row?.lastName
+                ? row?.firstName + " " + row?.lastName
+                : ""}
+              F
             </TableCell>
             <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textAlign:"left"}}>{row?.email || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {row?.email || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.lastLogin || ""}</TableCell>
             <TableCell sx={cellStyle}>
               <MoreVertIcon sx={{ color: "#9F9F9F" }} />

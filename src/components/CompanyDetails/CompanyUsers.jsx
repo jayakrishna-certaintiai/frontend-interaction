@@ -1,9 +1,10 @@
-import { Box, Button, Table, TableContainer } from "@mui/material";
-import React from "react";
-import PanelTableHeader from "../Timesheets/MainPanel/PanelTableHeader";
+import { Box, Table, TableContainer } from "@mui/material";
+import React, { useState } from "react";
 import UpdationDetails2 from "../Common/UpdationDetails2";
-import AddIcon from "@mui/icons-material/Add";
+import PanelTableHeader from "../Timesheets/MainPanel/PanelTableHeader";
+import FilledButton from "../button/FilledButton";
 import CompanyUsersTableBody from "./CompanyUsersTableBody";
+import UserManagementModal from "../Settings/UserManagement/UserManagementModal";
 
 const tableData = {
   columns: [
@@ -28,7 +29,17 @@ const tableData = {
   ],
 };
 
-function CompanyUsers() {
+function CompanyUsers({ userList, latestUpdateTime, modifiedBy, fetchUsers }) {
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
   return (
     <>
       <Box
@@ -40,30 +51,25 @@ function CompanyUsers() {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2 items={12} />
-          <Button
-            sx={{
-              textTransform: "capitalize",
-              borderRadius: "20px",
-              backgroundColor: "#00A398",
-              color: "white",
-              mr: 2,
-              "&:hover": {
-                backgroundColor: "#00A398",
-              },
-            }}
-          >
-            <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-            New User
-          </Button>
+          <UpdationDetails2
+            items={userList?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
+          />
+          <FilledButton btnname={"New User"} onClick={handleUploadClick} />
         </Box>
+        <UserManagementModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+          fetchUsersList={fetchUsers}
+        />
       </Box>
       <Box>
         <TableContainer
           sx={{
             width: "100%",
-            maxWidth: "46vw",
             overflowX: "auto",
+            maxHeight: "50vh",
             // scrollbarWidth: "none",
             // msOverflowStyle: "none",
             // "&::-webkit-scrollbar": {
@@ -71,9 +77,9 @@ function CompanyUsers() {
             // },
           }}
         >
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <Table stickyHeader aria-label="simple table">
             <PanelTableHeader tableData={tableData} />
-            <CompanyUsersTableBody filledRows={tableData.rows} />
+            <CompanyUsersTableBody filledRows={userList} />
           </Table>
         </TableContainer>
       </Box>
