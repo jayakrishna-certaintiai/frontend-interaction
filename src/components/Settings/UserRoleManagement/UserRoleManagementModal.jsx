@@ -179,7 +179,9 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
                 stickyHeader
               >
                 <TableHeader2 tableData={userRoleTableData} />
-                <UserRoleManagementTableBody filledRows={userRoleTableData} />
+                <UserRoleManagementTableBody
+                  selectedRole={userRoleTableData.rows}
+                />
               </Table>
             </TableContainer>
           </Box>
