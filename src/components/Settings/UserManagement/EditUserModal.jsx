@@ -121,7 +121,7 @@ const EditUserModal = ({ open, handleClose, fetchUsers, userToBeEdited }) => {
 
   useEffect(() => {
     fetchUserDetail();
-  }, [userToBeEdited]);
+  }, [open, userToBeEdited]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -141,7 +141,12 @@ const EditUserModal = ({ open, handleClose, fetchUsers, userToBeEdited }) => {
           />
         </Box>
         <Box sx={styles.transitionStyles}>
-          <EditUser fetchUsersList={fetchUsers} data={details?.[0]} userToBeEdited={userToBeEdited}/>
+          <EditUser
+            fetchUsersList={fetchUsers}
+            data={details?.[0]}
+            userToBeEdited={userToBeEdited}
+            handleClose={handleClose}
+          />
         </Box>
       </Paper>
     </Modal>
