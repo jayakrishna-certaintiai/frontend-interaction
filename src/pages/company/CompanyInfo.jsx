@@ -454,6 +454,7 @@ function CompanyInfo() {
           >
             <InfoboxHeader
               head={data?.companyName}
+              data={data}
               page={"companies"}
               comId={companyId}
               fetchCompanyContacts={fetchCompanyContacts}
