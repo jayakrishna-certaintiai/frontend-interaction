@@ -7,14 +7,11 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
-import { useAuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
-import { NotificationContext } from "../../context/NotificationContext";
-import { FilterListContext } from "../../context/FiltersListContext";
 
 const validationSchema = yup.object({
   Email: yup
@@ -71,9 +68,6 @@ function ForgetPassword({ setIsLoginView }) {
   const Header = ["Forgot Password", "Enter OTP"];
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
-  const { login, setAuthState } = useAuthContext();
-  const { fetchAlertData } = useContext(NotificationContext);
-  const { parentFunction } = useContext(FilterListContext);
   const [step, setStep] = useState(0);
   const navigate = useNavigate();
 
@@ -81,6 +75,8 @@ function ForgetPassword({ setIsLoginView }) {
     initialValues: {
       Email: "",
       Password: "",
+      ResetPassword: "",
+      OTP: ""
     },
 
     // validationSchema: validationSchema,
@@ -89,7 +85,6 @@ function ForgetPassword({ setIsLoginView }) {
     },
   });
 
-  const handleStepChange = () => {};
 
   const handleFormSubmit = async (values) => {
     toast.promise(
@@ -99,29 +94,35 @@ function ForgetPassword({ setIsLoginView }) {
             email: values.Email,
             password: values.Password,
           });
-
-          const { rolesInfo, userInfo, tokens } = response.data.data;
-          login();
-          localStorage.setItem("userid", userInfo?.userId);
-          localStorage.setItem("tokens", JSON.stringify(tokens));
-          localStorage.setItem(
-            "role",
-            JSON.stringify({
-              isLoggedIn: true,
-              userInfo,
-              tokens,
-              rolesInfo,
-            })
+          console.log("response");
+        } catch (error) {
+          console.error(
+            "Login error",
+            error.response?.data || "Something went wrong"
           );
-          setAuthState({
-            isLoggedIn: true,
-            userInfo,
-            tokens,
-            rolesInfo,
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
+        }
+      })(),
+      {
+        loading: "Login...",
+        success: (response) => response.data.message || "Login successfull",
+        error: (response) =>
+          response.data?.error?.message || "Failed to login.",
+      }
+    );
+  };
+
+  const handleOtpSubmission = async (values) => {
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
+            email: values.Email,
+            password: values.Password,
           });
-          navigate("/");
-          parentFunction();
-          fetchAlertData();
+          console.log("response");
         } catch (error) {
           console.error(
             "Login error",
@@ -148,10 +149,6 @@ function ForgetPassword({ setIsLoginView }) {
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
   };
-
-  useEffect(() => {
-    setPassword(formik.values.Password);
-  }, [formik.values.Password]);
 
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
@@ -190,7 +187,9 @@ function ForgetPassword({ setIsLoginView }) {
           <div className="form-btn" style={styles.formBtn}>
             <div
               style={styles.forgotPassword}
-              onClick={(e) => setIsLoginView(true)}
+              onClick={
+                (e) => setIsLoginView(true)
+              }
             >
               Back to SignIn
             </div>
@@ -204,7 +203,7 @@ function ForgetPassword({ setIsLoginView }) {
         </>
       );
     }
-    if (step === 1) {
+    if (step == 1) {
       return (
         <>
           <div className="form-group">
@@ -213,14 +212,14 @@ function ForgetPassword({ setIsLoginView }) {
             </div>
           </div>
           <div className="form-group">
-            <div className="label">Email Address</div>
+            <div className="label">OTP</div>
             <FormControl fullWidth>
               <InputBase
                 fullWidth
                 type="text"
                 className="input-border"
-                placeholder="enter email address"
-                name="Email"
+                placeholder="enter OTP"
+                name="OTP"
                 value={formik.values.Email}
                 onChange={formik.handleChange}
                 variant="standard"
@@ -271,8 +270,8 @@ function ForgetPassword({ setIsLoginView }) {
               <InputBase
                 fullWidth
                 type={showPassword ? "text" : "password"}
-                placeholder="enter password"
-                name="Password"
+                placeholder="Re-enter password"
+                name="ResetPassword"
                 className="input-border"
                 value={password}
                 onChange={handlePasswordChange}
@@ -304,7 +303,7 @@ function ForgetPassword({ setIsLoginView }) {
             </div>
             <button
               style={styles.signInButton}
-              onClick={setIsLoginView(true)}
+              onClick={() =>setIsLoginView(true)}
             >
               Change Password
             </button>
