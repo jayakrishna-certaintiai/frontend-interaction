@@ -27,7 +27,8 @@ import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
 import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 import { NotificationContext } from "./context/NotificationContext";
-import ProfileSettings from "./components/ProfileSettings";
+import ProfileSettings from "./pages/profileSettings/ProfileSettings";
+
 // const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
 
 function App() {

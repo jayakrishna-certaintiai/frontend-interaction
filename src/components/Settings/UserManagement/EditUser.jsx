@@ -5,13 +5,11 @@ import { useFormik } from "formik";
 import React, { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
-import { mixed } from "yup";
 import { BaseURL } from "../../../constants/Baseurl";
 import { timeZones } from "../../../constants/Timezones";
 import { fetchCitiesForStateAndCountry } from "../../../utils/helper/FetchCitiesForStateAndCountry ";
 import { fetchStatesForCountry } from "../../../utils/helper/FetchStatesForCountry ";
 import InputBox from "../../Common/InputBox";
-import MultiSelectBox from "../../Common/MultiSelectBox";
 import SelectBox from "../../Common/SelectBox";
 
 const styles = {
@@ -141,13 +139,12 @@ function EditUser({
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log("values:", values);
       editContact(values)
         .then(() => {
           editContactFormik.resetForm();
         })
         .catch((error) => {
-          console.error("Error adding user:", error);
+          console.error("Error editing user:", error);
         });
     },
   });
