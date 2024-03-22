@@ -25,6 +25,16 @@ const validationSchema = yup.object({
       "Password must contain at least 8 characters, one uppercase, one number and one special case character"
     )
     .required("Password is required"),
+  ResetPassword: yup
+    .string("Enter your password")
+    .matches(
+      /^.*(?=.{8,})((?=.*[!@#$%^&*()\-_=+{};:,<.>]){1})(?=.*\d)((?=.*[a-z]){1})((?=.*[A-Z]){1}).*$/,
+      "Password must contain at least 8 characters, one uppercase, one number and one special case character"
+    )
+    .required("Password is required"),
+  OTP: yup
+    .string("Enter your OTP")
+    .required("Email is required")
 });
 
 const styles = {
@@ -67,7 +77,9 @@ const styles = {
 function ForgetPassword({ setIsLoginView }) {
   const Header = ["Forgot Password", "Enter OTP"];
   const [showPassword, setShowPassword] = useState(false);
+  const [showResetPassword, setShowResetPassword] = useState(false);
   const [password, setPassword] = useState("");
+  const [resetPassword, setResetPassword] = useState("");
   const [step, setStep] = useState(0);
   const navigate = useNavigate();
 
@@ -87,17 +99,24 @@ function ForgetPassword({ setIsLoginView }) {
 
 
   const handleFormSubmit = async (values) => {
+    console.log(values);
     toast.promise(
       (async () => {
         try {
-          const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
-            email: values.Email,
-            password: values.Password,
+          // check otp
+          const response = await axios.post(`${BaseURL}/api/v1/auth/verify-otp`, {
+            inputedOtp: values.OTP,
           });
+          const resetResponse = await axios.post(`${BaseURL}/api/v1/auth/verify-otp`, {
+            email: values.Email, 
+            newPassword:values.Password, 
+            confirmNewPassword: values.ResetPassword
+          });
+          // reset password
           console.log("response");
         } catch (error) {
           console.error(
-            "Login error",
+            "Forgot Password error, something went wrong",
             error.response?.data || "Something went wrong"
           );
           throw error.response
@@ -106,44 +125,20 @@ function ForgetPassword({ setIsLoginView }) {
         }
       })(),
       {
-        loading: "Login...",
-        success: (response) => response.data.message || "Login successfull",
+        loading: "Password Change",
+        success: (response) => response.data.message || "Password Change Successful",
         error: (response) =>
-          response.data?.error?.message || "Failed to login.",
-      }
-    );
-  };
-
-  const handleOtpSubmission = async (values) => {
-    toast.promise(
-      (async () => {
-        try {
-          const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
-            email: values.Email,
-            password: values.Password,
-          });
-          console.log("response");
-        } catch (error) {
-          console.error(
-            "Login error",
-            error.response?.data || "Something went wrong"
-          );
-          throw error.response
-            ? error.response
-            : new Error("Network or server error");
-        }
-      })(),
-      {
-        loading: "Login...",
-        success: (response) => response.data.message || "Login successfull",
-        error: (response) =>
-          response.data?.error?.message || "Failed to login.",
+          response.data?.error?.message || "Failed to Change Password.",
       }
     );
   };
 
   const handleClickShowPassword = () => {
     setShowPassword(!showPassword);
+  };
+
+  const handleClickShowResetPassword = () => {
+    setShowResetPassword(!showResetPassword);
   };
 
   const handleMouseDownPassword = (event) => {
@@ -153,6 +148,11 @@ function ForgetPassword({ setIsLoginView }) {
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
     formik.setFieldValue("Password", e.target.value);
+  };
+
+  const handleResetPasswordChange = (e) => {
+    setResetPassword(e.target.value);
+    formik.setFieldValue("ResetPassword", e.target.value);
   };
 
   const renderSteps = (step) => {
@@ -203,12 +203,13 @@ function ForgetPassword({ setIsLoginView }) {
         </>
       );
     }
-    if (step == 1) {
+    if (step === 1) {
       return (
         <>
           <div className="form-group">
             <div className="label">
-              Enter the 4-digit OTP received on certainti@certainti.ai
+              Enter the 4-digit OTP received on 
+              <span>{` ${formik.values.Email}`}</span>
             </div>
           </div>
           <div className="form-group">
@@ -220,15 +221,10 @@ function ForgetPassword({ setIsLoginView }) {
                 className="input-border"
                 placeholder="enter OTP"
                 name="OTP"
-                value={formik.values.Email}
+                value={formik.values.OTP}
                 onChange={formik.handleChange}
                 variant="standard"
               />
-              {formik.touched.Email && Boolean(formik.errors.Email) ? (
-                <p style={{ color: "red" }}>
-                  {formik.touched.Email && formik.errors.Email}
-                </p>
-              ) : null}
             </FormControl>
           </div>
           <div className="form-group">
@@ -269,22 +265,22 @@ function ForgetPassword({ setIsLoginView }) {
             <FormControl fullWidth>
               <InputBase
                 fullWidth
-                type={showPassword ? "text" : "password"}
+                type={showResetPassword ? "text" : "password"}
                 placeholder="Re-enter password"
                 name="ResetPassword"
                 className="input-border"
-                value={password}
-                onChange={handlePasswordChange}
+                value={resetPassword}
+                onChange={handleResetPasswordChange}
                 variant="standard"
                 endAdornment={
                   <InputAdornment position="end">
                     <IconButton
                       aria-label="toggle password visibility"
-                      onClick={handleClickShowPassword}
+                      onClick={handleClickShowResetPassword}
                       onMouseDown={handleMouseDownPassword}
                       edge="end"
                     >
-                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                      {showResetPassword ? <VisibilityOff /> : <Visibility />}
                     </IconButton>
                   </InputAdornment>
                 }
@@ -303,7 +299,8 @@ function ForgetPassword({ setIsLoginView }) {
             </div>
             <button
               style={styles.signInButton}
-              onClick={() =>setIsLoginView(true)}
+              // onClick={() =>setIsLoginView(true)}
+              type="submit"
             >
               Change Password
             </button>
