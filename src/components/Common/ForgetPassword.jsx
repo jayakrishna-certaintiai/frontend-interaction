@@ -7,7 +7,7 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
@@ -34,7 +34,7 @@ const validationSchema = yup.object({
     .required("Password is required"),
   OTP: yup
     .string("Enter your OTP")
-    .required("Email is required")
+    .required("OTP is required")
 });
 
 const styles = {
@@ -97,23 +97,51 @@ function ForgetPassword({ setIsLoginView }) {
     },
   });
 
+  const intiateOTP = () =>{toast.promise(
+    (async () => {
+      try {
+        // initiate otp
+        const responseOTP = await axios.post(`${BaseURL}/api/v1/auth/forgot-password`, {
+          email: formik.values.Email
+        });
+        setStep(1)
+
+      } catch (error) {
+        console.error(
+          "OTP initiated for forget Password",
+          error.response?.data || "Something went wrong"
+        );
+        throw error.response
+          ? error.response
+          : new Error("Network or server error");
+      }
+    })(),
+    {
+      loading: "Initiated password change. Check you mail for OTP",
+      success: (response) => response.data.message || "Password Change Successful",
+      error: (response) =>
+        response.data?.error?.message || "Failed to Change Password.",
+    }
+  );
+
+  }
+
 
   const handleFormSubmit = async (values) => {
     console.log(values);
     toast.promise(
       (async () => {
         try {
+          // check password and confirm password.
+          if(values.Password !== values.ResetPassword){
+            throw new Error("Password and reset Password doesn't match")
+          }
           // check otp
           const response = await axios.post(`${BaseURL}/api/v1/auth/verify-otp`, {
             inputedOtp: values.OTP,
+            email: values.Email,
+            newPassword: values.Password
           });
-          const resetResponse = await axios.post(`${BaseURL}/api/v1/auth/verify-otp`, {
-            email: values.Email, 
-            newPassword:values.Password, 
-            confirmNewPassword: values.ResetPassword
-          });
-          // reset password
-          console.log("response");
         } catch (error) {
           console.error(
             "Forgot Password error, something went wrong",
@@ -127,8 +155,10 @@ function ForgetPassword({ setIsLoginView }) {
       {
         loading: "Password Change",
         success: (response) => response.data.message || "Password Change Successful",
-        error: (response) =>
-          response.data?.error?.message || "Failed to Change Password.",
+        error: (response) =>{
+          console.log(response);
+          return response.data?.error?.message || "Failed to Change Password."
+        }
       }
     );
   };
@@ -195,7 +225,11 @@ function ForgetPassword({ setIsLoginView }) {
             </div>
             <button
               style={styles.signInButton}
-              onClick={() => setStep(1)}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                intiateOTP ()
+              }}
             >
               Continue
             </button>
