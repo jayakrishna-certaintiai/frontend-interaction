@@ -9,10 +9,10 @@ const styles = {
     fontWeight: "400",
   },
   boxStyle: { display: "flex", flexDirection: "column" },
-  inputBase: {
+  inputBase: (width) => ({
     "& .MuiInputBase-root": {
       height: "32px",
-      width: "210px",
+      width: width,
       borderRadius: "20px",
       "& input": {
         padding: "0 0px",
@@ -26,12 +26,7 @@ const styles = {
     "& .MuiAutocomplete-inputRoot": {
       padding: "0 !important",
     },
-  },
-  menuPaper: {
-    maxHeight: "250px",
-    width: "200px",
-    overflow: "auto",
-  },
+  }),
 };
 
 export default function SelectBox({
@@ -40,6 +35,7 @@ export default function SelectBox({
   name = "",
   formik,
   required = false,
+  width = "210px",
   disabled = false,
 }) {
   const handleAutocompleteChange = (event, newValue) => {
@@ -67,7 +63,7 @@ export default function SelectBox({
           <TextField
             {...params}
             variant="outlined"
-            sx={styles.inputBase}
+            sx={styles.inputBase(width)}
             placeholder={`Select ${label}`}
           />
         )}

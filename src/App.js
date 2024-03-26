@@ -1,10 +1,16 @@
-import { useContext, useEffect } from "react";
+import { Suspense, lazy, useContext, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import Wrapper from "./components/Common/Wrapper";
 import LoginLayout from "./components/Routes/LoginLayout";
 import { useAuthContext } from "./context/AuthProvider";
 import { FilterListContext } from "./context/FiltersListContext";
+import { NotificationContext } from "./context/NotificationContext";
+import ComingSoon from "./pages/filler/ComingSoon";
+import PageNotFound from "./pages/filler/PageNotFound";
+import Home from "./pages/home/Home";
+import Login from "./pages/login/Login";
+import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 import Activity from "./pages/activity/Activity";
 import ActivityInfo from "./pages/activity/ActivityInfo";
 import Alerts from "./pages/alerts/Alerts";
@@ -13,10 +19,6 @@ import CompanyInfo from "./pages/company/CompanyInfo";
 import ContactDetails from "./pages/contacts/ContactDetails";
 import Contacts from "./pages/contacts/Contacts";
 import Documents from "./pages/documents/Documents";
-import ComingSoon from "./pages/filler/ComingSoon";
-import PageNotFound from "./pages/filler/PageNotFound";
-import Home from "./pages/home/Home";
-import Login from "./pages/login/Login";
 import Portfolios from "./pages/portfolios/Portfolios";
 import Projects from "./pages/projects/Projects";
 import ProjectsInfo from "./pages/projects/ProjectsInfo";
@@ -25,11 +27,24 @@ import Reconciliations from "./pages/reconciliations/Reconciliations";
 import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
-import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
-import { NotificationContext } from "./context/NotificationContext";
-import ProfileSettings from "./pages/profileSettings/ProfileSettings";
-
-// const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
+import ProfileSettings from "./components/ProfileSettings";
+// const Activity = lazy(() => import("./pages/activity/Activity"));
+// const ActivityInfo = lazy(() => import("./pages/activity/ActivityInfo"));
+// const Alerts = lazy(() => import("./pages/alerts/Alerts"));
+// const Companies = lazy(() => import("./pages/company/Companies"));
+// const CompanyInfo = lazy(() => import("./pages/company/CompanyInfo"));
+// const ContactDetails = lazy(() => import("./pages/contacts/ContactDetails"));
+// const Contacts = lazy(() => import("./pages/contacts/Contacts"));
+// const Documents = lazy(() => import("./pages/documents/Documents"));
+// const Portfolios = lazy(() => import("./pages/portfolios/Portfolios"));
+// const Projects = lazy(() => import("./pages/projects/Projects"));
+// const ProjectsInfo = lazy(() => import("./pages/projects/ProjectsInfo"));
+// const ReconciliationDetails = lazy(() => import("./pages/reconciliations/ReconciliationDetails"));
+// const Reconciliations = lazy(() => import("./pages/reconciliations/Reconciliations"));
+// const Settings = lazy(() => import("./pages/settings/Settings"));
+// const TimesheetDetails = lazy(() => import("./pages/timesheets/TimesheetDetails"));
+// const Timesheets = lazy(() => import("./pages/timesheets/Timesheets"));
+// const ProfileSettings = lazy(() => import("./components/ProfileSettings"));
 
 function App() {
   const { authState, setAuthState } = useAuthContext();
@@ -138,6 +153,7 @@ function App() {
   ];
 
   return (
+    // <Suspense fallback={<div>Loading...</div>}>
     <Routes>
       <Route path="/login" element={<LoginLayout />}>
         <Route index element={<Login />} />
@@ -173,6 +189,7 @@ function App() {
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
+    // </Suspense>
   );
 }
 
