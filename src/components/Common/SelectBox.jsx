@@ -36,6 +36,7 @@ export default function SelectBox({
   formik,
   required = false,
   width = "210px",
+  disabled = false,
 }) {
   const handleAutocompleteChange = (event, newValue) => {
     formik.setFieldValue(name, newValue ? newValue.id : "");
@@ -67,6 +68,7 @@ export default function SelectBox({
           />
         )}
         name={name}
+        disabled={disabled}
       />
       {formik.touched[name] && Boolean(formik.errors[name]) ? (
         <p style={{ color: "red" }}>

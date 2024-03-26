@@ -1,6 +1,8 @@
 import CancelIcon from "@mui/icons-material/Cancel";
 import { Box, Modal, Paper, Typography } from "@mui/material";
-import React, { useContext } from "react";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
+import { BaseURL } from "../../../constants/Baseurl";
 import { FilterListContext } from "../../../context/FiltersListContext";
 import EditUser from "./EditUser";
 
@@ -97,9 +99,29 @@ const styles = {
   },
 };
 
-const EditUserModal = ({ open, handleClose, fetchUsersList }) => {
+const EditUserModal = ({ open, handleClose, fetchUsers, userToBeEdited }) => {
   const { contactList, userRolesList, clientList } =
     useContext(FilterListContext);
+  const [details, setDetails] = useState([]);
+
+  const fetchUserDetail = async () => {
+    if (localStorage.getItem("userid")) {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/users/${localStorage.getItem(
+            "userid"
+          )}/1/get-user-details?userIds=['${userToBeEdited}']`
+        );
+        setDetails(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
+
+  useEffect(() => {
+    fetchUserDetail();
+  }, [open, userToBeEdited]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -119,7 +141,12 @@ const EditUserModal = ({ open, handleClose, fetchUsersList }) => {
           />
         </Box>
         <Box sx={styles.transitionStyles}>
-          <EditUser />
+          <EditUser
+            fetchUsersList={fetchUsers}
+            data={details?.[0]}
+            userToBeEdited={userToBeEdited}
+            handleClose={handleClose}
+          />
         </Box>
       </Paper>
     </Modal>
