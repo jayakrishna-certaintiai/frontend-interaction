@@ -8,10 +8,6 @@ import { BaseURL } from "../../../constants/Baseurl";
 
 const ResetPassword = () =>{
     const validationSchema = yup.object({
-      email: yup
-        .string("Email")
-        .required("Email is required")
-        .email("Email is not valid"),
       oldPassword: yup
         .string("Enter your old password")
         .required("Old Password is required"),
@@ -25,12 +21,11 @@ const ResetPassword = () =>{
 
     const resetPasswordFormik = useFormik({
       initialValues: {
-        email: "consultant@certainti.ai",
         oldPassword: "",
         newPassword: "",
         confirmNewPassword: ""
       },  
-       // validationSchema: validationSchema,
+      validationSchema: validationSchema,
       onSubmit: (values) => {
         console.log(values);
         handleResetFormSubmit(values)
@@ -41,8 +36,10 @@ const ResetPassword = () =>{
       toast.promise(
         (async () => {
           try {
+            const email = JSON.parse(localStorage.getItem('role'))?.userInfo?.email;
+            console.log(email);
             const response = await axios.post(`${BaseURL}/api/v1/auth/reset-password`, {
-              email: "consultant@certainti.ai", 
+              email, 
               password: values.oldPassword, 
               newPassword: values.newPassword, 
               confirmNewPassword: values.confirmNewPassword

@@ -8,7 +8,6 @@ import {
 import axios from "axios";
 import { useFormik } from "formik";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
@@ -94,7 +93,6 @@ function ForgetPassword({ setIsLoginView }) {
   const [password, setPassword] = useState("");
   const [resetPassword, setResetPassword] = useState("");
   const [step, setStep] = useState(0);
-  const navigate = useNavigate();
 
   const formik = useFormik({
     initialValues: {
@@ -114,14 +112,14 @@ function ForgetPassword({ setIsLoginView }) {
     (async () => {
       try {
         // initiate otp
-        await axios.post(`${BaseURL}/api/v1/auth/forgot-password`, {
+        let response = await axios.post(`${BaseURL}/api/v1/auth/forgot-password`, {
           email: formik.values.Email
         });
         setStep(1)
-        return 0
+        return response
       } catch (error) {
         console.error(
-          "OTP initiated for forget Password",
+          "Error eith OTP initiation for forgot Password",
           error.response?.data || "Something went wrong"
         );
         throw error.response
@@ -132,8 +130,9 @@ function ForgetPassword({ setIsLoginView }) {
     {
       loading: "Initiated password change. Check you mail for OTP",
       success: (response) => response.data.message || "Password Change Initialted",
-      error: (response) =>
-        response.data?.error?.message || "Failed to Change Password.",
+      error: (response) =>{
+        return response.data?.error?.message || "Failed to Change Password."
+      }
     }
   );
 
@@ -154,9 +153,7 @@ function ForgetPassword({ setIsLoginView }) {
             email: values.Email,
             newPassword: values.Password
           });
-          if(response.data.success){
-            navigate('/login')
-          }
+          return response
         } catch (error) {
           console.error(
             "Forgot Password error, something went wrong",
@@ -171,7 +168,6 @@ function ForgetPassword({ setIsLoginView }) {
         loading: "Password Change",
         success: (response) => response.data.message || "Password Change Successful",
         error: (response) =>{
-          console.log(response);
           return response.data?.error?.message || "Failed to Change Password."
         }
       }
@@ -257,7 +253,7 @@ function ForgetPassword({ setIsLoginView }) {
         <>
           <div className="form-group">
             <div className="label">
-              Enter the 4-digit OTP received on 
+              Enter the OTP received on 
               <span style={styles.forgotPasswordEmail}>{` ${formik.values.Email}`}</span>
             </div>
           </div>
