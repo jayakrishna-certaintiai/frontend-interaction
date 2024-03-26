@@ -41,6 +41,7 @@ const styles = {
   container: {
     display: "flex",
     flexDirection: "column",
+    maxWidth: '260px'
   },
   title: {
     fontSize: "25px",
@@ -72,6 +73,18 @@ const styles = {
     border: "none",
     cursor: "pointer",
   },
+  forgotPasswordButton: {
+    color: "white",
+    backgroundColor: "#00A398",
+    borderRadius: "20px",
+    height: "30px",
+    width: "150px",
+    border: "none",
+    cursor: "pointer",
+  },
+  forgotPasswordEmail : {
+    color: "rgb(0, 163, 152)"
+  }
 };
 
 function ForgetPassword({ setIsLoginView }) {
@@ -91,7 +104,7 @@ function ForgetPassword({ setIsLoginView }) {
       OTP: ""
     },
 
-    // validationSchema: validationSchema,
+    validationSchema: validationSchema,
     onSubmit: (values) => {
       handleFormSubmit(values);
     },
@@ -101,11 +114,11 @@ function ForgetPassword({ setIsLoginView }) {
     (async () => {
       try {
         // initiate otp
-        const responseOTP = await axios.post(`${BaseURL}/api/v1/auth/forgot-password`, {
+        await axios.post(`${BaseURL}/api/v1/auth/forgot-password`, {
           email: formik.values.Email
         });
         setStep(1)
-
+        return 0
       } catch (error) {
         console.error(
           "OTP initiated for forget Password",
@@ -118,7 +131,7 @@ function ForgetPassword({ setIsLoginView }) {
     })(),
     {
       loading: "Initiated password change. Check you mail for OTP",
-      success: (response) => response.data.message || "Password Change Successful",
+      success: (response) => response.data.message || "Password Change Initialted",
       error: (response) =>
         response.data?.error?.message || "Failed to Change Password.",
     }
@@ -128,7 +141,6 @@ function ForgetPassword({ setIsLoginView }) {
 
 
   const handleFormSubmit = async (values) => {
-    console.log(values);
     toast.promise(
       (async () => {
         try {
@@ -138,10 +150,13 @@ function ForgetPassword({ setIsLoginView }) {
           }
           // check otp
           const response = await axios.post(`${BaseURL}/api/v1/auth/verify-otp`, {
-            inputedOtp: values.OTP,
+            inputedOtp: parseInt(values.OTP),
             email: values.Email,
             newPassword: values.Password
           });
+          if(response.data.success){
+            navigate('/login')
+          }
         } catch (error) {
           console.error(
             "Forgot Password error, something went wrong",
@@ -190,7 +205,7 @@ function ForgetPassword({ setIsLoginView }) {
       return (
         <>
           <div className="form-group">
-            <div className="label">
+            <div>
               Enter the email address associated with your Certainti account.
             </div>
           </div>
@@ -243,7 +258,7 @@ function ForgetPassword({ setIsLoginView }) {
           <div className="form-group">
             <div className="label">
               Enter the 4-digit OTP received on 
-              <span>{` ${formik.values.Email}`}</span>
+              <span style={styles.forgotPasswordEmail}>{` ${formik.values.Email}`}</span>
             </div>
           </div>
           <div className="form-group">
@@ -295,7 +310,7 @@ function ForgetPassword({ setIsLoginView }) {
             </FormControl>
           </div>
           <div className="form-group">
-            <div className="label">Password</div>
+            <div className="label">Confirm Password</div>
             <FormControl fullWidth>
               <InputBase
                 fullWidth
@@ -332,8 +347,7 @@ function ForgetPassword({ setIsLoginView }) {
               Change Email
             </div>
             <button
-              style={styles.signInButton}
-              // onClick={() =>setIsLoginView(true)}
+              style={styles.forgotPasswordButton}
               type="submit"
             >
               Change Password
