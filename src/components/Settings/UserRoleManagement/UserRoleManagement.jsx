@@ -26,6 +26,7 @@ import {
   flattenRolesData,
   flattenAddRolesData,
 } from "../../../utils/helper/UserRoleUtils";
+import toast, { Toaster } from "react-hot-toast";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -81,6 +82,8 @@ function UserRoleManagement() {
   const [isEditMode, setIsEditMode] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedRole, setSelectedRole] = useState([]);
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [search, setSearch] = useState("");
 
   const handleEditClick = () => {
     setIsEditMode(true);
@@ -92,21 +95,38 @@ function UserRoleManagement() {
   };
 
   const handleSaveChangesClick = async () => {
-    try {
-      const response = await axios.post(
-        `${BaseURL}/api/v1/users/settings/${localStorage.getItem(
-          "userid"
-        )}/edit-role-feature`,
-        {
-          body: changedPermission,
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(
+            `${BaseURL}/api/v1/users/settings/${localStorage.getItem(
+              "userid"
+            )}/edit-role-feature`,
+            {
+              body: changedPermission,
+            }
+          );
+          setIsEditMode(false);
+          setChangedPermission([]);
+          fetchUserRolesInfo();
+        } catch (error) {
+          console.error(
+            "server error",
+            error.response?.data || "Something went wrong"
+          );
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
         }
-      );
-      setIsEditMode(false);
-      setChangedPermission([]);
-      fetchUserRolesInfo();
-    } catch (error) {
-      console.error(error);
-    }
+      })(),
+      {
+        loading: "Updating role...",
+        success: (response) =>
+          response.data.message || "Role updated successfully",
+        error: (response) =>
+          response.data?.error?.message || "Failed to updated role.",
+      }
+    );
   };
 
   const handleUploadClick = () => {
@@ -150,6 +170,18 @@ function UserRoleManagement() {
       setselectedAddRoleState(flattenAddRolesData(selectedRoleInfo));
     }
   }, []);
+
+  useEffect(() => {
+    if (selectedRole) {
+      const filteredData = selectedRole?.filter(
+        (task) =>
+          task?.feature?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.description?.toLowerCase()?.includes(search?.toLowerCase())
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [selectedRole, search]);
 
   return (
     <>
@@ -219,6 +251,8 @@ function UserRoleManagement() {
             <InputBase
               type="text"
               placeholder="Search Feature..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
               startAdornment={
                 <InputAdornment position="start">
                   <SearchIcon sx={styles.searchIconStyle} />
@@ -245,7 +279,7 @@ function UserRoleManagement() {
                 <TableHeader2 tableData={userRoleTableData} />
                 <UserRoleManagementTableBody
                   edit={isEditMode}
-                  selectedRole={selectedRole}
+                  selectedRole={filteredRows}
                   roleId={selectRoleFormik.values.userRole}
                 />
               </Table>
@@ -253,6 +287,7 @@ function UserRoleManagement() {
           </Box>
         )}
       </Box>
+      <Toaster />
     </>
   );
 }

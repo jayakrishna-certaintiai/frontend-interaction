@@ -8,7 +8,7 @@ import {
   Typography,
   Table,
 } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import FilledButton from "../../button/FilledButton";
 import * as yup from "yup";
 import { useFormik } from "formik";
@@ -20,6 +20,7 @@ import AddUserRoleTableBody from "./AddUserRoleTableBody";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import { useRoleContext } from "../../../context/UserRoleManagementContext";
+import toast, { Toaster } from "react-hot-toast";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -35,6 +36,7 @@ const styles = {
     borderRadius: "20px",
     margin: "auto",
     maxWidth: "90%",
+    minHeight: "90.5%",
     width: 1111,
   },
   titleStyle: {
@@ -114,6 +116,8 @@ const styles = {
 
 const UserRoleManagementModal = ({ open, handleClose }) => {
   const { fetchUserRolesInfo, selectedAddRoleState } = useRoleContext();
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [search, setSearch] = useState("");
   const addUserRoleFormik = useFormik({
     initialValues: {
       userRole: null,
@@ -132,23 +136,51 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
       description: "Description for new role.",
       featurePermissions: selectedAddRoleState,
     });
-    try {
-      const response = await axios.post(
-        `${BaseURL}/api/v1/users/settings/${localStorage.getItem(
-          "userid"
-        )}/company/create-role`,
-        {
-          roleName: values.userRole,
-          description: "Description for new role.",
-          featurePermissions: selectedAddRoleState,
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(
+            `${BaseURL}/api/v1/users/settings/${localStorage.getItem(
+              "userid"
+            )}/company/create-role`,
+            {
+              roleName: values.userRole,
+              description: "Description for new role.",
+              featurePermissions: selectedAddRoleState,
+            }
+          );
+          fetchUserRolesInfo();
+          handleClose();
+        } catch (error) {
+          console.error(
+            "server error",
+            error.response?.data || "Something went wrong"
+          );
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
         }
-      );
-      fetchUserRolesInfo();
-      handleClose();
-    } catch (error) {
-      console.error(error);
-    }
+      })(),
+      {
+        loading: "Creating role...",
+        success: (response) =>
+          response.data.message || "Role created successfully",
+        error: (response) =>
+          response.data?.error?.message || "Failed to create role.",
+      }
+    );
   };
+  useEffect(() => {
+    if (userRoleTableData.rows) {
+      const filteredData = userRoleTableData.rows?.filter(
+        (task) =>
+          task?.feature?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.description?.toLowerCase()?.includes(search?.toLowerCase())
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [userRoleTableData.rows, search]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -188,6 +220,8 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
             <InputBase
               type="text"
               placeholder="Search Feature..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
               startAdornment={
                 <InputAdornment position="start">
                   <SearchIcon />
@@ -210,11 +244,12 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
                 stickyHeader
               >
                 <TableHeader2 tableData={userRoleTableData} />
-                <AddUserRoleTableBody selectedRole={userRoleTableData.rows} />
+                <AddUserRoleTableBody selectedRole={filteredRows} />
               </Table>
             </TableContainer>
           </Box>
         </Box>
+        <Toaster />
       </Paper>
     </Modal>
   );
