@@ -27,7 +27,6 @@ const ResetPassword = () =>{
       },  
       validationSchema: validationSchema,
       onSubmit: (values) => {
-        console.log(values);
         handleResetFormSubmit(values)
       },
     });
@@ -37,14 +36,13 @@ const ResetPassword = () =>{
         (async () => {
           try {
             const email = JSON.parse(localStorage.getItem('role'))?.userInfo?.email;
-            console.log(email);
             const response = await axios.post(`${BaseURL}/api/v1/auth/reset-password`, {
               email, 
               password: values.oldPassword, 
               newPassword: values.newPassword, 
               confirmNewPassword: values.confirmNewPassword
             });
-            return response.data.data
+            return response
           } catch (error) {
             console.error(
               "Login error",
@@ -59,7 +57,7 @@ const ResetPassword = () =>{
           loading: "Loading...",
           success: (response) => response.data.message || "Password updated successfully",
           error: (response) =>
-            response.data?.error?.message || "Failed to change.",
+            response.data?.error?.message || "Failed to change password.",
         }
       );
     };
