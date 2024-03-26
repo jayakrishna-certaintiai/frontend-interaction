@@ -127,6 +127,7 @@ const UserDeactivateModal = ({
               onClick={handleRemoveUser}
               color={"#FD5707"}
               Icon={<></>}
+              width="130px"
             />
           </Box>
         </Paper>

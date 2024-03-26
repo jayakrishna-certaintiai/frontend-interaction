@@ -8,6 +8,7 @@ const FilledButton = ({
   Icon = <AddIcon />,
   color = "#00A398",
   type = "button",
+  width = "100px",
 }) => {
   return (
     <Button
@@ -21,6 +22,7 @@ const FilledButton = ({
         "&:hover": { backgroundColor: color },
         fontSize: "0.82rem",
         height: "32px",
+        width: width,
       }}
       startIcon={Icon}
       onClick={onClick}

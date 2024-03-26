@@ -146,6 +146,7 @@ function UserRoleManagement() {
           <FilledButton
             btnname={"Create New User Role"}
             onClick={handleUploadClick}
+            width="200px"
           />
         )}
         <UserRoleManagementModal
@@ -186,6 +187,7 @@ function UserRoleManagement() {
                     btnname={"Save Changes"}
                     onClick={handleSaveChangesClick}
                     Icon={<></>}
+                    width= "130px"
                   />
                 </Box>
               </>

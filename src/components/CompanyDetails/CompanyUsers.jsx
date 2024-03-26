@@ -56,7 +56,11 @@ function CompanyUsers({ userList, latestUpdateTime, modifiedBy, fetchUsers }) {
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
-          <FilledButton btnname={"New User"} onClick={handleUploadClick} />
+          <FilledButton
+            btnname={"New User"}
+            onClick={handleUploadClick}
+            width="130px"
+          />
         </Box>
         <UserManagementModal
           open={modalOpen}

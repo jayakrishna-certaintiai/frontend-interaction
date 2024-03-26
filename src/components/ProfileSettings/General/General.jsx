@@ -221,6 +221,7 @@ const General = () => {
                       btnname={"Save Changes"}
                       Icon={<></>}
                       type="submit"
+                      width= "130px"
                     />
                   </Box>
                 </>

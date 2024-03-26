@@ -137,7 +137,11 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
               Icon={<></>}
               onClick={handleClose}
             />
-            <FilledButton btnname={"Create User Role"} Icon={<></>} />
+            <FilledButton
+              btnname={"Create User Role"}
+              Icon={<></>}
+              width="150px"
+            />
           </Box>
         </Box>
 
