@@ -1,7 +1,8 @@
 import { Box, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useState } from "react";
-import ResetPassword  from "./ResetPassword";
-import General from "./General";
+import ResetPassword from "../../components/ProfileSettings/ResetPassword";
+import General from "../../components/ProfileSettings/General/General";
+
 
 function ProfileSettings() {
   const [selectedTab, setSelectedTab] = useState(0);

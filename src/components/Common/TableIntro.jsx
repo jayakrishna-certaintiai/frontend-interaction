@@ -276,7 +276,8 @@ function TableIntro({
   };
 
   console.log("applied filters:", appliedFilters);
-
+  console.log("isPortfolioFilterApplied:", isPortfolioFilterApplied);
+  
   return (
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
@@ -296,7 +297,7 @@ function TableIntro({
               </>
             )}
           </Typography>
-          {!(page === "alerts"|| page === "document") && (
+          {!(page === "alerts" || page === "document") && (
             <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
           )}
           <TableHeaderDropdown

@@ -10,6 +10,7 @@ export const FilterListProvider = ({ children }) => {
   const [contactList, setContactList] = useState([]);
   const [userDetails, setUserDetails] = useState([]);
   const [userRolesList, setUserRolesList] = useState([]);
+  const [loadingUserDetails, setLoadingUserDetails] = useState(true);
 
   const fetchTimesheetList = async () => {
     if (localStorage.getItem("userid")) {

@@ -111,7 +111,12 @@ function UserManagementTableBody({ filledRows, fetchUsers }) {
           Deactivate User
         </MenuItem>
       </Menu>
-      <EditUserModal open={modal2Open} handleClose={handleModal2Close} />
+      <EditUserModal
+        open={modal2Open}
+        handleClose={handleModal2Close}
+        userToBeEdited={currUserId}
+        fetchUsers={fetchUsers}
+      />
       <UserDeactivateModal
         open={modalOpen}
         handleClose={handleModalClose}
