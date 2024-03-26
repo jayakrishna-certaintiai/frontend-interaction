@@ -10,14 +10,16 @@ import {
 } from "@mui/material";
 import React from "react";
 import FilledButton from "../../button/FilledButton";
-import SelectBox from "../../Common/SelectBox";
 import * as yup from "yup";
 import { useFormik } from "formik";
 import SearchIcon from "@mui/icons-material/Search";
 import TableHeader2 from "../../Common/TableHeader2";
-import UserRoleManagementTableBody from "./UserRoleManagementTableBody";
 import { userRoleTableData } from "../../../constants/userRoleTableData";
 import InputBox from "../../Common/InputBox";
+import AddUserRoleTableBody from "./AddUserRoleTableBody";
+import axios from "axios";
+import { BaseURL } from "../../../constants/Baseurl";
+import { useRoleContext } from "../../../context/UserRoleManagementContext";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -30,7 +32,6 @@ const styles = {
     boxShadow: "0px 3px 6px #0000001F",
     display: "flex",
     flexDirection: "column",
-    boxShadow: 3,
     borderRadius: "20px",
     margin: "auto",
     maxWidth: "90%",
@@ -112,6 +113,7 @@ const styles = {
 };
 
 const UserRoleManagementModal = ({ open, handleClose }) => {
+  const { fetchUserRolesInfo, selectedAddRoleState } = useRoleContext();
   const addUserRoleFormik = useFormik({
     initialValues: {
       userRole: null,
@@ -120,35 +122,64 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
     validationSchema: validationSchema,
     onSubmit: (values) => {
       console.log(values);
+      handleAdduserRole(values);
     },
   });
+
+  const handleAdduserRole = async (values) => {
+    console.log({
+      roleName: values.userRole,
+      description: "Description for new role.",
+      featurePermissions: selectedAddRoleState,
+    });
+    try {
+      const response = await axios.post(
+        `${BaseURL}/api/v1/users/settings/${localStorage.getItem(
+          "userid"
+        )}/company/create-role`,
+        {
+          roleName: values.userRole,
+          description: "Description for new role.",
+          featurePermissions: selectedAddRoleState,
+        }
+      );
+      fetchUserRolesInfo();
+      handleClose();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
-        <Box sx={{ ...styles.box1Style, py: 1 }}>
-          <Typography variant="h6" sx={styles.titleStyle}>
-            Create New User Role
-          </Typography>
-          <Box sx={{ display: "flex", gap: "10px" }}>
-            <FilledButton
-              btnname={"Cancel"}
-              color="#9F9F9F"
-              Icon={<></>}
-              onClick={handleClose}
-            />
-            <FilledButton btnname={"Create User Role"} Icon={<></>} />
+        <form onSubmit={addUserRoleFormik.handleSubmit}>
+          <Box sx={{ ...styles.box1Style, py: 1 }}>
+            <Typography variant="h6" sx={styles.titleStyle}>
+              Create New User Role
+            </Typography>
+            <Box sx={{ display: "flex", gap: "10px" }}>
+              <FilledButton
+                btnname={"Cancel"}
+                color="#9F9F9F"
+                Icon={<></>}
+                onClick={handleClose}
+              />
+              <FilledButton
+                btnname={"Create User Role"}
+                type="submit"
+                Icon={<></>}
+              />
+            </Box>
           </Box>
-        </Box>
-
-        <Box sx={{ ...styles.box1Style, py: 1 }}>
-          <InputBox
-            label={"User Role"}
-            name="userRole"
-            formik={addUserRoleFormik}
-          />
-        </Box>
-
+          <Box sx={{ ...styles.box1Style, py: 1 }}>
+            <InputBox
+              label={"User Role"}
+              name="userRole"
+              formik={addUserRoleFormik}
+            />
+          </Box>
+        </form>
         <Box>
           <Box sx={{ ...styles.box1Style, py: 1 }}>
             <Typography sx={{ fontSize: "13px", fontWeight: 500 }}>
@@ -159,7 +190,7 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
               placeholder="Search Feature..."
               startAdornment={
                 <InputAdornment position="start">
-                  <SearchIcon sx={styles.searchIconStyle} />
+                  <SearchIcon />
                 </InputAdornment>
               }
               sx={styles.inputStyle}
@@ -179,9 +210,7 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
                 stickyHeader
               >
                 <TableHeader2 tableData={userRoleTableData} />
-                <UserRoleManagementTableBody
-                  selectedRole={userRoleTableData.rows}
-                />
+                <AddUserRoleTableBody selectedRole={userRoleTableData.rows} />
               </Table>
             </TableContainer>
           </Box>

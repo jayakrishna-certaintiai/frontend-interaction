@@ -8,6 +8,7 @@ import {
 import React, { useEffect } from "react";
 import { getFeaturePermissionStatus } from "../../../utils/helper/UserRoleUtils";
 import { useRoleContext } from "../../../context/UserRoleManagementContext";
+import { wrapText } from "../../../utils/helper/WrapText";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -63,6 +64,9 @@ function UserRoleManagementTableBody({ selectedRole = [], edit, roleId }) {
 
     setselectedEditRoleState(updatedRoles);
   };
+  useEffect(() => {
+    console.log("Hello", changedPermission);
+  }, [changedPermission]);
   return (
     <>
       <TableBody>
@@ -72,9 +76,9 @@ function UserRoleManagementTableBody({ selectedRole = [], edit, roleId }) {
               <Typography sx={{ color: "#404040", fontSize: "13px" }}>
                 {row?.feature}
               </Typography>
-              {/* <Typography sx={{ color: "#9F9F9F", fontSize: "13px" }}>
-                {wrapText(row?.description)}
-              </Typography> */}
+              <Typography sx={{ color: "#9F9F9F", fontSize: "13px" }}>
+                {row?.description}
+              </Typography>
             </TableCell>
             {row?.permissions?.map((item, index) => {
               return (
@@ -89,12 +93,6 @@ function UserRoleManagementTableBody({ selectedRole = [], edit, roleId }) {
                       item.permissionId
                     )}
                     onChange={(e) => {
-                      console.log(
-                        roleId,
-                        row.featureId,
-                        item.permissionId,
-                        e.target.checked
-                      );
                       updateStatus(
                         roleId,
                         row.featureId,

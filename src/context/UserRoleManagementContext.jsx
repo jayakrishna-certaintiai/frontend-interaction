@@ -7,6 +7,7 @@ const UserRoleManagementContext = createContext();
 export const UserRoleManagementProvider = ({ children }) => {
   const [userRolesInfo, setUserRolesInfo] = useState([]);
   const [selectedEditRoleState, setselectedEditRoleState] = useState([]);
+  const [selectedAddRoleState, setselectedAddRoleState] = useState([]);
   const [changedPermission, setChangedPermission] = useState([]);
 
   const fetchUserRolesInfo = async () => {
@@ -35,6 +36,8 @@ export const UserRoleManagementProvider = ({ children }) => {
         setselectedEditRoleState,
         changedPermission,
         setChangedPermission,
+        setselectedAddRoleState,
+        selectedAddRoleState,
       }}
     >
       {children}

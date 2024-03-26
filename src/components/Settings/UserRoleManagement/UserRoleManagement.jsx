@@ -22,7 +22,10 @@ import { FilterListContext } from "../../../context/FiltersListContext";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import { useRoleContext } from "../../../context/UserRoleManagementContext";
-import { flattenRolesData } from "../../../utils/helper/UserRoleUtils";
+import {
+  flattenRolesData,
+  flattenAddRolesData,
+} from "../../../utils/helper/UserRoleUtils";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -34,7 +37,8 @@ const styles = {
   box1Style: {
     display: "flex",
     justifyContent: "space-between",
-    p: 2,
+    px: 2,
+    py: 1,
     borderBottom: "1px solid #E4E4E4",
     alignItems: "center",
   },
@@ -69,12 +73,13 @@ function UserRoleManagement() {
   const {
     fetchUserRolesInfo,
     userRolesInfo,
-    selectedEditRoleState,
+    changedPermission,
     setselectedEditRoleState,
+    setChangedPermission,
+    setselectedAddRoleState,
   } = useRoleContext();
   const [isEditMode, setIsEditMode] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  // const [userRolesInfo, setUserRolesInfo] = useState([]);
   const [selectedRole, setSelectedRole] = useState([]);
 
   const handleEditClick = () => {
@@ -83,10 +88,25 @@ function UserRoleManagement() {
 
   const handleCancelClick = () => {
     setIsEditMode(false);
+    setChangedPermission([]);
   };
 
-  const handleSaveChangesClick = () => {
-    setIsEditMode(false);
+  const handleSaveChangesClick = async () => {
+    try {
+      const response = await axios.post(
+        `${BaseURL}/api/v1/users/settings/${localStorage.getItem(
+          "userid"
+        )}/edit-role-feature`,
+        {
+          body: changedPermission,
+        }
+      );
+      setIsEditMode(false);
+      setChangedPermission([]);
+      fetchUserRolesInfo();
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const handleUploadClick = () => {
@@ -118,9 +138,18 @@ function UserRoleManagement() {
       );
       setSelectedRole(selectedRoleInfo ? selectedRoleInfo?.roleFeatures : []);
       setselectedEditRoleState(flattenRolesData(selectedRoleInfo));
+      setChangedPermission([]);
     }
   }, [selectRoleFormik.values.userRole]);
 
+  useEffect(() => {
+    if (userRolesInfo.length > 0) {
+      const selectedRoleInfo = userRolesInfo?.find(
+        (item) => item?.roleId === "R00000001"
+      );
+      setselectedAddRoleState(flattenAddRolesData(selectedRoleInfo));
+    }
+  }, []);
 
   return (
     <>
