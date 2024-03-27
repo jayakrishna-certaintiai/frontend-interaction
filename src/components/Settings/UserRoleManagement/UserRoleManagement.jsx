@@ -21,6 +21,12 @@ import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature"
 import { FilterListContext } from "../../../context/FiltersListContext";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
+import { useRoleContext } from "../../../context/UserRoleManagementContext";
+import {
+  flattenRolesData,
+  flattenAddRolesData,
+} from "../../../utils/helper/UserRoleUtils";
+import toast, { Toaster } from "react-hot-toast";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -32,7 +38,8 @@ const styles = {
   box1Style: {
     display: "flex",
     justifyContent: "space-between",
-    p: 2,
+    px: 2,
+    py: 1,
     borderBottom: "1px solid #E4E4E4",
     alignItems: "center",
   },
@@ -64,10 +71,19 @@ const styles = {
 
 function UserRoleManagement() {
   const { userRolesList } = useContext(FilterListContext);
+  const {
+    fetchUserRolesInfo,
+    userRolesInfo,
+    changedPermission,
+    setselectedEditRoleState,
+    setChangedPermission,
+    setselectedAddRoleState,
+  } = useRoleContext();
   const [isEditMode, setIsEditMode] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [userRolesInfo, setUserRolesInfo] = useState([]);
   const [selectedRole, setSelectedRole] = useState([]);
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [search, setSearch] = useState("");
 
   const handleEditClick = () => {
     setIsEditMode(true);
@@ -75,10 +91,42 @@ function UserRoleManagement() {
 
   const handleCancelClick = () => {
     setIsEditMode(false);
+    setChangedPermission([]);
   };
 
-  const handleSaveChangesClick = () => {
-    setIsEditMode(false);
+  const handleSaveChangesClick = async () => {
+    toast.promise(
+      (async () => {
+        try {
+          const response = await axios.post(
+            `${BaseURL}/api/v1/users/settings/${localStorage.getItem(
+              "userid"
+            )}/edit-role-feature`,
+            {
+              body: changedPermission,
+            }
+          );
+          setIsEditMode(false);
+          setChangedPermission([]);
+          fetchUserRolesInfo();
+        } catch (error) {
+          console.error(
+            "server error",
+            error.response?.data || "Something went wrong"
+          );
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
+        }
+      })(),
+      {
+        loading: "Updating role...",
+        success: (response) =>
+          response.data.message || "Role updated successfully",
+        error: (response) =>
+          response.data?.error?.message || "Failed to updated role.",
+      }
+    );
   };
 
   const handleUploadClick = () => {
@@ -90,8 +138,7 @@ function UserRoleManagement() {
   };
   const selectRoleFormik = useFormik({
     initialValues: {
-      // userRole: "R00000001",
-      userRole: null,
+      userRole: userRolesInfo[0]?.roleId,
     },
     enableReinitialize: true,
     validationSchema: validationSchema,
@@ -99,27 +146,6 @@ function UserRoleManagement() {
       console.log(values);
     },
   });
-  
-
-  const fetchUserRolesInfo = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/users/settings/get-roles-info`
-      );
-      setUserRolesInfo(response.data.data);
-      selectRoleFormik.setFieldValue(
-        "userRole",
-        response.data.data[0]?.roleId
-      );
-      console.log(response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    fetchUserRolesInfo();
-  }, []);
 
   const isCreate = useHasAccessToFeature("F002", "P000000007");
   const isUpdate = useHasAccessToFeature("F002", "P000000001");
@@ -127,14 +153,35 @@ function UserRoleManagement() {
 
   useEffect(() => {
     if (userRolesInfo.length > 0) {
-      console.log(selectRoleFormik.values.userRole);
-      const selectedRoleObj = userRolesInfo?.find(
+      const selectedRoleInfo = userRolesInfo?.find(
         (item) => item?.roleId === selectRoleFormik.values.userRole
       );
-      setSelectedRole(selectedRoleObj ? selectedRoleObj?.roleFeatures : []);
-      console.log(selectedRoleObj?.roleFeatures);
+      setSelectedRole(selectedRoleInfo ? selectedRoleInfo?.roleFeatures : []);
+      setselectedEditRoleState(flattenRolesData(selectedRoleInfo));
+      setChangedPermission([]);
     }
   }, [selectRoleFormik.values.userRole]);
+
+  useEffect(() => {
+    if (userRolesInfo.length > 0) {
+      const selectedRoleInfo = userRolesInfo?.find(
+        (item) => item?.roleId === "R00000001"
+      );
+      setselectedAddRoleState(flattenAddRolesData(selectedRoleInfo));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (selectedRole) {
+      const filteredData = selectedRole?.filter(
+        (task) =>
+          task?.feature?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.description?.toLowerCase()?.includes(search?.toLowerCase())
+        // Add more conditions as needed
+      );
+      setFilteredRows(filteredData);
+    }
+  }, [selectedRole, search]);
 
   return (
     <>
@@ -152,11 +199,13 @@ function UserRoleManagement() {
         <UserRoleManagementModal
           open={modalOpen}
           handleClose={handleModalClose}
+          selectedRole={selectedRole}
         />
       </Box>
       <Box sx={styles.box1Style}>
         {useHasAccessToFeature("F002", "P000000008") && (
           <SelectBox
+            width="300px"
             label="User Role"
             name="userRole"
             formik={selectRoleFormik}
@@ -204,6 +253,8 @@ function UserRoleManagement() {
             <InputBase
               type="text"
               placeholder="Search Feature..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
               startAdornment={
                 <InputAdornment position="start">
                   <SearchIcon sx={styles.searchIconStyle} />
@@ -230,14 +281,15 @@ function UserRoleManagement() {
                 <TableHeader2 tableData={userRoleTableData} />
                 <UserRoleManagementTableBody
                   edit={isEditMode}
-                  // filledRows={userRoleTableData}
-                  selectedRole={selectedRole}
+                  selectedRole={filteredRows}
+                  roleId={selectRoleFormik.values.userRole}
                 />
               </Table>
             </TableContainer>
           </Box>
         )}
       </Box>
+      <Toaster />
     </>
   );
 }
