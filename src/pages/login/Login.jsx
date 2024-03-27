@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import "./login.css";
 import SignIn from "../../components/Common/SignIn";
+import ForgetPassword from "../../components/Common/ForgetPassword";
 import CertaintiLogo from "../../assets/Certainti.png";
 import NameLogo from "../../assets/login-certainti.png";
 
 const Login = () => {
+  const [isLoginView, setIsLoginView] = useState(true);
   return (
     <div className="login">
       <div
@@ -66,7 +68,11 @@ const Login = () => {
             padding: "20px",
           }}
         >
-          <SignIn />
+          { 
+            isLoginView ? 
+              <SignIn isLoginView={isLoginView} setIsLoginView={setIsLoginView} /> : 
+              <ForgetPassword isLoginView={isLoginView} setIsLoginView={setIsLoginView} /> 
+          }
         </div>
       </div>
     </div>
