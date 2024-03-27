@@ -13,6 +13,7 @@ import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import ActivityModal from "../../components/Activity/ActivityModal";
 
 const tableData1 = {
   columns: [
@@ -323,6 +324,7 @@ function Activity() {
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
           />
+          <ActivityModal open={modalOpen} handleClose={handleModalClose} />
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader2 tableData={tableData2} page={"activity"} />

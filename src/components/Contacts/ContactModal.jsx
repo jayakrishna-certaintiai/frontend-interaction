@@ -4,7 +4,7 @@ import {
   Button,
   InputBase,
   InputLabel,
-  Modal,
+  Modal, 
   Paper,
   TextField,
   Typography,
@@ -12,13 +12,12 @@ import {
 import React, { useEffect, useState } from "react";
 import ClientSelect from "../Documents/ModalComponents/ClientSelect";
 // import SelectBox from "../Common/SelectBox";
-import axios from "axios";
+import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
+import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
+import CitySelect from "./ContactModalDropdowns/CitySelect";
 import CountrySelect from "./ContactModalDropdowns/CountrySelect";
 import LanguageSelect from "./ContactModalDropdowns/LanguageSelect";
 import StateSelect from "./ContactModalDropdowns/StateSelect";
-import CitySelect from "./ContactModalDropdowns/CitySelect";
-import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
-import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
 
 const styles = {
   paperStyle: {

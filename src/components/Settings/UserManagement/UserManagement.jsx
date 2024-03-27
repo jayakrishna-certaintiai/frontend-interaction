@@ -168,7 +168,11 @@ function UserManagement() {
           }}
         >
           {isCreate && (
-            <FilledButton btnname={"New User"} onClick={handleUploadClick} />
+            <FilledButton
+              btnname={"New User"}
+              onClick={handleUploadClick}
+              width="130px"
+            />
           )}
           {isSearch && (
             <>

@@ -1,0 +1,225 @@
+import CancelIcon from "@mui/icons-material/Cancel";
+import { Box, Modal, Paper, Typography } from "@mui/material";
+import React, { useState } from "react";
+import * as yup from "yup";
+import { useFormik } from "formik";
+import SelectBox from "../Common/SelectBox";
+import FilledButton from "../button/FilledButton";
+import MailIcon from "@mui/icons-material/Mail";
+import NewInteractionModal from "./NewInteractionModal";
+
+const styles = {
+  paperStyle: {
+    boxShadow: "0px 3px 6px #0000001F",
+    display: "flex",
+    flexDirection: "column",
+    borderRadius: "20px",
+    margin: "auto",
+    maxWidth: "90%",
+    width: 250,
+  },
+  titleStyle: {
+    textAlign: "left",
+    fontWeight: 600,
+    fontSize: "13px",
+  },
+  buttonStyle: {
+    mr: 1,
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#9F9F9F",
+    "&:hover": { backgroundColor: "#9F9F9F" },
+  },
+  uploadButtonStyle: {
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#00A398",
+    "&:hover": { backgroundColor: "#00A398" },
+  },
+  modalStyle: {
+    display: "flex",
+  },
+  buttonBox: {
+    mt: 1,
+    display: "flex",
+    justifyContent: "flex-end",
+    px: 2,
+    mb: 2,
+  },
+  flexBox: {
+    display: "flex",
+    flexDirection: "column",
+    borderBottom: "1px solid #E4E4E4",
+  },
+  flexBoxItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    mt: 1,
+    px: 2,
+  },
+  label: {
+    color: "#404040",
+    fontSize: "14px",
+  },
+  inputBase: {
+    borderRadius: "20px",
+    height: "40px",
+    border: "1px solid #E4E4E4",
+    pl: 1,
+    mb: 0.5,
+  },
+  expandMoreIcon: {
+    borderRadius: "50%",
+    fontSize: "15px",
+    backgroundColor: "#404040",
+    color: "white",
+    mr: 1,
+    transition: "transform 0.3s ease",
+  },
+  sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
+  box1Style: {
+    display: "flex",
+    justifyContent: "space-between",
+    p: 2,
+    borderBottom: "1px solid #E4E4E4",
+    alignItems: "center",
+  },
+  inputStyle: {
+    borderRadius: "20px",
+    width: "30%",
+    height: "32px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  toggleButton: {
+    borderRadius: "20px",
+    height: "32px",
+    textTransform: "capitalize",
+  },
+  transitionStyles: {
+    transition: "opacity 0.1s ease-in",
+  },
+};
+
+const validationSchema = yup.object({
+  relatedTo: yup.string("Select Related To").required("Related To is required"),
+  relationId: yup
+    .string("Select Relation Id")
+    .required("Relation Id is required"),
+});
+
+const relTo = [
+  "Clients",
+  "Projects",
+  "Activity",
+  "Timesheets",
+  "Workbench",
+  "Documents",
+];
+const relId = ["1", "2", "3", "4", "5", "6", "7"];
+
+function ActivityModal({ open, handleClose }) {
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const addNewContactFormik = useFormik({
+    initialValues: {
+      relatedTo: null,
+      relationId: null,
+    },
+
+    validationSchema: validationSchema,
+    onSubmit: (values) => {
+      console.log("values:", values);
+      //   addNewContact(submitValues)
+      //     .then(() => {
+      //       addNewContactFormik.resetForm();
+      //     })
+      //     .catch((error) => {
+      //       console.error("Error adding user:", error);
+      //     });
+    },
+  });
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
+  return (
+    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+      <Paper sx={styles.paperStyle}>
+        <Box sx={{ ...styles.box1Style, py: 1 }}>
+          <Typography variant="h6" sx={styles.titleStyle}>
+            New Activity
+          </Typography>
+          <CancelIcon
+            sx={{
+              color: "#9F9F9F",
+              cursor: "pointer",
+              "&: hover": { color: "#FD5707" },
+              transition: "",
+            }}
+            onClick={handleClose}
+          />
+        </Box>
+        <Box sx={{ mx: "auto", mb: 2 }}>
+          <SelectBox
+            label="Related To"
+            name="relatedTo"
+            formik={addNewContactFormik}
+            selectOptions={relTo?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
+            required={true}
+            width="240px"
+          />
+          <SelectBox
+            label="Relation Id"
+            name="relationId"
+            formik={addNewContactFormik}
+            selectOptions={relId?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
+            required={true}
+            width="240px"
+          />
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "space-evenly",
+              mt: 1,
+              gap: "10px",
+            }}
+          >
+            <FilledButton
+              btnname={"Create an Interaction"}
+              width="240px"
+              Icon={<MailIcon />}
+              onClick={handleUploadClick}
+            />
+            <NewInteractionModal
+              open={modalOpen}
+              handleClose={handleModalClose}
+            />
+            <FilledButton
+              btnname={"Cancel"}
+              onClick={handleClose}
+              color={"#9F9F9F"}
+              Icon={<></>}
+              width="240px"
+            />
+          </Box>
+        </Box>
+      </Paper>
+    </Modal>
+  );
+}
+
+export default ActivityModal;
