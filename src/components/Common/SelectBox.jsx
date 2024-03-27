@@ -37,7 +37,6 @@ export default function SelectBox({
   required = false,
   width = "210px",
   disabled = false,
-  width = "210px",
 }) {
   const handleAutocompleteChange = (event, newValue) => {
     formik.setFieldValue(name, newValue ? newValue.id : "");
@@ -96,7 +95,7 @@ export default function SelectBox({
           <TextField
             {...params}
             variant="outlined"
-            sx={styles.inputBase(width)}
+            sx={styles.inputBase}
             placeholder={`Select ${label}`}
           />
         )}

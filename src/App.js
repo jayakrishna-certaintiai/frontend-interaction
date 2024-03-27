@@ -27,7 +27,7 @@ import Reconciliations from "./pages/reconciliations/Reconciliations";
 import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
-import ProfileSettings from "./components/ProfileSettings";
+// import ProfileSettings from "./components/ProfileSettings";
 // const Activity = lazy(() => import("./pages/activity/Activity"));
 // const ActivityInfo = lazy(() => import("./pages/activity/ActivityInfo"));
 // const Alerts = lazy(() => import("./pages/alerts/Alerts"));
@@ -136,7 +136,7 @@ function App() {
       isAuth: useHasAccessToFeature("F029", "P000000003"),
     },
     { path: "news", element: <ComingSoon />, isAuth: false },
-    { path: "profile-settings", element: <ProfileSettings />, isAuth: true },
+    // { path: "profile-settings", element: <ProfileSettings />, isAuth: true },
     {
       path: "settings",
       element: <Settings />,
