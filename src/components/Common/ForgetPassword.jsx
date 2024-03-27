@@ -11,6 +11,7 @@ import React, { useState } from "react";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const validationSchema = yup.object({
   Email: yup
@@ -93,7 +94,7 @@ function ForgetPassword({ setIsLoginView }) {
   const [password, setPassword] = useState("");
   const [resetPassword, setResetPassword] = useState("");
   const [step, setStep] = useState(0);
-
+  const navigate = useNavigate();
   const formik = useFormik({
     initialValues: {
       Email: "",
@@ -153,6 +154,7 @@ function ForgetPassword({ setIsLoginView }) {
             email: values.Email,
             newPassword: values.Password
           });
+          navigate("/login")
           return response
         } catch (error) {
           console.error(
