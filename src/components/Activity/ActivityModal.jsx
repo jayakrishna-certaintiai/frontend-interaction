@@ -1,11 +1,12 @@
 import CancelIcon from "@mui/icons-material/Cancel";
 import { Box, Modal, Paper, Typography } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import * as yup from "yup";
 import { useFormik } from "formik";
 import SelectBox from "../Common/SelectBox";
 import FilledButton from "../button/FilledButton";
 import MailIcon from "@mui/icons-material/Mail";
+import NewInteractionModal from "./NewInteractionModal";
 
 const styles = {
   paperStyle: {
@@ -109,9 +110,8 @@ const validationSchema = yup.object({
 
 const relTo = [
   "Clients",
-  "Contacts",
-  "Portfolios",
   "Projects",
+  "Activity",
   "Timesheets",
   "Workbench",
   "Documents",
@@ -119,6 +119,8 @@ const relTo = [
 const relId = ["1", "2", "3", "4", "5", "6", "7"];
 
 function ActivityModal({ open, handleClose }) {
+  const [modalOpen, setModalOpen] = useState(false);
+
   const addNewContactFormik = useFormik({
     initialValues: {
       relatedTo: null,
@@ -137,6 +139,14 @@ function ActivityModal({ open, handleClose }) {
       //     });
     },
   });
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -192,6 +202,11 @@ function ActivityModal({ open, handleClose }) {
               btnname={"Create an Interaction"}
               width="240px"
               Icon={<MailIcon />}
+              onClick={handleUploadClick}
+            />
+            <NewInteractionModal
+              open={modalOpen}
+              handleClose={handleModalClose}
             />
             <FilledButton
               btnname={"Cancel"}

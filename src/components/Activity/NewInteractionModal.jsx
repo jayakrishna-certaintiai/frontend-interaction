@@ -1,0 +1,297 @@
+import CancelIcon from "@mui/icons-material/Cancel";
+import {
+  Box,
+  Button,
+  Collapse,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  IconButton,
+  InputBase,
+  Modal,
+  Paper,
+  Radio,
+  RadioGroup,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { useFormik } from "formik";
+import React, { useState } from "react";
+import * as yup from "yup";
+import MailIcon from "@mui/icons-material/Mail";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+
+const styles = {
+  paperStyle: {
+    boxShadow: "0px 3px 6px #0000001F",
+    display: "flex",
+    flexDirection: "column",
+    gap: 2,
+    borderRadius: "20px 20px 0px 0px",
+    margin: "auto",
+    maxWidth: "90%",
+    width: 700,
+    position: "absolute",
+    right: "2%",
+    bottom: "0%",
+    transform: "translate(-0%, -0%)",
+  },
+  titleStyle: {
+    px: 1,
+    textAlign: "left",
+    fontWeight: 600,
+    fontSize: "13px",
+  },
+  buttonStyle: {
+    mr: 1,
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#9F9F9F",
+    "&:hover": { backgroundColor: "#9F9F9F" },
+  },
+  uploadButtonStyle: {
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#00A398",
+    "&:hover": { backgroundColor: "#00A398" },
+  },
+  modalStyle: {
+    display: "flex",
+  },
+  buttonBox: {
+    mt: 1,
+    display: "flex",
+    justifyContent: "flex-end",
+    px: 2,
+    mb: 2,
+  },
+  flexBox: {
+    display: "flex",
+    flexDirection: "column",
+    borderBottom: "1px solid #E4E4E4",
+  },
+  flexBoxItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    mt: 1,
+    gap: 2,
+    px: 2,
+  },
+  label: {
+    color: "#404040",
+    fontSize: "14px",
+  },
+  inputBase: {
+    borderRadius: "20px",
+    height: "40px",
+    border: "1px solid #E4E4E4",
+    pl: 1,
+    mb: 0.5,
+  },
+  expandMoreIcon: {
+    borderRadius: "50%",
+    fontSize: "15px",
+    backgroundColor: "#404040",
+    color: "white",
+    mr: 1,
+    transition: "transform 0.3s ease",
+  },
+  sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
+  inputBase: {
+    borderRadius: "20px",
+    height: "40px",
+    border: "1px solid #E4E4E4",
+    pl: 1,
+    mb: 0.5,
+    width: "600px",
+  },
+  box1Style: {
+    display: "flex",
+    justifyContent: "space-between",
+    p: 2,
+    borderBottom: "1px solid #E4E4E4",
+    alignItems: "center",
+  },
+  radioStyle: {
+    "& .MuiSvgIcon-root": {
+      fontSize: 20,
+      color: "#00A398",
+    },
+  },
+  labelStyle: { fontSize: "13px", fontWeight: 600 },
+  divStyle: {
+    display: "flex",
+    padding: "0 20px",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: "10px",
+  },
+  divTitleStyle: { fontSize: "13px", fontWeight: "600" },
+};
+
+const validationSchema = yup.object({
+  relatedTo: yup.string("Select Related To").required("Related To is required"),
+  relationId: yup
+    .string("Select Relation Id")
+    .required("Relation Id is required"),
+});
+
+function NewInteractionModal({ open, handleClose }) {
+  const [isVisible, setIsVisible] = useState(true);
+  const addNewContactFormik = useFormik({
+    initialValues: {
+      relatedTo: null,
+      relationId: null,
+    },
+
+    validationSchema: validationSchema,
+    onSubmit: (values) => {
+      console.log("values:", values);
+      //   addNewContact(submitValues)
+      //     .then(() => {
+      //       addNewContactFormik.resetForm();
+      //     })
+      //     .catch((error) => {
+      //       console.error("Error adding user:", error);
+      //     });
+    },
+  });
+
+  const handleExpandIconClick = () => {
+    setIsVisible(!isVisible);
+  };
+
+  return (
+    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+      <Paper sx={styles.paperStyle}>
+        <Box sx={{ ...styles.box1Style, py: 1 }}>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <MailIcon />
+            <Typography variant="h6" sx={styles.titleStyle}>
+              New Interaction -Email
+            </Typography>
+          </Box>
+
+          <IconButton
+            sx={{ border: "1px solid #E4E4E4" }}
+            onClick={handleExpandIconClick}
+          >
+            <ExpandMoreIcon
+              sx={{
+                color: "#404040",
+                cursor: "pointer",
+                transform: !isVisible ? "rotate(180deg)" : "rotate(0deg)",
+                transition: "transform 0.3s ease",
+              }}
+            />
+          </IconButton>
+        </Box>
+        <Collapse in={isVisible} timeout="auto" unmountOnExit>
+          <FormControl sx={{ px: 2, mb: 1 }}>
+            <FormLabel
+              sx={{
+                color: "#404040 !important",
+                fontWeight: 600,
+                fontSize: "13px",
+              }}
+            >
+              Templates
+            </FormLabel>
+            <RadioGroup row>
+              <FormControlLabel
+                value="reconcileHours"
+                control={<Radio sx={styles.radioStyle} />}
+                label={
+                  <Typography sx={styles.labelStyle}>
+                    Reconcile Hours
+                  </Typography>
+                }
+              />
+              <FormControlLabel
+                value="uploadTimesheet"
+                control={<Radio sx={styles.radioStyle} />}
+                label={
+                  <Typography sx={styles.labelStyle}>
+                    Upload Timesheet
+                  </Typography>
+                }
+              />
+              <FormControlLabel
+                value="uploadDocument"
+                control={<Radio sx={styles.radioStyle} />}
+                label={
+                  <Typography sx={styles.labelStyle}>
+                    Upload Document
+                  </Typography>
+                }
+              />
+              <FormControlLabel
+                value="updateDetails"
+                control={<Radio sx={styles.radioStyle} />}
+                label={
+                  <Typography sx={styles.labelStyle}>Update Details</Typography>
+                }
+              />
+            </RadioGroup>
+          </FormControl>
+
+          <Box>
+            <div style={styles.divStyle}>
+              <div style={styles.divTitleStyle}>To</div>
+              <InputBase sx={styles.inputBase} />
+            </div>
+            <div style={styles.divStyle}>
+              <div style={styles.divTitleStyle}>CC</div>
+              <InputBase sx={styles.inputBase} />
+            </div>
+            <div style={styles.divStyle}>
+              <div style={styles.divTitleStyle}>BCC</div>
+              <InputBase sx={styles.inputBase} />
+            </div>
+            <div style={styles.divStyle}>
+              <div style={styles.divTitleStyle}>Subject</div>
+              <InputBase sx={styles.inputBase} />
+            </div>
+          </Box>
+
+          <TextField
+            multiline
+            rows={7}
+            placeholder="Write a message"
+            variant="outlined"
+            fullWidth
+            sx={{
+              marginTop: 2,
+              marginBottom: 2,
+              borderRadius: "10px",
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "10px",
+              },
+              width: "95%",
+              margin: "auto",
+              display: "block",
+            }}
+          />
+          <Box sx={styles.buttonBox}>
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              onClick={handleClose}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              sx={styles.uploadButtonStyle}
+              // onClick={handleAddContact}
+            >
+              Send
+            </Button>
+          </Box>
+        </Collapse>
+      </Paper>
+    </Modal>
+  );
+}
+
+export default NewInteractionModal;
