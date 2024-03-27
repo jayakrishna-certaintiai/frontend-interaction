@@ -104,6 +104,10 @@ function UserManagement() {
     setCurrentPage(1);
   };
 
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
   let currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
