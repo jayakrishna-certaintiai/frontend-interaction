@@ -2,32 +2,32 @@ import { Box, InputLabel, TextField } from "@mui/material";
 import Autocomplete from "@mui/material/Autocomplete";
 import React from "react";
 
-const styles = {
-  label: {
-    color: "#404040",
-    fontSize: "13px",
-    fontWeight: "400",
-  },
-  boxStyle: { display: "flex", flexDirection: "column" },
-  inputBase: (width) => ({
-    "& .MuiInputBase-root": {
-      height: "32px",
-      width: width,
-      borderRadius: "20px",
-      "& input": {
-        padding: "0 0px",
-        mt: -0.5,
-        "&::placeholder": {
-          color: "#bbbbbb",
-          opacity: 1,
-        },
-      },
-    },
-    "& .MuiAutocomplete-inputRoot": {
-      padding: "0 !important",
-    },
-  }),
-};
+// const styles = {
+//   label: {
+//     color: "#404040",
+//     fontSize: "13px",
+//     fontWeight: "400",
+//   },
+//   boxStyle: { display: "flex", flexDirection: "column" },
+//   inputBase: (width) => ({
+//     "& .MuiInputBase-root": {
+//       height: "32px",
+//       width: width,
+//       borderRadius: "20px",
+//       "& input": {
+//         padding: "0 0px",
+//         mt: -0.5,
+//         "&::placeholder": {
+//           color: "#bbbbbb",
+//           opacity: 1,
+//         },
+//       },
+//     },
+//     "& .MuiAutocomplete-inputRoot": {
+//       padding: "0 !important",
+//     },
+//   }),
+// };
 
 export default function SelectBox({
   label,
@@ -37,7 +37,6 @@ export default function SelectBox({
   required = false,
   width = "210px",
   disabled = false,
-  width = "210px",
 }) {
   const handleAutocompleteChange = (event, newValue) => {
     formik.setFieldValue(name, newValue ? newValue.id : "");
@@ -96,7 +95,7 @@ export default function SelectBox({
           <TextField
             {...params}
             variant="outlined"
-            sx={styles.inputBase(width)}
+            sx={styles.inputBase}
             placeholder={`Select ${label}`}
           />
         )}
