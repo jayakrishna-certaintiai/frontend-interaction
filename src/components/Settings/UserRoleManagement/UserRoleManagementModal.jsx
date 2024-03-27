@@ -140,7 +140,7 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
       (async () => {
         try {
           const response = await axios.post(
-            `${BaseURL}/api/v1/users/settings/${localStorage.getItem(
+            `${BaseURL}/api/v1/users/${localStorage.getItem(
               "userid"
             )}/company/create-role`,
             {
