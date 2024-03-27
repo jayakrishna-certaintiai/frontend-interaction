@@ -109,6 +109,7 @@ const ContactDeleteModal = ({ open, handleClose }) => {
             onClick={handleClose}
             color={"#FD5707"}
             Icon={<></>}
+            width="150px"
           />
         </Box>
       </Paper>
