@@ -1,3 +1,5 @@
+import EditIcon from "@mui/icons-material/Edit";
+import SearchIcon from "@mui/icons-material/Search";
 import {
   Box,
   InputAdornment,
@@ -6,27 +8,24 @@ import {
   TableContainer,
   Typography,
 } from "@mui/material";
-import React, { useContext, useEffect, useState } from "react";
-import FilledButton from "../../button/FilledButton";
-import SelectBox from "../../Common/SelectBox";
-import * as yup from "yup";
-import { useFormik } from "formik";
-import EditIcon from "@mui/icons-material/Edit";
-import SearchIcon from "@mui/icons-material/Search";
-import TableHeader2 from "../../Common/TableHeader2";
-import { userRoleTableData } from "../../../constants/userRoleTableData";
-import UserRoleManagementTableBody from "./UserRoleManagementTableBody";
-import UserRoleManagementModal from "./UserRoleManagementModal";
-import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
-import { FilterListContext } from "../../../context/FiltersListContext";
 import axios from "axios";
-import { BaseURL } from "../../../constants/Baseurl";
-import { useRoleContext } from "../../../context/UserRoleManagementContext";
-import {
-  flattenRolesData,
-  flattenAddRolesData,
-} from "../../../utils/helper/UserRoleUtils";
+import { useFormik } from "formik";
+import React, { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import * as yup from "yup";
+import { BaseURL } from "../../../constants/Baseurl";
+import { userRoleTableData } from "../../../constants/userRoleTableData";
+import { useRoleContext } from "../../../context/UserRoleManagementContext";
+import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
+import {
+  flattenAddRolesData,
+  flattenRolesData,
+} from "../../../utils/helper/UserRoleUtils";
+import SelectBox from "../../Common/SelectBox";
+import TableHeader2 from "../../Common/TableHeader2";
+import FilledButton from "../../button/FilledButton";
+import UserRoleManagementModal from "./UserRoleManagementModal";
+import UserRoleManagementTableBody from "./UserRoleManagementTableBody";
 
 const validationSchema = yup.object({
   userRole: yup
@@ -70,7 +69,6 @@ const styles = {
 };
 
 function UserRoleManagement() {
-  const { userRolesList } = useContext(FilterListContext);
   const {
     fetchUserRolesInfo,
     userRolesInfo,
@@ -94,6 +92,10 @@ function UserRoleManagement() {
     setChangedPermission([]);
   };
 
+  useEffect(() => {
+    fetchUserRolesInfo();
+  }, []);
+
   const handleSaveChangesClick = async () => {
     toast.promise(
       (async () => {
@@ -109,6 +111,7 @@ function UserRoleManagement() {
           setIsEditMode(false);
           setChangedPermission([]);
           fetchUserRolesInfo();
+          return response;
         } catch (error) {
           console.error(
             "server error",
@@ -124,7 +127,7 @@ function UserRoleManagement() {
         success: (response) =>
           response.data.message || "Role updated successfully",
         error: (response) =>
-          response.data?.error?.message || "Failed to updated role.",
+          response.data?.error?.message || "Failed to update role.",
       }
     );
   };
@@ -238,7 +241,7 @@ function UserRoleManagement() {
                     btnname={"Save Changes"}
                     onClick={handleSaveChangesClick}
                     Icon={<></>}
-                    width= "130px"
+                    width="130px"
                   />
                 </Box>
               </>

@@ -95,7 +95,6 @@ function SignIn() {
             email: values.Email,
             password: values.Password,
           });
-
           const { rolesInfo, userInfo, tokens } = response.data.data;
           login();
           localStorage.setItem("userid", userInfo?.userId);
@@ -118,6 +117,7 @@ function SignIn() {
           navigate("/");
           parentFunction();
           fetchAlertData();
+          return response;          
         } catch (error) {
           console.error(
             "Login error",

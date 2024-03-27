@@ -151,6 +151,7 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
           );
           fetchUserRolesInfo();
           handleClose();
+          return response;
         } catch (error) {
           console.error(
             "server error",
