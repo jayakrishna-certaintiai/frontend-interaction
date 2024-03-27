@@ -1,4 +1,4 @@
-import { Suspense, lazy, useContext, useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import Wrapper from "./components/Common/Wrapper";
@@ -6,11 +6,6 @@ import LoginLayout from "./components/Routes/LoginLayout";
 import { useAuthContext } from "./context/AuthProvider";
 import { FilterListContext } from "./context/FiltersListContext";
 import { NotificationContext } from "./context/NotificationContext";
-import ComingSoon from "./pages/filler/ComingSoon";
-import PageNotFound from "./pages/filler/PageNotFound";
-import Home from "./pages/home/Home";
-import Login from "./pages/login/Login";
-import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 import Activity from "./pages/activity/Activity";
 import ActivityInfo from "./pages/activity/ActivityInfo";
 import Alerts from "./pages/alerts/Alerts";
@@ -19,7 +14,12 @@ import CompanyInfo from "./pages/company/CompanyInfo";
 import ContactDetails from "./pages/contacts/ContactDetails";
 import Contacts from "./pages/contacts/Contacts";
 import Documents from "./pages/documents/Documents";
+import ComingSoon from "./pages/filler/ComingSoon";
+import PageNotFound from "./pages/filler/PageNotFound";
+import Home from "./pages/home/Home";
+import Login from "./pages/login/Login";
 import Portfolios from "./pages/portfolios/Portfolios";
+import ProfileSettings from "./pages/profileSettings/ProfileSettings";
 import Projects from "./pages/projects/Projects";
 import ProjectsInfo from "./pages/projects/ProjectsInfo";
 import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails";
@@ -45,6 +45,7 @@ import Timesheets from "./pages/timesheets/Timesheets";
 // const TimesheetDetails = lazy(() => import("./pages/timesheets/TimesheetDetails"));
 // const Timesheets = lazy(() => import("./pages/timesheets/Timesheets"));
 // const ProfileSettings = lazy(() => import("./components/ProfileSettings"));
+import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 
 function App() {
   const { authState, setAuthState } = useAuthContext();
@@ -136,7 +137,7 @@ function App() {
       isAuth: useHasAccessToFeature("F029", "P000000003"),
     },
     { path: "news", element: <ComingSoon />, isAuth: false },
-    // { path: "profile-settings", element: <ProfileSettings />, isAuth: true },
+    { path: "profile-settings", element: <ProfileSettings />, isAuth: true },
     {
       path: "settings",
       element: <Settings />,
