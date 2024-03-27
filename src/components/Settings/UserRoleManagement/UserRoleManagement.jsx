@@ -157,7 +157,9 @@ function UserRoleManagement() {
         (item) => item?.roleId === selectRoleFormik.values.userRole
       );
       setSelectedRole(selectedRoleInfo ? selectedRoleInfo?.roleFeatures : []);
+      console.log("selectedRoleInfo", selectedRoleInfo);
       setselectedEditRoleState(flattenRolesData(selectedRoleInfo));
+      console.log("flattenRolesData", flattenRolesData(selectedRoleInfo));
       setChangedPermission([]);
     }
   }, [selectRoleFormik.values.userRole]);
@@ -208,7 +210,7 @@ function UserRoleManagement() {
             label="User Role"
             name="userRole"
             formik={selectRoleFormik}
-            selectOptions={userRolesList?.map((item) => ({
+            selectOptions={userRolesInfo?.map((item) => ({
               id: item.roleId,
               name: item.role,
             }))}
