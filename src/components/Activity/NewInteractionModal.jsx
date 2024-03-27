@@ -189,8 +189,12 @@ function NewInteractionModal({ open, handleClose, relatedTo, relationId }) {
               New Interaction -Email
             </Typography>
           </Box>
-          <Typography sx={styles.selStyle}>{relatedTo}</Typography>
-          <Typography sx={styles.selStyle}>{relationId}</Typography>
+          {relatedTo !== null && (
+            <Typography sx={styles.selStyle}>{relatedTo}</Typography>
+          )}
+          {relationId !== null && (
+            <Typography sx={styles.selStyle}>{relationId}</Typography>
+          )}
           <IconButton
             sx={{ border: "1px solid #E4E4E4" }}
             onClick={handleExpandIconClick}

@@ -263,10 +263,14 @@ function TableIntro({
         interactionActivityType: [],
         interactionTo: [],
         modifiedTime: [],
+        from:"",
+        to:"",
         activityStatus: [],
         activityType: "",
         sentTo: "",
         date: "",
+        dateFrom: "",
+        dateTo: "",
         status: "",
       });
       onApplyFilters({});
@@ -276,7 +280,6 @@ function TableIntro({
   };
 
   console.log("applied filters:", appliedFilters);
-  console.log("isPortfolioFilterApplied:", isPortfolioFilterApplied);
   
   return (
     <>

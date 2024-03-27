@@ -348,6 +348,8 @@ function FilterPanel({
       activityFilterState.interactionActivityType.length > 0 ||
       activityFilterState.interactionTo.length > 0 ||
       activityFilterState.status !== "" ||
+      activityFilterState.from !== "" ||
+      activityFilterState.to !== "" ||
       activityFilterState.modifiedTime.length > 0;
     if (shouldFetchWithFiltersActivity) {
       activityOptions = {
@@ -362,6 +364,12 @@ function FilterPanel({
         }),
         ...(activityFilterState.status !== "" && {
           status: [activityFilterState.status],
+        }),
+        ...(activityFilterState.from !== "" && {
+          from: activityFilterState.from,
+        }),
+        ...(activityFilterState.to !== "" && {
+          to: activityFilterState.to,
         }),
       };
     }
@@ -460,10 +468,14 @@ function FilterPanel({
         interactionActivityType: [],
         interactionTo: [],
         modifiedTime: [],
+        from:"",
+        to:"",
         activityStatus: [],
         activityType: "",
         sentTo: "",
         date: "",
+        dateFrom: "",
+        dateTo: "",
         status: "",
       });
       onApplyFilters({});

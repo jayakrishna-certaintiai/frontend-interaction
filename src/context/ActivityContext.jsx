@@ -17,10 +17,14 @@ export const ActivityProvider = ({ children }) => {
     interactionActivityType: [],
     interactionTo: [],
     modifiedTime: [],
+    to: "",
+    from: "",
     activityStatus: [],
     activityType: "",
     sentTo: "",
     date: "",
+    dateFrom: "",
+    dateTo: "",
     status: "",
   });
 
@@ -47,6 +51,8 @@ export const ActivityProvider = ({ children }) => {
       );
     if (options.modifiedTime)
       queryParams.append("modifiedTime", JSON.stringify(options.modifiedTime));
+    if (options.to) queryParams.append("to", JSON.stringify(options.to));
+    if (options.from) queryParams.append("from", JSON.stringify(options.from));
     if (options.status)
       queryParams.append("status", JSON.stringify(options.status));
 
