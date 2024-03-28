@@ -1,11 +1,13 @@
 import CancelIcon from "@mui/icons-material/Cancel";
+import MailIcon from "@mui/icons-material/Mail";
 import { Box, Modal, Paper, Typography } from "@mui/material";
-import React, { useState } from "react";
-import * as yup from "yup";
 import { useFormik } from "formik";
+import React, { useContext, useEffect, useState } from "react";
+import * as yup from "yup";
+import { ActivityContext } from "../../context/ActivityContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 import SelectBox from "../Common/SelectBox";
 import FilledButton from "../button/FilledButton";
-import MailIcon from "@mui/icons-material/Mail";
 import NewInteractionModal from "./NewInteractionModal";
 
 const styles = {
@@ -116,15 +118,25 @@ const relTo = [
   "Workbench",
   "Documents",
 ];
-const relId = ["1", "2", "3", "4", "5", "6", "7"];
 
 function ActivityModal({ open, handleClose }) {
-  const [modalOpen, setModalOpen] = useState(false);
+  const [interactionModalOpen, setInteractionModalOpen] = useState(false);
+  const [data, setData] = useState([]);
+  const {
+    clientList,
+    timesheetList,
+    workbenchList,
+    documentList,
+    projectList,
+  } = useContext(FilterListContext);
+  const { activityData } = useContext(ActivityContext);
+  const [selectOptions, setSelectOptions] = useState([]);
 
-  const addNewContactFormik = useFormik({
+  const addNewActivityFormik = useFormik({
     initialValues: {
       relatedTo: null,
       relationId: null,
+      relationName: null,
     },
 
     validationSchema: validationSchema,
@@ -132,7 +144,7 @@ function ActivityModal({ open, handleClose }) {
       console.log("values:", values);
       //   addNewContact(submitValues)
       //     .then(() => {
-      //       addNewContactFormik.resetForm();
+      //       addNewActivityFormik.resetForm();
       //     })
       //     .catch((error) => {
       //       console.error("Error adding user:", error);
@@ -140,16 +152,106 @@ function ActivityModal({ open, handleClose }) {
     },
   });
 
+  useEffect(() => {
+    switch (addNewActivityFormik.values.relatedTo) {
+      case "Clients":
+        setData(clientList);
+        break;
+      case "Projects":
+        setData(projectList);
+        break;
+      case "Activity":
+        setData(activityData);
+        break;
+      case "Timesheets":
+        setData(timesheetList);
+        break;
+      case "Workbench":
+        setData(workbenchList);
+        break;
+      case "Documents":
+        setData(documentList);
+        break;
+      default:
+        setData([]);
+    }
+  }, [
+    addNewActivityFormik.values.relatedTo,
+    clientList,
+    projectList,
+    activityData,
+    timesheetList,
+    workbenchList,
+    documentList,
+  ]);
+
+  function transformDataForSelect(data, relatedTo) {
+    switch (relatedTo) {
+      case "Clients":
+        return data?.map((item) => ({
+          id: item?.companyId,
+          name: item?.companyIdentifier,
+        }));
+      case "Projects":
+        return data?.map((item) => ({
+          id: item?.projectId,
+          name: item?.projectIdentifier,
+        }));
+      case "Activity":
+        return data?.map((item) => ({
+          id: item?.activityId,
+          name: item?.activityIdentifier,
+        }));
+      case "Timesheets":
+        return data?.map((item) => ({
+          id: item?.timesheetId,
+          name: item?.timesheetIdentifier,
+        }));
+      case "Workbench":
+        return data?.map((item) => ({
+          id: item?.reconcileId,
+          name: item?.reconciliationIdentifier,
+        }));
+      case "Documents":
+        return data?.map((item) => ({
+          id: item?.documentId,
+          name: item?.documentName,
+        }));
+      default:
+        return [];
+    }
+  }
+
+  useEffect(() => {
+    const transformedData = transformDataForSelect(
+      data,
+      addNewActivityFormik.values.relatedTo
+    );
+    setSelectOptions(transformedData);
+    console.log("transformed data:", transformedData);
+  }, [data, addNewActivityFormik.values.relatedTo]);
+
+  useEffect(() => {}, [addNewActivityFormik.values.relationId]);
+
   const handleUploadClick = () => {
-    setModalOpen(true);
+    setInteractionModalOpen(true);
   };
 
   const handleModalClose = () => {
-    setModalOpen(false);
+    setInteractionModalOpen(false);
+  };
+
+  const getName = (val) => {
+    addNewActivityFormik.setFieldValue("relationName", val?.name);
   };
 
   return (
-    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+    <Modal
+      open={open}
+      onClose={handleClose}
+      sx={styles.modalStyle}
+      id="activity-modal"
+    >
       <Paper sx={styles.paperStyle}>
         <Box sx={{ ...styles.box1Style, py: 1 }}>
           <Typography variant="h6" sx={styles.titleStyle}>
@@ -165,29 +267,7 @@ function ActivityModal({ open, handleClose }) {
             onClick={handleClose}
           />
         </Box>
-        <Box sx={{ mx: "auto", mb: 2 }}>
-          <SelectBox
-            label="Related To"
-            name="relatedTo"
-            formik={addNewContactFormik}
-            selectOptions={relTo?.map((item) => ({
-              id: item,
-              name: item,
-            }))}
-            required={true}
-            width="240px"
-          />
-          <SelectBox
-            label="Relation Id"
-            name="relationId"
-            formik={addNewContactFormik}
-            selectOptions={relId?.map((item) => ({
-              id: item,
-              name: item,
-            }))}
-            required={true}
-            width="240px"
-          />
+        <form onSubmit={addNewActivityFormik.handleSubmit}>
           <Box
             sx={{
               display: "flex",
@@ -196,27 +276,70 @@ function ActivityModal({ open, handleClose }) {
               justifyContent: "space-evenly",
               mt: 1,
               gap: "10px",
+              mb: 2,
             }}
           >
-            <FilledButton
-              btnname={"Create an Interaction"}
-              width="240px"
-              Icon={<MailIcon />}
-              onClick={handleUploadClick}
-            />
-            <NewInteractionModal
-              open={modalOpen}
-              handleClose={handleModalClose}
-            />
-            <FilledButton
-              btnname={"Cancel"}
-              onClick={handleClose}
-              color={"#9F9F9F"}
-              Icon={<></>}
+            <SelectBox
+              label="Related To"
+              name="relatedTo"
+              formik={addNewActivityFormik}
+              selectOptions={relTo?.map((item) => ({
+                id: item,
+                name: item,
+              }))}
+              required={true}
               width="240px"
             />
+            <SelectBox
+              label="Relation Id"
+              name="relationId"
+              formik={addNewActivityFormik}
+              selectOptions={selectOptions}
+              required={true}
+              width="240px"
+              getName={getName}
+            />
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "space-evenly",
+                mt: 1,
+                gap: "10px",
+              }}
+            >
+              <FilledButton
+                btnname={"Create an Interaction"}
+                width="240px"
+                Icon={<MailIcon />}
+                onClick={handleUploadClick}
+                type="submit"
+                disabled={
+                  addNewActivityFormik.values.relatedTo === null ||
+                  addNewActivityFormik.values.relatedTo?.trim() === "" ||
+                  addNewActivityFormik.values.relationId?.trim() === "" ||
+                  addNewActivityFormik.values.relationId === null
+                    ? true
+                    : false
+                }
+              />
+              <NewInteractionModal
+                open={interactionModalOpen}
+                handleClose={handleModalClose}
+                relatedTo={addNewActivityFormik.values.relatedTo}
+                relationId={addNewActivityFormik.values.relationName}
+              />
+              <FilledButton
+                btnname={"Cancel"}
+                onClick={handleClose}
+                color={"#9F9F9F"}
+                Icon={<></>}
+                width="240px"
+              />
+            </Box>
           </Box>
-        </Box>
+        </form>
       </Paper>
     </Modal>
   );

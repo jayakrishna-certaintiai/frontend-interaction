@@ -8,7 +8,14 @@ import {
   Search as SearchIcon,
   Settings as SettingsIcon,
 } from "@mui/icons-material";
-import { Box, InputAdornment, InputBase, Link, Paper } from "@mui/material";
+import {
+  Box,
+  InputAdornment,
+  InputBase,
+  Link,
+  Paper,
+  Popover,
+} from "@mui/material";
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import CertaintiLogo from "../../assets/Certainti.png";
@@ -78,14 +85,21 @@ const iconStyle2 = {
 };
 
 function Header() {
-  const [isDropdownVisible, setDropdownVisible] = useState(false);
+  const [anchorEl, setAnchorEl] = useState(null);
   const { logout } = useAuthContext();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleBoxClick = () => {
-    setDropdownVisible(!isDropdownVisible);
+  const handleBoxClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
   };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
 
   const handleLogout = () => {
     logout();
@@ -97,10 +111,9 @@ function Header() {
   const handleSettingsClick = () => {
     navigate("/settings");
   };
-  const handleProfileSettingClick = () =>{
+  const handleProfileSettingClick = () => {
     navigate("/profile-settings");
-
-  }
+  };
 
   const isOnAlertsPage = location.pathname === "/alerts";
   const isOnSettingsPage = location.pathname === "/settings";
@@ -185,19 +198,44 @@ function Header() {
           </Box>
         </div>
       </div>
-      {isDropdownVisible && (
-        <Paper sx={paperStyle}>
-          <Box sx={boxStyle} onClick={handleProfileSettingClick}>
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "right",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "right",
+        }}
+      >
+        <Box sx={{ p: 1 }}>
+          <Box
+            sx={boxStyle}
+            onClick={() => {
+              handleProfileSettingClick();
+              handleClose();
+            }}
+          >
             <ManageAccountsIcon sx={iconStyle2} /> Profile Settings
           </Box>
-          <Box sx={boxStyle}>
+          <Box sx={boxStyle} onClick={handleClose}>
             <HelpIcon sx={iconStyle2} /> Walkthrough
           </Box>
-          <Box sx={boxStyle} onClick={handleLogout}>
+          <Box
+            sx={boxStyle}
+            onClick={() => {
+              handleLogout();
+              handleClose();
+            }}
+          >
             <LogoutIcon sx={iconStyle2} /> Sign Out
           </Box>
-        </Paper>
-      )}
+        </Box>
+      </Popover>
     </>
   );
 }

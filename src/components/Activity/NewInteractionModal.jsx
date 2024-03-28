@@ -127,6 +127,15 @@ const styles = {
     marginBottom: "10px",
   },
   divTitleStyle: { fontSize: "13px", fontWeight: "600" },
+  selStyle: {
+    border: "1px solid #E4E4E4",
+    px: 2,
+    py: 0.5,
+    borderRadius: "20px",
+    fontSize: "13px",
+    width: "180px",
+    textAlign: "center",
+  },
 };
 
 const validationSchema = yup.object({
@@ -136,7 +145,7 @@ const validationSchema = yup.object({
     .required("Relation Id is required"),
 });
 
-function NewInteractionModal({ open, handleClose }) {
+function NewInteractionModal({ open, handleClose, relatedTo, relationId }) {
   const [isVisible, setIsVisible] = useState(true);
   const addNewContactFormik = useFormik({
     initialValues: {
@@ -162,7 +171,17 @@ function NewInteractionModal({ open, handleClose }) {
   };
 
   return (
-    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+    <Modal
+      open={open}
+      onClose={(event, reason) => {
+        if (reason !== "backdropClick") {
+          handleClose();
+        }
+      }}
+      disableEscapeKeyDown={true}
+      sx={styles.modalStyle}
+      id="interaction-modal"
+    >
       <Paper sx={styles.paperStyle}>
         <Box sx={{ ...styles.box1Style, py: 1 }}>
           <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -171,7 +190,12 @@ function NewInteractionModal({ open, handleClose }) {
               New Interaction -Email
             </Typography>
           </Box>
-
+          {relatedTo !== null && (
+            <Typography sx={styles.selStyle}>{relatedTo}</Typography>
+          )}
+          {relationId !== null && (
+            <Typography sx={styles.selStyle}>{relationId}</Typography>
+          )}
           <IconButton
             sx={{ border: "1px solid #E4E4E4" }}
             onClick={handleExpandIconClick}
