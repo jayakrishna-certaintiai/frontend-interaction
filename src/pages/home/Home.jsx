@@ -77,8 +77,12 @@ function Home() {
   const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
   const [noteModal, setNoteModal] = useState(
     // authState?.userInfo?.isPassResetRequired
-    false
+    // false
+    null
   );
+  useEffect(() => {
+    setNoteModal(authState?.userInfo?.isPassResetRequired);
+  }, []);
 
   const handleNoteModalClose = () => {
     setNoteModal(false);
