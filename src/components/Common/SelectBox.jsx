@@ -37,9 +37,11 @@ export default function SelectBox({
   required = false,
   width = "210px",
   disabled = false,
+  getName = (obj) => console.log("name:", obj),
 }) {
   const handleAutocompleteChange = (event, newValue) => {
     formik.setFieldValue(name, newValue ? newValue.id : "");
+    getName(newValue);
   };
 
   const styles = {

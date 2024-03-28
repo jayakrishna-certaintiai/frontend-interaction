@@ -299,6 +299,7 @@ function Activity() {
     }
   }, [pinStates]);
 
+  console.log("pinned obj:", pinnedObject.AI);
   return (
     <>
       {useHasAccessToFeature("F023", "P000000008") && (

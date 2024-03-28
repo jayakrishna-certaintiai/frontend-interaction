@@ -180,6 +180,7 @@ function NewInteractionModal({ open, handleClose, relatedTo, relationId }) {
       }}
       disableEscapeKeyDown={true}
       sx={styles.modalStyle}
+      id="interaction-modal"
     >
       <Paper sx={styles.paperStyle}>
         <Box sx={{ ...styles.box1Style, py: 1 }}>

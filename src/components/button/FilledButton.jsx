@@ -9,6 +9,7 @@ const FilledButton = ({
   color = "#00A398",
   type = "button",
   width = "100px",
+  disabled = false,
 }) => {
   return (
     <Button
@@ -27,6 +28,7 @@ const FilledButton = ({
       startIcon={Icon}
       onClick={onClick}
       type={type}
+      disabled={disabled}
     >
       {btnname}
     </Button>
