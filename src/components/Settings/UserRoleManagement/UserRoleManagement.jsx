@@ -162,7 +162,6 @@ function UserRoleManagement() {
       setSelectedRole(selectedRoleInfo ? selectedRoleInfo?.roleFeatures : []);
       console.log("selectedRoleInfo", selectedRoleInfo);
       setselectedEditRoleState(flattenRolesData(selectedRoleInfo));
-      console.log("flattenRolesData", flattenRolesData(selectedRoleInfo));
       setChangedPermission([]);
     }
   }, [selectRoleFormik.values.userRole]);

@@ -1,14 +1,14 @@
 export const userRoleTableData = {
   columns: [
     "Feature",
-    "Search",
+    "Read",
     "Lists View",
     "Details View",
+    "Search",
     "Create",
-    "Read",
     "Update",
-    "Delete",
     "Upload",
+    "Delete",
     "Download",
   ],
   rows: [
@@ -16,6 +16,31 @@ export const userRoleTableData = {
       feature: "Platform Users",
       featureId: "F001",
       permissions: [
+        {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
         {
           permissionName: "Update",
           permissionId: "P000000001",
@@ -27,16 +52,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -44,21 +59,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -68,6 +68,31 @@ export const userRoleTableData = {
       featureId: "F002",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -78,16 +103,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -95,21 +110,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -119,6 +119,31 @@ export const userRoleTableData = {
       featureId: "F003",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -129,16 +154,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -146,21 +161,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -170,6 +170,31 @@ export const userRoleTableData = {
       featureId: "F004",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -180,16 +205,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -197,21 +212,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -221,6 +221,31 @@ export const userRoleTableData = {
       featureId: "F005",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -231,16 +256,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -248,21 +263,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -272,6 +272,31 @@ export const userRoleTableData = {
       featureId: "F006",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -282,16 +307,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -299,21 +314,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -323,6 +323,31 @@ export const userRoleTableData = {
       featureId: "F007",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -333,16 +358,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -350,21 +365,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -374,6 +374,31 @@ export const userRoleTableData = {
       featureId: "F008",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: true,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -384,16 +409,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -401,21 +416,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -425,6 +425,31 @@ export const userRoleTableData = {
       featureId: "F009",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -435,16 +460,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -452,21 +467,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -476,6 +476,31 @@ export const userRoleTableData = {
       featureId: "F010",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -486,16 +511,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -503,21 +518,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -527,6 +527,31 @@ export const userRoleTableData = {
       featureId: "F011",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -537,16 +562,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -554,21 +569,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -578,6 +578,31 @@ export const userRoleTableData = {
       featureId: "F012",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -588,16 +613,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -605,21 +620,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -629,6 +629,31 @@ export const userRoleTableData = {
       featureId: "F013",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -639,16 +664,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -656,21 +671,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -680,6 +680,31 @@ export const userRoleTableData = {
       featureId: "F014",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -690,16 +715,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -707,21 +722,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -731,6 +731,31 @@ export const userRoleTableData = {
       featureId: "F015",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -741,16 +766,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -758,21 +773,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -782,6 +782,31 @@ export const userRoleTableData = {
       featureId: "F016",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -792,16 +817,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -809,21 +824,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -833,6 +833,31 @@ export const userRoleTableData = {
       featureId: "F017",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -843,16 +868,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -860,21 +875,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -884,6 +884,31 @@ export const userRoleTableData = {
       featureId: "F018",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -894,16 +919,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -911,21 +926,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -935,6 +935,31 @@ export const userRoleTableData = {
       featureId: "F019",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -945,16 +970,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -962,21 +977,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -986,6 +986,31 @@ export const userRoleTableData = {
       featureId: "F020",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -996,16 +1021,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1013,21 +1028,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1037,6 +1037,31 @@ export const userRoleTableData = {
       featureId: "F021",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1047,16 +1072,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1064,21 +1079,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1088,6 +1088,31 @@ export const userRoleTableData = {
       featureId: "F022",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1098,16 +1123,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1115,21 +1130,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1139,6 +1139,31 @@ export const userRoleTableData = {
       featureId: "F023",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1149,16 +1174,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1166,21 +1181,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1190,6 +1190,31 @@ export const userRoleTableData = {
       featureId: "F024",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1200,16 +1225,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1217,21 +1232,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1241,6 +1241,31 @@ export const userRoleTableData = {
       featureId: "F025",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1251,16 +1276,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1268,21 +1283,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1292,6 +1292,31 @@ export const userRoleTableData = {
       featureId: "F026",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1302,16 +1327,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1319,21 +1334,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1343,6 +1343,31 @@ export const userRoleTableData = {
       featureId: "F027",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1353,16 +1378,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1370,21 +1385,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1394,6 +1394,31 @@ export const userRoleTableData = {
       featureId: "F028",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1404,16 +1429,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1421,21 +1436,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1445,6 +1445,31 @@ export const userRoleTableData = {
       featureId: "F029",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1455,16 +1480,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1472,21 +1487,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1496,6 +1496,31 @@ export const userRoleTableData = {
       featureId: "F030",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1506,16 +1531,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1523,21 +1538,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1547,6 +1547,31 @@ export const userRoleTableData = {
       featureId: "F031",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1557,16 +1582,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1574,21 +1589,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1598,6 +1598,31 @@ export const userRoleTableData = {
       featureId: "F032",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1608,16 +1633,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1625,21 +1640,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1649,6 +1649,31 @@ export const userRoleTableData = {
       featureId: "F033",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1659,16 +1684,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1676,21 +1691,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1700,6 +1700,31 @@ export const userRoleTableData = {
       featureId: "F034",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1710,16 +1735,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1727,21 +1742,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1751,6 +1751,31 @@ export const userRoleTableData = {
       featureId: "F035",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1761,16 +1786,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1778,21 +1793,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1802,6 +1802,31 @@ export const userRoleTableData = {
       featureId: "F036",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1812,16 +1837,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1829,21 +1844,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1853,6 +1853,31 @@ export const userRoleTableData = {
       featureId: "F037",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1863,16 +1888,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1880,21 +1895,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1904,6 +1904,31 @@ export const userRoleTableData = {
       featureId: "F038",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1914,16 +1939,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1931,21 +1946,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -1955,6 +1955,31 @@ export const userRoleTableData = {
       featureId: "F039",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -1965,16 +1990,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -1982,21 +1997,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -2006,6 +2006,31 @@ export const userRoleTableData = {
       featureId: "F040",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -2016,16 +2041,6 @@ export const userRoleTableData = {
           status: false,
         },
         {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
-          status: false,
-        },
-        {
           permissionName: "Delete",
           permissionId: "P000000005",
           status: false,
@@ -2033,21 +2048,6 @@ export const userRoleTableData = {
         {
           permissionName: "Download",
           permissionId: "P000000006",
-          status: false,
-        },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
           status: false,
         },
       ],
@@ -2057,6 +2057,31 @@ export const userRoleTableData = {
       featureId: "F041",
       permissions: [
         {
+          permissionName: "Read",
+          permissionId: "P000000003",
+          status: false,
+        },
+        {
+          permissionName: "List view",
+          permissionId: "P000000008",
+          status: false,
+        },
+        {
+          permissionName: "Details View",
+          permissionId: "P000000004",
+          status: false,
+        },
+        {
+          permissionName: "Search",
+          permissionId: "P000000009",
+          status: false,
+        },
+        {
+          permissionName: "Create",
+          permissionId: "P000000007",
+          status: false,
+        },
+        {
           permissionName: "Update",
           permissionId: "P000000001",
           status: false,
@@ -2064,16 +2089,6 @@ export const userRoleTableData = {
         {
           permissionName: "Upload",
           permissionId: "P000000002",
-          status: false,
-        },
-        {
-          permissionName: "Read",
-          permissionId: "P000000003",
-          status: false,
-        },
-        {
-          permissionName: "Details View",
-          permissionId: "P000000004",
           status: false,
         },
         {
@@ -2086,23 +2101,7 @@ export const userRoleTableData = {
           permissionId: "P000000006",
           status: false,
         },
-        {
-          permissionName: "Create",
-          permissionId: "P000000007",
-          status: false,
-        },
-        {
-          permissionName: "List view",
-          permissionId: "P000000008",
-          status: false,
-        },
-        {
-          permissionName: "Search",
-          permissionId: "P000000009",
-          status: false,
-        },
       ],
     },
   ],
 };
-
