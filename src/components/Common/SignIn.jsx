@@ -67,7 +67,7 @@ const styles = {
   },
 };
 
-function SignIn() {
+function SignIn({setIsLoginView}) {
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const { login, setAuthState } = useAuthContext();
@@ -213,7 +213,12 @@ function SignIn() {
         </div>
 
         <div className="form-btn" style={styles.formBtn}>
-          <p style={styles.forgotPassword}>Forgot Password</p>
+          <div 
+            style={styles.forgotPassword} 
+            onClick={(e)=>setIsLoginView(false)}
+          >
+            Forgot Password
+          </div>
           <button type="submit" style={styles.signInButton}>
             Sign In
           </button>
