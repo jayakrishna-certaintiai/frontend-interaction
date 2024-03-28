@@ -90,6 +90,8 @@ function Activity() {
     ActivityType: activityFilterState.activityType,
     SentTo: activityFilterState.sentTo,
     Date: activityFilterState.date,
+    From: activityFilterState.dateFrom,
+    To: activityFilterState.dateTo,
     ActivityStatus: activityFilterState.status,
   };
 
@@ -130,6 +132,8 @@ function Activity() {
       activityFilterState.interactionActivityType.length > 0 ||
       activityFilterState.interactionTo.length > 0 ||
       activityFilterState.status !== "" ||
+      activityFilterState.from !== "" ||
+      activityFilterState.to !== "" ||
       activityFilterState.modifiedTime.length > 0;
     if (shouldFetchWithFiltersActivity) {
       let options = {
@@ -144,6 +148,12 @@ function Activity() {
         }),
         ...(activityFilterState.status !== "" && {
           status: [activityFilterState.status],
+        }),
+        ...(activityFilterState.from !== "" && {
+          from: activityFilterState.from,
+        }),
+        ...(activityFilterState.to !== "" && {
+          to: activityFilterState.to,
         }),
       };
       fetchActivityData(options);
@@ -289,6 +299,7 @@ function Activity() {
     }
   }, [pinStates]);
 
+  console.log("pinned obj:", pinnedObject.AI);
   return (
     <>
       {useHasAccessToFeature("F023", "P000000008") && (

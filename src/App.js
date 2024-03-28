@@ -27,6 +27,24 @@ import Reconciliations from "./pages/reconciliations/Reconciliations";
 import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
+// import ProfileSettings from "./components/ProfileSettings";
+// const Activity = lazy(() => import("./pages/activity/Activity"));
+// const ActivityInfo = lazy(() => import("./pages/activity/ActivityInfo"));
+// const Alerts = lazy(() => import("./pages/alerts/Alerts"));
+// const Companies = lazy(() => import("./pages/company/Companies"));
+// const CompanyInfo = lazy(() => import("./pages/company/CompanyInfo"));
+// const ContactDetails = lazy(() => import("./pages/contacts/ContactDetails"));
+// const Contacts = lazy(() => import("./pages/contacts/Contacts"));
+// const Documents = lazy(() => import("./pages/documents/Documents"));
+// const Portfolios = lazy(() => import("./pages/portfolios/Portfolios"));
+// const Projects = lazy(() => import("./pages/projects/Projects"));
+// const ProjectsInfo = lazy(() => import("./pages/projects/ProjectsInfo"));
+// const ReconciliationDetails = lazy(() => import("./pages/reconciliations/ReconciliationDetails"));
+// const Reconciliations = lazy(() => import("./pages/reconciliations/Reconciliations"));
+// const Settings = lazy(() => import("./pages/settings/Settings"));
+// const TimesheetDetails = lazy(() => import("./pages/timesheets/TimesheetDetails"));
+// const Timesheets = lazy(() => import("./pages/timesheets/Timesheets"));
+// const ProfileSettings = lazy(() => import("./components/ProfileSettings"));
 import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 
 function App() {
