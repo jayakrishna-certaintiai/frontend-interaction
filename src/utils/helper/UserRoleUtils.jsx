@@ -3,10 +3,11 @@ export const flattenRolesData = (data) => {
   data?.roleFeatures.forEach((feature) => {
     feature?.permissions.forEach((permission) => {
       flatData.push({
-        roleId: data?.roleId,
+        // roleId: data?.roleId,
         featureId: feature?.featureId,
         permissionId: permission?.permissionId,
-        status: permission?.status ? "1" : "0",
+        // status: permission?.status ? "1" : "0",
+        status: "0",
       });
     });
   });
