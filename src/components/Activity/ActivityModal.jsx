@@ -328,7 +328,8 @@ function ActivityModal({ open, handleClose }) {
                 open={interactionModalOpen}
                 handleClose={handleModalClose}
                 relatedTo={addNewActivityFormik.values.relatedTo}
-                relationId={addNewActivityFormik.values.relationName}
+                relationName={addNewActivityFormik.values.relationName}
+                relationId={addNewActivityFormik.values.relationId}
               />
               <FilledButton
                 btnname={"Cancel"}
