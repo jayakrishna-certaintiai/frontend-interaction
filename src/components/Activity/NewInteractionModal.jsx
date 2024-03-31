@@ -21,6 +21,9 @@ import * as yup from "yup";
 import MailIcon from "@mui/icons-material/Mail";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { EmailInput } from "../Common/EmailInput";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
+import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
   paperStyle: {
@@ -140,10 +143,15 @@ const styles = {
 };
 
 const validationSchema = yup.object({
-  // relatedTo: yup.string("Select Related To").required("Related To is required"),
-  // relationId: yup
-  //   .string("Select Relation Id")
-  //   .required("Relation Id is required"),
+  // interactionTo: yup
+  //   .string("Enter the mail id you want to send to")
+  //   .required("Mail Id is required"),
+  // interactionSubject: yup
+  //   .string("Insert a subject for the mail")
+  //   .required("Subject is required"),
+  // interactionDesc: yup
+  //   .string("Insert a mail body")
+  //   .required("Mail body is required"),
 });
 
 const templateMessages = {
@@ -161,6 +169,7 @@ function NewInteractionModal({
   relationName,
 }) {
   const [isVisible, setIsVisible] = useState(true);
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
   const addNewInteractionFormik = useFormik({
     initialValues: {
       relatedTo: relatedTo,
@@ -176,18 +185,44 @@ function NewInteractionModal({
     validationSchema: validationSchema,
     onSubmit: (values) => {
       console.log("values:", values);
-      //   addNewContact(submitValues)
-      //     .then(() => {
-      //       addNewInteractionFormik.resetForm();
-      //     })
-      //     .catch((error) => {
-      //       console.error("Error adding user:", error);
-      //     });
+      newInteraction(values)
+        .then(() => {
+          addNewInteractionFormik.resetForm();
+        })
+        .catch((error) => {
+          console.error("Error adding user:", error);
+        });
     },
   });
 
   const handleExpandIconClick = () => {
     setIsVisible(!isVisible);
+  };
+
+  const newInteraction = async (values) => {
+    let config = {
+      method: "post",
+      maxBodyLength: Infinity,
+      url: `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+        "userid"
+      )}/1/create-activity`,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      data: values,
+    };
+
+    axios
+      .request(config)
+      .then((response) => {
+        console.log(JSON.stringify(response.data));
+        toast.success("Mail sent Successfully!");
+        handleClose();
+      })
+      .catch((error) => {
+        console.log(error);
+        toast.error("Error sending the mail!");
+      });
   };
 
   return (
@@ -243,8 +278,18 @@ function NewInteractionModal({
               <RadioGroup
                 row
                 name="interactionDesc"
-                value={addNewInteractionFormik.values.interactionDesc}
-                onChange={addNewInteractionFormik.handleChange}
+                value={selectedTemplate}
+                onChange={(event) => {
+                  const newSelectedTemplate = event.target.value;
+                  setSelectedTemplate(newSelectedTemplate);
+
+                  const message = templateMessages[newSelectedTemplate];
+
+                  addNewInteractionFormik.setFieldValue(
+                    "interactionDesc",
+                    message
+                  );
+                }}
               >
                 <FormControlLabel
                   value="reconcileHours"
@@ -321,11 +366,7 @@ function NewInteractionModal({
               placeholder="Write a message"
               variant="outlined"
               fullWidth
-              value={
-                templateMessages[
-                  addNewInteractionFormik.values.interactionDesc
-                ] || ""
-              }
+              value={addNewInteractionFormik.values.interactionDesc}
               onChange={addNewInteractionFormik.handleChange}
               name="interactionDesc"
               sx={{
@@ -360,6 +401,7 @@ function NewInteractionModal({
             </Box>
           </form>
         </Collapse>
+        <Toaster />
       </Paper>
     </Modal>
   );
