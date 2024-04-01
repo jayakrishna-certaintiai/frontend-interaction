@@ -20,6 +20,10 @@ import React, { useState } from "react";
 import * as yup from "yup";
 import MailIcon from "@mui/icons-material/Mail";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { EmailInput } from "../Common/EmailInput";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
+import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
   paperStyle: {
@@ -100,7 +104,7 @@ const styles = {
   inputBase: {
     borderRadius: "20px",
     height: "40px",
-    border: "1px solid #E4E4E4",
+    border: "1px solid #c4c4c4",
     pl: 1,
     mb: 0.5,
     width: "600px",
@@ -124,7 +128,7 @@ const styles = {
     padding: "0 20px",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: "10px",
+    marginBottom: "20px",
   },
   divTitleStyle: { fontSize: "13px", fontWeight: "600" },
   selStyle: {
@@ -139,35 +143,86 @@ const styles = {
 };
 
 const validationSchema = yup.object({
-  relatedTo: yup.string("Select Related To").required("Related To is required"),
-  relationId: yup
-    .string("Select Relation Id")
-    .required("Relation Id is required"),
+  // interactionTo: yup
+  //   .string("Enter the mail id you want to send to")
+  //   .required("Mail Id is required"),
+  // interactionSubject: yup
+  //   .string("Insert a subject for the mail")
+  //   .required("Subject is required"),
+  // interactionDesc: yup
+  //   .string("Insert a mail body")
+  //   .required("Mail body is required"),
 });
 
-function NewInteractionModal({ open, handleClose, relatedTo, relationId }) {
-  const [isVisible, setIsVisible] = useState(true);
-  const addNewContactFormik = useFormik({
-    initialValues: {
-      relatedTo: null,
-      relationId: null,
-    },
+const templateMessages = {
+  reconcileHours: "Message for Reconcile Hours.",
+  uploadTimesheet: "Message for Upload Timesheet.",
+  uploadDocument: "Message for Upload Document.",
+  updateDetails: "Message for Update Details.",
+};
 
+function NewInteractionModal({
+  open,
+  handleClose,
+  relatedTo,
+  relationId,
+  relationName,
+}) {
+  const [isVisible, setIsVisible] = useState(true);
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
+  const addNewInteractionFormik = useFormik({
+    initialValues: {
+      relatedTo: relatedTo,
+      relationId: relationId,
+      interactionDesc: null,
+      interactionSubject: null,
+      interactionActivityType: "Interactions",
+      ccRecipients: [],
+      interactionTo: [],
+      companyId: relatedTo === "Clients" ? relationId : null,
+    },
+    enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: (values) => {
       console.log("values:", values);
-      //   addNewContact(submitValues)
-      //     .then(() => {
-      //       addNewContactFormik.resetForm();
-      //     })
-      //     .catch((error) => {
-      //       console.error("Error adding user:", error);
-      //     });
+      newInteraction(values)
+        .then(() => {
+          addNewInteractionFormik.resetForm();
+        })
+        .catch((error) => {
+          console.error("Error adding user:", error);
+        });
     },
   });
 
   const handleExpandIconClick = () => {
     setIsVisible(!isVisible);
+  };
+
+  const newInteraction = async (values) => {
+    let config = {
+      method: "post",
+      maxBodyLength: Infinity,
+      url: `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+        "userid"
+      )}/1/create-activity`,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      data: values,
+    };
+
+    axios
+      .request(config)
+      .then((response) => {
+        console.log(JSON.stringify(response.data));
+        toast.success("Mail sent Successfully!");
+        handleClose();
+      })
+      .catch((error) => {
+        console.log(error);
+        toast.error("Error sending the mail!");
+      });
   };
 
   return (
@@ -187,15 +242,13 @@ function NewInteractionModal({ open, handleClose, relatedTo, relationId }) {
           <Box sx={{ display: "flex", alignItems: "center" }}>
             <MailIcon />
             <Typography variant="h6" sx={styles.titleStyle}>
-              New Interaction -Email
+              New Interaction - Email
             </Typography>
           </Box>
-          {relatedTo !== null && (
-            <Typography sx={styles.selStyle}>{relatedTo}</Typography>
-          )}
-          {relationId !== null && (
-            <Typography sx={styles.selStyle}>{relationId}</Typography>
-          )}
+
+          <Typography sx={styles.selStyle}>{relatedTo}</Typography>
+          <Typography sx={styles.selStyle}>{relationName}</Typography>
+
           <IconButton
             sx={{ border: "1px solid #E4E4E4" }}
             onClick={handleExpandIconClick}
@@ -211,108 +264,144 @@ function NewInteractionModal({ open, handleClose, relatedTo, relationId }) {
           </IconButton>
         </Box>
         <Collapse in={isVisible} timeout="auto" unmountOnExit>
-          <FormControl sx={{ px: 2, mb: 1 }}>
-            <FormLabel
-              sx={{
-                color: "#404040 !important",
-                fontWeight: 600,
-                fontSize: "13px",
-              }}
-            >
-              Templates
-            </FormLabel>
-            <RadioGroup row>
-              <FormControlLabel
-                value="reconcileHours"
-                control={<Radio sx={styles.radioStyle} />}
-                label={
-                  <Typography sx={styles.labelStyle}>
-                    Reconcile Hours
-                  </Typography>
-                }
-              />
-              <FormControlLabel
-                value="uploadTimesheet"
-                control={<Radio sx={styles.radioStyle} />}
-                label={
-                  <Typography sx={styles.labelStyle}>
-                    Upload Timesheet
-                  </Typography>
-                }
-              />
-              <FormControlLabel
-                value="uploadDocument"
-                control={<Radio sx={styles.radioStyle} />}
-                label={
-                  <Typography sx={styles.labelStyle}>
-                    Upload Document
-                  </Typography>
-                }
-              />
-              <FormControlLabel
-                value="updateDetails"
-                control={<Radio sx={styles.radioStyle} />}
-                label={
-                  <Typography sx={styles.labelStyle}>Update Details</Typography>
-                }
-              />
-            </RadioGroup>
-          </FormControl>
+          <form onSubmit={addNewInteractionFormik.handleSubmit}>
+            <FormControl sx={{ px: 2, mb: 1 }}>
+              <FormLabel
+                sx={{
+                  color: "#404040 !important",
+                  fontWeight: 600,
+                  fontSize: "13px",
+                }}
+              >
+                Templates
+              </FormLabel>
+              <RadioGroup
+                row
+                name="interactionDesc"
+                value={selectedTemplate}
+                onChange={(event) => {
+                  const newSelectedTemplate = event.target.value;
+                  setSelectedTemplate(newSelectedTemplate);
 
-          <Box>
-            <div style={styles.divStyle}>
-              <div style={styles.divTitleStyle}>To</div>
-              <InputBase sx={styles.inputBase} />
-            </div>
-            <div style={styles.divStyle}>
-              <div style={styles.divTitleStyle}>CC</div>
-              <InputBase sx={styles.inputBase} />
-            </div>
-            <div style={styles.divStyle}>
+                  const message = templateMessages[newSelectedTemplate];
+
+                  addNewInteractionFormik.setFieldValue(
+                    "interactionDesc",
+                    message
+                  );
+                }}
+              >
+                <FormControlLabel
+                  value="reconcileHours"
+                  control={<Radio sx={styles.radioStyle} />}
+                  label={
+                    <Typography sx={styles.labelStyle}>
+                      Reconcile Hours
+                    </Typography>
+                  }
+                />
+                <FormControlLabel
+                  value="uploadTimesheet"
+                  control={<Radio sx={styles.radioStyle} />}
+                  label={
+                    <Typography sx={styles.labelStyle}>
+                      Upload Timesheet
+                    </Typography>
+                  }
+                />
+                <FormControlLabel
+                  value="uploadDocument"
+                  control={<Radio sx={styles.radioStyle} />}
+                  label={
+                    <Typography sx={styles.labelStyle}>
+                      Upload Document
+                    </Typography>
+                  }
+                />
+                <FormControlLabel
+                  value="updateDetails"
+                  control={<Radio sx={styles.radioStyle} />}
+                  label={
+                    <Typography sx={styles.labelStyle}>
+                      Update Details
+                    </Typography>
+                  }
+                />
+              </RadioGroup>
+            </FormControl>
+
+            <Box>
+              <div style={styles.divStyle}>
+                <div style={styles.divTitleStyle}>To</div>
+                <EmailInput
+                  name="interactionTo"
+                  formik={addNewInteractionFormik}
+                />
+              </div>
+              <div style={styles.divStyle}>
+                <div style={styles.divTitleStyle}>CC</div>
+                <EmailInput
+                  name="ccRecipients"
+                  formik={addNewInteractionFormik}
+                />
+              </div>
+              {/* <div style={styles.divStyle}>
               <div style={styles.divTitleStyle}>BCC</div>
               <InputBase sx={styles.inputBase} />
-            </div>
-            <div style={styles.divStyle}>
-              <div style={styles.divTitleStyle}>Subject</div>
-              <InputBase sx={styles.inputBase} />
-            </div>
-          </Box>
+            </div> */}
+              <div style={styles.divStyle}>
+                <div style={styles.divTitleStyle}>Subject</div>
+                <InputBase
+                  sx={styles.inputBase}
+                  name="interactionSubject"
+                  value={addNewInteractionFormik.values.interactionSubject}
+                  onChange={addNewInteractionFormik.handleChange}
+                />
+              </div>
+            </Box>
 
-          <TextField
-            multiline
-            rows={7}
-            placeholder="Write a message"
-            variant="outlined"
-            fullWidth
-            sx={{
-              marginTop: 2,
-              marginBottom: 2,
-              borderRadius: "10px",
-              "& .MuiOutlinedInput-root": {
+            <TextField
+              multiline
+              rows={7}
+              placeholder="Write a message"
+              variant="outlined"
+              fullWidth
+              value={addNewInteractionFormik.values.interactionDesc}
+              onChange={addNewInteractionFormik.handleChange}
+              name="interactionDesc"
+              sx={{
+                marginTop: 2,
+                marginBottom: 2,
                 borderRadius: "10px",
-              },
-              width: "95%",
-              margin: "auto",
-              display: "block",
-            }}
-          />
-          <Box sx={styles.buttonBox}>
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={handleClose}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="contained"
-              sx={styles.uploadButtonStyle}
-              // onClick={handleAddContact}
-            >
-              Send
-            </Button>
-          </Box>
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "10px",
+                },
+                width: "95%",
+                margin: "auto",
+                display: "block",
+              }}
+            />
+
+            <Box sx={styles.buttonBox}>
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                onClick={handleClose}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="contained"
+                sx={styles.uploadButtonStyle}
+                type="submit"
+                // onClick={handleAddContact}
+              >
+                Send
+              </Button>
+            </Box>
+          </form>
         </Collapse>
+        <Toaster />
       </Paper>
     </Modal>
   );
