@@ -12,7 +12,7 @@ export const ActivityProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isVisible, setIsVisible] = useState(true);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [interactionModalOpen, setInteractionModalOpen] = useState(false);
   const [clearActivityFilterCounter, setClearActivityFilterCounter] =
     useState(0);
   const [activityFilterState, setActivityFilterState] = useState({
@@ -97,6 +97,8 @@ export const ActivityProvider = ({ children }) => {
         triggerActivityClearFilters,
         isVisible,
         setIsVisible,
+        interactionModalOpen,
+        setInteractionModalOpen
       }}
     >
       {children}
