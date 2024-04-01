@@ -11,6 +11,8 @@ export const ActivityProvider = ({ children }) => {
   const [activityData, setActivityData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isVisible, setIsVisible] = useState(true);
+  const [modalOpen, setModalOpen] = useState(false);
   const [clearActivityFilterCounter, setClearActivityFilterCounter] =
     useState(0);
   const [activityFilterState, setActivityFilterState] = useState({
@@ -51,8 +53,8 @@ export const ActivityProvider = ({ children }) => {
       );
     if (options.modifiedTime)
       queryParams.append("modifiedTime", JSON.stringify(options.modifiedTime));
-    if (options.to) queryParams.append("to", JSON.stringify(options.to));
-    if (options.from) queryParams.append("from", JSON.stringify(options.from));
+    if (options.to) queryParams.append("to", options.to);
+    if (options.from) queryParams.append("from", options.from);
     if (options.status)
       queryParams.append("status", JSON.stringify(options.status));
 
@@ -93,6 +95,8 @@ export const ActivityProvider = ({ children }) => {
         clearActivityFilterTrigger,
         isActivityFilterApplied,
         triggerActivityClearFilters,
+        isVisible,
+        setIsVisible,
       }}
     >
       {children}
