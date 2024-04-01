@@ -167,7 +167,7 @@ function NewInteractionModal({
   relationId,
   relationName,
 }) {
-  const {isVisible, setIsVisible} = useContext(ActivityContext)
+  const { isVisible, setIsVisible } = useContext(ActivityContext);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
   const addNewInteractionFormik = useFormik({
     initialValues: {
@@ -400,41 +400,45 @@ function NewInteractionModal({
       </Paper>
     </Modal>
   ) : (
-    <Paper
-      sx={{
-        width: 700,
-        borderRadius: "20px 20px 0px 0px",
-        position: "absolute",
-        bottom: 0,
-        right: 25,
-      }}
-    >
-      <Box sx={{ ...styles.box1Style, py: 1 }}>
-        <Box sx={{ display: "flex", alignItems: "center" }}>
-          <MailIcon />
-          <Typography variant="h6" sx={styles.titleStyle}>
-            New Interaction - Email
-          </Typography>
-        </Box>
-
-        <Typography sx={styles.selStyle}>{relatedTo}</Typography>
-        <Typography sx={styles.selStyle}>{relationName}</Typography>
-
-        <IconButton
-          sx={{ border: "1px solid #E4E4E4" }}
-          onClick={handleExpandIconClick}
+    <>
+      {open && (
+        <Paper
+          sx={{
+            width: 700,
+            borderRadius: "20px 20px 0px 0px",
+            position: "absolute",
+            bottom: 0,
+            right: 25,
+          }}
         >
-          <ExpandMoreIcon
-            sx={{
-              color: "#404040",
-              cursor: "pointer",
-              transform: !isVisible ? "rotate(180deg)" : "rotate(0deg)",
-              transition: "transform 0.3s ease",
-            }}
-          />
-        </IconButton>
-      </Box>
-    </Paper>
+          <Box sx={{ ...styles.box1Style, py: 1 }}>
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <MailIcon />
+              <Typography variant="h6" sx={styles.titleStyle}>
+                New Interaction - Email
+              </Typography>
+            </Box>
+
+            <Typography sx={styles.selStyle}>{relatedTo}</Typography>
+            <Typography sx={styles.selStyle}>{relationName}</Typography>
+
+            <IconButton
+              sx={{ border: "1px solid #E4E4E4" }}
+              onClick={handleExpandIconClick}
+            >
+              <ExpandMoreIcon
+                sx={{
+                  color: "#404040",
+                  cursor: "pointer",
+                  transform: !isVisible ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.3s ease",
+                }}
+              />
+            </IconButton>
+          </Box>
+        </Paper>
+      )}
+    </>
   );
 }
 

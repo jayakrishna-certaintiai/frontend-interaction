@@ -239,12 +239,18 @@ function ActivityModal({ open, handleClose }) {
 
   const handleModalClose = () => {
     setInteractionModalOpen(false);
-    handleClose();
+    // handleClose();
   };
 
   const getName = (val) => {
     addNewActivityFormik.setFieldValue("relationName", val?.name);
   };
+
+  useEffect(() => {
+    addNewActivityFormik.setFieldValue("relationId", null);
+    addNewActivityFormik.setFieldValue("relationName", null);
+    handleModalClose();
+  }, [addNewActivityFormik.values.relatedTo]);
 
   return (
     <Modal
