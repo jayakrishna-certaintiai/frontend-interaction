@@ -49,7 +49,7 @@ function UserManagementFilters() {
   useEffect(() => {
     setUserFilterState({
       ...userFilterState,
-      title: [userRolesList?.find((user) => user?.role === title)?.roleId],
+      title: [title],
       titleName: title,
     });
   }, [title]);
@@ -57,7 +57,7 @@ function UserManagementFilters() {
   useEffect(() => {
     setUserFilterState({
       ...userFilterState,
-      role: [role],
+      role: [userRolesList?.find((user) => user?.role === role)?.roleId],
       roleType: role,
     });
   }, [role]);
@@ -94,8 +94,8 @@ function UserManagementFilters() {
         company={company}
         setCompany={setCompany}
       />
-      <TitleSelector titles={userRolesList} title={title} setTitle={setTitle} />
-      <UserRoleSelector userRolesList={roles} role={role} setRole={setRole} />
+      <TitleSelector titles={titles} title={title} setTitle={setTitle} />
+      <UserRoleSelector userRolesList={userRolesList} role={role} setRole={setRole} />
       <StatusSelector
         statuses={statuses}
         status={status}

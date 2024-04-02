@@ -6,7 +6,7 @@ const TitleSelector = ({ titles, title, setTitle }) => (
     <FilterCustomAutocomplete
       label=""
       placeholder="Select Title"
-      options={titles?.map((title) => title?.role) ?? []}
+      options={titles?.map((title) => title) ?? []}
       value={title}
       onChange={(event, newValue) => {
         setTitle(newValue ?? "");
