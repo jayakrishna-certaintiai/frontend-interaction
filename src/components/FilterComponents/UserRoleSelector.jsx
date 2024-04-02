@@ -7,7 +7,7 @@ function UserRoleSelector({ userRolesList, role, setRole }) {
       <FilterCustomAutocomplete
         label=""
         placeholder="Select User Role"
-        options={userRolesList?.map((user) => user?.role) ?? []}
+        options={userRolesList?.map((user) => user) ?? []}
         value={role}
         onChange={(event, newValue) => {
           setRole(newValue ?? "");

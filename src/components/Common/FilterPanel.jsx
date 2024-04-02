@@ -22,6 +22,7 @@ import ActivityFilter from "../Activity/ActivityFilter";
 import { ContactContext } from "../../context/ContactContext";
 import { ActivityContext } from "../../context/ActivityContext";
 import UserManagementFilters from "../Settings/UserManagement/UserManagementFilters";
+import { UserManagementContext } from "../../context/UserManagementContext";
 
 const styles = {
   drawerPaper: {
@@ -174,6 +175,13 @@ function FilterPanel({
     triggerActivityClearFilters,
     setIsActivityFilterApplied,
   } = useContext(ActivityContext);
+  const {
+    userFilterState,
+    setUserFilterState,
+    triggerUserClearFilters,
+    setIsUserFilterApplied,
+    isUserFilterApplied
+  } = useContext(UserManagementContext);
 
   let documentOptions;
   useEffect(() => {
@@ -216,6 +224,7 @@ function FilterPanel({
       };
     }
   }, [portfolioFilters]);
+
   let projectsOptions;
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
@@ -375,6 +384,34 @@ function FilterPanel({
     }
   }, [activityFilterState]);
 
+  let userOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersUsers =
+      userFilterState.clients.length > 0 ||
+      userFilterState.title.length > 0 ||
+      userFilterState.role.length > 0 ||
+      userFilterState.status !== "";
+    if (shouldFetchWithFiltersUsers) {
+      userOptions = {
+        ...(userFilterState.clients.length > 0 && {
+          clients: userFilterState.clients,
+        }),
+        ...(userFilterState.title.length > 0 && {
+          title: userFilterState.title,
+        }),
+        ...(userFilterState.role.length > 0 && {
+          role: userFilterState.role,
+        }),
+        ...(userFilterState.status !== "" && {
+          status: userFilterState.status,
+        }),
+        // ...(userFilterState.status !== "" && {
+        //   status: [userFilterState.status],
+        // }),
+      };
+    }
+  }, [isUserFilterApplied]);
+
   const clearFilters = () => {
     if (page === "document") {
       setDocFilterState({
@@ -468,8 +505,8 @@ function FilterPanel({
         interactionActivityType: [],
         interactionTo: [],
         modifiedTime: [],
-        from:"",
-        to:"",
+        from: "",
+        to: "",
         activityStatus: [],
         activityType: "",
         sentTo: "",
@@ -481,6 +518,21 @@ function FilterPanel({
       onApplyFilters({});
       triggerActivityClearFilters();
       setIsActivityFilterApplied(false);
+    }
+    if (page === "user management") {
+      setUserFilterState({
+        clients: [],
+        title: [],
+        role: [],
+        status: "",
+        clientName: "",
+        titleName: "",
+        roleType: "",
+        statusType: "",
+      });
+      onApplyFilters({});
+      triggerUserClearFilters();
+      setIsUserFilterApplied(false);
     }
   };
 
@@ -509,6 +561,9 @@ function FilterPanel({
     if (page === "activity") {
       onApplyFilters(activityOptions);
       console.log("options:", activityOptions);
+    }
+    if(page==="user management") {
+      onApplyFilters(userOptions);
     }
   };
   return (

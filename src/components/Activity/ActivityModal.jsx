@@ -120,7 +120,8 @@ const relTo = [
 ];
 
 function ActivityModal({ open, handleClose }) {
-  const [interactionModalOpen, setInteractionModalOpen] = useState(false);
+  const { interactionModalOpen, setInteractionModalOpen, activityData } =
+    useContext(ActivityContext);
   const [data, setData] = useState([]);
   const {
     clientList,
@@ -129,7 +130,6 @@ function ActivityModal({ open, handleClose }) {
     documentList,
     projectList,
   } = useContext(FilterListContext);
-  const { activityData } = useContext(ActivityContext);
   const [selectOptions, setSelectOptions] = useState([]);
 
   const addNewActivityFormik = useFormik({
@@ -239,11 +239,18 @@ function ActivityModal({ open, handleClose }) {
 
   const handleModalClose = () => {
     setInteractionModalOpen(false);
+    // handleClose();
   };
 
   const getName = (val) => {
     addNewActivityFormik.setFieldValue("relationName", val?.name);
   };
+
+  useEffect(() => {
+    addNewActivityFormik.setFieldValue("relationId", null);
+    addNewActivityFormik.setFieldValue("relationName", null);
+    handleModalClose();
+  }, [addNewActivityFormik.values.relatedTo]);
 
   return (
     <Modal
@@ -289,6 +296,7 @@ function ActivityModal({ open, handleClose }) {
               }))}
               required={true}
               width="240px"
+              disableClearable={true}
             />
             <SelectBox
               label="Relation Id"
@@ -298,6 +306,7 @@ function ActivityModal({ open, handleClose }) {
               required={true}
               width="240px"
               getName={getName}
+              disableClearable={true}
             />
             <Box
               sx={{
