@@ -11,7 +11,6 @@ import { NotificationContext } from "../../context/NotificationContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import NavigationWithId from "./NavigationWithId";
 
-
 const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
 function SidePanelHeader({ type, id }) {
   const navigate = useNavigate();
@@ -369,16 +368,10 @@ function SidePanelHeader({ type, id }) {
               fontWeight: "500",
             }}
           >
-            {console.log(item?.message)}
-            {console.log(JSON.parse(item?.message?.split("<>")[1]).entityName)}
-            <span style={linkStyle}>
-              {JSON.parse(item?.message?.split("<>")[1]).entityName}
-            </span>
-            <span>{item?.message?.split("<>")[2]}</span>
-            <span style={linkStyle}>
-              {JSON.parse(item?.message?.split("<>")[3]).entityName}
-            </span>
-            <span>{item?.message?.split("<>")[4]}</span>
+            <span style={linkStyle}>{item.modifiedBy}</span>
+            <span>{" "}{item?.actionPerformed}{" "}</span>
+            <span style={linkStyle}>{item.performedOn}</span>
+            <span>{" "}{item?.action}</span>
           </div>
         </div>
       );

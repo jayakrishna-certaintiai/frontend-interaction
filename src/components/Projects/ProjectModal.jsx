@@ -19,6 +19,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const validationSchema = yup.object({
   projectName: yup
@@ -159,20 +160,23 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
     contact: false,
     additionalDetails: false,
     milestones: false,
-  });  
-  const { clientData } = useContext(ClientContext);
+  });
+  const { clientList } = useContext(FilterListContext);
   const [Contacts, setContacts] = useState([]);
   const [Portfolios, setPortfolios] = useState([]);
 
   useEffect(() => {
     const fetchData = async () => {
-      
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`
+          `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+            "userid"
+          )}/1/get-contacts`
         );
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`
+          `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+            "userid"
+          )}/get-portfolios`
         );
         // console.log(response.data.data);
         setContacts(response.data.data);
@@ -334,7 +338,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 name="companyId"
                 formik={addProjectFormik}
                 required={true}
-                selectOptions={clientData?.map((item) => ({
+                selectOptions={clientList?.map((item) => ({
                   id: item.companyId,
                   name: item.companyName,
                 }))}
