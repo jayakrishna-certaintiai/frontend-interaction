@@ -190,17 +190,17 @@ function ActivityModal({ open, handleClose }) {
       case "Clients":
         return data?.map((item) => ({
           id: item?.companyId,
-          name: item?.companyIdentifier,
+          name: item?.companyName,
         }));
       case "Projects":
         return data?.map((item) => ({
           id: item?.projectId,
-          name: item?.projectIdentifier,
+          name: item?.projectName,
         }));
       case "Activity":
         return data?.map((item) => ({
-          id: item?.activityId,
-          name: item?.activityIdentifier,
+          id: item?.interactionID,
+          name: item?.interactionSubject,
         }));
       case "Timesheets":
         return data?.map((item) => ({

@@ -263,8 +263,8 @@ function TableIntro({
         interactionActivityType: [],
         interactionTo: [],
         modifiedTime: [],
-        from:"",
-        to:"",
+        from: "",
+        to: "",
         activityStatus: [],
         activityType: "",
         sentTo: "",
@@ -280,7 +280,7 @@ function TableIntro({
   };
 
   console.log("applied filters:", appliedFilters);
-  
+  console.log("pinned state:", isPinnedState);
   return (
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>

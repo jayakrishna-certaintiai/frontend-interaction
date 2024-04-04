@@ -119,10 +119,10 @@ function UserManagement() {
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const appliedFilters = {
-    Client: appliedFilterState.clientName,
-    Title: appliedFilterState.titleName,
-    Role: appliedFilterState.roleType,
-    Status: appliedFilterState.statusType,
+    Client: userFilterState.clientName,
+    Title: userFilterState.titleName,
+    Role: userFilterState.roleType,
+    Status: userFilterState.statusType,
   };
 
   useEffect(() => {

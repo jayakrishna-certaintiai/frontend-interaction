@@ -196,7 +196,6 @@ function EditUser({
       });
   };
 
-  console.log("user data:", data);
   return (
     <>
       <form onSubmit={editContactFormik.handleSubmit} style={styles.formStyle}>
