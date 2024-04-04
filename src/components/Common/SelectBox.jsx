@@ -38,6 +38,7 @@ export default function SelectBox({
   width = "210px",
   disabled = false,
   getName = (obj) => console.log("name:", obj),
+  disableClearable = false,
 }) {
   const handleAutocompleteChange = (event, newValue) => {
     formik.setFieldValue(name, newValue ? newValue.id : "");
@@ -93,6 +94,7 @@ export default function SelectBox({
         options={selectOptions}
         getOptionLabel={(option) => option.name || ""}
         isOptionEqualToValue={(option, value) => option.id === value.id}
+        disableClearable={disableClearable}
         renderInput={(params) => (
           <TextField
             {...params}

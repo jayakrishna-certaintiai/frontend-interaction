@@ -49,7 +49,9 @@ function CompanyInfo() {
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
   const { pinnedObject } = usePinnedData();
-  const { userList, fetchUsers } = useContext(UserManagementContext);
+  const { userList, fetchUsers, userFilterState } = useContext(
+    UserManagementContext
+  );
   const [companyDetails, setCompanyDetails] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -95,6 +97,19 @@ function CompanyInfo() {
     setData(selectedItemData);
   };
   const companyId = data?.companyId;
+
+  useEffect(() => {
+    if (companyId) {
+      let options = {
+        clients: [companyId],
+      };
+      fetchUsers(options);
+      console.log("options:", options);
+      console.log("user data:", fetchUsers(options));
+    } else {
+      fetchUsers();
+    }
+  }, [companyId]);
 
   const handleDocumentUploadSuccess = () => {
     setShouldRefetch(true);

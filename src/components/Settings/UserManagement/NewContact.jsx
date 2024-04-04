@@ -196,7 +196,7 @@ function NewContact({
         .post(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/0/create-user`,
+          )}/1/create-user`,
           values
         )
         .then((response) => {

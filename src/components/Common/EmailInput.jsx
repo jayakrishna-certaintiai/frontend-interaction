@@ -1,18 +1,27 @@
 import { Chip, TextField } from "@mui/material";
 import React, { useState } from "react";
 
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function EmailInput({ name, formik }) {
   const [inputValue, setInputValue] = useState("");
+  const [error, setError] = useState(false);
 
   const handleKeyDown = (event) => {
     if (event.key === "Enter" && inputValue) {
-      // Prevent form submission on Enter key
-      event.preventDefault();
-      const newEmails = formik.values[name].includes(inputValue.trim())
-        ? [...formik.values[name]]
-        : [...formik.values[name], inputValue.trim()];
-      formik.setFieldValue(name, newEmails);
-      setInputValue("");
+      event.preventDefault(); // Prevent form submission on Enter key
+
+      // Check if the input value matches the email regex
+      if (emailRegex.test(inputValue.trim())) {
+        const newEmails = formik.values[name].includes(inputValue.trim())
+          ? [...formik.values[name]]
+          : [...formik.values[name], inputValue.trim()];
+        formik.setFieldValue(name, newEmails);
+        setInputValue(""); // Clear input field on valid input
+        setError(false); // Reset error state on valid input
+      } else {
+        setError(true); // Set error state on invalid input
+      }
     }
   };
 
@@ -21,15 +30,21 @@ export function EmailInput({ name, formik }) {
       (email) => email !== emailToDelete
     );
     formik.setFieldValue(name, newEmails);
+    setError(false);
   };
 
   return (
     <TextField
       variant="outlined"
       value={inputValue}
-      onChange={(event) => setInputValue(event.target.value)}
+      onChange={(event) => {
+        setInputValue(event.target.value);
+        setError(false); // Reset error state on change
+      }}
       onKeyDown={handleKeyDown}
       fullWidth
+      error={error}
+      helperText={error ? "Please enter a valid email address." : ""}
       sx={{
         width: "600px",
         "& .MuiInputBase-root": {
