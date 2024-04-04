@@ -6,10 +6,9 @@ import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
-import InputBox from "../Common/InputBox";
-import ClientSelect from "../Documents/ModalComponents/ClientSelect";
-import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
 import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
+import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
+import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
 
 const validationSchema = yup.object({
@@ -104,8 +103,6 @@ const countries = ["United States", "Canada"];
 
 const CompanyModal = ({ open, handleClose, getData }) => {
   const [isSameAddress, setIsSameAddress] = useState(false);
-  const [company, setCompany] = useState("");
-  const [companyId, setCompanyId] = useState(null);
   const [cities, setCities] = useState([]);
   const [shippingCities, setShippingCities] = useState([]);
   const [countryStates, setCountryStates] = useState([]);
@@ -150,18 +147,6 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         });
     },
   });
-
-  useEffect(() => {
-    setCompanyId(
-      clientList?.find((client) => client?.companyName === company)?.companyId
-    );
-  }, [company]);
-
-  useEffect(() => {
-    if (companyId) {
-      addCompanyFormik.setFieldValue("parentCompanyId", companyId);
-    }
-  }, [companyId, addCompanyFormik.setFieldValue]);
 
   const addCompany = async (values) => {
     toast.promise(
@@ -296,13 +281,14 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 formik={addCompanyFormik}
                 type="number"
               />
-              <ClientSelect
-                clients={clientList}
-                company={company}
-                setCompany={setCompany}
-                fontWeight={"400"}
-                marBot={"0px"}
-                placeholder={"Select Parent Client"}
+              <SelectBox
+                label="Parent Client"
+                name="parentCompanyId"
+                formik={addCompanyFormik}
+                selectOptions={clientList?.map((item) => ({
+                  id: item?.companyId,
+                  name: item?.companyName,
+                }))}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
