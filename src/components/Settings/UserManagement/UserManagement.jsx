@@ -105,14 +105,24 @@ function UserManagement() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [appliedFilterState, setAppliedFilterState] = useState({
+    clients: [],
+    title: [],
+    role: [],
+    status: "",
+    clientName: "",
+    titleName: "",
+    roleType: "",
+    statusType: "",
+  });
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const appliedFilters = {
-    Client: userFilterState.clientName,
-    Title: userFilterState.titleName,
-    Role: userFilterState.roleType,
-    Status: userFilterState.statusType,
+    Client: appliedFilterState.clientName,
+    Title: appliedFilterState.titleName,
+    Role: appliedFilterState.roleType,
+    Status: appliedFilterState.statusType,
   };
 
   useEffect(() => {
@@ -143,11 +153,12 @@ function UserManagement() {
     } else {
       fetchUsers();
     }
-  }, [isUserFilterApplied]);
+  }, [appliedFilterState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchUsers(filters);
+      setAppliedFilterState(userFilterState);
       setIsUserFilterApplied(true);
     } else {
       toast.error("Please select at least one filter.");
@@ -232,9 +243,15 @@ function UserManagement() {
     setIsUserFilterApplied(false);
   };
 
+  console.log(
+    "applied filters:",
+    appliedFilterState,
+    "user filters:",
+    userFilterState
+  );
   return (
     <>
-      <Box sx={{ display: "flex", flexDirection: "column" }}>
+      <Box sx={{ display: "flex", flexDirection: "column", mb: 1 }}>
         <Box sx={styles.box1Style}>
           <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
             User Management
@@ -291,7 +308,7 @@ function UserManagement() {
         <Typography sx={{ px: 2, fontSize: "13px", color: "#9F9F9F" }}>
           {areFiltersApplied(appliedFilters) && isUserFilterApplied && (
             <>
-              <span>&bull; Filtered By {formatFilters(appliedFilters)}</span>
+              <span>Filtered By {formatFilters(appliedFilters)}</span>
               <span
                 style={{
                   color: "#FD5707",
