@@ -27,24 +27,6 @@ import Reconciliations from "./pages/reconciliations/Reconciliations";
 import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
-// import ProfileSettings from "./components/ProfileSettings";
-// const Activity = lazy(() => import("./pages/activity/Activity"));
-// const ActivityInfo = lazy(() => import("./pages/activity/ActivityInfo"));
-// const Alerts = lazy(() => import("./pages/alerts/Alerts"));
-// const Companies = lazy(() => import("./pages/company/Companies"));
-// const CompanyInfo = lazy(() => import("./pages/company/CompanyInfo"));
-// const ContactDetails = lazy(() => import("./pages/contacts/ContactDetails"));
-// const Contacts = lazy(() => import("./pages/contacts/Contacts"));
-// const Documents = lazy(() => import("./pages/documents/Documents"));
-// const Portfolios = lazy(() => import("./pages/portfolios/Portfolios"));
-// const Projects = lazy(() => import("./pages/projects/Projects"));
-// const ProjectsInfo = lazy(() => import("./pages/projects/ProjectsInfo"));
-// const ReconciliationDetails = lazy(() => import("./pages/reconciliations/ReconciliationDetails"));
-// const Reconciliations = lazy(() => import("./pages/reconciliations/Reconciliations"));
-// const Settings = lazy(() => import("./pages/settings/Settings"));
-// const TimesheetDetails = lazy(() => import("./pages/timesheets/TimesheetDetails"));
-// const Timesheets = lazy(() => import("./pages/timesheets/Timesheets"));
-// const ProfileSettings = lazy(() => import("./components/ProfileSettings"));
 import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 
 function App() {
@@ -154,7 +136,6 @@ function App() {
   ];
 
   return (
-    // <Suspense fallback={<div>Loading...</div>}>
     <Routes>
       <Route path="/login" element={<LoginLayout />}>
         <Route index element={<Login />} />
@@ -167,30 +148,9 @@ function App() {
           }
           return null;
         })}
-        {/* <Route path="portfolios" element={<Portfolios />} />
-        <Route path="settings" element={<Settings />} />
-        <Route path="workflows" element={<ComingSoon />} />
-        <Route path="reports" element={<ComingSoon />} />
-        <Route path="clients" element={<Companies />} />
-        <Route path="clients/info" element={<CompanyInfo />} />
-        <Route path="projects" element={<Projects />} />
-        <Route path="projects/info" element={<ProjectsInfo />} />
-        <Route path="timesheets" element={<Timesheets />} />
-        <Route path="timesheets/details" element={<TimesheetDetails />} />
-        <Route path="contacts" element={<Contacts />} />
-        <Route path="contacts/info" element={<ContactDetails />} />
-        <Route path="workbench" element={<Reconciliations />} />
-        <Route path="workbench/details" element={<ReconciliationDetails />} />
-        <Route path="activity" element={<Activity />} />
-        <Route path="activity/info" element={<ActivityInfo />} />
-        <Route path="news" element={<ComingSoon />} />
-        <Route path="documents" element={<Documents />} />
-        <Route path="users" element={<ComingSoon />} />
-        <Route path="alerts" element={<Alerts />} /> */}
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
-    // </Suspense>
   );
 }
 

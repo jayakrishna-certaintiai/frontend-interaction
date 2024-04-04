@@ -563,8 +563,7 @@ function CompanyInfo() {
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
-              <SidePanelHeader type="company" id={companyId} />
-              <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}></Box>
+              <SidePanelHeader  type="clients" id={companyId} />
             </Paper>
           </Box>
         </Box>

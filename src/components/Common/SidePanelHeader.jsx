@@ -1,15 +1,19 @@
 import MailIcon from "@mui/icons-material/Mail";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { Button, Toolbar, Typography } from "@mui/material";
+import axios from "axios";
 import moment from "moment";
-import React, { useContext, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useContext, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { BaseURL } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import NavigationWithId from "./NavigationWithId";
 
 const iconStyle = { ml: 1, fontSize: "18px", color: "#9F9F9F" };
 function SidePanelHeader({ type, id }) {
+  const navigate = useNavigate();
   const { authState } = useAuthContext();
   const { alerts } = useContext(NotificationContext);
   let rolesInfo =
@@ -17,7 +21,7 @@ function SidePanelHeader({ type, id }) {
       ? authState?.rolesInfo[0]
       : {};
   const [selectedButton, setSelectedButton] = useState("Alerts");
-  // const [alerts, setAlerts] = useState([]);
+  const [history, setHistory] = useState([]);
   const [activity, setActivity] = useState([]);
   const [notes, setNotes] = useState([]);
 
@@ -44,6 +48,12 @@ function SidePanelHeader({ type, id }) {
     display: "flex",
     alignItems: "center",
     fontSize: "13px",
+  };
+
+  const linkStyle = {
+    color: "#00A398",
+    textDecoration: "underline",
+    cursor: "pointer",
   };
 
   const renderAlerts = () => {
@@ -89,68 +99,73 @@ function SidePanelHeader({ type, id }) {
     });
   };
 
-  // useEffect(() => {
-  //   const getAndSetAlerts = async () => {
-  //     try {
-  //       const res = await axios.get(
-  //         `${BaseURL}/api/v1/alerts/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-alerts-with-filters`,
-  //         {
-  //           params: {
-  //             relatedTo: type,
-  //             relationId: id,
-  //           },
-  //         }
-  //       );
-  //       // setAlerts(res.data.data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   };
-  //   const getAndSetActivity = async () => {
-  //     try {
-  //       const res = await axios.get(
-  //         `${BaseURL}/api/v1/interactions/${authState?.userInfo?.userId}/${authState?.userInfo?.companyId}/get-activity-with-filters`,
-  //         {
-  //           params: {
-  //             relatedTo: type,
-  //             relationId: id,
-  //           },
-  //         }
-  //       );
-  //       setActivity(res.data.data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   };
-  //   const getAndSetNotes = async () => {
-  //     try {
-  //       const res = await axios.get(
-  //         `${BaseURL}/api/v1/notes/${authState?.userInfo?.userId}/${rolesInfo.companyId}/get-notes`
-  //       );
-  //       setNotes(res.data.data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   };
-  //   const setRequiredData = async () => {
-  //     if (selectedButton === "Alerts") {
-  //       getAndSetAlerts();
-  //     }
-  //     if (selectedButton === "Activity") {
-  //       getAndSetActivity();
-  //     }
-  //     if (selectedButton === "Notes") {
-  //       getAndSetNotes();
-  //     }
-  //   };
-  //   setRequiredData();
-  // }, [
-  //   selectedButton,
-  //   rolesInfo.companyId,
-  //   authState?.userInfo?.userId,
-  //   type,
-  //   id,
-  // ]);
+  useEffect(() => {
+    const getHistory = async () => {
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/platform-activity/${localStorage.getItem(
+            "userid"
+          )}/get-history`,
+          {
+            params: {
+              relatedTo: type,
+              relationId: id,
+              // companyIds: JSON.stringify([id]),
+            },
+          }
+        );
+        setHistory(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const getAndSetActivity = async () => {
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+            "userid"
+          )}/hjgjhg/get-activity-with-filters`,
+          {
+            params: {
+              relatedTo: type,
+              relationId: id,
+            },
+          }
+        );
+        setActivity(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const getAndSetNotes = async () => {
+      try {
+        const res = await axios.get(
+          `${BaseURL}/api/v1/notes/${localStorage.getItem("userid")}/get-notes`
+        );
+        setNotes(res.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    const setRequiredData = async () => {
+      if (selectedButton === "History") {
+        getHistory();
+      }
+      if (selectedButton === "Activity") {
+        getAndSetActivity();
+      }
+      // if (selectedButton === "Notes") {
+      //   getAndSetNotes();
+      // }
+    };
+    setRequiredData();
+  }, [
+    selectedButton,
+    rolesInfo.companyId,
+    localStorage.getItem("userid"),
+    type,
+    id,
+  ]);
 
   const renderActivity = () => {
     return activity.map((a) => {
@@ -232,11 +247,13 @@ function SidePanelHeader({ type, id }) {
                       textDecoration: "underline",
                     }}
                   >
-                    {a &&
-                      a?.interactionTo &&
-                      JSON.parse(a?.interactionTo?.replaceAll("'", '"')).join(
-                        ", "
-                      )}
+                    {
+                      a && a?.interactionTo
+                      // &&
+                      // JSON.parse(a?.interactionTo?.replaceAll("'", '"')).join(
+                      //   ", "
+                      // )
+                    }
                   </span>
                 </div>
                 <div>
@@ -313,22 +330,52 @@ function SidePanelHeader({ type, id }) {
   };
 
   const renderHistory = () => {
-    return (
-      <div
-        style={{
-          display: "flex",
-          color: "orange",
-          fontSize: "34px",
-          fontWeight: 600,
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100%",
-        }}
-      >
-        History is <br />
-        coming soon
-      </div>
-    );
+    return history.map((item) => {
+      return (
+        <div
+          key={item?.id}
+          style={{
+            width: "100%",
+            borderTop: "1px solid #E4E4E4",
+            height: "80px",
+            paddingTop: "12px",
+            paddingLeft: "12px",
+            paddingRight: "12px",
+            font: "Montserrat, sans-serif",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              width: "100%",
+            }}
+          >
+            <div>{moment(item?.timestamp)?.format("DD/MM/YYYY HH:mm:ss")}</div>
+            <div>
+              <NavigationWithId
+                route={`/${item?.relatedTo}/info?${
+                  type === "projects" ? "projectId" : "clientId"
+                }=${encodeURIComponent(item.relationId)}`}
+              >
+                <OpenInNewIcon sx={iconStyle} />
+              </NavigationWithId>
+            </div>
+          </div>
+          <div
+            style={{
+              fontSize: "12px",
+              fontWeight: "500",
+            }}
+          >
+            <span style={linkStyle}>{item.modifiedBy}</span>
+            <span>{" "}{item?.actionPerformed}{" "}</span>
+            <span style={linkStyle}>{item.performedOn}</span>
+            <span>{" "}{item?.action}</span>
+          </div>
+        </div>
+      );
+    });
   };
   const arr = [
     { name: "Alerts", isAuth: useHasAccessToFeature("F041", "P000000003") },
@@ -357,10 +404,12 @@ function SidePanelHeader({ type, id }) {
       </Toolbar>
       <div
         style={{
-          height: "50vh",
+          height: "100%",
           backgroundColor: "white",
           overflowY: "scroll",
           overflow: "auto",
+          borderRadius: "20px",
+          paddingBottom: "10px",
         }}
       >
         {useHasAccessToFeature("F041", "P000000003") &&
