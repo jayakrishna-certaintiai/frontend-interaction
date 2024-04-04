@@ -11,6 +11,7 @@ import { fetchCitiesForStateAndCountry } from "../../../utils/helper/FetchCities
 import { fetchStatesForCountry } from "../../../utils/helper/FetchStatesForCountry ";
 import InputBox from "../../Common/InputBox";
 import SelectBox from "../../Common/SelectBox";
+import { titles } from "../../../constants/Titles";
 
 const styles = {
   paperStyle: {
@@ -195,6 +196,7 @@ function EditUser({
       });
   };
 
+  console.log("user data:", data);
   return (
     <>
       <form onSubmit={editContactFormik.handleSubmit} style={styles.formStyle}>
@@ -240,10 +242,14 @@ function EditUser({
                 required={true}
                 disabled={true}
               />
-              <InputBox
+              <SelectBox
                 label="Title"
                 name="employeeTitle"
                 formik={editContactFormik}
+                selectOptions={titles?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -391,7 +397,7 @@ function EditUser({
             sx={styles.uploadButtonStyle}
             type="submit"
           >
-            Add User
+            Edit User
           </Button>
         </Box>
       </form>
