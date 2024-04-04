@@ -481,7 +481,7 @@ function ProjectsInfo() {
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
-              <SidePanelHeader type="project" id={projectId} />
+              <SidePanelHeader type="projects" id={projectId} />
             </Paper>
           </Box>
         </Box>

@@ -166,7 +166,9 @@ const CompanyModal = ({ open, handleClose, getData }) => {
           }
           return response;
         } catch (error) {
-          throw error.response || error;
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
         }
       })(),
       {

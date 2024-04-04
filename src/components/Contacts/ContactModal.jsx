@@ -243,7 +243,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               )}
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Email Address</InputLabel>
+              <InputLabel sx={styles.label}>Email Address<span style={{ color: "red" }}>*</span></InputLabel>
               <InputBase
                 type="email"
                 sx={styles.inputBase}
@@ -269,7 +269,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               )}
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Title</InputLabel>
+              <InputLabel sx={styles.label}>Title<span style={{ color: "red" }}>*</span></InputLabel>
               <InputBase
                 type="text"
                 sx={styles.inputBase}
@@ -319,7 +319,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               </Box>
               <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
                 <Box>
-                  <InputLabel sx={styles.label}>Phone</InputLabel>
+                  <InputLabel sx={styles.label}>Phone<span style={{ color: "red" }}>*</span></InputLabel>
                   <InputBase
                     type="tel"
                     sx={styles.inputBase}

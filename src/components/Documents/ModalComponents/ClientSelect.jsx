@@ -22,7 +22,7 @@ const ClientSelect = ({
           mb: marBot,
         }}
       >
-        Client
+        Client<span style={{ color: "red" }}>*</span>
       </InputLabel>
       <CustomAutocomplete
         label=""
