@@ -52,8 +52,8 @@ function RndExpenseTab(data, modifiedBy, latestUpdateTime) {
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <UpdationDetails2
             items={data?.length}
-            // latestUpdateTime={latestUpdateTime}
-            // modifiedBy={modifiedBy}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
           />
           {useHasAccessToFeature("F036", "P000000009") && (
             <HiFilter style={filterIcon} />
@@ -75,7 +75,7 @@ function RndExpenseTab(data, modifiedBy, latestUpdateTime) {
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <ContactsRndTableBody filledRows={tableData?.rows} />
+            <ContactsRndTableBody filledRows={data} />
           </Table>
         </TableContainer>
       </Box>

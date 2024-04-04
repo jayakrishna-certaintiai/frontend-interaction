@@ -41,14 +41,10 @@ const tableData = {
 };
 
 function ContactsRndTableBody({ filledRows }) {
-  const rows = Array.from(
-    { length: 10 },
-    (_, index) => filledRows?.[index] || null
-  );
   return (
     <>
       <TableBody>
-        {tableData?.rows?.map((row, rowIndex) => (
+        {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>

@@ -177,7 +177,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
           return response.data.message || "Company added successfully";
         },
         error: (error) => {
-          return error.data?.message || "Failed to add new company.";
+          return error.data?.error?.message || "Failed to add new company.";
         },
       }
     );
@@ -255,6 +255,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 name="email"
                 formik={addCompanyFormik}
                 type="email"
+                required={true}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
