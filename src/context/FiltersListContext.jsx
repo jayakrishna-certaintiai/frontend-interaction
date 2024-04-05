@@ -13,6 +13,7 @@ export const FilterListProvider = ({ children }) => {
   const [workbenchList, setWorkbenchList] = useState([]);
   const [documentList, setDocumentList] = useState([]);
   const [projectList, setProjectList] = useState([]);
+  const [pinString, setPinString] = useState(null);
 
   const fetchTimesheetList = async () => {
     if (localStorage.getItem("userid")) {
@@ -68,6 +69,7 @@ export const FilterListProvider = ({ children }) => {
           )}/1/get-user-details?userIds=["${localStorage.getItem("userid")}"]`
         );
         setUserDetails(response.data.data);
+        setPinString(response.data.data[0].pin);
       } catch (error) {
         console.error(error);
       }
@@ -155,6 +157,8 @@ export const FilterListProvider = ({ children }) => {
         setProjectList,
         projectList,
         fetchProjectList,
+        pinString,
+        setPinString,
         parentFunction,
       }}
     >

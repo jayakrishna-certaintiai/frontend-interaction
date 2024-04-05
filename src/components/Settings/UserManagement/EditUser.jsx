@@ -396,7 +396,7 @@ function EditUser({
             sx={styles.uploadButtonStyle}
             type="submit"
           >
-            Edit User
+            Update User
           </Button>
         </Box>
       </form>

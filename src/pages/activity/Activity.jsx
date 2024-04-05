@@ -14,6 +14,10 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import ActivityModal from "../../components/Activity/ActivityModal";
+import {
+  getPinString,
+  parsePinnedString,
+} from "../../utils/helper/ParsePinnedString";
 
 const tableData1 = {
   columns: [
@@ -61,7 +65,6 @@ const tableData2 = {
 };
 
 function Activity() {
-  const { pinnedObject } = usePinnedData();
   const {
     activityData,
     fetchActivityData,
@@ -78,12 +81,13 @@ function Activity() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { fetchUserDetails } = useContext(FilterListContext);
+  const { fetchUserDetails, setPinString, pinString } =
+    useContext(FilterListContext);
   const [pinStates, setPinStates] = useState({
     "All Activity": false,
     Starred: false,
   });
-
+  const pinnedObject = parsePinnedString(pinString);
   const totalPages = Math.ceil(activityData?.length / itemsPerPage);
 
   const appliedFilters = {
@@ -259,22 +263,20 @@ function Activity() {
       AI: newState,
     };
 
-    const pinString = Object.entries(newPinnedObject)
-      .map(([key, value]) => `${key}:${value}`)
-      .join("|");
-
+    const pinnedString = getPinString(newPinnedObject);
     const config = {
       method: "put",
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
       headers: { "Content-Type": "application/json" },
-      data: JSON.stringify({ pin: pinString }),
+      data: JSON.stringify({ pin: pinnedString }),
     };
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
+      setPinString(pinnedString);
+      console.log("string:", pinnedString);
       console.log(response.data);
       fetchUserDetails();
     } catch (error) {
@@ -300,7 +302,10 @@ function Activity() {
     }
   }, [pinStates]);
 
-  console.log("pinned obj:", pinnedObject.AI);
+  useEffect(() => {
+    setPinString(pinString)
+  }, []);
+
   return (
     <>
       {useHasAccessToFeature("F023", "P000000008") && (
@@ -317,7 +322,11 @@ function Activity() {
           }}
         >
           <TableIntro
-            heading={pinnedObject?.AI === "ALL" ? "All Activity" : "Starred"}
+            heading={
+              parsePinnedString(pinString).AI === "ALL"
+                ? "All Activity"
+                : "Starred"
+            }
             btnName={"New Activity"}
             page={"activity"}
             items={["All Activity", "Starred"]}
