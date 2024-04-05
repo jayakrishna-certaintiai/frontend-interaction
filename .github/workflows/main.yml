@@ -1,4 +1,4 @@
-name: certainti-ai-frontend
+name: dev-pipeline
 on: 
   push:
     branches:
