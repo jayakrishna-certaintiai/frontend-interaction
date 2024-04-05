@@ -4,7 +4,7 @@ import {
   Button,
   InputBase,
   InputLabel,
-  Modal, 
+  Modal,
   Paper,
   TextField,
   Typography,
@@ -12,12 +12,14 @@ import {
 import React, { useEffect, useState } from "react";
 import ClientSelect from "../Documents/ModalComponents/ClientSelect";
 // import SelectBox from "../Common/SelectBox";
+import { titles } from "../../constants/Titles";
 import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
 import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
 import CitySelect from "./ContactModalDropdowns/CitySelect";
 import CountrySelect from "./ContactModalDropdowns/CountrySelect";
 import LanguageSelect from "./ContactModalDropdowns/LanguageSelect";
 import StateSelect from "./ContactModalDropdowns/StateSelect";
+import TitleSelect from "./ContactModalDropdowns/TitleSelect";
 
 const styles = {
   paperStyle: {
@@ -111,6 +113,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   const [cities, setCities] = useState([]);
   const [city, setCity] = useState("");
   const [state, setState] = useState("");
+  const [title, setTitle] = useState("");
   const [contactData, setContactData] = useState({
     contactId: "",
     companyId: "",
@@ -153,6 +156,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
       country: country,
       state: state,
       city: city,
+      employeeTitle: title,
     }));
   }, [companyId, language, country, state, city]);
 
@@ -166,8 +170,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
       newErrors.lastName = "Last Name is required";
     if (!contactData.companyId.trim())
       newErrors.companyId = "Client is required";
-      if (!contactData.email.trim())
-      newErrors.email = "Email is required";
+    if (!contactData.email.trim()) newErrors.email = "Email is required";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -245,7 +248,9 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               )}
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Email Address<span style={{ color: "red" }}>*</span></InputLabel>
+              <InputLabel sx={styles.label}>
+                Email Address<span style={{ color: "red" }}>*</span>
+              </InputLabel>
               <InputBase
                 type="email"
                 sx={styles.inputBase}
@@ -276,14 +281,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               )}
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Title</InputLabel>
-              <InputBase
-                type="text"
-                sx={styles.inputBase}
-                name="employeeTitle"
-                value={contactData.employeeTitle}
-                onChange={handleChange}
-              />
+              <TitleSelect titles={titles} title={title} setTitle={setTitle} />
             </Box>
             <Box>
               <LanguageSelect

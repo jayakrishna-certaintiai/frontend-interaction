@@ -14,6 +14,8 @@ import InputBox from "../../Common/InputBox";
 import MultiSelectBox from "../../Common/MultiSelectBox";
 import SelectBox from "../../Common/SelectBox";
 import { titles } from "../../../constants/Titles";
+import { useContext } from "react";
+import { FilterListContext } from "../../../context/FiltersListContext";
 
 const styles = {
   paperStyle: {
@@ -123,12 +125,13 @@ function NewContact({
   userRolesList,
   fetchUsersList,
   clientList,
+  companyId,
 }) {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [cities, setCities] = useState([]);
   const [countryStates, setCountryStates] = useState([]);
-
+  const { fetchContactList } = useContext(FilterListContext);
   const addNewContactFormik = useFormik({
     initialValues: {
       firstName: null,
@@ -204,6 +207,9 @@ function NewContact({
           if (response.data.success) {
             handleClose();
             fetchUsersList();
+            fetchContactList({
+              clients: [companyId],
+            });
             return response.data;
           } else {
             throw new Error(response.data.message || "Unknown error occurred");
