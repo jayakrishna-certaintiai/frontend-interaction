@@ -7,7 +7,6 @@ on:
 jobs:
   build-and-push:
     runs-on: self-hosted
-    if: contains(github.ref, 'refs/heads/release/') && startsWith(github.ref, 'sprint-*')
     steps:
       - run: echo "testing pipeline trigger"
       # - name: 'Checkout GitHub Action'
