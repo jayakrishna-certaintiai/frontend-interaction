@@ -266,6 +266,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
               name: item?.companyName,
             }))}
             disabled={!editMode}
+            required={true}
           />
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>

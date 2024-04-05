@@ -274,6 +274,7 @@ function Activity() {
 
     try {
       const response = await axios.request(config);
+      console.log("string:", pinString);
       console.log(response.data);
       fetchUserDetails();
     } catch (error) {
