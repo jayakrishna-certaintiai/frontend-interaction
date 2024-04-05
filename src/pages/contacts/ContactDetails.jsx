@@ -122,42 +122,41 @@ function ContactDetails() {
       toast.error("Please select at least one filter.");
     }
   };
+  const fetchData = async () => {
+    try {
+      if (contactId) {
+        const response1 = await axios.get(
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
+        );
+        // console.log(response1.data.data)
+        setContactDetails(response1.data.data);
+
+        const response2 = await axios.get(
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`
+        );
+        // console.log(response2.data.data)
+        setContactProjects(response2.data.data);
+
+        const response3 = await axios.get(
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`
+        );
+        // console.log(response3.data.data)
+        setContactSalary(response3.data.data);
+
+        const response4 = await axios.get(
+          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`
+        );
+        // console.log(response4.data.data)
+        setContactRnd(response4.data.data);
+      } else {
+        console.error("contactId not available in data object");
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        if (contactId) {
-          const response1 = await axios.get(
-            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
-          );
-          // console.log(response1.data.data)
-          setContactDetails(response1.data.data);
-
-          const response2 = await axios.get(
-            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`
-          );
-          // console.log(response2.data.data)
-          setContactProjects(response2.data.data);
-
-          const response3 = await axios.get(
-            `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`
-          );
-          // console.log(response3.data.data)
-          setContactSalary(response3.data.data);
-
-          const response4 = await axios.get(
-            `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`
-          );
-          // console.log(response4.data.data)
-          setContactRnd(response4.data.data);
-        } else {
-          console.error("contactId not available in data object");
-        }
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
     fetchData();
   }, [contactId]);
   // console.log(contactId)
@@ -205,10 +204,10 @@ function ContactDetails() {
     setLatestSalaryUpdateTime(timeDifference2);
   }, [contactSalary]);
 
-  // useEffect(() => {
-  //   const timeDifference3 = getTimeDifference(contactRnd, "modifiedTime");
-  //   setLatestRnDUpdateTime(timeDifference3);
-  // }, [contactRnd]);
+  useEffect(() => {
+    const timeDifference3 = getTimeDifference(contactRnd, "modifiedTime");
+    setLatestRnDUpdateTime(timeDifference3);
+  }, [contactRnd]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -383,6 +382,7 @@ function ContactDetails() {
                     data={contactDetails}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={contactDetails?.modifiedBy}
+                    getAllData={fetchData}
                   />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
@@ -397,8 +397,8 @@ function ContactDetails() {
                 selectedTab === "R&D Expense" && (
                   <RndExpenseTab
                     data={contactRnd}
-                    // modifiedBy={contactRnd?.modifiedBy}
-                    // latestUpdateTime={latestRnDUpdateTime?.difference}
+                    modifiedBy={contactRnd?.modifiedBy}
+                    latestUpdateTime={latestRnDUpdateTime?.difference}
                   />
                 )}
               {useHasAccessToFeature("F037", "P000000003") &&
@@ -418,7 +418,7 @@ function ContactDetails() {
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
-              <SidePanelHeader type="contact" id={contactId} />
+              <SidePanelHeader type="contacts" id={contactId} />
             </Paper>
           </Box>
         </Box>

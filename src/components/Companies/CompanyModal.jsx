@@ -309,6 +309,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 name="email"
                 formik={addCompanyFormik}
                 type="email"
+                required={true}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>

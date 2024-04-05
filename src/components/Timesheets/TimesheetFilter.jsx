@@ -4,6 +4,7 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import MonthSelector from "../FilterComponents/MonthSelector.";
 import SliderInput from "../FilterComponents/SliderInput";
+import { MonthNames } from "../../constants/Months";
 
 function TimesheetFilters({ clientData }) {
   const {
@@ -66,7 +67,11 @@ function TimesheetFilters({ clientData }) {
         company={company}
         setCompany={setCompany}
       />
-      <MonthSelector month={monthName} setMonth={setMonthName} />
+      <MonthSelector
+        monthNames={MonthNames}
+        month={monthName}
+        setMonth={setMonthName}
+      />
       <SliderInput
         minWidth={220}
         label="Non R&D Hours"
