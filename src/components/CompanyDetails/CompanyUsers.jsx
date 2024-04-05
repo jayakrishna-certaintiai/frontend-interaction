@@ -29,7 +29,7 @@ const tableData = {
   ],
 };
 
-function CompanyUsers({ userList, latestUpdateTime, modifiedBy, fetchUsers }) {
+function CompanyUsers({ userList, latestUpdateTime, modifiedBy, fetchUsers, companyId }) {
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleUploadClick = () => {
@@ -66,6 +66,7 @@ function CompanyUsers({ userList, latestUpdateTime, modifiedBy, fetchUsers }) {
           open={modalOpen}
           handleClose={handleModalClose}
           fetchUsersList={fetchUsers}
+          companyId={companyId}
         />
       </Box>
       <Box>

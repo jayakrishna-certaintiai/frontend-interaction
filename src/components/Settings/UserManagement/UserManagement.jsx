@@ -209,6 +209,8 @@ function UserManagement() {
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.role?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.employeeTitle?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.status?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);

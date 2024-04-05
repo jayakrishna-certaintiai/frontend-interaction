@@ -551,6 +551,7 @@ function CompanyInfo() {
                   latestUpdateTime={latestUserUpdateTime?.difference}
                   modifiedBy={latestUserUpdateTime?.modifiedBy}
                   fetchUsers={fetchUsers}
+                  companyId={companyId}
                 />
               )}
               {/* {selectedTab === "Configuration" && <Configuration />} */}
