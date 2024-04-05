@@ -97,7 +97,6 @@ const styles = {
   valueBoxStyle: { display: "flex", justifyContent: "space-between" },
 };
 
-
 function FilterPanel({
   handleClose,
   open,
@@ -160,7 +159,7 @@ function FilterPanel({
     setUserFilterState,
     triggerUserClearFilters,
     setIsUserFilterApplied,
-    isUserFilterApplied
+    isUserFilterApplied,
   } = useContext(UserManagementContext);
 
   let documentOptions;
@@ -230,7 +229,9 @@ function FilterPanel({
   let clientOptions;
   useEffect(() => {
     const shouldFetchWithFiltersClient =
-      clientFilters.location || clientFilters.type;
+      clientFilters.location ||
+      clientFilters.type ||
+      clientFilters.NoOfProjects.length > 0;
     if (shouldFetchWithFiltersClient) {
       clientOptions = {
         ...(clientFilters.location && {
@@ -252,7 +253,13 @@ function FilterPanel({
   let timesheetOptions;
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
-      timesheetFilterState.companyId.length > 0;
+      timesheetFilterState.companyId.length > 0 ||
+      (timesheetFilterState.month.length > 0 &&
+        timesheetFilterState.month[0] !== "") ||
+      timesheetFilterState.nonRnDHours.length > 0 ||
+      timesheetFilterState.rnDHours.length > 0 ||
+      timesheetFilterState.uncertainHours.length > 0 ||
+      timesheetFilterState.reconciledHours.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       timesheetOptions = {
         ...(timesheetFilterState.companyId.length > 0 && {
@@ -288,6 +295,14 @@ function FilterPanel({
       };
     }
   }, [timesheetFilterState]);
+
+  useEffect(() => {
+    console.log("timesheetFilterState", timesheetFilterState);
+  }, [timesheetFilterState]);
+
+  useEffect(() => {
+    console.log("timesheetOptions", timesheetOptions);
+  }, [timesheetOptions]);
 
   let workbenchOptions;
   useEffect(() => {
@@ -542,7 +557,7 @@ function FilterPanel({
       onApplyFilters(activityOptions);
       console.log("options:", activityOptions);
     }
-    if(page==="user management") {
+    if (page === "user management") {
       onApplyFilters(userOptions);
     }
   };
