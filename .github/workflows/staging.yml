@@ -1,7 +1,5 @@
-name: staging pipeline
-on: 
-  # branches:
-  #     - 'release/**'
+name: manual trigger workflow
+on:
   workflow_dispatch:
 
 jobs:
