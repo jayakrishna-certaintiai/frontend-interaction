@@ -154,9 +154,9 @@ function SidePanelHeader({ type, id }) {
       if (selectedButton === "Activity") {
         getAndSetActivity();
       }
-      // if (selectedButton === "Notes") {
-      //   getAndSetNotes();
-      // }
+      if (selectedButton === "Notes") {
+        getAndSetNotes();
+      }
     };
     setRequiredData();
   }, [
@@ -303,10 +303,7 @@ function SidePanelHeader({ type, id }) {
           style={{
             width: "100%",
             borderTop: "1px solid #E4E4E4",
-            height: "100px",
-            paddingTop: "12px",
-            paddingLeft: "12px",
-            paddingRight: "12px",
+            padding: "12px",
             font: "Montserrat, sans-serif",
           }}
         >
@@ -314,12 +311,15 @@ function SidePanelHeader({ type, id }) {
             <span>
               {note.modifiedTime
                 ? moment(note?.modifiedTime)?.format("DD/MM/YYYY HH:mm:ss")
-                : moment(note?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")}
+                : note?.createdTime
+                ? moment(note?.createdTime)?.format("DD/MM/YYYY HH:mm:ss")
+                : ""}
             </span>
           </div>
           <div
             style={{
               fontSize: "14px",
+              paddingTop: "8px",
             }}
           >
             {note.notes}
@@ -337,10 +337,7 @@ function SidePanelHeader({ type, id }) {
           style={{
             width: "100%",
             borderTop: "1px solid #E4E4E4",
-            height: "80px",
-            paddingTop: "12px",
-            paddingLeft: "12px",
-            paddingRight: "12px",
+            padding: "12px",
             font: "Montserrat, sans-serif",
           }}
         >
@@ -352,26 +349,29 @@ function SidePanelHeader({ type, id }) {
             }}
           >
             <div>{moment(item?.timestamp)?.format("DD/MM/YYYY HH:mm:ss")}</div>
-            <div>
-              <NavigationWithId
-                route={`/${item?.relatedTo}/info?${
-                  type === "projects" ? "projectId" : "clientId"
-                }=${encodeURIComponent(item.relationId)}`}
-              >
-                <OpenInNewIcon sx={iconStyle} />
-              </NavigationWithId>
-            </div>
+            <div>{/* <OpenInNewIcon sx={iconStyle} /> */}</div>
           </div>
           <div
             style={{
               fontSize: "12px",
               fontWeight: "500",
+              paddingTop: "8px",
             }}
           >
-            <span style={linkStyle}>{item.modifiedBy}</span>
-            <span>{" "}{item?.actionPerformed}{" "}</span>
-            <span style={linkStyle}>{item.performedOn}</span>
-            <span>{" "}{item?.action}</span>
+            <span>{item.modifiedBy}</span>
+            <span> {item?.actionPerformed} </span>
+            {item.performedOnId ? (
+              <NavigationWithId
+                route={`/${item?.performedOnRelatedTo}/info?${
+                  item?.performedOnType
+                }=${encodeURIComponent(item.performedOnId)}`}
+              >
+                <span style={linkStyle}>{item.performedOn}</span>
+              </NavigationWithId>
+            ) : (
+              <span>{item.performedOn}</span>
+            )}
+            <span> {item?.action}</span>
           </div>
         </div>
       );

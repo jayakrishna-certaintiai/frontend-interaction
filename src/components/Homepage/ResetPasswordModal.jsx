@@ -234,6 +234,7 @@ const ResetPasswordModal = ({ open, handleClose }) => {
               label="Confirm New Password"
               name="confirmNewPassword"
               formik={formik}
+              type="password"
             />
           </Box>
           <Box sx={styles.buttonBox}>

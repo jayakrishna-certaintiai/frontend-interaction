@@ -1,0 +1,11 @@
+name: staging pipeline
+on: 
+  # branches:
+  #     - 'release/*'
+  workflow_dispatch:
+
+jobs:
+  deploy-on-server:
+    runs-on: self-hosted
+    steps:
+      - run: echo "deploying on staging server"

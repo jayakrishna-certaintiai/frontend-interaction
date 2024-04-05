@@ -264,7 +264,7 @@ function InfoboxHeader({
                 <AddIcon /> New Interaction
               </Button>
             )}
-          {downloadPermission && <GoDownload style={styles.goDownloadIcon} />}
+          {/* {downloadPermission && <GoDownload style={styles.goDownloadIcon} />} */}
         </Box>
         <Toaster />
       </Box>
