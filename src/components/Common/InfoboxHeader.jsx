@@ -13,6 +13,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
 import { useNavigate } from "react-router-dom";
+import NewInteractionModal from "../Activity/NewInteractionModal";
 
 const theme = createTheme({
   components: {
@@ -104,9 +105,13 @@ function InfoboxHeader({
   fetchCompanyContacts,
   downloadPermission = true,
   data,
+  relatedTo,
+  relationName,
+  relationId,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
+  const [interactionModal, setInteractionModal] = useState(false);
   const [clientsData, setClientsData] = useState(null);
   const { portfolioFilters, setPortfolioFilters, setIsPortfolioFilterApplied } =
     useContext(PortfolioContext);
@@ -118,6 +123,10 @@ function InfoboxHeader({
 
   const handleNoteModalClose = () => {
     setNoteModal(false);
+  };
+
+  const handleInteractionModalClose = () => {
+    setInteractionModal(false);
   };
 
   const fetchCompanyData = async () => {
@@ -259,11 +268,18 @@ function InfoboxHeader({
               <Button
                 variant="contained"
                 sx={styles.buttonStyle}
-                // onClick={() => setNoteModal(!noteModal)}
+                onClick={() => setInteractionModal(!interactionModal)}
               >
                 <AddIcon /> New Interaction
               </Button>
             )}
+          <NewInteractionModal
+            open={interactionModal}
+            handleClose={handleInteractionModalClose}
+            relatedTo={relatedTo}
+            relationId={relationId}
+            relationName={relationName}
+          />
           {/* {downloadPermission && <GoDownload style={styles.goDownloadIcon} />} */}
         </Box>
         <Toaster />
