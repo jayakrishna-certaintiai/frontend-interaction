@@ -12,14 +12,13 @@ import {
 import React, { useEffect, useState } from "react";
 import ClientSelect from "../Documents/ModalComponents/ClientSelect";
 // import SelectBox from "../Common/SelectBox";
+import { titles } from "../../constants/Titles";
 import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
 import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
 import CitySelect from "./ContactModalDropdowns/CitySelect";
 import CountrySelect from "./ContactModalDropdowns/CountrySelect";
 import LanguageSelect from "./ContactModalDropdowns/LanguageSelect";
 import StateSelect from "./ContactModalDropdowns/StateSelect";
-import TitleSelector from "../FilterComponents/TitleSelector";
-import { titles } from "../../constants/Titles";
 import TitleSelect from "./ContactModalDropdowns/TitleSelect";
 
 const styles = {
@@ -171,6 +170,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
       newErrors.lastName = "Last Name is required";
     if (!contactData.companyId.trim())
       newErrors.companyId = "Client is required";
+    if (!contactData.email.trim()) newErrors.email = "Email is required";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -258,6 +258,11 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                 value={contactData.email}
                 onChange={handleChange}
               />
+              {errors.email && (
+                <Typography color="red" sx={{ fontSize: "13px" }}>
+                  {errors.email}
+                </Typography>
+              )}
             </Box>
           </Box>
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -319,9 +324,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               </Box>
               <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
                 <Box>
-                  <InputLabel sx={styles.label}>
-                    Phone<span style={{ color: "red" }}>*</span>
-                  </InputLabel>
+                  <InputLabel sx={styles.label}>Phone</InputLabel>
                   <InputBase
                     type="tel"
                     sx={styles.inputBase}
