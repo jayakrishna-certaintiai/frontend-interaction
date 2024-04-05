@@ -7,19 +7,7 @@ import UserRoleSelector from "../../FilterComponents/UserRoleSelector";
 import StatusSelector from "../../FilterComponents/StatusSelector";
 import SigninActivitySelector from "../../FilterComponents/SigninActivitySelector";
 import { UserManagementContext } from "../../../context/UserManagementContext";
-
-const titles = [
-  "CTO",
-  "President",
-  "VP",
-  "Director",
-  "Manager",
-  "Team Lead",
-  "Senior Engineer",
-  "Engineer",
-  "Consultant",
-  "Intern",
-];
+import { titles } from "../../../constants/Titles";
 
 const statuses = ["Active", "Pending", "Inactive"];
 

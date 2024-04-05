@@ -12,6 +12,7 @@ import EditUserModal from "../Settings/UserManagement/EditUserModal";
 import UserDeactivateModal from "../Settings/UserManagement/UserDeactivateModal";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import EditIcon from "@mui/icons-material/Edit";
+import ContactTableCell from "../Common/ContactTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -64,18 +65,21 @@ function CompanyUsersTableBody({ filledRows, fetchUsers }) {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              {row?.firstName && row?.lastName
-                ? row?.firstName + " " + row?.lastName
-                : ""}
-            </TableCell>
-            <TableCell sx={cellStyle}>{row?.title || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
+            <ContactTableCell
+              id={row?.contactId}
+              name={
+                row?.firstName && row?.lastName
+                  ? row?.firstName + " " + row?.lastName
+                  : ""
+              }
+            />
+            <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.email || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.lastLogin || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.lastLogin || ""}</TableCell> */}
             <TableCell sx={cellStyle}>
               {row?.firstName && (
                 <IconButton

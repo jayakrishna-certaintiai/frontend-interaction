@@ -224,7 +224,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         });
     }
   }, [pinStates]);
-
+  console.log("pin states:", pinStates);
   return (
     <>
       <TableIntro

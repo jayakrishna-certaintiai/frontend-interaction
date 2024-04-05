@@ -6,13 +6,15 @@ import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
+import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
 import InputBox from "../Common/InputBox";
-import ClientSelect from "../Documents/ModalComponents/ClientSelect";
+import SelectBox from "../Common/SelectBox";
 
 const validationSchema = yup.object({
   companyName: yup
-    .string("Enter your Company Name")
-    .required("Company Name is required"),
+    .string("Enter your Client Name")
+    .required("Client Name is required"),
 });
 
 const styles = {
@@ -97,10 +99,14 @@ const styles = {
   },
 };
 
+const countries = ["United States", "Canada"];
+
 const CompanyModal = ({ open, handleClose, getData }) => {
   const [isSameAddress, setIsSameAddress] = useState(false);
-  const [company, setCompany] = useState("");
-  const [companyId, setCompanyId] = useState(null);
+  const [cities, setCities] = useState([]);
+  const [shippingCities, setShippingCities] = useState([]);
+  const [countryStates, setCountryStates] = useState([]);
+  const [countryShippingStates, setCountryShippingStates] = useState([]);
   const { clientList } = useContext(FilterListContext);
   const addCompanyFormik = useFormik({
     initialValues: {
@@ -128,6 +134,10 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
+      if (values.parentCompanyId === "") {
+        toast.error("Parent client is required");
+        return;
+      }
       addCompany(values)
         .then(() => {
           addCompanyFormik.resetForm();
@@ -137,18 +147,6 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         });
     },
   });
-
-  useEffect(() => {
-    setCompanyId(
-      clientList?.find((client) => client?.companyName === company)?.companyId
-    );
-  }, [company]);
-
-  useEffect(() => {
-    if (companyId) {
-      addCompanyFormik.setFieldValue("parentCompanyId", companyId);
-    }
-  }, [companyId, addCompanyFormik.setFieldValue]);
 
   const addCompany = async (values) => {
     toast.promise(
@@ -172,12 +170,13 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         }
       })(),
       {
-        loading: "Adding New Company...",
+        loading: "Adding New Client...",
         success: (response) => {
-          return response.data.message || "Company added successfully";
+          return response.data.message || "Client added successfully";
         },
         error: (error) => {
-          return error.data?.error?.message || "Failed to add new company.";
+          console.log("first error: ", error);
+          return error?.data?.error?.message || "Failed to add new Client.";
         },
       }
     );
@@ -206,6 +205,60 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     }
   };
 
+  useEffect(() => {
+    if (addCompanyFormik.values?.billingCountry) {
+      fetchStatesForCountry(addCompanyFormik.values?.billingCountry).then(
+        (statesArray) => {
+          setCountryStates(statesArray);
+        }
+      );
+    }
+  }, [addCompanyFormik.values?.billingCountry]);
+
+  useEffect(() => {
+    if (addCompanyFormik.values?.shippingCountry) {
+      fetchStatesForCountry(addCompanyFormik.values?.shippingCountry).then(
+        (statesArray) => {
+          setCountryShippingStates(statesArray);
+        }
+      );
+    }
+  }, [addCompanyFormik.values?.shippingCountry]);
+
+  useEffect(() => {
+    if (
+      addCompanyFormik.values?.billingCountry &&
+      addCompanyFormik.values?.billingState
+    ) {
+      fetchCitiesForStateAndCountry(
+        addCompanyFormik.values?.billingCountry,
+        addCompanyFormik.values?.billingState
+      ).then((citiesArray) => {
+        setCities(citiesArray);
+      });
+    }
+  }, [
+    addCompanyFormik.values?.billingCountry,
+    addCompanyFormik.values?.billingState,
+  ]);
+
+  useEffect(() => {
+    if (
+      addCompanyFormik.values?.shippingCountry &&
+      addCompanyFormik.values?.shippingState
+    ) {
+      fetchCitiesForStateAndCountry(
+        addCompanyFormik.values?.shippingCountry,
+        addCompanyFormik.values?.shippingState
+      ).then((citiesArray) => {
+        setShippingCities(citiesArray);
+      });
+    }
+  }, [
+    addCompanyFormik.values?.shippingCountry,
+    addCompanyFormik.values?.shippingState,
+  ]);
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -228,13 +281,14 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 formik={addCompanyFormik}
                 type="number"
               />
-              <ClientSelect
-                clients={clientList}
-                company={company}
-                setCompany={setCompany}
-                fontWeight={"400"}
-                marBot={"0px"}
-                placeholder={"Select Parent Client"}
+              <SelectBox
+                label="Parent Client"
+                name="parentCompanyId"
+                formik={addCompanyFormik}
+                selectOptions={clientList?.map((item) => ({
+                  id: item?.companyId,
+                  name: item?.companyName,
+                }))}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -300,28 +354,41 @@ const CompanyModal = ({ open, handleClose, getData }) => {
             </Typography>
 
             <Box sx={styles.flexBoxItem}>
+              <SelectBox
+                label="Country"
+                name="billingCountry"
+                formik={addCompanyFormik}
+                selectOptions={countries?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              />
+              <SelectBox
+                label="State"
+                name="billingState"
+                formik={addCompanyFormik}
+                selectOptions={countryStates?.map((item) => ({
+                  id: item?.name,
+                  name: item?.name,
+                }))}
+              />
+              <SelectBox
+                label="City"
+                name="billingCity"
+                formik={addCompanyFormik}
+                selectOptions={cities?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
+              />
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
               <InputBox
                 label="Address Line"
                 name="billingAddress"
                 formik={addCompanyFormik}
               />
-              <InputBox
-                label="City"
-                name="billingCity"
-                formik={addCompanyFormik}
-              />
-              <InputBox
-                label="State"
-                name="billingState"
-                formik={addCompanyFormik}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
-              <InputBox
-                label="Country"
-                name="billingCountry"
-                formik={addCompanyFormik}
-              />
+
               {/* <InputBox label="Zip Code" name="billingZipCode" formik={addCompanyFormik} /> */}
             </Box>
           </Box>
@@ -338,26 +405,38 @@ const CompanyModal = ({ open, handleClose, getData }) => {
               Same as Billing Address
             </Typography>
             <Box sx={styles.flexBoxItem}>
-              <InputBox
-                label="Address Line"
-                name="shippingAddress"
+              <SelectBox
+                label="Country"
+                name="shippingCountry"
                 formik={addCompanyFormik}
+                selectOptions={countries?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
-              <InputBox
-                label="City"
-                name="shippingCity"
-                formik={addCompanyFormik}
-              />
-              <InputBox
+              <SelectBox
                 label="State"
                 name="shippingState"
                 formik={addCompanyFormik}
+                selectOptions={countryShippingStates?.map((item) => ({
+                  id: item?.name,
+                  name: item?.name,
+                }))}
+              />
+              <SelectBox
+                label="City"
+                name="shippingCity"
+                formik={addCompanyFormik}
+                selectOptions={shippingCities?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
               <InputBox
-                label="Country"
-                name="shippingCountry"
+                label="Address Line"
+                name="shippingAddress"
                 formik={addCompanyFormik}
               />
               {/* <InputBox label="Zip Code" name="shippingZipCode" formik={addCompanyFormik} /> */}
