@@ -60,7 +60,7 @@ function PortfoliosTableBody({ data }) {
                 ? row?.contactFirstName + " " + row?.contactLastName
                 : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={cellStyle}>{row?.RnDExpenseCumulative ? "$" : ""}
               {row?.RnDExpenseCumulative || ""}
             </TableCell>
             <TableCell sx={cellStyle}>

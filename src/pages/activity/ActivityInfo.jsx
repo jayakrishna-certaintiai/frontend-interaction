@@ -444,11 +444,11 @@ function ActivityInfo() {
                             onClick={() => setNoteModal(!noteModal)}
                             Icon={<MdOutlineReply />}
                           />
-                          <FilledButton
+                          {/* <FilledButton
                             btnname="Forward"
                             onClick={() => console.log("first")}
                             Icon={<TiArrowForward />}
-                          />
+                          /> */}
                         </div>
                       </>
                     )}
