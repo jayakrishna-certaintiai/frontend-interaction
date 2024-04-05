@@ -57,13 +57,27 @@ function SidePanelHeader({ type, id }) {
   };
 
   const renderAlerts = () => {
+    if (alerts.length === 0)
+      return (
+        <div
+          style={{
+            width: "100%",
+            borderBottom: "1px solid #E4E4E4",
+            padding: "12px",
+            font: "Montserrat, sans-serif",
+            color: "#EA4335",
+          }}
+        >
+          No alerts found
+        </div>
+      );
     return alerts.map((alert) => {
       return (
         <div
           key={alert.alertId}
           style={{
             width: "100%",
-            borderTop: "1px solid #E4E4E4",
+            borderBottom: "1px solid #E4E4E4",
             height: "80px",
             paddingTop: "12px",
             paddingLeft: "12px",
@@ -168,14 +182,27 @@ function SidePanelHeader({ type, id }) {
   ]);
 
   const renderActivity = () => {
+    if (activity.length === 0)
+      return (
+        <div
+          style={{
+            width: "100%",
+            borderBottom: "1px solid #E4E4E4",
+            padding: "12px",
+            font: "Montserrat, sans-serif",
+            color: "#EA4335",
+          }}
+        >
+          No activity found
+        </div>
+      );
     return activity.map((a) => {
       return (
         <div
           key={a.interactionID}
           style={{
             width: "100%",
-            borderTop: "1px solid #E4E4E4",
-            height: "140px",
+            borderBottom: "1px solid #E4E4E4",
             paddingTop: "12px",
             paddingLeft: "12px",
             paddingRight: "12px",
@@ -297,12 +324,26 @@ function SidePanelHeader({ type, id }) {
   };
 
   const renderNotes = () => {
+    if (notes.length === 0)
+      return (
+        <div
+          style={{
+            width: "100%",
+            borderBottom: "1px solid #E4E4E4",
+            padding: "12px",
+            font: "Montserrat, sans-serif",
+            color: "#EA4335",
+          }}
+        >
+          No notes found
+        </div>
+      );
     return notes.map((note) => (
       <>
         <div
           style={{
             width: "100%",
-            borderTop: "1px solid #E4E4E4",
+            borderBottom: "1px solid #E4E4E4",
             padding: "12px",
             font: "Montserrat, sans-serif",
           }}
@@ -330,13 +371,27 @@ function SidePanelHeader({ type, id }) {
   };
 
   const renderHistory = () => {
+    if (history.length === 0)
+      return (
+        <div
+          style={{
+            width: "100%",
+            borderBottom: "1px solid #E4E4E4",
+            padding: "12px",
+            font: "Montserrat, sans-serif",
+            color: "#EA4335",
+          }}
+        >
+          No history found
+        </div>
+      );
     return history.map((item) => {
       return (
         <div
           key={item?.id}
           style={{
             width: "100%",
-            borderTop: "1px solid #E4E4E4",
+            borderBottom: "1px solid #E4E4E4",
             padding: "12px",
             font: "Montserrat, sans-serif",
           }}
@@ -384,9 +439,14 @@ function SidePanelHeader({ type, id }) {
     { name: "History", isAuth: true },
   ];
 
+  const appStyle = {
+    backgroundColor: "white",
+    boxShadow: "0px 3px 6px #0000001F",
+  };
+
   return (
     <>
-      <Toolbar variant="dense">
+      <Toolbar variant="dense" sx={{ borderBottom: "1px solid #E4E4E4" }}>
         {arr.map(({ name, isAuth }) => {
           if (isAuth) {
             return (

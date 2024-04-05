@@ -97,20 +97,6 @@ const styles = {
   valueBoxStyle: { display: "flex", justifyContent: "space-between" },
 };
 
-const initialState = {
-  company: "",
-  portfolio: "",
-  accYear: "",
-  title: "",
-  month: "",
-  rndValue: [20, 37],
-  totalExpense: [10, 87],
-  nonRndHours: [0, 1000000],
-  rndHours: [53, 524],
-  uncertainHours: [11, 213],
-  reconciledHours: [50, 150],
-};
-
 function FilterPanel({
   handleClose,
   open,
@@ -118,14 +104,7 @@ function FilterPanel({
   documentType,
   onApplyFilters,
 }) {
-  const [filters, setFilters] = useState(initialState);
-  const handleFilterChange = (field) => (event, newValue) => {
-    const value = newValue ?? event.target.value;
-    // console.log(`Changing ${field} to:`, value);
-    setFilters((prev) => ({ ...prev, [field]: value }));
-  };
   const { clientList } = useContext(FilterListContext);
-  console.log("clientList", clientList);
   const {
     docFilterState,
     setDocFilterState,
@@ -180,7 +159,7 @@ function FilterPanel({
     setUserFilterState,
     triggerUserClearFilters,
     setIsUserFilterApplied,
-    isUserFilterApplied
+    isUserFilterApplied,
   } = useContext(UserManagementContext);
 
   let documentOptions;
@@ -250,7 +229,9 @@ function FilterPanel({
   let clientOptions;
   useEffect(() => {
     const shouldFetchWithFiltersClient =
-      clientFilters.location || clientFilters.type;
+      clientFilters.location ||
+      clientFilters.type ||
+      clientFilters.NoOfProjects.length > 0;
     if (shouldFetchWithFiltersClient) {
       clientOptions = {
         ...(clientFilters.location && {
@@ -272,7 +253,13 @@ function FilterPanel({
   let timesheetOptions;
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
-      timesheetFilterState.companyId.length > 0;
+      timesheetFilterState.companyId.length > 0 ||
+      (timesheetFilterState.month.length > 0 &&
+        timesheetFilterState.month[0] !== "") ||
+      timesheetFilterState.nonRnDHours.length > 0 ||
+      timesheetFilterState.rnDHours.length > 0 ||
+      timesheetFilterState.uncertainHours.length > 0 ||
+      timesheetFilterState.reconciledHours.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       timesheetOptions = {
         ...(timesheetFilterState.companyId.length > 0 && {
@@ -308,6 +295,14 @@ function FilterPanel({
       };
     }
   }, [timesheetFilterState]);
+
+  useEffect(() => {
+    console.log("timesheetFilterState", timesheetFilterState);
+  }, [timesheetFilterState]);
+
+  useEffect(() => {
+    console.log("timesheetOptions", timesheetOptions);
+  }, [timesheetOptions]);
 
   let workbenchOptions;
   useEffect(() => {
@@ -562,7 +557,7 @@ function FilterPanel({
       onApplyFilters(activityOptions);
       console.log("options:", activityOptions);
     }
-    if(page==="user management") {
+    if (page === "user management") {
       onApplyFilters(userOptions);
     }
   };
