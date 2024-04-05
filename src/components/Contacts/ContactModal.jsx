@@ -4,7 +4,7 @@ import {
   Button,
   InputBase,
   InputLabel,
-  Modal, 
+  Modal,
   Paper,
   TextField,
   Typography,
@@ -18,6 +18,9 @@ import CitySelect from "./ContactModalDropdowns/CitySelect";
 import CountrySelect from "./ContactModalDropdowns/CountrySelect";
 import LanguageSelect from "./ContactModalDropdowns/LanguageSelect";
 import StateSelect from "./ContactModalDropdowns/StateSelect";
+import TitleSelector from "../FilterComponents/TitleSelector";
+import { titles } from "../../constants/Titles";
+import TitleSelect from "./ContactModalDropdowns/TitleSelect";
 
 const styles = {
   paperStyle: {
@@ -111,6 +114,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
   const [cities, setCities] = useState([]);
   const [city, setCity] = useState("");
   const [state, setState] = useState("");
+  const [title, setTitle] = useState("");
   const [contactData, setContactData] = useState({
     contactId: "",
     companyId: "",
@@ -153,6 +157,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
       country: country,
       state: state,
       city: city,
+      employeeTitle: title,
     }));
   }, [companyId, language, country, state, city]);
 
@@ -243,7 +248,9 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               )}
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Email Address<span style={{ color: "red" }}>*</span></InputLabel>
+              <InputLabel sx={styles.label}>
+                Email Address<span style={{ color: "red" }}>*</span>
+              </InputLabel>
               <InputBase
                 type="email"
                 sx={styles.inputBase}
@@ -269,14 +276,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               )}
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Title<span style={{ color: "red" }}>*</span></InputLabel>
-              <InputBase
-                type="text"
-                sx={styles.inputBase}
-                name="employeeTitle"
-                value={contactData.employeeTitle}
-                onChange={handleChange}
-              />
+              <TitleSelect titles={titles} title={title} setTitle={setTitle} />
             </Box>
             <Box>
               <LanguageSelect
@@ -319,7 +319,9 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               </Box>
               <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
                 <Box>
-                  <InputLabel sx={styles.label}>Phone<span style={{ color: "red" }}>*</span></InputLabel>
+                  <InputLabel sx={styles.label}>
+                    Phone<span style={{ color: "red" }}>*</span>
+                  </InputLabel>
                   <InputBase
                     type="tel"
                     sx={styles.inputBase}
