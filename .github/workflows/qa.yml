@@ -7,7 +7,7 @@ on:
 jobs:
   build-and-push:
     runs-on: self-hosted
-    if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '')
+    if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '-qa')
     steps:
       - name: 'Checkout GitHub Action'
         uses: actions/checkout@main
@@ -21,6 +21,6 @@ jobs:
   deploy-on-server:
     runs-on: self-hosted
     needs: build-and-push
-    if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '')
+    if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '-qa')
     steps:
       - run: echo "deploying on qa server"

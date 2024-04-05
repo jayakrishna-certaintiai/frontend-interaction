@@ -26,6 +26,6 @@ jobs:
           install -m 600 -D /dev/null ~/.ssh/id_rsa
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.DEV_SERVER }} > ~/.ssh/known_hosts
-      # - name: connect and pull
-      #   run: ssh ${{ secrets.SSH_USER }}@${{ secrets.DEV_SERVER }} "cd ~/pro-certainti/certainti.ai-product-fe && docker kill demo-fe-container && docker rm demo-fe-container && docker pull ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/heads/} && docker run -p 80:80 --env-file=.env --name=demo-fe-container -d ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/heads/release/} && docker system prune -f && exit"
+      - name: connect and pull
+        run: ssh ${{ secrets.SSH_USER }}@${{ secrets.DEV_SERVER }} "cd ~/pro-certainti/certainti.ai-product-fe && docker kill demo-fe-container && docker rm demo-fe-container && docker pull ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/heads/} && docker run -p 80:80 --env-file=.env --name=demo-fe-container -d ${{ secrets.ACR_NAME }}.azurecr.io/fe-image:${GITHUB_REF#refs/heads/release/} && docker system prune -f && exit"
     
