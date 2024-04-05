@@ -1,8 +1,8 @@
-name: production-pipeline
+name: production pipeline
 on: 
   push:
-    tags:
-      - ["v[0-9]+", "v[0-9]+.[0-9]+", "v[0-9]+.[0-9]+.[0-9]+", "v[0-9]+.[0-9]+.[0-9]+-*"]
+    branches:
+      - 'main'
 
 jobs:
   build-and-push:

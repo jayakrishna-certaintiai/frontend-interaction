@@ -289,6 +289,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                   id: item?.companyId,
                   name: item?.companyName,
                 }))}
+                required={true}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>

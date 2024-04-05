@@ -27,7 +27,7 @@ function ActivityFilter() {
   const handleDateChangeTo = (event) => {
     setSelectedDateTo(event.target.value);
   };
-
+  
   useEffect(() => {
     setActivityFilterState({
       ...activityFilterState,
@@ -72,12 +72,11 @@ function ActivityFilter() {
     setSelectedDateTo("");
   }, [clearActivityFilterCounter]);
 
-  console.log("from:", selectedDateFrom, "to:", selectedDateTo);
   return (
     <Box>
       <ActivityTypeSelector
         activities={activities}
-        activity={activity}
+        activity={"Interactions"}
         setActivity={setActivity}
       />
       <DateSelector
