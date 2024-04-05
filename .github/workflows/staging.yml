@@ -1,7 +1,7 @@
 name: staging pipeline
 on: 
   # branches:
-  #     - 'release/*'
+  #     - 'release/**'
   workflow_dispatch:
 
 jobs:
