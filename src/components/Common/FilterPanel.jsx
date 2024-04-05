@@ -97,19 +97,6 @@ const styles = {
   valueBoxStyle: { display: "flex", justifyContent: "space-between" },
 };
 
-const initialState = {
-  company: "",
-  portfolio: "",
-  accYear: "",
-  title: "",
-  month: "",
-  rndValue: [20, 37],
-  totalExpense: [10, 87],
-  nonRndHours: [0, 1000000],
-  rndHours: [53, 524],
-  uncertainHours: [11, 213],
-  reconciledHours: [50, 150],
-};
 
 function FilterPanel({
   handleClose,
@@ -118,14 +105,7 @@ function FilterPanel({
   documentType,
   onApplyFilters,
 }) {
-  const [filters, setFilters] = useState(initialState);
-  const handleFilterChange = (field) => (event, newValue) => {
-    const value = newValue ?? event.target.value;
-    // console.log(`Changing ${field} to:`, value);
-    setFilters((prev) => ({ ...prev, [field]: value }));
-  };
   const { clientList } = useContext(FilterListContext);
-  console.log("clientList", clientList);
   const {
     docFilterState,
     setDocFilterState,

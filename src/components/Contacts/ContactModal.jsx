@@ -166,6 +166,8 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
       newErrors.lastName = "Last Name is required";
     if (!contactData.companyId.trim())
       newErrors.companyId = "Client is required";
+      if (!contactData.email.trim())
+      newErrors.email = "Email is required";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -251,6 +253,11 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
                 value={contactData.email}
                 onChange={handleChange}
               />
+              {errors.email && (
+                <Typography color="red" sx={{ fontSize: "13px" }}>
+                  {errors.email}
+                </Typography>
+              )}
             </Box>
           </Box>
           <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -269,7 +276,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               )}
             </Box>
             <Box>
-              <InputLabel sx={styles.label}>Title<span style={{ color: "red" }}>*</span></InputLabel>
+              <InputLabel sx={styles.label}>Title</InputLabel>
               <InputBase
                 type="text"
                 sx={styles.inputBase}
@@ -319,7 +326,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
               </Box>
               <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
                 <Box>
-                  <InputLabel sx={styles.label}>Phone<span style={{ color: "red" }}>*</span></InputLabel>
+                  <InputLabel sx={styles.label}>Phone</InputLabel>
                   <InputBase
                     type="tel"
                     sx={styles.inputBase}
