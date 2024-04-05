@@ -65,7 +65,7 @@ export const FilterListProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/1/get-user-details?userIds=['${localStorage.getItem("userid")}']`
+          )}/1/get-user-details?userIds=["${localStorage.getItem("userid")}"]`
         );
         setUserDetails(response.data.data);
       } catch (error) {

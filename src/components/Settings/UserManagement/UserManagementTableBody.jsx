@@ -12,6 +12,8 @@ import {
 import React, { useState } from "react";
 import EditUserModal from "./EditUserModal";
 import UserDeactivateModal from "./UserDeactivateModal";
+import CompanyTableCell from "../../Common/CompanyTableCell";
+import ContactTableCell from "../../Common/ContactTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -65,17 +67,20 @@ function UserManagementTableBody({ filledRows, fetchUsers }) {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              {row?.firstName && row?.lastName
-                ? row?.firstName + " " + row?.lastName
-                : ""}
-            </TableCell>
-            <TableCell sx={cellLinkStyle}>{row?.client || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.description || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.UserType || ""}</TableCell>
+            <ContactTableCell
+              id={row?.contactId}
+              name={
+                row?.firstName && row?.lastName
+                  ? row?.firstName + " " + row?.lastName
+                  : ""
+              }
+            />
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
+            <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.lastSignin || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.lastSignin || ""}</TableCell> */}
             <TableCell sx={cellStyle}>
               {row?.firstName && (
                 <IconButton

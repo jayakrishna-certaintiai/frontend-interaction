@@ -13,6 +13,7 @@ import { fetchStatesForCountry } from "../../../utils/helper/FetchStatesForCount
 import InputBox from "../../Common/InputBox";
 import MultiSelectBox from "../../Common/MultiSelectBox";
 import SelectBox from "../../Common/SelectBox";
+import { titles } from "../../../constants/Titles";
 
 const styles = {
   paperStyle: {
@@ -155,7 +156,7 @@ function NewContact({
         ...values,
         company: JSON.stringify(values.company),
       };
-      console.log("values:", submitValues)
+      console.log("values:", submitValues);
       addNewContact(submitValues)
         .then(() => {
           addNewContactFormik.resetForm();
@@ -291,10 +292,14 @@ function NewContact({
                 }))}
                 required={true}
               />
-              <InputBox
+              <SelectBox
                 label="Title"
                 name="employeeTitle"
                 formik={addNewContactFormik}
+                selectOptions={titles?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
