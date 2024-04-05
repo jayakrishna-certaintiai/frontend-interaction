@@ -1,0 +1,26 @@
+name: qa-pipeline
+on: 
+  push:
+    branches:
+      - 'release/*'
+
+jobs:
+  build-and-push:
+    runs-on: self-hosted
+    # if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '*')
+    steps:
+      - name: 'Checkout GitHub Action'
+        uses: actions/checkout@main
+      - name: 'Login via Azure CLI'
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: building and pushing container images into azure container registry
+        run: az acr build --registry ${{ secrets.ACR_NAME }} --image fe-image:${GITHUB_REF#refs/heads/release/} .
+
+  deploy-on-server:
+    runs-on: self-hosted
+    needs: build-and-push
+    # if: contains(github.ref, 'refs/heads/release/') && endsWith(github.ref, '*')
+    steps:
+      - run: echo "deploying on qa server"
