@@ -1,4 +1,4 @@
-name: dev-pipeline
+name: dev pipeline
 on: 
   push:
     branches:

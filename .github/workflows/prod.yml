@@ -1,4 +1,4 @@
-name: production-pipeline
+name: production pipeline
 on: 
   push:
     branches:
