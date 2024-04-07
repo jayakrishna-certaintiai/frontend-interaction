@@ -38,7 +38,7 @@ const filterIcon = {
   marginRight: "16px",
 };
 
-function RndExpenseTab(data, modifiedBy, latestUpdateTime) {
+const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime }) => {
   return (
     <>
       <Box
@@ -81,6 +81,6 @@ function RndExpenseTab(data, modifiedBy, latestUpdateTime) {
       </Box>
     </>
   );
-}
+};
 
 export default RndExpenseTab;

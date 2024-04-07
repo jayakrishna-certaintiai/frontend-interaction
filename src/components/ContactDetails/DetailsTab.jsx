@@ -99,7 +99,6 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
   const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [errors, setErrors] = useState({});
-  const { clientData } = useContext(ClientContext);
 
   const [editedValues, setEditedValues] = useState({
     firstName: "",
@@ -195,7 +194,6 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
       setEditMode(true);
     }
   };
-  console.log("clientData:", clientData);
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
       <UpdationDetails

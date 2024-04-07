@@ -48,7 +48,7 @@ function ContactDetails() {
   const [contactDetails, setContactDetails] = useState(null);
   const [contactProjects, setContactProjects] = useState(null);
   const [contactSalary, setContactSalary] = useState(null);
-  const [contactRnd, setContactRnd] = useState(null);
+  const [contactRnd, setContactRnd] = useState([]);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
@@ -382,7 +382,7 @@ function ContactDetails() {
                     data={contactDetails}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={contactDetails?.modifiedBy}
-                    getAllData={fetchData}
+                    getAllData={fetchContactData}
                   />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&

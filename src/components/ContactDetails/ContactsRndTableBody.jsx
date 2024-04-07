@@ -40,7 +40,8 @@ const tableData = {
   ],
 };
 
-function ContactsRndTableBody({ filledRows }) {
+const ContactsRndTableBody = ({ filledRows = [] }) => {
+  console.log("filledRows", filledRows);
   return (
     <>
       <TableBody>
@@ -63,6 +64,6 @@ function ContactsRndTableBody({ filledRows }) {
       </TableBody>
     </>
   );
-}
+};
 
 export default ContactsRndTableBody;

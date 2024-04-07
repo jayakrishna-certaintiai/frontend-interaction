@@ -5,11 +5,11 @@ import { HiFilter } from "react-icons/hi";
 
 const styles = {
   searchBox: {
-    // mt: 1,
-    alignItems: "center",
+    flex: 1,
+    alignItems: "right",
     display: "flex",
-    p: 1,
-    //   borderBottom: "1px solid gray",
+    p: 0.5,
+    justifyContent: "end",
   },
   inputBase: {
     borderRadius: "20px",
@@ -43,9 +43,10 @@ function PanelHeader({ data, onSearchInput, searchPermission = true }) {
   };
   // console.log("data", data);
   return (
-    <>
+    <div style={{ display: "flex", justifyContent: "space-between" }}>
       <Box
         sx={{
+          flex: 2,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-evenly",
@@ -71,25 +72,25 @@ function PanelHeader({ data, onSearchInput, searchPermission = true }) {
             {data?.timesheetReconciledHours}
           </span>
         </Typography>
-        {searchPermission && (
-          <Box sx={styles.searchBox}>
-            <InputBase
-              type="text"
-              placeholder="Search..."
-              // value={searchInput}
-              onChange={handleSearchInputChange}
-              startAdornment={
-                <InputAdornment position="start">
-                  <SearchIcon sx={styles.searchIcon} />
-                </InputAdornment>
-              }
-              sx={styles.inputBase}
-            />
-            <HiFilter style={styles.filterIcon} />
-          </Box>
-        )}
       </Box>
-    </>
+      {searchPermission && (
+        <Box sx={styles.searchBox}>
+          <InputBase
+            type="text"
+            placeholder="Search..."
+            // value={searchInput}
+            onChange={handleSearchInputChange}
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styles.searchIcon} />
+              </InputAdornment>
+            }
+            sx={styles.inputBase}
+          />
+          {/* <HiFilter style={styles.filterIcon} /> */}
+        </Box>
+      )}
+    </div>
   );
 }
 
