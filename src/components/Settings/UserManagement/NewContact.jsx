@@ -194,6 +194,10 @@ function NewContact({
     }
   }, [addNewContactFormik.values?.country, addNewContactFormik.values?.state]);
 
+  let options = {
+    clients: [companyId],
+  };
+
   const addNewContact = async (values) => {
     toast.promise(
       axios
@@ -206,10 +210,8 @@ function NewContact({
         .then((response) => {
           if (response.data.success) {
             handleClose();
-            fetchUsersList();
-            fetchContactList({
-              clients: [companyId],
-            });
+            fetchUsersList(options);
+            fetchContactList();
             return response.data;
           } else {
             throw new Error(response.data.message || "Unknown error occurred");
@@ -230,6 +232,15 @@ function NewContact({
       }
     );
   };
+
+  useEffect(() => {
+    if (companyId && clientList && clientList?.length > 0) {
+      const selectedCompany = clientList?.find(client => client?.companyId === companyId);
+      if (selectedCompany) {
+        addNewContactFormik.setFieldValue("company", [selectedCompany?.companyId]);
+      }
+    }
+  }, [companyId, clientList, addNewContactFormik.setFieldValue]);
 
   return (
     <>
@@ -255,6 +266,7 @@ function NewContact({
               }))}
               required={true}
               width="650px"
+              disabled={Boolean(companyId)}
             />
           </Box>
           <Box sx={styles.flexBox}>
