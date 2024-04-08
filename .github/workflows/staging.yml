@@ -1,11 +1,9 @@
-name: manual trigger workflow
+name: staging pipeline
 on:
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Environment to deploy to'
-        required: true
-        default: 'staging'
+  push:
+    branches:
+      - 'develop'
+  # workflow_dispatch:
 
 jobs:
   deploy-on-server:
