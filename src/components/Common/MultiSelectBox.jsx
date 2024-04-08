@@ -96,7 +96,7 @@ export default function MultiSelectBox({
             {...params}
             variant="outlined"
             sx={styles.inputBase}
-            placeholder={`Select ${label}`}
+            placeholder={disabled ? "" : `Select ${label}`}
           />
         )}
         disabled={disabled}
