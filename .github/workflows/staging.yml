@@ -1,4 +1,4 @@
-name: staging pipeline
+name: staging-pipeline
 on:
   workflow_dispatch:
 
@@ -6,4 +6,5 @@ jobs:
   deploy-on-server:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "deploying on staging server"
+      - name: manual trigger
+        run: echo "deploying on staging server"
