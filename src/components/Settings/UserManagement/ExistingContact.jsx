@@ -89,6 +89,10 @@ function ExistingContact({
     },
   });
 
+  let options = {
+    clients: [companyId],
+  };
+
   const addExistingContact = async (values) => {
     toast.promise(
       (async () => {
@@ -103,7 +107,7 @@ function ExistingContact({
           );
           if (response.data.success) {
             handleClose();
-            fetchUsersList();
+            fetchUsersList(options);
           }
           return response;
         } catch (error) {
