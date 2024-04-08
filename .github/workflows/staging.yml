@@ -1,12 +1,9 @@
 name: staging pipeline
 on:
-  # push:
-  #   branches:
-  #     - 'develop'
   workflow_dispatch:
 
 jobs:
   deploy-on-server:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - run: echo "deploying on staging server"
