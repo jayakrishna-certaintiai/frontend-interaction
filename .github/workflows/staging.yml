@@ -1,6 +1,6 @@
 name: staging-pipeline
 on:
-  workflow_dispatch
+  workflow_dispatch:
 
 jobs:
   deploy-on-server:
