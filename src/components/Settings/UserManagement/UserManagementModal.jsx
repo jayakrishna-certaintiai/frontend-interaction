@@ -200,6 +200,8 @@ const UserManagementModal = ({
                 userRolesList={userRolesList}
                 fetchUsersList={fetchUsersList}
                 clientList={clientList}
+                open={open}
+                companyId={companyId}
               />
             )}
             {alignment === "new" && (
