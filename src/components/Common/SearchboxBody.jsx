@@ -104,7 +104,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
                   ? item?.[fieldMapping?.Field1]?.substring(0, 15) +
                     (page === "workbench"
                       ? ""
-                      : item?.lastName
+                      : (item?.lastName && page !== "timesheet")
                       ? " " + item?.lastName
                       : "")
                   : ""}
