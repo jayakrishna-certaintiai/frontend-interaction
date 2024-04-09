@@ -121,7 +121,7 @@ function ActivityTableIntro({ onSelectedTab, tab, onSearch }) {
               marginRight: "16px",
             }}
           />
-          <GoDownload style={styleConstants.filterDownloadStyle} />
+          {/* <GoDownload style={styleConstants.filterDownloadStyle} /> */}
         </Box>
       </Box>
     </>

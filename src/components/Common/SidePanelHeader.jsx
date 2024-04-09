@@ -334,7 +334,7 @@ function SidePanelHeader({ type, id }) {
     { name: "Alerts", isAuth: useHasAccessToFeature("F041", "P000000003") },
     { name: "Activity", isAuth: useHasAccessToFeature("F023", "P000000003") },
     { name: "Notes", isAuth: true },
-    { name: "History", isAuth: true },
+    // { name: "History", isAuth: true },
   ];
 
   return (

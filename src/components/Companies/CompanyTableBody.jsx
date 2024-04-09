@@ -25,9 +25,9 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell>
+            </TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>

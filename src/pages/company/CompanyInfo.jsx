@@ -41,8 +41,8 @@ function CompanyInfo() {
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     { name: "Workflows", isAuth: useHasAccessToFeature("F009", "P000000003") },
-    { name: "Users", isAuth: true },
-    { name: "Configuration", isAuth: true },
+    // { name: "Users", isAuth: true },
+    // { name: "Configuration", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);

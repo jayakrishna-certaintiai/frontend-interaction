@@ -76,7 +76,7 @@ function ActivityInfoHeader({ head }) {
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
-          <GoDownload style={styles.goDownloadIcon} />
+          {/* <GoDownload style={styles.goDownloadIcon} /> */}
         </Box>
       </Box>
     </>

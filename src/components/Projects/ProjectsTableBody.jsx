@@ -27,9 +27,9 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell>
+            </TableCell> */}
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <TableCell sx={cellStyle}>{row.projectIdentifier || ""}</TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />

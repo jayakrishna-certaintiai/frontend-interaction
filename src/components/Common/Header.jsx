@@ -15,6 +15,7 @@ import CertaintiLogo from "../../assets/Certainti.png";
 import CertaintiIcon from "../../assets/login-certainti.png";
 import { useAuthContext } from "../../context/AuthProvider";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import {CompanyLogo} from "../../constants/Baseurl";
 
 const containerStyle = {
   display: "flex",
@@ -116,14 +117,14 @@ function Header() {
             alignItems: "flex-end",
           }}
         >
-          <img src={CertaintiLogo} alt="header" width="90px" height="35px" />
-          <p style={{ color: "#9F9F9F", fontSize: "13px", fontWeight: 500 }}>
+          <img src={CompanyLogo} alt="header" width="90px" height="35px" />
+          <p style={{ color: "#9F9F9F", fontSize: "13px", fontWeight: 500, marginBottom:"6px",marginLeft:"4px" }}>
             powered by
           </p>
           <img
             src={CertaintiIcon}
             alt="header"
-            style={{ marginLeft: "5px" }}
+            style={{ marginLeft: "5px" ,marginBottom:"6px"}}
             height="18px"
             width="79px"
           />
@@ -149,6 +150,7 @@ function Header() {
             gap: "10px",
           }}
         >
+          <div style={{marginTop:"8px", color:"#FD5707"}}>{localStorage.getItem("userName")}</div>
           <Link
             to={isOnAlertsPage ? "#" : "/alerts"}
             style={{ textDecoration: "none" }}

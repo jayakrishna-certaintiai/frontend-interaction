@@ -15,7 +15,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
-    "",
+    // "",
     "Workbench ID",
     "Revisions",
     "Timesheet",

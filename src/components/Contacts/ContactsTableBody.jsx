@@ -57,9 +57,9 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell>
+            </TableCell> */}
             <ContactTableCell
               id={row?.contactId}
               name={
