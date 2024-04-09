@@ -137,7 +137,8 @@ function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginLayout />}>
-        <Route index element={<Login />} />
+        <Route index element={<Login page={"signIn"} />} />
+        <Route path="forgot-password" element={<Login page={"forgotPass"} />} />
       </Route>
       <Route path="/" element={<Wrapper />}>
         <Route index element={<Home />}></Route>

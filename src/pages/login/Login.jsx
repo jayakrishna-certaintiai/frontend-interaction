@@ -1,17 +1,20 @@
 import React from "react";
 import "./login.css";
 import SignIn from "../../components/Common/SignIn";
-import CertaintiLogo from "../../assets/Certainti.png";
+import {CompanyLogo} from "../../constants/Baseurl";
 import NameLogo from "../../assets/login-certainti.png";
+import ForgotPassword from "./ForgotPassword";
 
-const Login = () => {
+const Login = (page) => {
+  
   return (
     <div className="login">
       <div
         style={{
-          width: "60%",
-          height: "60%",
-          backgroundColor: "#fff",
+          width: "70%",
+          height: "70%",
+          // backgroundColor: "#fff",
+          backgroundColor: "rgba(255, 255, 255, 0.9)",
           display: "flex",
           boxShadow: "0px 0px 12px #0000003D",
           borderRadius: "10px",
@@ -28,7 +31,7 @@ const Login = () => {
             }}
           >
             <img
-              src={CertaintiLogo}
+              src={CompanyLogo}
               alt="logo"
               width={"300px"}
               height={"100px"}
@@ -66,7 +69,8 @@ const Login = () => {
             padding: "20px",
           }}
         >
-          <SignIn />
+          {page.page == "signIn" && <SignIn />}
+          {page.page == "forgotPass" && <ForgotPassword />}
         </div>
       </div>
     </div>
