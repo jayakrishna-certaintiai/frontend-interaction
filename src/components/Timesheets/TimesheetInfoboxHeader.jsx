@@ -145,7 +145,7 @@ function TimesheetInfoboxHeader({
             data={data}
             handleSubmit={handleFormSubmit}
           />
-          {downloadPermission && <GoDownload style={styles.goDownloadIcon} />}
+          {/* {downloadPermission && <GoDownload style={styles.goDownloadIcon} />} */}
         </Box>
       </Box>
     </>

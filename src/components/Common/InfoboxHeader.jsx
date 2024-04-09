@@ -176,13 +176,13 @@ function InfoboxHeader({
             <ThemeProvider theme={theme}>
               {page === "companies" && (
                 <Tooltip title="Hierarchy">
-                  <LanIcon sx={styles.lanIcon} />
+                  {/* <LanIcon sx={styles.lanIcon} /> */}
                 </Tooltip>
               )}
 
               {page === "companies" && (
                 <Tooltip title="Portfolio">
-                  <BusinessCenterIcon sx={styles.lanIcon} />
+                  {/* <BusinessCenterIcon sx={styles.lanIcon} /> */}
                 </Tooltip>
               )}
             </ThemeProvider>
@@ -244,7 +244,7 @@ function InfoboxHeader({
                 <AddIcon /> New Interaction
               </Button>
             )}
-          {downloadPermission && <GoDownload style={styles.goDownloadIcon} />}
+          {/* {downloadPermission && <GoDownload style={styles.goDownloadIcon} />} */}
         </Box>
         <Toaster />
       </Box>

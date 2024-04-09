@@ -71,7 +71,7 @@ function FloatingNotifications({ tasks }) {
           {formattedDate(tasks?.[currentIndex]?.createdTime)}
           {"       "}
           {tasks?.[currentIndex]?.alertDesc}
-          <OpenInNewIcon fontSize="small" sx={openIconStyle} />
+          {/* <OpenInNewIcon fontSize="small" sx={openIconStyle} /> */}
         </Typography>
         <span style={spanStyle}>
           <ChevronLeftIcon

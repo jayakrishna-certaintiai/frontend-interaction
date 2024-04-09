@@ -153,8 +153,8 @@ function SearchboxHeader({
           </Typography>
         </Box>
         <Box>
-          <GiPin style={styles.pinIcon} onClick={handlePinClick} />
-          <KeyboardArrowDownIcon sx={styles.arrowIcon} />
+          {/* <GiPin style={styles.pinIcon} onClick={handlePinClick} />
+          <KeyboardArrowDownIcon sx={styles.arrowIcon} /> */}
         </Box>
       </Box>
       {searchPermission && (

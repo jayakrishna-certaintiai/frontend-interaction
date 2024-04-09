@@ -63,13 +63,13 @@ function PortfoliosTableBody({ data }) {
             <TableCell sx={cellStyle}>
               {row?.RnDExpenseCumulative || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row?.name && (
                 <IconButton>
                   <MoreVertIcon sx={{ color: "#9F9F9F" }} />
                 </IconButton>
               )}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

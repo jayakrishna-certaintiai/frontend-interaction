@@ -24,10 +24,10 @@ function TableHeader({ tableData, page }) {
     <>
       <TableHead>
         <TableRow sx={headerRowStyle}>
-          <TableCell sx={{...headerCellStyle, textAlign: page==="activity" ? "left" : "center"}}>
+          {/* <TableCell sx={{...headerCellStyle, textAlign: page==="activity" ? "left" : "center"}}> */}
             {/* <Checkbox sx={headerCheckboxStyle} /> */}
             {/* Sl. No. */}
-          </TableCell>
+          {/* </TableCell> */}
           {tableData.columns.map((column, index) => (
             <TableCell
               key={index}

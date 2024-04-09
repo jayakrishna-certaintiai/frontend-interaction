@@ -26,9 +26,9 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell>
+            </TableCell> */}
             <TimesheetTableCell
               name={row?.timesheetIdentifier}
               id={row?.timesheetId}
