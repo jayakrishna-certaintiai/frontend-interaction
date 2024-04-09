@@ -292,11 +292,11 @@ function SignIn() {
       const msgId = response.data.data.messageId;
       const msg = response.data.message;
       const resCipher = response.data.data.cipher;
+      setCipher(resCipher);
+      console.log("resCipher",resCipher);
       toast.dismiss();
       if (msgId !== 1) {
         setAuthError(null);
-        // startResendTimer();
-        setCipher(resCipher);
         setEmailOtpPage(true);
       } else {
         toast.error("Something error occurred");
