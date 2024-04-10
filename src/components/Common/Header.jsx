@@ -118,7 +118,7 @@ function Header() {
           }}
         >
           <img src={CompanyLogo} alt="header"  height="50rem" />
-          <p style={{ color: "#9F9F9F", fontSize: "1rem", fontWeight: 500, marginBottom:"0.6rem",marginLeft:"0.4rem" }}>
+          <p style={{ color: "#9F9F9F", fontSize: "0.9rem", fontWeight: 500, marginBottom:"0.6rem",marginLeft:"0.4rem" }}>
             powered by
           </p>
           <img
