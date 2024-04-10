@@ -295,7 +295,7 @@ function SignIn() {
       setCipher(resCipher);
       console.log("resCipher",resCipher);
       toast.dismiss();
-      if (msgId !== 1) {
+      if (msgId == 1) {
         setAuthError(null);
         setEmailOtpPage(true);
       } else {

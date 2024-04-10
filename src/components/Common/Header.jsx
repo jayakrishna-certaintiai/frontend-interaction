@@ -117,16 +117,15 @@ function Header() {
             alignItems: "flex-end",
           }}
         >
-          <img src={CompanyLogo} alt="header" width="90px" height="35px" />
-          <p style={{ color: "#9F9F9F", fontSize: "13px", fontWeight: 500, marginBottom:"6px",marginLeft:"4px" }}>
+          <img src={CompanyLogo} alt="header"  height="50rem" />
+          <p style={{ color: "#9F9F9F", fontSize: "1rem", fontWeight: 500, marginBottom:"0.6rem",marginLeft:"0.4rem" }}>
             powered by
           </p>
           <img
             src={CertaintiIcon}
             alt="header"
-            style={{ marginLeft: "5px" ,marginBottom:"6px"}}
-            height="18px"
-            width="79px"
+            style={{ marginLeft: "5px" ,marginBottom:"0.5rem"}}
+            height="23rem"
           />
         </div>
         <div style={{ ...divStyle, flex: 2.5 }}>
@@ -150,7 +149,7 @@ function Header() {
             gap: "10px",
           }}
         >
-          <div style={{marginTop:"8px", color:"#FD5707"}}>{localStorage.getItem("userName")}</div>
+          <div style={{marginTop:"5px", color:"#FD5707", fontSize:"1rem", fontWeight:"500"}}>{localStorage.getItem("userName")}</div>
           <Link
             to={isOnAlertsPage ? "#" : "/alerts"}
             style={{ textDecoration: "none" }}
