@@ -228,11 +228,11 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
       primaryContactCaseRoleId: null,
       primaryContactEmail: null,
       primaryContactRole: null,
-      description: null,
-      caseStrategy: null,
-      collateDataDate: null,
-      reportGenarationDate: null,
-      submissionDate: null,
+      caseDescription: null,
+      caseCompletionStrategy: null,
+      collateDate: null,
+      reportGenerationDate: null,
+      submissiondate: null,
     },
 
     validationSchema: validationSchema,
@@ -259,6 +259,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
           if (response.data.success) {
             handleClose();
             handleFetchAllCases();
+            addProjectFormik.resetForm();
           }
           return response;
         } catch (error) {
@@ -440,9 +441,9 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                       borderRadius: "20px",
                     },
                   }}
-                  name="description"
+                  name="caseDescription"
                   type="text"
-                  value={addProjectFormik.values.description}
+                  value={addProjectFormik.values.caseDescription}
                   onChange={addProjectFormik.handleChange}
                 />
                 <InputLabel sx={styles.label}>Case Completion Strategy</InputLabel>
@@ -455,9 +456,9 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                       borderRadius: "20px",
                     },
                   }}
-                  name="caseStrategy"
+                  name="caseCompletionStrategy"
                   type="text"
-                  value={addProjectFormik.values.caseStrategy}
+                  value={addProjectFormik.values.caseCompletionStrategy}
                   onChange={addProjectFormik.handleChange}
                 />
               </Box>
@@ -490,7 +491,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                   <InputBox
                     type="date"
                     label="Collate Data"
-                    name={`collateDataDate`}
+                    name={`collateDate`}
                     formik={addProjectFormik}
                     selectOptions={countries?.map((item) => ({
                       id: item,
@@ -500,7 +501,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                   <InputBox
                     type="date"
                     label="Report Generation"
-                    name={`reportGenarationDate`}
+                    name={`reportGenerationDate`}
                     formik={addProjectFormik}
                     selectOptions={countries?.map((item) => ({
                       id: item,
@@ -513,7 +514,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                   <InputBox
                     type="date"
                     label="Submission"
-                    name={`submissionDate`}
+                    name={`submissiondate`}
                     formik={addProjectFormik}
                     selectOptions={countries?.map((item) => ({
                       id: item,

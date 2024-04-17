@@ -80,6 +80,9 @@ const Navbar = () => {
                   "Reports",
                   "Timesheets",
                   "Documents",
+                  "Cases",
+                  "Workbench",
+                  "Activity",
                   // "Users",
                 ].includes(name) && <KeyboardArrowDownIcon sx={iconStyle} />}
               </Button>
