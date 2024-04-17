@@ -1,11 +1,13 @@
-import React from "react";
 import {
-  TableBody,
-  TableRow,
-  TableCell,
   Checkbox,
+  TableBody,
+  TableCell,
+  TableRow,
   Typography,
 } from "@mui/material";
+import React, { useEffect } from "react";
+import { getFeaturePermissionStatus } from "../../../utils/helper/UserRoleUtils";
+import { useRoleContext } from "../../../context/UserRoleManagementContext";
 import { wrapText } from "../../../utils/helper/WrapText";
 
 const cellStyle = {
@@ -22,7 +24,49 @@ const headerCheckboxStyle = {
   "&.Mui-checked": { color: "#00A398" },
 };
 
-function UserRoleManagementTableBody({ selectedRole = [], edit }) {
+function UserRoleManagementTableBody({ selectedRole = [], edit, roleId }) {
+  const {
+    selectedEditRoleState,
+    setselectedEditRoleState,
+    changedPermission,
+    setChangedPermission,
+  } = useRoleContext();
+  const updateStatus = (roleId, featureId, permissionId, newStatus) => {
+    const status = newStatus ? "1" : "0";
+
+    setChangedPermission((prevChanges) => {
+      const existingIndex = prevChanges.findIndex(
+        (change) =>
+          change.roleId === roleId &&
+          change.featureId === featureId &&
+          change.permissionId === permissionId
+      );
+
+      if (existingIndex > -1) {
+        const updatedChanges = [...prevChanges];
+        updatedChanges[existingIndex].status = status;
+        return updatedChanges;
+      } else {
+        return [...prevChanges, { roleId, featureId, permissionId, status }];
+      }
+    });
+
+    const updatedRoles = selectedEditRoleState.map((item) => {
+      if (
+        item.roleId === roleId &&
+        item.featureId === featureId &&
+        item.permissionId === permissionId
+      ) {
+        return { ...item, status };
+      }
+      return item;
+    });
+
+    setselectedEditRoleState(updatedRoles);
+  };
+  useEffect(() => {
+    console.log("Hello", changedPermission);
+  }, [changedPermission]);
   return (
     <>
       <TableBody>
@@ -32,19 +76,35 @@ function UserRoleManagementTableBody({ selectedRole = [], edit }) {
               <Typography sx={{ color: "#404040", fontSize: "13px" }}>
                 {row?.feature}
               </Typography>
-              {/* <Typography sx={{ color: "#9F9F9F", fontSize: "13px" }}>
-                {wrapText(row?.description)}
-              </Typography> */}
+              <Typography sx={{ color: "#9F9F9F", fontSize: "13px" }}>
+                {row?.description}
+              </Typography>
             </TableCell>
-            {row?.permissions?.map((item, index) => (
-              <TableCell key={index} sx={cellStyle}>
-                <Checkbox
-                  sx={headerCheckboxStyle}
-                  checked={item.status}
-                  disabled={!edit}
-                />
-              </TableCell>
-            ))}
+            {row?.permissions?.map((item, index) => {
+              return (
+                <TableCell key={index} sx={cellStyle}>
+                  <Checkbox
+                    id={item.permissionId}
+                    sx={headerCheckboxStyle}
+                    checked={getFeaturePermissionStatus(
+                      selectedEditRoleState,
+                      roleId,
+                      row.featureId,
+                      item.permissionId
+                    )}
+                    onChange={(e) => {
+                      updateStatus(
+                        roleId,
+                        row.featureId,
+                        item.permissionId,
+                        e.target.checked
+                      );
+                    }}
+                    disabled={!edit}
+                  />
+                </TableCell>
+              );
+            })}
           </TableRow>
         ))}
       </TableBody>

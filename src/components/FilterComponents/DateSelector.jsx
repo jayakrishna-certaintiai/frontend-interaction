@@ -19,14 +19,14 @@ const styles = {
   boxStyle: { display: "flex", flexDirection: "column" },
 };
 
-function DateSelector({ name, value, onChange }) {
+function DateSelector({ name, value, onChange, label }) {
   return (
     <Box sx={styles.boxStyle}>
-      <InputLabel sx={styles.label}>Date</InputLabel>
+      <InputLabel sx={styles.label}>{label}</InputLabel>
       <InputBase
         sx={styles.inputBase}
         name={name}
-        type="datetime-local"
+        type="date"
         value={value}
         onChange={onChange}
       />

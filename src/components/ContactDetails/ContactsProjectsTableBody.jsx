@@ -30,10 +30,10 @@ function ContactsProjectsTableBody({ filledRows }) {
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
-            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
+            <ProjectTableCell id={row?.projectId} name={row?.projectId} />
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.startDate || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.endDate || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.EndDate || ""}</TableCell>
             <TableCell sx={cellStyle}>
               <MoreVertIcon sx={{ color: "#9F9F9F" }} />
             </TableCell>

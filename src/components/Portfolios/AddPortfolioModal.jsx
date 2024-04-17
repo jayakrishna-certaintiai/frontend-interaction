@@ -26,6 +26,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import CancelIcon from "@mui/icons-material/Cancel";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const styles = {
   flexBoxItem: {
@@ -133,7 +134,7 @@ const columns = [
   { field: "projectId", headerName: "Project ID" },
 ];
 const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
-  const { clientData } = useContext(ClientContext);
+  const { clientList } = useContext(FilterListContext);
   const [search, setSearch] = useState("");
   const [filteredProject, setFilteredProject] = useState([]);
   const [portfolioName, setPortfolioName] = useState("");
@@ -383,7 +384,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                 border: "none",
               }}
             >
-              {clientData?.map((client) => (
+              {clientList?.map((client) => (
                 <MenuItem value={client?.companyId} key={client?.companyId}>
                   {client?.companyName}
                 </MenuItem>

@@ -100,7 +100,7 @@ function Timesheets() {
 
   const appliedFilters = {
     Clients: timesheetFilterState.company,
-    Month: timesheetFilterState.month,
+    Month: timesheetFilterState.monthName,
     MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
     MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
     MinimumRnDHours: timesheetFilterState.rnDHours[0],
@@ -287,6 +287,7 @@ function Timesheets() {
 
     try {
       const response = await axios.request(config);
+      console.log("string:", pinString);
       console.log(response.data);
       fetchUserDetails();
     } catch (error) {

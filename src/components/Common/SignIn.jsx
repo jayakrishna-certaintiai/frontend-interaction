@@ -118,7 +118,7 @@ const styles = {
   },
 };
 
-function SignIn() {
+function SignIn({setIsLoginView}) {
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);

@@ -14,7 +14,7 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: 2,
-    borderRadius: "20px",
+    borderRadius: "20px 20px 0px 0px",
     margin: "auto",
     maxWidth: "90%",
     width: 400,

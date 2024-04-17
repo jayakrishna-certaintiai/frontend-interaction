@@ -1,17 +1,19 @@
 import AddIcon from "@mui/icons-material/Add";
 import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import LanIcon from "@mui/icons-material/Lan";
 import { Box, Button, Tooltip, Typography } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { GoDownload } from "react-icons/go";
 import { BaseURL } from "../../constants/Baseurl";
+import { PortfolioContext } from "../../context/PortfolioContext";
+import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { useNavigate } from "react-router-dom";
+import NewInteractionModal from "../Activity/NewInteractionModal";
 
 const theme = createTheme({
   components: {
@@ -102,16 +104,29 @@ function InfoboxHeader({
   comId,
   fetchCompanyContacts,
   downloadPermission = true,
+  data,
+  relatedTo,
+  relationName,
+  relationId,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
+  const [interactionModal, setInteractionModal] = useState(false);
   const [clientsData, setClientsData] = useState(null);
+  const { portfolioFilters, setPortfolioFilters, setIsPortfolioFilterApplied } =
+    useContext(PortfolioContext);
+  const navigate = useNavigate();
+
   const handleModalClose = () => {
     setModalOpen(false);
   };
 
   const handleNoteModalClose = () => {
     setNoteModal(false);
+  };
+
+  const handleInteractionModalClose = () => {
+    setInteractionModal(false);
   };
 
   const fetchCompanyData = async () => {
@@ -160,12 +175,23 @@ function InfoboxHeader({
       });
   };
 
+  const RedirectToPortfolio = async (val) => {
+    setPortfolioFilters({
+      ...portfolioFilters,
+      companyId: [val.companyId],
+      company: val.companyName,
+    });
+    setIsPortfolioFilterApplied(true);
+    navigate(`/portfolios`);
+  };
+
   return (
     <>
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
-            {page} <ChevronRightIcon sx={{ fontSize: "17px" }} />
+            {page === "companies" ? "Clients" : page}{" "}
+            <ChevronRightIcon sx={{ fontSize: "17px" }} />
             <span style={styles.appleSpan}>{head}</span>
           </Typography>
           <Typography sx={styles.appleIncTypography}>
@@ -174,15 +200,13 @@ function InfoboxHeader({
             )}
             {head}
             <ThemeProvider theme={theme}>
-              {page === "companies" && (
-                <Tooltip title="Hierarchy">
-                  {/* <LanIcon sx={styles.lanIcon} /> */}
-                </Tooltip>
-              )}
 
               {page === "companies" && (
-                <Tooltip title="Portfolio">
-                  {/* <BusinessCenterIcon sx={styles.lanIcon} /> */}
+                <Tooltip
+                  title="Portfolio"
+                  onClick={() => RedirectToPortfolio(data)}
+                >
+                  <BusinessCenterIcon sx={styles.lanIcon} />
                 </Tooltip>
               )}
             </ThemeProvider>
@@ -239,11 +263,18 @@ function InfoboxHeader({
               <Button
                 variant="contained"
                 sx={styles.buttonStyle}
-                // onClick={() => setNoteModal(!noteModal)}
+                onClick={() => setInteractionModal(!interactionModal)}
               >
                 <AddIcon /> New Interaction
               </Button>
             )}
+          <NewInteractionModal
+            open={interactionModal}
+            handleClose={handleInteractionModalClose}
+            relatedTo={relatedTo}
+            relationId={relationId}
+            relationName={relationName}
+          />
           {/* {downloadPermission && <GoDownload style={styles.goDownloadIcon} />} */}
         </Box>
         <Toaster />

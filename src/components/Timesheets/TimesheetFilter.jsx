@@ -4,6 +4,7 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import MonthSelector from "../FilterComponents/MonthSelector.";
 import SliderInput from "../FilterComponents/SliderInput";
+import { MonthNames } from "../../constants/Months";
 
 function TimesheetFilters({ clientData }) {
   const {
@@ -49,10 +50,10 @@ function TimesheetFilters({ clientData }) {
         company: "",
         monthName: "",
         month: [],
-        nonRnDHours: [1, 5000],
-        rnDHours: [1, 5000],
-        uncertainHours: [1, 5000],
-        reconciledHours: [1, 5000],
+        nonRnDHours: [0, 5000],
+        rnDHours: [0, 5000],
+        uncertainHours: [0, 5000],
+        reconciledHours: [0, 5000],
       });
     }
   }, [clearTimesheetFilterTrigger]);
@@ -66,7 +67,11 @@ function TimesheetFilters({ clientData }) {
         company={company}
         setCompany={setCompany}
       />
-      <MonthSelector month={monthName} setMonth={setMonthName} />
+      <MonthSelector
+        monthNames={MonthNames}
+        month={monthName}
+        setMonth={setMonthName}
+      />
       <SliderInput
         minWidth={220}
         label="Non R&D Hours"

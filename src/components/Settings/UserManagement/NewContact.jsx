@@ -13,6 +13,9 @@ import { fetchStatesForCountry } from "../../../utils/helper/FetchStatesForCount
 import InputBox from "../../Common/InputBox";
 import MultiSelectBox from "../../Common/MultiSelectBox";
 import SelectBox from "../../Common/SelectBox";
+import { titles } from "../../../constants/Titles";
+import { useContext } from "react";
+import { FilterListContext } from "../../../context/FiltersListContext";
 
 const styles = {
   paperStyle: {
@@ -104,6 +107,9 @@ const validationSchema = yup.object({
   lastName: yup
     .string("Enter your Last Name")
     .required("Last Name is required"),
+  email: yup
+    .string("Enter your Email Address")
+    .required("Email Address is required"),
   roleId: yup.string("Select Your User Role").required("User Role is required"),
   company: mixed()
     .test(
@@ -119,12 +125,13 @@ function NewContact({
   userRolesList,
   fetchUsersList,
   clientList,
+  companyId,
 }) {
   const [detailsVisible, setDetailsVisible] = useState(true);
   const [detailsVisible2, setDetailsVisible2] = useState(true);
   const [cities, setCities] = useState([]);
   const [countryStates, setCountryStates] = useState([]);
-
+  const { fetchContactList } = useContext(FilterListContext);
   const addNewContactFormik = useFormik({
     initialValues: {
       firstName: null,
@@ -152,6 +159,7 @@ function NewContact({
         ...values,
         company: JSON.stringify(values.company),
       };
+      console.log("values:", submitValues);
       addNewContact(submitValues)
         .then(() => {
           addNewContactFormik.resetForm();
@@ -186,19 +194,24 @@ function NewContact({
     }
   }, [addNewContactFormik.values?.country, addNewContactFormik.values?.state]);
 
+  let options = {
+    clients: [companyId],
+  };
+
   const addNewContact = async (values) => {
     toast.promise(
       axios
         .post(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/0/create-user`,
+          )}/1/create-user`,
           values
         )
         .then((response) => {
           if (response.data.success) {
             handleClose();
-            fetchUsersList();
+            fetchUsersList(options);
+            fetchContactList();
             return response.data;
           } else {
             throw new Error(response.data.message || "Unknown error occurred");
@@ -219,6 +232,15 @@ function NewContact({
       }
     );
   };
+
+  useEffect(() => {
+    if (companyId && clientList && clientList?.length > 0) {
+      const selectedCompany = clientList?.find(client => client?.companyId === companyId);
+      if (selectedCompany) {
+        addNewContactFormik.setFieldValue("company", [selectedCompany?.companyId]);
+      }
+    }
+  }, [companyId, clientList, addNewContactFormik.setFieldValue]);
 
   return (
     <>
@@ -244,6 +266,7 @@ function NewContact({
               }))}
               required={true}
               width="650px"
+              disabled={Boolean(companyId)}
             />
           </Box>
           <Box sx={styles.flexBox}>
@@ -287,10 +310,14 @@ function NewContact({
                 }))}
                 required={true}
               />
-              <InputBox
+              <SelectBox
                 label="Title"
                 name="employeeTitle"
                 formik={addNewContactFormik}
+                selectOptions={titles?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>

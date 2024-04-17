@@ -13,17 +13,21 @@ function ActivityFilter() {
   const {
     activityFilterState,
     setActivityFilterState,
-    clearActivityFilterCounter
+    clearActivityFilterCounter,
   } = useContext(ActivityContext);
   const [activity, setActivity] = useState("");
   const [status, setStatus] = useState("");
   const [sentTo, setSentTo] = useState("");
-  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedDateFrom, setSelectedDateFrom] = useState("");
+  const [selectedDateTo, setSelectedDateTo] = useState("");
 
-  const handleDateChange = (event) => {
-    setSelectedDate(event.target.value);
+  const handleDateChangeFrom = (event) => {
+    setSelectedDateFrom(event.target.value);
   };
-
+  const handleDateChangeTo = (event) => {
+    setSelectedDateTo(event.target.value);
+  };
+  
   useEffect(() => {
     setActivityFilterState({
       ...activityFilterState,
@@ -41,10 +45,17 @@ function ActivityFilter() {
   useEffect(() => {
     setActivityFilterState({
       ...activityFilterState,
-      modifiedTime: [selectedDate],
-      date: selectedDate,
+      from: selectedDateFrom,
+      dateFrom: selectedDateFrom,
     });
-  }, [selectedDate]);
+  }, [selectedDateFrom]);
+  useEffect(() => {
+    setActivityFilterState({
+      ...activityFilterState,
+      to: selectedDateTo,
+      dateTo: selectedDateTo,
+    });
+  }, [selectedDateTo]);
   useEffect(() => {
     setActivityFilterState({
       ...activityFilterState,
@@ -57,20 +68,28 @@ function ActivityFilter() {
     setActivity("");
     setStatus("");
     setSentTo("");
-    setSelectedDate("");
+    setSelectedDateFrom("");
+    setSelectedDateTo("");
   }, [clearActivityFilterCounter]);
 
   return (
     <Box>
       <ActivityTypeSelector
         activities={activities}
-        activity={activity}
+        activity={"Interactions"}
         setActivity={setActivity}
       />
       <DateSelector
-        name="activityDate"
-        value={selectedDate}
-        onChange={handleDateChange}
+        label="From"
+        name="activityDateFrom"
+        value={selectedDateFrom}
+        onChange={handleDateChangeFrom}
+      />
+      <DateSelector
+        label="To"
+        name="activityDateTO"
+        value={selectedDateTo}
+        onChange={handleDateChangeTo}
       />
       <StatusSelector
         statuses={statuses}

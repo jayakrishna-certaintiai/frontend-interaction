@@ -12,17 +12,18 @@ import React, { useContext, useState } from "react";
 import { GiPin } from "react-icons/gi";
 import { GoUpload } from "react-icons/go";
 import { HiFilter } from "react-icons/hi";
+import { ActivityContext } from "../../context/ActivityContext";
 import { ClientContext } from "../../context/ClientContext";
+import { ContactContext } from "../../context/ContactContext";
 import { DocumentContext } from "../../context/DocumentContext";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { ProjectContext } from "../../context/ProjectContext";
+import { TimesheetContext } from "../../context/TimesheetContext";
+import { WorkbenchContext } from "../../context/WorkbenchContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
-import { WorkbenchContext } from "../../context/WorkbenchContext";
-import { ContactContext } from "../../context/ContactContext";
-import { ActivityContext } from "../../context/ActivityContext";
 
 function TableIntro({
   heading,
@@ -88,6 +89,13 @@ function TableIntro({
     setIsActivityFilterApplied,
     triggerActivityClearFilters,
   } = useContext(ActivityContext);
+
+  const {
+    isTimesheetFilterApplied,
+    setTimesheetFilterState,
+    triggerTimesheetClearFilters,
+    setIsTimesheetFilterApplied,
+  } = useContext(TimesheetContext);
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
@@ -263,20 +271,39 @@ function TableIntro({
         interactionActivityType: [],
         interactionTo: [],
         modifiedTime: [],
+        from: "",
+        to: "",
         activityStatus: [],
         activityType: "",
         sentTo: "",
         date: "",
+        dateFrom: "",
+        dateTo: "",
         status: "",
       });
       onApplyFilters({});
       triggerActivityClearFilters();
       setIsActivityFilterApplied(false);
     }
+    if (page === "timesheet") {
+      setTimesheetFilterState({
+        companyId: [],
+        company: "",
+        monthName: "",
+        month: [],
+        nonRnDHours: [0, 5000],
+        rnDHours: [0, 5000],
+        uncertainHours: [0, 5000],
+        reconciledHours: [0, 5000],
+      });
+      onApplyFilters({});
+      triggerTimesheetClearFilters();
+      setIsTimesheetFilterApplied(false);
+    }
   };
 
   console.log("applied filters:", appliedFilters);
-
+  console.log("pinned state:", isPinnedState);
   return (
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
@@ -296,7 +323,7 @@ function TableIntro({
               </>
             )}
           </Typography>
-          {!(page === "alerts"|| page === "document") && (
+          {!(page === "alerts" || page === "document") && (
             <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
           )}
           <TableHeaderDropdown
@@ -497,6 +524,26 @@ function TableIntro({
         {page === "activity" &&
           areFiltersApplied(appliedFilters) &&
           isActivityFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
+        {page === "timesheet" &&
+          areFiltersApplied(appliedFilters) &&
+          isTimesheetFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span

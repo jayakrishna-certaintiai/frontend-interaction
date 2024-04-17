@@ -21,7 +21,7 @@ function CompanyProfileManagement() {
     <>
       <Box>
         <Typography>User Role Management</Typography>
-        <FilledButton btnname={"Create New User Role"}/>
+        <FilledButton btnname={"Create New User Role"} width="180px"/>
       </Box>
     </>
   );

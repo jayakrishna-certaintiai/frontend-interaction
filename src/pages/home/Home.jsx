@@ -6,7 +6,6 @@ import Alerts from "../../components/Homepage/AlertsSection";
 // import News from "../../components/Homepage/News";
 import axios from "axios";
 import Notification from "../../components/Homepage/Notification";
-import ResetPasswordModal from "../../components/Homepage/ResetPasswordModal";
 import { BaseURL } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
@@ -75,14 +74,18 @@ function Home() {
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [timesheets, setTimesheets] = useState(null);
   const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
-  const [noteModal, setNoteModal] = useState(
-    // authState?.userInfo?.isPassResetRequired
-    false
-  );
+  // const [noteModal, setNoteModal] = useState(
+  //   // authState?.userInfo?.isPassResetRequired
+  //   // false
+  //   null
+  // );
+  // useEffect(() => {
+  //   setNoteModal(authState?.userInfo?.isPassResetRequired);
+  // }, []);
 
-  const handleNoteModalClose = () => {
-    setNoteModal(false);
-  };
+  // const handleNoteModalClose = () => {
+  //   setNoteModal(false);
+  // };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -199,7 +202,7 @@ function Home() {
           <News />
         </Paper>
       </Box> */}
-      <ResetPasswordModal open={noteModal} handleClose={handleNoteModalClose} />
+      {/* <ResetPasswordModal open={noteModal} handleClose={handleNoteModalClose} /> */}
     </div>
   );
 }
