@@ -13,7 +13,7 @@ import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import PanelHeader from "../../components/Cases/MainPanel/PanelHeader";
 import PanelTableBody from "../../components/Cases/MainPanel/PanelTableBody";
 import PanelTableHeader from "../../components/Cases/MainPanel/PanelTableHeader";
-import TimesheetInfoboxHeader from "../../components/Cases/CasesInfoboxHeader";
+import CaseInfoboxHeader from "../../components/Cases/CasesInfoboxHeader";
 import TimesheetInfoboxTable from "../../components/Cases/CasesInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
@@ -410,7 +410,7 @@ function CaseDetails() {
               borderRadius: "20px",
               mb: 3,
             }}>
-            <TimesheetInfoboxHeader
+            <CaseInfoboxHeader
               head={data?.timesheetIdentifier}
               data={data}
               downloadPermission={isDownload}

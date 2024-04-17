@@ -65,7 +65,7 @@ const styles = {
   },
 };
 
-function TimesheetInfoboxHeader({
+function CaseInfoboxHeader({
   head,
   data,
   downloadPermission = true,
@@ -152,4 +152,4 @@ function TimesheetInfoboxHeader({
   );
 }
 
-export default TimesheetInfoboxHeader;
+export default CaseInfoboxHeader;
