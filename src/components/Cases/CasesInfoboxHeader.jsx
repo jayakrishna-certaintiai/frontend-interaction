@@ -1,0 +1,155 @@
+import React, { useState } from "react";
+import { GoDownload, GoUpload } from "react-icons/go";
+import { Typography, Box, Button } from "@mui/material";
+// import ConstructionIcon from "@mui/icons-material/Construction";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import CaseModalForm from "./CaseModalForm";
+
+const styles = {
+  flexBox: {
+    display: "flex",
+    justifyContent: "space-between",
+  },
+  paddingLeftBox: {
+    p: 1,
+  },
+  companyTypography: {
+    display: "flex",
+    alignItems: "center",
+    fontSize: "15px",
+  },
+  appleSpan: {
+    fontSize: "15px",
+    color: "#00A398",
+  },
+  appleIncTypography: {
+    display: "flex",
+    alignItems: "center",
+    fontSize: "25px",
+    fontWeight: 600,
+  },
+  lanIcon: {
+    borderRadius: "50%",
+    border: "1px solid black",
+    padding: "5px",
+    fontSize: "30px",
+    ml: 2,
+    "&:hover": {
+      color: "#FD5707",
+      border: "1px solid #FD5707",
+    },
+  },
+  buttonGroup: {
+    display: "flex",
+    alignItems: "center",
+    mt: -3,
+    p: 1,
+  },
+  buttonStyle: {
+    textTransform: "capitalize",
+    borderRadius: "20px",
+    backgroundColor: "#00A398",
+    mr: 2,
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
+  },
+  goDownloadIcon: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "33px",
+    padding: "5px",
+    marginRight: "16px",
+  },
+};
+
+function TimesheetInfoboxHeader({
+  head,
+  data,
+  downloadPermission = true,
+  uploadPermission = true,
+}) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleFormSubmit = async (formData) => {
+    const apiUrl = `${BaseURL}/api/v1/timesheets/001/1/${head}/timesheet-reupload`;
+    const data = {
+      companyId: 1,
+      timesheet: formData.file,
+    };
+
+    try {
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      console.log(response);
+
+      handleModalClose();
+    } catch (error) {
+      console.error("Error uploading timesheet:", error);
+
+      // Revert optimistic update in case of an error
+      // setTsData((prevData) =>
+      //   prevData.filter((item) => item.id !== optimisticData.id)
+      // );
+    }
+  };
+
+  return (
+    <>
+      <Box sx={styles.flexBox}>
+        <Box sx={styles.paddingLeftBox}>
+          <Typography sx={styles.companyTypography}>
+            Timesheets &gt;
+            <span style={styles.appleSpan}>{head}</span>
+          </Typography>
+          <Typography sx={styles.appleIncTypography}>{head}</Typography>
+        </Box>
+        <Box sx={styles.buttonGroup}>
+          {/* <Button
+            variant="contained"
+            sx={{
+              ...styles.buttonStyle,
+              backgroundColor: "#FD5707",
+              "&:hover": {
+                backgroundColor: "#FD5707",
+              },
+            }}
+          >
+            <ConstructionIcon /> Open Reconciliation
+          </Button> */}
+          {uploadPermission && (
+            <Button
+              variant="contained"
+              sx={styles.buttonStyle}
+              onClick={openModal}
+            >
+              <GoUpload style={{ fontSize: "20px" }} /> Reupload
+            </Button>
+          )}
+          <CaseModalForm
+            open={isModalOpen}
+            handleClose={handleModalClose}
+            type={"reupload"}
+            data={data}
+            handleSubmit={handleFormSubmit}
+          />
+          {/* {downloadPermission && <GoDownload style={styles.goDownloadIcon} />} */}
+        </Box>
+      </Box>
+    </>
+  );
+}
+
+export default TimesheetInfoboxHeader;

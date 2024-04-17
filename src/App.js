@@ -28,6 +28,8 @@ import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
 import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
+import Cases from "./pages/cases/Cases";
+import CaseDetails from "./pages/cases/CasesDetails";
 
 function App() {
   const { authState, setAuthState } = useAuthContext();
@@ -85,6 +87,16 @@ function App() {
     {
       path: "timesheets/details",
       element: <TimesheetDetails />,
+      isAuth: true,
+    },
+    {
+      path: "cases",
+      element: <Cases />,
+      isAuth: useHasAccessToFeature("F018", "P000000003"),
+    },
+    {
+      path: "cases/details",
+      element: <CaseDetails />,
       isAuth: true,
     },
     {

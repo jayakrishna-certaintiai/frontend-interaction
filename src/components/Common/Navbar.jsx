@@ -17,6 +17,7 @@ const Navbar = () => {
     { name: "Activity", isAuth: useHasAccessToFeature("F023", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Workbench", isAuth: useHasAccessToFeature("F030", "P000000003") },
+    { name: "Cases", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "News", isAuth: false },
     { name: "Documents", isAuth: useHasAccessToFeature("F029", "P000000003") },
     // { name: "Users", isAuth: true }, // Commented out as per the original array
