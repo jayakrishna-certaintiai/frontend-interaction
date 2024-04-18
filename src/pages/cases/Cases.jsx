@@ -15,6 +15,7 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CaseModalForm from "../../components/Cases/CaseModalForm";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
 
 const tableData = {
   columns: [
@@ -104,11 +105,26 @@ function Cases() {
   };
 
   const getAllCases = async () => {
-    const data = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
+    const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
       "userid"
     )}/cases`)
-    console.log("case data :", data.data.data);
-    setCaseData(data.data.data);
+    console.log("case data :", response.data.data.caseDetails);
+    const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
+      caseCode: elemnt.caseCode,
+      caseId: elemnt.caseId,
+      status: elemnt.status,
+      caseType: elemnt.caseType,
+      companyId: elemnt.companyId,
+      companyName: elemnt.companyName,
+      countryName: elemnt.countryName,
+      contactId: elemnt.primaryContactId,
+      contactName: elemnt.primaryContactName,
+      caseRoleName: elemnt.caseRoleName,
+      caseOwnerName: elemnt.caseOwnerName,
+      email: elemnt.primaryContactEmail,
+      createdOn: FormatDatetime(elemnt.createdOn).split("T")[ 0 ].split(' ')[ 0 ],
+    }))
+    setCaseData(caseList);
   };
 
   useEffect(() => {
@@ -312,7 +328,7 @@ function Cases() {
             open={modalOpen}
             handleClose={handleModalClose}
             clients={clientList}
-            handleFetchAllCases = {getAllCases}
+            handleFetchAllCases={getAllCases}
           />
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
