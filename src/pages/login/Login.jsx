@@ -1,12 +1,13 @@
 import React from "react";
 import "./login.css";
 import SignIn from "../../components/Common/SignIn";
-import {CompanyLogo} from "../../constants/Baseurl";
+import { CompanyLogo } from "../../constants/Baseurl";
 import NameLogo from "../../assets/login-certainti.png";
 import ForgotPassword from "./ForgotPassword";
+import R_and_D_logo from "../../assets/r&d-credits.png";
 
 const Login = (page) => {
-  
+
   return (
     <div className="login">
       <div
@@ -46,12 +47,16 @@ const Login = (page) => {
               marginBottom: "10px",
             }}
           >
+            <img src={R_and_D_logo} alt="header" height="15rem"/>           
             <p
               style={{
                 marginRight: "7px",
                 color: "#9F9F9F",
-                fontSize: "13px",
+                fontSize: "1rem",
+                fontWeight: 500,
                 marginTop: "0.5rem",
+                marginLeft: "0.2rem",
+                marginBottom: "0.3rem"
               }}
             >
               powered by
