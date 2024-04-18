@@ -50,12 +50,12 @@ const Login = (page) => {
             <img src={R_and_D_logo} alt="header" height="15rem"/>           
             <p
               style={{
-                marginRight: "7px",
+                marginRight: "0.3rem",
                 color: "#9F9F9F",
                 fontSize: "1rem",
                 fontWeight: 500,
                 marginTop: "0.5rem",
-                marginLeft: "0.2rem",
+                marginLeft: "0.3rem",
                 marginBottom: "0.3rem"
               }}
             >
