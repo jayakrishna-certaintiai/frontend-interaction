@@ -353,9 +353,10 @@ function TableIntro({
                 page === "project" ||
                 page === "contact" ||
                 page === "activity" ||
-                page === "portfolio") && (
-                <AddIcon style={styleConstants.iconStyle} />
-              )}{" "}
+                page === "portfolio" ||
+                page === "case") && (
+                  <AddIcon style={styleConstants.iconStyle} />
+                )}{" "}
               {(page === "timesheet" || page === "document") && (
                 <GoUpload style={styleConstants.iconStyle} />
               )}{" "}
