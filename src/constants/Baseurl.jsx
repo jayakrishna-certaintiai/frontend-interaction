@@ -1,2 +1,2 @@
-export const BaseURL = `http://${process.env.REACT_APP_Base_URL}:8081`
+export const BaseURL = `${process.env.REACT_APP_Base_URL}`
 export const CompanyLogo = `${process.env.REACT_APP_COMPANY_LOGO}`
