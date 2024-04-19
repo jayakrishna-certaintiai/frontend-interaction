@@ -200,18 +200,16 @@ function Timesheets() {
       {
         loading: "Uploading timesheet...",
         success: (response) =>
-          response.data.message ||
-          "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.",
+          response?.data?.message ||
+          "The file has been uploaded successfully and is currently in the processing queue.",
         error: (response) =>
-          response.data.error.message || "Failed to upload timesheet.",
+          response?.data?.error?.message || "Failed to upload timesheet.",
       }
     );
   };
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(timesheetData);
-    // console.log(search)
   };
 
   useEffect(() => {
@@ -287,7 +285,6 @@ function Timesheets() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
       fetchUserDetails();
     } catch (error) {
       console.error(error);
