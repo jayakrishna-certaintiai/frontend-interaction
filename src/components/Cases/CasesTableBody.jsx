@@ -1,8 +1,9 @@
-import { TableBody, TableCell, TableRow } from "@mui/material";
+import { Box, SvgIcon, TableBody, TableCell, TableRow, Tooltip } from "@mui/material";
 import React from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import CasesTableCell from "../Common/CasesTableCell";
 import ContactTableCell from "../Common/ContactTableCell";
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -13,6 +14,9 @@ const cellStyle = {
 };
 
 function CasesTableBody({ data }) {
+  const handleInfoBoxHover = () => {
+    console.log("Infor Box Tax Details informations");
+  }
   return (
     <>
       <TableBody>
@@ -22,7 +26,15 @@ function CasesTableBody({ data }) {
             <TableCell sx={cellStyle}>
               {row?.status ? "Active" : "Inactive"}
             </TableCell>
-            <TableCell sx={cellStyle}>{row.caseType || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row.caseType || ""} <span>
+              <Tooltip title="Details about Tax claims">
+                <InfoOutlinedIcon
+                  fontSize="small"
+                  sx={{ mb: "-5px", color: "grey", cursor: "pointer" }}
+                  onMouseOver={handleInfoBoxHover}
+                />
+              </Tooltip>
+            </span></TableCell>
             <CompanyTableCell id={row.companyId} name={`${row?.companyName} , ${row?.countryName.charAt(0).toUpperCase() + row?.countryName.slice(1)}`} />
             <ContactTableCell id={row.contactId} name={`${row?.contactName || ""} , ${row?.caseRoleName}`} />
             <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
