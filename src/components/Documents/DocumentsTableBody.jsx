@@ -24,6 +24,19 @@ const cellLinkStyle = {
 
 function DocumentsTableBody({ data }) {
   const isDownload = useHasAccessToFeature("F029", "P000000006");
+  const handleDocumentDownload = (documentPath) => {
+    fetch(`/api/v1/documents/${documentPath}/download`)
+      .then((response) => {
+        if (response.ok) {
+          window.location.href = response.url;
+        } else {
+          console.error("Error downloading document:", response.statusText);
+        }
+      })
+      .catch((error) => {
+        console.error("Fetch error:", error);
+      });
+  };
   return (
     <>
       <TableBody>
@@ -36,9 +49,10 @@ function DocumentsTableBody({ data }) {
             {isDownload ? (
               <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
                 <a
-                  href={row?.documentPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  // href={row?.documentPath}
+                  // target="_blank"
+                  // rel="noopener noreferrer"
+                  onClick={() => handleDocumentDownload(row?.documentPath)}
                   style={{ color: "#00A398" }}
                 >
                   <span>{row?.documentName || ""}</span>
