@@ -16,7 +16,7 @@ import {
   Typography,
 } from "@mui/material";
 import axios from "axios";
-import { useFormik } from "formik";
+import { Formik, useFormik } from "formik";
 import React, { useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
@@ -334,10 +334,10 @@ function NewInteractionModal({
           <Box>
             <div style={styles.divStyle}>
               <div style={styles.divTitleStyle}>To</div>
-              {console.log(recieversEmail)}
+
               <EmailInput
                 name="interactionTo"
-                defaultValue={recieversEmail ? recieversEmail : ""}
+                defaultValue={addNewInteractionFormik.values.interactionTo ? addNewInteractionFormik.values.interactionTo.join(', ') : ""}
                 formik={addNewInteractionFormik}
               />
             </div>
@@ -345,6 +345,7 @@ function NewInteractionModal({
               <div style={styles.divTitleStyle}>CC</div>
               <EmailInput
                 name="ccRecipients"
+                defaultValue={addNewInteractionFormik.values.ccRecipients ? addNewInteractionFormik.values.ccRecipients.join(', ') : ""}
                 formik={addNewInteractionFormik}
               />
             </div>

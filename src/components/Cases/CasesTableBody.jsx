@@ -35,7 +35,7 @@ function CasesTableBody({ data }) {
   };
 
   const handleSendMail = (recieversEmail, description, subject, cc) => {
-    console.log("reception body :", recieversEmail, description, subject, cc);
+    console.log("reciever's email :", recieversEmail, "Description :", description, "Subject :", subject, "CC :", cc);
     handleModalClose("abc");
   }
   return (

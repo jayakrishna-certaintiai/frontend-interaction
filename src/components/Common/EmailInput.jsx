@@ -12,7 +12,7 @@ export function EmailInput({ name, formik, defaultValue }) {
       event.preventDefault(); // Prevent form submission on Enter key
 
       // Check if the input value matches the email regex
-      if (emailRegex.test(inputValue.trim())) {
+      if (emailRegex.test(inputValue?.trim())) {
         const newEmails = formik.values[ name ].includes(inputValue.trim())
           ? [ ...formik.values[ name ] ]
           : [ ...formik.values[ name ], inputValue.trim() ];
@@ -38,7 +38,9 @@ export function EmailInput({ name, formik, defaultValue }) {
       variant="outlined"
       value={inputValue ? inputValue : defaultValue}
       onChange={(event) => {
-        setInputValue(event.target.value);
+        setInputValue(event.target.value.split(',').map(email => email.trim()));
+        const emails = event.target.value.split(',').map(email => email.trim());
+        formik.setFieldValue(name, emails);
         setError(false); // Reset error state on change
       }}
       onKeyDown={handleKeyDown}
