@@ -15,7 +15,7 @@ export function EmailInput({ name, formik, defaultValue }) {
       if (emailRegex.test(inputValue?.trim())) {
         const newEmails = formik.values[ name ].includes(inputValue.trim())
           ? [ ...formik.values[ name ] ]
-          : [ ...formik.values[ name ], inputValue.trim() ];
+          : [ ...formik.values[ name ], inputValue?.trim() ];
         formik.setFieldValue(name, newEmails);
         setInputValue(""); // Clear input field on valid input
         setError(false); // Reset error state on valid input
