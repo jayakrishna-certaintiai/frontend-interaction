@@ -13,7 +13,8 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
 import { useNavigate } from "react-router-dom";
-import NewInteractionModal from "../Activity/NewInteractionModal";
+import NewInteractionModal from "./NewInteractionModal";
+// import NewInteractionModal from "../Activity/NewInteractionModal";
 
 const theme = createTheme({
   components: {
@@ -109,10 +110,10 @@ function InfoboxHeader({
   relationName,
   relationId,
 }) {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [noteModal, setNoteModal] = useState(false);
-  const [interactionModal, setInteractionModal] = useState(false);
-  const [clientsData, setClientsData] = useState(null);
+  const [ modalOpen, setModalOpen ] = useState(false);
+  const [ noteModal, setNoteModal ] = useState(false);
+  const [ interactionModal, setInteractionModal ] = useState(false);
+  const [ clientsData, setClientsData ] = useState(null);
   const { portfolioFilters, setPortfolioFilters, setIsPortfolioFilterApplied } =
     useContext(PortfolioContext);
   const navigate = useNavigate();
@@ -178,7 +179,7 @@ function InfoboxHeader({
   const RedirectToPortfolio = async (val) => {
     setPortfolioFilters({
       ...portfolioFilters,
-      companyId: [val.companyId],
+      companyId: [ val.companyId ],
       company: val.companyName,
     });
     setIsPortfolioFilterApplied(true);
@@ -253,7 +254,7 @@ function InfoboxHeader({
               <Button
                 variant="contained"
                 sx={styles.buttonStyle}
-                // onClick={() => setNoteModal(!noteModal)}
+              // onClick={() => setNoteModal(!noteModal)}
               >
                 <AddIcon /> New Activity
               </Button>

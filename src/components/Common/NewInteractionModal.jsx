@@ -20,9 +20,11 @@ import { useFormik } from "formik";
 import React, { useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
-import { BaseURL } from "../../constants/Baseurl";
-import { EmailInput } from "../Common/EmailInput";
+// import { BaseURL } from "../../constants/Baseurl";
+import { EmailInput } from "./EmailInput";
 import { ActivityContext } from "../../context/ActivityContext";
+import { BaseURL } from "../../constants/Baseurl";
+// import { ActivityContext } from "../../context/ActivityContext";
 
 const styles = {
   paperStyle: {
@@ -166,9 +168,11 @@ function NewInteractionModal({
   relatedTo,
   relationId,
   relationName,
+  recieversEmail,
+  handleSendMail
 }) {
   const { isVisible, setIsVisible } = useContext(ActivityContext);
-  const [selectedTemplate, setSelectedTemplate] = useState(null);
+  const [ selectedTemplate, setSelectedTemplate ] = useState(null);
   const addNewInteractionFormik = useFormik({
     initialValues: {
       relatedTo: relatedTo,
@@ -273,64 +277,67 @@ function NewInteractionModal({
             >
               Templates
             </FormLabel>
-            <RadioGroup
-              row
-              name="interactionDesc"
-              value={selectedTemplate}
-              onChange={(event) => {
-                const newSelectedTemplate = event.target.value;
-                setSelectedTemplate(newSelectedTemplate);
+            {!recieversEmail &&
+              <RadioGroup
+                row
+                name="interactionDesc"
+                value={selectedTemplate}
+                onChange={(event) => {
+                  const newSelectedTemplate = event.target.value;
+                  setSelectedTemplate(newSelectedTemplate);
 
-                const message = templateMessages[newSelectedTemplate];
+                  const message = templateMessages[ newSelectedTemplate ];
 
-                addNewInteractionFormik.setFieldValue(
-                  "interactionDesc",
-                  message
-                );
-              }}
-            >
-              <FormControlLabel
-                value="reconcileHours"
-                control={<Radio sx={styles.radioStyle} />}
-                label={
-                  <Typography sx={styles.labelStyle}>
-                    Reconcile Hours
-                  </Typography>
-                }
-              />
-              <FormControlLabel
-                value="uploadTimesheet"
-                control={<Radio sx={styles.radioStyle} />}
-                label={
-                  <Typography sx={styles.labelStyle}>
-                    Upload Timesheet
-                  </Typography>
-                }
-              />
-              <FormControlLabel
-                value="uploadDocument"
-                control={<Radio sx={styles.radioStyle} />}
-                label={
-                  <Typography sx={styles.labelStyle}>
-                    Upload Document
-                  </Typography>
-                }
-              />
-              <FormControlLabel
-                value="updateDetails"
-                control={<Radio sx={styles.radioStyle} />}
-                label={
-                  <Typography sx={styles.labelStyle}>Update Details</Typography>
-                }
-              />
-            </RadioGroup>
+                  addNewInteractionFormik.setFieldValue(
+                    "interactionDesc",
+                    message
+                  );
+                }}
+              >
+                <FormControlLabel
+                  value="reconcileHours"
+                  control={<Radio sx={styles.radioStyle} />}
+                  label={
+                    <Typography sx={styles.labelStyle}>
+                      Reconcile Hours
+                    </Typography>
+                  }
+                />
+                <FormControlLabel
+                  value="uploadTimesheet"
+                  control={<Radio sx={styles.radioStyle} />}
+                  label={
+                    <Typography sx={styles.labelStyle}>
+                      Upload Timesheet
+                    </Typography>
+                  }
+                />
+                <FormControlLabel
+                  value="uploadDocument"
+                  control={<Radio sx={styles.radioStyle} />}
+                  label={
+                    <Typography sx={styles.labelStyle}>
+                      Upload Document
+                    </Typography>
+                  }
+                />
+                <FormControlLabel
+                  value="updateDetails"
+                  control={<Radio sx={styles.radioStyle} />}
+                  label={
+                    <Typography sx={styles.labelStyle}>Update Details</Typography>
+                  }
+                />
+              </RadioGroup>}
           </FormControl>
 
           <Box>
             <div style={styles.divStyle}>
               <div style={styles.divTitleStyle}>To</div>
+              {console.log(recieversEmail)}
               <EmailInput
                 name="interactionTo"
+                defaultValue={recieversEmail ? recieversEmail : ""}
                 formik={addNewInteractionFormik}
               />
             </div>
@@ -390,7 +397,8 @@ function NewInteractionModal({
               variant="contained"
               sx={styles.uploadButtonStyle}
               type="submit"
-              // onClick={handleAddContact}
+              onClick={() => handleSendMail(recieversEmail, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.interactionSubject, addNewInteractionFormik.values.ccRecipients)}
+            // onClick={handleAddContact}
             >
               Send
             </Button>

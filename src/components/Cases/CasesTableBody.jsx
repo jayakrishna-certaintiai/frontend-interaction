@@ -4,6 +4,7 @@ import CompanyTableCell from "../Common/CompanyTableCell";
 import CasesTableCell from "../Common/CasesTableCell";
 import ContactTableCell from "../Common/ContactTableCell";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import NewInteractionModal from "../Common/NewInteractionModal";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -14,8 +15,28 @@ const cellStyle = {
 };
 
 function CasesTableBody({ data }) {
+
+  const [ interactionOpen, setinteractionOpen ] = React.useState(false);
+  const [ selectedEmail, setSelectedEmail ] = React.useState("");
+
   const handleInfoBoxHover = () => {
-    console.log("Infor Box Tax Details informations");
+    console.log("InfoBox hovered");
+  };
+
+  const handleUploadClick = (val) => {
+    console.log("Opening email modal", val);
+    setSelectedEmail(val);
+    setinteractionOpen(true);
+  };
+
+  const handleModalClose = (value) => {
+    setinteractionOpen(false);
+    // handleClose();
+  };
+
+  const handleSendMail = (recieversEmail, description, subject, cc) => {
+    console.log("reception body :", recieversEmail, description, subject, cc);
+    handleModalClose("abc");
   }
   return (
     <>
@@ -37,12 +58,13 @@ function CasesTableBody({ data }) {
             </span></TableCell>
             <CompanyTableCell id={row.companyId} name={`${row?.companyName} , ${row?.countryName.charAt(0).toUpperCase() + row?.countryName.slice(1)}`} />
             <ContactTableCell id={row.contactId} name={`${row?.contactName || ""} , ${row?.caseRoleName}`} />
-            <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textDecoration: "underline", cursor: "pointer" }} onClick={() => handleUploadClick(row.email)} selectedEmail={selectedEmail}>{row?.email || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.caseOwnerName}</TableCell>
             <TableCell sx={cellStyle}>{row.createdOn}</TableCell>
           </TableRow>
         ))}
       </TableBody>
+      <NewInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} />
     </>
   );
 }

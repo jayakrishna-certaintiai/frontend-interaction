@@ -8,7 +8,7 @@ import { ActivityContext } from "../../context/ActivityContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 import SelectBox from "../Common/SelectBox";
 import FilledButton from "../button/FilledButton";
-import NewInteractionModal from "./NewInteractionModal";
+import NewInteractionModal from "../Common/NewInteractionModal";
 
 const styles = {
   paperStyle: {
@@ -122,7 +122,7 @@ const relTo = [
 function ActivityModal({ open, handleClose }) {
   const { interactionModalOpen, setInteractionModalOpen, activityData } =
     useContext(ActivityContext);
-  const [data, setData] = useState([]);
+  const [ data, setData ] = useState([]);
   const {
     clientList,
     timesheetList,
@@ -130,7 +130,7 @@ function ActivityModal({ open, handleClose }) {
     documentList,
     projectList,
   } = useContext(FilterListContext);
-  const [selectOptions, setSelectOptions] = useState([]);
+  const [ selectOptions, setSelectOptions ] = useState([]);
 
   const addNewActivityFormik = useFormik({
     initialValues: {
@@ -229,9 +229,9 @@ function ActivityModal({ open, handleClose }) {
     );
     setSelectOptions(transformedData);
     console.log("transformed data:", transformedData);
-  }, [data, addNewActivityFormik.values.relatedTo]);
+  }, [ data, addNewActivityFormik.values.relatedTo ]);
 
-  useEffect(() => {}, [addNewActivityFormik.values.relationId]);
+  useEffect(() => { }, [ addNewActivityFormik.values.relationId ]);
 
   const handleUploadClick = () => {
     setInteractionModalOpen(true);
@@ -250,7 +250,7 @@ function ActivityModal({ open, handleClose }) {
     addNewActivityFormik.setFieldValue("relationId", null);
     addNewActivityFormik.setFieldValue("relationName", null);
     handleModalClose();
-  }, [addNewActivityFormik.values.relatedTo]);
+  }, [ addNewActivityFormik.values.relatedTo ]);
 
   return (
     <Modal
@@ -326,9 +326,9 @@ function ActivityModal({ open, handleClose }) {
                 type="submit"
                 disabled={
                   addNewActivityFormik.values.relatedTo === null ||
-                  addNewActivityFormik.values.relatedTo?.trim() === "" ||
-                  addNewActivityFormik.values.relationId?.trim() === "" ||
-                  addNewActivityFormik.values.relationId === null
+                    addNewActivityFormik.values.relatedTo?.trim() === "" ||
+                    addNewActivityFormik.values.relationId?.trim() === "" ||
+                    addNewActivityFormik.values.relationId === null
                     ? true
                     : false
                 }
