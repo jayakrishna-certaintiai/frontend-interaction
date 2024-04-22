@@ -18,6 +18,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
+import CaseExitsModal from "./CaseModalComponets/CaseExistsModal";
 
 const validationSchema = yup.object({
   caseTypeId: yup
@@ -124,6 +125,17 @@ const styles = {
   },
   textFiled: {
     width: "300px",
+  },
+  caseExitsModal: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    width: 400,
+    bgcolor: 'background.paper',
+    border: '2px solid #000',
+    boxShadow: 24,
+    p: 4,
   }
 };
 
@@ -182,6 +194,10 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   const [caseRoles, setCaseRoles] = useState([]);
   const [caseType, setCaseType] = useState([]);
   const [accounting_year, setAccounting_year] = useState("");
+  const [assessment_year, setAssessment_year] = useState("");
+  const [existingCases, setExistingCases] = useState([]);
+  const [isCaseExist, setIsCaseExist] = useState(false);
+  
   const currentYear = new Date().getFullYear().toString();
 
   const addProjectFormik = useFormik({
@@ -204,8 +220,8 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      addCase(values);
-      console.log("submit", values)
+      addCase(values,false);
+      // console.log("submit", values)
     },
   });
 
@@ -256,38 +272,36 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
 
   const companyId = comId !== "" ? comId : addProjectFormik.values?.companyId;
 
-  const addCase = async (values) => {
-    toast.promise(
-      (async () => {
-        try {
+  const addCase = async (values, isForceAdd) => {
+    toast.loading('Adding New Case...');
+      try {
           const response = await axios.post(
             `${BaseURL}/api/v1/case/${localStorage.getItem(
               "userid"
             )}/${companyId}/create`,
             {
-              caseDetails: values
+              caseDetails: values,
+              forceCaseCreate: isForceAdd,
             }
           );
-          if (response.data.success) {
+          const {caseCompositionExists, casesWithSameComposition} = response?.data?.data;
+          if(caseCompositionExists && !isForceAdd){
+            setExistingCases(casesWithSameComposition);
+            setIsCaseExist(true);
+            toast.dismiss();
+          }else {
             handleClose();
             handleFetchAllCases();
             addProjectFormik.resetForm();
+            toast.dismiss();
+            toast.success('Case added successfully');
           }
           return response;
         } catch (error) {
-          throw error?.response
-            ? error?.response
-            : new Error("Network or server error");
+          toast.dismiss();
+          toast.error(error?.response?.data.message || 'Failed to adding new Case. Server Error !');
+          console.error(error);
         }
-      })(),
-      {
-        loading: "Adding New Case...",
-        success: (response) =>
-          response?.data?.message || "Case added successfully",
-        error: (response) =>
-          response?.data?.message || "Failed to adding new Case.",
-      }
-    );
   };
 
   useEffect(() => {
@@ -297,14 +311,27 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     setAccounting_year(accountingYear);
     let aprox_assessmentYear = Number(accountingYear) + 1;
     addProjectFormik.setFieldValue("assessmentYear", aprox_assessmentYear.toString());
-  }, [addProjectFormik.values.primaryContactId, addProjectFormik.values.accountingYear]);
+  }, [addProjectFormik.values.primaryContactId, addProjectFormik.values.accountingYear ]);
 
+  useEffect(()=>{
+    const {assessmentYear} = addProjectFormik.values;
+    setAssessment_year(assessmentYear);
+  },[addProjectFormik.values.assessmentYear])
 
   useEffect(() => {
-    console.log(addProjectFormik.values);
+    // console.log(addProjectFormik.values);
   }, [addProjectFormik.values]);
 
-  return (
+  const forceCaseAdd = () =>{
+    setIsCaseExist(false);
+    addCase(addProjectFormik.values, true);
+  }
+
+  const handleCaseExistModal = (view) =>{
+    setIsCaseExist(view);
+  }
+
+  return ( 
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Box
@@ -375,6 +402,12 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                 Warning: The selected accounting year does not match the current calendar year.
               </Typography>
             )}
+            {accounting_year?.length > 0 && assessment_year?.length > 0 && parseInt(assessment_year) < parseInt(accounting_year) && (
+              <Typography variant="caption" color="error" sx={{ marginLeft: "20px" }}>
+                Warning: The selected assessment year is less than accounting year.
+              </Typography>
+            )}
+
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 label="Client"
@@ -582,6 +615,12 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               </Box>
             )}
           </Box>
+          <CaseExitsModal 
+            forceCaseAdd = {forceCaseAdd}
+            isCaseExist = {isCaseExist}
+            existCases = {existingCases}
+            handleCaseExistModal = {handleCaseExistModal}
+          />
           <Box sx={styles.buttonBox}>
             <Button
               variant="contained"
