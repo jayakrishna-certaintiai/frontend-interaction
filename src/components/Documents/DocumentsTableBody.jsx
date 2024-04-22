@@ -26,20 +26,16 @@ const cellLinkStyle = {
 
 async function downloadFileFromAzureStorage(documentName) {
     try {
-        // Make a GET request to your backend endpoint
         const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, {
-            responseType: 'blob', // Set the response type to 'blob' to handle binary data
+            responseType: 'blob', 
         });
-        // Create a URL for the blob
+        //URL for the blob
         const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
-        // Create a link element to trigger the download
         const link = document.createElement('a');
         link.href = blobUrl;
         link.download = documentName;
-        // Append the link to the body and trigger the download
         document.body.appendChild(link);
         link.click();
-        // Clean up after the download is complete
         window.URL.revokeObjectURL(blobUrl);
         link.remove();
     } catch (error) {
