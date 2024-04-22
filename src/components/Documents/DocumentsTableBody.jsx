@@ -24,7 +24,7 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-async function downloadFileFromAzureStorage(documentName) {
+async function downloadDocument(documentName) {
     try {
         const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, {
             responseType: 'blob', 
@@ -47,7 +47,7 @@ function DocumentsTableBody({ data }) {
   const isDownload = useHasAccessToFeature("F029", "P000000006");
   const handleDocumentDownload = async (documentName) => {
     // const res = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`);
-    await downloadFileFromAzureStorage(documentName);
+    await downloadDocument(documentName);
   }
   return (
     <>
