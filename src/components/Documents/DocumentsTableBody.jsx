@@ -5,6 +5,8 @@ import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { iconMapping } from "../../utils/icons/IconMapping";
 import { getType } from "../../utils/helper/GetType";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -22,21 +24,35 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
+async function downloadFileFromAzureStorage(documentName) {
+    try {
+        // Make a GET request to your backend endpoint
+        const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, {
+            responseType: 'blob', // Set the response type to 'blob' to handle binary data
+        });
+        // Create a URL for the blob
+        const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
+        // Create a link element to trigger the download
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = documentName;
+        // Append the link to the body and trigger the download
+        document.body.appendChild(link);
+        link.click();
+        // Clean up after the download is complete
+        window.URL.revokeObjectURL(blobUrl);
+        link.remove();
+    } catch (error) {
+        console.error('Error downloading file:', error.message);
+    }
+}
+
 function DocumentsTableBody({ data }) {
   const isDownload = useHasAccessToFeature("F029", "P000000006");
-  const handleDocumentDownload = (documentPath) => {
-    fetch(`/api/v1/documents/${documentPath}/download`)
-      .then((response) => {
-        if (response.ok) {
-          window.location.href = response.url;
-        } else {
-          console.error("Error downloading document:", response.statusText);
-        }
-      })
-      .catch((error) => {
-        console.error("Fetch error:", error);
-      });
-  };
+  const handleDocumentDownload = async (documentName) => {
+    // const res = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`);
+    await downloadFileFromAzureStorage(documentName);
+  }
   return (
     <>
       <TableBody>
@@ -52,7 +68,7 @@ function DocumentsTableBody({ data }) {
                   // href={row?.documentPath}
                   // target="_blank"
                   // rel="noopener noreferrer"
-                  onClick={() => handleDocumentDownload(row?.documentPath)}
+                  onClick={() => handleDocumentDownload(row.documentName)}
                   style={{ color: "#00A398" }}
                 >
                   <span>{row?.documentName || ""}</span>
