@@ -27,7 +27,7 @@ function CasesTableBody({ data }) {
               {row?.status ? "Active" : "Inactive"}
             </TableCell>
             <TableCell sx={cellStyle}>{row.caseType || ""} <span>
-              <Tooltip title="Details about Tax claims">
+              <Tooltip title="R&D Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their R&D claims effectively. You can now easily compile and organize the necessary documentation and information required for your R&D claims in a simple process, guiding you. This ensures that your R&D claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from R&D investments while minimizing the administrative burden of claim preparation.">
                 <InfoOutlinedIcon
                   fontSize="small"
                   sx={{ mb: "-5px", color: "grey", cursor: "pointer" }}
