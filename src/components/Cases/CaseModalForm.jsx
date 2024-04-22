@@ -284,7 +284,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               forceCaseCreate: isForceAdd,
             }
           );
-          const {caseCompositionExists, casesWithSameComposition} = response?.data?.data;
+          const {caseCompositionExists, casesWithSameComposition, caseData} = response?.data?.data;
           if(caseCompositionExists && !isForceAdd){
             setExistingCases(casesWithSameComposition);
             setIsCaseExist(true);
@@ -294,7 +294,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             handleFetchAllCases();
             addProjectFormik.resetForm();
             toast.dismiss();
-            toast.success('Case added successfully');
+            toast.success(`Your Case is successfully Created. Case iD- ${caseData?.caseCode}`);
           }
           return response;
         } catch (error) {
