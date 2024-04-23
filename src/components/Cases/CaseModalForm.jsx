@@ -277,8 +277,6 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     addProjectFormik.setFieldValue("primaryContactEmail", primaryContactId ? Contacts.find(contact => contact.contactId === primaryContactId)?.email : null);
     addProjectFormik.setFieldValue("primaryContactRole", primaryContactId ? Contacts.find(contact => contact.contactId === primaryContactId)?.employeeTitle : null);
     setAccounting_year(accountingYear);
-    let aprox_assessmentYear = Number(accountingYear) + 1;
-    addProjectFormik.setFieldValue("assessmentYear", aprox_assessmentYear.toString());
   }, [addProjectFormik.values.primaryContactId, addProjectFormik.values.accountingYear]);
 
   useEffect(() => {
