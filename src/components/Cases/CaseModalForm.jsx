@@ -171,8 +171,8 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   const addProjectFormik = useFormik({
     initialValues: {
       caseTypeId: null,
-      accountingYear: currentYear,
-      assessmentYear: null,
+      accountingYear: (parseInt(currentYear)-1).toString(),
+      assessmentYear: currentYear,
       companyId: null,
       countryId: null,
       primaryContactId: null,
@@ -365,14 +365,14 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                 }))}
               />
             </Box>
-            {accounting_year?.length > 0 && accounting_year != currentYear && (
+            {assessment_year?.length > 0 && assessment_year != currentYear && (
               <Typography variant="caption" color="error" sx={{ marginLeft: "20px" }}>
-                Warning: The selected accounting year does not match the current calendar year.
+                Warning: The chosen assessment year should correspond to the current calendar year.
               </Typography>
             )}
-            {accounting_year?.length > 0 && assessment_year?.length > 0 && parseInt(assessment_year) < parseInt(accounting_year) && (
+            {accounting_year?.length > 0 && assessment_year?.length > 0 && parseInt(assessment_year) <= parseInt(accounting_year) && (
               <Typography variant="caption" color="error" sx={{ marginLeft: "20px" }}>
-                Warning: The selected assessment year is less than accounting year.
+                Warning: The chosen assessment year should be greater than the accounting year.
               </Typography>
             )}
 
