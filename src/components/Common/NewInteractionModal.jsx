@@ -173,6 +173,7 @@ function NewInteractionModal({
 }) {
   const { isVisible, setIsVisible } = useContext(ActivityContext);
   const [ selectedTemplate, setSelectedTemplate ] = useState(null);
+
   const addNewInteractionFormik = useFormik({
     initialValues: {
       relatedTo: relatedTo,
@@ -334,10 +335,12 @@ function NewInteractionModal({
           <Box>
             <div style={styles.divStyle}>
               <div style={styles.divTitleStyle}>To</div>
+              {console.log("recievers' email :", recieversEmail)}
 
               <EmailInput
                 name="interactionTo"
-                defaultValue={addNewInteractionFormik.values.interactionTo ? addNewInteractionFormik.values.interactionTo.join(', ') : ""}
+                // defaultValue={addNewInteractionFormik.values.interactionTo ? addNewInteractionFormik.values.interactionTo.join(', ') : recieversEmail}
+                defaultValue={recieversEmail}
                 formik={addNewInteractionFormik}
               />
             </div>

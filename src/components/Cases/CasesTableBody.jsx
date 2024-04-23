@@ -5,6 +5,8 @@ import CasesTableCell from "../Common/CasesTableCell";
 import ContactTableCell from "../Common/ContactTableCell";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import NewInteractionModal from "../Common/NewInteractionModal";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -35,8 +37,11 @@ function CasesTableBody({ data }) {
   };
 
   const handleSendMail = (recieversEmail, description, subject, cc) => {
-    console.log("reciever's email :", recieversEmail, "Description :", description, "Subject :", subject, "CC :", cc);
+    console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n Subject :", subject, "/n CC :", cc);
     handleModalClose("abc");
+    axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
+      "userid"
+    )}/mail`, { toMail: recieversEmail, subject: subject, message: description, ccMails: cc });
   }
   return (
     <>
