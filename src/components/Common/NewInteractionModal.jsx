@@ -276,7 +276,7 @@ function NewInteractionModal({
                 fontSize: "13px",
               }}
             >
-              Templates
+              {!recieversEmail && <>Templates</> }
             </FormLabel>
             {!recieversEmail &&
               <RadioGroup
