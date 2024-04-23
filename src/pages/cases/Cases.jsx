@@ -122,6 +122,7 @@ function Cases() {
       caseRoleName: elemnt.caseRoleName,
       caseOwnerName: elemnt.caseOwnerName,
       email: elemnt.primaryContactEmail,
+      caseTypeDescription: elemnt.caseTypeDescription,
       createdOn: FormatDatetime(elemnt.createdOn).split("T")[ 0 ].split(' ')[ 0 ],
     }))
     setCaseData(caseList);

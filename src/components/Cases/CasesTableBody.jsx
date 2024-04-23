@@ -7,6 +7,7 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import NewInteractionModal from "../Common/NewInteractionModal";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
+import toast, { Toaster } from "react-hot-toast";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -36,12 +37,21 @@ function CasesTableBody({ data }) {
     // handleClose();
   };
 
-  const handleSendMail = (recieversEmail, description, subject, cc) => {
+  const handleSendMail = async (recieversEmail, description, subject, cc) => {
     console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n Subject :", subject, "/n CC :", cc);
     handleModalClose("abc");
-    axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
-      "userid"
-    )}/mail`, { toMail: recieversEmail, subject: subject, message: description, ccMails: cc });
+    try {
+      toast.loading("Sending an Email...");
+      const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
+        "userid"
+      )}/mail`, { toMail: recieversEmail, subject: subject, message: description, ccMails: cc });
+      toast.dismiss();
+      toast.success("Email has been sent...");
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.message || "Failed to send Email. Server error!");
+      console.error(error);
+    }
   }
   return (
     <>
@@ -53,7 +63,7 @@ function CasesTableBody({ data }) {
               {row?.status ? "Active" : "Inactive"}
             </TableCell>
             <TableCell sx={cellStyle}>{row.caseType || ""} <span>
-              <Tooltip title="R&D Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their R&D claims effectively. You can now easily compile and organize the necessary documentation and information required for your R&D claims in a simple process, guiding you. This ensures that your R&D claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from R&D investments while minimizing the administrative burden of claim preparation.">
+              <Tooltip title={row?.caseTypeDescription || "R&D Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their R&D claims effectively. You can now easily compile and organize the necessary documentation and information required for your R&D claims in a simple process, guiding you. This ensures that your R&D claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from R&D investments while minimizing the administrative burden of claim preparation."}>
                 <InfoOutlinedIcon
                   fontSize="small"
                   sx={{ mb: "-5px", color: "grey", cursor: "pointer" }}

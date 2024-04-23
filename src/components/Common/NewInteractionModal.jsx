@@ -24,6 +24,7 @@ import * as yup from "yup";
 import { EmailInput } from "./EmailInput";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
+import { Add } from "@mui/icons-material";
 // import { ActivityContext } from "../../context/ActivityContext";
 
 const styles = {
@@ -188,7 +189,7 @@ function NewInteractionModal({
     enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log("values:", values);
+
       newInteraction(values)
         .then(() => {
           addNewInteractionFormik.resetForm();
@@ -219,7 +220,7 @@ function NewInteractionModal({
     axios
       .request(config)
       .then((response) => {
-        console.log(JSON.stringify(response.data));
+
         toast.success("Mail sent Successfully!");
         handleClose();
       })
@@ -276,7 +277,7 @@ function NewInteractionModal({
                 fontSize: "13px",
               }}
             >
-              {!recieversEmail && <>Templates</> }
+              {!recieversEmail && <>Templates</>}
             </FormLabel>
             {!recieversEmail &&
               <RadioGroup
@@ -335,7 +336,7 @@ function NewInteractionModal({
           <Box>
             <div style={styles.divStyle}>
               <div style={styles.divTitleStyle}>To</div>
-              {console.log("recievers' email :", recieversEmail)}
+
 
               <EmailInput
                 name="interactionTo"
@@ -401,7 +402,7 @@ function NewInteractionModal({
               variant="contained"
               sx={styles.uploadButtonStyle}
               type="submit"
-              onClick={() => handleSendMail(recieversEmail, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.interactionSubject, addNewInteractionFormik.values.ccRecipients)}
+              onClick={() => handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.interactionSubject, addNewInteractionFormik.values.ccRecipients)}
             // onClick={handleAddContact}
             >
               Send
