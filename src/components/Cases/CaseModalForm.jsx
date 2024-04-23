@@ -20,31 +20,6 @@ import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
 import CaseExitsModal from "./CaseModalComponets/CaseExistsModal";
 
-const validationSchema = yup.object({
-  caseTypeId: yup
-    .string("Select Case Type")
-    .required("Case Type is required"),
-  companyId: yup
-    .string("Select Client Name")
-    .required("Client Name is required"),
-  countryId: yup
-    .string("Select Client Location")
-    .required("Client Location is required"),
-  accountingYear: yup
-    .string("Select your Accounting Year")
-    .required("Accounting Year is required"),
-  assessmentYear: yup
-    .string("Select your Assessment Year")
-    .required("Assessment Year is required"),
-  // primaryContactId: yup
-  //   .string("Select Primary Conatct")
-  //   .required("Primary Conatct is required"),
-  // primaryContactCaseRoleId: yup
-  //   .string("Select Primary Conatct Case Role")
-  //   .required("Primary Conatct Case Role is required"),
-
-});
-
 const styles = {
   paperStyle: {
     boxShadow: "0px 3px 6px #0000001F",
@@ -139,39 +114,6 @@ const styles = {
   }
 };
 
-// const AccYears = [
-//   "2010",
-//   "2011",
-//   "2012",
-//   "2013",
-//   "2014",
-//   "2015",
-//   "2016",
-//   "2017",
-//   "2018",
-//   "2019",
-//   "2020",
-//   "2021",
-//   "2022",
-//   "2023",
-//   "2024",
-//   "2025",
-//   "2026",
-//   "2027",
-//   "2028",
-//   "2029",
-//   "2030",
-//   "2031",
-//   "2032",
-//   "2033",
-//   "2034",
-//   "2035",
-//   "2036",
-//   "2037",
-//   "2038",
-//   "2039",
-//   "2040",
-// ];
 function getYears(startYear = 1950, endYear = 2100) {
   const years = [];
   for (let year = startYear; year <= endYear; year++) {
@@ -180,6 +122,32 @@ function getYears(startYear = 1950, endYear = 2100) {
   return years;
 }
 const AccYears = getYears();
+
+const validationSchema = yup.object({
+  caseTypeId: yup
+    .string("Select Case Type")
+    .required("Case Type is required"),
+  companyId: yup
+    .string("Select Client Name")
+    .required("Client Name is required"),
+  countryId: yup
+    .string("Select Client Location")
+    .required("Client Location is required"),
+  accountingYear: yup
+    .string("Select your Accounting Year")
+    .required("Accounting Year is required"),
+  assessmentYear: yup
+    .string("Select your Assessment Year")
+    .required("Assessment Year is required"),
+  // primaryContactId: yup
+  //   .string("Select Primary Conatct")
+  //   .required("Primary Conatct is required"),
+  // primaryContactCaseRoleId: yup
+  //   .string("Select Primary Conatct Case Role")
+  //   .required("Primary Conatct Case Role is required"),
+
+});
+
 
 const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) => {
   const [visibility, setVisibility] = useState({
@@ -197,7 +165,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   const [assessment_year, setAssessment_year] = useState("");
   const [existingCases, setExistingCases] = useState([]);
   const [isCaseExist, setIsCaseExist] = useState(false);
-  
+
   const currentYear = new Date().getFullYear().toString();
 
   const addProjectFormik = useFormik({
@@ -220,7 +188,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      addCase(values,false);
+      addCase(values, false);
       // console.log("submit", values)
     },
   });
@@ -274,34 +242,34 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
 
   const addCase = async (values, isForceAdd) => {
     toast.loading('Adding New Case...');
-      try {
-          const response = await axios.post(
-            `${BaseURL}/api/v1/case/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/create`,
-            {
-              caseDetails: values,
-              forceCaseCreate: isForceAdd,
-            }
-          );
-          const {caseCompositionExists, casesWithSameComposition, caseData} = response?.data?.data;
-          if(caseCompositionExists && !isForceAdd){
-            setExistingCases(casesWithSameComposition);
-            setIsCaseExist(true);
-            toast.dismiss();
-          }else {
-            handleClose();
-            handleFetchAllCases();
-            addProjectFormik.resetForm();
-            toast.dismiss();
-            toast.success(`Your Case is successfully Created. Case iD- ${caseData?.caseCode}`);
-          }
-          return response;
-        } catch (error) {
-          toast.dismiss();
-          toast.error(error?.response?.data.message || 'Failed to adding new Case. Server Error !');
-          console.error(error);
+    try {
+      const response = await axios.post(
+        `${BaseURL}/api/v1/case/${localStorage.getItem(
+          "userid"
+        )}/${companyId}/create`,
+        {
+          caseDetails: values,
+          forceCaseCreate: isForceAdd,
         }
+      );
+      const { caseCompositionExists, casesWithSameComposition, caseData } = response?.data?.data;
+      if (caseCompositionExists && !isForceAdd) {
+        setExistingCases(casesWithSameComposition);
+        setIsCaseExist(true);
+        toast.dismiss();
+      } else {
+        handleClose();
+        handleFetchAllCases();
+        addProjectFormik.resetForm();
+        toast.dismiss();
+        toast.success(`Your Case is successfully Created. Case iD- ${caseData?.caseCode}`);
+      }
+      return response;
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.response?.data.message || 'Failed to adding new Case. Server Error !');
+      console.error(error);
+    }
   };
 
   useEffect(() => {
@@ -311,27 +279,27 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     setAccounting_year(accountingYear);
     let aprox_assessmentYear = Number(accountingYear) + 1;
     addProjectFormik.setFieldValue("assessmentYear", aprox_assessmentYear.toString());
-  }, [addProjectFormik.values.primaryContactId, addProjectFormik.values.accountingYear ]);
+  }, [addProjectFormik.values.primaryContactId, addProjectFormik.values.accountingYear]);
 
-  useEffect(()=>{
-    const {assessmentYear} = addProjectFormik.values;
+  useEffect(() => {
+    const { assessmentYear } = addProjectFormik.values;
     setAssessment_year(assessmentYear);
-  },[addProjectFormik.values.assessmentYear])
+  }, [addProjectFormik.values.assessmentYear])
 
   useEffect(() => {
     // console.log(addProjectFormik.values);
   }, [addProjectFormik.values]);
 
-  const forceCaseAdd = () =>{
+  const forceCaseAdd = () => {
     setIsCaseExist(false);
     addCase(addProjectFormik.values, true);
   }
 
-  const handleCaseExistModal = (view) =>{
+  const handleCaseExistModal = (view) => {
     setIsCaseExist(view);
   }
 
-  return ( 
+  return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Box
@@ -615,11 +583,11 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               </Box>
             )}
           </Box>
-          <CaseExitsModal 
-            forceCaseAdd = {forceCaseAdd}
-            isCaseExist = {isCaseExist}
-            existCases = {existingCases}
-            handleCaseExistModal = {handleCaseExistModal}
+          <CaseExitsModal
+            forceCaseAdd={forceCaseAdd}
+            isCaseExist={isCaseExist}
+            existCases={existingCases}
+            handleCaseExistModal={handleCaseExistModal}
           />
           <Box sx={styles.buttonBox}>
             <Button
