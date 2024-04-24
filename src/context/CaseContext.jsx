@@ -29,7 +29,7 @@ export const CaseContextProvider = ({ children }) => {
         )}/cases`)
         const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
             caseCode: elemnt.caseCode,
-            caseId: elemnt?.caseId,
+            caseId: elemnt.caseId,
             status: elemnt.status,
             caseType: elemnt.caseType,
             companyId: elemnt.companyId,

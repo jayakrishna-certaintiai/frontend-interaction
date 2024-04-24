@@ -42,7 +42,8 @@ function Cases() {
   } = useContext(TimesheetContext);
   const {
     getAllCases,
-    caseData
+    caseData,
+    handleSelectedCase,
   } = useContext(CaseContext);
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [ modalOpen, setModalOpen ] = useState(false);
