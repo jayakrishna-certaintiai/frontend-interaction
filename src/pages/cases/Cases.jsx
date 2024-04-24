@@ -16,6 +16,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CaseModalForm from "../../components/Cases/CaseModalForm";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
+import { CaseContext } from "../../context/CaseContext";
 
 const tableData = {
   columns: [
@@ -39,6 +40,10 @@ function Cases() {
     currentState,
     setCurrentState,
   } = useContext(TimesheetContext);
+  const {
+    getAllCases,
+    caseData
+  } = useContext(CaseContext);
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [ modalOpen, setModalOpen ] = useState(false);
   const [ timesheetData, setTimeSheetData ] = useState(null);
@@ -52,7 +57,7 @@ function Cases() {
     "Recently Viewed": false,
   });
 
-  const [ caseData, setCaseData ] = React.useState([]);
+  // const [ caseData, setCaseData ] = React.useState([]);
 
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
@@ -104,29 +109,6 @@ function Cases() {
     }
   };
 
-  const getAllCases = async () => {
-    const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
-      "userid"
-    )}/cases`)
-    console.log("case data :", response.data.data.caseDetails);
-    const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
-      caseCode: elemnt.caseCode,
-      caseId: elemnt.caseId,
-      status: elemnt.status,
-      caseType: elemnt.caseType,
-      companyId: elemnt.companyId,
-      companyName: elemnt.companyName,
-      countryName: elemnt.countryName,
-      contactId: elemnt.primaryContactId,
-      contactName: elemnt.primaryContactName,
-      caseRoleName: elemnt.caseRoleName,
-      caseOwnerName: elemnt.caseOwnerName,
-      email: elemnt.primaryContactEmail,
-      caseTypeDescription: elemnt.caseTypeDescription,
-      createdOn: FormatDatetime(elemnt.createdOn).split("T")[ 0 ].split(' ')[ 0 ],
-    }))
-    setCaseData(caseList);
-  };
 
   useEffect(() => {
     getAllCases();

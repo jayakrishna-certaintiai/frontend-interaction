@@ -16,6 +16,7 @@ import { UserManagementProvider } from "./context/UserManagementContext";
 import { WorkbenchProvider } from "./context/WorkbenchContext";
 import "./index.css";
 import { UserRoleManagementProvider } from "./context/UserRoleManagementContext";
+import { CaseContextProvider } from "./context/CaseContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -30,13 +31,15 @@ root.render(
                   <PortfolioProvider>
                     <ProjectProvider>
                       <WorkbenchProvider>
-                        <ActivityProvider>
-                          <DocumentProvider>
-                            <NotificationProvider>
-                              <App />
-                            </NotificationProvider>
-                          </DocumentProvider>
-                        </ActivityProvider>
+                        <CaseContextProvider>
+                          <ActivityProvider>
+                            <DocumentProvider>
+                              <NotificationProvider>
+                                <App />
+                              </NotificationProvider>
+                            </DocumentProvider>
+                          </ActivityProvider>
+                        </CaseContextProvider>
                       </WorkbenchProvider>
                     </ProjectProvider>
                   </PortfolioProvider>
