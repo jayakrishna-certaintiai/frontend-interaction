@@ -3,6 +3,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+import { CaseContext } from "../../context/CaseContext";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -20,14 +21,18 @@ const cellLinkStyle = {
   textAlign: "left",
 };
 
-const CasesTableCell = ({ id, name }) => {
+const CasesTableCell = ({ id, name, sCase }) => {
   const navigate = useNavigate();
+  const { handleSelectedCase, getCaseById } = React.useContext(CaseContext);
 
   const handleClick = (e, id) => {
+    console.log("complete Case :", sCase);
     e.stopPropagation();
+    handleSelectedCase(sCase);
+    getCaseById(sCase.caseId);
     (async () => {
       await postRecentlyViewed(id, "cases");
-      navigate(`/cases/details?timesheetId=${encodeURIComponent(id)}`);
+      navigate(`/cases/details?caseId=${encodeURIComponent(id)}`);
     })();
   };
 
@@ -38,7 +43,7 @@ const CasesTableCell = ({ id, name }) => {
       {hasAccess ? (
         <button
           style={{ all: "unset", cursor: "pointer" }}
-          onClick={(e) => handleClick(e, id)}
+          onClick={(e) => handleClick(e, id, sCase)}
         >
           {name}
         </button>

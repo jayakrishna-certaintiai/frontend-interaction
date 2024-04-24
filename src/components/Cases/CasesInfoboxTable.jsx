@@ -11,6 +11,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import CompanyTableCell from "../Common/CompanyTableCell";
+import { CaseContext } from "../../context/CaseContext";
 
 const styles = {
   boxStyle: {
@@ -36,6 +37,7 @@ const styles = {
 };
 
 function TimesheetInfoboxTable({ info }) {
+  const { detailedCase } = React.useContext(CaseContext);
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -43,16 +45,18 @@ function TimesheetInfoboxTable({ info }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Month</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Client</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Uploaded On</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Uploaded By</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Case Type</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Case Owner</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Created on</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Submission Deadline</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Accounting Year</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {info?.month?.substring(0, 3) + " " + info?.year}
+                  {detailedCase?.caseType}
                 </TableCell>
                 <CompanyTableCell
                   id={info?.companyId}

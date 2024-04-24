@@ -22,12 +22,14 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { CaseContext } from "../../context/CaseContext";
+import CustomPagination from "../../components/Common/CustomPagination";
 
 const fieldMapping = {
   Field0: "companyName",
-  Field1: "timesheetIdentifier",
-  // Field2: "month",
-  // Field3: "projectID",
+  Field1: "caseCode",
+  // Field2: "countryName",
+  // Field3: "countryName",
 };
 
 const tableData = {
@@ -72,20 +74,22 @@ function CaseDetails() {
     setCurrentState,
     currentState,
   } = useContext(TimesheetContext);
-  const [Tsdata, setTsData] = useState(null);
-  const [data, setData] = useState(null);
-  const [timesheetData, setTimesheetData] = useState(null);
-  const [searchInput, setSearchInput] = useState("");
-  const [search, setSearch] = useState("");
-  const [filteredRows, setFilteredRows] = useState([]);
-  const [filteredData, setFilteredData] = useState([]);
-  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [page, setPage] = useState(1); // New state for current page
-  const [itemsPerPage, setItemsPerPage] = useState(10); // New state for items per page
-  const [totalPages, setTotalPages] = useState(0);
-  const [isLoading, setisLoading] = useState(false);
+  const { getAllCases, caseData } = useContext(CaseContext);
+  const [ Tsdata, setTsData ] = useState(null);
+  const [ allCaseData, setAllCaseData ] = React.useState([]);
+  const [ data, setData ] = useState(null);
+  const [ timesheetData, setTimesheetData ] = useState(null);
+  const [ searchInput, setSearchInput ] = useState("");
+  const [ search, setSearch ] = useState("");
+  const [ filteredRows, setFilteredRows ] = useState([]);
+  const [ filteredData, setFilteredData ] = useState([]);
+  const [ latestUpdateTime, setLatestUpdateTime ] = useState("Just now");
+  const [ page, setPage ] = useState(1); // New state for current page
+  const [ itemsPerPage, setItemsPerPage ] = useState(10); // New state for items per page
+  const [ totalPages, setTotalPages ] = useState(0);
+  const [ isLoading, setisLoading ] = useState(false);
   const { fetchUserDetails } = useContext(FilterListContext);
-  const [pinStates, setPinStates] = useState({
+  const [ pinStates, setPinStates ] = useState({
     "All Timesheets": false,
     "Recently Viewed": false,
   });
@@ -112,7 +116,7 @@ function CaseDetails() {
     if (data) {
       fetchTimesheetDetails(timesheetId);
     }
-  }, [data, page, itemsPerPage]);
+  }, [ data, page, itemsPerPage ]);
 
   const fetchTimesheetDetails = async (timesheetId) => {
     const companyId = data?.companyId;
@@ -180,12 +184,12 @@ function CaseDetails() {
       );
       setFilteredData(filteredData);
     }
-  }, [timesheetData, searchInput, timesheets, search]);
+  }, [ timesheetData, searchInput, timesheets, search ]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(Tsdata, "uploadedOn");
     setLatestUpdateTime(timeDifference);
-  }, [Tsdata]);
+  }, [ Tsdata ]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -196,19 +200,19 @@ function CaseDetails() {
     updateAlertCriteria(pageName, relationId);
 
     return () => updateAlertCriteria(null, null);
-  }, [timesheetId]);
+  }, [ timesheetId ]);
 
   const appliedFilters = {
     Clients: timesheetFilterState.company,
     Month: timesheetFilterState.month,
-    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
-    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
-    MinimumRnDHours: timesheetFilterState.rnDHours[0],
-    MaximumRnDHours: timesheetFilterState.rnDHours[1],
-    MinimumUncertainHours: timesheetFilterState.uncertainHours[0],
-    MaximumUncertainHours: timesheetFilterState.uncertainHours[1],
-    MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
-    MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
+    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[ 0 ],
+    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[ 1 ],
+    MinimumRnDHours: timesheetFilterState.rnDHours[ 0 ],
+    MaximumRnDHours: timesheetFilterState.rnDHours[ 1 ],
+    MinimumUncertainHours: timesheetFilterState.uncertainHours[ 0 ],
+    MaximumUncertainHours: timesheetFilterState.uncertainHours[ 1 ],
+    MinimumReconciledHours: timesheetFilterState.reconciledHours[ 0 ],
+    MaximumReconciledHours: timesheetFilterState.reconciledHours[ 1 ],
   };
 
   useEffect(() => {
@@ -216,6 +220,15 @@ function CaseDetails() {
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
     );
   }, []);
+
+  useEffect(() => {
+    const fetchCaseData = async () => {
+      const allCases = await getAllCases();
+      setAllCaseData(allCases);
+      console.log(allCases);
+    }
+    fetchCaseData()
+  }, [])
 
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
@@ -229,35 +242,35 @@ function CaseDetails() {
           month: timesheetFilterState.month,
         }),
         ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMin: timesheetFilterState.nonRnDHours[0],
+          nonRnDHoursMin: timesheetFilterState.nonRnDHours[ 0 ],
         }),
         ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMax: timesheetFilterState.nonRnDHours[1],
+          nonRnDHoursMax: timesheetFilterState.nonRnDHours[ 1 ],
         }),
         ...(timesheetFilterState.rnDHours && {
-          rnDHoursMin: timesheetFilterState.rnDHours[0],
+          rnDHoursMin: timesheetFilterState.rnDHours[ 0 ],
         }),
         ...(timesheetFilterState.rnDHours && {
-          rnDHoursMax: timesheetFilterState.rnDHours[1],
+          rnDHoursMax: timesheetFilterState.rnDHours[ 1 ],
         }),
         ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMin: timesheetFilterState.uncertainHours[0],
+          uncertainHoursMin: timesheetFilterState.uncertainHours[ 0 ],
         }),
         ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMax: timesheetFilterState.uncertainHours[1],
+          uncertainHoursMax: timesheetFilterState.uncertainHours[ 1 ],
         }),
         ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMin: timesheetFilterState.reconciledHours[0],
+          reconciledHoursMin: timesheetFilterState.reconciledHours[ 0 ],
         }),
         ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMax: timesheetFilterState.reconciledHours[1],
+          reconciledHoursMax: timesheetFilterState.reconciledHours[ 1 ],
         }),
       };
       fetchTimesheets(timesheetOptions);
     } else {
       fetchTimesheets();
     }
-  }, [currentState]);
+  }, [ currentState ]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -281,24 +294,24 @@ function CaseDetails() {
       "Recently Viewed": pinnedObject.TIMESHEETS === "RV",
     };
     setPinStates(updatedPinStates);
-  }, [pinnedObject.TIMESHEETS]);
+  }, [ pinnedObject.TIMESHEETS ]);
 
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {
       const resetStates = Object.keys(prevStates).reduce((acc, key) => {
-        acc[key] = false;
+        acc[ key ] = false;
         return acc;
       }, {});
 
       const newState = {
         ...resetStates,
-        [selectedHeading]: !prevStates[selectedHeading],
+        [ selectedHeading ]: !prevStates[ selectedHeading ],
       };
 
       const allFalse =
-        !newState["All Timesheets"] && !newState["Recently Viewed"];
+        !newState[ "All Timesheets" ] && !newState[ "Recently Viewed" ];
       if (allFalse) {
-        newState["All Timesheets"] = true;
+        newState[ "All Timesheets" ] = true;
       }
 
       return newState;
@@ -312,7 +325,7 @@ function CaseDetails() {
     };
 
     const pinString = Object.entries(newPinnedObject)
-      .map(([key, value]) => `${key}:${value}`)
+      .map(([ key, value ]) => `${key}:${value}`)
       .join("|");
 
     const config = {
@@ -335,7 +348,7 @@ function CaseDetails() {
 
   useEffect(() => {
     const newState = Object.keys(pinStates).find(
-      (key) => pinStates[key] === true
+      (key) => pinStates[ key ] === true
     );
 
     if (newState) {
@@ -349,7 +362,7 @@ function CaseDetails() {
           console.error("Failed to update pin state:", error);
         });
     }
-  }, [pinStates]);
+  }, [ pinStates ]);
 
   return (
     <>
@@ -371,17 +384,17 @@ function CaseDetails() {
             type={
               pinnedObject?.TIMESHEETS === "RV"
                 ? "Recently Viewed"
-                : "All Timesheets"
+                : "All Cases"
             }
             onSearch={handleSearch}
-            data={filteredData}
+            data={caseData}
             latestUpdateTime={latestUpdateTime}
-            items={["All Timesheets", "Recently Viewed"]}
-            page="timesheet"
+            items={[ "All Cases", "Recently Viewed" ]}
+            page="cases"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F018", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
-            isPinnedState={pinStates[currentState]}
+            isPinnedState={pinStates[ currentState ]}
             onPinClicked={() => togglePinState(currentState)}
           />
           <Box
@@ -389,7 +402,7 @@ function CaseDetails() {
               overflowY: "auto",
             }}>
             <SearchboxBody
-              data={filteredData}
+              data={allCaseData}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
               page={"timesheet"}
@@ -448,13 +461,13 @@ function CaseDetails() {
                 )}
               </TableContainer>
             )}
-            {/* <CustomPagination
+            <CustomPagination
               currentPage={page}
               totalPages={totalPages}
               changePage={handleChangePage}
               changeItemsPerPage={handleChangeItemsPerPage}
               minRows={10}
-            /> */}
+            />
           </Paper>
         </Box>
       </Box>

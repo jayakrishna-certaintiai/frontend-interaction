@@ -71,7 +71,7 @@ function CaseInfoboxHeader({
   downloadPermission = true,
   uploadPermission = true,
 }) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [ isModalOpen, setIsModalOpen ] = useState(false);
   const openModal = () => {
     setIsModalOpen(true);
   };
@@ -111,7 +111,7 @@ function CaseInfoboxHeader({
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
-            Timesheets &gt;
+            Cases &gt;
             <span style={styles.appleSpan}>{head}</span>
           </Typography>
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
@@ -132,7 +132,7 @@ function CaseInfoboxHeader({
           {uploadPermission && (
             <Button
               variant="contained"
-              sx={styles.buttonStyle}
+              sx={{ ...styles.buttonStyle, mt: "20px" }}
               onClick={openModal}
             >
               <GoUpload style={{ fontSize: "20px" }} /> Reupload

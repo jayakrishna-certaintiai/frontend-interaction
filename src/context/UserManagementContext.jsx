@@ -5,11 +5,11 @@ import { BaseURL } from "../constants/Baseurl";
 export const UserManagementContext = createContext();
 
 export const UserManagementProvider = ({ children }) => {
-  const [userList, setUserList] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [clearUserFilterCounter, setClearUserFilterCounter] = useState(0);
-  const [userFilterState, setUserFilterState] = useState({
+  const [ userList, setUserList ] = useState([]);
+  const [ loading, setLoading ] = useState(true);
+  const [ error, setError ] = useState(null);
+  const [ clearUserFilterCounter, setClearUserFilterCounter ] = useState(0);
+  const [ userFilterState, setUserFilterState ] = useState({
     clients: [],
     title: [],
     role: [],
@@ -20,8 +20,8 @@ export const UserManagementProvider = ({ children }) => {
     statusType: "",
   });
 
-  const [clearUserFilterTrigger, setClearUserFilterTrigger] = useState(false);
-  const [isUserFilterApplied, setIsUserFilterApplied] = useState(false);
+  const [ clearUserFilterTrigger, setClearUserFilterTrigger ] = useState(false);
+  const [ isUserFilterApplied, setIsUserFilterApplied ] = useState(false);
 
   const triggerUserClearFilters = () => {
     setClearUserFilterCounter((prevCounter) => prevCounter + 1);
@@ -45,7 +45,7 @@ export const UserManagementProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url);
-      setUserList(response.data.data);
+      setUserList(response?.data?.data);
       setLoading(false);
     } catch (error) {
       setError(error);

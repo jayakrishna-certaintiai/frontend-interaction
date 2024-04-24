@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { CaseContext } from "../../context/CaseContext";
 
 const styles = {
   itemBox: (isSelected) => ({
@@ -25,11 +26,13 @@ const styles = {
 };
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
-  const [searchParams] = useSearchParams();
+  const [ searchParams ] = useSearchParams();
+  // const [ selectedCase, setSelectedCase ] = React.useState(null);
   const navigate = useNavigate();
+  const { selectedCase, handleSelectedCase } = React.useContext(CaseContext);
   const specificId = useMemo(
     () => searchParams.get(page + "Id"),
-    [searchParams, page]
+    [ searchParams, page ]
   );
 
   const handleSelect = (index) => {
@@ -37,14 +40,21 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
       page === "workbench"
         ? "reconcileId"
         : page === "activity"
-        ? "interactionID"
-        : `${page}Id`;
-    const selectedId = data?.[index]?.[idKey];
+          ? "interactionID"
+          : page === "cases" ? "caseId"
+            : `${page}Id`;
+    const selectedId = data?.[ index ]?.[ idKey ];
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.set(page + "Id", selectedId);
     navigate(`?${newSearchParams.toString()}`, { replace: true });
     setSelectedIndex(index);
+    const sCase = data.filter((iten, i) => { return (i === index) })
+    handleSelectedCase(sCase[ 0 ]);
+    console.log("selected Index :", index);
+    console.log(sCase[ 0 ]);
   };
+
+
 
   const initialIndex = useMemo(() => {
     if (!data || data?.length === 0) return -1;
@@ -52,19 +62,19 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
       page === "workbench"
         ? "reconcileId"
         : page === "activity"
-        ? "interactionID"
-        : `${page}Id`;
+          ? "interactionID"
+          : `${page}Id`;
     if (specificId) {
-      return data?.findIndex((item) => item?.[idKey] === specificId);
+      return data?.findIndex((item) => item?.[ idKey ] === specificId);
     }
     return 0;
-  }, [data, specificId, page]);
+  }, [ data, specificId, page ]);
 
-  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+  const [ selectedIndex, setSelectedIndex ] = useState(initialIndex);
 
   useEffect(() => {
     setSelectedIndex(initialIndex);
-  }, [initialIndex]);
+  }, [ initialIndex ]);
 
   useEffect(() => {
     if (data && data?.length > 0) {
@@ -73,24 +83,25 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           page === "workbench"
             ? "reconcileId"
             : page === "activity"
-            ? "interactionID"
-            : `${page}Id`;
-        const newIndex = data?.findIndex((item) => item[idKey] === specificId);
+              ? "interactionID"
+              : `${page}Id`;
+        const newIndex = data?.findIndex((item) => item[ idKey ] === specificId);
         setSelectedIndex(newIndex >= 0 ? newIndex : 0);
       } else {
         setSelectedIndex(0);
       }
     }
-  }, [data, specificId, page]);
+  }, [ data, specificId, page ]);
 
   useEffect(() => {
     if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
-      onItemSelected(data?.[selectedIndex]);
+      onItemSelected(data?.[ selectedIndex ]);
     }
-  }, [selectedIndex, data, onItemSelected]);
+  }, [ selectedIndex, data, onItemSelected ]);
 
   return (
     <>
+      { }
       {data?.map((item, index) => (
         <Box
           sx={styles.itemBox(selectedIndex === index)}
@@ -100,11 +111,11 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           <Box sx={styles.detailBox}>
             {fieldMapping?.Field1 && (
               <span style={styles.projectTypography}>
-                {item?.[fieldMapping?.Field1]
-                  ? item?.[fieldMapping?.Field1]?.substring(0, 15) +
-                    (page === "workbench"
-                      ? ""
-                      : (item?.lastName && page !== "timesheet")
+                {item?.[ fieldMapping?.Field1 ]
+                  ? item?.[ fieldMapping?.Field1 ]?.substring(0, 15) +
+                  (page === "workbench" || page === "cases"
+                    ? ""
+                    : (item?.lastName && page !== "timesheet")
                       ? " " + item?.lastName
                       : "")
                   : ""}
@@ -112,9 +123,9 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
             )}
             {!(page === "project") && fieldMapping?.Field2 && (
               <span style={styles.detailText}>
-                {item?.[fieldMapping?.Field2]
-                  ? item?.[fieldMapping?.Field2] +
-                    (page === "workbench" ? " hours" : "")
+                {item?.[ fieldMapping?.Field2 ]
+                  ? item?.[ fieldMapping?.Field2 ] +
+                  (page === "workbench" ? " hours" : "")
                   : ""}
               </span>
             )}
@@ -129,11 +140,11 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           </Box>
           {fieldMapping?.Field3 && (
             <Typography sx={styles.detailText}>
-              {item?.[fieldMapping?.Field3] || ""}
+              {item?.[ fieldMapping?.Field3 ] || ""}
             </Typography>
           )}
           <Typography sx={styles.detailText}>
-            {item?.[fieldMapping?.Field0] || ""}
+            {item?.[ fieldMapping?.Field0 ] || ""}
           </Typography>
         </Box>
       ))}

@@ -1,4 +1,7 @@
-import { Box, SvgIcon, TableBody, TableCell, TableRow, Tooltip } from "@mui/material";
+import { Box, SvgIcon, TableBody, TableCell, TableRow } from "@mui/material";
+import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 import React from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import CasesTableCell from "../Common/CasesTableCell";
@@ -9,6 +12,7 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
 
+
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
@@ -16,6 +20,18 @@ const cellStyle = {
   fontSize: "13px",
   py: 1,
 };
+
+const LightTooltip = styled(({ className, ...props }) => (
+  <Tooltip {...props} classes={{ popper: className }} />
+))(({ theme }) => ({
+  [ `& .${tooltipClasses.tooltip}` ]: {
+    backgroundColor: theme.palette.common.white,
+    color: 'rgba(0, 0, 0, 0.87)',
+    fontWeight: 400,
+    boxShadow: theme.shadows[ 5 ],
+    fontSize: 12,
+  },
+}));
 
 function CasesTableBody({ data }) {
 
@@ -58,18 +74,24 @@ function CasesTableBody({ data }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <CasesTableCell name={row?.caseCode} id={row?.caseId} />
+            <CasesTableCell name={row?.caseCode} id={row?.caseId} sCase={row} />
             <TableCell sx={cellStyle}>
               {row?.status}
             </TableCell>
             <TableCell sx={cellStyle}>{row.caseType || ""} <span>
-              <Tooltip title={row?.caseTypeDescription || "R&D Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their R&D claims effectively. You can now easily compile and organize the necessary documentation and information required for your R&D claims in a simple process, guiding you. This ensures that your R&D claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from R&D investments while minimizing the administrative burden of claim preparation."}>
+              <LightTooltip title={row?.caseTypeDescription || "R&D Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their R&D claims effectively. You can now easily compile and organize the necessary documentation and information required for your R&D claims in a simple process, guiding you. This ensures that your R&D claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from R&D investments while minimizing the administrative burden of claim preparation."}>
+                <InfoOutlinedIcon
+                  fontSize="small"
+                  sx={{ mb: "-5px", color: "#00A398", cursor: "pointer" }}
+                  onMouseOver={handleInfoBoxHover}
+                /></LightTooltip>
+              {/* <Tooltip title={row?.caseTypeDescription || "R&D Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their R&D claims effectively. You can now easily compile and organize the necessary documentation and information required for your R&D claims in a simple process, guiding you. This ensures that your R&D claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from R&D investments while minimizing the administrative burden of claim preparation."}>
                 <InfoOutlinedIcon
                   fontSize="small"
                   sx={{ mb: "-5px", color: "grey", cursor: "pointer" }}
                   onMouseOver={handleInfoBoxHover}
                 />
-              </Tooltip>
+              </Tooltip> */}
             </span></TableCell>
             <CompanyTableCell id={row.companyId} name={`${row?.companyName} , ${row?.countryName.charAt(0).toUpperCase() + row?.countryName.slice(1)}`} />
             <ContactTableCell id={row.contactId} name={`${row?.contactName || ""} , ${row?.caseRoleName}`} />
