@@ -93,14 +93,16 @@ function CasesTableBody({ data }) {
                 />
               </Tooltip> */}
             </span></TableCell>
-            <CompanyTableCell id={row.companyId} name={`${row?.companyName} , ${row?.countryName.charAt(0).toUpperCase() + row?.countryName.slice(1)}`} />
-            <ContactTableCell id={row.contactId} name={`${row?.contactName || ""} , ${row?.caseRoleName}`} />
+            <CompanyTableCell id={row.companyId} name={`${row?.companyName}`} />
+            <TableCell sx={cellStyle} >{row?.countryName.charAt(0).toUpperCase() + row?.countryName.slice(1) || ""}</TableCell>
+            <ContactTableCell id={row.contactId} name={`${row?.contactName || ""}`} />
+            <TableCell sx={cellStyle}  >{row?.caseRoleName || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textDecoration: "underline", cursor: "pointer" }} onClick={() => handleUploadClick(row.email)} selectedEmail={selectedEmail}>{row?.email || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.caseOwnerName}</TableCell>
             <TableCell sx={cellStyle}>{row.createdOn}</TableCell>
           </TableRow>
         ))}
-      </TableBody>
+      </TableBody >
       <NewInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} />
     </>
   );
