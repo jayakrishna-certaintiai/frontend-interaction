@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BaseURL } from "../constants/Baseurl";
 import axios from 'axios';
 import FormatDatetime from '../utils/helper/FormatDatetime';
@@ -15,13 +15,25 @@ export const CaseContextProvider = ({ children }) => {
         try {
             const response1 = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/${selectedCase?.caseId}`);
-            const singleCase = response1?.data?.data?.caseDetails;
+            )}/${id}`);
+            console.log("Response :", response1?.data?.data?.casedetails);
+            const singleCase = response1?.data?.data?.casedetails;
             setDetailedCase(singleCase);
+            console.log("singleCase :", singleCase);
         } catch (error) {
             console.error("Error fetching case by ID:", error);
         }
     };
+
+    useEffect(() => {
+        console.log("detailed Case :", detailedCase);
+    }, [ detailedCase ])
+
+    useEffect(() => {
+        getCaseById(selectedCase?.caseId)
+        console.log(selectedCase);
+        console.log(selectedCase?.caseId);
+    }, [ selectedCase ]);
 
     const getAllCases = async () => {
         const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(

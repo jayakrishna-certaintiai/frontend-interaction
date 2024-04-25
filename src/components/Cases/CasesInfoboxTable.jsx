@@ -58,14 +58,26 @@ function TimesheetInfoboxTable({ info }) {
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.caseType}
                 </TableCell>
-                <CompanyTableCell
+                <TableCell sx={styles.tableCell}>
+                  {/* <CompanyTableCell
                   id={info?.companyId}
                   name={info?.companyName}
-                />
-                <TableCell sx={styles.tableCell}>
-                  {formattedDate(info?.uploadedOn)}
+                /> */}
+                  {detailedCase.caseOwnerName}
                 </TableCell>
-                <TableCell
+                <TableCell sx={styles.tableCell}>
+                  {formattedDate(detailedCase.createdOn).split(' ')[ 0 ]}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {formattedDate(detailedCase.submissionDeadline).split(' ')[ 0 ]}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.primaryContactName}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.accountingYear}
+                </TableCell>
+                {/* <TableCell
                   sx={{
                     ...styles.tableCell,
                     color: "#00A398",
@@ -74,7 +86,7 @@ function TimesheetInfoboxTable({ info }) {
                   }}
                 >
                   <Link to="/contacts/info">{info?.uploadedBy}</Link>
-                </TableCell>
+                </TableCell> */}
               </TableRow>
             </TableBody>
           </Table>
