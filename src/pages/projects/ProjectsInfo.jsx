@@ -66,9 +66,9 @@ function ProjectsInfo() {
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [totalBudget, setTotalBudget] = useState(null);
-  const [totalExpense, setTotalExpense] = useState(null);
-  const [rndExpense, setRndExpense] = useState(null);
+  const [totalBudget, setTotalBudget] = useState([0]);
+  const [totalExpense, setTotalExpense] = useState([0]);
+  const [rndExpense, setRndExpense] = useState([0]);
   const [financialData, setFinancialData] = useState(null);
   const [date, setDate] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
@@ -142,19 +142,17 @@ function ProjectsInfo() {
         const [response1, response2, response3, response4] = results?.map(
           (result) => (result?.status === "fulfilled" ? result?.value : null)
         );
-        setTeamData(response1.data.data);
-
-        setFinancialData(response2.data.data);
-        // setTotalBudget(
-        //   response4.data.data?.map((item) => Number(item?.TotalExpense))
-        // );
-        setTotalExpense(response2.data.data?.TotalExpense);
-        setTotalBudget(response2.data.data?.TotalBudget);
-        setRndExpense(response2.data.data?.projectRnDExpense);
-        setDate(response2.data.data?.projectDate);
-        setDetails(response3.data.data);
-
-        setTimesheetData(response4.data.data);
+        setTeamData(response1?.data?.data);
+        setFinancialData(response2?.data?.data);
+        const totalExpenseNumbers = response2?.data?.data?.TotalExpense?.map(expense => parseInt(expense, 10)) || [0];
+        setTotalExpense(totalExpenseNumbers);
+        const TotalBudgetNumbers = response2?.data?.data?.TotalBudget?.map(expense => parseInt(expense, 10)) || [0];
+        setTotalBudget(TotalBudgetNumbers);
+        const projectRnDExpenseNumbers = response2?.data?.data?.projectRnDExpense?.map(expense => parseInt(expense, 10)) || [0];
+        setRndExpense(projectRnDExpenseNumbers);
+        setDate(response2?.data?.data?.projectDate);
+        setDetails(response3?.data?.data);
+        setTimesheetData(response4?.data?.data);
       } else {
         console.error("projectId not available in data object");
       }
@@ -178,7 +176,6 @@ function ProjectsInfo() {
           // task.projectManager.toLowerCase().includes(search.toLowerCase()) ||
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toString()?.includes(search)
-        // Add more conditions as needed
       );
       setFilteredRows(filteredData);
     }
@@ -201,7 +198,6 @@ function ProjectsInfo() {
     setLatestTimesheetUpdateTime(timeDifference4);
     setDocumentLatestUpdateTime(timeDifference5);
   }, [projects, details, financialData, teamData, timesheetData]);
-  // console.log(totalBudget, totalExpense, rndExpense, date)
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
@@ -417,7 +413,7 @@ function ProjectsInfo() {
                 selectedTab === "Financial" && (
                   <Financial
                     data={details?.overview}
-                    totalBudget={totalExpense}
+                    totalBudget={totalBudget}
                     totalExpense={totalExpense}
                     rndExpense={rndExpense}
                     date={date}
