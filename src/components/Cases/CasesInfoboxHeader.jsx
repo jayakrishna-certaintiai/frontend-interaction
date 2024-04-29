@@ -135,7 +135,7 @@ function CaseInfoboxHeader({
               sx={{ ...styles.buttonStyle, mt: "20px" }}
               onClick={openModal}
             >
-              <GoUpload style={{ fontSize: "20px" }} /> Reupload
+              Edit Case
             </Button>
           )}
           <CaseModalForm

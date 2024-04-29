@@ -15,7 +15,7 @@ import { CaseContext } from "../../context/CaseContext";
 
 const styles = {
   boxStyle: {
-    p: 1,
+    p: 0.5,
     borderTop: "1px solid #E4E4E4",
   },
   tableStyle: {
@@ -32,7 +32,7 @@ const styles = {
   },
   tableCell: {
     fontSize: "13px",
-    width: "25%",
+    width: "17.5%",
   },
 };
 

@@ -6,8 +6,8 @@ const headerCellStyle = {
   // fontWeight: 600,
   borderRight: "1px solid #ddd",
   whiteSpace: "nowrap",
-  px: 1,
-  py: 0.5,
+  px: 0.5,
+  py: 0.25,
   textAlign: "center",
   backgroundColor: "#ececec",
 };

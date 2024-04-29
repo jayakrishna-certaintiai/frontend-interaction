@@ -85,13 +85,6 @@ function CasesTableBody({ data }) {
                   sx={{ mb: "-5px", color: "#00A398", cursor: "pointer" }}
                   onMouseOver={handleInfoBoxHover}
                 /></LightTooltip>
-              {/* <Tooltip title={row?.caseTypeDescription || "R&D Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their R&D claims effectively. You can now easily compile and organize the necessary documentation and information required for your R&D claims in a simple process, guiding you. This ensures that your R&D claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from R&D investments while minimizing the administrative burden of claim preparation."}>
-                <InfoOutlinedIcon
-                  fontSize="small"
-                  sx={{ mb: "-5px", color: "grey", cursor: "pointer" }}
-                  onMouseOver={handleInfoBoxHover}
-                />
-              </Tooltip> */}
             </span></TableCell>
             <CompanyTableCell id={row.companyId} name={`${row?.companyName}`} />
             <TableCell sx={cellStyle} >{row?.countryName.charAt(0).toUpperCase() + row?.countryName.slice(1) || ""}</TableCell>
