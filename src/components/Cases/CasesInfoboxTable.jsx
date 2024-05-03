@@ -48,7 +48,9 @@ function TimesheetInfoboxTable({ info }) {
                 <TableCell sx={styles.tableHeadCell}>Case Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Case Owner</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Created on</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Submission Deadline</TableCell>
+                <TableCell sx={styles.tableHeadCell}>
+                  Submission Deadline
+                </TableCell>
                 <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Accounting Year</TableCell>
               </TableRow>
@@ -63,13 +65,17 @@ function TimesheetInfoboxTable({ info }) {
                   id={info?.companyId}
                   name={info?.companyName}
                 /> */}
-                  {detailedCase.caseOwnerName}
+                  {detailedCase?.caseOwnerName}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {formattedDate(detailedCase.createdOn).split(' ')[ 0 ]}
+                  {formattedDate(detailedCase?.createdOn).split(" ")[0]}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {formattedDate(detailedCase.submissionDeadline).split(' ')[ 0 ]}
+                  {
+                    formattedDate(detailedCase?.submissionDeadline).split(
+                      " "
+                    )[0]
+                  }
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.primaryContactName}

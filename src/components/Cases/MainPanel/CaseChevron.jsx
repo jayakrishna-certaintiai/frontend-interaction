@@ -103,8 +103,8 @@ const ChevronIcon = (comId = "") => {
               width: "97%",
               marginLeft: "0.8%",
               height: "0.5rem",
-              marginTop: "-0.7rem",
-              borderRadius: "2px",
+              marginTop: "-1%",
+              borderRadius: "0px",
             }}
             determinate
             // value={activeStep * 20}
