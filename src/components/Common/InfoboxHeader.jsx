@@ -179,8 +179,8 @@ function InfoboxHeader({
   const RedirectToPortfolio = async (val) => {
     setPortfolioFilters({
       ...portfolioFilters,
-      companyId: [ val.companyId ],
-      company: val.companyName,
+      companyId: [ val?.companyId ],
+      company: val?.companyName,
     });
     setIsPortfolioFilterApplied(true);
     navigate(`/portfolios`);

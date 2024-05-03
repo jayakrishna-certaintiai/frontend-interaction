@@ -65,10 +65,10 @@ function CaseInfoboxHeader({ head }) {
       <Box sx={styles.flexBox}>
         <Typography sx={styles.companyTypography}>
           {/* Cases &gt; */}
-          {selectedCase.caseCode}
+          {selectedCase?.caseCode}
         </Typography>
         <Typography sx={{ textDecoration: "underline" }}>
-          {selectedCase.companyName}
+          {selectedCase?.companyName}
         </Typography>
       </Box>
     </>
