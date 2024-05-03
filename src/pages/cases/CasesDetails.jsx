@@ -89,6 +89,7 @@ const caseSurveysTabData = [ {
   responseDate: "29/06/2024",
   version: "V0.1"
 } ]
+import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -168,7 +169,10 @@ function CaseDetails() {
       name: "Contacts",
       isAuth: useHasAccessToFeature("F036", "P000000003"),
     },
-    { name: "Documentation", isAuth: useHasAccessToFeature("F037", "P000000003") },
+    {
+      name: "Documentation",
+      isAuth: useHasAccessToFeature("F037", "P000000003"),
+    },
   ];
 
   useEffect(() => {
@@ -303,9 +307,9 @@ function CaseDetails() {
       const allCases = await getAllCases();
       setAllCaseData(allCases);
       console.log(allCases);
-    }
-    fetchCaseData()
-  }, [])
+    };
+    fetchCaseData();
+  }, []);
 
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
@@ -447,7 +451,8 @@ function CaseDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}>
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+      >
         <Paper
           sx={{
             boxShadow: "0px 3px 6px #0000001F",
@@ -459,7 +464,8 @@ function CaseDetails() {
             height: "100vh",
             mb: 3,
             overflowY: "hidden", // Set overflow to hidden for the main container
-          }}>
+          }}
+        >
           <SearchboxHeader
             type={
               pinnedObject?.TIMESHEETS === "RV"
@@ -480,7 +486,8 @@ function CaseDetails() {
           <Box
             sx={{
               overflowY: "auto",
-            }}>
+            }}
+          >
             <SearchboxBody
               data={allCaseData}
               fieldMapping={fieldMapping}
@@ -496,13 +503,15 @@ function CaseDetails() {
             display: "flex",
             flexDirection: "column",
             overflowX: "hidden",
-          }}>
+          }}
+        >
           <Paper
             sx={{
               boxShadow: "0px 3px 6px #0000001F",
               borderRadius: "20px",
-              mb: 3,
-            }}>
+              mb: 1,
+            }}
+          >
             <CaseInfoboxHeader
               head={data?.timesheetIdentifier}
               data={data}
@@ -511,7 +520,8 @@ function CaseDetails() {
             />
             <TimesheetInfoboxTable info={data} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
+          <CaseChevron />
+          <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
             <Paper
               sx={{
                 borderRadius: "20px",
