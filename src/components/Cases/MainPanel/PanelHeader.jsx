@@ -2,6 +2,7 @@ import { Box, Typography, InputBase, InputAdornment } from "@mui/material";
 import React from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import { HiFilter } from "react-icons/hi";
+import CaseChevron from "../MainPanel/CaseChevron";
 
 const styles = {
   searchBox: {
@@ -44,6 +45,7 @@ function PanelHeader({ data, onSearchInput, searchPermission = true }) {
   // console.log("data", data);
   return (
     <>
+      <CaseChevron />
       <Box
         sx={{
           display: "flex",
