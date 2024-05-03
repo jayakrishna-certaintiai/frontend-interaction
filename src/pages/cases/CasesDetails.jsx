@@ -30,6 +30,7 @@ import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
 import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
 import CaseAddProjectModal from "../../components/Cases/CaseAddProjectModal";
+import CaseProjectsTab from "../../components/Cases/CaseProjectsTab";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -80,7 +81,7 @@ function CaseDetails() {
     setCurrentState,
     currentState,
   } = useContext(TimesheetContext);
-  const { getAllCases, caseData } = useContext(CaseContext);
+  const { getAllCases, caseData, detailedCase } = useContext(CaseContext);
   const [Tsdata, setTsData] = useState(null);
   const [allCaseData, setAllCaseData] = React.useState([]);
   const [data, setData] = useState(null);
@@ -486,16 +487,9 @@ function CaseDetails() {
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
-                  // <ProjectsTab
-                  // // data={contactProjects}
-                  // // modifiedBy={latestProjectUpdateTime?.modifiedBy}
-                  // // latestUpdateTime={latestProjectUpdateTime?.difference}
-                  // />
-                  <CaseAddProjectModal
-            open={true}
-            // handleClose={handleModalClose}
-            // fetchParentData={fetchPortfolios}
-          />
+                  <CaseProjectsTab
+                    company={detailedCase?.companyId}
+                  />
                 )}
               {useHasAccessToFeature("F036", "P000000003") &&
                 selectedTab === "Surveys" && (
@@ -513,7 +507,7 @@ function CaseDetails() {
                   // latestUpdateTime={latestSalaryUpdateTime}
                   />
                 )}
-                {useHasAccessToFeature("F037", "P000000003") &&
+              {useHasAccessToFeature("F037", "P000000003") &&
                 selectedTab === "Documentation" && (
                   <Salary
                   // data={contactSalary}
