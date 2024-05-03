@@ -33,6 +33,7 @@ import CaseAddProjectModal from "../../components/Cases/CaseAddProjectModal";
 import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
 import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
+import CaseProjectsTab from "../../components/Cases/CaseProjectsTab";
 
 const caseSurveysTabData = [ {
   surveyId: "SV0001",
@@ -93,6 +94,7 @@ const caseSurveysTabData = [ {
 } ];
 
 
+
 const fieldMapping = {
   Field0: "companyName",
   Field1: "caseCode",
@@ -142,7 +144,7 @@ function CaseDetails() {
     setCurrentState,
     currentState,
   } = useContext(TimesheetContext);
-  const { getAllCases, caseData } = useContext(CaseContext);
+  const { getAllCases, caseData, detailedCase } = useContext(CaseContext);
   const [ Tsdata, setTsData ] = useState(null);
   const [ allCaseData, setAllCaseData ] = React.useState([]);
   const [ data, setData ] = useState(null);
@@ -558,15 +560,8 @@ function CaseDetails() {
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
-                  // <ProjectsTab
-                  // // data={contactProjects}
-                  // // modifiedBy={latestProjectUpdateTime?.modifiedBy}
-                  // // latestUpdateTime={latestProjectUpdateTime?.difference}
-                  // />
-                  <CaseAddProjectModal
-                    open={true}
-                  // handleClose={handleModalClose}
-                  // fetchParentData={fetchPortfolios}
+                  <CaseProjectsTab
+                    company={detailedCase?.companyId}
                   />
                 )}
               {useHasAccessToFeature("F036", "P000000003") &&
