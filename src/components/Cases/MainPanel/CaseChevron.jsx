@@ -55,15 +55,6 @@ const ChevronIcon = (comId = "") => {
     setOpacity(newOpacity);
   }, [activeStep]);
 
-  // const stepNames = [
-  //   "Initiate",
-  //   "Data Collection",
-  //   "Financial Accounting",
-  //   "Documentation",
-  //   "Review",
-  //   "Claims",
-  // ];
-
   return (
     <>
       <Box className="progress-tracker">
@@ -98,13 +89,13 @@ const ChevronIcon = (comId = "") => {
         </Box>
         <ul className="progress-bar">
           <LinearProgress
-            color="warning"
             sx={{
               width: "97%",
               marginLeft: "0.8%",
               height: "0.5rem",
               marginTop: "-1%",
               borderRadius: "0px",
+              color: "#FD5707",
             }}
             determinate
             // value={activeStep * 20}

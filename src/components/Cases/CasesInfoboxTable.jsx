@@ -7,13 +7,13 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import { CaseContext } from "../../context/CaseContext";
 import MailLogo from "../../components/Cases/MainPanel/img/pc.png";
-import MailLogo2 from "../../components/Cases/MainPanel/img/npc.png";
+import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
 
 const styles = {
   boxStyle: {
@@ -57,8 +57,14 @@ const styles = {
   },
 };
 
-function TimesheetInfoboxTable({ info }) {
+function CaseInfoboxTable({ info }) {
   const { detailedCase } = React.useContext(CaseContext);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -133,26 +139,14 @@ function TimesheetInfoboxTable({ info }) {
                         <p style={{ marginRight: "0.5rem" }}>
                           No Primary Contact available
                         </p>
-
-                        <img
-                          src={MailLogo2}
-                          alt="Mail Logo"
-                          height="23rem"
-                          paddingTop="26px"
-                          paddingBottom="0"
+                        <PrimaryContactModal
+                          open={modalOpen}
+                          handleClose={handleModalClose}
                         />
                       </Box>
                     </>
                   )}
                 </TableCell>
-                {/* <TableCell sx={styles.image}>
-                  <img
-                    src={MailLogo}
-                    alt="Mail Logo"
-                    height="30rem"
-                    paddingRight="10%"
-                  />
-                </TableCell> */}
                 <TableCell sx={styles.tableCell2}>
                   {
                     formattedDate(detailedCase?.submissionDeadline).split(
@@ -169,4 +163,4 @@ function TimesheetInfoboxTable({ info }) {
   );
 }
 
-export default TimesheetInfoboxTable;
+export default CaseInfoboxTable;

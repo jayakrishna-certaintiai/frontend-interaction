@@ -14,7 +14,7 @@ import PanelHeader from "../../components/Cases/MainPanel/PanelHeader";
 import PanelTableBody from "../../components/Cases/MainPanel/PanelTableBody";
 import PanelTableHeader from "../../components/Cases/MainPanel/PanelTableHeader";
 import CaseInfoboxHeader from "../../components/Cases/CasesInfoboxHeader";
-import TimesheetInfoboxTable from "../../components/Cases/CasesInfoboxTable";
+import CaseInfoboxTable from "../../components/Cases/CasesInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { NotificationContext } from "../../context/NotificationContext";
@@ -31,6 +31,7 @@ import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
 import CaseAddProjectModal from "../../components/Cases/CaseAddProjectModal";
 import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
+import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -459,7 +460,8 @@ function CaseDetails() {
               downloadPermission={isDownload}
               uploadPermission={isReUpload}
             />
-            <TimesheetInfoboxTable info={data} />
+            <CaseInfoboxTable info={data} />
+            {/* <PrimaryContactModal /> */}
           </Paper>
           <CaseChevron />
           <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
