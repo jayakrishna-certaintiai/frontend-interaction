@@ -150,28 +150,28 @@ const validationSchema = yup.object({
 
 
 const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) => {
-  const [visibility, setVisibility] = useState({
+  const [ visibility, setVisibility ] = useState({
     contact: false,
     caseContext: false,
     additionalDetails: false,
     keydates: false,
   });
   const { clientData, fetchClientData } = useContext(ClientContext);
-  const [Contacts, setContacts] = useState([]);
-  const [countries, setCountries] = useState([]);
-  const [caseRoles, setCaseRoles] = useState([]);
-  const [caseType, setCaseType] = useState([]);
-  const [accounting_year, setAccounting_year] = useState("");
-  const [assessment_year, setAssessment_year] = useState("");
-  const [existingCases, setExistingCases] = useState([]);
-  const [isCaseExist, setIsCaseExist] = useState(false);
+  const [ Contacts, setContacts ] = useState([]);
+  const [ countries, setCountries ] = useState([]);
+  const [ caseRoles, setCaseRoles ] = useState([]);
+  const [ caseType, setCaseType ] = useState([]);
+  const [ accounting_year, setAccounting_year ] = useState("");
+  const [ assessment_year, setAssessment_year ] = useState("");
+  const [ existingCases, setExistingCases ] = useState([]);
+  const [ isCaseExist, setIsCaseExist ] = useState(false);
 
   const currentYear = new Date().getFullYear().toString();
 
   const addProjectFormik = useFormik({
     initialValues: {
       caseTypeId: null,
-      accountingYear: (parseInt(currentYear)-1).toString(),
+      accountingYear: (parseInt(currentYear) - 1).toString(),
       assessmentYear: currentYear,
       companyId: null,
       countryId: null,
@@ -234,7 +234,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   const toggleVisibility = (key) => {
     setVisibility((prevState) => ({
       ...prevState,
-      [key]: !prevState[key],
+      [ key ]: !prevState[ key ],
     }));
   };
 
@@ -277,16 +277,16 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     addProjectFormik.setFieldValue("primaryContactEmail", primaryContactId ? Contacts.find(contact => contact.contactId === primaryContactId)?.email : null);
     addProjectFormik.setFieldValue("primaryContactRole", primaryContactId ? Contacts.find(contact => contact.contactId === primaryContactId)?.employeeTitle : null);
     setAccounting_year(accountingYear);
-  }, [addProjectFormik.values.primaryContactId, addProjectFormik.values.accountingYear]);
+  }, [ addProjectFormik.values.primaryContactId, addProjectFormik.values.accountingYear ]);
 
   useEffect(() => {
     const { assessmentYear } = addProjectFormik.values;
     setAssessment_year(assessmentYear);
-  }, [addProjectFormik.values.assessmentYear])
+  }, [ addProjectFormik.values.assessmentYear ])
 
   useEffect(() => {
     // console.log(addProjectFormik.values);
-  }, [addProjectFormik.values]);
+  }, [ addProjectFormik.values ]);
 
   const forceCaseAdd = () => {
     setIsCaseExist(false);
@@ -383,7 +383,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                 required={true}
                 selectOptions={clientData?.map((item) => ({
                   id: item.companyId,
-                  name: item.companyName,
+                  name: item?.companyName,
                 }))}
               />
               <SelectBox

@@ -50,10 +50,10 @@ export const CaseContextProvider = ({ children }) => {
             contactId: elemnt.primaryContactId,
             contactName: elemnt.primaryContactName,
             caseRoleName: elemnt.caseRoleName,
-            caseOwnerName: elemnt.caseOwnerName,
+            caseOwnerName: elemnt?.caseOwnerName,
             email: elemnt.primaryContactEmail,
             caseTypeDescription: elemnt.caseTypeDescription,
-            createdOn: FormatDatetime(elemnt.createdOn).split("T")[ 0 ].split(' ')[ 0 ],
+            createdOn: FormatDatetime(elemnt?.createdOn).split("T")[ 0 ].split(' ')[ 0 ],
         }))
         setCaseData(caseList);
         return caseList;

@@ -92,7 +92,7 @@ function CasesTableBody({ data }) {
             <TableCell sx={cellStyle}  >{row?.caseRoleName || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textDecoration: "underline", cursor: "pointer" }} onClick={() => handleUploadClick(row.email)} selectedEmail={selectedEmail}>{row?.email || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.caseOwnerName}</TableCell>
-            <TableCell sx={cellStyle}>{row.createdOn}</TableCell>
+            <TableCell sx={cellStyle}>{row?.createdOn}</TableCell>
           </TableRow>
         ))}
       </TableBody >
