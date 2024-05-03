@@ -31,6 +31,7 @@ import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
 import CaseAddProjectModal from "../../components/Cases/CaseAddProjectModal";
 import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
+import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
 
 const caseSurveysTabData = [ {
   surveyId: "SV0001",
@@ -88,8 +89,8 @@ const caseSurveysTabData = [ {
   respondedBy: "Prabhu",
   responseDate: "29/06/2024",
   version: "V0.1"
-} ]
-import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
+} ];
+
 
 const fieldMapping = {
   Field0: "companyName",

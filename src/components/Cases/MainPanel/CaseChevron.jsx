@@ -9,9 +9,9 @@ import { useFormik } from "formik";
 import { BaseURL } from "../../../constants/Baseurl";
 
 const ChevronIcon = (comId = "") => {
-  const [activeStep, setActiveStep] = useState(0);
-  const [opacity, setOpacity] = useState([100, 100, 100, 100, 100, 100]);
-  const [stepsData, setStepsData] = useState(0);
+  const [ activeStep, setActiveStep ] = useState(0);
+  const [ opacity, setOpacity ] = useState([ 100, 100, 100, 100, 100, 100 ]);
+  const [ stepsData, setStepsData ] = useState(0);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -38,7 +38,7 @@ const ChevronIcon = (comId = "") => {
           }
         );
         setStepsData(response.data);
-        const newOpacity = [100, 20, 0, 0, 0, 0];
+        const newOpacity = [ 100, 20, 0, 0, 0, 0 ];
         setOpacity(newOpacity);
       } catch (error) {
         console.error("Error fetching steps data:", error);
@@ -53,7 +53,7 @@ const ChevronIcon = (comId = "") => {
       index <= activeStep ? 100 : 20
     );
     setOpacity(newOpacity);
-  }, [activeStep]);
+  }, [ activeStep ]);
 
   // const stepNames = [
   //   "Initiate",
@@ -68,18 +68,16 @@ const ChevronIcon = (comId = "") => {
     <>
       <Box className="progress-tracker">
         <Box className="stepper" alternativeLabel>
-          {[0, 1, 2, 3, 4, 5].map((index) => (
+          {[ 0, 1, 2, 3, 4, 5 ].map((index) => (
             <Step
               key={index}
-              className={`stepper__item ${
-                activeStep >= index ? "complete" : ""
-              }`}
+              className={`stepper__item ${activeStep >= index ? "complete" : ""
+                }`}
             >
               <StepLabel
-                className={`stepper-text ${
-                  activeStep === index ? "active-step" : "inactive-step"
-                }`}
-                style={{ opacity: `${opacity[index]}%` }}
+                className={`stepper-text ${activeStep === index ? "active-step" : "inactive-step"
+                  }`}
+                style={{ opacity: `${opacity[ index ]}%` }}
               >
                 {/* {stepNames} */}
                 {
@@ -90,7 +88,7 @@ const ChevronIcon = (comId = "") => {
                     "Documentation",
                     "Review",
                     "Claims",
-                  ][index]
+                  ][ index ]
                 }
               </StepLabel>
             </Step>
