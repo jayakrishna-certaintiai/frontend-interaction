@@ -20,9 +20,9 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function MiniTimesheetTableBody({ filledRows }) {
+function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
   const rows = Array.from(
-    { length: 10 },
+    { length: rowsPerPage || 10 },
     (_, index) => filledRows?.[index] || null
   );
 
@@ -31,7 +31,7 @@ function MiniTimesheetTableBody({ filledRows }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell> */}
+            <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {/* <Link to="/projects/info"> */}
               {row?.timesheetMonth && row?.timesheetYear
@@ -54,17 +54,17 @@ function MiniTimesheetTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row?.reconciliationIdentifier || ""}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.uncertainHours !== undefined ? row.uncertainHours : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row?.reconciledHours !== undefined ? row.reconciledHours : ""}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>
