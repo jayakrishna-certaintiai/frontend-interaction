@@ -70,8 +70,11 @@ export const updateTimeDiff = (dateString) => {
   }
 };
 
-export const getDateWithTime = (date = new Date()) => {
-  return moment(date)?.format("DD/MM/YYYY HH:mm:ss");
+export const getDateWithTime = (dateString = new Date()) => {
+  // return moment(dateString)?.format("DD/MM/YYYY HH:mm:ss");
+  const date = new Date(dateString);
+  const formattedDate = `${("0" + date.getDate()).slice(-2)}/${("0" + (date.getMonth() + 1)).slice(-2)}/${date.getFullYear()} ${("0" + date.getHours()).slice(-2)}:${("0" + date.getMinutes()).slice(-2)}:${("0" + date.getSeconds()).slice(-2)}`;
+  return formattedDate; 
 };
 export const getMonthYear = (date = new Date()) => {
   return moment(date)?.format("DD/MM");
