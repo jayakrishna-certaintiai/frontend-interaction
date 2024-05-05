@@ -19,9 +19,9 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function TeamTableBody({ filledRows }) {
+function TeamTableBody({ filledRows, rowsPerPage }) {
   const rows = Array.from(
-    { length: 10 },
+    { length: rowsPerPage || 10 },
     (_, index) => filledRows?.[index] || null
   );
 
