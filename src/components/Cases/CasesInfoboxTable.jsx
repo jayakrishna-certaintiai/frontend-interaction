@@ -92,7 +92,7 @@ function CaseInfoboxTable({ info }) {
                   {detailedCase?.caseOwnerName}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {formattedDate(detailedCase?.createdOn).split(" ")[ 0 ]}
+                  {formattedDate(detailedCase?.createdOn).split(" ")[0]}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.fiscalYear}
@@ -151,7 +151,7 @@ function CaseInfoboxTable({ info }) {
                   {
                     formattedDate(detailedCase?.submissionDeadline).split(
                       " "
-                    )[ 0 ]
+                    )[0]
                   }
                 </TableCell>
               </TableRow>

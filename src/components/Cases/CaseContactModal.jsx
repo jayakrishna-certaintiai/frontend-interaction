@@ -7,6 +7,9 @@ import InputBox from "../Common/InputBox";
 import { ClientContext } from "../../context/ClientContext";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
+import MailLogo from "../../components/Cases/MainPanel/img/pc.png";
+import AddDataModal from "../../components/Cases/AddDataModal";
+import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
   paperStyle: {
@@ -17,10 +20,11 @@ const styles = {
     margin: "auto",
     maxWidth: "90%",
     width: 300,
+    height: "30%",
   },
   flexBoxItem: {
-    mt: 1,
-    gap: 2,
+    mt: 4,
+    gap: 0.5,
     px: 2,
   },
   textFiled: {
@@ -62,7 +66,14 @@ const styles = {
   sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
-const CaseContactModal = ({ open, handleClose, onAddContact, clients }) => {
+const CaseContactModal = ({
+  comId,
+  open,
+  handleClose,
+  onAddContact,
+  clients,
+  fetchCompanyContacts,
+}) => {
   const [errors, setErrors] = useState({});
   const { clientData, fetchClientData } = useContext(ClientContext);
   const [contactData, setContactData] = useState({
@@ -70,6 +81,7 @@ const CaseContactModal = ({ open, handleClose, onAddContact, clients }) => {
   });
   const [Contacts, setContacts] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
+  const [clientsData, setClientsData] = useState(null);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -85,22 +97,58 @@ const CaseContactModal = ({ open, handleClose, onAddContact, clients }) => {
     setContactData({ ...contactData, [e.target.name]: e.target.value });
   };
 
-  const handleAddContact = () => {
-    let newErrors = {};
+  const [modalOpen, setModalOpen] = useState(false);
 
-    // Validate each required field
-    if (!contactData.firstName.trim()) newErrors.firstName = "Name is required";
-    if (!contactData.email.trim()) newErrors.email = "Email is required";
+  const addContact = async (contactInfo) => {
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+      "userid"
+    )}/${comId}/create-contact`;
 
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    } else {
-      setErrors({});
-      onAddContact(contactData);
-      handleClose();
+    try {
+      const response = await axios.post(apiUrl, contactInfo);
+      return response.data;
+    } catch (error) {
+      throw error;
     }
   };
+  const handleAddContact = async (contactInfo) => {
+    toast
+      .promise(addContact(contactInfo), {
+        loading: "Adding New Case Contact...",
+        success: (data) =>
+          data?.message || "Primary Case Contact added successfully",
+        error: (error) =>
+          error.response?.data?.error?.message ||
+          "Failed to add Primary Case Contact.",
+      })
+      .then(() => {
+        fetchCompanyContacts();
+      })
+      .catch((error) => {
+        console.error("Primary Case Contact addition failed:", error);
+      });
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
+
+  // const handleAddContact = () => {
+  //   let newErrors = {};
+
+  //   // Validate each required field
+  //   if (!contactData.firstName.trim()) newErrors.firstName = "Name is required";
+  //   if (!contactData.email.trim()) newErrors.email = "Email is required";
+
+  //   if (Object.keys(newErrors).length > 0) {
+  //     setErrors(newErrors);
+  //     return;
+  //   } else {
+  //     setErrors({});
+  //     onAddContact(contactData);
+  //     handleClose();
+  //   }
+  // };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -148,60 +196,50 @@ const CaseContactModal = ({ open, handleClose, onAddContact, clients }) => {
           Add Primary Case Contact
         </Typography>
         <Box sx={styles.flexBox}>
-          <Box sx={{ ...styles.flexBoxItem }}>
-            <SelectBox
-              label="Primary Contact"
-              name="primaryContactId"
-              width={styles.textFiled}
-              formik={addProjectFormik}
-              selectOptions={Contacts?.map((item) => ({
-                id: item.contactId,
-                name: item.firstName + " " + item.lastName,
-              }))}
-            />
-            <SelectBox
-              label="Primary Contact Case Role"
-              name="primaryContactCaseRoleId"
-              width={styles.textFiled}
-              formik={addProjectFormik}
-              selectOptions={caseRoles?.map((item) => ({
-                id: item.caseRoleId,
-                name: item.caseRoleName,
-              }))}
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              marginTop: "10px",
+              ...styles.flexBoxItem,
+            }}
+          >
+            Already have information?
+            <Typography
+              variant="body1"
+              sx={{
+                color: "#29B1A8",
+                fontSize: "13px",
+                cursor: "pointer",
+                textDecoration: "underline",
+              }}
+              onClick={() => setModalOpen(!modalOpen)}
+            >
+              Add Data
+            </Typography>
+          </Box>
+          <AddDataModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            onAddContact={handleAddContact}
+            clients={clientsData}
+          />
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              marginTop: "20px",
+              ...styles.flexBoxItem,
+            }}
+          >
+            <span style={{ marginRight: "0.5rem" }}>Fetch Information</span>
+            <img
+              src={MailLogo}
+              alt="Mail Logo"
+              height="23rem"
+              style={{ cursor: "pointer" }}
             />
           </Box>
-          <Box sx={{ ...styles.flexBoxItem }}>
-            <InputBox
-              disabled={true}
-              label="Primary Contact Email"
-              name="primaryContactEmail"
-              width={styles.textFiled}
-              formik={addProjectFormik}
-            />
-            <InputBox
-              disabled={true}
-              label="Primary Contact Title"
-              name="primaryContactRole"
-              width={styles.textFiled}
-              formik={addProjectFormik}
-            />
-          </Box>
-        </Box>
-        <Box sx={styles.buttonBox}>
-          {/* <Button
-            variant="contained"
-            sx={styles.buttonStyle}
-            onClick={handleClose}
-          >
-            Cancel
-          </Button> */}
-          <Button
-            variant="contained"
-            sx={styles.uploadButtonStyle}
-            onClick={handleAddContact}
-          >
-            Add Case Contact
-          </Button>
         </Box>
       </Paper>
     </Modal>
