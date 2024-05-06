@@ -29,11 +29,11 @@ import DetailsTab from "../../components/ContactDetails/DetailsTab";
 import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
 import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
-import CaseAddProjectModal from "../../components/Cases/CaseAddProjectModal";
 import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
 import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
-import CaseProjectsTab from "../../components/Cases/CaseProjectsTab";
+import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
+
 
 const caseSurveysTabData = [ {
   surveyId: "SV0001",

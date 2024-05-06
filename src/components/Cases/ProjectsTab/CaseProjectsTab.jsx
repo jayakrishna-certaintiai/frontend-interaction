@@ -17,10 +17,11 @@ import {
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
-import { BaseURL } from "../../constants/Baseurl";
-import ProjectTableCell from "../Common/ProjectTableCell";
-import ContactTableCell from "../Common/ContactTableCell";
+import { BaseURL } from "../../../constants/Baseurl";
+import ProjectTableCell from "../../Common/ProjectTableCell";
+import ContactTableCell from "../../Common/ContactTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
+
 
 const styles = {
     flexBoxItem: {

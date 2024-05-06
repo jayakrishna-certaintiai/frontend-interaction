@@ -24,10 +24,10 @@ import {
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { BaseURL } from "../../constants/Baseurl";
-import { FilterListContext } from "../../context/FiltersListContext";
-import ProjectTableCell from "../Common/ProjectTableCell";
-import ContactTableCell from "../Common/ContactTableCell";
+import { BaseURL } from "../../../constants/Baseurl";
+import { FilterListContext } from "../../../context/FiltersListContext";
+import ProjectTableCell from "../../Common/ProjectTableCell";
+import ContactTableCell from "../../Common/ContactTableCell";
 
 const styles = {
     flexBoxItem: {
