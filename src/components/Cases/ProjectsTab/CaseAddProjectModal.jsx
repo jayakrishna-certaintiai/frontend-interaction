@@ -28,6 +28,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import { FilterListContext } from "../../../context/FiltersListContext";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
+import { CaseContext } from "../../../context/CaseContext";
 
 const styles = {
     flexBoxItem: {
@@ -137,6 +138,7 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
     const [nameVal, setNameVal] = useState(false);
     const [companyVal, setCompanyVal] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
+    const { selectedCase } = useContext(CaseContext);
 
     useEffect(() => {
         console.log("selected", selected);
@@ -191,31 +193,36 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
-            const newSelected = filteredProject.map((n) => n.projectId);
+            const newSelected = filteredProject
+                .filter(row => !row?.caseId)
+                .map((n) => n.projectId);
             setSelected(newSelected);
             return;
         }
         setSelected([]);
     };
 
-    const handleClick = (event, id) => {
-        const selectedIndex = selected.indexOf(id);
-        let newSelected = [];
-
-        if (selectedIndex === -1) {
-            newSelected = newSelected.concat(selected, id);
-        } else if (selectedIndex === 0) {
-            newSelected = newSelected.concat(selected.slice(1));
-        } else if (selectedIndex === selected.length - 1) {
-            newSelected = newSelected.concat(selected.slice(0, -1));
-        } else if (selectedIndex > 0) {
-            newSelected = newSelected.concat(
-                selected.slice(0, selectedIndex),
-                selected.slice(selectedIndex + 1)
-            );
+    const handleClick = (event, id, disabled) => {
+        if (!disabled) {
+            const selectedIndex = selected.indexOf(id);
+            let newSelected = [];
+    
+            if (selectedIndex === -1) {
+                newSelected = newSelected.concat(selected, id);
+            } else if (selectedIndex === 0) {
+                newSelected = newSelected.concat(selected.slice(1));
+            } else if (selectedIndex === selected.length - 1) {
+                newSelected = newSelected.concat(selected.slice(0, -1));
+            } else if (selectedIndex > 0) {
+                newSelected = newSelected.concat(
+                    selected.slice(0, selectedIndex),
+                    selected.slice(selectedIndex + 1)
+                );
+            }
+            setSelected(newSelected);
         }
-        setSelected(newSelected);
     };
+    
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
     };
@@ -228,31 +235,31 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
 
     const handleFormSubmit = async () => {
         if (!nameVal && !companyVal && !projectVal) {
-            const apiUrl = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+            const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/${company}/create-portfolio`;
+            )}/projects/add`;
             const data = {
-                projects: JSON.stringify(selected),
-                portfolioName: portfolioName,
+                projectId: selected,
+                caseId: selectedCase?.caseId,
             };
 
             toast.promise(
                 (async () => {
                     const response = await axios.post(apiUrl, data);
-                    if (response.data.success) {
+                    if (response?.data?.success) {
                         // fetchParentData();
-                        setPortfolioName("");
+                        // setPortfolioName("");
                         // setCompany("");
                         handleClose();
                     }
                     return response;
                 })(),
                 {
-                    loading: "Adding New Portfolio...",
+                    loading: "Adding New Projects to Case...",
                     success: (response) =>
-                        response.data.message || "Portfolio added successfully",
+                        response?.data?.message || "Projects added to Case successfully",
                     error: (response) =>
-                        response.data.error.message || "Failed to adding new portfolio.",
+                        response?.data?.error?.message || "Failed to adding new Projects to Case.",
                 }
             );
         } else {
@@ -397,7 +404,7 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row.projectId);
+                                                handleClick(event, row.projectId, !!row.caseId);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
@@ -407,13 +414,18 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
                                             sx={{ cursor: "pointer" }}
                                         >
                                             <TableCell padding="checkbox">
-                                                <Checkbox
-                                                    color="primary"
-                                                    checked={isItemSelected}
-                                                    inputProps={{
-                                                        "aria-labelledby": labelId,
-                                                    }}
-                                                />
+                                                <Tooltip title={row?.caseId || ''} disableHoverListener={!row?.caseId}>
+                                                    <div style={{ color: row?.caseId ? 'initial' : '#9E9E9E' }}>
+                                                        <Checkbox
+                                                            color="primary"
+                                                            checked={isItemSelected}
+                                                            inputProps={{
+                                                                "aria-labelledby": labelId,
+                                                            }}
+                                                            disabled={!!row?.caseId}
+                                                        />
+                                                    </div>
+                                                </Tooltip>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <TableCell sx={styles?.cellStyle}>

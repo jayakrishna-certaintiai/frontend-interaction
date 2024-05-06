@@ -15,7 +15,7 @@ export const CaseContextProvider = ({ children }) => {
         try {
             const response1 = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/${id}`);
+            )}/${id}/casedetails`);
             console.log("Response :", response1?.data?.data?.casedetails);
             const singleCase = response1?.data?.data?.casedetails;
             setDetailedCase(singleCase);

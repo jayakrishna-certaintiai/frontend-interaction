@@ -15,12 +15,13 @@ import {
     Tooltip,
 } from "@mui/material";
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
+import { CaseContext } from "../../../context/CaseContext";
 
 
 const styles = {
@@ -123,35 +124,36 @@ const styles = {
 const CaseProjectsTab = ({ company }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
-    const [companyProjects, setCompanyProjects] = useState(null);
+    const [companyProjects, setCaseProjects] = useState(null);
     const [page, setPage] = React.useState(0);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [loading, setLoading] = useState(false);
     const [open, setOpen] = useState(true);
+    const { selectedCase } = useContext(CaseContext);
 
     const fetchData = async () => {
         setLoading(true);
-        setCompanyProjects([]);
+        setCaseProjects([]);
         try {
             if (company) {
                 const response3 = await axios.get(
-                    `${BaseURL}/api/v1/company/${localStorage.getItem(
+                    `${BaseURL}/api/v1/case/${localStorage.getItem(
                         "userid"
-                    )}/${company}/get-projects-by-company`
+                    )}/${selectedCase?.caseId}/projects`
                 );
-                setCompanyProjects(response3.data.data);
+                setCaseProjects(response3.data.data);
                 setLoading(false);
                 setPage(0);
             } else {
-                console.error("companyId not available in data object");
+                console.error("CaseId not available in data object");
                 setLoading(false);
-                setCompanyProjects([]);
+                setCaseProjects([]);
                 setPage(0);
             }
         } catch (error) {
             console.error(error);
             setLoading(false);
-            setCompanyProjects([]);
+            setCaseProjects([]);
             setPage(0);
         }
     };
