@@ -164,6 +164,8 @@ function CaseDetails() {
     "All Timesheets": false,
     "Recently Viewed": false,
   });
+  const [ currentPage, setCurrentPage ] = useState(1);
+  // const [ itemsPerPage, setItemsPerPage ] = useState(20);
   const arr = [
     { name: "Summary", isAuth: useHasAccessToFeature("F034", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F034", "P000000003") },
@@ -221,20 +223,29 @@ function CaseDetails() {
     setisLoading(false);
   };
 
+  const handleChangePage = (newPage) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleChangeItemsPerPage = (items) => {
+    setItemsPerPage(items);
+    setCurrentPage(1);
+  };
+
   const handleSelectedItem = async (selectedItemData) => {
     if (selectedItemData?.timesheetId !== data?.timesheetId) {
       setData(selectedItemData);
     }
   };
 
-  const handleChangePage = (newPage) => {
-    setPage(newPage);
-  };
+  // const handleChangePage = (newPage) => {
+  //   setPage(newPage);
+  // };
 
-  const handleChangeItemsPerPage = (newItemsPerPage) => {
-    setItemsPerPage(newItemsPerPage);
-    // setPage(1);
-  };
+  // const handleChangeItemsPerPage = (newItemsPerPage) => {
+  //   setItemsPerPage(newItemsPerPage);
+  //   // setPage(1);
+  // };
 
   const handleSearchInput = (input) => {
     setSearchInput(input);
@@ -300,7 +311,7 @@ function CaseDetails() {
     MaximumReconciledHours: timesheetFilterState.reconciledHours[ 1 ],
   };
 
-  useEffect(() => {
+  useEffect(function () {
     setCurrentState(
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
     );
@@ -496,7 +507,7 @@ function CaseDetails() {
               data={allCaseData}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-              page={"timesheet"}
+              page={"cases"}
             />
           </Box>
         </Paper>
@@ -589,6 +600,13 @@ function CaseDetails() {
                   // latestUpdateTime={latestSalaryUpdateTime}
                   />
                 )}
+              {/* <CustomPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                changePage={handleChangePage}
+                changeItemsPerPage={handleChangeItemsPerPage}
+                minRows={20}
+              /> */}
             </Paper>
             <Paper
               sx={{

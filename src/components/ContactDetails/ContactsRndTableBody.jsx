@@ -72,7 +72,7 @@ const ContactsRndTableBody = ({ filledRows = [] }) => {
             <TableCell sx={cellStyle}>{row?.version || ""}</TableCell>
             <TableCell sx={cellStyle}>
               <MoreVertIcon
-                sx={{ color: "#9F9F9F", cursor: "pointer" }}
+                sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
                 onClick={(event) => handleClick(event, rowIndex)}
               />
               <Menu

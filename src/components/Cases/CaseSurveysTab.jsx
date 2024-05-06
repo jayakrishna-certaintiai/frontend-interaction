@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Table, TableContainer } from "@mui/material";
+import { Box, Table, TableContainer, TablePagination } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import { HiFilter } from "react-icons/hi";
@@ -41,6 +41,30 @@ const filterIcon = {
 };
 
 const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
+    const [ filteredCases, setFilteredCases ] = React.useState([]);
+    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
+    const [ page, setPage ] = React.useState(0);
+
+    React.useEffect(() => {
+        setFilteredCases(data.filter((_, index) => {
+            return (index > ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
+        }));
+    }, [ data ])
+
+    const handleChangePage = (event, newPage) => {
+        setPage(newPage);
+        setFilteredCases(data.filter((_, index) => {
+            return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
+        }));
+    };
+
+
+    const handleChangeRowsPerPage = (event) => {
+        setRowsPerPage(parseInt(event.target.value, 10));
+        setPage(0);
+    };
+
+    // setFilteredCases(data);
     return (
         <>
             <Box
@@ -77,9 +101,20 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} />
-                        <ContactsRndTableBody filledRows={data} />
+                        {
+                            <ContactsRndTableBody filledRows={filteredCases} />
+                        }
                     </Table>
                 </TableContainer>
+                <TablePagination
+                    rowsPerPageOptions={[ 5, 10, 25 ]}
+                    component="div"
+                    count={data.length}
+                    rowsPerPage={rowsPerPage}
+                    page={page}
+                    onPageChange={handleChangePage}
+                    onRowsPerPageChange={handleChangeRowsPerPage}
+                />
             </Box>
         </>
     );

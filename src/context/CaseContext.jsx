@@ -10,6 +10,9 @@ export const CaseContextProvider = ({ children }) => {
     const [ caseData, setCaseData ] = React.useState([]);
     const [ selectedCase, setSelectedCase ] = React.useState(null);
     const [ detailedCase, setDetailedCase ] = React.useState(null);
+    const [ reqCaseId, setReqCaseId ] = React.useState(null);
+
+
 
     const getCaseById = async (id) => {
         try {
@@ -24,6 +27,8 @@ export const CaseContextProvider = ({ children }) => {
             console.error("Error fetching case by ID:", error);
         }
     };
+
+
 
     useEffect(() => {
         console.log("detailed Case :", detailedCase);
@@ -58,6 +63,20 @@ export const CaseContextProvider = ({ children }) => {
         setCaseData(caseList);
         return caseList;
     };
+
+    const getCaseOnLanding = () => {
+        const queryParams = new URLSearchParams(window.location.search);
+        const value = queryParams.get('caseId');
+        setReqCaseId(value);
+        getCaseById(value);
+        console.log("caseData :", caseData)
+        // handleSelectedCase(caseData.filter((el) => {
+        //     el?.caseId === value;
+        // }))
+    }
+    useEffect(() => {
+        getCaseOnLanding();
+    }, [ caseData ])
 
     const handleSelectedCase = (c) => {
         setSelectedCase(c);
