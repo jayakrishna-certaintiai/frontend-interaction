@@ -52,7 +52,7 @@ const caseSurveysTabData = [ {
   responseDate: "29/06/2024",
   version: "V0.1"
 }, {
-  surveyId: "SV0002",
+  surveyId: "SV0003",
   status: "Initiated",
   sentBy: "Kumar",
   sendDate: "26/06/2024",
@@ -60,7 +60,7 @@ const caseSurveysTabData = [ {
   responseDate: "29/06/2024",
   version: "V0.1"
 }, {
-  surveyId: "SV0002",
+  surveyId: "SV0004",
   status: "Initiated",
   sentBy: "Kumar",
   sendDate: "26/06/2024",
@@ -68,7 +68,7 @@ const caseSurveysTabData = [ {
   responseDate: "29/06/2024",
   version: "V0.1"
 }, {
-  surveyId: "SV0002",
+  surveyId: "SV0005",
   status: "Initiated",
   sentBy: "Kumar",
   sendDate: "26/06/2024",
@@ -76,7 +76,7 @@ const caseSurveysTabData = [ {
   responseDate: "29/06/2024",
   version: "V0.1"
 }, {
-  surveyId: "SV0002",
+  surveyId: "SV0006",
   status: "Initiated",
   sentBy: "Kumar",
   sendDate: "26/06/2024",
@@ -84,7 +84,7 @@ const caseSurveysTabData = [ {
   responseDate: "29/06/2024",
   version: "V0.1"
 }, {
-  surveyId: "SV0002",
+  surveyId: "SV0007",
   status: "Initiated",
   sentBy: "Kumar",
   sendDate: "26/06/2024",

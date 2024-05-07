@@ -1,11 +1,45 @@
 import React from "react";
-import { Box, Table, TableContainer, TablePagination } from "@mui/material";
+import { Box, Button, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import { HiFilter } from "react-icons/hi";
 // import ContactsRndTableBody from "./ContactsRndTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactsRndTableBody from "../ContactDetails/ContactsRndTableBody";
+import CaseAddSurveysModal from "./CaseAddSurveysModal";
+
+const styles = {
+    label: {
+        color: "#404040",
+        fontSize: "14px",
+        fontWeight: 600,
+    },
+    buttonStyle: {
+        mr: 1,
+        borderRadius: "20px",
+        textTransform: "capitalize",
+        backgroundColor: "#9F9F9F",
+        "&:hover": { backgroundColor: "#9F9F9F" },
+    },
+    uploadBoxStyle: {
+        border: "1px dashed #E4E4E4",
+        borderWidth: "2px",
+        ml: 2,
+        mr: 2,
+        borderRadius: "20px",
+        height: "300px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexDirection: "column",
+    },
+    uploadButtonStyle: {
+        borderRadius: "20px",
+        textTransform: "capitalize",
+        backgroundColor: "#00A398",
+        "&:hover": { backgroundColor: "#00A398" },
+    },
+};
 
 const tableData = {
     columns: [
@@ -44,6 +78,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
     const [ filteredCases, setFilteredCases ] = React.useState([]);
     const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
     const [ page, setPage ] = React.useState(0);
+    const [ open, setOpen ] = React.useState(true);
 
     React.useEffect(() => {
         setFilteredCases(data.filter((_, index) => {
@@ -63,58 +98,70 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
         setRowsPerPage(parseInt(event.target.value, 10));
         setPage(0);
     };
+    const handleModalClose = () => {
+        setOpen(!open);
+    }
 
     // setFilteredCases(data);
     return (
         <>
-            <Box
-                sx={{
-                    borderTop: "1px solid #E4E4E4",
-                    p: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                }}
-            >
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                    <UpdationDetails2
-                        items={data?.length}
-                        latestUpdateTime={latestUpdateTime}
-                        modifiedBy={modifiedBy}
-                    />
-                    {useHasAccessToFeature("F036", "P000000009") && (
-                        <HiFilter style={filterIcon} />
-                    )}
-                </Box>
-            </Box>
+
             <Box>
-                <TableContainer
+                <CaseAddSurveysModal open={open}
+                    handleClose={handleModalClose}
+                    data={filteredCases}
+                />
+                <Box
                     sx={{
-                        width: "100%",
-                        maxHeight: "50vh",
-                        overflowX: "auto",
-                        // scrollbarWidth: "none",
-                        // msOverflowStyle: "none",
-                        // "&::-webkit-scrollbar": {
-                        //   display: "none",
-                        // },
+                        borderTop: "1px solid #E4E4E4",
+                        p: 1,
+                        display: "flex",
+                        flexDirection: "column",
                     }}
                 >
-                    <Table stickyHeader aria-label="simple table">
-                        <MiniTableHeader tableData={tableData} />
-                        {
-                            <ContactsRndTableBody filledRows={filteredCases} />
-                        }
-                    </Table>
-                </TableContainer>
-                <TablePagination
-                    rowsPerPageOptions={[ 5, 10, 25 ]}
-                    component="div"
-                    count={data.length}
-                    rowsPerPage={rowsPerPage}
-                    page={page}
-                    onPageChange={handleChangePage}
-                    onRowsPerPageChange={handleChangeRowsPerPage}
-                />
+                    <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
+                        <InputLabel sx={styles.label}>
+                            Case Surveys
+                        </InputLabel>
+                        <Button
+                            variant="contained"
+                            sx={styles.uploadButtonStyle}
+                            onClick={() => handleModalClose()}
+                        >
+                            + Surveys
+                        </Button>
+                    </Box>
+                </Box>
+                <Box>
+                    <TableContainer
+                        sx={{
+                            width: "100%",
+                            maxHeight: "50vh",
+                            overflowX: "auto",
+                            // scrollbarWidth: "none",
+                            // msOverflowStyle: "none",
+                            // "&::-webkit-scrollbar": {
+                            //   display: "none",
+                            // },
+                        }}
+                    >
+                        <Table stickyHeader aria-label="simple table">
+                            <MiniTableHeader tableData={tableData} />
+                            {
+                                <ContactsRndTableBody filledRows={filteredCases} />
+                            }
+                        </Table>
+                    </TableContainer>
+                    <TablePagination
+                        rowsPerPageOptions={[ 5, 10, 25 ]}
+                        component="div"
+                        count={data.length}
+                        rowsPerPage={rowsPerPage}
+                        page={page}
+                        onPageChange={handleChangePage}
+                        onRowsPerPageChange={handleChangeRowsPerPage}
+                    />
+                </Box>
             </Box>
         </>
     );
