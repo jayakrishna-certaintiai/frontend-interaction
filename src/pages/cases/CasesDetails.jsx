@@ -10,9 +10,6 @@ import React, { useContext, useEffect, useState } from "react";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
-import PanelHeader from "../../components/Cases/MainPanel/PanelHeader";
-import PanelTableBody from "../../components/Cases/MainPanel/PanelTableBody";
-import PanelTableHeader from "../../components/Cases/MainPanel/PanelTableHeader";
 import CaseInfoboxHeader from "../../components/Cases/CasesInfoboxHeader";
 import CaseInfoboxTable from "../../components/Cases/CasesInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
@@ -27,7 +24,6 @@ import CustomPagination from "../../components/Common/CustomPagination";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import DetailsTab from "../../components/ContactDetails/DetailsTab";
 import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
-import RndExpenseTab from "../../components/ContactDetails/RndExpenseTab";
 import Salary from "../../components/ContactDetails/Salary";
 import CaseAddProjectModal from "../../components/Cases/CaseAddProjectModal";
 import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
@@ -35,6 +31,7 @@ import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
 import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
 import CaseProjectsTab from "../../components/Cases/CaseProjectsTab";
 import CaseContactTab from "../../components/Cases/CaseContactTab";
+import AddDataModal from "../../components/Cases/AddDataModal";
 
 const caseSurveysTabData = [
   {

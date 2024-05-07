@@ -57,15 +57,31 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           {useHasAccessToFeature("F011", "P000000007") && (
-            <Box sx={{ paddingLeft: "-20px" }}>
-              <img
-                src={MailLogo2}
-                alt="Mail Logo"
-                height="23rem"
-                paddingBottom="0"
-                style={{ cursor: "pointer" }}
+            <Box sx={{ paddingRight: "-10px" }}>
+              <span
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  color: "#FD5707",
+                  fontWeight: 600,
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                  marginRight: "-0.3%",
+                }}
                 onClick={() => setModalOpen(!modalOpen)}
-              />
+              >
+                No Primary Contact assigned
+                <Box sx={{ marginLeft: "8px" }}>
+                  <img
+                    src={MailLogo2}
+                    alt="Mail Logo"
+                    height="23rem"
+                    paddingBottom="0"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => setModalOpen(!modalOpen)}
+                  />
+                </Box>
+              </span>
             </Box>
           )}
           <CaseContactModal

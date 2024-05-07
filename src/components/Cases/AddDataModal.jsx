@@ -1,13 +1,5 @@
 import CancelIcon from "@mui/icons-material/Cancel";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import {
-  Box,
-  Button,
-  InputLabel,
-  Modal,
-  Paper,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Modal, Paper, Typography } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
 import React, { useContext, useEffect, useState } from "react";
@@ -17,7 +9,6 @@ import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
-import CaseExitsModal from "./CaseModalComponets/CaseExistsModal";
 
 const styles = {
   paperStyle: {
@@ -27,7 +18,7 @@ const styles = {
     gap: 2,
     borderRadius: "20px",
     margin: "auto",
-    maxWidth: "90%",
+    maxWidth: "70%",
     width: "35rem",
     maxHeight: "90vh",
     overflowY: "auto",
@@ -76,7 +67,13 @@ const styles = {
     color: "#404040",
     fontSize: "14px",
   },
-
+  inputBase: {
+    borderRadius: "20px",
+    height: "40px",
+    border: "1px solid #E4E4E4",
+    pl: 1,
+    mb: 0.5,
+  },
   topBoxStyle: {
     borderBottom: "1px solid #E4E4E4",
     px: 2.5,
@@ -84,33 +81,11 @@ const styles = {
     py: 1,
   },
   textFiled: {
-    width: "530px",
+    width: "500px",
   },
 };
 
-function getYears(startYear = 1950, endYear = 2100) {
-  const years = [];
-  for (let year = startYear; year <= endYear; year++) {
-    years.push(`${year}`);
-  }
-  return years;
-}
-const AccYears = getYears();
-
 const validationSchema = yup.object({
-  caseTypeId: yup.string("Select Case Type").required("Case Type is required"),
-  companyId: yup
-    .string("Select Client Name")
-    .required("Client Name is required"),
-  countryId: yup
-    .string("Select Client Location")
-    .required("Client Location is required"),
-  accountingYear: yup
-    .string("Select your Accounting Year")
-    .required("Accounting Year is required"),
-  assessmentYear: yup
-    .string("Select your Assessment Year")
-    .required("Assessment Year is required"),
   // primaryContactId: yup
   //   .string("Select Primary Conatct")
   //   .required("Primary Conatct is required"),
@@ -127,39 +102,18 @@ const AddDataModal = ({
 }) => {
   const [visibility, setVisibility] = useState({
     contact: false,
-    caseContext: false,
-    additionalDetails: false,
-    keydates: false,
   });
   const { clientData, fetchClientData } = useContext(ClientContext);
   const [Contacts, setContacts] = useState([]);
-  const [countries, setCountries] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
-  const [caseType, setCaseType] = useState([]);
-  const [accounting_year, setAccounting_year] = useState("");
-  const [assessment_year, setAssessment_year] = useState("");
-  const [existingCases, setExistingCases] = useState([]);
-  const [isCaseExist, setIsCaseExist] = useState(false);
-
-  const currentYear = new Date().getFullYear().toString();
 
   const addProjectFormik = useFormik({
     initialValues: {
       caseTypeId: null,
-      accountingYear: (parseInt(currentYear) - 1).toString(),
-      assessmentYear: currentYear,
-      companyId: null,
-      countryId: null,
       primaryContactId: null,
       primaryContactCaseRoleId: null,
       primaryContactEmail: null,
       primaryContactRole: null,
-      caseDescription: null,
-      caseCompletionStrategy: null,
-      collateDate: null,
-      reportGenerationDate: null,
-      submissiondate: null,
-      additionalInformation: null,
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
@@ -179,30 +133,16 @@ const AddDataModal = ({
         );
         setContacts(response?.data.data);
 
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/company/${localStorage.getItem(
-            "userid"
-          )}/countries`
-        );
-        setCountries(response1?.data.data);
-
         const response2 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseroles`
         );
         setCaseRoles(response2?.data.data);
-
-        const response3 = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/casetypes`
-        );
-        setCaseType(response3?.data.data);
       } catch (error) {
         console.error(error);
       }
     };
     fetchData();
   }, []);
-
-  const [errors, setErrors] = useState({});
 
   const toggleVisibility = (key) => {
     setVisibility((prevState) => ({
@@ -227,32 +167,18 @@ const AddDataModal = ({
       );
       const { caseCompositionExists, casesWithSameComposition, caseData } =
         response?.data?.data;
-      if (caseCompositionExists && !isForceAdd) {
-        setExistingCases(casesWithSameComposition);
-        setIsCaseExist(true);
-        toast.dismiss();
-      } else {
-        handleClose();
-        handleFetchAllCases();
-        addProjectFormik.resetForm();
-        toast.dismiss();
-        toast.success(
-          `Your Case is successfully Created. Case iD- ${caseData?.caseCode}`
-        );
-      }
-      return response;
     } catch (error) {
       toast.dismiss();
       toast.error(
         error?.response?.data.message ||
-          "Failed to adding new Case. Server Error !"
+          "Failed to adding new Primary Contact. Server Error !"
       );
       console.error(error);
     }
   };
 
   useEffect(() => {
-    const { primaryContactId, accountingYear } = addProjectFormik.values;
+    const { primaryContactId } = addProjectFormik.values;
     addProjectFormik.setFieldValue(
       "primaryContactEmail",
       primaryContactId
@@ -267,29 +193,9 @@ const AddDataModal = ({
             ?.employeeTitle
         : null
     );
-    setAccounting_year(accountingYear);
-  }, [
-    addProjectFormik.values.primaryContactId,
-    addProjectFormik.values.accountingYear,
-  ]);
+  }, [addProjectFormik.values.primaryContactId]);
 
-  useEffect(() => {
-    const { assessmentYear } = addProjectFormik.values;
-    setAssessment_year(assessmentYear);
-  }, [addProjectFormik.values.assessmentYear]);
-
-  useEffect(() => {
-    // console.log(addProjectFormik.values);
-  }, [addProjectFormik.values]);
-
-  const forceCaseAdd = () => {
-    setIsCaseExist(false);
-    addCase(addProjectFormik.values, true);
-  };
-
-  const handleCaseExistModal = (view) => {
-    setIsCaseExist(view);
-  };
+  useEffect(() => {}, [addProjectFormik.values]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -315,9 +221,12 @@ const AddDataModal = ({
         </Box>
         <form onSubmit={addProjectFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
+            {/* <Typography sx={{ fontWeight: 600, px: 2 }}>
+              Basic Details
+            </Typography> */}
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Primary Contact Name"
+                label="Primary Contact"
                 name="primaryContactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -325,25 +234,6 @@ const AddDataModal = ({
                   id: item.contactId,
                   name: item.firstName + " " + item.lastName,
                 }))}
-              />
-            </Box>
-
-            <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
-              <InputBox
-                disabled={true}
-                label="Primary Contact Email"
-                name="primaryContactEmail"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
-                disabled={true}
-                label="Primary Contact Title"
-                name="primaryContactRole"
-                width={styles.textFiled}
-                formik={addProjectFormik}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -358,33 +248,42 @@ const AddDataModal = ({
                 }))}
               />
             </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <SelectBox
-                label="Choose Association"
-                name="chooseAssociation"
+            <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
+              <InputBox
+                disabled={true}
+                label="Primary Contact Email"
+                name="primaryContactEmail"
                 width={styles.textFiled}
                 formik={addProjectFormik}
-                selectOptions={caseRoles?.map((item) => ({
-                  id: item.caseRoleId,
-                  name: item.caseRoleName,
-                }))}
+              />
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
+              <InputBox
+                disabled={true}
+                label="Primary Contact Title"
+                name="primaryContactRole"
+                width={styles.textFiled}
+                formik={addProjectFormik}
               />
             </Box>
           </Box>
-          {/* <CaseExitsModal
-            forceCaseAdd={forceCaseAdd}
-            isCaseExist={isCaseExist}
-            existCases={existingCases}
-            handleCaseExistModal={handleCaseExistModal}
-          /> */}
+          {/* <Box sx={{ ...styles.flexBox, border: "none" }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            ></Box>
+          </Box> */}
           <Box sx={styles.buttonBox}>
-            {/* <Button
+            <Button
               variant="contained"
               sx={styles.buttonStyle}
               onClick={handleClose}
             >
               Cancel
-            </Button> */}
+            </Button>
             <Button
               variant="contained"
               sx={styles.uploadButtonStyle}

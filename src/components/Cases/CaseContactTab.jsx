@@ -1,15 +1,18 @@
 import AddIcon from "@mui/icons-material/Add";
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 // import CaseContactModal from "../Cases/CaseContactModal";
-import CaseContactDetails from "../../components/Cases/CaseContactDetails";
+import CasesTableBody from "../../components/Cases/CasesTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import AddDataModal from "./AddDataModal";
+import TableHeader from "../../components/Common/TableHeader";
+import { CaseContext } from "../../context/CaseContext";
+import CaseContactDetails from "./CaseContactDetails";
 
 const tableData = {
   columns: [
@@ -19,7 +22,6 @@ const tableData = {
     "Role",
     "Phone Number",
     "Association",
-    "",
   ],
   rows: [
     {
@@ -35,6 +37,7 @@ const tableData = {
 function CaseContactTab({ data, comId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
 
   const fetchCompanyData = async () => {
     try {
@@ -48,6 +51,8 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
       console.error(error);
     }
   };
+  const { caseData } = useContext(CaseContext);
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     fetchCompanyData();
@@ -96,13 +101,8 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          {/* <UpdationDetails2
-            items={data?.length}
-            latestUpdateTime={latestUpdateTime}
-            modifiedBy={modifiedBy}
-          /> */}
           <Box sx={{ mt: "10px" }}>
-            <b>Case Contacts</b>
+            <b>Case Contacts :</b>
           </Box>
           {useHasAccessToFeature("F011", "P000000007") && (
             <Button
@@ -119,7 +119,7 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
               onClick={() => setModalOpen(!modalOpen)}
             >
               <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-              New Contact
+              New Case Contact
             </Button>
           )}
           <AddDataModal
@@ -131,7 +131,7 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
         </Box>
       </Box>
       <Box>
-        <TableContainer
+        {/* <TableContainer
           sx={{
             width: "100%",
             overflowX: "auto",
@@ -141,6 +141,17 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
           <Table aria-label="simple table" stickyHeader>
             <MiniTableHeader tableData={tableData} />
             <CaseContactDetails filledRows={data} />
+          </Table>
+        </TableContainer> */}
+
+        <TableContainer>
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <TableHeader tableData={tableData} />
+            <CaseContactDetails
+              data={caseData}
+              currentPage={currentPage}
+              itemsPerPage={itemsPerPage}
+            />
           </Table>
         </TableContainer>
       </Box>

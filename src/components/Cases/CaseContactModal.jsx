@@ -7,9 +7,10 @@ import InputBox from "../Common/InputBox";
 import { ClientContext } from "../../context/ClientContext";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
-import MailLogo from "../../components/Cases/MainPanel/img/pc.png";
+import Mail from "../../components/Cases/MainPanel/img/mail.png";
 import AddDataModal from "../../components/Cases/AddDataModal";
 import toast, { Toaster } from "react-hot-toast";
+import MailPrimaryModal from "../../components/Cases/MailPrimaryModal";
 
 const styles = {
   paperStyle: {
@@ -82,6 +83,8 @@ const CaseContactModal = ({
   const [Contacts, setContacts] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
   const [clientsData, setClientsData] = useState(null);
+  const [interactionOpen, setinteractionOpen] = React.useState(false);
+  const [selectedEmail, setSelectedEmail] = React.useState("");
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -92,6 +95,37 @@ const CaseContactModal = ({
       primaryContactRole: null,
     },
   });
+  const handleSendMail = async (recieversEmail, description, subject, cc) => {
+    console.log(
+      "reciever's email :",
+      recieversEmail,
+      "/n Description :",
+      description,
+      "/n Subject :",
+      subject,
+      "/n CC :",
+      cc
+    );
+    handleModalClose("abc");
+    try {
+      toast.loading("Sending an Email...");
+      const res = await axios.post(
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/mail`,
+        {
+          toMail: recieversEmail,
+          subject: subject,
+          message: description,
+          ccMails: cc,
+        }
+      );
+      toast.dismiss();
+      toast.success("Email has been sent...");
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.message || "Failed to send Email. Server error!");
+      console.error(error);
+    }
+  };
 
   const handleChange = (e) => {
     setContactData({ ...contactData, [e.target.name]: e.target.value });
@@ -131,6 +165,10 @@ const CaseContactModal = ({
 
   const handleModalClose = () => {
     setModalOpen(false);
+  };
+  const handleModalClose1 = (value) => {
+    setinteractionOpen(false);
+    // handleClose();
   };
 
   // const handleAddContact = () => {
@@ -228,18 +266,35 @@ const CaseContactModal = ({
             sx={{
               display: "flex",
               alignItems: "center",
-              marginTop: "20px",
+              marginTop: "10px",
               ...styles.flexBoxItem,
             }}
           >
-            <span style={{ marginRight: "0.5rem" }}>Fetch Information</span>
-            <img
-              src={MailLogo}
-              alt="Mail Logo"
-              height="23rem"
-              style={{ cursor: "pointer" }}
-            />
+            Fetch Information
+            <Typography
+              variant="body2"
+              sx={{
+                color: "#29B1A8",
+                fontSize: "13px",
+                cursor: "pointer",
+                textDecoration: "underline",
+              }}
+              onClick={() => setinteractionOpen(!interactionOpen)}
+            >
+              <img
+                src={Mail}
+                alt="Mail Logo"
+                height="25rem"
+                style={{ cursor: "pointer" }}
+              />
+            </Typography>
           </Box>
+          <MailPrimaryModal
+            open={interactionOpen}
+            handleClose={handleModalClose1}
+            recieversEmail={selectedEmail}
+            handleSendMail={handleSendMail}
+          />
         </Box>
       </Paper>
     </Modal>
