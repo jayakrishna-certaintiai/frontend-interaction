@@ -135,7 +135,7 @@ const CaseProjectsTab = ({ company }) => {
     const [anchorEl, setAnchorEl] = useState(null);
     const [selectedIndex, setSelectedIndex] = useState(null);
 
-    const handleClick = (event, index) => {
+    const handleSubmenuClick = (event, index) => {
         setAnchorEl(event.currentTarget);
         setSelectedIndex(index);
     };
@@ -146,6 +146,8 @@ const CaseProjectsTab = ({ company }) => {
     };
 
     const fetchAddedCaseProjects = async () => {
+        setAnchorEl(null);
+        setSelectedIndex(null);
         setLoading(true);
         setCaseProjects([]);
         try {
@@ -318,7 +320,7 @@ const CaseProjectsTab = ({ company }) => {
                                                 <TableCell sx={styles?.cellStyle}>
                                                     <MoreVertIcon
                                                         sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
-                                                        onClick={(event) => handleClick(event, rowIndex)}
+                                                        onClick={(event) => handleSubmenuClick(event, rowIndex)}
                                                     />
                                                     <Menu
                                                         anchorEl={anchorEl}
