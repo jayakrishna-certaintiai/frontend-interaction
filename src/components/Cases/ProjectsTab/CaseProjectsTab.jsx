@@ -4,6 +4,8 @@ import {
     Button,
     CircularProgress,
     InputLabel,
+    Menu,
+    MenuItem,
     Paper,
     Table,
     TableBody,
@@ -22,7 +24,7 @@ import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
-
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 const styles = {
     flexBoxItem: {
@@ -124,14 +126,26 @@ const styles = {
 const CaseProjectsTab = ({ company }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
-    const [companyProjects, setCaseProjects] = useState(null);
+    const [caseProjects, setCaseProjects] = useState(null);
     const [page, setPage] = React.useState(0);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [loading, setLoading] = useState(false);
     const [open, setOpen] = useState(true);
     const { selectedCase } = useContext(CaseContext);
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [selectedIndex, setSelectedIndex] = useState(null);
 
-    const fetchData = async () => {
+    const handleClick = (event, index) => {
+        setAnchorEl(event.currentTarget);
+        setSelectedIndex(index);
+    };
+
+    const handleAnchorClose = () => {
+        setAnchorEl(null);
+        setSelectedIndex(null);
+    };
+
+    const fetchAddedCaseProjects = async () => {
         setLoading(true);
         setCaseProjects([]);
         try {
@@ -158,21 +172,32 @@ const CaseProjectsTab = ({ company }) => {
         }
     };
 
+    const handleRemoveProject = async (projectId) => {
+        try {
+            const response = await axios.put(
+                `${BaseURL}/api/v1/case/${localStorage.getItem(
+                    "userid"
+                )}/projects/${projectId}/remove`
+            );
+            if(response?.data?.success) fetchAddedCaseProjects();
+        } catch (error) {
+            console.error(error);
+        }
+    }
     useEffect(() => {
-        fetchData();
+        fetchAddedCaseProjects();
     }, [company]);
 
     useEffect(() => {
-        if (companyProjects) {
-            const filteredData = companyProjects?.filter(
+        if (caseProjects) {
+            const filteredData = caseProjects?.filter(
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.projectId?.toString()?.includes(search)
-                // Add more conditions as needed
             );
             setFilteredProject(filteredData);
         }
-    }, [companyProjects, search]);
+    }, [caseProjects, search]);
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -192,6 +217,8 @@ const CaseProjectsTab = ({ company }) => {
                 open={open}
                 company={company}
                 handleClose={handleModalClose}
+                caseProjects={caseProjects}
+                fetchAddedCaseProjects={fetchAddedCaseProjects}
             />
             <Paper sx={{ ...styles.paperStyle, ...(!open ? { display: "none" } : {}) }}>
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
@@ -227,7 +254,7 @@ const CaseProjectsTab = ({ company }) => {
                                             backgroundColor: "#ECECEC",
                                         }}
                                     >
-                                        Project ID
+                                        Project Contact
                                     </TableCell>
                                     <TableCell
                                         sx={{
@@ -236,7 +263,7 @@ const CaseProjectsTab = ({ company }) => {
                                             backgroundColor: "#ECECEC",
                                         }}
                                     >
-                                        Sector
+                                        R&D Value
                                     </TableCell>
                                     <TableCell
                                         sx={{
@@ -245,16 +272,7 @@ const CaseProjectsTab = ({ company }) => {
                                             backgroundColor: "#ECECEC",
                                         }}
                                     >
-                                        Project Manager
-                                    </TableCell>
-                                    <TableCell
-                                        sx={{
-                                            ...styles?.cellStyle,
-                                            textAlign: "left",
-                                            backgroundColor: "#ECECEC",
-                                        }}
-                                    >
-                                        R&D Hours
+                                        Weight
                                     </TableCell>
                                     <TableCell
                                         sx={{
@@ -265,12 +283,20 @@ const CaseProjectsTab = ({ company }) => {
                                     >
                                         Project Value
                                     </TableCell>
+                                    <TableCell
+                                        sx={{
+                                            ...styles?.cellStyle,
+                                            textAlign: "left",
+                                            backgroundColor: "#ECECEC",
+                                        }}>
+                                        Action
+                                    </TableCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
                                 {filteredProject
                                     ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                                    ?.map((row, index) => {
+                                    ?.map((row, rowIndex) => {
                                         return (
                                             <TableRow
                                                 hover
@@ -279,22 +305,32 @@ const CaseProjectsTab = ({ company }) => {
                                                 sx={{ cursor: "pointer" }}
                                             >
                                                 <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
+                                                <ContactTableCell id={row?.contactId} name={`${row?.FirstName + " " + row?.LastName}`} />
                                                 <TableCell sx={styles?.cellStyle}>
-                                                    <Tooltip title={row?.projectId || ""}>
-                                                        <span>
-                                                            {row?.projectId?.length > 10 ? `${row?.projectId?.substring(0, 10)}...` : row?.projectId || ""}
-                                                        </span>
-                                                    </Tooltip>
+                                                    {row?.RnDExpenseCumulative || ""}
                                                 </TableCell>
                                                 <TableCell sx={styles?.cellStyle}>
-                                                    {row?.projectsIndustry || ""}
-                                                </TableCell>
-                                                <ContactTableCell id={row?.contactId} name={`${row?.firstName + " " + row?.lastName}`} />
-                                                <TableCell sx={styles?.cellStyle}>
-                                                    {row?.RnDHoursCumulative || ""}
+                                                    {(row?.RnDExpensePercentage || "") + "%"}
                                                 </TableCell>
                                                 <TableCell sx={styles?.cellStyle}>
-                                                    {row?.RnDHoursCumulative || ""}
+                                                    {row?.TotalExpense || ""}
+                                                </TableCell>
+                                                <TableCell sx={styles?.cellStyle}>
+                                                    <MoreVertIcon
+                                                        sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
+                                                        onClick={(event) => handleClick(event, rowIndex)}
+                                                    />
+                                                    <Menu
+                                                        anchorEl={anchorEl}
+                                                        open={Boolean(anchorEl) && selectedIndex === rowIndex}
+                                                        onClose={handleAnchorClose}
+                                                    >
+                                                        <MenuItem onClick={handleAnchorClose}>Go To Survey</MenuItem>
+                                                        <MenuItem onClick={() => handleRemoveProject(row?.projectId)}>
+                                                            Remove Project
+                                                        </MenuItem>
+                                                        <MenuItem onClick={handleAnchorClose}>Flag Project</MenuItem>
+                                                    </Menu>
                                                 </TableCell>
                                             </TableRow>
                                         );

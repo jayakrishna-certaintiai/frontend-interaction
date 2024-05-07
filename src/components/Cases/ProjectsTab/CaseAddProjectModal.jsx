@@ -126,7 +126,7 @@ const styles = {
         py: 1,
     },
 };
-const CaseAddProjectModal = ({ open, company, handleClose }) => {
+const CaseAddProjectModal = ({ open, company, handleClose, caseProjects,fetchAddedCaseProjects }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [portfolioName, setPortfolioName] = useState("");
@@ -138,8 +138,7 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
     const [nameVal, setNameVal] = useState(false);
     const [companyVal, setCompanyVal] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
-    const { selectedCase } = useContext(CaseContext);
-
+    const { detailedCase } = useContext(CaseContext);
     useEffect(() => {
         console.log("selected", selected);
     }, [selected]);
@@ -149,10 +148,14 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
         setCompanyProjects([]);
         try {
             if (company) {
+                const queryParams = new URLSearchParams();
+                if (detailedCase?.companyId) queryParams.append("clientId", detailedCase.companyId);
+                if (detailedCase?.accountingYear) queryParams.append("accountingYear", detailedCase.accountingYear);
+                const queryString = queryParams.toString();
                 const response3 = await axios.get(
-                    `${BaseURL}/api/v1/company/${localStorage.getItem(
+                    `${BaseURL}/api/v1/case/${localStorage.getItem(
                         "userid"
-                    )}/${company}/get-projects-by-company`
+                    )}/projects${queryString ? `?${queryString}` : ""}`
                 );
                 setCompanyProjects(response3.data.data);
                 setSelected([]);
@@ -177,7 +180,11 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
 
     useEffect(() => {
         fetchData();
-    }, [company]);
+    }, [company,caseProjects]);
+
+    useEffect(() => {
+        fetchData();
+    }, []);
 
     useEffect(() => {
         if (companyProjects) {
@@ -206,7 +213,7 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
         if (!disabled) {
             const selectedIndex = selected.indexOf(id);
             let newSelected = [];
-    
+
             if (selectedIndex === -1) {
                 newSelected = newSelected.concat(selected, id);
             } else if (selectedIndex === 0) {
@@ -222,7 +229,7 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
             setSelected(newSelected);
         }
     };
-    
+
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
     };
@@ -234,13 +241,13 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
     const isSelected = (id) => selected.indexOf(id) !== -1;
 
     const handleFormSubmit = async () => {
-        if (!nameVal && !companyVal && !projectVal) {
+        if (!projectVal) {
             const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
             )}/projects/add`;
             const data = {
                 projectId: selected,
-                caseId: selectedCase?.caseId,
+                caseId: detailedCase?.caseId,
             };
 
             toast.promise(
@@ -250,6 +257,7 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
                         // fetchParentData();
                         // setPortfolioName("");
                         // setCompany("");
+                        fetchAddedCaseProjects();
                         handleClose();
                     }
                     return response;
@@ -262,30 +270,12 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
                         response?.data?.error?.message || "Failed to adding new Projects to Case.",
                 }
             );
-        } else {
-            CheckValidation();
         }
+        // else {
+        //     CheckValidation();
+        // }
     };
-    const CheckValidation = () => {
-        if (portfolioName === "") {
-            setNameVal(true);
-        }
-        if (portfolioName !== "") {
-            setNameVal(false);
-        }
-        if (company === null) {
-            setCompanyVal(true);
-        }
-        if (company !== null) {
-            setCompanyVal(false);
-        }
-        if (selected.length === 0) {
-            setProjectVal(true);
-        }
-        if (selected.length !== 0) {
-            setProjectVal(false);
-        }
-    };
+
     useEffect(() => {
         if (selected.length === 0) {
             setProjectVal(true);
@@ -414,36 +404,32 @@ const CaseAddProjectModal = ({ open, company, handleClose }) => {
                                             sx={{ cursor: "pointer" }}
                                         >
                                             <TableCell padding="checkbox">
-                                                <Tooltip title={row?.caseId || ''} disableHoverListener={!row?.caseId}>
-                                                    <div style={{ color: row?.caseId ? 'initial' : '#9E9E9E' }}>
+                                                <Tooltip title={"Already associated with caseId- " + row?.caseCode || ''} disableHoverListener={!row?.caseCode}>
+                                                    <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                         <Checkbox
                                                             color="primary"
                                                             checked={isItemSelected}
                                                             inputProps={{
                                                                 "aria-labelledby": labelId,
                                                             }}
-                                                            disabled={!!row?.caseId}
+                                                            disabled={!!row?.caseCode}
                                                         />
                                                     </div>
                                                 </Tooltip>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <TableCell sx={styles?.cellStyle}>
-                                                <Tooltip title={row?.projectId || ""}>
-                                                    <span>
-                                                        {row?.projectId?.length > 10 ? `${row?.projectId?.substring(0, 10)}...` : row?.projectId || ""}
-                                                    </span>
-                                                </Tooltip>
+                                                {row?.projectIdentifier}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.projectsIndustry || ""}
                                             </TableCell>
-                                            <ContactTableCell id={row?.contactId} name={`${row?.firstName + " " + row?.lastName}`} />
+                                            <ContactTableCell id={row?.contactId} name={`${row?.FirstName + " " + row?.LastName}`} />
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.RnDHoursCumulative || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.RnDHoursCumulative || ""}
+                                                {row?.TotalExpense || ""}
                                             </TableCell>
                                         </TableRow>
                                     );
