@@ -10,10 +10,12 @@ import {
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
-import CompanyTableCell from "../Common/CompanyTableCell";
+import ContactTableCell from "../Common/ContactTableCell";
 import { CaseContext } from "../../context/CaseContext";
 import MailLogo from "../../components/Cases/MainPanel/img/pc.png";
 import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
+import AddDataModal from "./AddDataModal";
+import CaseContactModal from "./CaseContactModal";
 
 const styles = {
   boxStyle: {
@@ -57,7 +59,7 @@ const styles = {
   },
 };
 
-function CaseInfoboxTable({ info }) {
+function CaseInfoboxTable({ info, row }) {
   const { detailedCase } = React.useContext(CaseContext);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -92,7 +94,7 @@ function CaseInfoboxTable({ info }) {
                   {detailedCase?.caseOwnerName}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {formattedDate(detailedCase?.createdOn).split(" ")[ 0 ]}
+                  {formattedDate(detailedCase?.createdOn).split(" ")[0]}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.fiscalYear}
@@ -115,18 +117,26 @@ function CaseInfoboxTable({ info }) {
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
+                  {/* <ContactTableCell
+                    id={row?.contactId}
+                    name={`${row?.contactName || ""}`}
+                  /> */}
                   {detailedCase?.primaryContactName ? (
+                    // <Link to={`/ContactTableCell/${row?.contactId}`}>
+                    //   {row?.contactName || ""}
                     <Box
                       sx={{
                         display: "flex",
                         alignItems: "center",
                         color: "#29B1A8",
+                        textDecoration: "underline",
                       }}
                     >
                       {detailedCase.primaryContactName}
                       <img src={MailLogo} alt="Mail Logo" height="23rem" />
                     </Box>
                   ) : (
+                    // </Link>
                     <>
                       <Box
                         sx={{
@@ -134,11 +144,16 @@ function CaseInfoboxTable({ info }) {
                           alignItems: "center",
                           color: "#FD5707",
                           fontWeight: 600,
+                          textDecoration: "underline",
                         }}
                       >
-                        <p style={{ marginRight: "0.5rem" }}>
+                        {/* <p style={{ marginRight: "0.5rem" }}>
                           No Primary Contact available
-                        </p>
+                          <CaseContactModal
+                            open={modalOpen}
+                            handleClose={handleModalClose}
+                          />
+                        </p> */}
                         <PrimaryContactModal
                           open={modalOpen}
                           handleClose={handleModalClose}
@@ -151,7 +166,7 @@ function CaseInfoboxTable({ info }) {
                   {
                     formattedDate(detailedCase?.submissionDeadline).split(
                       " "
-                    )[ 0 ]
+                    )[0]
                   }
                 </TableCell>
               </TableRow>
