@@ -2,12 +2,12 @@ import { TableBody, TableCell, TableRow } from "@mui/material";
 import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
 import { styled } from "@mui/material/styles";
 import React from "react";
-import ContactTableCell from "../Common/ContactTableCell";
-import NewInteractionModal from "../Common/NewInteractionModal";
+import ContactTableCell from "../../Common/ContactTableCell";
+import NewInteractionModal from "../../Common/NewInteractionModal";
 import axios from "axios";
-import { BaseURL } from "../../constants/Baseurl";
+import { BaseURL } from "../../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
-import { CaseContext } from "../../context/CaseContext";
+import { CaseContext } from "../../../context/CaseContext";
 
 const cellStyle = {
   whiteSpace: "nowrap",

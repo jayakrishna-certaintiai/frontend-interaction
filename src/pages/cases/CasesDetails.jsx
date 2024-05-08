@@ -28,10 +28,10 @@ import Salary from "../../components/ContactDetails/Salary";
 import CaseAddProjectModal from "../../components/Cases/CaseAddProjectModal";
 import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
-import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
+import PrimaryContactModal from "../../components/Cases/ContactTab/PrimaryContactModal";
 import CaseProjectsTab from "../../components/Cases/CaseProjectsTab";
-import CaseContactTab from "../../components/Cases/CaseContactTab";
-import AddDataModal from "../../components/Cases/AddDataModal";
+import CaseContactTab from "../../components/Cases/ContactTab/CaseContactTab";
+import AddDataModal from "../../components/Cases/ContactTab/AddDataModal";
 
 const caseSurveysTabData = [
   {
