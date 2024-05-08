@@ -7,6 +7,8 @@ import { HiFilter } from "react-icons/hi";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactsRndTableBody from "../ContactDetails/ContactsRndTableBody";
 import CaseAddSurveysModal from "./CaseAddSurveysModal";
+import toast from "react-hot-toast";
+import NewInteractionModal from "../Common/NewInteractionModal";
 
 const styles = {
     label: {
@@ -79,6 +81,8 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
     const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
     const [ page, setPage ] = React.useState(0);
     const [ open, setOpen ] = React.useState(true);
+    const [ interactionOpen, setinteractionOpen ] = React.useState(false);
+    const [ selectedEmail, setSelectedEmail ] = React.useState("");
 
     React.useEffect(() => {
         setFilteredCases(data.filter((_, index) => {
@@ -98,8 +102,36 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
         setRowsPerPage(parseInt(event.target.value, 10));
         setPage(0);
     };
-    const handleModalClose = () => {
-        setOpen(!open);
+    // const handleModalClose = () => {
+    //     setOpen(!open);
+    // }
+
+    const handleUploadClick = (val) => {
+        console.log("Opening email modal", val);
+        setSelectedEmail(val);
+        setinteractionOpen(true);
+    };
+
+    const handleModalClose = (value) => {
+        setinteractionOpen(false);
+        // handleClose();
+    };
+
+    const handleSendMail = async (recieversEmail, description, subject, cc) => {
+        console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n Subject :", subject, "/n CC :", cc);
+        handleModalClose("abc");
+        try {
+            toast.loading("Sending an Email...");
+            // const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
+            //   "userid"
+            // )}/mail`, { toMail: recieversEmail, subject: subject, message: description, ccMails: cc });
+            toast.dismiss();
+            toast.success("Email has been sent...");
+        } catch (error) {
+            toast.dismiss();
+            toast.error(error?.message || "Failed to send Email. Server error!");
+            console.error(error);
+        }
     }
 
     // setFilteredCases(data);
@@ -126,7 +158,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={() => handleModalClose()}
+                            onClick={() => handleUploadClick("email")} selectedEmail={selectedEmail}
                         >
                             + Surveys
                         </Button>
@@ -163,6 +195,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                     />
                 </Box>
             </Box>
+            <NewInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} />
         </>
     );
 };

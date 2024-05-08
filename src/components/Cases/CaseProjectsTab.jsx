@@ -120,13 +120,13 @@ const styles = {
 };
 
 const CaseProjectsTab = ({ company }) => {
-    const [search, setSearch] = useState("");
-    const [filteredProject, setFilteredProject] = useState([]);
-    const [companyProjects, setCompanyProjects] = useState(null);
-    const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
-    const [loading, setLoading] = useState(false);
-    const [open, setOpen] = useState(true);
+    const [ search, setSearch ] = useState("");
+    const [ filteredProject, setFilteredProject ] = useState([]);
+    const [ companyProjects, setCompanyProjects ] = useState(null);
+    const [ page, setPage ] = React.useState(0);
+    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
+    const [ loading, setLoading ] = useState(false);
+    const [ open, setOpen ] = useState(true);
 
     const fetchData = async () => {
         setLoading(true);
@@ -157,7 +157,7 @@ const CaseProjectsTab = ({ company }) => {
 
     useEffect(() => {
         fetchData();
-    }, [company]);
+    }, [ company ]);
 
     useEffect(() => {
         if (companyProjects) {
@@ -169,7 +169,7 @@ const CaseProjectsTab = ({ company }) => {
             );
             setFilteredProject(filteredData);
         }
-    }, [companyProjects, search]);
+    }, [ companyProjects, search ]);
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -325,7 +325,7 @@ const CaseProjectsTab = ({ company }) => {
                         )}
                     </TableContainer>
                     <TablePagination
-                        rowsPerPageOptions={[5, 10, 25]}
+                        rowsPerPageOptions={[ 5, 10, 25 ]}
                         component="div"
                         count={filteredProject.length}
                         rowsPerPage={rowsPerPage}

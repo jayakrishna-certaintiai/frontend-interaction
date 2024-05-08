@@ -34,6 +34,8 @@ import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
 import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
 import CaseProjectsTab from "../../components/Cases/CaseProjectsTab";
+import toast from "react-hot-toast";
+import NewInteractionModal from "../../components/Common/NewInteractionModal";
 
 const caseSurveysTabData = [ {
   surveyId: "SV0001",
@@ -621,6 +623,7 @@ function CaseDetails() {
           </Box>
         </Box>
       </Box>
+
     </>
   );
 }
