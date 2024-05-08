@@ -139,9 +139,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, caseProjects,fetchAdd
     const [companyVal, setCompanyVal] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    useEffect(() => {
-        console.log("selected", selected);
-    }, [selected]);
 
     const fetchData = async () => {
         setLoading(true);

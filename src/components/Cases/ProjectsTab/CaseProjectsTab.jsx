@@ -181,14 +181,29 @@ const CaseProjectsTab = ({ company }) => {
                     "userid"
                 )}/projects/${projectId}/remove`
             );
-            if(response?.data?.success) fetchAddedCaseProjects();
+            if (response?.data?.success) fetchAddedCaseProjects();
         } catch (error) {
             console.error(error);
         }
     }
+
+    const handleFlagProject = async (projectId, caseFlag) => {
+        try {
+            const response = await axios.post(
+                `${BaseURL}/api/v1/case/${localStorage.getItem(
+                    "userid"
+                )}/caseFlag`,
+                { projectId: projectId, caseId: selectedCase?.caseId, caseFlag: !caseFlag }
+            );
+            if (response?.data?.success) fetchAddedCaseProjects();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     useEffect(() => {
         fetchAddedCaseProjects();
-    }, [company]);
+    }, [selectedCase]);
 
     useEffect(() => {
         if (caseProjects) {
@@ -304,10 +319,16 @@ const CaseProjectsTab = ({ company }) => {
                                                 hover
                                                 tabIndex={-1}
                                                 key={row.id}
-                                                sx={{ cursor: "pointer" }}
+                                                sx={{ cursor: "pointer", backgroundColor: (row?.caseFlag ? "#F4C4AE" : "") }}
                                             >
                                                 <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
-                                                <ContactTableCell id={row?.contactId} name={`${row?.FirstName + " " + row?.LastName}`} />
+                                                {(row?.FirstName + row?.LastName && row?.contactId)?
+                                                    <ContactTableCell id={row?.contactId} name={`${row?.FirstName + " " + row?.LastName}`} />
+                                                    :
+                                                    <TableCell sx={{...styles?.cellStyle, color:"#FD5707"}}>
+                                                        Add Project Manager
+                                                    </TableCell>
+                                                }
                                                 <TableCell sx={styles?.cellStyle}>
                                                     {row?.RnDExpenseCumulative || ""}
                                                 </TableCell>
@@ -331,7 +352,11 @@ const CaseProjectsTab = ({ company }) => {
                                                         <MenuItem onClick={() => handleRemoveProject(row?.projectId)}>
                                                             Remove Project
                                                         </MenuItem>
-                                                        <MenuItem onClick={handleAnchorClose}>Flag Project</MenuItem>
+                                                        <MenuItem onClick={() =>
+                                                            handleFlagProject(row?.projectId, row?.caseFlag)
+                                                        }>
+                                                            {row?.caseFlag ? "Remove Flag" : "Flag Project"}
+                                                        </MenuItem>
                                                     </Menu>
                                                 </TableCell>
                                             </TableRow>
