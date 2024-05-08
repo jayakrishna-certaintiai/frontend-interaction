@@ -13,9 +13,9 @@ import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
 import OtpInput from "react-otp-input";
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import SetUp2faStep from "../../pages/login/SetUp2faStep";
-import toast, { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from "react-hot-toast";
 import { NotificationContext } from "../../context/NotificationContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 
@@ -49,7 +49,7 @@ const styles = {
   bluetxt: {
     color: "blue",
     marginBottom: "2%",
-    fontWeight: 500
+    fontWeight: 500,
   },
   otpInput: {
     height: "1%",
@@ -118,7 +118,7 @@ const styles = {
   },
 };
 
-function SignIn({setIsLoginView}) {
+function SignIn({ setIsLoginView }) {
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);
@@ -159,7 +159,7 @@ function SignIn({setIsLoginView}) {
   });
 
   const handleVerify = async () => {
-    toast.loading('Verifying...');
+    toast.loading("Verifying...");
     if (authCode.toString().length < 6) {
       toast.dismiss();
       setAuthError("Please enter the authentication code.");
@@ -170,12 +170,15 @@ function SignIn({setIsLoginView}) {
         email: loginValues.Email,
         password: loginValues.Password,
         totp: authCode,
-        verifyTotp: true
+        verifyTotp: true,
       });
       if (response.data.success) {
         const { rolesInfo, userInfo, tokens } = response.data.data;
         login();
-        localStorage.setItem("userName", userInfo?.firstName + " " + userInfo?.lastName);
+        localStorage.setItem(
+          "userName",
+          userInfo?.firstName + " " + userInfo?.lastName
+        );
         localStorage.setItem("userid", userInfo?.userId);
         localStorage.setItem("tokens", JSON.stringify(tokens));
         localStorage.setItem(
@@ -214,7 +217,7 @@ function SignIn({setIsLoginView}) {
 
   const handleFormSubmit = async (values) => {
     setLoginValues(values);
-    toast.loading('Login...');
+    toast.loading("Login...");
     try {
       const response = await axios.post(`${BaseURL}/api/v1/auth/login`, {
         email: values.Email,
@@ -226,7 +229,10 @@ function SignIn({setIsLoginView}) {
       if (!isMfaRequired) {
         const { rolesInfo, userInfo, tokens } = response.data.data.data;
         login();
-        localStorage.setItem("userName", userInfo?.firstName + " " + userInfo?.lastName);
+        localStorage.setItem(
+          "userName",
+          userInfo?.firstName + " " + userInfo?.lastName
+        );
         localStorage.setItem("userid", userInfo?.userId);
         localStorage.setItem("tokens", JSON.stringify(tokens));
         localStorage.setItem(
@@ -275,10 +281,10 @@ function SignIn({setIsLoginView}) {
     await handleOtpSend({ ...loginValues, resetTwoFa: true });
     // startResendTimer();
     // setIs2FaEnable(false);
-  }
+  };
 
   const handleOtpSend = async (values) => {
-    toast.loading('Otp Sending...');
+    toast.loading("Otp Sending...");
     startResendTimer();
     setVerifyUser(values.verifyUser || false);
     setResetTwoFa(values.resetTwoFa || false);
@@ -287,13 +293,13 @@ function SignIn({setIsLoginView}) {
         email: values.Email,
         password: values.Password,
         verifyUser: values.verifyUser,
-        resetTwoFa: values.resetTwoFa
+        resetTwoFa: values.resetTwoFa,
       });
       const msgId = response.data.data.messageId;
       const msg = response.data.message;
       const resCipher = response.data.data.cipher;
       setCipher(resCipher);
-      console.log("resCipher",resCipher);
+      console.log("resCipher", resCipher);
       toast.dismiss();
       if (msgId == 1) {
         setAuthError(null);
@@ -307,17 +313,17 @@ function SignIn({setIsLoginView}) {
       setAuthError("Server Error");
       toast.dismiss();
     }
-  }
+  };
 
   const handleOtpVerify = async () => {
-    toast.loading('Verifying...');
+    toast.loading("Verifying...");
     try {
       const response = await axios.post(`${BaseURL}/api/v1/auth/verify-otp`, {
         email: loginValues.Email,
         password: loginValues.Password,
         resetTwoFa: true,
         cipher: cipher,
-        otp: otp
+        otp: otp,
       });
       const msg = response?.data?.message;
       const qrcode = response?.data?.data?.QRCode;
@@ -335,7 +341,7 @@ function SignIn({setIsLoginView}) {
       setAuthError("Server Error");
       toast.dismiss();
     }
-  }
+  };
 
   const handleOtp = (newValue) => {
     setOtp(newValue);
@@ -355,6 +361,42 @@ function SignIn({setIsLoginView}) {
       });
     }, 1000);
   };
+
+  useEffect(() => {
+    let timeoutId;
+
+    const resetTimeout = () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+
+      // Set a new timeout
+      timeoutId = setTimeout(() => {
+        // Perform logout action
+        setIslogin(false);
+        // Redirect to login page or perform any necessary action
+        navigate("/login");
+      }, 10000); // 10 seconds
+    };
+
+    const handleUserActivity = () => {
+      resetTimeout();
+    };
+
+    // Attach event listeners to reset the timeout on user activity
+    document.addEventListener("mousemove", handleUserActivity);
+    document.addEventListener("keydown", handleUserActivity);
+
+    // Initialize timeout
+    resetTimeout();
+
+    // Cleanup function
+    return () => {
+      document.removeEventListener("mousemove", handleUserActivity);
+      document.removeEventListener("keydown", handleUserActivity);
+      clearTimeout(timeoutId);
+    };
+  }, []);
 
   const handleClickShowPassword = () => {
     setShowPassword(!showPassword);
@@ -382,10 +424,11 @@ function SignIn({setIsLoginView}) {
               <>
                 <div>
                   {/* {is2FaEnable && <ArrowBackIcon style={{ cursor: "pointer" }} onClick={() => setEmailOtpPage(false)} />} */}
-                  <ArrowBackIcon style={{ cursor: "pointer" }}
+                  <ArrowBackIcon
+                    style={{ cursor: "pointer" }}
                     onClick={() => {
                       if (is2FaEnable) {
-                        setEmailOtpPage(false)
+                        setEmailOtpPage(false);
                       } else {
                         navigate("/");
                       }
@@ -425,19 +468,42 @@ function SignIn({setIsLoginView}) {
                   renderInput={(props) => <input {...props} />}
                 />
                 <div>
-                  <button type="button" disabled={resendDisabled} onClick={() => handleOtpSend({ Email: loginValues.Email, Password: loginValues.Password, verifyUser: verifyUser, resetTwoFa: resetTwoFa })}>Resend OTP ({resendTimer}s)</button>
-                  <button style={styles.submitButton} onClick={() => handleOtpVerify()}> Submit </button>
+                  <button
+                    type="button"
+                    disabled={resendDisabled}
+                    onClick={() =>
+                      handleOtpSend({
+                        Email: loginValues.Email,
+                        Password: loginValues.Password,
+                        verifyUser: verifyUser,
+                        resetTwoFa: resetTwoFa,
+                      })
+                    }
+                  >
+                    Resend OTP ({resendTimer}s)
+                  </button>
+                  <button
+                    style={styles.submitButton}
+                    onClick={() => handleOtpVerify()}
+                  >
+                    {" "}
+                    Submit{" "}
+                  </button>
                 </div>
                 {authError && <div style={{ color: "red" }}>{authError}</div>}
               </>
             ) : (
               <>
-                <h3 style={{ ...styles.title, paddingBottom: "2%", paddingTop: "4%" }}>
+                <h3
+                  style={{
+                    ...styles.title,
+                    paddingBottom: "2%",
+                    paddingTop: "4%",
+                  }}
+                >
                   Log in to Certainti.ai
                 </h3>
-                {!is2FaEnable &&
-                  <SetUp2faStep {...styles} qrCode={qrCode} />
-                }
+                {!is2FaEnable && <SetUp2faStep {...styles} qrCode={qrCode} />}
                 <div style={styles.txt}>
                   Please enter the 6-digit authentication code displayed in your
                   authenticator app.
@@ -474,12 +540,21 @@ function SignIn({setIsLoginView}) {
                 />
                 {authError && <div style={{ color: "red" }}>{authError}</div>}
                 <div className="form-btn" style={styles.formBtn}>
-                  {is2FaEnable && <div style={styles.forgotPassword} onClick={() => handleReset2Fa()}>Reset Code</div>}
-                  <button style={styles.signInButton} onClick={handleVerify}> Submit </button>
+                  {is2FaEnable && (
+                    <div
+                      style={styles.forgotPassword}
+                      onClick={() => handleReset2Fa()}
+                    >
+                      Reset Code
+                    </div>
+                  )}
+                  <button style={styles.signInButton} onClick={handleVerify}>
+                    {" "}
+                    Submit{" "}
+                  </button>
                 </div>
               </>
-            )
-            }
+            )}
           </div>
         </>
       ) : (
@@ -525,7 +600,8 @@ function SignIn({setIsLoginView}) {
                         aria-label="toggle password visibility"
                         onClick={handleClickShowPassword}
                         onMouseDown={handleMouseDownPassword}
-                        edge="end">
+                        edge="end"
+                      >
                         {showPassword ? <VisibilityOff /> : <Visibility />}
                       </IconButton>
                     </InputAdornment>
@@ -541,7 +617,9 @@ function SignIn({setIsLoginView}) {
             </div>
 
             <div className="form-btn" style={styles.formBtn}>
-              <Link to="/login/forgot-password" style={styles.forgotPassword}>Forgot Password</Link>
+              <Link to="/login/forgot-password" style={styles.forgotPassword}>
+                Forgot Password
+              </Link>
               <button style={styles.signInButton}>Sign In</button>
             </div>
             {loginError && <p style={styles.error}>{loginError}</p>}

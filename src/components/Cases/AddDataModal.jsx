@@ -81,7 +81,7 @@ const styles = {
     py: 1,
   },
   textFiled: {
-    width: "500px",
+    width: "530px",
   },
 };
 
@@ -236,18 +236,6 @@ const AddDataModal = ({
                 }))}
               />
             </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <SelectBox
-                label="Primary Contact Case Role"
-                name="primaryContactCaseRoleId"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-                selectOptions={caseRoles?.map((item) => ({
-                  id: item.caseRoleId,
-                  name: item.caseRoleName,
-                }))}
-              />
-            </Box>
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
                 disabled={true}
@@ -264,6 +252,30 @@ const AddDataModal = ({
                 name="primaryContactRole"
                 width={styles.textFiled}
                 formik={addProjectFormik}
+              />
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <SelectBox
+                label="Choose Role"
+                name="primaryContactCaseRoleId"
+                width={styles.textFiled}
+                formik={addProjectFormik}
+                selectOptions={caseRoles?.map((item) => ({
+                  id: item.caseRoleId,
+                  name: item.caseRoleName,
+                }))}
+              />
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <SelectBox
+                label="Choose Association"
+                name="primaryContactAssociation"
+                width={styles.textFiled}
+                formik={addProjectFormik}
+                selectOptions={caseRoles?.map((item) => ({
+                  id: item.caseRoleId,
+                  name: item.caseRoleName,
+                }))}
               />
             </Box>
           </Box>
