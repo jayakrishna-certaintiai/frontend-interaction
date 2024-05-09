@@ -9,6 +9,7 @@ import ContactsRndTableBody from "../ContactDetails/ContactsRndTableBody";
 import CaseAddSurveysModal from "./CaseAddSurveysModal";
 import toast from "react-hot-toast";
 import NewInteractionModal from "../Common/NewInteractionModal";
+import NewSurveysInteractionModal from "../Common/NewSurveysInteractionModal";
 
 const styles = {
     label: {
@@ -195,7 +196,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                     />
                 </Box>
             </Box>
-            <NewInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} />
+            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} />
         </>
     );
 };
