@@ -5,6 +5,8 @@ import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { iconMapping } from "../../utils/icons/IconMapping";
 import { getType } from "../../utils/helper/GetType";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -22,8 +24,31 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
+async function downloadDocument(documentName) {
+    try {
+        const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, {
+            responseType: 'blob', 
+        });
+        //URL for the blob
+        const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = documentName;
+        document.body.appendChild(link);
+        link.click();
+        window.URL.revokeObjectURL(blobUrl);
+        link.remove();
+    } catch (error) {
+        console.error('Error downloading file:', error.message);
+    }
+}
+
 function DocumentsTableBody({ data }) {
   const isDownload = useHasAccessToFeature("F029", "P000000006");
+  const handleDocumentDownload = async (documentName) => {
+    // const res = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`);
+    await downloadDocument(documentName);
+  }
   return (
     <>
       <TableBody>
@@ -36,9 +61,10 @@ function DocumentsTableBody({ data }) {
             {isDownload ? (
               <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
                 <a
-                  href={row?.documentPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  // href={row?.documentPath}
+                  // target="_blank"
+                  // rel="noopener noreferrer"
+                  onClick={() => handleDocumentDownload(row.documentName)}
                   style={{ color: "#00A398" }}
                 >
                   <span>{row?.documentName || ""}</span>
