@@ -5,10 +5,11 @@ import { useFormik } from "formik";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
-import { BaseURL } from "../../constants/Baseurl";
-import { ClientContext } from "../../context/ClientContext";
-import InputBox from "../Common/InputBox";
-import SelectBox from "../Common/SelectBox";
+import { BaseURL } from "../../../constants/Baseurl";
+import { ClientContext } from "../../../context/ClientContext";
+import InputBox from "../../Common/InputBox";
+import SelectBox from "../../Common/SelectBox";
+import { CaseContext } from "../../../context/CaseContext";
 
 const styles = {
   paperStyle: {
@@ -106,6 +107,9 @@ const AddDataModal = ({
   const { clientData, fetchClientData } = useContext(ClientContext);
   const [Contacts, setContacts] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
+  const [projectVal, setProjectVal] = useState(false);
+  const [selected, setSelected] = React.useState([]);
+  const { detailedCase } = useContext(CaseContext);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -117,7 +121,7 @@ const AddDataModal = ({
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      addCase(values, false);
+      // addContacts(values, false);
       // console.log("submit", values)
     },
   });
@@ -127,22 +131,57 @@ const AddDataModal = ({
       try {
         fetchClientData();
         const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-            "userid"
-          )}/1/get-contacts`
+          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/contacts`
         );
         setContacts(response?.data.data);
 
-        const response2 = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseroles`
-        );
-        setCaseRoles(response2?.data.data);
+        // const response2 = await axios.get(
+        //   `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseroles`
+        // );
+        // setCaseRoles(response2?.data.data);
       } catch (error) {
         console.error(error);
       }
     };
     fetchData();
   }, []);
+
+  const handleFormSubmit = async () => {
+    if (!projectVal) {
+      const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem(
+        "userid"
+      )}/contacts/add`;
+      const data = {
+        contactsId: selected,
+        caseId: detailedCase?.caseId,
+      };
+
+      toast.promise(
+        (async () => {
+          const response = await axios.post(apiUrl, data);
+          if (response?.data?.success) {
+            // fetchParentData();
+            // setPortfolioName("");
+            // setCompany("");
+            // fetchAddedCaseContacts();
+            handleClose();
+          }
+          return response;
+        })(),
+        {
+          loading: "Adding New Contacts to Case...",
+          success: (response) =>
+            response?.data?.message || "Contacts added to Case successfully",
+          error: (response) =>
+            response?.data?.error?.message ||
+            "Failed to adding new Contacts to Case.",
+        }
+      );
+    }
+    // else {
+    //     CheckValidation();
+    // }
+  };
 
   const toggleVisibility = (key) => {
     setVisibility((prevState) => ({
@@ -153,31 +192,46 @@ const AddDataModal = ({
 
   const companyId = comId !== "" ? comId : addProjectFormik.values?.companyId;
 
-  const addCase = async (values, isForceAdd) => {
-    toast.loading("Adding New Case...");
-    try {
-      const response = await axios.post(
-        `${BaseURL}/api/v1/case/${localStorage.getItem(
-          "userid"
-        )}/${companyId}/create`,
-        {
-          caseDetails: values,
-          forceCaseCreate: isForceAdd,
-        }
-      );
-      const { caseCompositionExists, casesWithSameComposition, caseData } =
-        response?.data?.data;
-    } catch (error) {
-      toast.dismiss();
-      toast.error(
-        error?.response?.data.message ||
-          "Failed to adding new Primary Contact. Server Error !"
-      );
-      console.error(error);
-    }
-  };
+  // const addCase = async (values, isForceAdd) => {
+  //   toast.loading("Adding New Case...");
+  //   try {
+  //     const response = await axios.post(
+  //       `${BaseURL}/api/v1/case/${localStorage.getItem(
+  //         "userid"
+  //       )}/${companyId}/create`,
+  //       {
+  //         caseDetails: values,
+  //         forceCaseCreate: isForceAdd,
+  //       }
+  //     );
+  //     const { caseCompositionExists, casesWithSameComposition, caseData } =
+  //       response?.data?.data;
+  //   } catch (error) {
+  //     toast.dismiss();
+  //     toast.error(
+  //       error?.response?.data.message ||
+  //         "Failed to adding new Primary Contact. Server Error !"
+  //     );
+  //     console.error(error);
+  //   }
+  // };
 
   useEffect(() => {
+    if (!addProjectFormik.values.primaryContactId) {
+      const { primaryContactName } = addProjectFormik.values;
+      addProjectFormik.setFieldValue(
+        "primaryContactEmail",
+        primaryContactName
+          ? `${primaryContactName
+              .toLowerCase()
+              .replace(/\s+/g, ".")}@example.com`
+          : ""
+      );
+      addProjectFormik.setFieldValue(
+        "primaryContactTitle",
+        primaryContactName ? "Roll for manually entered contact" : ""
+      );
+    }
     const { primaryContactId } = addProjectFormik.values;
     addProjectFormik.setFieldValue(
       "primaryContactEmail",
@@ -193,7 +247,10 @@ const AddDataModal = ({
             ?.employeeTitle
         : null
     );
-  }, [addProjectFormik.values.primaryContactId]);
+  }, [
+    addProjectFormik.values.primaryContactId,
+    addProjectFormik.values.primaryContactName,
+  ]);
 
   useEffect(() => {}, [addProjectFormik.values]);
 
@@ -226,7 +283,7 @@ const AddDataModal = ({
             </Typography> */}
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Primary Contact"
+                label="Contacts"
                 name="primaryContactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -236,10 +293,18 @@ const AddDataModal = ({
                 }))}
               />
             </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <InputBox
+                label="Contact Name"
+                name="primaryContactFirstname"
+                width={styles.textFiled}
+                formik={addProjectFormik}
+              />
+            </Box>
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
-                disabled={true}
-                label="Primary Contact Email"
+                // disabled={true}
+                label="Contact Email"
                 name="primaryContactEmail"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -247,9 +312,9 @@ const AddDataModal = ({
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
-                disabled={true}
-                label="Primary Contact Title"
-                name="primaryContactRole"
+                // disabled={true}
+                label="Contact Title"
+                name="primaryContactTilte"
                 width={styles.textFiled}
                 formik={addProjectFormik}
               />
@@ -269,7 +334,7 @@ const AddDataModal = ({
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 label="Choose Association"
-                name="primaryContactAssociation"
+                name="ContactAssociation"
                 width={styles.textFiled}
                 formik={addProjectFormik}
                 selectOptions={caseRoles?.map((item) => ({

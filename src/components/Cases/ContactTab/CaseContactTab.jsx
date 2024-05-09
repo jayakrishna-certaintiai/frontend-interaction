@@ -3,15 +3,15 @@ import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { BaseURL } from "../../constants/Baseurl";
-import MiniTableHeader from "../Common/MiniTableHeader";
-import UpdationDetails2 from "../Common/UpdationDetails2";
+import { BaseURL } from "../../../constants/Baseurl";
+import MiniTableHeader from "../../Common/MiniTableHeader";
+import UpdationDetails2 from "../../Common/UpdationDetails2";
 // import CaseContactModal from "../Cases/CaseContactModal";
-import CasesTableBody from "../../components/Cases/CasesTableBody";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import CasesTableBody from "../CasesTableBody";
+import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 import AddDataModal from "./AddDataModal";
-import TableHeader from "../../components/Common/TableHeader";
-import { CaseContext } from "../../context/CaseContext";
+import TableHeader from "../../Common/TableHeader";
+import { CaseContext } from "../../../context/CaseContext";
 import CaseContactDetails from "./CaseContactDetails";
 
 const tableData = {

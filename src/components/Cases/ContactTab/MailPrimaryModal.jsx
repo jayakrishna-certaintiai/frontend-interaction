@@ -21,9 +21,9 @@ import React, { useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 // import { BaseURL } from "../../constants/Baseurl";
-import { EmailInput } from "../Common/EmailInput";
-import { ActivityContext } from "../../context/ActivityContext";
-import { BaseURL } from "../../constants/Baseurl";
+import { EmailInput } from "../../Common/EmailInput";
+import { ActivityContext } from "../../../context/ActivityContext";
+import { BaseURL } from "../../../constants/Baseurl";
 import { Add } from "@mui/icons-material";
 // import { ActivityContext } from "../../context/ActivityContext";
 

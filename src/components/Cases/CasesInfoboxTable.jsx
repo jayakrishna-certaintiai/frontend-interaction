@@ -12,10 +12,10 @@ import { Link } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import ContactTableCell from "../Common/ContactTableCell";
 import { CaseContext } from "../../context/CaseContext";
-import MailLogo from "../../components/Cases/MainPanel/img/pc.png";
-import PrimaryContactModal from "../../components/Cases/PrimaryContactModal";
-import AddDataModal from "./AddDataModal";
-import CaseContactModal from "./CaseContactModal";
+import MailLogo from "../../components/Cases/ContactTab/img/pc.png";
+import PrimaryContactModal from "./ContactTab/PrimaryContactModal";
+import AddDataModal from "./ContactTab/AddDataModal";
+import CaseContactModal from "./ContactTab/CaseContactModal";
 
 const styles = {
   boxStyle: {

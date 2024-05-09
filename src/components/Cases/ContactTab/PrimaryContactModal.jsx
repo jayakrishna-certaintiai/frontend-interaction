@@ -2,10 +2,10 @@ import { Box, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { BaseURL } from "../../constants/Baseurl";
-import CaseContactModal from "../../components/Cases/CaseContactModal";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import MailLogo2 from "../../components/Cases/MainPanel/img/npc.png";
+import { BaseURL } from "../../../constants/Baseurl";
+import CaseContactModal from "./CaseContactModal";
+import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
+import MailLogo2 from "../../Cases/ContactTab/img/npc.png";
 
 function PrimaryContactModal({ comId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);

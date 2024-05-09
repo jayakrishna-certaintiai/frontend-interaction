@@ -1,16 +1,16 @@
 import { Box, Button, Modal, Paper, Typography } from "@mui/material";
 import React, { useEffect, useContext, useState } from "react";
 // import SelectBox from "../Common/SelectBox";
-import SelectBox from "../Common/SelectBox";
+import SelectBox from "../../Common/SelectBox";
 import { useFormik } from "formik";
-import InputBox from "../Common/InputBox";
-import { ClientContext } from "../../context/ClientContext";
+import InputBox from "../../Common/InputBox";
+import { ClientContext } from "../../../context/ClientContext";
 import axios from "axios";
-import { BaseURL } from "../../constants/Baseurl";
-import Mail from "../../components/Cases/MainPanel/img/mail.png";
-import AddDataModal from "../../components/Cases/AddDataModal";
+import { BaseURL } from "../../../constants/Baseurl";
+import Mail from "../../Cases/ContactTab/img/mail.png";
+import AddDataModal from "./AddDataModal";
 import toast, { Toaster } from "react-hot-toast";
-import MailPrimaryModal from "../../components/Cases/MailPrimaryModal";
+import MailPrimaryModal from "./MailPrimaryModal";
 
 const styles = {
   paperStyle: {
