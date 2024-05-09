@@ -31,7 +31,6 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex+1 || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {/* <Link to="/projects/info"> */}
               {row?.timesheetMonth && row?.timesheetYear
