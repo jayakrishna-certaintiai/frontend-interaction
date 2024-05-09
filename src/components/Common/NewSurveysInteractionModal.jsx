@@ -192,7 +192,8 @@ function NewSurveysInteractionModal({
     relationId,
     relationName,
     recieversEmail,
-    handleSendMail
+    handleSendMail,
+    handleSurveysMailOpen
 }) {
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const [ selectedTemplate, setSelectedTemplate ] = useState(null);
@@ -452,7 +453,11 @@ function NewSurveysInteractionModal({
                                 variant="contained"
                                 sx={styles.uploadButtonStyle}
                                 type="submit"
-                                onClick={() => handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.interactionSubject, addNewInteractionFormik.values.ccRecipients)}
+                                onClick={() => {
+                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.interactionSubject, addNewInteractionFormik.values.ccRecipients);
+                                    handleSurveysMailOpen()
+                                }
+                                }
                             // onClick={handleAddContact}
                             >
                                 Send
