@@ -71,8 +71,6 @@ const CaseContactModal = ({
   comId,
   open,
   handleClose,
-  onAddContact,
-  clients,
   fetchCompanyContacts,
 }) => {
   const [errors, setErrors] = useState({});
