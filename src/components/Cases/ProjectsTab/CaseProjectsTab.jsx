@@ -14,7 +14,6 @@ import {
     TableHead,
     TablePagination,
     TableRow,
-    Tooltip,
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -159,18 +158,15 @@ const CaseProjectsTab = ({ company }) => {
                 );
                 setCaseProjects(response3.data.data);
                 setLoading(false);
-                setPage(0);
             } else {
                 console.error("CaseId not available in data object");
                 setLoading(false);
                 setCaseProjects([]);
-                setPage(0);
             }
         } catch (error) {
             console.error(error);
             setLoading(false);
             setCaseProjects([]);
-            setPage(0);
         }
     };
 
@@ -202,6 +198,7 @@ const CaseProjectsTab = ({ company }) => {
     }
 
     useEffect(() => {
+        setPage(0);
         fetchAddedCaseProjects();
     }, [selectedCase]);
 
@@ -325,7 +322,7 @@ const CaseProjectsTab = ({ company }) => {
                                                 {(row?.FirstName + row?.LastName && row?.contactId)?
                                                     <ContactTableCell id={row?.contactId} name={`${row?.FirstName + " " + row?.LastName}`} />
                                                     :
-                                                    <TableCell sx={{...styles?.cellStyle, color:"#FD5707"}}>
+                                                    <TableCell sx={{...styles?.cellStyle, color:"#FD5707",textAlign: "left",}}>
                                                         Add Project Manager
                                                     </TableCell>
                                                 }
