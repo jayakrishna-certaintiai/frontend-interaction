@@ -8,6 +8,7 @@ import {
     FormLabel,
     IconButton,
     InputBase,
+    MenuItem,
     Modal,
     Paper,
     Radio,
@@ -26,6 +27,7 @@ import { EmailInput } from "./EmailInput";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
 import { Add, Padding } from "@mui/icons-material";
+import { CaseContext } from "../../context/CaseContext";
 // import { ActivityContext } from "../../context/ActivityContext";
 
 const styles = {
@@ -145,6 +147,25 @@ const styles = {
     },
 };
 
+const projects = [
+    {
+        project: "Book Store1",
+        To: "Book.srore@gmail.com"
+    },
+    {
+        project: "Restaurant1",
+        To: "restaurant@gmail.com"
+    },
+    {
+        project: "Cargo1",
+        To: "Cargo@gmail.com"
+    },
+    {
+        project: "mango",
+        To: "mango@gmail.com"
+    },
+];
+
 const validationSchema = yup.object({
     // interactionTo: yup
     //   .string("Enter the mail id you want to send to")
@@ -176,6 +197,8 @@ function NewSurveysInteractionModal({
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const [ selectedTemplate, setSelectedTemplate ] = useState(null);
     const [ project, setProject ] = React.useState(null);
+    const { selectedCase } = React.useContext(CaseContext);
+    const [ selectedProjects, setSelectedProjects ] = React.useState([]);
 
     const addNewInteractionFormik = useFormik({
         initialValues: {
@@ -246,15 +269,17 @@ function NewSurveysInteractionModal({
         >
             <Paper sx={styles.paperStyle}>
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
-                    <Box sx={{ display: "flex", alignItems: "center" }}>
-                        <MailIcon />
+                    <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "60%" }}>
+
                         <Typography variant="h6" sx={styles.titleStyle}>
-                            New Interaction - Email
+                            {console.log(selectedCase)}
+                            Send Survey - <span style={{ color: "#29B1A8" }}>{selectedCase?.caseCode}</span>
                         </Typography>
+                        <Typography sx={styles.labelStyle}>Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
                     </Box>
 
-                    <Typography sx={styles.selStyle}>{relatedTo}</Typography>
-                    <Typography sx={styles.selStyle}>{relationName}</Typography>
+                    {/* <Typography sx={styles.selStyle}>{relationName}</Typography> */}
+                    <p>{selectedCase?.companyName}</p>
 
                     <IconButton
                         sx={{ border: "1px solid #E4E4E4" }}
@@ -271,7 +296,7 @@ function NewSurveysInteractionModal({
                     </IconButton>
                 </Box>
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
-                    <FormControl sx={{ px: 2, mb: 1 }}>
+                    {/* <FormControl sx={{ px: 2, mb: 1 }}>
                         <FormLabel
                             sx={{
                                 color: "#404040 !important",
@@ -280,8 +305,8 @@ function NewSurveysInteractionModal({
                             }}
                         >
                             {!recieversEmail && <>Templates</>}
-                        </FormLabel>
-                        {!recieversEmail &&
+                        </FormLabel> */}
+                    {/* {!recieversEmail &&
                             <RadioGroup
                                 row
                                 name="interactionDesc"
@@ -333,25 +358,40 @@ function NewSurveysInteractionModal({
                                     }
                                 />
                             </RadioGroup>}
-                    </FormControl>
+                    </FormControl> */}
 
                     <Box>
                         <div style={styles.divStyle}>
                             <div style={styles.divTitleStyle}>Projects</div>
                             <Select
+                                multiple
+                                sx={{ ...styles.inputBase, border: "none" }}
+                                placeholder="Select projects"
+                                value={selectedProjects}
+                                onChange={(e) => {
+                                    setSelectedProjects(e.target.value);
 
-                                sx={{ ...styles.inputBase, borded: "none" }} placeholder="select a project">
-
-
+                                    const selectedTo = e.target.value.map(project => {
+                                        const foundProject = projects.find(p => p.project === project);
+                                        return foundProject ? foundProject.To : "";
+                                    });
+                                    addNewInteractionFormik.setFieldValue("interactionTo", selectedTo);
+                                }} // update selected projects
+                            >
+                                {projects?.map((project, index) => (
+                                    <MenuItem key={index} value={project.project}>
+                                        {project.project}
+                                    </MenuItem>
+                                ))}
                             </Select>
                         </div>
                         <div style={styles.divStyle}>
                             <div style={styles.divTitleStyle}>To</div>
                             <EmailInput
                                 name="interactionTo"
-                                // defaultValue={addNewInteractionFormik.values.interactionTo ? addNewInteractionFormik.values.interactionTo.join(', ') : recieversEmail}
-                                defaultValue={recieversEmail}
+                                defaultValue={addNewInteractionFormik.values.interactionTo.join(', ')}
                                 formik={addNewInteractionFormik}
+                                value={addNewInteractionFormik.values.interactionTo.join(', ')}
                             />
                         </div>
                         <div style={styles.divStyle}>
@@ -422,7 +462,7 @@ function NewSurveysInteractionModal({
                 </form>
                 <Toaster />
             </Paper>
-        </Modal>
+        </Modal >
     ) : (
         <>
             {open && (

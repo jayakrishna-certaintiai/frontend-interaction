@@ -159,9 +159,9 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={() => handleUploadClick("email")} selectedEmail={selectedEmail}
+                            onClick={() => handleUploadClick("")} selectedEmail={selectedEmail}
                         >
-                            + Surveys
+                            Send Surveys
                         </Button>
                     </Box>
                 </Box>

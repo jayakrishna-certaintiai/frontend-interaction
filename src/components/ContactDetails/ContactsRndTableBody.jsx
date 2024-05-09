@@ -60,7 +60,7 @@ const ContactsRndTableBody = ({ filledRows = [] }) => {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
+
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               {row?.surveyId}
             </TableCell>
