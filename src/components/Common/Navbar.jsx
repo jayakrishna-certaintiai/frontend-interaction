@@ -19,10 +19,10 @@ const Navbar = () => {
     { name: "Contacts", isAuth: useHasAccessToFeature("F033", "P000000003") },
     // { name: "Portfolios", isAuth: useHasAccessToFeature("F032", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F013", "P000000003") },
-    {
-      name: "Project-tasks",
-      isAuth: useHasAccessToFeature("F013", "P000000003"),
-    },
+    // {
+    //   name: "Project-tasks",
+    //   isAuth: useHasAccessToFeature("F013", "P000000003"),
+    // },
     // { name: "Workflows", isAuth: false },
     // { name: "Reports", isAuth: false },
     // { name: "Activity", isAuth: useHasAccessToFeature("F023", "P000000003") },
