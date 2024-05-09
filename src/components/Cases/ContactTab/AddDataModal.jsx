@@ -217,6 +217,21 @@ const AddDataModal = ({
   // };
 
   useEffect(() => {
+    if (!addProjectFormik.values.primaryContactId) {
+      const { primaryContactName } = addProjectFormik.values;
+      addProjectFormik.setFieldValue(
+        "primaryContactEmail",
+        primaryContactName
+          ? `${primaryContactName
+              .toLowerCase()
+              .replace(/\s+/g, ".")}@example.com`
+          : ""
+      );
+      addProjectFormik.setFieldValue(
+        "primaryContactTitle",
+        primaryContactName ? "Roll for manually entered contact" : ""
+      );
+    }
     const { primaryContactId } = addProjectFormik.values;
     addProjectFormik.setFieldValue(
       "primaryContactEmail",
@@ -232,7 +247,10 @@ const AddDataModal = ({
             ?.employeeTitle
         : null
     );
-  }, [addProjectFormik.values.primaryContactId]);
+  }, [
+    addProjectFormik.values.primaryContactId,
+    addProjectFormik.values.primaryContactName,
+  ]);
 
   useEffect(() => {}, [addProjectFormik.values]);
 
@@ -265,7 +283,7 @@ const AddDataModal = ({
             </Typography> */}
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Contact"
+                label="Contacts"
                 name="primaryContactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -275,9 +293,17 @@ const AddDataModal = ({
                 }))}
               />
             </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              <InputBox
+                label="Contact Name"
+                name="primaryContactFirstname"
+                width={styles.textFiled}
+                formik={addProjectFormik}
+              />
+            </Box>
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
-                disabled={true}
+                // disabled={true}
                 label="Contact Email"
                 name="primaryContactEmail"
                 width={styles.textFiled}
@@ -286,9 +312,9 @@ const AddDataModal = ({
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
-                disabled={true}
+                // disabled={true}
                 label="Contact Title"
-                name="primaryContactRole"
+                name="primaryContactTilte"
                 width={styles.textFiled}
                 formik={addProjectFormik}
               />
