@@ -97,9 +97,9 @@ function TableIntro({
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
 
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [selectedItem, setSelectedItem] = useState(heading);
-  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [ anchorEl, setAnchorEl ] = useState(null);
+  const [ selectedItem, setSelectedItem ] = useState(heading);
+  const [ filterPanelOpen, setFilterPanelOpen ] = useState(false);
 
   const styleConstants = {
     pinStyle: {
@@ -210,7 +210,7 @@ function TableIntro({
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [1, 500],
+        NoOfProjects: [ 1, 500 ],
         company: "",
       });
       onApplyFilters({});
@@ -233,7 +233,7 @@ function TableIntro({
     if (page === "company") {
       setClientFilters({
         type: "",
-        NoOfProjects: [1, 500],
+        NoOfProjects: [ 1, 500 ],
         location: "",
       });
       onApplyFilters({});
@@ -291,10 +291,10 @@ function TableIntro({
         company: "",
         monthName: "",
         month: [],
-        nonRnDHours: [0, 5000],
-        rnDHours: [0, 5000],
-        uncertainHours: [0, 5000],
-        reconciledHours: [0, 5000],
+        nonRnDHours: [ 0, 5000 ],
+        rnDHours: [ 0, 5000 ],
+        uncertainHours: [ 0, 5000 ],
+        reconciledHours: [ 0, 5000 ],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();

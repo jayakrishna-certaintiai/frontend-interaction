@@ -123,16 +123,16 @@ const styles = {
 };
 
 const CaseProjectsTab = ({ company }) => {
-    const [search, setSearch] = useState("");
-    const [filteredProject, setFilteredProject] = useState([]);
-    const [caseProjects, setCaseProjects] = useState(null);
-    const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
-    const [loading, setLoading] = useState(false);
-    const [open, setOpen] = useState(true);
+    const [ search, setSearch ] = useState("");
+    const [ filteredProject, setFilteredProject ] = useState([]);
+    const [ caseProjects, setCaseProjects ] = useState(null);
+    const [ page, setPage ] = React.useState(0);
+    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
+    const [ loading, setLoading ] = useState(false);
+    const [ open, setOpen ] = useState(true);
     const { selectedCase } = useContext(CaseContext);
-    const [anchorEl, setAnchorEl] = useState(null);
-    const [selectedIndex, setSelectedIndex] = useState(null);
+    const [ anchorEl, setAnchorEl ] = useState(null);
+    const [ selectedIndex, setSelectedIndex ] = useState(null);
 
     const handleSubmenuClick = (event, index) => {
         setAnchorEl(event.currentTarget);
@@ -200,7 +200,7 @@ const CaseProjectsTab = ({ company }) => {
     useEffect(() => {
         setPage(0);
         fetchAddedCaseProjects();
-    }, [selectedCase]);
+    }, [ selectedCase ]);
 
     useEffect(() => {
         if (caseProjects) {
@@ -211,7 +211,7 @@ const CaseProjectsTab = ({ company }) => {
             );
             setFilteredProject(filteredData);
         }
-    }, [caseProjects, search]);
+    }, [ caseProjects, search ]);
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -319,10 +319,10 @@ const CaseProjectsTab = ({ company }) => {
                                                 sx={{ cursor: "pointer", backgroundColor: (row?.caseFlag ? "#F4C4AE" : "") }}
                                             >
                                                 <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
-                                                {(row?.FirstName + row?.LastName && row?.contactId)?
+                                                {(row?.FirstName + row?.LastName && row?.contactId) ?
                                                     <ContactTableCell id={row?.contactId} name={`${row?.FirstName + " " + row?.LastName}`} />
                                                     :
-                                                    <TableCell sx={{...styles?.cellStyle, color:"#FD5707",textAlign: "left",}}>
+                                                    <TableCell sx={{ ...styles?.cellStyle, color: "#FD5707", textAlign: "left", }}>
                                                         Add Project Manager
                                                     </TableCell>
                                                 }
@@ -388,7 +388,7 @@ const CaseProjectsTab = ({ company }) => {
                         )}
                     </TableContainer>
                     <TablePagination
-                        rowsPerPageOptions={[5, 10, 25]}
+                        rowsPerPageOptions={[ 5, 10, 25 ]}
                         component="div"
                         count={filteredProject.length}
                         rowsPerPage={rowsPerPage}

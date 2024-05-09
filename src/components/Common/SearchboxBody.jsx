@@ -27,9 +27,8 @@ const styles = {
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [ searchParams ] = useSearchParams();
-  // const [ selectedCase, setSelectedCase ] = React.useState(null);
   const navigate = useNavigate();
-  const { selectedCase, handleSelectedCase } = React.useContext(CaseContext);
+  const { handleSelectedCase } = React.useContext(CaseContext);
   const specificId = useMemo(
     () => searchParams.get(page + "Id"),
     [ searchParams, page ]
@@ -48,7 +47,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
     newSearchParams.set(page + "Id", selectedId);
     navigate(`?${newSearchParams.toString()}`, { replace: true });
     setSelectedIndex(index);
-    const sCase = data.filter((iten, i) => { return (i === index) })
+    const sCase = data.filter((iten, i) => { return (i === index) });
     handleSelectedCase(sCase[ 0 ]);
     console.log("selected Index :", index);
     console.log(sCase[ 0 ]);
