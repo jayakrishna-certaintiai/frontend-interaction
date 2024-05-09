@@ -10,6 +10,8 @@ import CaseAddSurveysModal from "./CaseAddSurveysModal";
 import toast from "react-hot-toast";
 import NewInteractionModal from "../Common/NewInteractionModal";
 import NewSurveysInteractionModal from "../Common/NewSurveysInteractionModal";
+import Modal from '@mui/material/Modal';
+import SurveysMailSendModal from "./CaseModalComponets/SurveysMailSendModal";
 
 const styles = {
     label: {
@@ -42,6 +44,17 @@ const styles = {
         backgroundColor: "#00A398",
         "&:hover": { backgroundColor: "#00A398" },
     },
+    surveysMailModal: {
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: 400,
+        bgcolor: 'background.paper',
+        border: '2px solid #000',
+        boxShadow: 24,
+        p: 4,
+    }
 };
 
 const tableData = {
@@ -84,12 +97,21 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
     const [ open, setOpen ] = React.useState(true);
     const [ interactionOpen, setinteractionOpen ] = React.useState(false);
     const [ selectedEmail, setSelectedEmail ] = React.useState("");
+    const [ openSurveyMailModal, setOpenSurveyMailModal ] = React.useState(false);
 
     React.useEffect(() => {
         setFilteredCases(data.filter((_, index) => {
             return (index > ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
     }, [ data ])
+
+    const handleSurveysMailClose = () => {
+        setOpenSurveyMailModal(false);
+    }
+
+    const handleSurveysMailOpen = () => {
+        setOpenSurveyMailModal(true);
+    }
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -135,6 +157,14 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
         }
     }
 
+    const handleOpenSurveysMailModal = () => {
+        setOpenSurveyMailModal(true);
+    }
+
+    const handleCloseSurveysMailModal = () => {
+        setOpenSurveyMailModal(false);
+    }
+
     // setFilteredCases(data);
     return (
         <>
@@ -159,9 +189,9 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={() => handleUploadClick("email")} selectedEmail={selectedEmail}
+                            onClick={() => handleUploadClick("")} selectedEmail={selectedEmail}
                         >
-                            + Surveys
+                            Send Surveys
                         </Button>
                     </Box>
                 </Box>
@@ -196,7 +226,8 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                     />
                 </Box>
             </Box>
-            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} />
+            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} />
+            <SurveysMailSendModal open={openSurveyMailModal} handleCloseSurveysMailModal={handleCloseSurveysMailModal} />
         </>
     );
 };
