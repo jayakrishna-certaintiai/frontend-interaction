@@ -6,7 +6,7 @@ import MiniTimesheetTableBody from "./MiniTimesheetTableBody";
 
 const tableData = {
   columns: [
-    "",
+    // "",
     "Month",
     "Status",
     "Timesheet",

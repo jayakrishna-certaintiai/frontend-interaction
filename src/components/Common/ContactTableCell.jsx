@@ -1,4 +1,4 @@
-import { TableCell } from "@mui/material";
+import { TableCell, Tooltip } from "@mui/material";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -36,12 +36,14 @@ const ContactTableCell = ({ id, name }) => {
   return (
     <TableCell sx={hasAccess ? cellLinkStyle : cellStyle}>
       {hasAccess ? (
-        <button
-          style={{ all: "unset", cursor: "pointer" }}
-          onClick={(e) => handleClick(e, id)}
-        >
-          {name}
-        </button>
+        <Tooltip title={name?.length > 15 ? name : ''}>
+          <button
+            style={{ all: "unset", cursor: "pointer" }}
+            onClick={(e) => handleClick(e, id)}
+          >
+            {name?.length > 15 ? `${name?.substring(0, 15)}...` : name}
+          </button>
+        </Tooltip>
       ) : (
         name || ""
       )}

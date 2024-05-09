@@ -4,6 +4,7 @@ import {
   Paper,
   Table,
   TableContainer,
+  TablePagination,
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -80,9 +81,11 @@ function TimesheetDetails() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [page, setPage] = useState(1); // New state for current page
+  const [page, setPage] = useState(0); // New state for current page
   const [itemsPerPage, setItemsPerPage] = useState(10); // New state for items per page
-  const [totalPages, setTotalPages] = useState(0);
+  // const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalCount, setTotalCount] = useState(10);
   const [isLoading, setisLoading] = useState(false);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [pinStates, setPinStates] = useState({
@@ -125,7 +128,8 @@ function TimesheetDetails() {
       const response = await axios.get(apiUrl);
       console.log(response.data.data.tasks);
       setTimesheetData(response.data.data?.tasks);
-      setTotalPages(response.data.data?.totalCount || 50);
+      setTotalPages(response.data.data?.totalCount / itemsPerPage);
+      setTotalCount(response.data.data?.totalCount);
     } catch (error) {
       console.error("Error:", error.message);
     }
@@ -138,8 +142,13 @@ function TimesheetDetails() {
     }
   };
 
-  const handleChangePage = (newPage) => {
-    setPage(newPage);
+  const handleChangePage = (event, newPage) => {
+      setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setItemsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
   };
 
   const handleChangeItemsPerPage = (newItemsPerPage) => {
@@ -436,32 +445,36 @@ function TimesheetDetails() {
               searchPermission={isSearchTask}
             />
             {useHasAccessToFeature("F024", "P000000008") && (
-              <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
-                <Table stickyHeader aria-label="sticky table">
-                  <PanelTableHeader tableData={tableData} />
-                  {!isLoading && <PanelTableBody filledRows={filteredRows} />}
-                </Table>
-                {isLoading && (
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "center",
-                      marginTop: "50px",
-                      minHeight: "47vh",
-                    }}
-                  >
-                    <CircularProgress sx={{ color: "#00A398" }} />
-                  </div>
-                )}
-              </TableContainer>
+              <>
+                <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
+                  <Table stickyHeader aria-label="sticky table">
+                    <PanelTableHeader tableData={tableData} />
+                    {!isLoading && <PanelTableBody filledRows={filteredRows} />}
+                  </Table>
+                  {isLoading && (
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "center",
+                        marginTop: "50px",
+                        minHeight: "47vh",
+                      }}
+                    >
+                      <CircularProgress sx={{ color: "#00A398" }} />
+                    </div>
+                  )}
+                </TableContainer>
+                <TablePagination
+                  rowsPerPageOptions={[10, 50, 100, 200]}
+                  component="div"
+                  count={totalCount}
+                  rowsPerPage={itemsPerPage}
+                  page={page}
+                  onPageChange={handleChangePage}
+                  onRowsPerPageChange={handleChangeRowsPerPage}
+                />
+              </>
             )}
-            {/* <CustomPagination
-              currentPage={page}
-              totalPages={totalPages}
-              changePage={handleChangePage}
-              changeItemsPerPage={handleChangeItemsPerPage}
-              minRows={10}
-            /> */}
           </Paper>
         </Box>
       </Box>

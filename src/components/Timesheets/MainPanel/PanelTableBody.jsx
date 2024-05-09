@@ -1,4 +1,4 @@
-import { TableBody, TableCell, TableRow } from "@mui/material";
+import { TableBody, TableCell, TableRow, Tooltip } from "@mui/material";
 import React from "react";
 import FormatDatetime, {
   formattedDateOnly,
@@ -42,7 +42,15 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.projectId ? (
+                <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
+                  <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectId}</span>
+                </Tooltip>
+              ) : (
+                ""
+              )}
+            </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
@@ -50,7 +58,13 @@ function PanelTableBody({ filledRows }) {
                 textAlign: "left",
               }}
             >
-              {row?.taskDescription || ""}
+              {row?.taskDescription && row?.taskDescription.length > 20 ? (
+                <Tooltip title={row?.taskDescription}>
+                  <span>{row?.taskDescription.substring(0, 20)}...</span>
+                </Tooltip>
+              ) : (
+                row?.taskDescription || ""
+              )}
             </TableCell>
             <ContactTableCell
               id={row?.contactId}
