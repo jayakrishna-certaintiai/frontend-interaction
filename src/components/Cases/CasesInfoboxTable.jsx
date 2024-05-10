@@ -8,7 +8,7 @@ import {
   TableRow,
 } from "@mui/material";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import ContactTableCell from "../Common/ContactTableCell";
 import { CaseContext } from "../../context/CaseContext";
@@ -62,6 +62,7 @@ const styles = {
 function CaseInfoboxTable({ info, row }) {
   const { detailedCase } = React.useContext(CaseContext);
   const [modalOpen, setModalOpen] = useState(false);
+  const navigate = useNavigate();
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -130,7 +131,9 @@ function CaseInfoboxTable({ info, row }) {
                         alignItems: "center",
                         color: "#29B1A8",
                         textDecoration: "underline",
+                        cursor: "pointer",
                       }}
+                      // onClick={() => setModalOpen(!modalOpen)}
                     >
                       {detailedCase.primaryContactName}
                       <img src={MailLogo} alt="Mail Logo" height="23rem" />
@@ -147,13 +150,13 @@ function CaseInfoboxTable({ info, row }) {
                           textDecoration: "underline",
                         }}
                       >
-                        {/* <p style={{ marginRight: "0.5rem" }}>
+                        <p style={{ marginRight: "-0.5rem" }}>
                           No Primary Contact available
                           <CaseContactModal
                             open={modalOpen}
                             handleClose={handleModalClose}
                           />
-                        </p> */}
+                        </p>
                         <PrimaryContactModal
                           open={modalOpen}
                           handleClose={handleModalClose}

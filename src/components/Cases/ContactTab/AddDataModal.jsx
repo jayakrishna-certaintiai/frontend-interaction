@@ -283,7 +283,7 @@ const AddDataModal = ({
             </Typography> */}
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Contacts"
+                label="Choose from Contacts"
                 name="primaryContactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -295,7 +295,7 @@ const AddDataModal = ({
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <InputBox
-                label="Contact Name"
+                label="Enter Name"
                 name="primaryContactFirstname"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -304,7 +304,7 @@ const AddDataModal = ({
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
                 // disabled={true}
-                label="Contact Email"
+                label="Enter Email"
                 name="primaryContactEmail"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -313,7 +313,7 @@ const AddDataModal = ({
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
                 // disabled={true}
-                label="Contact Title"
+                label="Enter Title"
                 name="primaryContactTilte"
                 width={styles.textFiled}
                 formik={addProjectFormik}
