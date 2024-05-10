@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Box, Button, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
@@ -157,6 +157,11 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
         }
     }
 
+    const projectManagers = [ "Sivarama Krishnan", "C.K.Naidu", "Mohinder Amarnath", "Kapil Dev" ];
+    const surveyIds = [ "sv00001", "sv00002", "sv00003", "sv00004" ];
+    const projects = [ "Irrigation Project", "Poultry website", "Restaurant chain", "Bar chains" ];
+
+
     const handleOpenSurveysMailModal = () => {
         setOpenSurveyMailModal(true);
     }
@@ -227,9 +232,11 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                 </Box>
             </Box>
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} />
-            <SurveysMailSendModal open={openSurveyMailModal} handleCloseSurveysMailModal={handleCloseSurveysMailModal} />
+            <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={"CS0001"} client={"Techm India"} />
         </>
     );
 };
 
 export default CaseSurvrysTab;
+
+// surveyIds, mailModalOpen, projectManagers, projects, handleCaseExistModal, caseId, client
