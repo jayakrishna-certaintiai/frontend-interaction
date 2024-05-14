@@ -84,6 +84,9 @@ const styles = {
   textFiled: {
     width: "530px",
   },
+  textFiled1: {
+    width: "255px",
+  },
 };
 
 const validationSchema = yup.object({
@@ -319,11 +322,23 @@ const AddDataModal = ({
                 formik={addProjectFormik}
               />
             </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1, width: "20px" }}>
               <SelectBox
                 label="Choose Role"
                 name="primaryContactCaseRoleId"
-                width={styles.textFiled}
+                width={styles.textFiled1}
+                formik={addProjectFormik}
+                selectOptions={caseRoles?.map((item) => ({
+                  id: item.caseRoleId,
+                  name: item.caseRoleName,
+                }))}
+              />
+              {/* </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}> */}
+              <SelectBox
+                label="Send Survey"
+                name="caseSendSurvey"
+                width={styles.textFiled1}
                 formik={addProjectFormik}
                 selectOptions={caseRoles?.map((item) => ({
                   id: item.caseRoleId,

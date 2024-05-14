@@ -329,15 +329,6 @@ const ProjectManagerModal = ({
               />
             </Box>
           </Box>
-          {/* <Box sx={{ ...styles.flexBox, border: "none" }}>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            ></Box>
-          </Box> */}
           <Box sx={styles.buttonBox}>
             <Button
               variant="contained"

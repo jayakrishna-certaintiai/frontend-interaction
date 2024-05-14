@@ -154,12 +154,12 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
     setCaseProjects([]);
     try {
       if (company) {
-        const response3 = await axios.get(
+        const response = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
             selectedCase?.caseId
           }/projects`
         );
-        setCaseProjects(response3.data.data);
+        setCaseProjects(response.data.data);
         setLoading(false);
       } else {
         console.error("CaseId not available in data object");

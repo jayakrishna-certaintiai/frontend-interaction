@@ -26,6 +26,8 @@ import { ActivityContext } from "../../../context/ActivityContext";
 import { BaseURL } from "../../../constants/Baseurl";
 import { Add } from "@mui/icons-material";
 // import { ActivityContext } from "../../context/ActivityContext";
+import CaseInfoboxHeader from "../../Cases/CasesInfoboxHeader";
+import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 
 const styles = {
   paperStyle: {
@@ -171,9 +173,12 @@ function MailPrimaryModal({
   relationName,
   recieversEmail,
   handleSendMail,
+  data,
 }) {
   const { isVisible, setIsVisible } = useContext(ActivityContext);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
+  const isDownload = useHasAccessToFeature("F018", "P000000006");
+  const isReUpload = useHasAccessToFeature("F018", "P000000002");
 
   const addNewInteractionFormik = useFormik({
     initialValues: {
@@ -242,11 +247,24 @@ function MailPrimaryModal({
     >
       <Paper sx={styles.paperStyle}>
         <Box sx={{ ...styles.box1Style, py: 1 }}>
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            <MailIcon />
-            <Typography variant="h6" sx={styles.titleStyle}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              width: "400px",
+              color: "white",
+            }}
+          >
+            {/* <MailIcon /> */}
+            {/* <Typography variant="h6" sx={styles.titleStyle}>
               Case Contact - Email
-            </Typography>
+            </Typography> */}
+            <CaseInfoboxHeader
+              head={data?.timesheetIdentifier}
+              data={data}
+              downloadPermission={isDownload}
+              uploadPermission={isReUpload}
+            />
           </Box>
           <IconButton
             sx={{ border: "1px solid #E4E4E4" }}

@@ -119,6 +119,20 @@ function CaseInfoboxTable({ info, row }) {
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
                   {/* <ContactTableCell
+                    id={detailedCase?.contactId}
+                    name={`${detailedCase?.primaryContactName}`}
+                  />
+                  {detailedCase?.primaryContactName &&
+                  detailedCase?.contactId ? (
+                    <ContactTableCell
+                      id={detailedCase?.contactId}
+                      name={`${
+                        detailedCase?.primaryContactName +
+                        " " +
+                        detailedCase?.primaryContactName
+                      }`}
+                    /> */}
+                  {/* <ContactTableCell
                     id={row?.contactId}
                     name={`${row?.contactName || ""}`}
                   /> */}
@@ -133,34 +147,35 @@ function CaseInfoboxTable({ info, row }) {
                         textDecoration: "underline",
                         cursor: "pointer",
                       }}
-                      // onClick={() => setModalOpen(!modalOpen)}
                     >
                       {detailedCase.primaryContactName}
                       <img src={MailLogo} alt="Mail Logo" height="23rem" />
                     </Box>
                   ) : (
-                    // </Link>
                     <>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          color: "#FD5707",
-                          fontWeight: 600,
-                          textDecoration: "underline",
-                        }}
-                      >
-                        <p style={{ marginRight: "-0.5rem" }}>
-                          No Primary Contact available
-                          <CaseContactModal
+                      <Box>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            color: "#FD5707",
+                            fontWeight: 600,
+                            textDecoration: "underline",
+                          }}
+                          onClick={() => setModalOpen(!modalOpen)}
+                        >
+                          <p style={{ marginRight: "-0.5rem" }}>
+                            No Primary Contact available
+                            <CaseContactModal
+                              open={modalOpen}
+                              handleClose={handleModalClose}
+                            />
+                          </p>
+                          <PrimaryContactModal
                             open={modalOpen}
                             handleClose={handleModalClose}
                           />
-                        </p>
-                        <PrimaryContactModal
-                          open={modalOpen}
-                          handleClose={handleModalClose}
-                        />
+                        </Box>
                       </Box>
                     </>
                   )}
