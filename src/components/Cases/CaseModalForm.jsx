@@ -130,9 +130,9 @@ const validationSchema = yup.object({
   companyId: yup
     .string("Select Client Name")
     .required("Client Name is required"),
-  countryId: yup
-    .string("Select Client Location")
-    .required("Client Location is required"),
+  // countryId: yup
+  //   .string("Select Client Location")
+  //   .required("Client Location is required"),
   accountingYear: yup
     .string("Select your Accounting Year")
     .required("Accounting Year is required"),
@@ -204,12 +204,12 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         );
         setContacts(response?.data.data);
 
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/company/${localStorage.getItem(
-            "userid"
-          )}/countries`
-        );
-        setCountries(response1?.data.data);
+        // const response1 = await axios.get(
+        //   `${BaseURL}/api/v1/company/${localStorage.getItem(
+        //     "userid"
+        //   )}/countries`
+        // );
+        // setCountries(response1?.data.data);
 
         const response2 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem(
@@ -386,7 +386,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                   name: item?.companyName,
                 }))}
               />
-              <SelectBox
+              {/* <SelectBox
                 label="Client Location"
                 name="countryId"
                 width={styles.textFiled}
@@ -396,7 +396,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                   id: item.countryId,
                   name: item.countryName,
                 }))}
-              />
+              /> */}
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox

@@ -365,7 +365,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                         key={row.id}
                         sx={{
                           cursor: "pointer",
-                          backgroundColor: row?.caseFlag ? "#F4C4AE" : "",
+                          backgroundColor: row?.flag ? "#F4C4AE" : "",
                         }}
                       >
                         <ProjectTableCell
@@ -444,10 +444,10 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                             </MenuItem>
                             <MenuItem
                               onClick={() =>
-                                handleFlagProject(row?.projectId, row?.caseFlag)
+                                handleFlagProject(row?.projectId, row?.flag)
                               }
                             >
-                              {row?.caseFlag ? "Remove Flag" : "Flag Project"}
+                              {row?.flag ? "Remove Flag" : "Flag Project"}
                             </MenuItem>
                           </Menu>
                         </TableCell>

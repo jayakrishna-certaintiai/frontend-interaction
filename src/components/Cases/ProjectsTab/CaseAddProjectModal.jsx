@@ -243,8 +243,9 @@ const CaseAddProjectModal = ({ open, company, handleClose, caseProjects,fetchAdd
                 "userid"
             )}/projects/add`;
             const data = {
-                projectId: selected,
+                projectIds: selected,
                 caseId: detailedCase?.caseId,
+                companyId: company
             };
 
             toast.promise(
