@@ -5,7 +5,7 @@ const questions = [
     "Question 1",
     "Question 2",
     "Question 3",
-    "Please provide an overview of the project's purpose with regard to what you were trying to accomplish in terms of features and/or functionalities. WPlease provide an overview of the project's pPlease provide an overview of the project's puPlease provide an overview of the project's puPlease provide an overview of the project's purpose with regard to what you were trying to acrpose with regard to what you were trying to acrpose with regard to what you were trying to acurpose with regard to what you were trying to acho was the primary user, overall goals, etc.",
+    "Please provide an ohe primary user, ohe p primary user, primary user, ohe primary user, overalhe  primary user, ohe primary user, overalhe  primary user, ohe primary user, overalhe  primary us primary user, ohe primary user, overalhe  primary us primary user, ohe primary user, overalhe  primary user, ohe primary user, overalhe er, ohe primary user, overalhe er, ohe primary user, overalhe  ohe primary user, overalhe rimary user, overalhe phe primary user, overallrimary user, overallhe primary user, overalllhe primary user, overallhe primary user, overallverall goals, etc.",
     // "Question 5",
     // "Question 6",
     // "Question 7",
@@ -48,7 +48,7 @@ const SurveyQuestions = () => {
     };
 
     return (
-        <Grid container spacing={2} style={{paddingTop:'2rem'}}>
+        <Grid container spacing={2} >
             {/* Left Panel */}
             <Grid item xs={3}>
                 <Paper>
@@ -69,7 +69,7 @@ const SurveyQuestions = () => {
             </Grid>
 
             {/* Right Panel */}
-            <Grid item xs={8.5} >
+            <Grid item xs={8.5} paddingBottom={'5rem'}>
                 <Paper>
                     <Typography variant="h6" align="center" gutterBottom>{questions[currentQuestion]}</Typography>
 

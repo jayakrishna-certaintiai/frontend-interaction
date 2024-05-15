@@ -28,8 +28,8 @@ const Survey = () => {
     }
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1em', height: '100vh' }}>
-            <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, padding: '1em', width: '100%' }}>
+        <div>
+            <header style={{ top: 0, left: 0, right: 0, zIndex: 100, padding: '1em', width: '100%' }}>
                 <img src={CompanyLogo} alt="RESDEV Logo" style={{ width: '100px' }} />
                 {isValidate &&
                     <>
