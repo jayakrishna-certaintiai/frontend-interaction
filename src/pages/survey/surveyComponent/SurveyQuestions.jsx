@@ -2,23 +2,23 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Grid, Paper, Typography, Button, Box, TextField, Tooltip } from '@mui/material';
 import TextareaAutosize from 'react-textarea-autosize';
 
-const questions = [
-    "Question 1",
-    "Question 2",
-    "Question 3",
-    "Please provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etc.",
-    "Question 1",
-    "Question 2",
-    "Question 3",
-    "Question 1",
-    "Question 2",
-    "Question 3",
-    "Question 1",
-    "Question 2",
-    "Question 3",
-    "Question 1",
-    "Question 2",
-    "Question 3",
+// const questions = [
+//     "Question 1",
+//     "Question 2",
+//     "Question 3",
+//     "Please provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etcPlease provide an overview of the primary user, overall goals, etc.Please provide an overview of the primary user, overall goals, etc.",
+// ];
+let questions = [
+    { id: 1, question: "What is the capital of India?", answer: "New Delhi" },
+    { id: 2, question: "Who wrote the book '1984'?", answer: "George Orwell" },
+    { id: 3, question: "What is the chemical symbol for Hydrogen?", answer: "Hello" },
+    { id: 4, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci" },
+    { id: 5, question: "What is the square root of 81?", answer: "9" },
+    { id: 6, question: "What is the tallest mountain in the world?", answer: "Mount Everest" },
+    { id: 7, question: "Who discovered penicillin?", answer: "Alexander Fleming" },
+    { id: 8, question: "What is the distance from Earth to the Sun?", answer: "Approximately 93 million miles" },
+    { id: 9, question: "Who is the current president of the United States?", answer: "Sorry, I can't provide real-time information" },
+    { id: 10, question: "What is the capital of Australia?", answer: "Canberra" }
 ];
 
 const SurveyQuestions = () => {
@@ -26,6 +26,7 @@ const SurveyQuestions = () => {
     const [answers, setAnswers] = useState(Array(questions.length).fill(''));
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
+    // const [questionsResponse, setQuestionsResponse ] = useState(sample_questions);
 
     useEffect(() => {
         if (rightPanelRef.current) {
@@ -41,6 +42,7 @@ const SurveyQuestions = () => {
         const newAnswers = [...answers];
         newAnswers[currentQuestion] = event.target.value;
         setAnswers(newAnswers);
+        questions[currentQuestion].answer = event.target.value;
     };
 
     const handleSaveAnswer = () => {
@@ -48,7 +50,7 @@ const SurveyQuestions = () => {
     };
 
     const handleSubmit = () => {
-        console.log('Submitted all answers:', answers);
+        console.log('Submitted all answers:', answers, questions);
     };
 
     return (
@@ -61,7 +63,7 @@ const SurveyQuestions = () => {
                         {questions.map((question, index) => (
                             // <Tooltip key={index} title={question}>
                             <Typography
-                                key={question}
+                                key={question?.id}
                                 variant="body1"
                                 sx={{
                                     cursor: "pointer",
@@ -100,7 +102,7 @@ const SurveyQuestions = () => {
                         gutterBottom
                         sx={{ fontSize: 20, padding: '0.5rem' }}
                     >
-                        {questions[currentQuestion]}
+                        {questions[currentQuestion]?.question}
                     </Typography>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: "solid #29B1A880 5px", paddingBottom: '0.2rem', paddingTop: '0.2rem' }}>
                         <Box sx={{ flex: 1, textAlign: 'center', maxWidth: '30%' }}>
@@ -139,7 +141,7 @@ const SurveyQuestions = () => {
                         <TextareaAutosize
                             minRows={4}
                             style={{ width: '100%', maxWidth: maxWidth, minWidth: maxWidth, border: "solid #29B1A880 5px", padding: '8px' }}
-                            value={answers[currentQuestion]}
+                            value={questions[currentQuestion].answer || answers[currentQuestion]}
                             onChange={handleAnswerChange}
                             placeholder="Type your answers here..."
                         />
