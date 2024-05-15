@@ -8,10 +8,12 @@ import {
   FormLabel,
   IconButton,
   InputBase,
+  MenuItem,
   Modal,
   Paper,
   Radio,
   RadioGroup,
+  Select,
   TextField,
   Typography,
 } from "@mui/material";
@@ -24,7 +26,8 @@ import * as yup from "yup";
 import { EmailInput } from "../../Common/EmailInput";
 import { ActivityContext } from "../../../context/ActivityContext";
 import { BaseURL } from "../../../constants/Baseurl";
-import { Add } from "@mui/icons-material";
+import { Add, Padding } from "@mui/icons-material";
+import { CaseContext } from "../../../context/CaseContext";
 // import { ActivityContext } from "../../context/ActivityContext";
 
 const styles = {
@@ -33,13 +36,13 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: 2,
-    borderRadius: "20px",
+    borderRadius: "20px 20px 0px 0px",
     margin: "auto",
     maxWidth: "90%",
     width: 700,
     position: "absolute",
     right: "2%",
-    bottom: "2%",
+    bottom: "0%",
     transform: "translate(-0%, -0%)",
   },
   titleStyle: {
@@ -124,7 +127,7 @@ const styles = {
       color: "#00A398",
     },
   },
-  labelStyle: { fontSize: "13px", fontWeight: 600 },
+  labelStyle: { fontSize: "13px", fontWeight: 600, marginRight: "-55%" },
   divStyle: {
     display: "flex",
     padding: "0 20px",
@@ -143,6 +146,25 @@ const styles = {
     textAlign: "center",
   },
 };
+
+const projects = [
+  {
+    project: "Book Store1",
+    To: "Book.srore@gmail.com",
+  },
+  {
+    project: "Restaurant1",
+    To: "restaurant@gmail.com",
+  },
+  {
+    project: "Cargo1",
+    To: "Cargo@gmail.com",
+  },
+  {
+    project: "mango",
+    To: "mango@gmail.com",
+  },
+];
 
 const validationSchema = yup.object({
   // interactionTo: yup
@@ -171,9 +193,13 @@ function MailPrimaryModal({
   relationName,
   recieversEmail,
   handleSendMail,
+  handleSurveysMailOpen,
 }) {
   const { isVisible, setIsVisible } = useContext(ActivityContext);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
+  const [project, setProject] = React.useState(null);
+  const { selectedCase } = React.useContext(CaseContext);
+  const [selectedProjects, setSelectedProjects] = React.useState([]);
 
   const addNewInteractionFormik = useFormik({
     initialValues: {
@@ -242,12 +268,27 @@ function MailPrimaryModal({
     >
       <Paper sx={styles.paperStyle}>
         <Box sx={{ ...styles.box1Style, py: 1 }}>
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            <MailIcon />
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              width: "60%",
+            }}
+          >
             <Typography variant="h6" sx={styles.titleStyle}>
-              Case Contact - Email
+              {console.log(selectedCase)}
+              <span style={{ color: "#29B1A8" }}>{selectedCase?.caseCode}</span>
+              <p>{selectedCase?.companyName}</p>
+            </Typography>
+            <Typography sx={styles.labelStyle}>
+              Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span>
             </Typography>
           </Box>
+
+          {/* <Typography sx={styles.selStyle}>{relationName}</Typography> */}
+          {/* <p>{selectedCase?.companyName}</p> */}
+
           <IconButton
             sx={{ border: "1px solid #E4E4E4" }}
             onClick={handleExpandIconClick}
@@ -263,45 +304,47 @@ function MailPrimaryModal({
           </IconButton>
         </Box>
         <form onSubmit={addNewInteractionFormik.handleSubmit}>
-          <FormControl sx={{ px: 2, mb: 1 }}>
-            <FormLabel
-              sx={{
-                color: "#404040 !important",
-                fontWeight: 600,
-                fontSize: "13px",
-              }}
-            >
-              {!recieversEmail && <>Seeking Case information Provider</>}
-            </FormLabel>
-            {!recieversEmail && (
-              <RadioGroup
-                row
-                name="interactionDesc"
-                value={selectedTemplate}
-                onChange={(event) => {
-                  const newSelectedTemplate = event.target.value;
-                  setSelectedTemplate(newSelectedTemplate);
-
-                  const message = templateMessages[newSelectedTemplate];
-
-                  addNewInteractionFormik.setFieldValue(
-                    "interactionDesc",
-                    message
-                  );
-                }}
-              ></RadioGroup>
-            )}
-          </FormControl>
-
           <Box>
             <div style={styles.divStyle}>
-              <div style={styles.divTitleStyle}>To</div>
+              {/* <div style={styles.divTitleStyle}>
+                Project Contact for Project{" "}
+              </div> */}
+              {/* <Select
+                multiple
+                sx={{ ...styles.inputBase, border: "none" }}
+                placeholder="Select projects"
+                value={selectedProjects}
+                onChange={(e) => {
+                  setSelectedProjects(e.target.value);
 
+                  const selectedTo = e.target.value.map((project) => {
+                    const foundProject = projects.find(
+                      (p) => p.project === project
+                    );
+                    return foundProject ? foundProject.To : "";
+                  });
+                  addNewInteractionFormik.setFieldValue(
+                    "interactionTo",
+                    selectedTo
+                  );
+                }} // update selected projects
+              >
+                {projects?.map((project, index) => (
+                  <MenuItem key={index} value={project.project}>
+                    {project.project}
+                  </MenuItem>
+                ))}
+              </Select> */}
+            </div>
+            <div style={styles.divStyle}>
+              <div style={styles.divTitleStyle}>To</div>
               <EmailInput
                 name="interactionTo"
-                // defaultValue={addNewInteractionFormik.values.interactionTo ? addNewInteractionFormik.values.interactionTo.join(', ') : recieversEmail}
-                defaultValue={recieversEmail}
+                defaultValue={addNewInteractionFormik.values.interactionTo.join(
+                  ", "
+                )}
                 formik={addNewInteractionFormik}
+                value={addNewInteractionFormik.values.interactionTo.join(", ")}
               />
             </div>
             <div style={styles.divStyle}>
@@ -320,16 +363,9 @@ function MailPrimaryModal({
             <div style={styles.divTitleStyle}>BCC</div>
             <InputBase sx={styles.inputBase} />
           </div> */}
-            {/* <div style={styles.divStyle}>
-              <div style={styles.divTitleStyle}>Subject</div>
-              <InputBase
-                sx={styles.inputBase}
-                name="interactionSubject"
-                value={addNewInteractionFormik.values.interactionSubject}
-                onChange={addNewInteractionFormik.handleChange}
-              />
-            </div> */}
+            <div style={styles.divStyle}></div>
           </Box>
+
           <TextField
             multiline
             rows={7}
@@ -351,31 +387,41 @@ function MailPrimaryModal({
               display: "block",
             }}
           />
-
-          <Box sx={styles.buttonBox}>
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={handleClose}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="contained"
-              sx={styles.uploadButtonStyle}
-              type="submit"
-              onClick={() =>
-                handleSendMail(
-                  addNewInteractionFormik.values.interactionTo,
-                  addNewInteractionFormik.values.interactionDesc,
-                  addNewInteractionFormik.values.interactionSubject,
-                  addNewInteractionFormik.values.ccRecipients
-                )
-              }
-              // onClick={handleAddContact}
-            >
-              Send
-            </Button>
+          <Box
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              paddingLeft: "1rem",
+            }}
+          >
+            <p>date : {}</p>
+            <Box sx={styles.buttonBox}>
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                onClick={handleClose}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="contained"
+                sx={styles.uploadButtonStyle}
+                type="submit"
+                onClick={() => {
+                  handleSendMail(
+                    addNewInteractionFormik.values.interactionTo,
+                    addNewInteractionFormik.values.interactionDesc,
+                    addNewInteractionFormik.values.interactionSubject,
+                    addNewInteractionFormik.values.ccRecipients
+                  );
+                  handleSurveysMailOpen();
+                }}
+                // onClick={handleAddContact}
+              >
+                Send
+              </Button>
+            </Box>
           </Box>
         </form>
         <Toaster />
@@ -388,13 +434,14 @@ function MailPrimaryModal({
           sx={{
             width: 700,
             borderRadius: "20px 20px 0px 0px",
-            position: "absolute",
-            bottom: 0,
+            position: "fixed",
+            bottom: isVisible ? 0 : 25, // Adjusting bottom position based on visibility
             right: 25,
+            transition: "bottom 0.3s ease", // Adding transition for smooth animation
           }}
         >
           <Box sx={{ ...styles.box1Style, py: 1 }}>
-            <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Box sx={{ display: "flex", alignItems: "flex-start" }}>
               <MailIcon />
               <Typography variant="h6" sx={styles.titleStyle}>
                 New Interaction - Email

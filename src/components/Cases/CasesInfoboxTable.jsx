@@ -8,7 +8,7 @@ import {
   TableRow,
 } from "@mui/material";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import ContactTableCell from "../Common/ContactTableCell";
 import { CaseContext } from "../../context/CaseContext";
@@ -62,6 +62,7 @@ const styles = {
 function CaseInfoboxTable({ info, row }) {
   const { detailedCase } = React.useContext(CaseContext);
   const [modalOpen, setModalOpen] = useState(false);
+  const navigate = useNavigate();
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -118,6 +119,20 @@ function CaseInfoboxTable({ info, row }) {
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
                   {/* <ContactTableCell
+                    id={detailedCase?.contactId}
+                    name={`${detailedCase?.primaryContactName}`}
+                  />
+                  {detailedCase?.primaryContactName &&
+                  detailedCase?.contactId ? (
+                    <ContactTableCell
+                      id={detailedCase?.contactId}
+                      name={`${
+                        detailedCase?.primaryContactName +
+                        " " +
+                        detailedCase?.primaryContactName
+                      }`}
+                    /> */}
+                  {/* <ContactTableCell
                     id={row?.contactId}
                     name={`${row?.contactName || ""}`}
                   /> */}
@@ -130,34 +145,37 @@ function CaseInfoboxTable({ info, row }) {
                         alignItems: "center",
                         color: "#29B1A8",
                         textDecoration: "underline",
+                        cursor: "pointer",
                       }}
                     >
                       {detailedCase.primaryContactName}
                       <img src={MailLogo} alt="Mail Logo" height="23rem" />
                     </Box>
                   ) : (
-                    // </Link>
                     <>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          color: "#FD5707",
-                          fontWeight: 600,
-                          textDecoration: "underline",
-                        }}
-                      >
-                        {/* <p style={{ marginRight: "0.5rem" }}>
-                          No Primary Contact available
-                          <CaseContactModal
+                      <Box>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            color: "#FD5707",
+                            fontWeight: 600,
+                            textDecoration: "underline",
+                          }}
+                          onClick={() => setModalOpen(!modalOpen)}
+                        >
+                          <p style={{ marginRight: "-0.5rem" }}>
+                            No Primary Contact available
+                            <CaseContactModal
+                              open={modalOpen}
+                              handleClose={handleModalClose}
+                            />
+                          </p>
+                          <PrimaryContactModal
                             open={modalOpen}
                             handleClose={handleModalClose}
                           />
-                        </p> */}
-                        <PrimaryContactModal
-                          open={modalOpen}
-                          handleClose={handleModalClose}
-                        />
+                        </Box>
                       </Box>
                     </>
                   )}

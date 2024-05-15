@@ -24,7 +24,7 @@ import ContactTableCell from "../../Common/ContactTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import AddDataModal from "../ContactTab/AddDataModal";
+import CaseContactModal from "../ContactTab/CaseContactModal";
 
 const styles = {
   flexBoxItem: {
@@ -154,12 +154,12 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
     setCaseProjects([]);
     try {
       if (company) {
-        const response3 = await axios.get(
+        const response = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
             selectedCase?.caseId
           }/projects`
         );
-        setCaseProjects(response3.data.data);
+        setCaseProjects(response.data.data);
         setLoading(false);
       } else {
         console.error("CaseId not available in data object");
@@ -258,7 +258,6 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
 
   const handleModalClose = () => {
     setOpen(!open);
-    // setModalOpen(false);
   };
 
   const handleModalClose1 = () => {
@@ -379,26 +378,30 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                             name={`${row?.FirstName + " " + row?.LastName}`}
                           />
                         ) : (
-                          <TableCell
-                            sx={{
-                              ...styles?.cellStyle,
-                              color: "#FD5707",
-                              textAlign: "left",
-                              cursor: "pointer",
-                              textDecoration: "underline",
-                            }}
-                            onClick={() => setModalOpen(!modalOpen)}
-                          >
-                            Add Project Manager
-                            <AddDataModal
+                          // <Box>
+                          <Box>
+                            <Box
+                              sx={{
+                                ...styles?.cellStyle,
+                                color: "#FD5707",
+                                textAlign: "left",
+                                cursor: "pointer",
+                                textDecoration: "underline",
+                              }}
+                              onClick={() => setModalOpen(!modalOpen)}
+                            >
+                              Add Project Manager
+                            </Box>
+                            <CaseContactModal
                               open={modalOpen}
                               handleClose={handleModalClose1}
                               onAddContact={handleAddContact}
                               clients={clientsData}
                             />
-                          </TableCell>
-                          // <AddDataModal />
+                          </Box>
                         )}
+
+                        {/* </Box> */}
                         <TableCell sx={styles?.cellStyle}>
                           {row?.RnDExpenseCumulative || ""}
                         </TableCell>

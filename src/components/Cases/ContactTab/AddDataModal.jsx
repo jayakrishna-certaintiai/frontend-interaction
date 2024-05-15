@@ -84,6 +84,9 @@ const styles = {
   textFiled: {
     width: "530px",
   },
+  textFiled1: {
+    width: "255px",
+  },
 };
 
 const validationSchema = yup.object({
@@ -283,7 +286,7 @@ const AddDataModal = ({
             </Typography> */}
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Contacts"
+                label="Choose from Contacts"
                 name="primaryContactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -295,7 +298,7 @@ const AddDataModal = ({
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <InputBox
-                label="Contact Name"
+                label="Enter Name"
                 name="primaryContactFirstname"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -304,7 +307,7 @@ const AddDataModal = ({
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
                 // disabled={true}
-                label="Contact Email"
+                label="Enter Email"
                 name="primaryContactEmail"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -313,17 +316,29 @@ const AddDataModal = ({
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
                 // disabled={true}
-                label="Contact Title"
+                label="Enter Title"
                 name="primaryContactTilte"
                 width={styles.textFiled}
                 formik={addProjectFormik}
               />
             </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1, width: "20px" }}>
               <SelectBox
                 label="Choose Role"
                 name="primaryContactCaseRoleId"
-                width={styles.textFiled}
+                width={styles.textFiled1}
+                formik={addProjectFormik}
+                selectOptions={caseRoles?.map((item) => ({
+                  id: item.caseRoleId,
+                  name: item.caseRoleName,
+                }))}
+              />
+              {/* </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}> */}
+              <SelectBox
+                label="Send Survey"
+                name="caseSendSurvey"
+                width={styles.textFiled1}
                 formik={addProjectFormik}
                 selectOptions={caseRoles?.map((item) => ({
                   id: item.caseRoleId,
