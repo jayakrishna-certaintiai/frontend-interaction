@@ -53,8 +53,6 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
     console.log(sCase[ 0 ]);
   };
 
-
-
   const initialIndex = useMemo(() => {
     if (!data || data?.length === 0) return -1;
     const idKey =
@@ -102,7 +100,6 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
 
   return (
     <>
-      { }
       {data?.map((item, index) => (
         <Box
           sx={styles.itemBox(selectedIndex === index)}
@@ -112,7 +109,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           <Box sx={styles.detailBox}>
             {fieldMapping?.Field1 && (
               <span style={styles.projectTypography}>
-                {item?.[ fieldMapping?.Field1 ]
+                {typeof item?.[ fieldMapping?.Field1 ] === 'string'
                   ? item?.[ fieldMapping?.Field1 ]?.substring(0, 15) +
                   (page === "workbench" || page === "cases"
                     ? ""
@@ -124,7 +121,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
             )}
             {!(page === "project") && fieldMapping?.Field2 && (
               <span style={styles.detailText}>
-                {item?.[ fieldMapping?.Field2 ]
+                {typeof item?.[ fieldMapping?.Field2 ] === 'string'
                   ? item?.[ fieldMapping?.Field2 ] +
                   (page === "workbench" ? " hours" : "")
                   : ""}
@@ -134,18 +131,20 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
             {!fieldMapping?.Field2 && (
               <span style={styles.detailText}>
                 {item?.month && item?.year
-                  ? item?.month?.substring(0, 3) + " " + item?.year
+                  ? typeof item?.month === 'string'
+                    ? item?.month?.substring(0, 3) + " " + item?.year
+                    : ""
                   : ""}
               </span>
             )}
           </Box>
           {fieldMapping?.Field3 && (
             <Typography sx={styles.detailText}>
-              {item?.[ fieldMapping?.Field3 ] || ""}
+              {typeof item?.[ fieldMapping?.Field3 ] === 'string' ? item?.[ fieldMapping?.Field3 ] : ""}
             </Typography>
           )}
           <Typography sx={styles.detailText}>
-            {item?.[ fieldMapping?.Field0 ] || ""}
+            {typeof item?.[ fieldMapping?.Field0 ] === 'string' ? item?.[ fieldMapping?.Field0 ] : ""}
           </Typography>
         </Box>
       ))}
