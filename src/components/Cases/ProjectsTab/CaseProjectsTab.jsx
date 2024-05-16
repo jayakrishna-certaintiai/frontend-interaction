@@ -478,7 +478,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                   minHeight: "380px",
                 }}
               >
-                No projects found
+                No projects found. Please add projects.
               </div>
             )}
           </TableContainer>
