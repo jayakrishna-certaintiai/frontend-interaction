@@ -390,7 +390,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                               }}
                               onClick={() => setModalOpen(!modalOpen)}
                             >
-                              Add Project Manager
+                              Fetch Project <br></br>Manager details
                             </Box>
                             <CaseContactModal
                               open={modalOpen}

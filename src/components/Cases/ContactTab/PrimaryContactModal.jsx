@@ -66,20 +66,26 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
                   fontWeight: 600,
                   textDecoration: "underline",
                   cursor: "pointer",
-                  // marginRight: "-0.3%",
                 }}
                 onClick={() => setModalOpen(!modalOpen)}
               >
                 {/* No Primary Contact assigned */}
-                <Box sx={{ marginLeft: "8px" }}>
-                  <img
+                <Box
+                  sx={{
+                    marginLeft: "8px",
+                    color: "#FD5707",
+                    marginLeft: "-0.3rem",
+                  }}
+                >
+                  No primary contact assigned.
+                  {/* <img
                     src={MailLogo2}
                     alt="Mail Logo"
                     height="23rem"
                     paddingBottom="0"
                     style={{ cursor: "pointer" }}
                     onClick={() => setModalOpen(!modalOpen)}
-                  />
+                  /> */}
                 </Box>
               </span>
             </Box>
