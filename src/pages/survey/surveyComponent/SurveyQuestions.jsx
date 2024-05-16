@@ -1,18 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Grid, Paper, Typography, Button, Box, TextField, Tooltip } from '@mui/material';
-import TextareaAutosize from 'react-textarea-autosize';
+import { Grid, Paper, Typography, Button, Box, TextareaAutosize, Modal } from '@mui/material';
 
 let questions = [
     { id: 11, question: "What is the capital of India?", answer: "New Delhi" },
     { id: 22, question: "Who wrote the book '1984'?", answer: "George Orwell" },
-    { id: 33, question: "What is the chemical symbol for Hydrogen?", answer: "Hello" },
+    { id: 33, question: "What is the chemical symbol for Hydrogen?", answer: "" },
     { id: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci" },
-    { id: 55, question: "What is the square root of 81?", answer: "9" },
+    { id: 55, question: "What is the square root of 81?", answer: "" },
     { id: 66, question: "What is the tallest mountain in the world?", answer: "Mount Everest" },
     { id: 77, question: "Who discovered penicillin?", answer: "Alexander Fleming" },
     { id: 88, question: "What is the distance from Earth to the Sun?", answer: "Approximately 93 million miles" },
     { id: 99, question: "Who is the current president of the United States?", answer: "Sorry, I can't provide real-time information" },
-    { id: 100, question: "What is the capital of Australia?", answer: "Canberra" }
+    { id: 100, question: "What is the capital of Australia?", answer: "" }
 ];
 
 const SurveyQuestions = () => {
@@ -20,6 +19,10 @@ const SurveyQuestions = () => {
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
     const [questionsResponse, setQuestionsResponse] = useState(questions);
+    const [unansweredQuestions, setUnansweredQuestions] = useState([]);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [confirmationPage, setConfirmationPage] = useState(false);
+    const [thankYouPage, setThankYouPage] = useState(false);
 
     useEffect(() => {
         if (rightPanelRef.current) {
@@ -41,9 +44,70 @@ const SurveyQuestions = () => {
         console.log(`Saved answer for question ${currentQuestion + 1}: ${questionsResponse[currentQuestion].answer}, ${questionsResponse[currentQuestion].id}`);
     };
 
+    const unanswered = questionsResponse
+        .map((q, index) => (q.answer.trim() === "" ? index + 1 : null))
+        .filter(q => q !== null);
+
     const handleSubmit = () => {
-        console.log('Submitted all answers:', questionsResponse);
+        if (unanswered.length > 0) {
+            setUnansweredQuestions(unanswered);
+            setModalOpen(true);
+        } else {
+            setConfirmationPage(true);
+        }
     };
+
+    const handleFinalSubmit = () => {
+        console.log('Submitted all answers:', questionsResponse);
+        setThankYouPage(true);
+    };
+
+    const handleClose = () => {
+        setModalOpen(false);
+    };
+
+    const handleEditAnswers = () => {
+        setConfirmationPage(false);
+    };
+
+    if (thankYouPage) {
+        return (
+            <Box sx={{ textAlign: 'center', mt: 4 }}>
+                <Typography variant="h4" gutterBottom>
+                    Thank you for taking the survey. Your feedback is important to us!
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                    Thank you for taking time to complete our survey. Your feedback is incredibly valuable to us and will help us improve our services.
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                    If you have any additional comments, please feel free to contact us.
+                </Typography>
+                <Typography variant="body1">
+                    We appreciate your participation and look forward to serving you better.
+                </Typography>
+            </Box>
+        );
+    }
+    if (confirmationPage) {
+        return (
+            <Box sx={{ textAlign: 'center', mt: 4 }}>
+                <Typography variant="h4" gutterBottom>Thank you for taking the survey. Your feedback is important to us!</Typography>
+                <Typography variant="h6" gutterBottom>Review your responses before submission:</Typography>
+                <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%' }}>
+                    {questionsResponse.map((question, index) => (
+                        <Box key={question.id} sx={{ mb: 2 }}>
+                            <Typography variant="body1" gutterBottom><strong>Q{index + 1}:</strong> {question.question}</Typography>
+                            <Typography variant="body2" gutterBottom><strong>Answer:</strong> {question.answer}</Typography>
+                        </Box>
+                    ))}
+                </Box>
+                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 2,paddingBottom: '4rem'  }}>
+                    <Button variant="contained" color="primary" onClick={handleEditAnswers}>Edit Answers</Button>
+                    <Button variant="contained" color="primary" onClick={handleFinalSubmit}>Submit Response</Button>
+                </Box>
+            </Box>
+        );
+    }
 
     return (
         <Grid container spacing={2}>
@@ -53,7 +117,6 @@ const SurveyQuestions = () => {
                     <Typography variant="h6" align="center" gutterBottom>Survey</Typography>
                     <Box sx={{ maxHeight: '58vh', overflowY: 'auto', alignItems: "center", }}>
                         {questionsResponse.map((question, index) => (
-                            // <Tooltip key={index} title={question}>
                             <Typography
                                 key={question?.id}
                                 variant="body1"
@@ -74,12 +137,11 @@ const SurveyQuestions = () => {
                             >
                                 {`Q${index + 1}`}
                             </Typography>
-                            // </Tooltip>
                         ))}
                     </Box>
                 </Paper>
                 <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 2, paddingBottom: '0.7rem' }}>
-                    <Button variant="contained" color="primary" onClick={handleSubmit} style={{ backgroundColor: '#29B1A8' }}>
+                    <Button variant="contained" color="primary" onClick={handleSubmit} style={{ backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8' }}>
                         Submit
                     </Button>
                 </Box>
@@ -89,7 +151,6 @@ const SurveyQuestions = () => {
             <Grid item xs={8.5} paddingBottom={'5rem'}>
                 <Paper ref={rightPanelRef}>
                     <Typography
-                        // align="center"
                         variant='h6'
                         gutterBottom
                         sx={{ fontSize: 20, padding: '0.5rem' }}
@@ -128,12 +189,45 @@ const SurveyQuestions = () => {
                     </Box>
 
                     <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 2, paddingBottom: '0.7rem' }}>
-                        <Button variant="contained" color="primary" onClick={handleSaveAnswer} style={{ backgroundColor: '#29B1A8' }}>
+                        <Button variant="contained" color="primary" onClick={handleSaveAnswer} style={{ backgroundColor: questionsResponse[currentQuestion]?.answer.trim() === "" ? '#9e9e9e' : '#29B1A8' }}>
                             Save
                         </Button>
                     </Box>
                 </Paper>
             </Grid>
+
+            {/* Modal for unanswered questions */}
+            <Modal open={modalOpen} onClose={handleClose}>
+                <Box sx={{
+                    position: 'absolute',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%)',
+                    width: 400,
+                    bgcolor: 'background.paper',
+                    border: '2px solid #29B1A880',
+                    boxShadow: 24,
+                    p: 4,
+                    borderRadius: '10px'
+                }}>
+                    <Typography variant="h6" component="h2">
+                        Unanswered Questions
+                    </Typography>
+                    <Typography sx={{ mt: 2 }}>
+                        Please answer the following questions:
+                    </Typography>
+                    <ul>
+                        {unansweredQuestions.map((q, index) => (
+                            <li key={index}>Q{q}</li>
+                        ))}
+                    </ul>
+                    <Box sx={{ display: 'flex', justifyContent: 'center', }}>
+                        <Button onClick={handleClose} variant="contained" color="primary" style={{ backgroundColor: '#29B1A8' }}>
+                            Close
+                        </Button>
+                    </Box>
+                </Box>
+            </Modal>
         </Grid>
     );
 };

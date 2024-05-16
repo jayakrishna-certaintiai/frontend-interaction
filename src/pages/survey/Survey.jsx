@@ -31,7 +31,7 @@ const Survey = () => {
 
     useEffect(() => {
         console.log("verifycode", verifycode);
-        setUrlValid(false);
+        setUrlValid(true);
         setVerifyMessage("url invalid")
     }, []);
 
@@ -42,7 +42,16 @@ const Survey = () => {
 
     return (<>
         {!urlValid ?
-            <div>{verifyMessage}</div> 
+            <div style={{
+                justifyContent: 'center',
+                fontSize: 26,
+                color: 'blue', // Change the text color to blue
+                padding: '10px', // Add padding of 10px
+                backgroundColor: '#f8f9fa' // Set a light grey background color
+            }}>
+                {verifyMessage}
+            </div>
+             
             :
             <div>
                 <header style={{ top: 0, left: 0, right: 0, zIndex: 100, padding: '1em', width: '100%' }}>
