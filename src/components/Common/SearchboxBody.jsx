@@ -27,8 +27,9 @@ const styles = {
 
 function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
   const [searchParams] = useSearchParams();
+  // const [ selectedCase, setSelectedCase ] = React.useState(null);
   const navigate = useNavigate();
-  const { handleSelectedCase } = React.useContext(CaseContext);
+  const { selectedCase, handleSelectedCase } = React.useContext(CaseContext);
   const specificId = useMemo(
     () => searchParams.get(page + "Id"),
     [searchParams, page]
@@ -63,8 +64,6 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
         ? "reconcileId"
         : page === "activity"
         ? "interactionID"
-        : page === "cases"
-        ? "caseId"
         : `${page}Id`;
     if (specificId) {
       return data?.findIndex((item) => item?.[idKey] === specificId);
@@ -86,8 +85,6 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
             ? "reconcileId"
             : page === "activity"
             ? "interactionID"
-            : page === "cases"
-            ? "caseId"
             : `${page}Id`;
         const newIndex = data?.findIndex((item) => item[idKey] === specificId);
         setSelectedIndex(newIndex >= 0 ? newIndex : 0);
@@ -105,57 +102,53 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
 
   return (
     <>
-      {data?.map((item, index) => {
-        const field1Value = item?.[fieldMapping?.Field1];
-        const field2Value = item?.[fieldMapping?.Field2];
-        return (
-          <Box
-            sx={styles.itemBox(selectedIndex === index)}
-            key={index}
-            onClick={() => handleSelect(index)}
-          >
-            <Box sx={styles.detailBox}>
-              {field1Value && (
-                <span style={styles.projectTypography}>
-                  {typeof field1Value === "string"
-                    ? field1Value.substring(0, 15) +
-                      (page === "workbench" || page === "cases"
-                        ? ""
-                        : item?.lastName && page !== "timesheet"
-                        ? " " + item?.lastName
-                        : "")
-                    : ""}
-                </span>
-              )}
-              {!(page === "project") && fieldMapping?.Field2 && (
-                <span style={styles.detailText}>
-                  {typeof field2Value === "string"
-                    ? field2Value + (page === "workbench" ? " hours" : "")
-                    : ""}
-                </span>
-              )}
-              {page === "project" && (
-                <span style={styles.detailText}>{""}</span>
-              )}
-              {!fieldMapping?.Field2 && (
-                <span style={styles.detailText}>
-                  {item?.month && item?.year
-                    ? item?.month?.substring(0, 3) + " " + item?.year
-                    : ""}
-                </span>
-              )}
-            </Box>
-            {fieldMapping?.Field3 && (
-              <Typography sx={styles.detailText}>
-                {item?.[fieldMapping?.Field3] || ""}
-              </Typography>
+      {}
+      {data?.map((item, index) => (
+        <Box
+          sx={styles.itemBox(selectedIndex === index)}
+          key={index}
+          onClick={() => handleSelect(index)}
+        >
+          <Box sx={styles.detailBox}>
+            {fieldMapping?.Field1 && (
+              <span style={styles.projectTypography}>
+                {item?.[fieldMapping?.Field1]
+                  ? item?.[fieldMapping?.Field1]?.substring(0, 15) +
+                    (page === "workbench" || page === "cases"
+                      ? ""
+                      : item?.lastName && page !== "timesheet"
+                      ? " " + item?.lastName
+                      : "")
+                  : ""}
+              </span>
             )}
-            <Typography sx={styles.detailText}>
-              {item?.[fieldMapping?.Field0] || ""}
-            </Typography>
+            {!(page === "project") && fieldMapping?.Field2 && (
+              <span style={styles.detailText}>
+                {item?.[fieldMapping?.Field2]
+                  ? item?.[fieldMapping?.Field2] +
+                    (page === "workbench" ? " hours" : "")
+                  : ""}
+              </span>
+            )}
+            {page === "project" && <span style={styles.detailText}>{""}</span>}
+            {!fieldMapping?.Field2 && (
+              <span style={styles.detailText}>
+                {item?.month && item?.year
+                  ? item?.month?.substring(0, 3) + " " + item?.year
+                  : ""}
+              </span>
+            )}
           </Box>
-        );
-      })}
+          {fieldMapping?.Field3 && (
+            <Typography sx={styles.detailText}>
+              {item?.[fieldMapping?.Field3] || ""}
+            </Typography>
+          )}
+          <Typography sx={styles.detailText}>
+            {item?.[fieldMapping?.Field0] || ""}
+          </Typography>
+        </Box>
+      ))}
     </>
   );
 }
