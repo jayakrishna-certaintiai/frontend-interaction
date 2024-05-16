@@ -22,6 +22,7 @@ const tableData = {
     "Role",
     "Phone Number",
     "Association",
+    "Survey",
   ],
   rows: [
     {
@@ -42,9 +43,7 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
   const fetchCompanyData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/get-company-list`
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/contacts`
       );
       setClientsData(response1.data.data);
     } catch (error) {

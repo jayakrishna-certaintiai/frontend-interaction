@@ -106,6 +106,7 @@ function CaseContactDetails({ data }) {
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.caseOwnerName}
             </TableCell>
+            <TableCell sx={cellStyle}>{row?.casePhone || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

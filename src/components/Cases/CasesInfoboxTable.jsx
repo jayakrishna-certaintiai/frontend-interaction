@@ -8,7 +8,7 @@ import {
   TableRow,
 } from "@mui/material";
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import ContactTableCell from "../Common/ContactTableCell";
 import { CaseContext } from "../../context/CaseContext";
@@ -16,6 +16,7 @@ import MailLogo from "../../components/Cases/ContactTab/img/pc.png";
 import PrimaryContactModal from "./ContactTab/PrimaryContactModal";
 import AddDataModal from "./ContactTab/AddDataModal";
 import CaseContactModal from "./ContactTab/CaseContactModal";
+import MailLogo3 from "../../../src/components/Cases/ContactTab/img/nnn.png";
 
 const styles = {
   boxStyle: {
@@ -62,7 +63,6 @@ const styles = {
 function CaseInfoboxTable({ info, row }) {
   const { detailedCase } = React.useContext(CaseContext);
   const [modalOpen, setModalOpen] = useState(false);
-  const navigate = useNavigate();
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -119,20 +119,6 @@ function CaseInfoboxTable({ info, row }) {
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
                   {/* <ContactTableCell
-                    id={detailedCase?.contactId}
-                    name={`${detailedCase?.primaryContactName}`}
-                  />
-                  {detailedCase?.primaryContactName &&
-                  detailedCase?.contactId ? (
-                    <ContactTableCell
-                      id={detailedCase?.contactId}
-                      name={`${
-                        detailedCase?.primaryContactName +
-                        " " +
-                        detailedCase?.primaryContactName
-                      }`}
-                    /> */}
-                  {/* <ContactTableCell
                     id={row?.contactId}
                     name={`${row?.contactName || ""}`}
                   /> */}
@@ -152,30 +138,37 @@ function CaseInfoboxTable({ info, row }) {
                       <img src={MailLogo} alt="Mail Logo" height="23rem" />
                     </Box>
                   ) : (
+                    // </Link>
                     <>
-                      <Box>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            color: "#FD5707",
-                            fontWeight: 600,
-                            textDecoration: "underline",
-                          }}
-                          onClick={() => setModalOpen(!modalOpen)}
-                        >
-                          <p style={{ marginRight: "-0.5rem" }}>
-                            No Primary Contact available
-                            <CaseContactModal
-                              open={modalOpen}
-                              handleClose={handleModalClose}
-                            />
-                          </p>
-                          <PrimaryContactModal
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          color: "#FD5707",
+                          fontWeight: 600,
+                          textDecoration: "underline",
+                        }}
+                      >
+                        {/* <p style={{ marginRight: "0.5rem" }}>
+                          No Primary Contact available
+                          <CaseContactModal
                             open={modalOpen}
                             handleClose={handleModalClose}
                           />
-                        </Box>
+                        </p> */}
+                        {/* No primary contact assigned. */}
+                        <img
+                          src={MailLogo3}
+                          alt="Mail Logo"
+                          height="13rem"
+                          paddingBottom="0"
+                          display="flex"
+                          style={{ cursor: "pointer" }}
+                        />
+                        <PrimaryContactModal
+                          open={modalOpen}
+                          handleClose={handleModalClose}
+                        />
                       </Box>
                     </>
                   )}
