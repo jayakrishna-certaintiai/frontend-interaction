@@ -1,17 +1,18 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Grid, Paper, Typography, Button, Box, TextareaAutosize, Modal } from '@mui/material';
+import { Grid, Paper, Typography, Button, Box, Modal } from '@mui/material';
+import TextareaAutosize from 'react-textarea-autosize';
 
 let questions = [
     { id: 11, question: "What is the capital of India?", answer: "New Delhi" },
     { id: 22, question: "Who wrote the book '1984'?", answer: "George Orwell" },
-    { id: 33, question: "What is the chemical symbol for Hydrogen?", answer: "" },
+    { id: 33, question: "What is the chemical symbol for Hydrogen?", answer: "jojo" },
     { id: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci" },
-    { id: 55, question: "What is the square root of 81?", answer: "" },
-    { id: 66, question: "What is the tallest mountain in the world?", answer: "Mount Everest" },
-    { id: 77, question: "Who discovered penicillin?", answer: "Alexander Fleming" },
-    { id: 88, question: "What is the distance from Earth to the Sun?", answer: "Approximately 93 million miles" },
-    { id: 99, question: "Who is the current president of the United States?", answer: "Sorry, I can't provide real-time information" },
-    { id: 100, question: "What is the capital of Australia?", answer: "" }
+    // { id: 55, question: "What is the square root of 81?", answer: "" },
+    // { id: 66, question: "What is the tallest mountain in the world?", answer: "Mount Everest" },
+    // { id: 77, question: "Who discovered penicillin?", answer: "Alexander Fleming" },
+    // { id: 88, question: "What is the distance from Earth to the Sun?", answer: "Approximately 93 million miles" },
+    // { id: 99, question: "Who is the current president of the United States?", answer: "Sorry, I can't provide real-time information" },
+    // { id: 100, question: "What is the capital of Australia?", answer: "" }
 ];
 
 const SurveyQuestions = () => {
@@ -70,6 +71,13 @@ const SurveyQuestions = () => {
         setConfirmationPage(false);
     };
 
+    const scrollToBottom = () => {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    };
+
     if (thankYouPage) {
         return (
             <Box sx={{ textAlign: 'center', mt: 4 }}>
@@ -88,9 +96,29 @@ const SurveyQuestions = () => {
             </Box>
         );
     }
+
     if (confirmationPage) {
         return (
             <Box sx={{ textAlign: 'center', mt: 4 }}>
+                <Box
+                    onClick={scrollToBottom}
+                    style={{
+                        position: 'fixed',
+                        bottom: '6rem',
+                        right: '4rem',
+                        width: 50,
+                        height: 50,
+                        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                        borderRadius: '50%',
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        color: 'white',
+                        cursor: 'pointer'
+                    }}
+                >
+                    Go to End
+                </Box>
                 <Typography variant="h4" gutterBottom>Thank you for taking the survey. Your feedback is important to us!</Typography>
                 <Typography variant="h6" gutterBottom>Review your responses before submission:</Typography>
                 <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%' }}>
@@ -101,9 +129,9 @@ const SurveyQuestions = () => {
                         </Box>
                     ))}
                 </Box>
-                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 2,paddingBottom: '4rem'  }}>
-                    <Button variant="contained" color="primary" onClick={handleEditAnswers}>Edit Answers</Button>
-                    <Button variant="contained" color="primary" onClick={handleFinalSubmit}>Submit Response</Button>
+                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 2, paddingBottom: '5rem' }}>
+                    <Button variant="contained" color="primary" onClick={handleEditAnswers} style={{backgroundColor:"#29B1A8"}}>Edit Answers</Button>
+                    <Button variant="contained" color="primary" onClick={handleFinalSubmit} style={{backgroundColor:"#29B1A8"}}>Submit Response</Button>
                 </Box>
             </Box>
         );
