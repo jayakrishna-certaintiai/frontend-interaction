@@ -28,9 +28,12 @@ const tableData = {
     {
       id: 1,
       name: "Adam Smith",
-      title: "Finance Head",
-      phone: "(336) 222-7000",
       email: "adam.smith@apple.com",
+      employeeTitle: "Finance Head",
+      roleId: "project manager",
+      phone: "(336) 222-7000",
+      associationIds: "sdf",
+      sendSurvey: "yes",
     },
   ],
 };
@@ -40,12 +43,12 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
   const [clientsData, setClientsData] = useState(null);
   const [itemsPerPage, setItemsPerPage] = useState(20);
 
-  const fetchCompanyData = async () => {
+  const fetchData = async () => {
     try {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/contacts`
       );
-      setClientsData(response1.data.data);
+      setClientsData(response1?.data.data);
     } catch (error) {
       console.error(error);
     }
@@ -54,7 +57,7 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
-    fetchCompanyData();
+    fetchData();
   }, []);
 
   const addContact = async (contactInfo) => {

@@ -1,5 +1,5 @@
 import CancelIcon from "@mui/icons-material/Cancel";
-import { Box, Button, Modal, Paper, Typography } from "@mui/material";
+import { Box, Button, Modal, Paper, Typography, Checkbox } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
 import React, { useContext, useEffect, useState } from "react";
@@ -99,7 +99,7 @@ const validationSchema = yup.object({
   // primaryContactId: yup
   //   .string("Select Primary Conatct")
   //   .required("Primary Conatct is required"),
-  primaryContactCaseRoleId: yup
+  roleId: yup
     .string("Select Primary Conatct Case Role")
     .required("Primary Conatct Case Role is required"),
 });
@@ -109,43 +109,23 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
     contact: false,
   });
   const { clientData, fetchClientData } = useContext(ClientContext);
+  const { selectedCase } = useContext(CaseContext);
   const [Contacts, setContacts] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
-  const [projectVal, setProjectVal] = useState(false);
-  const [selected, setSelected] = React.useState([]);
-  const { detailedCase } = useContext(CaseContext);
   const [companyProjects, setCompanyProjects] = useState(null);
+  const [selectAllProjects, setSelectAllProjects] = useState(false);
 
-  // const addProjectFormik = useFormik({
-  //   initialValues: {
-  //     caseTypeId: null,
-  //     primaryContactId: null,
-  //     primaryContactName: null,
-  //     primaryContactEmail: null,
-  //     primaryContactTitle: null,
-  //     primaryContactRole: null,
-  //     primaryContactCaseRoleId: null,
-  //     CaseSendSurvey: null,
-  //     ContactAssociation: null,
-  //   },
-  //   validationSchema: validationSchema,
-  //   onSubmit: (values) => {
-  //     // addContacts(values, false);
-  //     // console.log("submit", values)
-  //   },
-  // });
   const addProjectFormik = useFormik({
     initialValues: {
-      casecontact: null,
-      caseTypeId: null,
-      primaryContactId: null,
-      primaryContactName: null,
-      primaryContactEmail: null,
-      primaryContactTitle: null,
-      primaryContactRole: null,
-      primaryContactCaseRoleId: null,
-      CaseSendSurvey: null,
-      ContactAssociation: null,
+      caseId: selectedCase?.caseId,
+      contactId: null,
+      firstName: null,
+      lastName: null,
+      email: null,
+      roleId: null,
+      sendSurvey: null,
+      associationIds: null,
+      employeeTitle: null,
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
@@ -155,7 +135,7 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
   });
 
   useEffect(() => {
-    const fetchData = async (caseId) => {
+    const fetchData = async () => {
       try {
         fetchClientData();
         const response1 = await axios.get(
@@ -171,9 +151,9 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
         setCaseRoles(response2?.data.data);
 
         const response3 = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem(
-            "userid"
-          )}/${caseId}/projects`
+          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
+            selectedCase?.caseId
+          }/projects`
         );
         setCompanyProjects(response3?.data.data);
       } catch (error) {
@@ -182,50 +162,6 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
     };
     fetchData();
   }, []);
-
-  // const handleFormSubmit = async () => {
-  //   if (!projectVal) {
-  //     const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem(
-  //       "userid"
-  //     )}/casecontact/add`;
-  //     const data = {
-  //       contactsId: selected,
-  //       caseId: detailedCase?.caseId,
-  //     };
-
-  //     toast.promise(
-  //       (async () => {
-  //         const response = await axios.post(apiUrl, data);
-  //         if (response?.data?.success) {
-  //           // fetchParentData();
-  //           // setPortfolioName("");
-  //           // setCompany("");
-  //           // fetchAddedCaseContacts();
-  //           handleClose();
-  //         }
-  //         return response;
-  //       })(),
-  //       {
-  //         loading: "Adding New Contacts to Case...",
-  //         success: (response) =>
-  //           response?.data?.message || "Contacts added to Case successfully",
-  //         error: (response) =>
-  //           response?.data?.error?.message ||
-  //           "Failed to adding new Contacts to Case.",
-  //       }
-  //     );
-  //   }
-  //   // else {
-  //   //     CheckValidation();
-  //   // }
-  // };
-
-  // const toggleVisibility = (key) => {
-  //   setVisibility((prevState) => ({
-  //     ...prevState,
-  //     [key]: !prevState[key],
-  //   }));
-  // };
 
   const casecontact =
     comId !== "" ? comId : addProjectFormik.values?.casecontact;
@@ -236,10 +172,11 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
       const response = await axios.post(
         `${BaseURL}/api/v1/case/${localStorage.getItem(
           "userid"
-        )}/${casecontact}/add`,
+        )}/casecontact/add`,
         {
-          caseDetails: values,
-          forceCaseCreate: isForceAdd,
+          ...values,
+          addNewContact: values.contactId == null ? true : false,
+          sendSurvey: values.sendSurvey === "Yes" ? true : false,
         }
       );
       const { caseCompositionExists, casesWithSameComposition, caseData } =
@@ -272,7 +209,7 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
     if (!addProjectFormik.values.primaryContactId) {
       const { primaryContactName } = addProjectFormik.values;
       addProjectFormik.setFieldValue(
-        "primaryContactEmail",
+        "email",
         primaryContactName
           ? `${primaryContactName
               .toLowerCase()
@@ -280,20 +217,20 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
           : ""
       );
       addProjectFormik.setFieldValue(
-        "primaryContactTitle",
+        "employeeTitle",
         primaryContactName ? "Roll for manually entered contact" : ""
       );
     }
     const { primaryContactId } = addProjectFormik.values;
     addProjectFormik.setFieldValue(
-      "primaryContactEmail",
+      "email",
       primaryContactId
         ? Contacts.find((contact) => contact.contactId === primaryContactId)
             ?.email
         : null
     );
     addProjectFormik.setFieldValue(
-      "primaryContactRole",
+      "roleId",
       primaryContactId
         ? Contacts.find((contact) => contact.contactId === primaryContactId)
             ?.employeeTitle
@@ -309,6 +246,14 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
   const handleModalClose = () => {
     addProjectFormik.resetForm();
     handleClose();
+  };
+  const handleToggleSelectAll = () => {
+    setSelectAllProjects((prev) => !prev);
+    const allProjectIds = companyProjects.map((project) => project.projectId);
+    addProjectFormik.setFieldValue(
+      "associationIds",
+      selectAllProjects ? [] : allProjectIds
+    );
   };
 
   return (
@@ -345,19 +290,46 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 label="Choose from Contacts"
-                name="primaryContactId"
+                name="contactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
                 selectOptions={Contacts?.map((item) => ({
                   id: item.contactId,
                   name: item.firstName + " " + item.lastName,
                 }))}
+                onChange={(event, newValue) => {
+                  if (!newValue) {
+                    addProjectFormik.setFieldValue("firstName", "");
+                    addProjectFormik.setFieldValue("lastName", "");
+                  }
+                }}
               />
             </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+            {!addProjectFormik.values.contactId && (
+              <>
+                <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
+                  <InputBox
+                    label="First Name"
+                    name="firstName"
+                    width={styles.textFiled}
+                    formik={addProjectFormik}
+                  />
+                </Box>
+                <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
+                  <InputBox
+                    label="Last Name"
+                    name="lastName"
+                    width={styles.textFiled}
+                    formik={addProjectFormik}
+                  />
+                </Box>
+              </>
+            )}
+            <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
-                label="Enter Name"
-                name="primaryContactName"
+                // disabled={true}
+                label="Email"
+                name="email"
                 width={styles.textFiled}
                 formik={addProjectFormik}
               />
@@ -365,17 +337,8 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
                 // disabled={true}
-                label="Enter Email"
-                name="primaryContactEmail"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
-              <InputBox
-                // disabled={true}
-                label="Enter Title"
-                name="primaryContactRole"
+                label="Title"
+                name="employeeTitle"
                 width={styles.textFiled}
                 formik={addProjectFormik}
               />
@@ -383,7 +346,7 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
             <Box sx={{ ...styles.flexBoxItem, mb: 1, width: "20px" }}>
               <SelectBox
                 label="Choose Role"
-                name="primaryContactCaseRoleId"
+                name="roleId"
                 width={styles.textFiled1}
                 formik={addProjectFormik}
                 selectOptions={caseRoles?.map((item) => ({
@@ -391,11 +354,9 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
                   name: item.caseRoleName,
                 }))}
               />
-              {/* </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}> */}
               <SelectBox
                 label="Send Survey"
-                name="CaseSendSurvey"
+                name="sendSurvey"
                 width={styles.textFiled1}
                 formik={addProjectFormik}
                 // selectOptions={caseRoles?.map((item) => ({
@@ -409,27 +370,25 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+              {console.log("company projects : ", companyProjects)}
               <SelectBox
+                multiple
                 label="Choose Association"
-                name="ContactAssociation"
+                name="associationIds"
                 width={styles.textFiled}
                 formik={addProjectFormik}
-                selectOptions={caseRoles?.map((item) => ({
-                  id: item.caseAssociationId,
-                  name: item.caseAssociationName,
+                selectOptions={companyProjects?.map((item) => ({
+                  id: item.projectId,
+                  name: item.projectName,
                 }))}
               />
+              <Checkbox
+                checked={selectAllProjects}
+                onChange={handleToggleSelectAll}
+              />
+              Select All Projects
             </Box>
           </Box>
-          {/* <Box sx={{ ...styles.flexBox, border: "none" }}>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            ></Box>
-          </Box> */}
           <Box sx={styles.buttonBox}>
             <Button
               variant="contained"
