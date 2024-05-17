@@ -1,4 +1,11 @@
-import { Box, InputLabel, TextField } from "@mui/material";
+import {
+  Box,
+  InputLabel,
+  TextField,
+  Checkbox,
+  MenuItem,
+  ListItemText,
+} from "@mui/material";
 import Autocomplete from "@mui/material/Autocomplete";
 import React from "react";
 
@@ -39,9 +46,11 @@ export default function SelectBox({
   disabled = false,
   getName = (obj) => console.log("name:", obj),
   disableClearable = false,
+  multiple = false, // New prop to support multiple selection
 }) {
   const handleAutocompleteChange = (event, newValue) => {
-    formik.setFieldValue(name, newValue ? newValue.id : "");
+    const value = multiple ? newValue.map((option) => option.id) : newValue.id;
+    formik.setFieldValue(name, value);
     getName(newValue);
   };
 
@@ -86,9 +95,15 @@ export default function SelectBox({
         )}
       </InputLabel>
       <Autocomplete
+        multiple={multiple}
         value={
-          selectOptions.find((option) => option.id === formik.values[name]) ||
-          null
+          multiple
+            ? selectOptions.filter((option) =>
+                formik.values[name]?.includes(option.id)
+              )
+            : selectOptions.find(
+                (option) => option.id === formik.values[name]
+              ) || null
         }
         onChange={handleAutocompleteChange}
         options={selectOptions}
@@ -105,6 +120,12 @@ export default function SelectBox({
         )}
         name={name}
         disabled={disabled}
+        renderOption={(props, option, { selected }) => (
+          <MenuItem {...props}>
+            {multiple && <Checkbox checked={selected} />}
+            <ListItemText primary={option.name} />
+          </MenuItem>
+        )}
       />
       {formik.touched[name] && Boolean(formik.errors[name]) ? (
         <p style={{ color: "red" }}>

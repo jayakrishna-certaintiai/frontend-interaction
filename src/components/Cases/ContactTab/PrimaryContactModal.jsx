@@ -94,7 +94,7 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
             open={modalOpen}
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
-            clients={clientsData}
+            client={clientsData}
           />
         </Box>
       </Box>
