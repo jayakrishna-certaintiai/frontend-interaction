@@ -39,13 +39,12 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     };
 
     const handleSaveAnswer = async () => {
-        toast.loading('Saving answer...');
         try {
             const response = await axios.post(
-                `${BaseURL}/api/v1/survey/${verifycode}/verifyotp`,
+                `${BaseURL}/api/v1/survey/${verifycode}/save`,
                 {
                     cipher: cipher,
-                    answer: questionsResponse
+                    answers: questionsResponse
                 }
             );
             toast.dismiss();
@@ -75,11 +74,11 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     const handleFinalSubmit = async () => {
         try {
             const response = await axios.post(
-                `${BaseURL}/api/v1/survey/${verifycode}/verifyotp`,
+                `${BaseURL}/api/v1/survey/${verifycode}/save`,
                 {
                     submit: true,
                     cipher: cipher,
-                    answer: questionsResponse
+                    answers: questionsResponse
                 }
             );
             setThankYouPage(true);
