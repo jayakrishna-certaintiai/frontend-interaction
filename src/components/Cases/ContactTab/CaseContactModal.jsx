@@ -11,6 +11,7 @@ import Mail from "../../Cases/ContactTab/img/mail.png";
 import AddDataModal from "./AddDataModal";
 import toast, { Toaster } from "react-hot-toast";
 import MailPrimaryModal from "./MailPrimaryModal";
+import { CaseContext } from "../../../context/CaseContext";
 
 const styles = {
   paperStyle: {
@@ -80,9 +81,10 @@ const CaseContactModal = ({
   });
   const [Contacts, setContacts] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
-  const [clientsData, setClientsData] = useState(null);
   const [interactionOpen, setinteractionOpen] = React.useState(false);
   const [selectedEmail, setSelectedEmail] = React.useState("");
+  const [clientsData, setClientsData] = useState(null);
+  const { selectedCase } = useContext(CaseContext);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -186,44 +188,53 @@ const CaseContactModal = ({
   //   }
   // };
 
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       fetchClientData();
+  //       const response = await axios.get(
+  //         `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+  //           "userid"
+  //         )}/1/get-contacts`
+  //       );
+  //       setContacts(response?.data.data);
+  //       const response2 = await axios.get(
+  //         `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseroles`
+  //       );
+  //       setCaseRoles(response2?.data.data);
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   };
+  //   fetchData();
+  // }, []);
+  const fetchData = async () => {
+    try {
+      const response1 = await axios.get(
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
+          selectedCase?.caseId
+        }/contacts`
+      );
+      setClientsData(response1?.data.data);
+      console.log("response1:", response1?.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        fetchClientData();
-        const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-            "userid"
-          )}/1/get-contacts`
-        );
-        setContacts(response?.data.data);
-        const response2 = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseroles`
-        );
-        setCaseRoles(response2?.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
+    console.log("clientdata", clientsData);
+  }, [clientsData]);
+
+  const { caseData } = useContext(CaseContext);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
     fetchData();
   }, []);
 
-  useEffect(() => {
-    const { primaryContactId } = addProjectFormik.values;
-    addProjectFormik.setFieldValue(
-      "primaryContactEmail",
-      primaryContactId
-        ? Contacts.find((contact) => contact.contactId === primaryContactId)
-            ?.email
-        : null
-    );
-    addProjectFormik.setFieldValue(
-      "primaryContactRole",
-      primaryContactId
-        ? Contacts.find((contact) => contact.contactId === primaryContactId)
-            ?.employeeTitle
-        : null
-    );
-  }, [addProjectFormik.values.primaryContactId]);
+  // const handleModalClose = () => {
+  //   setModalOpen(false);
+  // };
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>

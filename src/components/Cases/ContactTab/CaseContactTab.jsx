@@ -28,33 +28,48 @@ const tableData = {
     {
       id: 1,
       name: "Adam Smith",
-      title: "Finance Head",
-      phone: "(336) 222-7000",
       email: "adam.smith@apple.com",
+      employeeTitle: "Finance Head",
+      roleId: "project manager",
+      phone: "(336) 222-7000",
+      associationIds: "sdf",
+      sendSurvey: "yes",
     },
   ],
 };
 
-function CaseContactTab({ data, comId, fetchCompanyContacts }) {
+function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
   const [itemsPerPage, setItemsPerPage] = useState(20);
+  const { selectedCase } = useContext(CaseContext);
+  // console.log()
+  // useEffect(() => {
+  //   console.log("clientdata", clientsData);
+  // }, [clientsData]);
 
-  const fetchCompanyData = async () => {
+  const fetchData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/contacts`
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
+          selectedCase?.caseId
+        }/contacts`
       );
-      setClientsData(response1.data.data);
+      setClientsData(response1?.data.data);
+      console.log("response1:", response1?.data.data);
     } catch (error) {
       console.error(error);
     }
   };
+  useEffect(() => {
+    console.log("clientdata", clientsData);
+  }, [clientsData]);
+
   const { caseData } = useContext(CaseContext);
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
-    fetchCompanyData();
+    fetchData();
   }, []);
 
   const addContact = async (contactInfo) => {
@@ -144,10 +159,10 @@ function CaseContactTab({ data, comId, fetchCompanyContacts }) {
         </TableContainer> */}
 
         <TableContainer>
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <Table sx={{ minWidth: 60 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
             <CaseContactDetails
-              data={caseData}
+              data={clientsData}
               currentPage={currentPage}
               itemsPerPage={itemsPerPage}
             />
