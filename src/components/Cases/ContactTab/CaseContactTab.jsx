@@ -38,17 +38,19 @@ const tableData = {
   ],
 };
 
-function CaseContactTab({ data, comId, fetchCompanyContacts }) {
+function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const { selectedCase } = useContext(CaseContext);
+  // console.log()
 
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/
-         ${selectedCase?.caseId}/contacts`
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
+          selectedCase.caseId
+        }/contacts`
       );
       setClientsData(response1?.data.data);
     } catch (error) {
