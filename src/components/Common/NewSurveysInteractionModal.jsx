@@ -201,7 +201,6 @@ function NewSurveysInteractionModal({
     const [ project, setProject ] = React.useState(null);
     const { selectedCase } = React.useContext(CaseContext);
     const [ selectedProjects, setSelectedProjects ] = React.useState([]);
-
     const addNewInteractionFormik = useFormik({
         initialValues: {
             relatedTo: relatedTo,
@@ -374,15 +373,15 @@ function NewSurveysInteractionModal({
                                     setSelectedProjects(e.target.value);
 
                                     const selectedTo = e.target.value.map(project => {
-                                        const foundProject = caseProjects.find(p => p.project === project);
-                                        return foundProject ? foundProject.To : "";
+                                        const foundProject = caseProjects.find(p => p.caseProjectId === project);
+                                        return foundProject ? foundProject.email : "";
                                     });
                                     addNewInteractionFormik.setFieldValue("interactionTo", selectedTo);
                                 }} // update selected projects
                             >
                                 {caseProjects?.map((project, index) => (
-                                    <MenuItem key={index} value={project.project}>
-                                        {project.project}
+                                    <MenuItem key={index} value={project.caseProjectId}>
+                                        {project.projectName}
                                     </MenuItem>
                                 ))}
                             </Select>
@@ -456,7 +455,7 @@ function NewSurveysInteractionModal({
                                 sx={styles.uploadButtonStyle}
                                 type="submit"
                                 onClick={() => {
-                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients);
+                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients,selectedProjects);
                                     handleSurveysMailOpen()
                                 }
                                 }
