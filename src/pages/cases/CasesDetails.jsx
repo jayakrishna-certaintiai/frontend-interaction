@@ -31,7 +31,7 @@ import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab"
 import PrimaryContactModal from "../../components/Cases/ContactTab/PrimaryContactModal";
 import CaseContactTab from "../../components/Cases/ContactTab/CaseContactTab";
 import AddDataModal from "../../components/Cases/ContactTab/AddDataModal";
-import CaseSurveysTab2 from "../../components/Cases/CaseSurveysTab2";
+import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuestionDetails";
 
 const caseSurveysTabData = [
   {
@@ -164,6 +164,7 @@ function CaseDetails() {
   const [ isLoading, setisLoading ] = useState(false);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [ selectedTab, setSelectedTab ] = useState("Details");
+  const [ showSurveysListing, setShowSurveysListing ] = React.useState("true");
   const [ pinStates, setPinStates ] = useState({
     "All Timesheets": false,
     "Recently Viewed": false,
@@ -235,6 +236,10 @@ function CaseDetails() {
     setItemsPerPage(items);
     setCurrentPage(1);
   };
+
+  const handleShowSurveyListing = () => {
+    setShowSurveysListing(!showSurveysListing);
+  }
 
   const handleSelectedItem = async (selectedItemData) => {
     if (selectedItemData?.timesheetId !== data?.timesheetId) {
@@ -584,8 +589,9 @@ function CaseDetails() {
                   //   // modifiedBy={contactRnd?.modifiedBy}
                   //   // latestUpdateTime={latestRnDUpdateTime?.difference}
                   // />
-                  // <CaseSurveysTab data={caseSurveysTabData} />
-                  <CaseSurveysTab2 />
+                  showSurveysListing ?
+                    <CaseSurveysTab data={caseSurveysTabData} handleShowSurveyListing={handleShowSurveyListing} /> :
+                    <CaseSurveysQuestionDetails handleShowSurveyListing={handleShowSurveyListing} />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Contacts" && (

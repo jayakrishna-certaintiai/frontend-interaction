@@ -12,6 +12,7 @@ import NewInteractionModal from "../Common/NewInteractionModal";
 import NewSurveysInteractionModal from "../Common/NewSurveysInteractionModal";
 import Modal from '@mui/material/Modal';
 import SurveysMailSendModal from "./CaseModalComponets/SurveysMailSendModal";
+import CaseSurveyListing from "./surveysTab/CaseSurveyListing";
 
 const styles = {
     label: {
@@ -90,7 +91,7 @@ const filterIcon = {
     marginRight: "16px",
 };
 
-const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
+const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyListing }) => {
     const [ filteredCases, setFilteredCases ] = React.useState([]);
     const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
     const [ page, setPage ] = React.useState(0);
@@ -216,7 +217,8 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime }) => {
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
                             {
-                                <ContactsRndTableBody filledRows={filteredCases} />
+                                // <ContactsRndTableBody filledRows={filteredCases} />
+                                <CaseSurveyListing filledRows={filteredCases} handleShowSurveyListing={handleShowSurveyListing} />
                             }
                         </Table>
                     </TableContainer>

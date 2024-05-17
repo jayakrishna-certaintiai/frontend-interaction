@@ -28,7 +28,7 @@ const styles = {
     }
 }
 
-const CaseSurveysTab2 = () => {
+const CaseSurveysQuestionDetails = ({ handleShowSurveyListing }) => {
     const [ answers, setAnswers ] = React.useState(answerTemplate);
 
     const handleAnswerChange = (e, index) => {
@@ -41,8 +41,8 @@ const CaseSurveysTab2 = () => {
         <>
             <Box sx={{ display: "flex", flexDirection: "row" }}>
                 <Box>
-                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem" }}>Surveys{">"}SURINFIUK23024</Typography>
-                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }}>Project {">"} Proj0003 {" "} Auto-generation of Health Records</Typography>
+                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowSurveyListing}>Surveys{">"}SURINFIUK23024</Typography>
+                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowSurveyListing}>Project {">"} Proj0003 {" "} Auto-generation of Health Records</Typography>
                 </Box>
                 <Box>
                     <Button sx={styles.buttonStyle}>Send Reminder</Button>
@@ -62,4 +62,4 @@ const CaseSurveysTab2 = () => {
     );
 };
 
-export default CaseSurveysTab2;
+export default CaseSurveysQuestionDetails;
