@@ -147,24 +147,24 @@ const styles = {
     },
 };
 
-const projects = [
-    {
-        project: "Book Store1",
-        To: "Book.srore@gmail.com"
-    },
-    {
-        project: "Restaurant1",
-        To: "restaurant@gmail.com"
-    },
-    {
-        project: "Cargo1",
-        To: "Cargo@gmail.com"
-    },
-    {
-        project: "mango",
-        To: "mango@gmail.com"
-    },
-];
+// const projects = [
+//     {
+//         project: "Book Store1",
+//         To: "Book.srore@gmail.com"
+//     },
+//     {
+//         project: "Restaurant1",
+//         To: "restaurant@gmail.com"
+//     },
+//     {
+//         project: "Cargo1",
+//         To: "Cargo@gmail.com"
+//     },
+//     {
+//         project: "mango",
+//         To: "mango@gmail.com"
+//     },
+// ];
 
 const validationSchema = yup.object({
     // interactionTo: yup
@@ -193,7 +193,8 @@ function NewSurveysInteractionModal({
     relationName,
     recieversEmail,
     handleSendMail,
-    handleSurveysMailOpen
+    handleSurveysMailOpen,
+    caseProjects
 }) {
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const [ selectedTemplate, setSelectedTemplate ] = useState(null);
@@ -373,13 +374,13 @@ function NewSurveysInteractionModal({
                                     setSelectedProjects(e.target.value);
 
                                     const selectedTo = e.target.value.map(project => {
-                                        const foundProject = projects.find(p => p.project === project);
+                                        const foundProject = caseProjects.find(p => p.project === project);
                                         return foundProject ? foundProject.To : "";
                                     });
                                     addNewInteractionFormik.setFieldValue("interactionTo", selectedTo);
                                 }} // update selected projects
                             >
-                                {projects?.map((project, index) => (
+                                {caseProjects?.map((project, index) => (
                                     <MenuItem key={index} value={project.project}>
                                         {project.project}
                                     </MenuItem>
@@ -441,7 +442,7 @@ function NewSurveysInteractionModal({
                         }}
                     />
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                        <p>{"date.now()"}</p>
+                        <p>{new Date(Date.now()).toLocaleDateString()}</p>
                         <Box sx={styles.buttonBox}>
                             <Button
                                 variant="contained"
@@ -455,7 +456,7 @@ function NewSurveysInteractionModal({
                                 sx={styles.uploadButtonStyle}
                                 type="submit"
                                 onClick={() => {
-                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.interactionSubject, addNewInteractionFormik.values.ccRecipients);
+                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients);
                                     handleSurveysMailOpen()
                                 }
                                 }

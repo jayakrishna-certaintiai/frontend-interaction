@@ -34,6 +34,7 @@ import AddDataModal from "../../components/Cases/ContactTab/AddDataModal";
 import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuestionDetails";
 // import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
+import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 
 const caseSurveysTabData = [
@@ -596,6 +597,7 @@ function CaseDetails() {
                     <CaseSurveysTab data={caseSurveysTabData} handleShowSurveyListing={handleShowSurveyListing} /> :
                     <CaseSurveysQuestionDetails handleShowSurveyListing={handleShowSurveyListing} />
                 )}
+              {/* <CaseSurveyListing */}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Contacts" && (
                   <CaseContactTab company={detailedCase?.companyId} />

@@ -1,19 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Box, Button, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
-import UpdationDetails2 from "../Common/UpdationDetails2";
-import MiniTableHeader from "../Common/MiniTableHeader";
+
 import { HiFilter } from "react-icons/hi";
-// import ContactsRndTableBody from "./ContactsRndTableBody";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import ContactsRndTableBody from "../ContactDetails/ContactsRndTableBody";
-// import CaseAddSurveysModal from "./CaseAddSurveysModal";
+
 import toast from "react-hot-toast";
-import NewInteractionModal from "../Common/NewInteractionModal";
+
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
-import Modal from '@mui/material/Modal';
+
 import SurveysMailSendModal from ".././CaseModalComponets/SurveysMailSendModal";
 import CaseSurveyListing from "./CaseSurveyListing";
 import CaseAddSurveysModal from "../CaseAddSurveysModal";
+import { BaseURL } from "../../../constants/Baseurl";
+import axios from "axios";
+import MiniTableHeader from "../../Common/MiniTableHeader";
+import { CaseContext } from "../../../context/CaseContext";
 
 
 const styles = {
@@ -102,6 +102,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
     const [ selectedEmail, setSelectedEmail ] = React.useState("");
     const [ openSurveyMailModal, setOpenSurveyMailModal ] = React.useState(false);
     const [ caseProjects, setCaseProjects ] = useState(null);
+    const { selectedCase } = useContext(CaseContext);
     // const [ showSurveyDetails, setShowSurveyDetails ] = useState(false);
 
     React.useEffect(() => {
@@ -134,6 +135,31 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
     //     setOpen(!open);
     // }
 
+    const fetchAddedCaseProjects = async () => {
+        // setAnchorEl(null);
+        // setSelectedIndex(null);
+        // setLoading(true);
+        setCaseProjects([]);
+        try {
+            if (true) {
+                const response = await axios.get(
+                    `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase?.caseId
+                    }/projects`
+                );
+                setCaseProjects(response.data.data);
+                // setLoading(false);
+            } else {
+                console.error("CaseId not available in data object");
+                // setLoading(false);
+                setCaseProjects([]);
+            }
+        } catch (error) {
+            console.error(error);
+            // setLoading(false);
+            setCaseProjects([]);
+        }
+    };
+
     const handleUploadClick = (val) => {
         console.log("Opening email modal", val);
         setSelectedEmail(val);
@@ -145,14 +171,14 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
         // handleClose();
     };
 
-    const handleSendMail = async (recieversEmail, description, subject, cc) => {
+    const handleSendMail = async (recieversEmail, description, cc) => {
         console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n Subject :", subject, "/n CC :", cc);
         handleModalClose("abc");
         try {
             toast.loading("Sending an Email...");
             const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/mail`, { toMail: recieversEmail, subject: subject, message: description, ccMails: cc });
+            )}/sendsurvey`, { toMail: recieversEmail, message: description, ccMails: cc, });
             toast.dismiss();
             toast.success("Email has been sent...");
         } catch (error) {
@@ -240,7 +266,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
                     />
                 </Box>
             </Box>
-            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} />
+            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} />
             <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={"CS0001"} client={"Techm India"} />
         </>
     );
