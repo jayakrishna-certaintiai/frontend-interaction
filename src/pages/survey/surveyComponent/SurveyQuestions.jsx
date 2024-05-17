@@ -3,23 +3,17 @@ import { Grid, Paper, Typography, Button, Box, Modal } from '@mui/material';
 import TextareaAutosize from 'react-textarea-autosize';
 
 let questions = [
-    { id: 11, question: "What is the capital of India?", answer: "New Delhi" },
-    { id: 22, question: "Who wrote the book '1984'?", answer: "George Orwell" },
-    { id: 33, question: "What is the chemical symbol for Hydrogen?", answer: "jojo" },
-    { id: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci" },
-    // { id: 55, question: "What is the square root of 81?", answer: "" },
-    // { id: 66, question: "What is the tallest mountain in the world?", answer: "Mount Everest" },
-    // { id: 77, question: "Who discovered penicillin?", answer: "Alexander Fleming" },
-    // { id: 88, question: "What is the distance from Earth to the Sun?", answer: "Approximately 93 million miles" },
-    // { id: 99, question: "Who is the current president of the United States?", answer: "Sorry, I can't provide real-time information" },
-    // { id: 100, question: "What is the capital of Australia?", answer: "" }
+    { questionId: 11, question: "What is the capital of India?", answer: "New Delhi" },
+    { questionId: 22, question: "Who wrote the book '1984'?", answer: "George Orwell" },
+    { questionId: 33, question: "What is the chemical symbol for Hydrogen?", answer: "jojo" },
+    { questionId: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci" },
 ];
 
-const SurveyQuestions = () => {
+const SurveyQuestions = ({questinsAswer}) => {
     const [currentQuestion, setCurrentQuestion] = useState(0);
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
-    const [questionsResponse, setQuestionsResponse] = useState(questions);
+    const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
     const [unansweredQuestions, setUnansweredQuestions] = useState([]);
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmationPage, setConfirmationPage] = useState(false);
@@ -42,7 +36,7 @@ const SurveyQuestions = () => {
     };
 
     const handleSaveAnswer = () => {
-        console.log(`Saved answer for question ${currentQuestion + 1}: ${questionsResponse[currentQuestion].answer}, ${questionsResponse[currentQuestion].id}`);
+        console.log(`Saved answer for question ${currentQuestion + 1}: ${questionsResponse[currentQuestion].answer}, ${questionsResponse[currentQuestion].questionId}`);
     };
 
     const unanswered = questionsResponse
@@ -54,6 +48,7 @@ const SurveyQuestions = () => {
             setUnansweredQuestions(unanswered);
             setModalOpen(true);
         } else {
+            console.log(questionsResponse);
             setConfirmationPage(true);
         }
     };
@@ -114,8 +109,11 @@ const SurveyQuestions = () => {
                         justifyContent: 'center',
                         alignItems: 'center',
                         color: 'white',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        transition: 'background-color 0.3s ease'
                     }}
+                    onMouseEnter={e => e.currentTarget.style.backgroundColor = '#29B1A8'}
+                    onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'}
                 >
                     Go to End
                 </Box>
@@ -123,7 +121,7 @@ const SurveyQuestions = () => {
                 <Typography variant="h6" gutterBottom>Review your responses before submission:</Typography>
                 <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%' }}>
                     {questionsResponse.map((question, index) => (
-                        <Box key={question.id} sx={{ mb: 2 }}>
+                        <Box key={question.questionId} sx={{ mb: 2 }}>
                             <Typography variant="body1" gutterBottom><strong>Q{index + 1}:</strong> {question.question}</Typography>
                             <Typography variant="body2" gutterBottom><strong>Answer:</strong> {question.answer}</Typography>
                         </Box>
@@ -146,7 +144,7 @@ const SurveyQuestions = () => {
                     <Box sx={{ maxHeight: '58vh', overflowY: 'auto', alignItems: "center", }}>
                         {questionsResponse.map((question, index) => (
                             <Typography
-                                key={question?.id}
+                                key={question?.questionId}
                                 variant="body1"
                                 sx={{
                                     cursor: "pointer",
