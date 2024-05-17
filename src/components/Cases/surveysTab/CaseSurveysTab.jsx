@@ -101,6 +101,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
     const [ interactionOpen, setinteractionOpen ] = React.useState(false);
     const [ selectedEmail, setSelectedEmail ] = React.useState("");
     const [ openSurveyMailModal, setOpenSurveyMailModal ] = React.useState(false);
+    const [ caseProjects, setCaseProjects ] = useState(null);
     // const [ showSurveyDetails, setShowSurveyDetails ] = useState(false);
 
     React.useEffect(() => {
@@ -149,9 +150,9 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
         handleModalClose("abc");
         try {
             toast.loading("Sending an Email...");
-            // const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
-            //   "userid"
-            // )}/mail`, { toMail: recieversEmail, subject: subject, message: description, ccMails: cc });
+            const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
+                "userid"
+            )}/mail`, { toMail: recieversEmail, subject: subject, message: description, ccMails: cc });
             toast.dismiss();
             toast.success("Email has been sent...");
         } catch (error) {

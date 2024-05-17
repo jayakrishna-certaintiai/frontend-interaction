@@ -205,7 +205,7 @@ function NewSurveysInteractionModal({
         initialValues: {
             relatedTo: relatedTo,
             relationId: relationId,
-            interactionDesc: null,
+            interactionDesc: "We trust this email finds you well.As we progress with the application for R&D Credits for project Auto generation of health records, we require additional information from your end to ensure comprehensive documentation. To facilitate this process, we have prepared a brief survey designed to gather essential data related to the project. Your input will greatly assist us in accurately assessing the project's eligibility for R&D Credits.Please take a moment to complete the survey by clicking theSURVEY LINK. Your responses are invaluable to us and will contribute significantly to our efforts.Upon completion, simply submit the survey, and your responses will be securely forwarded to us for further processing.",
             interactionSubject: null,
             interactionActivityType: "Interactions",
             ccRecipients: [],
@@ -393,6 +393,7 @@ function NewSurveysInteractionModal({
                                 defaultValue={addNewInteractionFormik.values.interactionTo.join(', ')}
                                 formik={addNewInteractionFormik}
                                 value={addNewInteractionFormik.values.interactionTo.join(', ')}
+
                             />
                         </div>
                         <div style={styles.divStyle}>
@@ -407,7 +408,7 @@ function NewSurveysInteractionModal({
             <div style={styles.divTitleStyle}>BCC</div>
             <InputBase sx={styles.inputBase} />
           </div> */}
-                        <div style={styles.divStyle}>
+                        {/* <div style={styles.divStyle}>
                             <div style={styles.divTitleStyle}>Subject</div>
                             <InputBase
                                 sx={styles.inputBase}
@@ -415,7 +416,7 @@ function NewSurveysInteractionModal({
                                 value={addNewInteractionFormik.values.interactionSubject}
                                 onChange={addNewInteractionFormik.handleChange}
                             />
-                        </div>
+                        </div> */}
                     </Box>
 
                     <TextField
@@ -440,7 +441,7 @@ function NewSurveysInteractionModal({
                         }}
                     />
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                        <p>date : { }</p>
+                        <p>{"date.now()"}</p>
                         <Box sx={styles.buttonBox}>
                             <Button
                                 variant="contained"
@@ -458,7 +459,7 @@ function NewSurveysInteractionModal({
                                     handleSurveysMailOpen()
                                 }
                                 }
-                            // onClick={handleAddContact}
+                            // onClick={handleSend}
                             >
                                 Send
                             </Button>
@@ -513,3 +514,5 @@ function NewSurveysInteractionModal({
 }
 
 export default NewSurveysInteractionModal;
+
+// localhost: 8081 / api / v1 /case /275f37fec11411eebf180242ac100001/3cd271ab - e066 - 4129 - bf77 - 0bb06b602110 / sendsurvey

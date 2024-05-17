@@ -25,13 +25,16 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import DetailsTab from "../../components/ContactDetails/DetailsTab";
 import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
 import Salary from "../../components/ContactDetails/Salary";
-import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
+// import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
 import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
 import PrimaryContactModal from "../../components/Cases/ContactTab/PrimaryContactModal";
 import CaseContactTab from "../../components/Cases/ContactTab/CaseContactTab";
 import AddDataModal from "../../components/Cases/ContactTab/AddDataModal";
 import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuestionDetails";
+// import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
+import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
+// import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 
 const caseSurveysTabData = [
   {
