@@ -8,6 +8,8 @@ import SurveyOtpPage from './surveyComponent/SurveyOtpPage';
 import { Divider } from '@mui/material';
 import { color } from 'highcharts';
 import { useLocation } from 'react-router-dom';
+import { BaseURL } from "../../constants/Baseurl";
+import axios from 'axios';
 
 const Survey = () => {
     const location = useLocation();
@@ -28,16 +30,68 @@ const Survey = () => {
     const [authOtpError, setAuthOtpError] = useState();
     const [urlValid, setUrlValid] = useState(false);
     const [verifyMessage, setVerifyMessage] = useState("Please wait...");
+    const [questinsAswer, setQuestionAnswer] = useState([]);
+    const [cipher, setCipher] = useState();
+
+    const verifyUrl = async () => {
+        try {
+            const response = await axios.get(
+                `${BaseURL}/api/v1/survey/${verifycode}/authenticate`,
+            );
+            setUrlValid(true);
+            setPageDetails(response?.data?.data);
+            setCipher(response?.data?.data?.cipher);
+        } catch (error) {
+            setUrlValid(false);
+            setVerifyMessage("url invalid")
+        }
+    }
 
     useEffect(() => {
-        console.log("verifycode", verifycode);
-        setUrlValid(true);
-        setVerifyMessage("url invalid")
+        verifyUrl();
+        // console.log("verifycode", verifycode);
     }, []);
 
+    const verifyOtp = async (otp) => {
+        try {
+            const response = await axios.post(
+                `${BaseURL}/api/v1/survey/${verifycode}/verifyotp`,
+                {
+                    cipher: cipher,
+                    otp: otp
+                }
+            );
+            const questionsAndANswers = response?.data?.data?.questionsAndANswers?.map((element, index)=>{
+                if(element?.answer === null){
+                    return(
+                        {
+                            "questionId": element.questionId,
+                            "question": element.question,
+                            "answer": '',
+                            "sequence": element.sequence
+                        }
+                    )
+                }
+                return(
+                    {
+                        "questionId": element.questionId,
+                        "question": element.question,
+                        "answer": element.answer,
+                        "sequence": element.sequence
+                    }
+                )
+            })
+            setQuestionAnswer(questionsAndANswers);
+            setIsValidate(true);
+            setCipher(response?.data?.data?.cipher);
+        } catch (error) {
+            setIsValidate(false);
+            setAuthOtpError("Otp invalid");
+        }
+    }
+
     const handleOtpSubmit = (otp) => {
-        setIsValidate(true);
-        setAuthOtpError("Otp invalid");
+        verifyOtp(otp);
     };
 
     return (<>
@@ -51,7 +105,7 @@ const Survey = () => {
             }}>
                 {verifyMessage}
             </div>
-             
+
             :
             <div>
                 <header style={{ top: 0, left: 0, right: 0, zIndex: 100, padding: '1em', width: '100%' }}>
@@ -74,7 +128,7 @@ const Survey = () => {
                 </header>
 
                 {isValidate ?
-                    <SurveyQuestions />
+                    <SurveyQuestions questinsAswer={questinsAswer}/>
                     :
                     <SurveyOtpPage
                         pageDetails={pageDetails}
