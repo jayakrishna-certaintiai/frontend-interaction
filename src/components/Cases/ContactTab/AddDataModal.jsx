@@ -104,7 +104,12 @@ const validationSchema = yup.object({
     .required("Primary Conatct Case Role is required"),
 });
 
-const AddDataModal = ({ open, handleClose, comId = "" }) => {
+const AddDataModal = ({
+  open,
+  handleClose,
+  comId = "",
+  handleFetchAllContacts,
+}) => {
   const [visibility, setVisibility] = useState({
     contact: false,
   });
@@ -115,14 +120,17 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
   const [caseRoles, setCaseRoles] = useState([]);
   const [companyProjects, setCompanyProjects] = useState(null);
   const [selectAllProjects, setSelectAllProjects] = useState(false);
+  const [existingContacts, setExistingContacts] = useState([]);
+  const [isContactsExist, setIsContactsExist] = useState(false);
 
   const addProjectFormik = useFormik({
     initialValues: {
       caseId: selectedCase?.caseId,
       caseProjectId: selectedProject?.caseProjectId,
       contactId: null,
-      firstName: null,
-      lastName: null,
+      // primaryContactId: null,
+      firstName: "Manisha",
+      lastName: "Verma",
       email: null,
       roleId: null,
       sendSurvey: null,
@@ -135,9 +143,25 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
       // console.log("submit", values)
     },
   });
+  useEffect(() => {
+    const { contactId } = addProjectFormik.values;
+    addProjectFormik.setFieldValue(
+      "email",
+      contactId
+        ? Contacts.find((contact) => contact.contactId === contactId)?.email
+        : null
+    );
+    addProjectFormik.setFieldValue(
+      "employeeTitle",
+      contactId
+        ? Contacts.find((contact) => contact.contactId === contactId)
+            ?.employeeTitle
+        : null
+    );
+  }, [addProjectFormik.values.contactId]);
 
   useEffect(() => {
-    const fetchData = async (caseProjectId) => {
+    const fetchData = async () => {
       try {
         fetchClientData();
         const response1 = await axios.get(
@@ -165,12 +189,22 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
     fetchData();
   }, []);
 
+  // const forceContactsAdd = () => {
+  //   setIsContactsExist(false);
+  //   addCase(addProjectFormik.values, true);
+  // };
+
+  const handleContactsExistModal = (view) => {
+    setIsContactsExist(view);
+  };
+
   const casecontact =
     comId !== "" ? comId : addProjectFormik.values?.casecontact;
 
   const addContact = async (values, isForceAdd) => {
     toast.loading("Adding New Case Contact...");
     try {
+      console.log(values);
       const response = await axios.post(
         `${BaseURL}/api/v1/case/${localStorage.getItem(
           "userid"
@@ -178,32 +212,32 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
         {
           ...values,
           addNewContact: values.contactId == null ? true : false,
-          sendSurvey: values.sendSurvey === "Yes" ? true : false,
+          sendSurvey: values.sendSurvey == "yes" ? true : false,
         }
       );
-      const { caseCompositionExists, casesWithSameComposition, caseData } =
+      const { contactCompositionExists, contactWithSameComposition } =
         response?.data?.data;
-      if (caseCompositionExists && !isForceAdd) {
-        // setExistingCases(casesWithSameComposition);
-        // setIsCaseExist(true);
+      if (contactCompositionExists && !isForceAdd) {
+        setExistingContacts(contactWithSameComposition);
+        setIsContactsExist(true);
         toast.dismiss();
       } else {
         handleClose();
-        // handleFetchAllCases();
+        handleFetchAllContacts();
         addProjectFormik.resetForm();
         toast.dismiss();
-        toast.success(
-          `Your Case is successfully Created. Case iD- ${caseData?.caseCode}`
-        );
+        toast.success(`Your Contact is successfully Created.`);
       }
+      handleClose();
       return response;
     } catch (error) {
       toast.dismiss();
-      toast.error(
-        error?.response?.data.message ||
-          "Failed to adding new Case. Server Error !"
-      );
-      console.error(error);
+      handleClose();
+      // toast.error(
+      //   error?.response?.data.message ||
+      //     "Failed to adding new Contact. Server Error !"
+      // );
+      // console.error(error);
     }
   };
 
@@ -306,8 +340,18 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
                   }
                 }}
               />
+              {/* <SelectBox
+                label="Choose from Contacts"
+                name="contactId"
+                width={styles.textFiled}
+                formik={addProjectFormik}
+                selectOptions={Contacts?.map((item) => ({
+                  id: item.contactId,
+                  name: item.firstName + " " + item.lastName,
+                }))}
+              /> */}
             </Box>
-            {!addProjectFormik.values.contactId && (
+            {/* {!addProjectFormik.values.contactId && (
               <>
                 <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
                   <InputBox
@@ -326,20 +370,32 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
                   />
                 </Box>
               </>
-            )}
+            )} */}
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
-              <InputBox
+              {/* <InputBox
                 // disabled={true}
                 label="Email"
+                name="email"
+                width={styles.textFiled}
+                formik={addProjectFormik}
+              /> */}
+              <InputBox
+                label="Contact Email"
                 name="email"
                 width={styles.textFiled}
                 formik={addProjectFormik}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
-              <InputBox
+              {/* <InputBox
                 // disabled={true}
                 label="Title"
+                name="employeeTitle"
+                width={styles.textFiled}
+                formik={addProjectFormik}
+              /> */}
+              <InputBox
+                label="Contact Title"
                 name="employeeTitle"
                 width={styles.textFiled}
                 formik={addProjectFormik}
