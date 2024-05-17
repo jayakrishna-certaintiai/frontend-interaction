@@ -110,6 +110,7 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
   });
   const { clientData, fetchClientData } = useContext(ClientContext);
   const { selectedCase } = useContext(CaseContext);
+  const { selectedProject } = useContext(CaseContext);
   const [Contacts, setContacts] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -118,6 +119,7 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
   const addProjectFormik = useFormik({
     initialValues: {
       caseId: selectedCase?.caseId,
+      caseProjectId: selectedProject?.caseProjectId,
       contactId: null,
       firstName: null,
       lastName: null,
@@ -135,7 +137,7 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
   });
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchData = async (caseProjectId) => {
       try {
         fetchClientData();
         const response1 = await axios.get(
@@ -355,7 +357,7 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
                 }))}
               />
               <SelectBox
-                label="Send Survey"
+                label="Survey Participation"
                 name="sendSurvey"
                 width={styles.textFiled1}
                 formik={addProjectFormik}
@@ -378,7 +380,7 @@ const AddDataModal = ({ open, handleClose, comId = "" }) => {
                 width={styles.textFiled}
                 formik={addProjectFormik}
                 selectOptions={companyProjects?.map((item) => ({
-                  id: item.projectId,
+                  id: item.caseProjectId,
                   name: item.projectName,
                 }))}
               />

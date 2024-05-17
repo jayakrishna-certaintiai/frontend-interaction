@@ -2,6 +2,7 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
 import ContactTableCell from "../../Common/ContactTableCell";
+import ProjectTableCell from "../../Common/ProjectTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -30,20 +31,18 @@ function CaseContactDetails({ filledRows }) {
           <TableRow key={rowIndex}>
             <ContactTableCell
               id={row?.contactId}
-              name={
-                row?.firstName && row?.lastName
-                  ? row?.firstName + " " + row?.lastName
-                  : ""
-              }
+              name={`${row?.FirstName + " " + row?.LastName}`}
             />
             <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             {/* <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell> */}
-            <TableCell sx={cellStyle}>{row?.roleId || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {row?.associationIds || ""}
-            </TableCell>
+            <TableCell sx={cellStyle}>{row?.association || ""}</TableCell>
+            <ProjectTableCell
+              id={row?.projectId}
+              name={`${row?.projectName}`}
+            />
             <TableCell sx={cellStyle}>{row?.sendSurvey || ""}</TableCell>
           </TableRow>
         ))}
