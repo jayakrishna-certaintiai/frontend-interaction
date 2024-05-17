@@ -8,14 +8,14 @@ import { color } from "highcharts";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
-  textAlign: "center",
+  textAlign: "left",
   py: 2.5,
   fontSize: "12px",
 };
 const cellStyle1 = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
-  textAlign: "center",
+  textAlign: "left",
   py: 2.5,
   fontSize: "12px",
   cursor: "pointer",
@@ -25,7 +25,7 @@ const cellStyle1 = {
 const cellStyle2 = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
-  textAlign: "center",
+  textAlign: "left",
   py: 2.5,
   fontSize: "12px",
   textDecoration: "underline",
