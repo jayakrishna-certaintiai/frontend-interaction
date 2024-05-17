@@ -101,7 +101,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
     const [ interactionOpen, setinteractionOpen ] = React.useState(false);
     const [ selectedEmail, setSelectedEmail ] = React.useState("");
     const [ openSurveyMailModal, setOpenSurveyMailModal ] = React.useState(false);
-    const [ caseProjects, setCaseProjects ] = useState(null);
+    const [ caseProjects, setCaseProjects ] = useState([]);
     const { selectedCase } = useContext(CaseContext);
     // const [ showSurveyDetails, setShowSurveyDetails ] = useState(false);
 
@@ -141,24 +141,22 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
         // setLoading(true);
         setCaseProjects([]);
         try {
-            if (true) {
                 const response = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase?.caseId
                     }/projects`
                 );
-                setCaseProjects(response.data.data);
+                setCaseProjects(response?.data?.data);
                 // setLoading(false);
-            } else {
-                console.error("CaseId not available in data object");
-                // setLoading(false);
-                setCaseProjects([]);
-            }
         } catch (error) {
             console.error(error);
             // setLoading(false);
             setCaseProjects([]);
         }
     };
+
+    useEffect(()=>{
+        fetchAddedCaseProjects();
+    },[selectedCase?.caseId]);
 
     const handleUploadClick = (val) => {
         console.log("Opening email modal", val);
@@ -171,14 +169,14 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
         // handleClose();
     };
 
-    const handleSendMail = async (recieversEmail, description, cc) => {
+    const handleSendMail = async (recieversEmail, description, cc, selectedProjects) => {
         console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n CC :", cc);
         handleModalClose("abc");
         try {
             toast.loading("Sending an Email...");
             const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/sendsurvey`, { toMail: recieversEmail, message: description, ccMails: cc, });
+            )}/${selectedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects });
             toast.dismiss();
             toast.success("Email has been sent...");
         } catch (error) {
