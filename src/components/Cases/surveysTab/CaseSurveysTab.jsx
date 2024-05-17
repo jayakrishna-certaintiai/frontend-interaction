@@ -172,7 +172,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
     };
 
     const handleSendMail = async (recieversEmail, description, cc) => {
-        console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n Subject :", subject, "/n CC :", cc);
+        console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n CC :", cc);
         handleModalClose("abc");
         try {
             toast.loading("Sending an Email...");
