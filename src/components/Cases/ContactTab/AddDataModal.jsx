@@ -119,6 +119,7 @@ const AddDataModal = ({
   const [Contacts, setContacts] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
   const [companyProjects, setCompanyProjects] = useState(null);
+  const [companyContacts, setCompanyContacts] = useState(null);
   const [selectAllProjects, setSelectAllProjects] = useState(false);
   const [existingContacts, setExistingContacts] = useState([]);
   const [isContactsExist, setIsContactsExist] = useState(false);
@@ -169,7 +170,7 @@ const AddDataModal = ({
             "userid"
           )}/1/get-contacts`
         );
-        setContacts(response1?.data.data);
+        setCompanyContacts(response1?.data.data);
 
         const response2 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseroles`
@@ -211,7 +212,7 @@ const AddDataModal = ({
         )}/casecontact/add`,
         {
           ...values,
-          addNewContact: values.contactId == null ? true : false,
+          addNewContact: values.comId == null ? true : false,
           sendSurvey: values.sendSurvey == "yes" ? true : false,
         }
       );
@@ -291,6 +292,12 @@ const AddDataModal = ({
       selectAllProjects ? [] : allProjectIds
     );
   };
+  const handleToggleSelectAll1 = () => {
+    const allContactsIds = companyContacts.map(
+      (contacts) => contacts.contactsId
+    );
+    addProjectFormik.setFieldValue("contactId");
+  };
 
   return (
     <Modal open={open} onClose={handleModalClose} sx={styles.modalStyle}>
@@ -329,7 +336,7 @@ const AddDataModal = ({
                 name="contactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
-                selectOptions={Contacts?.map((item) => ({
+                selectOptions={companyContacts?.map((item) => ({
                   id: item.contactId,
                   name: item.firstName + " " + item.lastName,
                 }))}
@@ -340,18 +347,8 @@ const AddDataModal = ({
                   }
                 }}
               />
-              {/* <SelectBox
-                label="Choose from Contacts"
-                name="contactId"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-                selectOptions={Contacts?.map((item) => ({
-                  id: item.contactId,
-                  name: item.firstName + " " + item.lastName,
-                }))}
-              /> */}
             </Box>
-            {/* {!addProjectFormik.values.contactId && (
+            {!addProjectFormik.values.contactId && (
               <>
                 <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
                   <InputBox
@@ -370,7 +367,7 @@ const AddDataModal = ({
                   />
                 </Box>
               </>
-            )} */}
+            )}
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               {/* <InputBox
                 // disabled={true}
@@ -440,11 +437,11 @@ const AddDataModal = ({
                   name: item.projectName,
                 }))}
               />
-              <Checkbox
+              {/* <Checkbox
                 checked={selectAllProjects}
                 onChange={handleToggleSelectAll}
               />
-              Select All Projects
+              Select All Projects */}
             </Box>
           </Box>
           <Box sx={styles.buttonBox}>
