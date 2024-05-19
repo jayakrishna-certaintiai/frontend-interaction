@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Grid, Paper, Typography, Button, Box, Modal } from '@mui/material';
 import TextareaAutosize from 'react-textarea-autosize';
+import toast, { Toaster } from "react-hot-toast";
+import axios from 'axios';
+import { BaseURL } from '../../../constants/Baseurl';
 
 let questions = [
     { questionId: 11, question: "What is the capital of India?", answer: "New Delhi" },
@@ -9,7 +12,7 @@ let questions = [
     { questionId: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci" },
 ];
 
-const SurveyQuestions = ({questinsAswer}) => {
+const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     const [currentQuestion, setCurrentQuestion] = useState(0);
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
@@ -35,7 +38,22 @@ const SurveyQuestions = ({questinsAswer}) => {
         setQuestionsResponse(newAnswers);
     };
 
-    const handleSaveAnswer = () => {
+    const handleSaveAnswer = async () => {
+        try {
+            const response = await axios.post(
+                `${BaseURL}/api/v1/survey/${verifycode}/save`,
+                {
+                    cipher: cipher,
+                    answers: questionsResponse
+                }
+            );
+            toast.dismiss();
+            toast.success(`Answer Saved`);
+        } catch (error) {
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to save answer !');
+            console.error(error);
+        }
         console.log(`Saved answer for question ${currentQuestion + 1}: ${questionsResponse[currentQuestion].answer}, ${questionsResponse[currentQuestion].questionId}`);
     };
 
@@ -53,9 +71,22 @@ const SurveyQuestions = ({questinsAswer}) => {
         }
     };
 
-    const handleFinalSubmit = () => {
-        console.log('Submitted all answers:', questionsResponse);
-        setThankYouPage(true);
+    const handleFinalSubmit = async () => {
+        try {
+            const response = await axios.post(
+                `${BaseURL}/api/v1/survey/${verifycode}/save`,
+                {
+                    submit: true,
+                    cipher: cipher,
+                    answers: questionsResponse
+                }
+            );
+            setThankYouPage(true);
+        } catch (error) {
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to save answer !');
+            console.error(error);
+        }
     };
 
     const handleClose = () => {
@@ -128,8 +159,8 @@ const SurveyQuestions = ({questinsAswer}) => {
                     ))}
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 2, paddingBottom: '5rem' }}>
-                    <Button variant="contained" color="primary" onClick={handleEditAnswers} style={{backgroundColor:"#29B1A8"}}>Edit Answers</Button>
-                    <Button variant="contained" color="primary" onClick={handleFinalSubmit} style={{backgroundColor:"#29B1A8"}}>Submit Response</Button>
+                    <Button variant="contained" color="primary" onClick={handleEditAnswers} style={{ backgroundColor: "#29B1A8" }}>Edit Answers</Button>
+                    <Button variant="contained" color="primary" onClick={handleFinalSubmit} style={{ backgroundColor: "#29B1A8" }}>Submit Response</Button>
                 </Box>
             </Box>
         );
@@ -254,6 +285,7 @@ const SurveyQuestions = ({questinsAswer}) => {
                     </Box>
                 </Box>
             </Modal>
+            <Toaster />
         </Grid>
     );
 };

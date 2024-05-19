@@ -128,7 +128,7 @@ const Survey = () => {
                 </header>
 
                 {isValidate ?
-                    <SurveyQuestions questinsAswer={questinsAswer}/>
+                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode}/>
                     :
                     <SurveyOtpPage
                         pageDetails={pageDetails}
