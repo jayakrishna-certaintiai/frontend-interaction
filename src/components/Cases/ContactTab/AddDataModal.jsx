@@ -493,13 +493,13 @@ const AddDataModal = ({
               variant="contained"
               sx={styles.uploadButtonStyle}
               type="submit"
-              onClick={() => {
-                handlePrimaryContact(
-                  addProjectFormik.values.firstName +
-                    " " +
-                    addProjectFormik.values.lastName
-                );
-              }}
+              // onClick={() => {
+              //   handlePrimaryContact(
+              //     addProjectFormik.values.firstName +
+              //       " " +
+              //       addProjectFormik.values.lastName
+              //   );
+              // }}
             >
               Add Contact
             </Button>
