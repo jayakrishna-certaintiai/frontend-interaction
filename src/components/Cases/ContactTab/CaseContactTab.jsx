@@ -141,6 +141,7 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
             clients={clientsData}
+            handleFetchAllContacts={fetchData}
           />
         </Box>
       </Box>
