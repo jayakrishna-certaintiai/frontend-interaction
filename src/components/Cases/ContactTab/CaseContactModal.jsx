@@ -1,4 +1,12 @@
-import { Box, Button, Modal, Paper, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Modal,
+  Paper,
+  Typography,
+  TableContainer,
+  Table,
+} from "@mui/material";
 import React, { useEffect, useContext, useState } from "react";
 // import SelectBox from "../Common/SelectBox";
 import SelectBox from "../../Common/SelectBox";
@@ -12,6 +20,8 @@ import AddDataModal from "./AddDataModal";
 import toast, { Toaster } from "react-hot-toast";
 import MailPrimaryModal from "./MailPrimaryModal";
 import { CaseContext } from "../../../context/CaseContext";
+import CaseContactDetails from "./CaseContactDetails";
+import TableHeader from "../../Common/TableHeader";
 
 const styles = {
   paperStyle: {
@@ -68,11 +78,36 @@ const styles = {
   sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
+const tableData = {
+  columns: [
+    "Primary Contact",
+    "Email Address",
+    "Title",
+    "Role",
+    "Phone Number",
+    "Association",
+    "Survey",
+  ],
+  rows: [
+    {
+      id: 1,
+      name: "Adam Smith",
+      email: "adam.smith@apple.com",
+      employeeTitle: "Finance Head",
+      roleId: "project manager",
+      phone: "(336) 222-7000",
+      associationIds: "sdf",
+      sendSurvey: "yes",
+    },
+  ],
+};
+
 const CaseContactModal = ({
   comId,
   open,
   handleClose,
   fetchCompanyContacts,
+  handlePrimaryContact,
 }) => {
   const [errors, setErrors] = useState({});
   const { clientData, fetchClientData } = useContext(ClientContext);
@@ -85,6 +120,7 @@ const CaseContactModal = ({
   const [selectedEmail, setSelectedEmail] = React.useState("");
   const [clientsData, setClientsData] = useState(null);
   const { selectedCase } = useContext(CaseContext);
+  const { itemsPerPage, setItemsPerPage } = useState([20]);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -171,43 +207,6 @@ const CaseContactModal = ({
     // handleClose();
   };
 
-  // const handleAddContact = () => {
-  //   let newErrors = {};
-
-  //   // Validate each required field
-  //   if (!contactData.firstName.trim()) newErrors.firstName = "Name is required";
-  //   if (!contactData.email.trim()) newErrors.email = "Email is required";
-
-  //   if (Object.keys(newErrors).length > 0) {
-  //     setErrors(newErrors);
-  //     return;
-  //   } else {
-  //     setErrors({});
-  //     onAddContact(contactData);
-  //     handleClose();
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       fetchClientData();
-  //       const response = await axios.get(
-  //         `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-  //           "userid"
-  //         )}/1/get-contacts`
-  //       );
-  //       setContacts(response?.data.data);
-  //       const response2 = await axios.get(
-  //         `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseroles`
-  //       );
-  //       setCaseRoles(response2?.data.data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   };
-  //   fetchData();
-  // }, []);
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
@@ -266,11 +265,24 @@ const CaseContactModal = ({
             </Typography>
           </Box>
           <AddDataModal
+            handlePrimaryContact={handlePrimaryContact}
             open={modalOpen}
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
             clients={clientsData}
           />
+          {/* <Box>
+            <TableContainer>
+              <Table sx={{ minWidth: 60 }} aria-label="simple table">
+                <TableHeader tableData={tableData} />
+                <CaseContactDetails
+                  data={clientsData}
+                  currentPage={currentPage}
+                  itemsPerPage={itemsPerPage}
+                />
+              </Table>
+            </TableContainer>
+          </Box> */}
           <Box
             sx={{
               display: "flex",

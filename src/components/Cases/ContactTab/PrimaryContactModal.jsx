@@ -10,6 +10,7 @@ import MailLogo2 from "../../Cases/ContactTab/img/npc.png";
 function PrimaryContactModal({ comId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
+  const [primaryContact, setPrimaryContact] = useState(null);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
@@ -22,6 +23,9 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
     } catch (error) {
       throw error;
     }
+  };
+  const handlePrimaryContact = (value) => {
+    setPrimaryContact(value);
   };
 
   const handleAddContact = async (contactInfo) => {
@@ -70,27 +74,31 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
                 onClick={() => setModalOpen(!modalOpen)}
               >
                 {/* No Primary Contact assigned */}
-                <Box
-                  sx={{
-                    marginLeft: "8px",
-                    color: "#FD5707",
-                    marginLeft: "-0.3rem",
-                  }}
-                >
-                  No primary contact assigned.
-                  {/* <img
-                    src={MailLogo2}
-                    alt="Mail Logo"
-                    height="23rem"
-                    paddingBottom="0"
-                    style={{ cursor: "pointer" }}
-                    onClick={() => setModalOpen(!modalOpen)}
-                  /> */}
-                </Box>
+                {primaryContact ? (
+                  <Box
+                    sx={{
+                      marginLeft: "8px",
+                      marginLeft: "-0.3rem",
+                    }}
+                  >
+                    {primaryContact}
+                  </Box>
+                ) : (
+                  <Box
+                    sx={{
+                      marginLeft: "8px",
+                      color: "#FD5707",
+                      marginLeft: "-0.3rem",
+                    }}
+                  >
+                    No primary contact assigned.
+                  </Box>
+                )}
               </span>
             </Box>
           )}
           <CaseContactModal
+            handlePrimaryContact={handlePrimaryContact}
             open={modalOpen}
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
