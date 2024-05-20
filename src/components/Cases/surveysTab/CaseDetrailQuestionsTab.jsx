@@ -28,7 +28,7 @@ const styles = {
     }
 }
 
-const CaseSurveysTab2 = () => {
+const CaseDetrailQuestionsTab = () => {
     const [ answers, setAnswers ] = React.useState(answerTemplate);
 
     const handleAnswerChange = (e, index) => {
@@ -62,4 +62,4 @@ const CaseSurveysTab2 = () => {
     );
 };
 
-export default CaseSurveysTab2;
+export default CaseDetrailQuestionsTab;

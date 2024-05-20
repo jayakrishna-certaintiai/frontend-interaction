@@ -100,8 +100,7 @@ function ExistingContact({
           const response = await axios.post(
             `${BaseURL}/api/v1/users/${localStorage.getItem(
               "userid"
-            )}/0/create-user-with-contactId/${
-              addExistingContactFormik.values?.contact
+            )}/0/create-user-with-contactId/${addExistingContactFormik.values?.contact
             }`,
             values
           );
@@ -127,10 +126,8 @@ function ExistingContact({
   };
 
   useEffect(() => {
-    if (open) {
-      fetchContactList();
-    }
-  }, [open, contactList]);
+    fetchContactList();
+  }, []);
 
   useEffect(() => {
     if (companyId && clientList && clientList?.length > 0) {
