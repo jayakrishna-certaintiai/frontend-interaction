@@ -64,11 +64,12 @@ const tableData = {
     columns: [
         "Survey ID",
         "Status",
+        "Project",
+        "Sent To",
         "Sent By",
         "Sent Date",
-        "Responded By",
         "Response Date",
-        "Version",
+        // "Version",
         ""
     ],
     rows: [
@@ -93,23 +94,24 @@ const filterIcon = {
     marginRight: "16px",
 };
 
-const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDetails }) => {
-    const [ filteredCases, setFilteredCases ] = React.useState([]);
-    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
-    const [ page, setPage ] = React.useState(0);
-    const [ open, setOpen ] = React.useState(true);
-    const [ interactionOpen, setinteractionOpen ] = React.useState(false);
-    const [ selectedEmail, setSelectedEmail ] = React.useState("");
-    const [ openSurveyMailModal, setOpenSurveyMailModal ] = React.useState(false);
-    const [ caseProjects, setCaseProjects ] = useState([]);
+const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails }) => {
+    const [filteredSurvey, setFilteredSurvey] = React.useState([]);
+    const [rowsPerPage, setRowsPerPage] = React.useState(5);
+    const [page, setPage] = React.useState(0);
+    const [open, setOpen] = React.useState(true);
+    const [interactionOpen, setinteractionOpen] = React.useState(false);
+    const [selectedEmail, setSelectedEmail] = React.useState("");
+    const [openSurveyMailModal, setOpenSurveyMailModal] = React.useState(false);
+    const [caseProjects, setCaseProjects] = useState([]);
     const { selectedCase } = useContext(CaseContext);
+    const [caseSurveysList, setCaseSurveysList] = useState([]);
     // const [ showSurveyDetails, setShowSurveyDetails ] = useState(false);
 
     React.useEffect(() => {
-        setFilteredCases(data.filter((_, index) => {
+        setFilteredSurvey(caseSurveysList.filter((_, index) => {
             return (index > ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
-    }, [ data ])
+    }, [caseSurveysList])
 
     const handleSurveysMailClose = () => {
         setOpenSurveyMailModal(false);
@@ -121,7 +123,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
-        setFilteredCases(data.filter((_, index) => {
+        setFilteredSurvey(caseSurveysList.filter((_, index) => {
             return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
         }));
     };
@@ -141,12 +143,12 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
         // setLoading(true);
         setCaseProjects([]);
         try {
-                const response = await axios.get(
-                    `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase?.caseId
-                    }/projects`
-                );
-                setCaseProjects(response?.data?.data);
-                // setLoading(false);
+            const response = await axios.get(
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase?.caseId
+                }/projects`
+            );
+            setCaseProjects(response?.data?.data);
+            // setLoading(false);
         } catch (error) {
             console.error(error);
             // setLoading(false);
@@ -154,9 +156,24 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
         }
     };
 
-    useEffect(()=>{
+    const fetchSurveyList = async () => {
+        try {
+            const response = await axios.get(
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase.caseId}/surveylist`
+            );
+            setCaseSurveysList(response?.data?.data);
+            // setLoading(false);
+        } catch (error) {
+            console.error(error);
+            // setLoading(false);
+            setCaseSurveysList([]);
+        }
+    }
+
+    useEffect(() => {
+        fetchSurveyList();
         fetchAddedCaseProjects();
-    },[selectedCase?.caseId]);
+    }, [selectedCase?.caseId]);
 
     const handleUploadClick = (val) => {
         console.log("Opening email modal", val);
@@ -186,9 +203,9 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
         }
     }
 
-    const projectManagers = [ "Sivarama Krishnan", "C.K.Naidu", "Mohinder Amarnath", "Kapil Dev" ];
-    const surveyIds = [ "sv00001", "sv00002", "sv00003", "sv00004" ];
-    const projects = [ "Irrigation Project", "Poultry website", "Restaurant chain", "Bar chains" ];
+    const projectManagers = ["Sivarama Krishnan", "C.K.Naidu", "Mohinder Amarnath", "Kapil Dev"];
+    const surveyIds = ["sv00001", "sv00002", "sv00003", "sv00004"];
+    const projects = ["Irrigation Project", "Poultry website", "Restaurant chain", "Bar chains"];
 
 
     const handleOpenSurveysMailModal = () => {
@@ -199,14 +216,14 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
         setOpenSurveyMailModal(false);
     }
 
-    // setFilteredCases(data);
+    // setFilteredSurvey(data);
     return (
         <>
 
             <Box>
                 <CaseAddSurveysModal open={open}
                     handleClose={handleModalClose}
-                    data={filteredCases}
+                    data={filteredSurvey}
                 />
                 <Box
                     sx={{
@@ -246,7 +263,7 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
                             <MiniTableHeader tableData={tableData} />
                             {
                                 <CaseSurveyListing
-                                    filledRows={filteredCases}
+                                    filledRows={filteredSurvey}
                                     // showSurveyDetails={showSurveyDetails}
                                     handleShowSurveyDetails={handleShowSurveyDetails}
                                 />
@@ -254,9 +271,9 @@ const CaseSurvrysTab = ({ data, modifiedBy, latestUpdateTime, handleShowSurveyDe
                         </Table>
                     </TableContainer>
                     <TablePagination
-                        rowsPerPageOptions={[ 5, 10, 25 ]}
+                        rowsPerPageOptions={[5, 10, 25]}
                         component="div"
-                        count={data.length}
+                        count={filteredSurvey.length}
                         rowsPerPage={rowsPerPage}
                         page={page}
                         onPageChange={handleChangePage}
