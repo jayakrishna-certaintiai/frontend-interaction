@@ -81,14 +81,16 @@ function TimesheetInfoboxHeader({
   };
 
   const handleFormSubmit = async (formData) => {
-    const apiUrl = `${BaseURL}/api/v1/timesheets/001/1/${head}/timesheet-reupload`;
-    const data = {
-      companyId: 1,
+    const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+      "userid"
+    )}/1/${data?.timesheetId}/timesheet-reupload`;
+    const dataToBeSent = {
+      companyId: data?.companyId,
       timesheet: formData.file,
     };
 
     try {
-      const response = await axios.post(apiUrl, data, {
+      const response = await axios.post(apiUrl, dataToBeSent, {
         headers: {
           "Content-Type": "multipart/form-data",
         },

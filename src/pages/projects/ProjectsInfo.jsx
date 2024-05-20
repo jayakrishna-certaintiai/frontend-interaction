@@ -18,7 +18,7 @@ import {
   getTimeDifference,
   updateTimeDiff,
 } from "../../utils/helper/UpdateTimeDifference";
-// import RnDHistory from "../../components/Projects/RnDHistory";
+import RnDHistory from "../../components/Projects/RnDHistory";
 import toast, { Toaster } from "react-hot-toast";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Documents from "../../components/Projects/Documents";
@@ -450,7 +450,7 @@ function ProjectsInfo() {
                   />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
-                selectedTab === "R&D History" && <ComingSoonTab />}
+                selectedTab === "R&D History" && <RnDHistory />}
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
@@ -477,7 +477,7 @@ function ProjectsInfo() {
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
-              <SidePanelHeader type="project" id={projectId} />
+              <SidePanelHeader type="projects" id={projectId} />
             </Paper>
           </Box>
         </Box>

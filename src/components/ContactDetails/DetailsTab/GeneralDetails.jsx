@@ -1,6 +1,7 @@
 import React from "react";
 import EditableInput from "../../Common/EditableInput";
 import { Box, Typography } from "@mui/material";
+import { titles } from "../../../constants/Titles";
 
 const styles = {
   flexBox: {
@@ -23,9 +24,11 @@ const styles = {
   },
 };
 
+const lang = ["English"];
+
 function GeneralDetails({ data, editMode, handleChange, errors }) {
   return (
-    <Box sx={{px:2, pb:1}}>
+    <Box sx={{ px: 2, pb: 1 }}>
       <Typography sx={styles.textStyle}>General</Typography>
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box sx={styles.flexBoxItem}>
@@ -64,15 +67,25 @@ function GeneralDetails({ data, editMode, handleChange, errors }) {
           />
           <EditableInput
             label="Employee Title"
-            value={data?.employeeTitle || ""}
+            value={data?.employeeTitle}
             onChange={(e) => handleChange("employeeTitle", e.target.value)}
             disabled={!editMode}
+            type="select"
+            selectOptions={titles?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
           />
           <EditableInput
             label="Language"
-            value={data?.language || ""}
-            onChange={(e) => handleChange("language", e.target.value)}
+            value={data?.Language}
+            onChange={(e) => handleChange("Language", e.target.value)}
             disabled={!editMode}
+            type="select"
+            selectOptions={lang?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
           />
         </Box>
       </Box>

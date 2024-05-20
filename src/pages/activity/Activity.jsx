@@ -13,6 +13,11 @@ import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import ActivityModal from "../../components/Activity/ActivityModal";
+import {
+  getPinString,
+  parsePinnedString,
+} from "../../utils/helper/ParsePinnedString";
 
 const tableData1 = {
   columns: [
@@ -60,7 +65,6 @@ const tableData2 = {
 };
 
 function Activity() {
-  const { pinnedObject } = usePinnedData();
   const {
     activityData,
     fetchActivityData,
@@ -77,18 +81,21 @@ function Activity() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { fetchUserDetails } = useContext(FilterListContext);
+  const { fetchUserDetails, setPinString, pinString } =
+    useContext(FilterListContext);
   const [pinStates, setPinStates] = useState({
     "All Activity": false,
     Starred: false,
   });
-
+  const pinnedObject = parsePinnedString(pinString);
   const totalPages = Math.ceil(activityData?.length / itemsPerPage);
 
   const appliedFilters = {
     ActivityType: activityFilterState.activityType,
     SentTo: activityFilterState.sentTo,
     Date: activityFilterState.date,
+    From: activityFilterState.dateFrom,
+    To: activityFilterState.dateTo,
     ActivityStatus: activityFilterState.status,
   };
 
@@ -129,6 +136,8 @@ function Activity() {
       activityFilterState.interactionActivityType.length > 0 ||
       activityFilterState.interactionTo.length > 0 ||
       activityFilterState.status !== "" ||
+      activityFilterState.from !== "" ||
+      activityFilterState.to !== "" ||
       activityFilterState.modifiedTime.length > 0;
     if (shouldFetchWithFiltersActivity) {
       let options = {
@@ -143,6 +152,12 @@ function Activity() {
         }),
         ...(activityFilterState.status !== "" && {
           status: [activityFilterState.status],
+        }),
+        ...(activityFilterState.from !== "" && {
+          from: activityFilterState.from,
+        }),
+        ...(activityFilterState.to !== "" && {
+          to: activityFilterState.to,
         }),
       };
       fetchActivityData(options);
@@ -248,21 +263,20 @@ function Activity() {
       AI: newState,
     };
 
-    const pinString = Object.entries(newPinnedObject)
-      .map(([key, value]) => `${key}:${value}`)
-      .join("|");
-
+    const pinnedString = getPinString(newPinnedObject);
     const config = {
       method: "put",
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
       headers: { "Content-Type": "application/json" },
-      data: JSON.stringify({ pin: pinString }),
+      data: JSON.stringify({ pin: pinnedString }),
     };
 
     try {
       const response = await axios.request(config);
+      setPinString(pinnedString);
+      console.log("string:", pinnedString);
       console.log(response.data);
       fetchUserDetails();
     } catch (error) {
@@ -288,6 +302,10 @@ function Activity() {
     }
   }, [pinStates]);
 
+  useEffect(() => {
+    setPinString(pinString)
+  }, []);
+
   return (
     <>
       {useHasAccessToFeature("F023", "P000000008") && (
@@ -304,7 +322,11 @@ function Activity() {
           }}
         >
           <TableIntro
-            heading={pinnedObject?.AI === "ALL" ? "All Activity" : "Starred"}
+            heading={
+              parsePinnedString(pinString).AI === "ALL"
+                ? "All Activity"
+                : "Starred"
+            }
             btnName={"New Activity"}
             page={"activity"}
             items={["All Activity", "Starred"]}
@@ -323,6 +345,7 @@ function Activity() {
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
           />
+          <ActivityModal open={modalOpen} handleClose={handleModalClose} />
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader2 tableData={tableData2} page={"activity"} />

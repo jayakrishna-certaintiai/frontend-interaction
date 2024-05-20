@@ -13,10 +13,10 @@ export const TimesheetProvider = ({ children }) => {
     company: "",
     monthName: "",
     month: [],
-    nonRnDHours: [1, 5000],
-    rnDHours: [1, 5000],
-    uncertainHours: [1, 5000],
-    reconciledHours: [1, 5000],
+    nonRnDHours: [0, 5000],
+    rnDHours: [0, 5000],
+    uncertainHours: [0, 5000],
+    reconciledHours: [0, 5000],
   });
   const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] =
     useState(false);

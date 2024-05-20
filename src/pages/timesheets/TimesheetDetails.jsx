@@ -209,7 +209,7 @@ function TimesheetDetails() {
 
   const appliedFilters = {
     Clients: timesheetFilterState.company,
-    Month: timesheetFilterState.month,
+    Month: timesheetFilterState.monthName,
     MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
     MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
     MinimumRnDHours: timesheetFilterState.rnDHours[0],
