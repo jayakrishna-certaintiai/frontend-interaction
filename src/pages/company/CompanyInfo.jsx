@@ -202,21 +202,19 @@ function CompanyInfo() {
   const fetchCompanyHighlights = async () => {
     try {
       const response4 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/${companyId}/get-highlights`
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`
       );
       console.log(response4.data.data);
       setCompanyHighlights(response4.data.data);
       if (response4.data.data && response4.data.data.kpi) {
         setTotalBudget(
-          response4.data.data?.kpi?.map((item) => item?.totalBudget)
+          response4.data.data?.kpi?.map((item) => parseFloat(item?.totalBudget))
         );
         setTotalExpense(
-          response4.data.data?.kpi?.map((item) => item?.totalExpense)
+          response4.data.data?.kpi?.map((item) => parseFloat(item?.totalExpense))
         );
         setRndExpense(
-          response4.data.data?.kpi?.map((item) => item?.rndExpenseCumulative)
+          response4.data.data?.kpi?.map((item) => parseFloat(item?.rndExpenseCumulative))
         );
         setDate(
           response4.data.data.kpi.map((item) => `${item.month}/${item.year}`)
@@ -225,7 +223,7 @@ function CompanyInfo() {
     } catch (error) {
       console.error(error);
     }
-  };
+  };  
 
   useEffect(() => {
     if (companyId) {

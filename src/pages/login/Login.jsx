@@ -5,7 +5,7 @@ import { CompanyLogo } from "../../constants/Baseurl";
 import NameLogo from "../../assets/login-certainti.png";
 import ForgotPassword from "./ForgotPassword";
 import R_and_D_logo from "../../assets/r&d-credits.png";
-
+import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 const Login = (page) => {
 
   return (
@@ -32,10 +32,10 @@ const Login = (page) => {
             }}
           >
             <img
-              src={CompanyLogo}
+              src={CompanyLogo || defaultCompanyLogo}
               alt="logo"
-              width={"300px"}
-              height={"100px"}
+              width={"300rem"}
+              // height={"100px"}
             />
           </div>
           <div

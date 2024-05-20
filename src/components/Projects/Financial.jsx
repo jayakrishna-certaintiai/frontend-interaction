@@ -1,4 +1,4 @@
-import { Box, InputBase, InputLabel } from "@mui/material";
+import { Box, InputBase, InputLabel} from "@mui/material";
 import React from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import LineChart from "../Common/LineChart";
@@ -28,7 +28,10 @@ function Financial({
   latestUpdateTime,
   modifiedBy,
 }) {
-  // console.log("data:", data)
+  const totalExpenseSum = totalExpense.reduce((acc, expense) => acc + expense, 0) || "0";
+  const totalBudgetSum = totalBudget.reduce((acc, expense) => acc + expense, 0) || "0";
+  const rndExpenseSum = rndExpense.reduce((acc, expense) => acc + expense, 0) || "0";
+  
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
@@ -51,13 +54,8 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${
-                Number(data?.[0]?.TotalBudget)?.toLocaleString() || ""
-              }`}
+              value={`$ ${totalBudgetSum?.toLocaleString() || "" }`}
               disabled
-              // startAdornment={
-              //   <InputAdornment position="start">$</InputAdornment>
-              // }
             />
           </Box>
           <Box>
@@ -65,9 +63,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${
-                Number(data?.[0]?.TotalExpense)?.toLocaleString() || ""
-              }`}
+              value={`$ ${totalExpenseSum?.toLocaleString() || "" }`}
               disabled
             />
           </Box>
@@ -76,9 +72,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${
-                Number(data?.[0]?.RnDExpenseCumulative)?.toLocaleString() || ""
-              }`}
+              value={`$ ${rndExpenseSum?.toLocaleString() || "" }`}
               disabled
             />
           </Box>
