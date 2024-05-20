@@ -109,7 +109,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails 
 
     React.useEffect(() => {
         setFilteredSurvey(caseSurveysList.filter((_, index) => {
-            return (index > ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
+            return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
     }, [caseSurveysList])
 
