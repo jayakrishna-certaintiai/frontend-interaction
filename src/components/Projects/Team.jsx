@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Box, Button, Table, TableContainer } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Box, Button, Table, TableContainer, TablePagination } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
@@ -44,10 +44,30 @@ function Team({
   details,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [filteredProjectTeam, setFilteredProjectTeam] = useState([]);
 
   const handleModalClose = () => {
     setModalOpen(false);
   };
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+
+  useEffect(() => {
+    if (data) {
+      const filteredData = data?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+      setFilteredProjectTeam(filteredData);
+    }
+  }, [data, page, rowsPerPage]);
+
   return (
     <>
       <Box
@@ -96,18 +116,22 @@ function Team({
             width: "100%",
             overflowX: "auto",
             maxHeight: "50vh",
-            // scrollbarWidth: "none",
-            // msOverflowStyle: "none",
-            // "&::-webkit-scrollbar": {
-            //   display: "none",
-            // },
           }}
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <TeamTableBody filledRows={data} />
+            <TeamTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} />
           </Table>
         </TableContainer>
+        <TablePagination
+          rowsPerPageOptions={[10, 25, 50, 100]}
+          component="div"
+          count={data?.length}
+          rowsPerPage={rowsPerPage}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+        />
       </Box>
     </>
   );

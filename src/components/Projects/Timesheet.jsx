@@ -1,20 +1,21 @@
-import { Box, Table, TableContainer } from "@mui/material";
-import React from "react";
+import { Box, Table, TableContainer, TablePagination } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import PanelTableHeader from "../Timesheets/MainPanel/PanelTableHeader";
 import MiniTimesheetTableBody from "./MiniTimesheetTableBody";
 
 const tableData = {
   columns: [
+    // "",
     "Month",
     "Status",
     "Timesheet",
     "Uploaded On",
-    "Workbench ID",
+    // "Workbench ID",
     "R&D Hours",
     "R&D Expense",
     "Uncertain Hours",
-    "Reconciled Hours",
+    // "Reconciled Hours",
   ],
   rows: [
     {
@@ -69,6 +70,26 @@ const tableData = {
 };
 
 function Timesheet({ data, latestUpdateTime, modifiedBy }) {
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [filteredProjectTimeheet, setFilteredProjectTimeheet] = useState([]);
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+
+  useEffect(() => {
+    if (data) {
+      const filteredData = data?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+      setFilteredProjectTimeheet(filteredData);
+    }
+  }, [data, page, rowsPerPage]);
+
   return (
     <>
       <Box
@@ -95,9 +116,18 @@ function Timesheet({ data, latestUpdateTime, modifiedBy }) {
         >
           <Table stickyHeader aria-label="simple table">
             <PanelTableHeader tableData={tableData} />
-            <MiniTimesheetTableBody filledRows={data} />
+            <MiniTimesheetTableBody filledRows={filteredProjectTimeheet}  rowsPerPage={rowsPerPage} />
           </Table>
         </TableContainer>
+        <TablePagination
+          rowsPerPageOptions={[10, 25, 50, 100]}
+          component="div"
+          count={data?.length}
+          rowsPerPage={rowsPerPage}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+        />
       </Box>
     </>
   );
