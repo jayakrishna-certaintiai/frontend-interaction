@@ -1,5 +1,14 @@
 import CancelIcon from "@mui/icons-material/Cancel";
-import { Box, Button, Modal, Paper, Typography, Checkbox } from "@mui/material";
+import {
+  Box,
+  Button,
+  Modal,
+  Paper,
+  Typography,
+  Checkbox,
+  Select,
+  MenuItem,
+} from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
 import React, { useContext, useEffect, useState } from "react";
@@ -123,6 +132,7 @@ const AddDataModal = ({
   const [selectAllProjects, setSelectAllProjects] = useState(false);
   const [existingContacts, setExistingContacts] = useState([]);
   const [isContactsExist, setIsContactsExist] = useState(false);
+  const [selectedProjects, setSelectedProjects] = useState([]);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -130,8 +140,8 @@ const AddDataModal = ({
       caseProjectId: selectedProject?.caseProjectId,
       contactId: null,
       // primaryContactId: null,
-      firstName: "Manisha",
-      lastName: "Verma",
+      firstName: null,
+      lastName: null,
       email: null,
       roleId: null,
       sendSurvey: null,
@@ -188,7 +198,7 @@ const AddDataModal = ({
       }
     };
     fetchData();
-  }, []);
+  }, [selectedCase.caseId]);
 
   // const forceContactsAdd = () => {
   //   setIsContactsExist(false);
@@ -212,7 +222,10 @@ const AddDataModal = ({
         )}/casecontact/add`,
         {
           ...values,
-          addNewContact: values.comId == null ? true : false,
+          addNewContact:
+            values.contactId == null || values?.contactId?.length < 1
+              ? true
+              : false,
           sendSurvey: values.sendSurvey == "yes" ? true : false,
         }
       );
@@ -224,11 +237,11 @@ const AddDataModal = ({
         toast.dismiss();
       } else {
         handleClose();
-        handleFetchAllContacts();
         addProjectFormik.resetForm();
         toast.dismiss();
         toast.success(`Your Contact is successfully Created.`);
       }
+      handleFetchAllContacts();
       handleClose();
       return response;
     } catch (error) {
@@ -426,7 +439,7 @@ const AddDataModal = ({
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               {console.log("company projects : ", companyProjects)}
-              <SelectBox
+              {/* <SelectBox
                 multiple
                 label="Choose Association"
                 name="associationIds"
@@ -436,7 +449,33 @@ const AddDataModal = ({
                   id: item.caseProjectId,
                   name: item.projectName,
                 }))}
-              />
+              /> */}
+              <Select
+                multiple
+                sx={{ ...styles.inputBase, border: "none", width: "100%" }}
+                placeholder="Select projects"
+                value={selectedProjects}
+                onChange={(e) => {
+                  setSelectedProjects(e.target.value);
+
+                  // const selectedTo = e.target.value.map((project) => {
+                  //   const foundProject = caseProjects.find(
+                  //     (p) => p.caseProjectId === project
+                  //   );
+                  //   return foundProject ? foundProject.email : "";
+                  // });
+                  addProjectFormik.setFieldValue(
+                    "associationIds",
+                    e.target.value
+                  );
+                }} // update selected projects
+              >
+                {companyProjects?.map((project, index) => (
+                  <MenuItem key={index} value={project.caseProjectId}>
+                    {project.projectName}
+                  </MenuItem>
+                ))}
+              </Select>
               {/* <Checkbox
                 checked={selectAllProjects}
                 onChange={handleToggleSelectAll}
