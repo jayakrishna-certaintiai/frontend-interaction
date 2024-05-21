@@ -147,6 +147,7 @@ function CaseInfoboxTable({ info, row }) {
                           color: "#FD5707",
                           fontWeight: 600,
                           textDecoration: "underline",
+                          marginTop: "-30px",
                         }}
                       >
                         {/* <p style={{ marginRight: "0.5rem" }}>
