@@ -55,16 +55,16 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId 
         const caseId = selectedCase.caseId;
         const surveyId = selectedSurveyId;
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/${caseId}/surveydetails`);
-        console.log("caseDetails response :", res.data.data);
-        console.log("caseDetails response :", res.data.data.surveyDetails);
-        setSurveySentTo(res.data.data.surveyDetails.sentTo);
-        setSurveySentOn(res.data.data.surveyDetails.sendOn);
-        setSurveyStatus(res.data.data.surveyDetails.status);
-        setSurveyExpiry(res.data.data.surveyDetails.ExpiryDate);
-        setSurveyCode(res.data.data.surveyDetails.surveyCode);
-        setProjectId(res.data.data.surveyDetails.projectIdentifier);
-        setProjectName(res.data.data.surveyDetails.projectName);
-        setQuestionAnswer(res.data.data.questionAnswer);
+        console.log("caseDetails response :", res?.data?.data);
+        console.log("caseDetails response :", res?.data?.data?.surveyDetails);
+        setSurveySentTo(res?.data?.data?.surveyDetails?.sentTo);
+        setSurveySentOn(res?.data?.data?.surveyDetails?.sendOn);
+        setSurveyStatus(res?.data?.data?.surveyDetails?.status);
+        setSurveyExpiry(res?.data?.data?.surveyDetails?.ExpiryDate);
+        setSurveyCode(res?.data?.data?.surveyDetails?.surveyCode);
+        setProjectId(res?.data?.data?.surveyDetails?.projectIdentifier);
+        setProjectName(res?.data?.data?.surveyDetails?.projectName);
+        setQuestionAnswer(res?.data?.data?.questionAnswer);
     }
 
     // const res = await axios.post(
