@@ -94,24 +94,27 @@ const filterIcon = {
     marginRight: "16px",
 };
 
-const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails }) => {
-    const [filteredSurvey, setFilteredSurvey] = React.useState([]);
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
-    const [page, setPage] = React.useState(0);
-    const [open, setOpen] = React.useState(true);
-    const [interactionOpen, setinteractionOpen] = React.useState(false);
-    const [selectedEmail, setSelectedEmail] = React.useState("");
-    const [openSurveyMailModal, setOpenSurveyMailModal] = React.useState(false);
-    const [caseProjects, setCaseProjects] = useState([]);
+const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId }) => {
+    const [ filteredSurvey, setFilteredSurvey ] = React.useState([]);
+    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
+    const [ page, setPage ] = React.useState(0);
+    const [ open, setOpen ] = React.useState(true);
+    const [ interactionOpen, setinteractionOpen ] = React.useState(false);
+    const [ selectedEmail, setSelectedEmail ] = React.useState("");
+    const [ openSurveyMailModal, setOpenSurveyMailModal ] = React.useState(false);
+    const [ caseProjects, setCaseProjects ] = useState([]);
     const { selectedCase } = useContext(CaseContext);
-    const [caseSurveysList, setCaseSurveysList] = useState([]);
+    const [ caseSurveysList, setCaseSurveysList ] = useState([]);
+
     // const [ showSurveyDetails, setShowSurveyDetails ] = useState(false);
 
     React.useEffect(() => {
         setFilteredSurvey(caseSurveysList.filter((_, index) => {
             return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
-    }, [caseSurveysList])
+    }, [ caseSurveysList ])
+
+
 
     const handleSurveysMailClose = () => {
         setOpenSurveyMailModal(false);
@@ -141,8 +144,10 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails 
         // setAnchorEl(null);
         // setSelectedIndex(null);
         // setLoading(true);
+
         setCaseProjects([]);
         try {
+            console.log(selectedCase);
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase?.caseId
                 }/projects`
@@ -173,7 +178,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails 
     useEffect(() => {
         fetchSurveyList();
         fetchAddedCaseProjects();
-    }, [selectedCase?.caseId]);
+    }, [ selectedCase?.caseId ]);
 
     const handleUploadClick = (val) => {
         console.log("Opening email modal", val);
@@ -203,9 +208,9 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails 
         }
     }
 
-    const projectManagers = ["Sivarama Krishnan", "C.K.Naidu", "Mohinder Amarnath", "Kapil Dev"];
-    const surveyIds = ["sv00001", "sv00002", "sv00003", "sv00004"];
-    const projects = ["Irrigation Project", "Poultry website", "Restaurant chain", "Bar chains"];
+    const projectManagers = [ "Sivarama Krishnan", "C.K.Naidu", "Mohinder Amarnath", "Kapil Dev" ];
+    const surveyIds = [ "sv00001", "sv00002", "sv00003", "sv00004" ];
+    const projects = [ "Irrigation Project", "Poultry website", "Restaurant chain", "Bar chains" ];
 
 
     const handleOpenSurveysMailModal = () => {
@@ -266,12 +271,13 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails 
                                     filledRows={filteredSurvey}
                                     // showSurveyDetails={showSurveyDetails}
                                     handleShowSurveyDetails={handleShowSurveyDetails}
+                                    handleSelectedSurveyId={handleSelectedSurveyId}
                                 />
                             }
                         </Table>
                     </TableContainer>
                     <TablePagination
-                        rowsPerPageOptions={[5, 10, 25]}
+                        rowsPerPageOptions={[ 5, 10, 25 ]}
                         component="div"
                         count={filteredSurvey.length}
                         rowsPerPage={rowsPerPage}
