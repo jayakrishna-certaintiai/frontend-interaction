@@ -118,10 +118,10 @@ function CaseInfoboxTable({ info, row }) {
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {/* <ContactTableCell
-                    id={row?.contactId}
-                    name={`${row?.contactName || ""}`}
-                  /> */}
+                  <ContactTableCell
+                    id={detailedCase?.contactId}
+                    name={`${detailedCase?.primaryContactName || ""}`}
+                  />
                   {detailedCase?.primaryContactName ? (
                     // <Link to={`/ContactTableCell/${row?.contactId}`}>
                     //   {row?.contactName || ""}
@@ -134,8 +134,8 @@ function CaseInfoboxTable({ info, row }) {
                         cursor: "pointer",
                       }}
                     >
-                      {detailedCase.primaryContactName}
-                      <img src={MailLogo} alt="Mail Logo" height="23rem" />
+                      {detailedCase.contactName}
+                      {/* <img src={MailLogo} alt="Mail Logo" height="23rem" /> */}
                     </Box>
                   ) : (
                     // </Link>
@@ -147,6 +147,7 @@ function CaseInfoboxTable({ info, row }) {
                           color: "#FD5707",
                           fontWeight: 600,
                           textDecoration: "underline",
+                          marginTop: "-30px",
                         }}
                       >
                         {/* <p style={{ marginRight: "0.5rem" }}>

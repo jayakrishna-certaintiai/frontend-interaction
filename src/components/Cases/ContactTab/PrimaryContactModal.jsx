@@ -70,23 +70,17 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
                 onClick={() => setModalOpen(!modalOpen)}
               >
                 {/* No Primary Contact assigned */}
-                <Box
-                  sx={{
-                    marginLeft: "8px",
-                    color: "#FD5707",
-                    marginLeft: "-0.3rem",
-                  }}
-                >
-                  No primary contact assigned.
-                  {/* <img
-                    src={MailLogo2}
-                    alt="Mail Logo"
-                    height="23rem"
-                    paddingBottom="0"
-                    style={{ cursor: "pointer" }}
-                    onClick={() => setModalOpen(!modalOpen)}
-                  /> */}
-                </Box>
+               
+                  <Box
+                    sx={{
+                      marginLeft: "8px",
+                      color: "#FD5707",
+                      marginLeft: "-0.3rem",
+                    }}
+                  >
+                    No primary contact assigned.
+                  </Box>
+                
               </span>
             </Box>
           )}
@@ -95,6 +89,7 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
             client={clientsData}
+            primaryContact={true}
           />
         </Box>
       </Box>

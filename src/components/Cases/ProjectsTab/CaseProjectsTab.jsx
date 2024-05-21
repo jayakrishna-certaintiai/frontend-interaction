@@ -379,8 +379,8 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           />
                         ) : (
                           // <Box>
-                          <Box>
-                            <Box
+                          <TableCell sx={styles?.cellStyle}>
+                            {/* <Box
                               sx={{
                                 ...styles?.cellStyle,
                                 color: "#FD5707",
@@ -397,8 +397,9 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                               handleClose={handleModalClose1}
                               onAddContact={handleAddContact}
                               clients={clientsData}
-                            />
-                          </Box>
+                            /> */}
+                            Please add contact
+                          </TableCell>
                         )}
 
                         {/* </Box> */}

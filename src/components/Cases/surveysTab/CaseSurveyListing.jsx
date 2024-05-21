@@ -43,7 +43,7 @@ const tableData = {
     ],
 };
 
-const CaseSurveyListing = ({ handleShowSurveyListing, filledRows = [] }) => {
+const CaseSurveyListing = ({ handleShowSurveyDetails, handleSelectedSurveyId, filledRows = [] }) => {
 
     // console.log("filledRows", filledRows);
     const [ anchorEl, setAnchorEl ] = useState(null);
@@ -71,15 +71,16 @@ const CaseSurveyListing = ({ handleShowSurveyListing, filledRows = [] }) => {
 
                         <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }} onClick={() => {
                             console.log("Clicked handleShowSurveyDetails");
-                            handleShowSurveyListing();
+                            handleShowSurveyDetails();
                             console.log("returning from handleShowSurveyDetails");
+                            handleSelectedSurveyId(row.surveyId);
                         }}>
-                            {row?.surveyId}
+                            {row?.surveyCode}
                         </TableCell>
                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <ProjectTableCell
-                          id={row?.projectId}
-                          name={`${row?.projectName}`}
+                            id={row?.projectId}
+                            name={`${row?.projectName}`}
                         />
                         <ContactTableCell id={row?.respondedId} name={row?.respondedBy} />
                         <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>

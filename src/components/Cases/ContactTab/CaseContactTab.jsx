@@ -70,7 +70,7 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
 
   useEffect(() => {
     fetchData();
-  }, [selectedCase.caseId]);
+  }, [selectedCase?.caseId]);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
@@ -141,23 +141,11 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
             clients={clientsData}
+            handleFetchAllContacts={fetchData}
           />
         </Box>
       </Box>
       <Box>
-        {/* <TableContainer
-          sx={{
-            width: "100%",
-            overflowX: "auto",
-            maxHeight: "50vh",
-          }}
-        >
-          <Table aria-label="simple table" stickyHeader>
-            <MiniTableHeader tableData={tableData} />
-            <CaseContactDetails filledRows={data} />
-          </Table>
-        </TableContainer> */}
-
         <TableContainer>
           <Table sx={{ minWidth: 60 }} aria-label="simple table">
             <TableHeader tableData={tableData} />

@@ -456,7 +456,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, caseProjects,fetchAdd
                                 minHeight: "380px",
                             }}
                         >
-                            No projects found on {detailedCase.accountingYear} fiscal year.
+                            No projects found on {detailedCase?.accountingYear} fiscal year.
                         </div>
                     )}
                 </TableContainer>
