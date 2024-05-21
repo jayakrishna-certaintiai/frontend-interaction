@@ -282,7 +282,7 @@ function MailPrimaryModal({
               <p>{selectedCase?.companyName}</p>
             </Typography>
             <Typography sx={styles.labelStyle}>
-              Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span>
+              Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span>
             </Typography>
           </Box>
 

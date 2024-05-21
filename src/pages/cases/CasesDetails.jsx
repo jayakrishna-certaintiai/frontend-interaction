@@ -86,20 +86,7 @@ function CaseDetails() {
   ];
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
-            "userid"
-          )}/1/timesheet-logs`
-        );
-        setTsData(response.data.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchData();
+    setSelectedTab("Projects");
   }, []);
 
   const timesheetId = data?.timesheetId;
@@ -459,14 +446,14 @@ function CaseDetails() {
                 onSelectedChange={handleSelectedTab}
                 page={"survey-details"}
               />
-              {useHasAccessToFeature("F034", "P000000003") &&
+              {/* {useHasAccessToFeature("F034", "P000000003") &&
                 selectedTab === "Summary" && (
                   <DetailsTab />
                 )}
               {useHasAccessToFeature("F034", "P000000003") &&
                 selectedTab === "Details" && (
                   <DetailsTab />
-                )}
+                )} */}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
                   <CaseProjectsTab company={detailedCase?.companyId} />
@@ -487,10 +474,10 @@ function CaseDetails() {
                 selectedTab === "Contacts" && (
                   <CaseContactTab company={detailedCase?.companyId} />
                 )}
-              {useHasAccessToFeature("F037", "P000000003") &&
+              {/* {useHasAccessToFeature("F037", "P000000003") &&
                 selectedTab === "Documentation" && (
                   <Salary />
-                )}
+                )} */}
               {/* <CustomPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
