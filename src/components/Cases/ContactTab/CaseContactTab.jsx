@@ -70,7 +70,7 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
 
   useEffect(() => {
     fetchData();
-  }, [selectedCase.caseId]);
+  }, [selectedCase?.caseId]);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(

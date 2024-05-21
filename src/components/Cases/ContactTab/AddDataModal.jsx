@@ -448,6 +448,9 @@ const AddDataModal = ({
                   name: item.projectName,
                 }))}
               /> */}
+              <Box sx={{  width: "100%" }}>
+                Choose Project
+              
               <Select
                 multiple
                 sx={{ ...styles.inputBase, border: "none", width: "100%" }}
@@ -474,6 +477,7 @@ const AddDataModal = ({
                   </MenuItem>
                 ))}
               </Select>
+              </Box>
               {/* <Checkbox
                 checked={selectAllProjects}
                 onChange={handleToggleSelectAll}
