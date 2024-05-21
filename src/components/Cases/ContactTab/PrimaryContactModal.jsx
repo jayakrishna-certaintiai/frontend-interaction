@@ -97,13 +97,13 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
               </span>
             </Box>
           )}
-          <CaseContactModal
+          {/* <CaseContactModal
             handlePrimaryContact={handlePrimaryContact}
             open={modalOpen}
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
             client={clientsData}
-          />
+          /> */}
         </Box>
       </Box>
       <Box>
