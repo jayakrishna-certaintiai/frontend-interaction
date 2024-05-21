@@ -118,7 +118,7 @@ const AddDataModal = ({
   handleClose,
   comId = "",
   handleFetchAllContacts,
-  handlePrimaryContact,
+  primaryContact = false
 }) => {
   const { clientData, fetchClientData } = useContext(ClientContext);
   const { selectedCase } = useContext(CaseContext);
@@ -131,6 +131,8 @@ const AddDataModal = ({
   const [existingContacts, setExistingContacts] = useState([]);
   const [isContactsExist, setIsContactsExist] = useState(false);
   const [selectedProjects, setSelectedProjects] = useState([]);
+
+  // console.log("primaryContact",primaryContact);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -225,6 +227,7 @@ const AddDataModal = ({
               ? true
               : false,
           sendSurvey: values.sendSurvey == "yes" ? true : false,
+          primaryCaseContact: primaryContact
         }
       );
       const { contactCompositionExists, contactWithSameComposition } =
@@ -345,7 +348,6 @@ const AddDataModal = ({
                   name: item.firstName + " " + item.lastName,
                 }))}
                 onChange={(event, newValue) => {
-                  handlePrimaryContact(event.target.value);
                   if (newValue) {
                     const selectedContact = companyContacts.find(
                       (contact) => contact.contactId === event.target.value

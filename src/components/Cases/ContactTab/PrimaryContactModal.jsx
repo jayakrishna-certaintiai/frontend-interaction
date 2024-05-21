@@ -10,7 +10,6 @@ import MailLogo2 from "../../Cases/ContactTab/img/npc.png";
 function PrimaryContactModal({ comId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
-  const [primaryContact, setPrimaryContact] = useState(null);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
@@ -23,9 +22,6 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
     } catch (error) {
       throw error;
     }
-  };
-  const handlePrimaryContact = (value) => {
-    setPrimaryContact(value);
   };
 
   const handleAddContact = async (contactInfo) => {
@@ -74,16 +70,7 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
                 onClick={() => setModalOpen(!modalOpen)}
               >
                 {/* No Primary Contact assigned */}
-                {primaryContact ? (
-                  <Box
-                    sx={{
-                      marginLeft: "8px",
-                      marginLeft: "-0.3rem",
-                    }}
-                  >
-                    {primaryContact}
-                  </Box>
-                ) : (
+               
                   <Box
                     sx={{
                       marginLeft: "8px",
@@ -93,17 +80,17 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
                   >
                     No primary contact assigned.
                   </Box>
-                )}
+                
               </span>
             </Box>
           )}
-          {/* <CaseContactModal
-            handlePrimaryContact={handlePrimaryContact}
+          <CaseContactModal
             open={modalOpen}
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
             client={clientsData}
-          /> */}
+            primaryContact={true}
+          />
         </Box>
       </Box>
       <Box>

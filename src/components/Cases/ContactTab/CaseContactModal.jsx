@@ -107,7 +107,7 @@ const CaseContactModal = ({
   open,
   handleClose,
   fetchCompanyContacts,
-  handlePrimaryContact,
+  primaryContact
 }) => {
   const [errors, setErrors] = useState({});
   const { clientData, fetchClientData } = useContext(ClientContext);
@@ -265,11 +265,11 @@ const CaseContactModal = ({
             </Typography>
           </Box>
           <AddDataModal
-            handlePrimaryContact={handlePrimaryContact}
             open={modalOpen}
             handleClose={handleModalClose}
             onAddContact={handleAddContact}
             clients={clientsData}
+            primaryContact={primaryContact}
           />
           {/* <Box>
             <TableContainer>
