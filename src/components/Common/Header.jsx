@@ -98,8 +98,8 @@ function Header() {
               sx={{
                 ...iconStyle,
                 color: isOnSettingsPage ? "#00A398" : "#404040",
-                marginBottom: "20%",
-                // marginTop: "0.5rem",
+                marginBottom: "0.5rem",
+                marginTop: "0.5rem",
                 marginRight: "10px",
               }}
               onClick={handleSettingsClick}
@@ -107,7 +107,9 @@ function Header() {
             <img
               src={CompanyLogo || defaultCompanyLogo}
               alt="header"
-              width = "60rem"
+              width="80rem"
+              marginTop="0.5rem"
+              marginBottom="0.5rem"
             />
           </Link>
         ) : null}
