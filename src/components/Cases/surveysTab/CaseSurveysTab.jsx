@@ -194,7 +194,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     };
 
     const handleSendMail = async (recieversEmail, description, cc, selectedProjects) => {
-        console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n CC :", cc);
+        // console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n CC :", cc);
         handleModalClose("abc");
         try {
             toast.loading("Sending an Email...");
@@ -202,6 +202,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 "userid"
             )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects });
             toast.dismiss();
+            console.log("mail response : ", res);
             toast.success("Email has been sent...");
         } catch (error) {
             toast.dismiss();
