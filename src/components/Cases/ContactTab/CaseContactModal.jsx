@@ -119,7 +119,7 @@ const CaseContactModal = ({
   const [interactionOpen, setinteractionOpen] = React.useState(false);
   const [selectedEmail, setSelectedEmail] = React.useState("");
   const [clientsData, setClientsData] = useState(null);
-  const { selectedCase } = useContext(CaseContext);
+  const { detailedCase } = useContext(CaseContext);
   const { itemsPerPage, setItemsPerPage } = useState([20]);
 
   const addProjectFormik = useFormik({
@@ -211,7 +211,7 @@ const CaseContactModal = ({
     try {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
-          selectedCase?.caseId
+          detailedCase?.caseId
         }/contacts`
       );
       setClientsData(response1?.data.data);

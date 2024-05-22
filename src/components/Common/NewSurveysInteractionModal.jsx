@@ -199,7 +199,7 @@ function NewSurveysInteractionModal({
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const [ selectedTemplate, setSelectedTemplate ] = useState(null);
     const [ project, setProject ] = React.useState(null);
-    const { selectedCase } = React.useContext(CaseContext);
+    const { detailedCase } = React.useContext(CaseContext);
     const [ selectedProjects, setSelectedProjects ] = React.useState([]);
     const addNewInteractionFormik = useFormik({
         initialValues: {
@@ -273,14 +273,14 @@ function NewSurveysInteractionModal({
                     <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "60%" }}>
 
                         <Typography variant="h6" sx={styles.titleStyle}>
-                            {console.log(selectedCase)}
-                            Send Survey - <span style={{ color: "#29B1A8" }}>{selectedCase?.caseCode}</span>
+                            {console.log(detailedCase)}
+                            Send Survey - <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
                         </Typography>
                         <Typography sx={styles.labelStyle}>Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
                     </Box>
 
                     {/* <Typography sx={styles.selStyle}>{relationName}</Typography> */}
-                    <p>{selectedCase?.companyName}</p>
+                    <p>{detailedCase?.companyName}</p>
 
                     <IconButton
                         sx={{ border: "1px solid #E4E4E4" }}

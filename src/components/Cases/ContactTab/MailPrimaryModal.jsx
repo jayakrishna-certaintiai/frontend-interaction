@@ -198,7 +198,7 @@ function MailPrimaryModal({
   const { isVisible, setIsVisible } = useContext(ActivityContext);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
   const [project, setProject] = React.useState(null);
-  const { selectedCase } = React.useContext(CaseContext);
+  const { detailedCase } = React.useContext(CaseContext);
   const [selectedProjects, setSelectedProjects] = React.useState([]);
 
   const addNewInteractionFormik = useFormik({
@@ -277,9 +277,9 @@ function MailPrimaryModal({
             }}
           >
             <Typography variant="h6" sx={styles.titleStyle}>
-              {console.log(selectedCase)}
-              <span style={{ color: "#29B1A8" }}>{selectedCase?.caseCode}</span>
-              <p>{selectedCase?.companyName}</p>
+              {console.log(detailedCase)}
+              <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
+              <p>{detailedCase?.companyName}</p>
             </Typography>
             <Typography sx={styles.labelStyle}>
               Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span>
@@ -287,7 +287,7 @@ function MailPrimaryModal({
           </Box>
 
           {/* <Typography sx={styles.selStyle}>{relationName}</Typography> */}
-          {/* <p>{selectedCase?.companyName}</p> */}
+          {/* <p>{detailedCase?.companyName}</p> */}
 
           <IconButton
             sx={{ border: "1px solid #E4E4E4" }}

@@ -33,7 +33,7 @@ const styles = {
 
 const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId }) => {
     const [ answers, setAnswers ] = React.useState(answerTemplate);
-    const { selectedCase } = useContext(CaseContext);
+    const { detailedCase } = useContext(CaseContext);
     const [ surveySentTo, setSurveySentTo ] = React.useState(null);
     const [ surveySentOn, setSurveySentOn ] = React.useState(null);
     const [ surveyStatus, setSurveyStatus ] = React.useState(null);
@@ -49,10 +49,10 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId 
         setAnswers(newAnswers);
     };
 
-    console.log("selected Case", selectedCase);
+    console.log("selected Case", detailedCase);
 
     const getCaseDetailsByCaseAndSurveyId = async () => {
-        const caseId = selectedCase.caseId;
+        const caseId = detailedCase.caseId;
         const surveyId = selectedSurveyId;
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/${caseId}/surveydetails`);
         console.log("caseDetails response :", res?.data?.data);

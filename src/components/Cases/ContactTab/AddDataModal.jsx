@@ -121,7 +121,7 @@ const AddDataModal = ({
   primaryContact = false,
 }) => {
   const { clientData, fetchClientData } = useContext(ClientContext);
-  const { selectedCase } = useContext(CaseContext);
+  const { detailedCase } = useContext(CaseContext);
   const { selectedProject } = useContext(CaseContext);
   const [Contacts, setContacts] = useState([]);
   const [caseRoles, setCaseRoles] = useState([]);
@@ -136,7 +136,7 @@ const AddDataModal = ({
 
   const addProjectFormik = useFormik({
     initialValues: {
-      caseId: selectedCase?.caseId,
+      caseId: detailedCase?.caseId,
       caseProjectId: selectedProject?.caseProjectId,
       contactId: null,
       // primaryContactId: null,
@@ -181,7 +181,7 @@ const AddDataModal = ({
         const response1 = await axios.get(
           `${BaseURL}/api/v1/contacts/${localStorage.getItem(
             "userid"
-          )}/${selectedCase?.companyId}/get-contacts`
+          )}/${detailedCase?.companyId}/get-contacts`
         );
         setCompanyContacts(response1?.data.data);
 
@@ -192,7 +192,7 @@ const AddDataModal = ({
 
         const response3 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
-            selectedCase?.caseId
+            detailedCase?.caseId
           }/projects`
         );
         setCompanyProjects(response3?.data.data);
@@ -201,7 +201,7 @@ const AddDataModal = ({
       }
     };
     fetchData();
-  }, [selectedCase?.caseId]);
+  }, [detailedCase?.caseId]);
 
   // const forceContactsAdd = () => {
   //   setIsContactsExist(false);

@@ -131,7 +131,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(true);
-  const { selectedCase } = useContext(CaseContext);
+  const { detailedCase } = useContext(CaseContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -156,7 +156,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
       if (company) {
         const response = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
-            selectedCase?.caseId
+            detailedCase?.caseId
           }/projects`
         );
         setCaseProjects(response.data.data);
@@ -221,7 +221,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
         `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseFlag`,
         {
           projectId: projectId,
-          caseId: selectedCase?.caseId,
+          caseId: detailedCase?.caseId,
           caseFlag: !caseFlag,
         }
       );
@@ -234,7 +234,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
-  }, [selectedCase]);
+  }, [detailedCase]);
 
   useEffect(() => {
     if (caseProjects) {
