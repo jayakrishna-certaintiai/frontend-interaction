@@ -61,7 +61,7 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
               <span
                 style={{
                   display: "flex",
-                  alignItems: "center",
+                  alignItems: "left",
                   color: "#FD5707",
                   fontWeight: 600,
                   textDecoration: "underline",
@@ -70,17 +70,16 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
                 onClick={() => setModalOpen(!modalOpen)}
               >
                 {/* No Primary Contact assigned */}
-               
-                  <Box
-                    sx={{
-                      marginLeft: "8px",
-                      color: "#FD5707",
-                      marginLeft: "-0.3rem",
-                    }}
-                  >
-                    No primary contact assigned.
-                  </Box>
-                
+
+                <Box
+                  sx={{
+                    color: "#FD5707",
+                    marginLeft: "7px",
+                    marginTop: "-30px",
+                  }}
+                >
+                  No primary contact assigned.
+                </Box>
               </span>
             </Box>
           )}

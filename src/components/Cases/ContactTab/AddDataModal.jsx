@@ -118,7 +118,7 @@ const AddDataModal = ({
   handleClose,
   comId = "",
   handleFetchAllContacts,
-  primaryContact = false
+  primaryContact = false,
 }) => {
   const { clientData, fetchClientData } = useContext(ClientContext);
   const { selectedCase } = useContext(CaseContext);
@@ -147,6 +147,9 @@ const AddDataModal = ({
       sendSurvey: null,
       associationIds: null,
       employeeTitle: null,
+      primaryContactId: null,
+      primaryContactEmail: null,
+      primaryContactRole: null,
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
@@ -154,22 +157,22 @@ const AddDataModal = ({
       // console.log("submit", values)
     },
   });
-  useEffect(() => {
-    const { contactId } = addProjectFormik.values;
-    addProjectFormik.setFieldValue(
-      "email",
-      contactId
-        ? Contacts.find((contact) => contact.contactId === contactId)?.email
-        : null
-    );
-    addProjectFormik.setFieldValue(
-      "employeeTitle",
-      contactId
-        ? Contacts.find((contact) => contact.contactId === contactId)
-            ?.employeeTitle
-        : null
-    );
-  }, [addProjectFormik.values.contactId]);
+  // useEffect(() => {
+  //   const { contactId } = addProjectFormik.values;
+  //   addProjectFormik.setFieldValue(
+  //     "email",
+  //     contactId
+  //       ? Contacts.find((contact) => contact.contactId === contactId)?.email
+  //       : null
+  //   );
+  //   addProjectFormik.setFieldValue(
+  //     "employeeTitle",
+  //     contactId
+  //       ? Contacts.find((contact) => contact.contactId === contactId)
+  //           ?.employeeTitle
+  //       : null
+  //   );
+  // }, [addProjectFormik.values.contactId]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -227,7 +230,7 @@ const AddDataModal = ({
               ? true
               : false,
           sendSurvey: values.sendSurvey == "yes" ? true : false,
-          primaryCaseContact: primaryContact
+          primaryCaseContact: primaryContact,
         }
       );
       const { contactCompositionExists, contactWithSameComposition } =
@@ -338,35 +341,35 @@ const AddDataModal = ({
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 label="Choose from Contacts"
-                name="contactId"
+                name="primaryContactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
                 selectOptions={companyContacts?.map((item) => ({
                   id: item.contactId,
-                  firstName: item.firstName,
-                  lastName: item.lastName,
+                  // firstName: item.firstName,
+                  // lastName: item.lastName,
                   name: item.firstName + " " + item.lastName,
                 }))}
-                onChange={(event, newValue) => {
-                  if (newValue) {
-                    const selectedContact = companyContacts.find(
-                      (contact) => contact.contactId === event.target.value
-                    );
-                    if (selectedContact) {
-                      addProjectFormik.setFieldValue(
-                        "firstName",
-                        selectedContact.firstName
-                      );
-                      addProjectFormik.setFieldValue(
-                        "lastName",
-                        selectedContact.lastName
-                      );
-                    }
-                  } else {
-                    addProjectFormik.setFieldValue("firstName", "");
-                    addProjectFormik.setFieldValue("lastName", "");
-                  }
-                }}
+                // onChange={(event, newValue) => {
+                //   if (newValue) {
+                //     const selectedContact = companyContacts.find(
+                //       (contact) => contact.contactId === event.target.value
+                //     );
+                //     if (selectedContact) {
+                //       addProjectFormik.setFieldValue(
+                //         "firstName",
+                //         selectedContact.firstName
+                //       );
+                //       addProjectFormik.setFieldValue(
+                //         "lastName",
+                //         selectedContact.lastName
+                //       );
+                //     }
+                //   } else {
+                //     addProjectFormik.setFieldValue("firstName", "");
+                //     addProjectFormik.setFieldValue("lastName", "");
+                //   }
+                // }}
               />
             </Box>
             {console.log(
@@ -398,7 +401,7 @@ const AddDataModal = ({
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
                 label="Contact Email"
-                name="email"
+                name="primaryContactEmail"
                 width={styles.textFiled}
                 formik={addProjectFormik}
               />
@@ -406,7 +409,7 @@ const AddDataModal = ({
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
                 label="Contact Title"
-                name="employeeTitle"
+                name="primaryContactRole"
                 width={styles.textFiled}
                 formik={addProjectFormik}
               />
@@ -450,41 +453,35 @@ const AddDataModal = ({
                   name: item.projectName,
                 }))}
               /> */}
-              <Box sx={{  width: "100%" }}>
+              <Box sx={{ width: "100%" }}>
                 Choose Project
-              
-              <Select
-                multiple
-                sx={{ ...styles.inputBase, border: "none", width: "100%" }}
-                placeholder="Select projects"
-                value={selectedProjects}
-                onChange={(e) => {
-                  setSelectedProjects(e.target.value);
+                <Select
+                  multiple
+                  sx={{ ...styles.inputBase, border: "none", width: "100%" }}
+                  placeholder="Select projects"
+                  value={selectedProjects}
+                  onChange={(e) => {
+                    setSelectedProjects(e.target.value);
 
-                  // const selectedTo = e.target.value.map((project) => {
-                  //   const foundProject = caseProjects.find(
-                  //     (p) => p.caseProjectId === project
-                  //   );
-                  //   return foundProject ? foundProject.email : "";
-                  // });
-                  addProjectFormik.setFieldValue(
-                    "associationIds",
-                    e.target.value
-                  );
-                }} // update selected projects
-              >
-                {companyProjects?.map((project, index) => (
-                  <MenuItem key={index} value={project.caseProjectId}>
-                    {project.projectName}
-                  </MenuItem>
-                ))}
-              </Select>
+                    // const selectedTo = e.target.value.map((project) => {
+                    //   const foundProject = caseProjects.find(
+                    //     (p) => p.caseProjectId === project
+                    //   );
+                    //   return foundProject ? foundProject.email : "";
+                    // });
+                    addProjectFormik.setFieldValue(
+                      "associationIds",
+                      e.target.value
+                    );
+                  }} // update selected projects
+                >
+                  {companyProjects?.map((project, index) => (
+                    <MenuItem key={index} value={project.caseProjectId}>
+                      {project.projectName}
+                    </MenuItem>
+                  ))}
+                </Select>
               </Box>
-              {/* <Checkbox
-                checked={selectAllProjects}
-                onChange={handleToggleSelectAll}
-              />
-              Select All Projects */}
             </Box>
           </Box>
           <Box sx={styles.buttonBox}>
@@ -499,13 +496,6 @@ const AddDataModal = ({
               variant="contained"
               sx={styles.uploadButtonStyle}
               type="submit"
-              // onClick={() => {
-              //   handlePrimaryContact(
-              //     addProjectFormik.values.firstName +
-              //       " " +
-              //       addProjectFormik.values.lastName
-              //   );
-              // }}
             >
               Add Contact
             </Button>

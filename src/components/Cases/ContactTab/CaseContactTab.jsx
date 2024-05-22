@@ -146,7 +146,13 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
         </Box>
       </Box>
       <Box>
-        <TableContainer>
+        <TableContainer
+          sx={{
+            width: "100%",
+            overflowX: "auto",
+            maxHeight: "50vh",
+          }}
+        >
           <Table sx={{ minWidth: 60 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
             <CaseContactDetails
