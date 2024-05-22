@@ -181,7 +181,7 @@ const AddDataModal = ({
         const response1 = await axios.get(
           `${BaseURL}/api/v1/contacts/${localStorage.getItem(
             "userid"
-          )}/${detailedCase?.companyId}/get-contacts`
+          )}/${detailedCase?.companyId}/get-contacts?clientContacts=true`
         );
         setCompanyContacts(response1?.data.data);
 

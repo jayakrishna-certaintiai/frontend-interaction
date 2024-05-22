@@ -282,7 +282,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
       const response = await axios.get(
         `${BaseURL}/api/v1/contacts/${localStorage.getItem(
           "userid"
-        )}/${addProjectFormik?.values?.companyId}/get-contacts`
+        )}/${addProjectFormik?.values?.companyId}/get-contacts?clientContacts=true`
       );
       setContacts(response?.data.data);
     }
