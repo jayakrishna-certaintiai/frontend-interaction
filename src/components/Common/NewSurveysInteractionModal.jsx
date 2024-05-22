@@ -270,17 +270,21 @@ function NewSurveysInteractionModal({
         >
             <Paper sx={styles.paperStyle}>
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
-                    <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "60%" }}>
+                    <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
 
-                        <Typography variant="h6" sx={styles.titleStyle}>
-                            {console.log(selectedCase)}
-                            Send Survey - <span style={{ color: "#29B1A8" }}>{selectedCase?.caseCode}</span>
-                        </Typography>
-                        <Typography sx={styles.labelStyle}>Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
+                            <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
+                                {console.log(selectedCase)}
+                                Send Survey - <span style={{ color: "#29B1A8" }}>{selectedCase?.caseCode}</span>
+                            </Typography>
+                            <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
+                        </Box>
+
+                        {/* <Typography sx={styles.selStyle}>{relationName}</Typography> */}
+                        <Box sx={{ padding: "5px 10px" }}>
+                            <p>{selectedCase?.companyName}</p>
+                        </Box>
                     </Box>
-
-                    {/* <Typography sx={styles.selStyle}>{relationName}</Typography> */}
-                    <p>{selectedCase?.companyName}</p>
 
                     <IconButton
                         sx={{ border: "1px solid #E4E4E4" }}
@@ -379,7 +383,9 @@ function NewSurveysInteractionModal({
                                     addNewInteractionFormik.setFieldValue("interactionTo", selectedTo);
                                 }} // update selected projects
                             >
-                                {caseProjects?.map((project, index) => (
+                                {caseProjects?.filter((project, index) => {
+                                    return (project.sendSurvey === 1);
+                                }).map((project, index) => (
                                     <MenuItem key={index} value={project.caseProjectId}>
                                         {project.projectName}
                                     </MenuItem>
@@ -455,7 +461,7 @@ function NewSurveysInteractionModal({
                                 sx={styles.uploadButtonStyle}
                                 type="submit"
                                 onClick={() => {
-                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients,selectedProjects);
+                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects);
                                     handleSurveysMailOpen()
                                 }
                                 }
