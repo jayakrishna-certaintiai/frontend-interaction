@@ -181,7 +181,7 @@ const AddDataModal = ({
         const response1 = await axios.get(
           `${BaseURL}/api/v1/contacts/${localStorage.getItem(
             "userid"
-          )}/1/get-contacts`
+          )}/${selectedCase?.companyId}/get-contacts`
         );
         setCompanyContacts(response1?.data.data);
 
@@ -201,7 +201,7 @@ const AddDataModal = ({
       }
     };
     fetchData();
-  }, [selectedCase.caseId]);
+  }, [selectedCase?.caseId]);
 
   // const forceContactsAdd = () => {
   //   setIsContactsExist(false);

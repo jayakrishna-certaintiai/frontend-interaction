@@ -350,6 +350,15 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
+                    Survey Send
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      ...styles?.cellStyle,
+                      textAlign: "left",
+                      backgroundColor: "#ECECEC",
+                    }}
+                  >
                     Action
                   </TableCell>
                 </TableRow>
@@ -362,7 +371,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       <TableRow
                         hover
                         tabIndex={-1}
-                        key={row.id}
+                        key={row?.projectId+row?.FirstName}
                         sx={{
                           cursor: "pointer",
                           backgroundColor: row?.flag ? "#F4C4AE" : "",
@@ -413,6 +422,9 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           {row?.TotalExpense || ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
+                          {row?.surveyCode?.length>0 ? "Yes" : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon
                             sx={{
                               color: "#9F9F9F",
@@ -434,7 +446,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                             onClose={handleAnchorClose}
                           >
                             <MenuItem onClick={handleAnchorClose}>
-                              Go To Survey
+                              {row?.surveyCode}
                             </MenuItem>
                             <MenuItem
                               onClick={() =>

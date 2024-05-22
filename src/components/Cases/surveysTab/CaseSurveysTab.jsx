@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, Button, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
+import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 
 import { HiFilter } from "react-icons/hi";
 
@@ -64,7 +64,7 @@ const tableData = {
     columns: [
         "Survey ID",
         "Status",
-        "Project",
+        "Project Name",
         "Sent To",
         "Sent By",
         "Sent Date",
@@ -95,16 +95,17 @@ const filterIcon = {
 };
 
 const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId }) => {
-    const [ filteredSurvey, setFilteredSurvey ] = React.useState([]);
-    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
-    const [ page, setPage ] = React.useState(0);
-    const [ open, setOpen ] = React.useState(true);
-    const [ interactionOpen, setinteractionOpen ] = React.useState(false);
-    const [ selectedEmail, setSelectedEmail ] = React.useState("");
-    const [ openSurveyMailModal, setOpenSurveyMailModal ] = React.useState(false);
-    const [ caseProjects, setCaseProjects ] = useState([]);
+    const [filteredSurvey, setFilteredSurvey] = React.useState([]);
+    const [rowsPerPage, setRowsPerPage] = React.useState(5);
+    const [page, setPage] = React.useState(0);
+    const [open, setOpen] = React.useState(true);
+    const [interactionOpen, setinteractionOpen] = React.useState(false);
+    const [selectedEmail, setSelectedEmail] = React.useState("");
+    const [openSurveyMailModal, setOpenSurveyMailModal] = React.useState(false);
+    const [caseProjects, setCaseProjects] = useState([]);
     const { selectedCase } = useContext(CaseContext);
-    const [ caseSurveysList, setCaseSurveysList ] = useState([]);
+    const [caseSurveysList, setCaseSurveysList] = useState([]);
+    const [loading, setLoading] = useState(false);
 
     // const [ showSurveyDetails, setShowSurveyDetails ] = useState(false);
 
@@ -112,7 +113,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setFilteredSurvey(caseSurveysList.filter((_, index) => {
             return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
-    }, [ caseSurveysList ])
+    }, [caseSurveysList])
 
 
 
@@ -162,15 +163,16 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     };
 
     const fetchSurveyList = async () => {
+        setLoading(true);
         try {
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase.caseId}/surveylist`
             );
             setCaseSurveysList(response?.data?.data);
-            // setLoading(false);
+            setLoading(false);
         } catch (error) {
             console.error(error);
-            // setLoading(false);
+            setLoading(false);
             setCaseSurveysList([]);
         }
     }
@@ -178,7 +180,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     useEffect(() => {
         fetchSurveyList();
         fetchAddedCaseProjects();
-    }, [ selectedCase?.caseId ]);
+    }, [selectedCase?.caseId]);
 
     const handleUploadClick = (val) => {
         console.log("Opening email modal", val);
@@ -208,9 +210,9 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         }
     }
 
-    const projectManagers = [ "Sivarama Krishnan", "C.K.Naidu", "Mohinder Amarnath", "Kapil Dev" ];
-    const surveyIds = [ "sv00001", "sv00002", "sv00003", "sv00004" ];
-    const projects = [ "Irrigation Project", "Poultry website", "Restaurant chain", "Bar chains" ];
+    const projectManagers = ["Sivarama Krishnan", "C.K.Naidu", "Mohinder Amarnath", "Kapil Dev"];
+    const surveyIds = ["sv00001", "sv00002", "sv00003", "sv00004"];
+    const projects = ["Irrigation Project", "Poultry website", "Restaurant chain", "Bar chains"];
 
 
     const handleOpenSurveysMailModal = () => {
@@ -252,32 +254,44 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     </Box>
                 </Box>
                 <Box>
-                    <TableContainer
-                        sx={{
-                            width: "100%",
-                            maxHeight: "50vh",
-                            overflowX: "auto",
-                            // scrollbarWidth: "none",
-                            // msOverflowStyle: "none",
-                            // "&::-webkit-scrollbar": {
-                            //   display: "none",
-                            // },
-                        }}
-                    >
+                    <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
-                            {
-                                <CaseSurveyListing
-                                    filledRows={filteredSurvey}
-                                    // showSurveyDetails={showSurveyDetails}
-                                    handleShowSurveyDetails={handleShowSurveyDetails}
-                                    handleSelectedSurveyId={handleSelectedSurveyId}
-                                />
-                            }
+
+                            <CaseSurveyListing
+                                filledRows={filteredSurvey}
+                                // showSurveyDetails={showSurveyDetails}
+                                handleShowSurveyDetails={handleShowSurveyDetails}
+                                handleSelectedSurveyId={handleSelectedSurveyId}
+                            />
                         </Table>
+                        {loading && (
+                            <div
+                                style={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    marginTop: "50px",
+                                    minHeight: "380px",
+                                }}
+                            >
+                                <CircularProgress sx={{ color: "#00A398" }} />
+                            </div>
+                        )}
+                        {filteredSurvey?.length === 0 && (
+                            <div
+                                style={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    marginTop: "50px",
+                                    minHeight: "380px",
+                                }}
+                            >
+                                No survey found. Please send any survey.
+                            </div>
+                        )}
                     </TableContainer>
                     <TablePagination
-                        rowsPerPageOptions={[ 5, 10, 25 ]}
+                        rowsPerPageOptions={[5, 10, 25]}
                         component="div"
                         count={filteredSurvey.length}
                         rowsPerPage={rowsPerPage}

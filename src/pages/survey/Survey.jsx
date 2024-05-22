@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CompanyLogo } from "../../constants/Baseurl";
 import CertaintiIcon from "../../assets/login-certainti.png";
-
+import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 import { Email } from '@mui/icons-material';
 import SurveyQuestions from './surveyComponent/SurveyQuestions';
 import SurveyOtpPage from './surveyComponent/SurveyOtpPage';
@@ -109,7 +109,7 @@ const Survey = () => {
             :
             <div>
                 <header style={{ top: 0, left: 0, right: 0, zIndex: 100, padding: '1em', width: '100%' }}>
-                    <img src={CompanyLogo} alt="RESDEV Logo" style={{ width: '100px' }} />
+                    <img src={CompanyLogo || defaultCompanyLogo} alt="RESDEV Logo" style={{ width: '100px' }} />
                     {isValidate &&
                         <>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>

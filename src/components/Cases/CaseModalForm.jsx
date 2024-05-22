@@ -197,13 +197,6 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     const fetchData = async () => {
       try {
         fetchClientData();
-        const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-            "userid"
-          )}/1/get-contacts`
-        );
-        setContacts(response?.data.data);
-
         // const response1 = await axios.get(
         //   `${BaseURL}/api/v1/company/${localStorage.getItem(
         //     "userid"
@@ -285,8 +278,16 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   }, [ addProjectFormik.values.assessmentYear ])
 
   useEffect(() => {
-    // console.log(addProjectFormik.values);
-  }, [ addProjectFormik.values ]);
+    const fetchContact =async()=>{
+      const response = await axios.get(
+        `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+          "userid"
+        )}/${addProjectFormik?.values?.companyId}/get-contacts`
+      );
+      setContacts(response?.data.data);
+    }
+    fetchContact();
+  }, [ addProjectFormik?.values?.companyId ]);
 
   const forceCaseAdd = () => {
     setIsCaseExist(false);

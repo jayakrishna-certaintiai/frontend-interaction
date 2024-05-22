@@ -397,7 +397,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, caseProjects,fetchAdd
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
-                                            key={row.id}
+                                            key={row.projectId}
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                         >

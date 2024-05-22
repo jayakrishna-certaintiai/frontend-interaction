@@ -1,5 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, Table, TableContainer } from "@mui/material";
+import { Box, Button, CircularProgress, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -43,12 +43,14 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
   const [clientsData, setClientsData] = useState(null);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const { selectedCase } = useContext(CaseContext);
+  const [loading, setLoading] = useState(false);
   // console.log()
   // useEffect(() => {
   //   console.log("clientdata", clientsData);
   // }, [clientsData]);
 
   const fetchData = async () => {
+    setLoading(true);
     try {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
@@ -56,8 +58,10 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
         }/contacts`
       );
       setClientsData(response1?.data.data);
-      console.log("response1:", response1?.data.data);
+      // console.log("response1:", response1?.data.data);
+      setLoading(false);
     } catch (error) {
+      setLoading(false)
       console.error(error);
     }
   };
@@ -161,6 +165,30 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
               itemsPerPage={itemsPerPage}
             />
           </Table>
+          {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {clientsData?.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No contact found. Please add conatct.
+              </div>
+            )}
         </TableContainer>
       </Box>
       <Toaster />
