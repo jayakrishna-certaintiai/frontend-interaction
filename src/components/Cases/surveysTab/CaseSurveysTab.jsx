@@ -105,6 +105,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [ caseProjects, setCaseProjects ] = useState([]);
     const { selectedCase } = useContext(CaseContext);
     const [ caseSurveysList, setCaseSurveysList ] = useState([]);
+    const [ code, setCode ] = React.useState(null);
 
     // const [ showSurveyDetails, setShowSurveyDetails ] = useState(false);
 
@@ -199,13 +200,15 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
             const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
             )}/${selectedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects });
-            toast.dismiss();
+            // toast.dismiss();
             console.log("mail response : ", res);
-            toast.success("Email has been sent...");
+            // toast.success("Email has been sent...");
+            setCode(true);
         } catch (error) {
-            toast.dismiss();
-            toast.error(error?.message || "Failed to send Email. Server error!");
+            // toast.dismiss();
+            // toast.error(error?.message || "Failed to send Email. Server error!");
             console.error(error);
+            setCode(false);
         }
     }
 
@@ -246,7 +249,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={() => handleUploadClick("")} selectedEmail={selectedEmail}
+                            onClick={() => handleUploadClick("")} setSelectedEmail={selectedEmail}
                         >
                             Send Surveys
                         </Button>
@@ -289,7 +292,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 </Box>
             </Box>
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} />
-            <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={"CS0001"} client={"Techm India"} />
+            <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={selectedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} />
         </>
     );
 };
