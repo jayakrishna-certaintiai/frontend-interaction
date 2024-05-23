@@ -1,6 +1,5 @@
 import { Box, Button, Modal, Typography } from "@mui/material";
-import { useEffect, useState } from "react";
-import Certainityaiicon from '../../../assets/Certainityai-icon.jpg';
+import Certainityaiicon from '../../../assets/Certainityai-icon.png';
 
 const style = {
     modalStyle: {
@@ -23,13 +22,13 @@ const style = {
 
 };
 
-const SurveysMailSendModal = ({ surveyIds, mailModalOpen, projectManagers, projects, handleCaseExistModal, caseId, client }) => {
+const SurveysMailSendModal = ({ surveyIds, mailModalOpen, projectManagers, projects, handleCaseExistModal, caseId, client, code, recieversEmail, fetchSurveyList }) => {
     const handleClose = () => {
         handleCaseExistModal(false);
     }
 
     const handleYes = () => {
-        // forceCaseAdd();
+        fetchSurveyList();
         handleClose();
     };
 
@@ -41,9 +40,6 @@ const SurveysMailSendModal = ({ surveyIds, mailModalOpen, projectManagers, proje
         <Modal
             open={mailModalOpen}
             onClose={(_, reason) => {
-                // if (reason !== "backdropClick") {
-                //     handleClose();
-                // }
                 handleClose();
             }}
             aria-labelledby="modal-modal-title"
@@ -51,23 +47,15 @@ const SurveysMailSendModal = ({ surveyIds, mailModalOpen, projectManagers, proje
         >
             <Box sx={style.modalStyle}>
                 <Box sx={{ borderRadius: "20px" }}><img src={Certainityaiicon} alt="image-certainity" width="60px" style={{ borderRadius: "12px" }} /></Box>
-                <Typography id="modal-modal-title" variant="span" component="span">
-                    {surveyIds.join(", ")}
+                {(code === true) && (<Box><Typography id="modal-modal-title" variant="span" component="span">
+                    Mail has been sent to {recieversEmail.length && recieversEmail?.join(", ")}
                 </Typography>
-                <Typography id="modal-modal-title" variant="span" component="span">
-                    {/* Existing Cases - {existCases?.map((caseItem, index) => {
-                        return <span key={caseItem}><span style={style.caseIds}>[{caseItem}]</span> </span>
-                    })} */}
-                    has been successfully shared with
-                </Typography>
-                <Typography id="modal-modal-title" variant="span" component="span" >
-                    {projectManagers.join(', ')}  for Project
-                </Typography>
-                <Typography id="modal-modal-title" variant="span" component="span" >
-                    {projects.join(', ')}  for Project {"Pilot for IT"}
-                </Typography>
-                <br />
-                <Typography id="modaal-modal-title" variant="p" component="p">Case No. {caseId}, Client - {client}</Typography>
+                    <Typography id="modal-modal-title" variant="span" component="span">
+                    </Typography> </Box>)}
+                {
+                    (code === false) && (<Typography sx={{ color: "red", textAlign: "center" }}>Failed to send survey</Typography>)
+                }
+                
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
                     <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleYes}>Go To Surveys</Button>
                 </Box>
