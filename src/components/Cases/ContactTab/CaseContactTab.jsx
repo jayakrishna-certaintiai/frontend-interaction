@@ -1,13 +1,9 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, CircularProgress, Table, TableContainer } from "@mui/material";
+import { Box, Button, CircularProgress, Table, TableContainer, TablePagination } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useContext, useState } from "react";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
-import MiniTableHeader from "../../Common/MiniTableHeader";
-import UpdationDetails2 from "../../Common/UpdationDetails2";
-// import CaseContactModal from "../Cases/CaseContactModal";
-import CasesTableBody from "../CasesTableBody";
 import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 import AddDataModal from "./AddDataModal";
 import TableHeader from "../../Common/TableHeader";
@@ -40,14 +36,12 @@ const tableData = {
 
 function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
-  const [clientsData, setClientsData] = useState(null);
-  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [contactList, setContactList] = useState(null);
   const { detailedCase } = useContext(CaseContext);
   const [loading, setLoading] = useState(false);
-  // console.log()
-  // useEffect(() => {
-  //   console.log("clientdata", clientsData);
-  // }, [clientsData]);
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(5);
+  const [filteredContact, setFilterContact] = useState([]);
 
   const fetchData = async () => {
     setLoading(true);
@@ -57,57 +51,36 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
           detailedCase?.caseId
         }/contacts`
       );
-      setClientsData(response1?.data.data);
-      // console.log("response1:", response1?.data.data);
+      setContactList(response1?.data.data);
+      setFilterContact(response1?.data?.data?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage));
       setLoading(false);
     } catch (error) {
       setLoading(false)
       console.error(error);
     }
   };
-  useEffect(() => {
-    console.log("clientdata", caseId);
-  }, []);
-
-  const { caseData } = useContext(CaseContext);
-  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     fetchData();
   }, [detailedCase?.caseId]);
 
-  const addContact = async (contactInfo) => {
-    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-      "userid"
-    )}/${comId}/create-contact`;
-
-    try {
-      const response = await axios.post(apiUrl, contactInfo);
-      return response.data;
-    } catch (error) {
-      throw error;
-    }
-  };
-
-  const handleAddContact = async (contactInfo) => {
-    toast
-      .promise(addContact(contactInfo), {
-        loading: "Adding New Contact...",
-        success: (data) => data?.message || "Contact added successfully",
-        error: (error) =>
-          error.response?.data?.error?.message || "Failed to add contact.",
-      })
-      .then(() => {
-        fetchCompanyContacts();
-      })
-      .catch((error) => {
-        console.error("Contact addition failed:", error);
-      });
-  };
-
   const handleModalClose = () => {
     setModalOpen(false);
   };
+
+  useEffect(()=>{
+    setFilterContact(contactList?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage));
+  },[page,rowsPerPage]);
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+
   return (
     <>
       <Box
@@ -143,8 +116,7 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
           <AddDataModal
             open={modalOpen}
             handleClose={handleModalClose}
-            onAddContact={handleAddContact}
-            clients={clientsData}
+            clients={contactList}
             handleFetchAllContacts={fetchData}
           />
         </Box>
@@ -160,9 +132,7 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
           <Table sx={{ minWidth: 60 }} aria-label="simple table">
             <TableHeader tableData={tableData} />
             <CaseContactDetails
-              data={clientsData}
-              currentPage={currentPage}
-              itemsPerPage={itemsPerPage}
+              data={filteredContact}
             />
           </Table>
           {loading && (
@@ -177,7 +147,7 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
                 <CircularProgress sx={{ color: "#00A398" }} />
               </div>
             )}
-            {clientsData?.length === 0 && (
+            {contactList?.length === 0 && (
               <div
                 style={{
                   display: "flex",
@@ -190,6 +160,15 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
               </div>
             )}
         </TableContainer>
+        <TablePagination
+            rowsPerPageOptions={[5, 10, 25]}
+            component="div"
+            count={contactList?.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
       </Box>
       <Toaster />
     </>
