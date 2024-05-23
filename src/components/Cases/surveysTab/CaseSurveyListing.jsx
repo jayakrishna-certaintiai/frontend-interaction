@@ -1,9 +1,11 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { TableBody, TableRow, TableCell, Menu, MenuItem } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { useNavigate } from "react-router-dom";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
+import axios from "axios";
+import { BaseURL } from "../../../constants/Baseurl";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -43,21 +45,113 @@ const tableData = {
     ],
 };
 
+
+
 const CaseSurveyListing = ({ handleShowSurveyDetails, handleSelectedSurveyId, filledRows = [] }) => {
 
     // console.log("filledRows", filledRows);
     const [ anchorEl, setAnchorEl ] = useState(null);
     const [ selectedIndex, setSelectedIndex ] = useState(null);
+    const [ allStatus, setAllStatus ] = React.useState([]);
+    const [ reminderStatusId, setReminderStatusId ] = React.useState("");
+    const [ revokeStatusId, setRevokeStatusId ] = React.useState("");
+    const [ grantStatusId, setGrantStatusId ] = React.useState("");
+
+
+
+    // axios.get(
+    //     `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+    //         "userid"
+    //     )}/1/timesheet-logs`
+    // );
+
+    const getSurveyStatusIds = async () => {
+        const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
+            "userid"
+        )}/surveytypes`)
+
+        // console.log("get survey status :", res.data.data);
+        setAllStatus(res.data.data)
+    }
+
+
+    React.useEffect(() => {
+        getSurveyStatusIds();
+    }, [])
+
+    React.useEffect(() => {
+        allStatus.map((st) => {
+            if (st.surveyStatus === "Send Reminder") {
+                setReminderStatusId(st.surveyStatusId);
+            } else if (st.surveyStatus === "Revoke") {
+                setRevokeStatusId(st.surveyStatusId)
+            } else {
+                setGrantStatusId(st.surveyStatusId);
+            }
+        })
+    }, [ allStatus ])
 
     const handleClick = (event, index) => {
         setAnchorEl(event.currentTarget);
         setSelectedIndex(index);
     };
 
+
+
     const handleClose = () => {
         setAnchorEl(null);
         setSelectedIndex(null);
     };
+
+    // const res = await axios.post(
+    //     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/mail`,
+    //     {
+    //         toMail: recieversEmail,
+    //         subject: subject,
+    //         message: description,
+    //         ccMails: cc,
+    //     }
+    // );
+
+
+    const handleSendReminder = async () => {
+        try {
+            const res = await axios.post(
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/updatesurvey`,
+                {
+                    surveyStatusId: reminderStatusId,
+                }
+            );
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
+    const handleRevokeAccess = async () => {
+        try {
+            const res = await axios.post(
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/updatesurvey`,
+                {
+                    surveyStatusId: revokeStatusId,
+                }
+            );
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
+    const handleGrantAccess = async () => {
+        try {
+            const res = await axios.post(
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/updatesurvey`,
+                {
+                    surveyStatusId: grantStatusId,
+                }
+            );
+        } catch (err) {
+            console.log(err);
+        }
+    }
 
     // const handleSurveysClick = () => { 
 
@@ -92,15 +186,26 @@ const CaseSurveyListing = ({ handleShowSurveyDetails, handleSelectedSurveyId, fi
                                 sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
                                 onClick={(event) => handleClick(event, rowIndex)}
                             />
-                            <Menu
-                                anchorEl={anchorEl}
-                                open={Boolean(anchorEl) && selectedIndex === rowIndex}
-                                onClose={handleClose}
-                            >
-                                <MenuItem onClick={handleClose}>Send Reminder</MenuItem>
-                                <MenuItem onClick={handleClose}>Revoke Access</MenuItem>
-                            </Menu>
+                            {row.status === "Sent" ? (
+                                <Menu
+                                    anchorEl={anchorEl}
+                                    open={Boolean(anchorEl) && selectedIndex === rowIndex}
+                                    onClose={handleClose}
+                                >
+                                    <MenuItem onClick={handleSendReminder}>Send Reminder</MenuItem>
+                                    <MenuItem onClick={handleRevokeAccess}>Revoke Access</MenuItem>
+                                </Menu>
+                            ) : row.status === "Revoked" ? (
+                                <Menu
+                                    anchorEl={anchorEl}
+                                    open={Boolean(anchorEl) && selectedIndex === rowIndex}
+                                    onClose={handleClose}
+                                >
+                                    <MenuItem onClick={handleGrantAccess}>Grant Access</MenuItem>
+                                </Menu>
+                            ) : null}
                         </TableCell>
+
                     </TableRow>
                 ))}
             </TableBody>

@@ -33,7 +33,7 @@ const styles = {
 
 const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId }) => {
     const [ answers, setAnswers ] = React.useState(answerTemplate);
-    const { selectedCase } = useContext(CaseContext);
+    const { detailedCase } = useContext(CaseContext);
     const [ surveySentTo, setSurveySentTo ] = React.useState(null);
     const [ surveySentOn, setSurveySentOn ] = React.useState(null);
     const [ surveyStatus, setSurveyStatus ] = React.useState(null);
@@ -49,10 +49,10 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId 
         setAnswers(newAnswers);
     };
 
-    console.log("selected Case", selectedCase);
+    console.log("selected Case", detailedCase);
 
     const getCaseDetailsByCaseAndSurveyId = async () => {
-        const caseId = selectedCase.caseId;
+        const caseId = detailedCase.caseId;
         const surveyId = selectedSurveyId;
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/${caseId}/surveydetails`);
         console.log("caseDetails response :", res?.data?.data);
@@ -86,9 +86,9 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId 
     return (
         <>
             <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
-                <Box>
-                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowSurveyDetails}>Surveys{">"}{surveyCode}</Typography>
-                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography>
+                <Box sx={{ margin: "10px 0" }}>
+                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowSurveyDetails}>Surveys{">"}{surveyCode}</Typography>
+                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography>
                 </Box>
                 <Box>
                     <Button sx={styles.buttonStyle}>Send Reminder</Button>
@@ -96,19 +96,19 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId 
 
             </Box>
             <Box>
-                <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 20px" }}>
-                    <Typography>Survey sent to - <span> {`${surveySentTo}`} </span></Typography>
-                    <Typography>Survey Status - {`${surveyStatus}`}</Typography>
+                <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
+                    <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent to - <span style={{ color: "#29B1A8" }}> {`${surveySentTo}`} </span></Typography>
+                    <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Status - <span style={{ color: "#29B1A8" }}>{`${surveyStatus}`}</span></Typography>
                 </Box>
-                <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 20px" }}>
-                    <Typography>Survey sent on - {`${surveySentOn}`}</Typography>
-                    <Typography>Survey Expiry Date - {`${surveyExpiry}`}</Typography>
+                <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
+                    <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent on - <span style={{ color: "#29B1A8" }}>{`${surveySentOn}`}</span></Typography>
+                    <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Expiry Date - <span style={{ color: "#29B1A8" }}>{`${surveyExpiry}`} </span></Typography>
                 </Box>
             </Box>
             <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
                 {questionAnswer.map((qn, index) => (
                     <Box sx={{ display: "flex", flexDirection: "row", boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px", marginBottom: "10px", padding: "10px", borderRadius: "5px" }} key={qn.questionId}>
-                        <Box width={"50%"} sx={{ marginTop: "10px" }}>{qn.question}</Box>
+                        <Box width={"50%"} sx={{ margin: "10px " }}>{qn.question}</Box>
                         <Box width={"50%"}>
 
                             <MultiLineTextField value={qn.answer} width="10rem" />

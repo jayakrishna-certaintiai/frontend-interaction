@@ -1,19 +1,13 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, Button, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
-
-import { HiFilter } from "react-icons/hi";
-
-import toast from "react-hot-toast";
-
+import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
-
-import SurveysMailSendModal from ".././CaseModalComponets/SurveysMailSendModal";
 import CaseSurveyListing from "./CaseSurveyListing";
 import CaseAddSurveysModal from "../CaseAddSurveysModal";
 import { BaseURL } from "../../../constants/Baseurl";
 import axios from "axios";
 import MiniTableHeader from "../../Common/MiniTableHeader";
 import { CaseContext } from "../../../context/CaseContext";
+import toast, { Toaster } from "react-hot-toast";
 
 
 const styles = {
@@ -64,7 +58,7 @@ const tableData = {
     columns: [
         "Survey ID",
         "Status",
-        "Project",
+        "Project Name",
         "Sent To",
         "Sent By",
         "Sent Date",
@@ -85,15 +79,6 @@ const tableData = {
     ],
 };
 
-const filterIcon = {
-    color: "white",
-    borderRadius: "50%",
-    backgroundColor: "#00A398",
-    fontSize: "32px",
-    padding: "5px",
-    marginRight: "16px",
-};
-
 const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId }) => {
     const [ filteredSurvey, setFilteredSurvey ] = React.useState([]);
     const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
@@ -103,22 +88,16 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [ selectedEmail, setSelectedEmail ] = React.useState("");
     const [ openSurveyMailModal, setOpenSurveyMailModal ] = React.useState(false);
     const [ caseProjects, setCaseProjects ] = useState([]);
-    const { selectedCase } = useContext(CaseContext);
+    const { detailedCase } = useContext(CaseContext);
     const [ caseSurveysList, setCaseSurveysList ] = useState([]);
-
-    // const [ showSurveyDetails, setShowSurveyDetails ] = useState(false);
+    const [ code, setCode ] = React.useState(null);
+    const [loading, setLoading] = useState(false);
 
     React.useEffect(() => {
         setFilteredSurvey(caseSurveysList.filter((_, index) => {
             return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
-    }, [ caseSurveysList ])
-
-
-
-    const handleSurveysMailClose = () => {
-        setOpenSurveyMailModal(false);
-    }
+    }, [caseSurveysList])
 
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
@@ -131,46 +110,37 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         }));
     };
 
-
     const handleChangeRowsPerPage = (event) => {
         setRowsPerPage(parseInt(event.target.value, 10));
         setPage(0);
     };
-    // const handleModalClose = () => {
-    //     setOpen(!open);
-    // }
 
     const fetchAddedCaseProjects = async () => {
-        // setAnchorEl(null);
-        // setSelectedIndex(null);
-        // setLoading(true);
-
         setCaseProjects([]);
         try {
-            console.log(selectedCase);
+            console.log(detailedCase);
             const response = await axios.get(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase?.caseId
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
                 }/projects`
             );
             setCaseProjects(response?.data?.data);
-            // setLoading(false);
         } catch (error) {
             console.error(error);
-            // setLoading(false);
             setCaseProjects([]);
         }
     };
 
     const fetchSurveyList = async () => {
+        setLoading(true);
         try {
             const response = await axios.get(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedCase.caseId}/surveylist`
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`
             );
             setCaseSurveysList(response?.data?.data);
-            // setLoading(false);
+            setLoading(false);
         } catch (error) {
             console.error(error);
-            // setLoading(false);
+            setLoading(false);
             setCaseSurveysList([]);
         }
     }
@@ -178,50 +148,36 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     useEffect(() => {
         fetchSurveyList();
         fetchAddedCaseProjects();
-    }, [ selectedCase?.caseId ]);
+    }, [detailedCase?.caseId]);
 
     const handleUploadClick = (val) => {
-        console.log("Opening email modal", val);
         setSelectedEmail(val);
         setinteractionOpen(true);
     };
 
     const handleModalClose = (value) => {
         setinteractionOpen(false);
-        // handleClose();
     };
 
     const handleSendMail = async (recieversEmail, description, cc, selectedProjects) => {
-        console.log("reciever's email :", recieversEmail, "/n Description :", description, "/n CC :", cc);
         handleModalClose("abc");
+        toast.loading("Survey sending...");
         try {
-            toast.loading("Sending an Email...");
             const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/${selectedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects });
+            )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects });
             toast.dismiss();
-            toast.success("Email has been sent...");
+            toast.success("Survey send successfully...");
+            fetchSurveyList();
+            setCode(true);
         } catch (error) {
             toast.dismiss();
-            toast.error(error?.message || "Failed to send Email. Server error!");
+            toast.error(error?.response?.data.message || "Failed to send Survey. Server error!");
             console.error(error);
+            setCode(false);
         }
     }
 
-    const projectManagers = [ "Sivarama Krishnan", "C.K.Naidu", "Mohinder Amarnath", "Kapil Dev" ];
-    const surveyIds = [ "sv00001", "sv00002", "sv00003", "sv00004" ];
-    const projects = [ "Irrigation Project", "Poultry website", "Restaurant chain", "Bar chains" ];
-
-
-    const handleOpenSurveysMailModal = () => {
-        setOpenSurveyMailModal(true);
-    }
-
-    const handleCloseSurveysMailModal = () => {
-        setOpenSurveyMailModal(false);
-    }
-
-    // setFilteredSurvey(data);
     return (
         <>
 
@@ -245,39 +201,50 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={() => handleUploadClick("")} selectedEmail={selectedEmail}
+                            onClick={() => handleUploadClick("")} setSelectedEmail={selectedEmail}
                         >
                             Send Surveys
                         </Button>
                     </Box>
                 </Box>
                 <Box>
-                    <TableContainer
-                        sx={{
-                            width: "100%",
-                            maxHeight: "50vh",
-                            overflowX: "auto",
-                            // scrollbarWidth: "none",
-                            // msOverflowStyle: "none",
-                            // "&::-webkit-scrollbar": {
-                            //   display: "none",
-                            // },
-                        }}
-                    >
+                    <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
-                            {
-                                <CaseSurveyListing
-                                    filledRows={filteredSurvey}
-                                    // showSurveyDetails={showSurveyDetails}
-                                    handleShowSurveyDetails={handleShowSurveyDetails}
-                                    handleSelectedSurveyId={handleSelectedSurveyId}
-                                />
-                            }
+
+                            <CaseSurveyListing
+                                filledRows={filteredSurvey}
+                                handleShowSurveyDetails={handleShowSurveyDetails}
+                                handleSelectedSurveyId={handleSelectedSurveyId}
+                            />
                         </Table>
+                        {loading && (
+                            <div
+                                style={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    marginTop: "50px",
+                                    minHeight: "380px",
+                                }}
+                            >
+                                <CircularProgress sx={{ color: "#00A398" }} />
+                            </div>
+                        )}
+                        {filteredSurvey?.length === 0 && (
+                            <div
+                                style={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    marginTop: "50px",
+                                    minHeight: "380px",
+                                }}
+                            >
+                                No survey found. Please send any survey.
+                            </div>
+                        )}
                     </TableContainer>
                     <TablePagination
-                        rowsPerPageOptions={[ 5, 10, 25 ]}
+                        rowsPerPageOptions={[5, 10, 25]}
                         component="div"
                         count={filteredSurvey.length}
                         rowsPerPage={rowsPerPage}
@@ -288,11 +255,10 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 </Box>
             </Box>
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} />
-            <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={"CS0001"} client={"Techm India"} />
+            {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} /> */}
+            <Toaster />
         </>
     );
 };
 
 export default CaseSurvrysTab;
-
-// surveyIds, mailModalOpen, projectManagers, projects, handleCaseExistModal, caseId, client

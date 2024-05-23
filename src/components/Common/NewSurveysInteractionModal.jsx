@@ -3,32 +3,24 @@ import MailIcon from "@mui/icons-material/Mail";
 import {
     Box,
     Button,
-    FormControl,
-    FormControlLabel,
-    FormLabel,
     IconButton,
-    InputBase,
     MenuItem,
     Modal,
     Paper,
-    Radio,
-    RadioGroup,
     Select,
     TextField,
     Typography,
 } from "@mui/material";
 import axios from "axios";
-import { Formik, useFormik } from "formik";
+import { useFormik } from "formik";
 import React, { useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
-// import { BaseURL } from "../../constants/Baseurl";
 import { EmailInput } from "./EmailInput";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
-import { Add, Padding } from "@mui/icons-material";
 import { CaseContext } from "../../context/CaseContext";
-// import { ActivityContext } from "../../context/ActivityContext";
+
 
 const styles = {
     paperStyle: {
@@ -147,35 +139,7 @@ const styles = {
     },
 };
 
-// const projects = [
-//     {
-//         project: "Book Store1",
-//         To: "Book.srore@gmail.com"
-//     },
-//     {
-//         project: "Restaurant1",
-//         To: "restaurant@gmail.com"
-//     },
-//     {
-//         project: "Cargo1",
-//         To: "Cargo@gmail.com"
-//     },
-//     {
-//         project: "mango",
-//         To: "mango@gmail.com"
-//     },
-// ];
-
 const validationSchema = yup.object({
-    // interactionTo: yup
-    //   .string("Enter the mail id you want to send to")
-    //   .required("Mail Id is required"),
-    // interactionSubject: yup
-    //   .string("Insert a subject for the mail")
-    //   .required("Subject is required"),
-    // interactionDesc: yup
-    //   .string("Insert a mail body")
-    //   .required("Mail body is required"),
 });
 
 const templateMessages = {
@@ -196,10 +160,9 @@ function NewSurveysInteractionModal({
     handleSurveysMailOpen,
     caseProjects
 }) {
+    console.log(caseProjects);
     const { isVisible, setIsVisible } = useContext(ActivityContext);
-    const [ selectedTemplate, setSelectedTemplate ] = useState(null);
-    const [ project, setProject ] = React.useState(null);
-    const { selectedCase } = React.useContext(CaseContext);
+    const { detailedCase } = React.useContext(CaseContext);
     const [ selectedProjects, setSelectedProjects ] = React.useState([]);
     const addNewInteractionFormik = useFormik({
         initialValues: {
@@ -225,6 +188,7 @@ function NewSurveysInteractionModal({
                 });
         },
     });
+
 
     const handleExpandIconClick = () => {
         setIsVisible(!isVisible);
@@ -270,17 +234,19 @@ function NewSurveysInteractionModal({
         >
             <Paper sx={styles.paperStyle}>
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
-                    <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "60%" }}>
+                    <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
 
-                        <Typography variant="h6" sx={styles.titleStyle}>
-                            {console.log(selectedCase)}
-                            Send Survey - <span style={{ color: "#29B1A8" }}>{selectedCase?.caseCode}</span>
-                        </Typography>
-                        <Typography sx={styles.labelStyle}>Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
+                            <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
+                                {console.log(detailedCase)}
+                                Send Survey - <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
+                            </Typography>
+                            <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
+                        </Box>
+                        <Box sx={{ padding: "5px 10px" }}>
+                            <p>{detailedCase?.companyName}</p>
+                        </Box>
                     </Box>
-
-                    {/* <Typography sx={styles.selStyle}>{relationName}</Typography> */}
-                    <p>{selectedCase?.companyName}</p>
 
                     <IconButton
                         sx={{ border: "1px solid #E4E4E4" }}
@@ -297,70 +263,6 @@ function NewSurveysInteractionModal({
                     </IconButton>
                 </Box>
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
-                    {/* <FormControl sx={{ px: 2, mb: 1 }}>
-                        <FormLabel
-                            sx={{
-                                color: "#404040 !important",
-                                fontWeight: 600,
-                                fontSize: "13px",
-                            }}
-                        >
-                            {!recieversEmail && <>Templates</>}
-                        </FormLabel> */}
-                    {/* {!recieversEmail &&
-                            <RadioGroup
-                                row
-                                name="interactionDesc"
-                                value={selectedTemplate}
-                                onChange={(event) => {
-                                    const newSelectedTemplate = event.target.value;
-                                    setSelectedTemplate(newSelectedTemplate);
-
-                                    const message = templateMessages[ newSelectedTemplate ];
-
-                                    addNewInteractionFormik.setFieldValue(
-                                        "interactionDesc",
-                                        message
-                                    );
-                                }}
-                            >
-                                <FormControlLabel
-                                    value="reconcileHours"
-                                    control={<Radio sx={styles.radioStyle} />}
-                                    label={
-                                        <Typography sx={styles.labelStyle}>
-                                            Reconcile Hours
-                                        </Typography>
-                                    }
-                                />
-                                <FormControlLabel
-                                    value="uploadTimesheet"
-                                    control={<Radio sx={styles.radioStyle} />}
-                                    label={
-                                        <Typography sx={styles.labelStyle}>
-                                            Upload Timesheet
-                                        </Typography>
-                                    }
-                                />
-                                <FormControlLabel
-                                    value="uploadDocument"
-                                    control={<Radio sx={styles.radioStyle} />}
-                                    label={
-                                        <Typography sx={styles.labelStyle}>
-                                            Upload Document
-                                        </Typography>
-                                    }
-                                />
-                                <FormControlLabel
-                                    value="updateDetails"
-                                    control={<Radio sx={styles.radioStyle} />}
-                                    label={
-                                        <Typography sx={styles.labelStyle}>Update Details</Typography>
-                                    }
-                                />
-                            </RadioGroup>}
-                    </FormControl> */}
-
                     <Box>
                         <div style={styles.divStyle}>
                             <div style={styles.divTitleStyle}>Projects</div>
@@ -377,9 +279,11 @@ function NewSurveysInteractionModal({
                                         return foundProject ? foundProject.email : "";
                                     });
                                     addNewInteractionFormik.setFieldValue("interactionTo", selectedTo);
-                                }} // update selected projects
+                                }} 
                             >
-                                {caseProjects?.map((project, index) => (
+                                {caseProjects?.filter((project, index) => {
+                                    return (project.sendSurvey === true);
+                                }).map((project, index) => (
                                     <MenuItem key={index} value={project.caseProjectId}>
                                         {project.projectName}
                                     </MenuItem>
@@ -404,19 +308,6 @@ function NewSurveysInteractionModal({
                                 formik={addNewInteractionFormik}
                             />
                         </div>
-                        {/* <div style={styles.divStyle}>
-            <div style={styles.divTitleStyle}>BCC</div>
-            <InputBase sx={styles.inputBase} />
-          </div> */}
-                        {/* <div style={styles.divStyle}>
-                            <div style={styles.divTitleStyle}>Subject</div>
-                            <InputBase
-                                sx={styles.inputBase}
-                                name="interactionSubject"
-                                value={addNewInteractionFormik.values.interactionSubject}
-                                onChange={addNewInteractionFormik.handleChange}
-                            />
-                        </div> */}
                     </Box>
 
                     <TextField
@@ -455,11 +346,10 @@ function NewSurveysInteractionModal({
                                 sx={styles.uploadButtonStyle}
                                 type="submit"
                                 onClick={() => {
-                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients,selectedProjects);
+                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects);
                                     handleSurveysMailOpen()
                                 }
                                 }
-                            // onClick={handleSend}
                             >
                                 Send
                             </Button>
@@ -477,9 +367,9 @@ function NewSurveysInteractionModal({
                         width: 700,
                         borderRadius: "20px 20px 0px 0px",
                         position: "fixed",
-                        bottom: isVisible ? 0 : 25, // Adjusting bottom position based on visibility
+                        bottom: isVisible ? 0 : 25, 
                         right: 25,
-                        transition: "bottom 0.3s ease", // Adding transition for smooth animation
+                        transition: "bottom 0.3s ease",
                     }}
                 >
                     <Box sx={{ ...styles.box1Style, py: 1 }}>
@@ -514,5 +404,3 @@ function NewSurveysInteractionModal({
 }
 
 export default NewSurveysInteractionModal;
-
-// localhost: 8081 / api / v1 /case /275f37fec11411eebf180242ac100001/3cd271ab - e066 - 4129 - bf77 - 0bb06b602110 / sendsurvey

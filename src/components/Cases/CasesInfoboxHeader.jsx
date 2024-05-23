@@ -30,7 +30,7 @@ const styles = {
 
 function CaseInfoboxHeader({ head }) {
   // const [isModalOpen, setIsModalOpen] = useState(false);
-  const { caseData, selectedCase } = useContext(CaseContext);
+  const { caseData, detailedCase } = useContext(CaseContext);
   // const openModal = () => {
   //   setIsModalOpen(true);
   // };
@@ -65,10 +65,10 @@ function CaseInfoboxHeader({ head }) {
       <Box sx={styles.flexBox}>
         <Typography sx={styles.companyTypography}>
           {/* Cases &gt; */}
-          {selectedCase?.caseCode}
+          {detailedCase?.caseCode}
         </Typography>
         <Typography sx={{ textDecoration: "underline" }}>
-          {selectedCase?.companyName}
+          {detailedCase?.companyName}
         </Typography>
       </Box>
     </>

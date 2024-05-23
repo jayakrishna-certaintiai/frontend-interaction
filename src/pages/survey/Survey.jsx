@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CompanyLogo } from "../../constants/Baseurl";
 import CertaintiIcon from "../../assets/login-certainti.png";
-
+import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 import { Email } from '@mui/icons-material';
 import SurveyQuestions from './surveyComponent/SurveyQuestions';
 import SurveyOtpPage from './surveyComponent/SurveyOtpPage';
@@ -10,6 +10,7 @@ import { color } from 'highcharts';
 import { useLocation } from 'react-router-dom';
 import { BaseURL } from "../../constants/Baseurl";
 import axios from 'axios';
+import toast, { Toaster } from "react-hot-toast";
 
 const Survey = () => {
     const location = useLocation();
@@ -53,6 +54,7 @@ const Survey = () => {
     }, []);
 
     const verifyOtp = async (otp) => {
+        toast.loading('Verifying otp...');
         try {
             const response = await axios.post(
                 `${BaseURL}/api/v1/survey/${verifycode}/verifyotp`,
@@ -84,9 +86,13 @@ const Survey = () => {
             setQuestionAnswer(questionsAndANswers);
             setIsValidate(true);
             setCipher(response?.data?.data?.cipher);
+            toast.dismiss();
+            toast.success(`Verify successfully`);
         } catch (error) {
             setIsValidate(false);
             setAuthOtpError("Otp invalid");
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to verify otp. Server Error !');
         }
     }
 
@@ -99,7 +105,7 @@ const Survey = () => {
             <div style={{
                 justifyContent: 'center',
                 fontSize: 26,
-                color: 'blue', // Change the text color to blue
+                color: '#29B1A8', // Change the text color to blue
                 padding: '10px', // Add padding of 10px
                 backgroundColor: '#f8f9fa' // Set a light grey background color
             }}>
@@ -109,7 +115,7 @@ const Survey = () => {
             :
             <div>
                 <header style={{ top: 0, left: 0, right: 0, zIndex: 100, padding: '1em', width: '100%' }}>
-                    <img src={CompanyLogo} alt="RESDEV Logo" style={{ width: '100px' }} />
+                    <img src={CompanyLogo || defaultCompanyLogo} alt="RESDEV Logo" style={{ width: '100px' }} />
                     {isValidate &&
                         <>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -152,6 +158,7 @@ const Survey = () => {
                         </div>
                     </div>
                 </footer>
+                <Toaster />
             </div>
         }
     </>

@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import CertaintiIcon from "../../assets/login-certainti.png";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { CompanyLogo } from "../../constants/Baseurl";
+import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 
 const containerStyle = {
   display: "flex",
@@ -48,24 +49,6 @@ function Header() {
   const userAccess = useHasAccessToFeature("F001", "P000000003");
   const roleAccess = useHasAccessToFeature("F002", "P000000003");
 
-  // Calculate logo dimensions dynamically based on shape
-  let logoWidth, logoHeight;
-  const companyLogoShape = "rectangle";
-  switch (companyLogoShape) {
-    case "square":
-      logoWidth = logoHeight = 60;
-      break;
-    case "circular":
-    case "triangular":
-      logoWidth = logoHeight = 60;
-      break;
-    case "rectangle":
-    default:
-      logoWidth = 110;
-      logoHeight = 42;
-      break;
-  }
-
   return (
     <>
       <div style={containerStyle}>
@@ -82,8 +65,6 @@ function Header() {
             src={CertaintiIcon}
             alt="header"
             style={{ marginLeft: "-0.5rem", marginBottom: "0.3rem" }}
-            // width="300rem"
-            // height="64rem"
             width="200rem"
             height="45rem"
           />
@@ -118,23 +99,21 @@ function Header() {
                 ...iconStyle,
                 color: isOnSettingsPage ? "#00A398" : "#404040",
                 marginBottom: "0.5rem",
-                marginTop: "0.8rem",
+                marginTop: "0.5rem",
                 marginRight: "10px",
               }}
               onClick={handleSettingsClick}
             />
             <img
-              src={CompanyLogo}
+              src={CompanyLogo || defaultCompanyLogo}
               alt="header"
-              width={logoWidth}
-              height={logoHeight}
-              marginTop="0.8rem"
-              marginBottom="0.8rem"
+              width="80rem"
+              marginTop="0.5rem"
+              marginBottom="0.5rem"
             />
           </Link>
         ) : null}
       </div>
-      {/* </div> */}
     </>
   );
 }

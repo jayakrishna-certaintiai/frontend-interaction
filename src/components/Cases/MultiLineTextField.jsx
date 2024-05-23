@@ -19,6 +19,7 @@ const MultiLineTextField = ({ onChange, value }) => {
                 value={value}
                 onChange={onChange}
                 width="100%"
+                sx={{ backgroundColor: "#29B1A81A" }}
             />
         </Box>
     )

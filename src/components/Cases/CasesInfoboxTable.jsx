@@ -37,8 +37,7 @@ const styles = {
     paddingBottom: 0,
     fontWeight: 600,
     fontSize: "13px",
-    paddingLeft: "30%",
-    marginRight: "15%",
+    paddingLeft: "0%",
   },
   tableRow: {
     "&:last-child td, &:last-child th": { border: 0 },
@@ -50,10 +49,14 @@ const styles = {
     fontWeight: 400,
     pt: "2px",
   },
+  tableCell1: {
+    pl: "0%",
+    pt: "1.5px",
+  },
   tableCell2: {
     fontSize: "13px",
     width: "17.5%",
-    paddingLeft: "30%",
+    paddingLeft: "-10%",
     color: "#29B1A8",
     fontWeight: 400,
     pt: "2px",
@@ -117,21 +120,18 @@ function CaseInfoboxTable({ info, row }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>
+                <TableCell sx={styles.tableCell1}>
                   <ContactTableCell
                     id={detailedCase?.contactId}
                     name={`${detailedCase?.primaryContactName || ""}`}
                   />
                   {detailedCase?.primaryContactName ? (
-                    // <Link to={`/ContactTableCell/${row?.contactId}`}>
-                    //   {row?.contactName || ""}
                     <Box
                       sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        color: "#29B1A8",
-                        textDecoration: "underline",
+                        // display: "flex",
+                        textAlign: "center",
                         cursor: "pointer",
+                        // marginLeft: "20px",
                       }}
                     >
                       {detailedCase.contactName}
@@ -140,37 +140,10 @@ function CaseInfoboxTable({ info, row }) {
                   ) : (
                     // </Link>
                     <>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          color: "#FD5707",
-                          fontWeight: 600,
-                          textDecoration: "underline",
-                          marginTop: "-30px",
-                        }}
-                      >
-                        {/* <p style={{ marginRight: "0.5rem" }}>
-                          No Primary Contact available
-                          <CaseContactModal
-                            open={modalOpen}
-                            handleClose={handleModalClose}
-                          />
-                        </p> */}
-                        {/* No primary contact assigned. */}
-                        <img
-                          src={MailLogo3}
-                          alt="Mail Logo"
-                          height="13rem"
-                          paddingBottom="0"
-                          display="flex"
-                          style={{ cursor: "pointer" }}
-                        />
-                        <PrimaryContactModal
-                          open={modalOpen}
-                          handleClose={handleModalClose}
-                        />
-                      </Box>
+                      <PrimaryContactModal
+                        open={modalOpen}
+                        handleClose={handleModalClose}
+                      />
                     </>
                   )}
                 </TableCell>
