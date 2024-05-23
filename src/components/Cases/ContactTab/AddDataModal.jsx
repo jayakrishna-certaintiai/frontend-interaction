@@ -157,7 +157,7 @@ const AddDataModal = ({
       }
     };
     fetchData();
-  }, [detailedCase.caseId]);
+  }, [detailedCase?.caseId]);
 
   const addContact = async (values, isForceAdd) => {
     toast.loading("Adding New Case Contact...");
