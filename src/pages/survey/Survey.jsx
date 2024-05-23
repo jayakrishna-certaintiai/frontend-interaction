@@ -10,6 +10,7 @@ import { color } from 'highcharts';
 import { useLocation } from 'react-router-dom';
 import { BaseURL } from "../../constants/Baseurl";
 import axios from 'axios';
+import toast, { Toaster } from "react-hot-toast";
 
 const Survey = () => {
     const location = useLocation();
@@ -53,6 +54,7 @@ const Survey = () => {
     }, []);
 
     const verifyOtp = async (otp) => {
+        toast.loading('Verifying otp...');
         try {
             const response = await axios.post(
                 `${BaseURL}/api/v1/survey/${verifycode}/verifyotp`,
@@ -84,9 +86,13 @@ const Survey = () => {
             setQuestionAnswer(questionsAndANswers);
             setIsValidate(true);
             setCipher(response?.data?.data?.cipher);
+            toast.dismiss();
+            toast.success(`Verify successfully`);
         } catch (error) {
             setIsValidate(false);
             setAuthOtpError("Otp invalid");
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to verify otp. Server Error !');
         }
     }
 
@@ -99,7 +105,7 @@ const Survey = () => {
             <div style={{
                 justifyContent: 'center',
                 fontSize: 26,
-                color: 'blue', // Change the text color to blue
+                color: '#29B1A8', // Change the text color to blue
                 padding: '10px', // Add padding of 10px
                 backgroundColor: '#f8f9fa' // Set a light grey background color
             }}>
@@ -152,6 +158,7 @@ const Survey = () => {
                         </div>
                     </div>
                 </footer>
+                <Toaster />
             </div>
         }
     </>

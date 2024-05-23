@@ -4,6 +4,8 @@ import TextareaAutosize from 'react-textarea-autosize';
 import toast, { Toaster } from "react-hot-toast";
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 let questions = [
     { questionId: 11, question: "What is the capital of India?", answer: "New Delhi" },
@@ -126,6 +128,10 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     if (confirmationPage) {
         return (
             <Box sx={{ textAlign: 'center', mt: 4 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 2, paddingBottom: '0.5rem' }}>
+                    <Button variant="contained" color="primary" onClick={handleEditAnswers} style={{ backgroundColor: "#29B1A8" }}>Edit Answers</Button>
+                    <Button variant="contained" color="primary" onClick={handleFinalSubmit} style={{ backgroundColor: "#29B1A8" }}>Submit Response</Button>
+                </Box>
                 <Box
                     onClick={scrollToBottom}
                     style={{
@@ -146,21 +152,17 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
                     onMouseEnter={e => e.currentTarget.style.backgroundColor = '#29B1A8'}
                     onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'}
                 >
-                    Go to End
+                    <ArrowDownwardIcon />
                 </Box>
                 <Typography variant="h4" gutterBottom>Thank you for taking the survey. Your feedback is important to us!</Typography>
                 <Typography variant="h6" gutterBottom>Review your responses before submission:</Typography>
-                <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%' }}>
+                <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%' , paddingBottom: '5rem' }}>
                     {questionsResponse.map((question, index) => (
                         <Box key={question.questionId} sx={{ mb: 2 }}>
                             <Typography variant="body1" gutterBottom><strong>Q{index + 1}:</strong> {question.question}</Typography>
                             <Typography variant="body2" gutterBottom><strong>Answer:</strong> {question.answer}</Typography>
                         </Box>
                     ))}
-                </Box>
-                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 2, paddingBottom: '5rem' }}>
-                    <Button variant="contained" color="primary" onClick={handleEditAnswers} style={{ backgroundColor: "#29B1A8" }}>Edit Answers</Button>
-                    <Button variant="contained" color="primary" onClick={handleFinalSubmit} style={{ backgroundColor: "#29B1A8" }}>Submit Response</Button>
                 </Box>
             </Box>
         );
@@ -193,6 +195,9 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
                                 onClick={() => handleQuestionClick(index)}
                             >
                                 {`Q${index + 1}`}
+                                {question.answer.trim() !== "" && (
+                                    <CheckCircleIcon sx={{ color: 'green', marginLeft: 1 }} />
+                                )}
                             </Typography>
                         ))}
                     </Box>
@@ -214,27 +219,6 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
                     >
                         {questionsResponse[currentQuestion]?.question}
                     </Typography>
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: "solid #29B1A880 5px", paddingBottom: '0.2rem', paddingTop: '0.2rem' }}>
-                        <Box sx={{ flex: 1, textAlign: 'center', maxWidth: '30%' }}>
-                            <Typography variant="body1"
-                                sx={{ fontSize: 16, fontWeight: 'bold', color: '#40404099' }}
-                            >
-                                Expected response to Eliminate Uncertainty
-                            </Typography>
-                        </Box>
-                        <div style={{ width: 1, backgroundColor: '#29B1A8', height: 70 }} />
-                        <Box sx={{ flex: 1, textAlign: 'center' }}>
-                            <Typography variant="body1" sx={{ fontSize: 13, color: '#40404099' }}>
-                                The activity must be intended to discover information that would eliminate uncertainty concerning:
-                            </Typography>
-                            <Typography variant='body1' sx={{ fontSize: 14, color: '#29B1A8' }}>
-                                The Capability | Method | Design for developing or | improving product / process
-                            </Typography>
-                            <Typography variant="body1" sx={{ fontSize: 10, style: 'italic', color: '#40404099', textAlign: 'end', paddingTop: '0.2rem', paddingRight: '0.2rem' }}>
-                                *Please ensure that your proposed activity aligns with this criterion.
-                            </Typography>
-                        </Box>
-                    </Box>
                     <Box >
                         <TextareaAutosize
                             minRows={4}
