@@ -16,6 +16,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import InputBox from "../../Common/InputBox";
 import SelectBox from "../../Common/SelectBox";
 import { CaseContext } from "../../../context/CaseContext";
+import * as yup from "yup";
 
 const styles = {
   paperStyle: {
@@ -99,6 +100,12 @@ const styles = {
     width: "255px",
   },
 };
+const validationSchema = yup.object({
+  sendSurvey: yup
+    .string("Select Survey Participation")
+    .required("Survey Participation is required"),
+});
+
 
 const AddDataModal = ({
   open,
@@ -127,11 +134,12 @@ const AddDataModal = ({
       associationIds: null,
       employeeTitle: null,
     },
+    validationSchema: validationSchema,
     onSubmit: (values) => {
       addContact(values, false);
     },
   });
-  
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -275,6 +283,7 @@ const AddDataModal = ({
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
               <InputBox
+                required={true}
                 label="Contact Title"
                 name="employeeTitle"
                 width={styles.textFiled}
@@ -283,6 +292,7 @@ const AddDataModal = ({
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1, width: "20px" }}>
               <SelectBox
+              required={true}
                 label="Choose Role"
                 name="roleId"
                 width={styles.textFiled1}
@@ -293,19 +303,20 @@ const AddDataModal = ({
                 }))}
               />
               <SelectBox
+              required={true}
                 label="Survey Participation"
                 name="sendSurvey"
                 width={styles.textFiled1}
                 formik={addProjectFormik}
                 selectOptions={[
                   { id: "yes", name: "Yes" },
-                  { id: "no", name: " " },
+                  { id: "no", name: "No" },
                 ]}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <Box sx={{ width: "100%" }}>
-                Choose Project
+              <Box sx={{ width: "100%" }} required={true}>
+                Choose Project<span style={{color:'red'}}>*</span>
 
                 <Select
                   multiple

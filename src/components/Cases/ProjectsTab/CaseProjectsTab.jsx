@@ -155,8 +155,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
     try {
       if (company) {
         const response = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
-            detailedCase?.caseId
+          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
           }/projects`
         );
         setCaseProjects(response.data.data);
@@ -319,6 +318,14 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
+                      backgroundColor: "#ECECEC",
+                    }}
+                  >
+                    Contact Email
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      ...styles?.cellStyle,
                       textAlign: "left",
                       backgroundColor: "#ECECEC",
                     }}
@@ -371,7 +378,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       <TableRow
                         hover
                         tabIndex={-1}
-                        key={row?.projectId+row?.FirstName}
+                        key={row?.projectId + row?.FirstName}
                         sx={{
                           cursor: "pointer",
                           backgroundColor: row?.flag ? "#F4C4AE" : "",
@@ -411,7 +418,9 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           </TableCell>
                         )}
 
-                        {/* </Box> */}
+                        <TableCell sx={styles?.cellStyle}>
+                          {row?.email || ""}
+                        </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           {row?.RnDExpenseCumulative || ""}
                         </TableCell>
@@ -422,7 +431,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           {row?.TotalExpense || ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.surveyCode?.length>0 ? "Yes" : ""}
+                          {row?.surveyCode?.length > 0 ? "Yes" : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon
@@ -445,9 +454,11 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                             }
                             onClose={handleAnchorClose}
                           >
-                            <MenuItem onClick={handleAnchorClose}>
-                              {row?.surveyCode}
-                            </MenuItem>
+                            {row?.surveyCode &&
+                              <MenuItem onClick={handleAnchorClose}>
+                                {row?.surveyCode}
+                              </MenuItem>
+                            }
                             <MenuItem
                               onClick={() =>
                                 handleRemoveProject(row?.projectId)

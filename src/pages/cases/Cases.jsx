@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
@@ -46,10 +46,10 @@ function Cases() {
     getAllCases,
     caseData,
     handleSelectedCase,
+    loading
   } = useContext(CaseContext);
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [ modalOpen, setModalOpen ] = useState(false);
-  const [ timesheetData, setTimeSheetData ] = useState(null);
   const [ currentPage, setCurrentPage ] = useState(1);
   const [ itemsPerPage, setItemsPerPage ] = useState(20);
   const [ search, setSearch ] = useState("");
@@ -59,9 +59,6 @@ function Cases() {
     "All Cases": false,
     "Recently Viewed": false,
   });
-
-  // const [ caseData, setCaseData ] = React.useState([]);
-
 
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -121,11 +118,11 @@ function Cases() {
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Cases": pinnedObject.TIMESHEETS === "ALL",
-      "Recently Viewed": pinnedObject.TIMESHEETS === "RV",
+      "All Cases": pinnedObject.CASES === "ALL",
+      "Recently Viewed": pinnedObject.CASES === "RV",
     };
     setPinStates(updatedPinStates);
-  }, [ pinnedObject.TIMESHEETS ]);
+  }, [ pinnedObject.CASES ]);
 
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
@@ -171,27 +168,22 @@ function Cases() {
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(timesheetData);
-    // console.log(search)
   };
 
   useEffect(() => {
-    if (timesheets) {
-      const filteredData = timesheets?.filter(
+    if (caseData) {
+      const filteredData = caseData?.filter(
         (task) =>
-          task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          `${task?.month} ${task?.year}`
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase())
-        // task?.companyId?.toString()?.includes(search)
-        // Add more conditions as needed
+          task?.primaryContactEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [ timesheets, search ]);
+  }, [ caseData, search ]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(timesheets, "uploadedOn");
@@ -218,9 +210,9 @@ function Cases() {
       };
 
       const allFalse =
-        !newState[ "All Timesheets" ] && !newState[ "Recently Viewed" ];
+        !newState[ "All Cases" ] && !newState[ "Recently Viewed" ];
       if (allFalse) {
-        newState[ "All Timesheets" ] = true;
+        newState[ "All Cases" ] = true;
       }
 
       return newState;
@@ -230,7 +222,7 @@ function Cases() {
   const updatePinState = async (newState) => {
     const newPinnedObject = {
       ...pinnedObject,
-      TIMESHEETS: newState,
+      CASES: newState,
     };
 
     const pinString = Object.entries(newPinnedObject)
@@ -261,7 +253,7 @@ function Cases() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Timesheets" ? "ALL" : "RV";
+      const newStateValue = newState === "All Cases" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -289,7 +281,7 @@ function Cases() {
           }}>
           <TableIntro
             heading={
-              pinnedObject?.TIMESHEETS === "RV"
+              pinnedObject?.CASES === "RV"
                 ? "Recently Viewed"
                 : "All Cases"
             }
@@ -316,15 +308,27 @@ function Cases() {
             clients={clientList}
             handleFetchAllCases={getAllCases}
           />
-          <TableContainer>
+          <TableContainer sx={{height: "650px"}}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               <CasesTableBody
-                data={caseData}
+                data={filteredRows}
                 currentPage={currentPage}
                 itemsPerPage={itemsPerPage}
               />
             </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
           </TableContainer>
           <CustomPagination
             currentPage={currentPage}

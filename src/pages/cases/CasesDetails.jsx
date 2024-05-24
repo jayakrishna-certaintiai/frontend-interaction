@@ -75,7 +75,7 @@ function CaseDetails() {
     setSelectedSurveyId(id);
   }
   const [ pinStates, setPinStates ] = useState({
-    "All Timesheets": false,
+    "All Cases": false,
     "Recently Viewed": false,
   });
   const [ currentPage, setCurrentPage ] = useState(1);
@@ -212,7 +212,7 @@ function CaseDetails() {
 
   useEffect(function () {
     setCurrentState(
-      pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+      pinnedObject?.CASES === "RV" ? "Recently Viewed" : "All Cases"
     );
   }, []);
 
@@ -285,11 +285,11 @@ function CaseDetails() {
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Timesheets": pinnedObject.TIMESHEETS === "ALL",
-      "Recently Viewed": pinnedObject.TIMESHEETS === "RV",
+      "All Cases": pinnedObject.CASES === "ALL",
+      "Recently Viewed": pinnedObject.CASES === "RV",
     };
     setPinStates(updatedPinStates);
-  }, [ pinnedObject.TIMESHEETS ]);
+  }, [ pinnedObject.CASES ]);
 
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {
@@ -304,9 +304,9 @@ function CaseDetails() {
       };
 
       const allFalse =
-        !newState[ "All Timesheets" ] && !newState[ "Recently Viewed" ];
+        !newState[ "All Cases" ] && !newState[ "Recently Viewed" ];
       if (allFalse) {
-        newState[ "All Timesheets" ] = true;
+        newState[ "All Cases" ] = true;
       }
 
       return newState;
@@ -316,7 +316,7 @@ function CaseDetails() {
   const updatePinState = async (newState) => {
     const newPinnedObject = {
       ...pinnedObject,
-      TIMESHEETS: newState,
+      CASES: newState,
     };
 
     const pinString = Object.entries(newPinnedObject)
@@ -350,7 +350,7 @@ function CaseDetails() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Timesheets" ? "ALL" : "RV";
+      const newStateValue = newState === "All Cases" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -382,7 +382,7 @@ function CaseDetails() {
         >
           <SearchboxHeader
             type={
-              pinnedObject?.TIMESHEETS === "RV"
+              pinnedObject?.CASES === "RV"
                 ? "Recently Viewed"
                 : "All Cases"
             }
