@@ -79,7 +79,7 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId }) => {
+const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId }) => {
     const [ filteredSurvey, setFilteredSurvey ] = React.useState([]);
     const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
     const [ page, setPage ] = React.useState(0);
@@ -217,6 +217,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 handleShowSurveyDetails={handleShowSurveyDetails}
                                 handleSelectedSurveyId={handleSelectedSurveyId}
                                 fetchSurveyList={fetchSurveyList}
+                                getReminderStatusId={getReminderStatusId}
                             />
                         </Table>
                         {loading && (

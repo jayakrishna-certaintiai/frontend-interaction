@@ -17,7 +17,7 @@ const styles = {
     }
 };
 
-const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId }) => {
+const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId, reminderStatusId }) => {
     const [ answers, setAnswers ] = useState([]);
     const { detailedCase } = useContext(CaseContext);
     const [ surveySentTo, setSurveySentTo ] = useState(null);
@@ -65,6 +65,20 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId 
         }
     }, [ detailedCase, selectedSurveyId ]);
 
+    const handleSendReminder = async () => {
+        try {
+            const res = await axios.post(
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedSurveyId}/updatesurvey`,
+                {
+                    surveyStatusId: reminderStatusId,
+                }
+            );
+            // fetchSurveyList();
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
     return (
         loading ? (
             <div
@@ -85,7 +99,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId 
                         <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography>
                     </Box>
                     <Box>
-                        <Button sx={styles.buttonStyle}>Send Reminder</Button>
+                        {surveyStatus !== "Revoked" && <Button sx={styles.buttonStyle} onClick={handleSendReminder}>Send Reminder</Button>}
                     </Box>
                 </Box>
                 <Box>

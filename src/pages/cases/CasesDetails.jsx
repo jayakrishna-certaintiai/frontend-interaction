@@ -71,6 +71,7 @@ function CaseDetails() {
   const [ selectedTab, setSelectedTab ] = useState("Details");
   const [ showSurveysListing, setShowSurveysListing ] = React.useState("true");
   const [ selectedSurveyId, setSelectedSurveyId ] = React.useState(null);
+  const [ reminderStatusId, setReminderStatusId ] = React.useState(null);
   const handleSelectedSurveyId = (id) => {
     setSelectedSurveyId(id);
   }
@@ -313,6 +314,10 @@ function CaseDetails() {
     });
   };
 
+  const getReminderStatusId = (id) => {
+    setReminderStatusId(id);
+  }
+
   const updatePinState = async (newState) => {
     const newPinnedObject = {
       ...pinnedObject,
@@ -470,8 +475,8 @@ function CaseDetails() {
                   //   // latestUpdateTime={latestRnDUpdateTime?.difference}
                   // />
                   showSurveysListing ?
-                    <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} /> :
-                    <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} />
+                    <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} /> :
+                    <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
                 )}
               {/* <CaseSurveyListing */}
               {useHasAccessToFeature("F035", "P000000003") &&

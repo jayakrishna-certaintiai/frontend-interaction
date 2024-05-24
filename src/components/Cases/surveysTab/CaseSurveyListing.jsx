@@ -47,7 +47,7 @@ const tableData = {
 
 
 
-const CaseSurveyListing = ({ fetchSurveyList, handleShowSurveyDetails, handleSelectedSurveyId, filledRows = [] }) => {
+const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSurveyDetails, handleSelectedSurveyId, filledRows = [] }) => {
 
     // console.log("filledRows", filledRows);
     const [ anchorEl, setAnchorEl ] = useState(null);
@@ -90,6 +90,10 @@ const CaseSurveyListing = ({ fetchSurveyList, handleShowSurveyDetails, handleSel
             }
         })
     }, [ allStatus ])
+
+    React.useEffect(() => {
+        getReminderStatusId(reminderStatusId);
+    }, [ reminderStatusId ])
 
     const handleClick = (event, index) => {
         setAnchorEl(event.currentTarget);
