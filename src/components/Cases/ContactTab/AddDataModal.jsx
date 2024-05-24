@@ -112,14 +112,15 @@ const AddDataModal = ({
   handleClose,
   comId = "",
   handleFetchAllContacts,
-  primaryContact = false
+  primaryContact = false,
+  projectid = null
 }) => {
   const { detailedCase } = useContext(CaseContext);
   const { selectedProject } = useContext(CaseContext);
   const [caseRoles, setCaseRoles] = useState([]);
   const [companyProjects, setCompanyProjects] = useState(null);
   const [companyContacts, setCompanyContacts] = useState(null);
-  const [selectedProjects, setSelectedProjects] = useState([]);
+  const [selectedProjects, setSelectedProjects] = useState([projectid]);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -314,6 +315,7 @@ const AddDataModal = ({
                 ]}
               />
             </Box>
+            {!projectid && 
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <Box sx={{ width: "100%" }} required={true}>
                 Choose Project<span style={{color:'red'}}>*</span>
@@ -339,6 +341,7 @@ const AddDataModal = ({
                 </Select>
               </Box>
             </Box>
+            }
           </Box>
           <Box sx={styles.buttonBox}>
             <Button

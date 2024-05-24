@@ -25,6 +25,7 @@ import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import CaseContactModal from "../ContactTab/CaseContactModal";
+import AddDataModal from "../ContactTab/AddDataModal";
 
 const styles = {
   flexBoxItem: {
@@ -395,25 +396,14 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           />
                         ) : (
                           // <Box>
-                          <TableCell sx={styles?.cellStyle}>
-                            {/* <Box
-                              sx={{
-                                ...styles?.cellStyle,
-                                color: "#FD5707",
-                                textAlign: "left",
-                                cursor: "pointer",
-                                textDecoration: "underline",
-                              }}
-                              onClick={() => setModalOpen(!modalOpen)}
-                            >
-                              Fetch Project <br></br>Manager details
-                            </Box>
-                            <CaseContactModal
+                          <TableCell sx={styles?.cellStyle} onClick={() => setModalOpen(!modalOpen)}>
+                            <AddDataModal
                               open={modalOpen}
                               handleClose={handleModalClose1}
-                              onAddContact={handleAddContact}
-                              clients={clientsData}
-                            /> */}
+                              // onAddContact={handleAddContact}
+                              // clients={clientsData}
+                              projectid={row?.projectId}
+                            />
                             Please add contact
                           </TableCell>
                         )}
