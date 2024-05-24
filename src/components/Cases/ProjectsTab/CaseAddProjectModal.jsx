@@ -7,10 +7,7 @@ import {
     InputAdornment,
     InputBase,
     InputLabel,
-    MenuItem,
-    Modal,
     Paper,
-    Select,
     Table,
     TableBody,
     TableCell,
@@ -25,7 +22,6 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
-import { FilterListContext } from "../../../context/FiltersListContext";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
 import { CaseContext } from "../../../context/CaseContext";
@@ -126,17 +122,14 @@ const styles = {
         py: 1,
     },
 };
-const CaseAddProjectModal = ({ open, company, handleClose, caseProjects,fetchAddedCaseProjects }) => {
+const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
-    const [portfolioName, setPortfolioName] = useState("");
     const [companyProjects, setCompanyProjects] = useState(null);
     const [selected, setSelected] = React.useState([]);
     const [page, setPage] = React.useState(0);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [loading, setLoading] = useState(false);
-    const [nameVal, setNameVal] = useState(false);
-    const [companyVal, setCompanyVal] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
 
@@ -157,27 +150,24 @@ const CaseAddProjectModal = ({ open, company, handleClose, caseProjects,fetchAdd
                 setCompanyProjects(response3.data.data);
                 setSelected([]);
                 setLoading(false);
-                setCompanyVal(false);
                 setPage(0);
             } else {
                 console.error("companyId not available in data object");
                 setLoading(false);
                 setCompanyProjects([]);
                 setPage(0);
-                // setCompanyVal(true);
             }
         } catch (error) {
             console.error(error);
             setLoading(false);
             setCompanyProjects([]);
-            setCompanyVal(true);
             setPage(0);
         }
     };
 
     useEffect(() => {
         fetchData();
-    }, [company,caseProjects]);
+    }, [company]);
 
     useEffect(() => {
         fetchData();
@@ -188,7 +178,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, caseProjects,fetchAdd
             const filteredData = companyProjects?.filter(
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.projectId?.toString()?.includes(search)
+                    task?.projectIdentifier?.toString()?.includes(search)
                 // Add more conditions as needed
             );
             setFilteredProject(filteredData);

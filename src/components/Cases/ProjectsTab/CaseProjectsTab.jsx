@@ -172,35 +172,6 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
       setCaseProjects([]);
     }
   };
-  const addContact = async (contactInfo) => {
-    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-      "userid"
-    )}/${comId}/create-contact`;
-
-    try {
-      const response = await axios.post(apiUrl, contactInfo);
-      return response.data;
-    } catch (error) {
-      throw error;
-    }
-  };
-  const handleAddContact = async (contactInfo) => {
-    toast
-      .promise(addContact(contactInfo), {
-        loading: "Adding New Case Contact...",
-        success: (data) =>
-          data?.message || "Primary Case Contact added successfully",
-        error: (error) =>
-          error.response?.data?.error?.message ||
-          "Failed to add Primary Case Contact.",
-      })
-      .then(() => {
-        fetchCompanyContacts();
-      })
-      .catch((error) => {
-        console.error("Primary Case Contact addition failed:", error);
-      });
-  };
 
   const handleRemoveProject = async (projectId) => {
     try {
@@ -234,7 +205,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
-  }, [detailedCase]);
+  }, [detailedCase?.caseId]);
 
   useEffect(() => {
     if (caseProjects) {
@@ -269,7 +240,6 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
         open={open}
         company={company}
         handleClose={handleModalClose}
-        caseProjects={caseProjects}
         fetchAddedCaseProjects={fetchAddedCaseProjects}
       />
       <Paper
