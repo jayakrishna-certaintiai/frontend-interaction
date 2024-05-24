@@ -91,13 +91,13 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const { detailedCase } = useContext(CaseContext);
     const [ caseSurveysList, setCaseSurveysList ] = useState([]);
     const [ code, setCode ] = React.useState(null);
-    const [loading, setLoading] = useState(false);
+    const [ loading, setLoading ] = useState(false);
 
     React.useEffect(() => {
         setFilteredSurvey(caseSurveysList.filter((_, index) => {
             return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
-    }, [caseSurveysList])
+    }, [ caseSurveysList ])
 
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
@@ -148,7 +148,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     useEffect(() => {
         fetchSurveyList();
         fetchAddedCaseProjects();
-    }, [detailedCase?.caseId]);
+    }, [ detailedCase?.caseId ]);
 
     const handleUploadClick = (val) => {
         setSelectedEmail(val);
@@ -216,6 +216,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 filledRows={filteredSurvey}
                                 handleShowSurveyDetails={handleShowSurveyDetails}
                                 handleSelectedSurveyId={handleSelectedSurveyId}
+                                fetchSurveyList={fetchSurveyList}
                             />
                         </Table>
                         {loading && (
@@ -244,7 +245,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         )}
                     </TableContainer>
                     <TablePagination
-                        rowsPerPageOptions={[5, 10, 25]}
+                        rowsPerPageOptions={[ 5, 10, 25 ]}
                         component="div"
                         count={filteredSurvey.length}
                         rowsPerPage={rowsPerPage}

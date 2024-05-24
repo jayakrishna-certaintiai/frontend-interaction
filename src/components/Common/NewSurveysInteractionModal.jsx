@@ -279,7 +279,7 @@ function NewSurveysInteractionModal({
                                         return foundProject ? foundProject.email : "";
                                     });
                                     addNewInteractionFormik.setFieldValue("interactionTo", selectedTo);
-                                }} 
+                                }}
                             >
                                 {caseProjects?.filter((project, index) => {
                                     return (project.sendSurvey === true);
@@ -367,7 +367,7 @@ function NewSurveysInteractionModal({
                         width: 700,
                         borderRadius: "20px 20px 0px 0px",
                         position: "fixed",
-                        bottom: isVisible ? 0 : 25, 
+                        bottom: isVisible ? 0 : 25,
                         right: 25,
                         transition: "bottom 0.3s ease",
                     }}
