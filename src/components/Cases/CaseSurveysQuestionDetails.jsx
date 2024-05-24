@@ -4,6 +4,7 @@ import MultiLineTextField from './MultiLineTextField';
 import { CaseContext } from '../../context/CaseContext';
 import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
+import toast,{ Toaster } from 'react-hot-toast';
 
 const styles = {
     buttonStyle: {
@@ -66,6 +67,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
     }, [ detailedCase, selectedSurveyId ]);
 
     const handleSendReminder = async () => {
+        toast.loading("Sending reminder...")
         try {
             const res = await axios.post(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedSurveyId}/updatesurvey`,
@@ -74,7 +76,11 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 }
             );
             // fetchSurveyList();
+            toast.dismiss();
+            toast.success("Reminder send successfully")
         } catch (err) {
+            toast.dismiss();
+            toast.error("Failed to send reminder")
             console.log(err);
         }
     }
@@ -99,7 +105,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                         <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography>
                     </Box>
                     <Box>
-                        {surveyStatus !== "Revoked" && <Button sx={styles.buttonStyle} onClick={handleSendReminder}>Send Reminder</Button>}
+                        {surveyStatus !== "Revoked" && <Button sx={{...styles.buttonStyle, backgroundColor:'#29B1A8'}} onClick={handleSendReminder}>Send Reminder</Button>}
                     </Box>
                 </Box>
                 <Box>
@@ -126,6 +132,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                         </Box>
                     ))}
                 </Box>
+                <Toaster/>
             </>
         )
     );
