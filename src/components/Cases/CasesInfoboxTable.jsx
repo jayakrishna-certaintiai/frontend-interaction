@@ -90,10 +90,7 @@ function CaseInfoboxTable({ info, row }) {
                   {detailedCase?.caseType}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {/* <CompanyTableCell
-                  id={info?.companyId}
-                  name={info?.companyName}
-                /> */}
+
                   {detailedCase?.caseOwnerName}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
@@ -117,40 +114,7 @@ function CaseInfoboxTable({ info, row }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                {/* <TableCell sx={styles.tableCell1}>
-                  <ContactTableCell
-                    id={detailedCase?.contactId}
-                    name={`${detailedCase?.primaryContactName || ""}`}
-                  />
-                  {detailedCase?.primaryContactName ? (
-                    <Box
-                      sx={{
-                        // display: "flex",
-                        textAlign: "center",
-                        cursor: "pointer",
-                        // marginLeft: "20px",
-                      }}
-                    >
-                      {detailedCase.contactName}
-                      
-                    </Box>
-                  ) : (
-                    // </Link>
-                    <>
-                      <PrimaryContactModal
-                        open={modalOpen}
-                        handleClose={handleModalClose}
-                      />
-                    </>
-                  )}
-                </TableCell>
-                <TableCell sx={styles.tableCell2}>
-                  {
-                    formattedDate(detailedCase?.submissionDeadline).split(
-                      " "
-                    )[ 0 ]
-                  }
-                </TableCell> */}
+
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.totalEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : `${new Intl.NumberFormat('en-US').format(227618)}`}
                 </TableCell>
