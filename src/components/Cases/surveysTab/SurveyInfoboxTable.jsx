@@ -92,66 +92,7 @@ function SurveyInfoboxTable({ info, caseSurveyDetails }) {
                             </TableRow>
                         </TableBody>
                     </Table>
-                    {/* <Table sx={styles.tableStyle} aria-label="simple table">
-                        <TableHead>
-                            <TableRow>
-                                <TableCell sx={styles.tableHeadCell}>Total Efforts</TableCell>
-                                <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
-                                <TableCell sx={styles.tableHeadCell}>Total R&D Efforts</TableCell>
-                                <TableCell sx={styles.tableHeadCell}>Total R&D Cost</TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>
-                            <TableRow sx={styles.tableRow}> */}
-                    {/* <TableCell sx={styles.tableCell1}>
-                  <ContactTableCell
-                    id={caseSurveyDetails?.contactId}
-                    name={`${caseSurveyDetails?.primaryContactName || ""}`}
-                  />
-                  {caseSurveyDetails?.primaryContactName ? (
-                    <Box
-                      sx={{
-                        // display: "flex",
-                        textAlign: "center",
-                        cursor: "pointer",
-                        // marginLeft: "20px",
-                      }}
-                    >
-                      {caseSurveyDetails.contactName}
-                      
-                    </Box>
-                  ) : (
-                    // </Link>
-                    <>
-                      <PrimaryContactModal
-                        open={modalOpen}
-                        handleClose={handleModalClose}
-                      />
-                    </>
-                  )}
-                </TableCell>
-                <TableCell sx={styles.tableCell2}>
-                  {
-                    formattedDate(caseSurveyDetails?.submissionDeadline).split(
-                      " "
-                    )[ 0 ]
-                  }
-                </TableCell> */}
-                    {/* <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalEfforts ? caseSurveyDetails?.totalEfforts : "227618"}
-                                </TableCell>
-                                <TableCell sx={styles.tableCell}>
-                                    ${caseSurveyDetails?.totalCosts ? caseSurveyDetails?.totalCosts : "75,112,884.00"}
-                                </TableCell>
-                                <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalRnDEfforts ? caseSurveyDetails?.totalRnDEfforts : "134646"}
-                                </TableCell>
-                                <TableCell sx={styles.tableCell}>
-                                    ${caseSurveyDetails?.totalRnDCosts ? caseSurveyDetails?.totalCosts : "4,443,318.00"}
-                                </TableCell> */}
-                    {/* </TableRow>
-                        </TableBody>
-                    </Table> */}
+
                 </TableContainer>
             </Box>
         </>

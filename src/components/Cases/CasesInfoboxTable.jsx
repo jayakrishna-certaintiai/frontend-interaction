@@ -90,7 +90,6 @@ function CaseInfoboxTable({ info, row }) {
                   {detailedCase?.caseType}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-
                   {detailedCase?.caseOwnerName}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
