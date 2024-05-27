@@ -33,7 +33,7 @@ import CaseContactTab from "../../components/Cases/ContactTab/CaseContactTab";
 import AddDataModal from "../../components/Cases/ContactTab/AddDataModal";
 import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuestionDetails";
 // import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
-import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
+// import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 

@@ -8,6 +8,7 @@ import axios from "axios";
 import MiniTableHeader from "../../Common/MiniTableHeader";
 import { CaseContext } from "../../../context/CaseContext";
 import toast, { Toaster } from "react-hot-toast";
+import SurveyInfoboxTable from "./SurveyInfoboxTable";
 
 
 const styles = {
@@ -92,11 +93,13 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [ caseSurveysList, setCaseSurveysList ] = useState([]);
     const [ code, setCode ] = React.useState(null);
     const [ loading, setLoading ] = useState(false);
+    const [ caseSurveyDetails, setCaseSurveyDetails ] = useState(null);
 
     React.useEffect(() => {
         setFilteredSurvey(caseSurveysList.filter((_, index) => {
             return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
+
     }, [ caseSurveysList ])
 
     const handleSurveysMailOpen = () => {
@@ -137,6 +140,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`
             );
             setCaseSurveysList(response?.data?.data);
+            setCaseSurveyDetails({ totalSurveysSent: response?.data?.totalSurveysSent, totalResponsesReceived: response?.data?.totalResponsesReceived, totalRemindersSent: response?.data?.totalRemindersSent });
             setLoading(false);
         } catch (error) {
             console.error(error);
@@ -196,7 +200,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 >
                     <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                         <InputLabel sx={styles.label}>
-                            Case Surveys
+                            Case Summary
                         </InputLabel>
                         <Button
                             variant="contained"
@@ -205,6 +209,10 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         >
                             Send Surveys
                         </Button>
+                    </Box>
+
+                    <Box>
+                        <SurveyInfoboxTable caseSurveyDetails={caseSurveyDetails} />
                     </Box>
                 </Box>
                 <Box>
