@@ -65,14 +65,14 @@ function FloatingNotifications({ tasks }) {
 
   return (
     <Box sx={mainBox}>
-      <Box sx={smallBoxStyle} />
+      {/* <Box sx={smallBoxStyle} />
       <Box sx={boxStyle}>
         <Typography sx={textStyle}>
           {formattedDate(tasks?.[currentIndex]?.createdTime)}
           {"       "}
-          {tasks?.[currentIndex]?.alertDesc}
-          {/* <OpenInNewIcon fontSize="small" sx={openIconStyle} /> */}
-        </Typography>
+          {tasks?.[currentIndex]?.alertDesc} */}
+      {/* <OpenInNewIcon fontSize="small" sx={openIconStyle} /> */}
+      {/* </Typography>
         <span style={spanStyle}>
           <ChevronLeftIcon
             sx={{ ...iconStyle, mr: 1 }}
@@ -82,7 +82,7 @@ function FloatingNotifications({ tasks }) {
           <ChevronRightIcon sx={{ ...iconStyle, ml: 1 }} onClick={handleNext} />
           <CancelIcon sx={cancelIconStyle} onClick={hideNotification} />
         </span>
-      </Box>
+      </Box> */}
     </Box>
   );
 }

@@ -144,15 +144,15 @@ function Home() {
   };
   return (
     <div>
-      <Paper sx={paperContainerStyle}>
-        {/* <Box sx={flexBoxStyle}>
+      {/* <Paper sx={paperContainerStyle}> */}
+      {/* <Box sx={flexBoxStyle}>
           <Typography sx={greetingTextStyle}>{notifData?.message}</Typography>
           <Typography sx={subTextStyle}>
             Hope you are having a good day!
           </Typography>
         </Box> */}
-        <Notification tasks={alerts} />
-      </Paper>
+      {/* <Notification tasks={alerts} /> */}
+      {/* </Paper> */}
       {useHasAccessToFeature("F039", "P000000008") && (
         <Box sx={layoutBoxStyle}>
           <Paper sx={chartPaperStyle}>

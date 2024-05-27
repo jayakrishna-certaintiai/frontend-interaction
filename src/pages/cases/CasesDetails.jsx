@@ -26,7 +26,7 @@ import DetailsTab from "../../components/ContactDetails/DetailsTab";
 import ProjectsTab from "../../components/ContactDetails/ProjectsTab";
 import Salary from "../../components/ContactDetails/Salary";
 // import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
-import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
+// import CaseChevron from "../../components/Cases/MainPanel/CaseChevron";
 import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
 import PrimaryContactModal from "../../components/Cases/ContactTab/PrimaryContactModal";
 import CaseContactTab from "../../components/Cases/ContactTab/CaseContactTab";
@@ -54,39 +54,39 @@ function CaseDetails() {
     currentState,
   } = useContext(TimesheetContext);
   const { getAllCases, caseData, detailedCase } = useContext(CaseContext);
-  const [ Tsdata, setTsData ] = useState(null);
-  const [ allCaseData, setAllCaseData ] = React.useState([]);
-  const [ data, setData ] = useState(null);
-  const [ timesheetData, setTimesheetData ] = useState(null);
-  const [ searchInput, setSearchInput ] = useState("");
-  const [ search, setSearch ] = useState("");
-  const [ filteredRows, setFilteredRows ] = useState([]);
-  const [ filteredData, setFilteredData ] = useState([]);
-  const [ latestUpdateTime, setLatestUpdateTime ] = useState("Just now");
-  const [ page, setPage ] = useState(1); // New state for current page
-  const [ itemsPerPage, setItemsPerPage ] = useState(10); // New state for items per page
-  const [ totalPages, setTotalPages ] = useState(0);
-  const [ isLoading, setisLoading ] = useState(false);
+  const [Tsdata, setTsData] = useState(null);
+  const [allCaseData, setAllCaseData] = React.useState([]);
+  const [data, setData] = useState(null);
+  const [timesheetData, setTimesheetData] = useState(null);
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [filteredData, setFilteredData] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [page, setPage] = useState(1); // New state for current page
+  const [itemsPerPage, setItemsPerPage] = useState(10); // New state for items per page
+  const [totalPages, setTotalPages] = useState(0);
+  const [isLoading, setisLoading] = useState(false);
   const { fetchUserDetails } = useContext(FilterListContext);
-  const [ selectedTab, setSelectedTab ] = useState("Details");
-  const [ showSurveysListing, setShowSurveysListing ] = React.useState("true");
-  const [ selectedSurveyId, setSelectedSurveyId ] = React.useState(null);
-  const [ reminderStatusId, setReminderStatusId ] = React.useState(null);
+  const [selectedTab, setSelectedTab] = useState("Details");
+  const [showSurveysListing, setShowSurveysListing] = React.useState("true");
+  const [selectedSurveyId, setSelectedSurveyId] = React.useState(null);
+  const [reminderStatusId, setReminderStatusId] = React.useState(null);
   const handleSelectedSurveyId = (id) => {
     setSelectedSurveyId(id);
-  }
-  const [ pinStates, setPinStates ] = useState({
+  };
+  const [pinStates, setPinStates] = useState({
     "All Cases": false,
     "Recently Viewed": false,
   });
-  const [ currentPage, setCurrentPage ] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
   // const [ itemsPerPage, setItemsPerPage ] = useState(20);
   const arr = [
     // { name: "Summary", isAuth: useHasAccessToFeature("F034", "P000000003") },
     // { name: "Details", isAuth: useHasAccessToFeature("F034", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Surveys", isAuth: useHasAccessToFeature("F035", "P000000003") },
-    { name: "Contacts", isAuth: useHasAccessToFeature("F036", "P000000003"), },
+    { name: "Contacts", isAuth: useHasAccessToFeature("F036", "P000000003") },
     // { name: "Documentation", isAuth: useHasAccessToFeature("F037", "P000000003"), },
   ];
 
@@ -99,7 +99,7 @@ function CaseDetails() {
     if (data) {
       fetchTimesheetDetails(timesheetId);
     }
-  }, [ data, page, itemsPerPage ]);
+  }, [data, page, itemsPerPage]);
 
   const fetchTimesheetDetails = async (timesheetId) => {
     const companyId = data?.companyId;
@@ -130,7 +130,7 @@ function CaseDetails() {
 
   const handleShowSurveyDetails = () => {
     setShowSurveysListing(!showSurveysListing);
-  }
+  };
 
   const handleSelectedItem = async (selectedItemData) => {
     if (selectedItemData?.timesheetId !== data?.timesheetId) {
@@ -180,12 +180,12 @@ function CaseDetails() {
       );
       setFilteredData(filteredData);
     }
-  }, [ timesheetData, searchInput, timesheets, search ]);
+  }, [timesheetData, searchInput, timesheets, search]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(Tsdata, "uploadedOn");
     setLatestUpdateTime(timeDifference);
-  }, [ Tsdata ]);
+  }, [Tsdata]);
 
   const { updateAlertCriteria } = useContext(NotificationContext);
 
@@ -196,19 +196,19 @@ function CaseDetails() {
     updateAlertCriteria(pageName, relationId);
 
     return () => updateAlertCriteria(null, null);
-  }, [ timesheetId ]);
+  }, [timesheetId]);
 
   const appliedFilters = {
     Clients: timesheetFilterState.company,
     Month: timesheetFilterState.month,
-    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[ 0 ],
-    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[ 1 ],
-    MinimumRnDHours: timesheetFilterState.rnDHours[ 0 ],
-    MaximumRnDHours: timesheetFilterState.rnDHours[ 1 ],
-    MinimumUncertainHours: timesheetFilterState.uncertainHours[ 0 ],
-    MaximumUncertainHours: timesheetFilterState.uncertainHours[ 1 ],
-    MinimumReconciledHours: timesheetFilterState.reconciledHours[ 0 ],
-    MaximumReconciledHours: timesheetFilterState.reconciledHours[ 1 ],
+    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
+    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
+    MinimumRnDHours: timesheetFilterState.rnDHours[0],
+    MaximumRnDHours: timesheetFilterState.rnDHours[1],
+    MinimumUncertainHours: timesheetFilterState.uncertainHours[0],
+    MaximumUncertainHours: timesheetFilterState.uncertainHours[1],
+    MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
+    MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
   };
 
   useEffect(function () {
@@ -238,35 +238,35 @@ function CaseDetails() {
           month: timesheetFilterState.month,
         }),
         ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMin: timesheetFilterState.nonRnDHours[ 0 ],
+          nonRnDHoursMin: timesheetFilterState.nonRnDHours[0],
         }),
         ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMax: timesheetFilterState.nonRnDHours[ 1 ],
+          nonRnDHoursMax: timesheetFilterState.nonRnDHours[1],
         }),
         ...(timesheetFilterState.rnDHours && {
-          rnDHoursMin: timesheetFilterState.rnDHours[ 0 ],
+          rnDHoursMin: timesheetFilterState.rnDHours[0],
         }),
         ...(timesheetFilterState.rnDHours && {
-          rnDHoursMax: timesheetFilterState.rnDHours[ 1 ],
+          rnDHoursMax: timesheetFilterState.rnDHours[1],
         }),
         ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMin: timesheetFilterState.uncertainHours[ 0 ],
+          uncertainHoursMin: timesheetFilterState.uncertainHours[0],
         }),
         ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMax: timesheetFilterState.uncertainHours[ 1 ],
+          uncertainHoursMax: timesheetFilterState.uncertainHours[1],
         }),
         ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMin: timesheetFilterState.reconciledHours[ 0 ],
+          reconciledHoursMin: timesheetFilterState.reconciledHours[0],
         }),
         ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMax: timesheetFilterState.reconciledHours[ 1 ],
+          reconciledHoursMax: timesheetFilterState.reconciledHours[1],
         }),
       };
       fetchTimesheets(timesheetOptions);
     } else {
       fetchTimesheets();
     }
-  }, [ currentState ]);
+  }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -290,24 +290,23 @@ function CaseDetails() {
       "Recently Viewed": pinnedObject.CASES === "RV",
     };
     setPinStates(updatedPinStates);
-  }, [ pinnedObject.CASES ]);
+  }, [pinnedObject.CASES]);
 
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {
       const resetStates = Object.keys(prevStates).reduce((acc, key) => {
-        acc[ key ] = false;
+        acc[key] = false;
         return acc;
       }, {});
 
       const newState = {
         ...resetStates,
-        [ selectedHeading ]: !prevStates[ selectedHeading ],
+        [selectedHeading]: !prevStates[selectedHeading],
       };
 
-      const allFalse =
-        !newState[ "All Cases" ] && !newState[ "Recently Viewed" ];
+      const allFalse = !newState["All Cases"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState[ "All Cases" ] = true;
+        newState["All Cases"] = true;
       }
 
       return newState;
@@ -316,7 +315,7 @@ function CaseDetails() {
 
   const getReminderStatusId = (id) => {
     setReminderStatusId(id);
-  }
+  };
 
   const updatePinState = async (newState) => {
     const newPinnedObject = {
@@ -325,7 +324,7 @@ function CaseDetails() {
     };
 
     const pinString = Object.entries(newPinnedObject)
-      .map(([ key, value ]) => `${key}:${value}`)
+      .map(([key, value]) => `${key}:${value}`)
       .join("|");
 
     const config = {
@@ -351,7 +350,7 @@ function CaseDetails() {
 
   useEffect(() => {
     const newState = Object.keys(pinStates).find(
-      (key) => pinStates[ key ] === true
+      (key) => pinStates[key] === true
     );
 
     if (newState) {
@@ -365,14 +364,14 @@ function CaseDetails() {
           console.error("Failed to update pin state:", error);
         });
     }
-  }, [ pinStates ]);
+  }, [pinStates]);
 
   return (
     <>
       <Box
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             boxShadow: "0px 3px 6px #0000001F",
             display: "flex",
@@ -387,19 +386,17 @@ function CaseDetails() {
         >
           <SearchboxHeader
             type={
-              pinnedObject?.CASES === "RV"
-                ? "Recently Viewed"
-                : "All Cases"
+              pinnedObject?.CASES === "RV" ? "Recently Viewed" : "All Cases"
             }
             onSearch={handleSearch}
             data={caseData}
             latestUpdateTime={latestUpdateTime}
-            items={[ "All Cases", "Recently Viewed" ]}
+            items={["All Cases", "Recently Viewed"]}
             page="cases"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F018", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
-            isPinnedState={pinStates[ currentState ]}
+            isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
           />
           <Box
@@ -414,11 +411,11 @@ function CaseDetails() {
               page={"cases"}
             />
           </Box>
-        </Paper>
+        </Paper> */}
 
         <Box
           sx={{
-            width: "77%",
+            width: "110%",
             display: "flex",
             flexDirection: "column",
             overflowX: "hidden",
@@ -438,9 +435,8 @@ function CaseDetails() {
               uploadPermission={isReUpload}
             />
             <CaseInfoboxTable info={data} />
-            {/* <PrimaryContactModal /> */}
           </Paper>
-          <CaseChevron />
+          {/* <CaseChevron /> */}
           <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
             <Paper
               sx={{
@@ -451,7 +447,7 @@ function CaseDetails() {
             >
               <MainPanelHeader
                 arr={arr}
-                first={arr[ 0 ]?.name}
+                first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
                 page={"survey-details"}
               />
@@ -468,16 +464,25 @@ function CaseDetails() {
                   <CaseProjectsTab company={detailedCase?.companyId} />
                 )}
               {useHasAccessToFeature("F036", "P000000003") &&
-                selectedTab === "Surveys" && (
-                  //   <RndExpenseTab
-                  //   // data={contactRnd}
-                  //   // modifiedBy={contactRnd?.modifiedBy}
-                  //   // latestUpdateTime={latestRnDUpdateTime?.difference}
-                  // />
-                  showSurveysListing ?
-                    <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} /> :
-                    <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
-                )}
+                selectedTab === "Surveys" &&
+                //   <RndExpenseTab
+                //   // data={contactRnd}
+                //   // modifiedBy={contactRnd?.modifiedBy}
+                //   // latestUpdateTime={latestRnDUpdateTime?.difference}
+                // />
+                (showSurveysListing ? (
+                  <CaseSurveysTab
+                    handleShowSurveyDetails={handleShowSurveyDetails}
+                    handleSelectedSurveyId={handleSelectedSurveyId}
+                    getReminderStatusId={getReminderStatusId}
+                  />
+                ) : (
+                  <CaseSurveysQuestionDetails
+                    handleShowSurveyDetails={handleShowSurveyDetails}
+                    selectedSurveyId={selectedSurveyId}
+                    reminderStatusId={reminderStatusId}
+                  />
+                ))}
               {/* <CaseSurveyListing */}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Contacts" && (
