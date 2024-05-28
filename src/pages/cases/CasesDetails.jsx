@@ -463,36 +463,11 @@ function CaseDetails() {
                 selectedTab === "Projects" && (
                   <CaseProjectsTab company={detailedCase?.companyId} />
                 )}
-              {useHasAccessToFeature("F036", "P000000003") &&
-                selectedTab === "Surveys" &&
-                //   <RndExpenseTab
-                //   // data={contactRnd}
-                //   // modifiedBy={contactRnd?.modifiedBy}
-                //   // latestUpdateTime={latestRnDUpdateTime?.difference}
-                // />
-                (showSurveysListing ? (
-                  <CaseSurveysTab
-                    handleShowSurveyDetails={handleShowSurveyDetails}
-                    handleSelectedSurveyId={handleSelectedSurveyId}
-                    getReminderStatusId={getReminderStatusId}
-                  />
-                ) : (
-                  <CaseSurveysQuestionDetails
-                    handleShowSurveyDetails={handleShowSurveyDetails}
-                    selectedSurveyId={selectedSurveyId}
-                    reminderStatusId={reminderStatusId}
-                  />
-                ))}
-                {selectedTab === "Surveys" && (
-                  //   <RndExpenseTab
-                  //   // data={contactRnd}
-                  //   // modifiedBy={contactRnd?.modifiedBy}
-                  //   // latestUpdateTime={latestRnDUpdateTime?.difference}
-                  // />
-                  showSurveysListing ?
-                    <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
-                    <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
-                )}
+              {selectedTab === "Surveys" && (
+                showSurveysListing ?
+                  <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
+                  <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
+              )}
               {/* <CaseSurveyListing */}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "TechnicalSummary" && (
