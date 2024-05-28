@@ -27,29 +27,43 @@ export const UserManagementProvider = ({ children }) => {
     setClearUserFilterCounter((prevCounter) => prevCounter + 1);
   };
 
-  const fetchUsers = async (options = {}) => {
-    const queryParams = new URLSearchParams();
+  // const fetchUsers = async (options = {}) => {
+  //   const queryParams = new URLSearchParams();
 
-    if (options.clients)
-      queryParams.append("clients", JSON.stringify(options.clients));
-    if (options.title)
-      queryParams.append("title", JSON.stringify(options.title));
-    if (options.role) queryParams.append("role", JSON.stringify(options.role));
-    if (options.status) queryParams.append("status", options.status);
+  //   if (options.clients)
+  //     queryParams.append("clients", JSON.stringify(options.clients));
+  //   if (options.title)
+  //     queryParams.append("title", JSON.stringify(options.title));
+  //   if (options.role) queryParams.append("role", JSON.stringify(options.role));
+  //   if (options.status) queryParams.append("status", options.status);
 
-    const queryString = queryParams.toString();
-    const finalQueryString = queryString ? `${queryString}` : "";
-    const url = `${BaseURL}/api/v1/users/${localStorage.getItem(
-      "userid"
-    )}/get-users-by-filter?${finalQueryString}`;
+  //   const queryString = queryParams.toString();
+  //   const finalQueryString = queryString ? `${queryString}` : "";
+  //   const url = `${BaseURL}/api/v1/users/${localStorage.getItem(
+  //     "userid"
+  //   )}/get-users-by-filter?${finalQueryString}`;
 
-    try {
-      const response = await axios.get(url);
-      setUserList(response?.data?.data);
-      setLoading(false);
-    } catch (error) {
-      setError(error);
-      setLoading(false);
+  //   try {
+  //     const response = await axios.get(url);
+  //     setUserList(response?.data?.data);
+  //     setLoading(false);
+  //   } catch (error) {
+  //     setError(error);
+  //     setLoading(false);
+  //   }
+  // };
+  const fetchUsers = async () => {
+    if (localStorage.getItem("userid")) {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/users/${localStorage.getItem(
+            "userid"
+          )}/1/get-user-list`
+        );
+        setUserList(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
 

@@ -51,7 +51,7 @@ function CaseContactDetails({ data }) {
             <TableCell sx={cellStyle2}>{row?.email || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell> */}
             {/* <TableCell sx={cellStyle1}>{row?.association || ""}</TableCell> */}
             <ProjectTableCell
               id={row?.associationId}

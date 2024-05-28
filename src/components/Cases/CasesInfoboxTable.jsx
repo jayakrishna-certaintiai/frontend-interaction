@@ -65,7 +65,7 @@ const styles = {
 
 function CaseInfoboxTable({ info, row }) {
   const { detailedCase } = React.useContext(CaseContext);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [ modalOpen, setModalOpen ] = useState(false);
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -80,9 +80,8 @@ function CaseInfoboxTable({ info, row }) {
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Case Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Case Owner</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Accounting Year </TableCell>
                 <TableCell sx={styles.tableHeadCell}>Created on</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Fiscal Year </TableCell>
-                <TableCell sx={styles.tableHeadCell}>Assessment Year</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -91,68 +90,41 @@ function CaseInfoboxTable({ info, row }) {
                   {detailedCase?.caseType}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {/* <CompanyTableCell
-                  id={info?.companyId}
-                  name={info?.companyName}
-                /> */}
                   {detailedCase?.caseOwnerName}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {formattedDate(detailedCase?.createdOn).split(" ")[0]}
+                  {detailedCase?.accountingYear ? detailedCase?.accountingYear : "2024"}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.fiscalYear}
+                  {formattedDate(detailedCase?.createdOn).split(" ")[ 0 ]}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {detailedCase?.assessmentYear}
-                </TableCell>
+
               </TableRow>
             </TableBody>
           </Table>
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
-                <TableCell sx={styles.tableHeadCell2}>
-                  Submission Deadline
-                </TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total Efforts</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total R&D Efforts</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total R&D Cost</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell1}>
-                  <ContactTableCell
-                    id={detailedCase?.contactId}
-                    name={`${detailedCase?.primaryContactName || ""}`}
-                  />
-                  {detailedCase?.primaryContactName ? (
-                    <Box
-                      sx={{
-                        // display: "flex",
-                        textAlign: "center",
-                        cursor: "pointer",
-                        // marginLeft: "20px",
-                      }}
-                    >
-                      {detailedCase.contactName}
-                      {/* <img src={MailLogo} alt="Mail Logo" height="23rem" /> */}
-                    </Box>
-                  ) : (
-                    // </Link>
-                    <>
-                      <PrimaryContactModal
-                        open={modalOpen}
-                        handleClose={handleModalClose}
-                      />
-                    </>
-                  )}
+
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.totalEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : ``}
                 </TableCell>
-                <TableCell sx={styles.tableCell2}>
-                  {
-                    formattedDate(detailedCase?.submissionDeadline).split(
-                      " "
-                    )[0]
-                  }
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.totalCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : ``}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
                 </TableCell>
               </TableRow>
             </TableBody>

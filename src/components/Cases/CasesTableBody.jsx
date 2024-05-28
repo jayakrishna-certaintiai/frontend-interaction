@@ -88,7 +88,6 @@ function CasesTableBody({ data }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <CasesTableCell name={row?.caseCode} id={row?.caseId} sCase={row} />
-            <TableCell sx={cellStyle}>{row?.status}</TableCell>
             <TableCell sx={cellStyle}>
               {row.caseType || ""}{" "}
               <span>
@@ -111,12 +110,12 @@ function CasesTableBody({ data }) {
               {row?.countryName?.charAt(0).toUpperCase() +
                 row?.countryName?.slice(1) || ""}
             </TableCell>
-            <ContactTableCell
+            {/* <ContactTableCell
               id={row.contactId}
               name={`${row?.contactName || ""}`}
             />
-            <TableCell sx={cellStyle}>{row?.caseRoleName || ""}</TableCell>
-            <TableCell
+            <TableCell sx={cellStyle}>{row?.caseRoleName || ""}</TableCell> */}
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textDecoration: "underline",
@@ -126,7 +125,7 @@ function CasesTableBody({ data }) {
               selectedEmail={selectedEmail}
             >
               {row?.email || ""}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.caseOwnerName}
             </TableCell>

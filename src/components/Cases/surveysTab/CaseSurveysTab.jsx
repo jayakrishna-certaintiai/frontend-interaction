@@ -8,6 +8,7 @@ import axios from "axios";
 import MiniTableHeader from "../../Common/MiniTableHeader";
 import { CaseContext } from "../../../context/CaseContext";
 import toast, { Toaster } from "react-hot-toast";
+import SurveyInfoboxTable from "./SurveyInfoboxTable";
 
 
 const styles = {
@@ -79,7 +80,7 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId }) => {
+const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const [ filteredSurvey, setFilteredSurvey ] = React.useState([]);
     const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
     const [ page, setPage ] = React.useState(0);
@@ -91,13 +92,15 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const { detailedCase } = useContext(CaseContext);
     const [ caseSurveysList, setCaseSurveysList ] = useState([]);
     const [ code, setCode ] = React.useState(null);
-    const [loading, setLoading] = useState(false);
+    const [ loading, setLoading ] = useState(false);
+    const [ caseSurveyDetails, setCaseSurveyDetails ] = useState(null);
 
     React.useEffect(() => {
         setFilteredSurvey(caseSurveysList.filter((_, index) => {
             return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
         }));
-    }, [caseSurveysList])
+
+    }, [ caseSurveysList ])
 
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
@@ -137,6 +140,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`
             );
             setCaseSurveysList(response?.data?.data);
+            setCaseSurveyDetails({ totalSurveysSent: response?.data?.totalSurveysSent, totalResponsesReceived: response?.data?.totalResponsesReceived, totalRemindersSent: response?.data?.totalRemindersSent });
             setLoading(false);
         } catch (error) {
             console.error(error);
@@ -148,7 +152,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     useEffect(() => {
         fetchSurveyList();
         fetchAddedCaseProjects();
-    }, [detailedCase?.caseId]);
+    }, [ detailedCase?.caseId ]);
 
     const handleUploadClick = (val) => {
         setSelectedEmail(val);
@@ -196,15 +200,20 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 >
                     <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                         <InputLabel sx={styles.label}>
-                            Case Surveys
+                            Case Summary
                         </InputLabel>
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={() => handleUploadClick("")} setSelectedEmail={selectedEmail}
+                            onClick={() => handleUploadClick("")}
+                            setSelectedEmail={selectedEmail}
                         >
                             Send Surveys
                         </Button>
+                    </Box>
+
+                    <Box>
+                        <SurveyInfoboxTable caseSurveyDetails={caseSurveyDetails} />
                     </Box>
                 </Box>
                 <Box>
@@ -216,6 +225,8 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 filledRows={filteredSurvey}
                                 handleShowSurveyDetails={handleShowSurveyDetails}
                                 handleSelectedSurveyId={handleSelectedSurveyId}
+                                fetchSurveyList={fetchSurveyList}
+                                getReminderStatusId={getReminderStatusId}
                             />
                         </Table>
                         {loading && (
@@ -244,7 +255,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         )}
                     </TableContainer>
                     <TablePagination
-                        rowsPerPageOptions={[5, 10, 25]}
+                        rowsPerPageOptions={[ 5, 10, 25 ]}
                         component="div"
                         count={filteredSurvey.length}
                         rowsPerPage={rowsPerPage}
@@ -254,7 +265,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
-            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} />
+            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} /> */}
             <Toaster />
         </>

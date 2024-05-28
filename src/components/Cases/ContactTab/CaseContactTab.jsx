@@ -16,8 +16,8 @@ const tableData = {
     "Email Address",
     "Title",
     "Role",
-    "Phone Number",
-    "Association",
+    // "Phone Number",
+    "Association Project",
     "Survey",
   ],
   rows: [
@@ -123,13 +123,9 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
       </Box>
       <Box>
         <TableContainer
-          sx={{
-            width: "100%",
-            overflowX: "auto",
-            maxHeight: "50vh",
-          }}
+         sx={{ height: 300 }}
         >
-          <Table sx={{ minWidth: 60 }} aria-label="simple table">
+          <Table  aria-label="simple table">
             <TableHeader tableData={tableData} />
             <CaseContactDetails
               data={filteredContact}

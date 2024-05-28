@@ -387,7 +387,7 @@ function TableIntro({
               )}
             </>
           )}
-          {/* <GoDownload style={styleConstants.filterDownloadStyle} /> */}
+
         </Box>
         {filterPanelOpen && (
           <FilterPanel

@@ -11,6 +11,7 @@ export const CaseContextProvider = ({ children }) => {
     const [ selectedCase, setSelectedCase ] = React.useState(null);
     const [ detailedCase, setDetailedCase ] = React.useState(null);
     const [ reqCaseId, setReqCaseId ] = React.useState(null);
+    const [loading, setLoading] = React.useState(false);
 
 
 
@@ -19,28 +20,20 @@ export const CaseContextProvider = ({ children }) => {
             const response1 = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
             )}/${id}/casedetails`);
-            console.log("Response :", response1?.data?.data?.casedetails);
             const singleCase = response1?.data?.data?.casedetails;
             setDetailedCase(singleCase);
-            console.log("singleCase :", singleCase);
         } catch (error) {
             console.error("Error fetching case by ID:", error);
         }
     };
 
-
-
-    useEffect(() => {
-        console.log("detailed Case :", detailedCase);
-    }, [ detailedCase ])
-
     useEffect(() => {
         getCaseById(selectedCase?.caseId)
-        console.log(selectedCase);
-        console.log(selectedCase?.caseId);
-    }, [ selectedCase ]);
+    }, [ selectedCase?.caseId ]);
 
     const getAllCases = async () => {
+        setLoading(true);
+        try{
         const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
         )}/cases`)
@@ -61,7 +54,11 @@ export const CaseContextProvider = ({ children }) => {
             createdOn: FormatDatetime(elemnt?.createdOn).split("T")[ 0 ].split(' ')[ 0 ],
         }))
         setCaseData(caseList);
+        setLoading(false);
         return caseList;
+    }catch(error){
+        setLoading(false);
+    }
     };
 
     const getCaseOnLanding = () => {
@@ -69,10 +66,6 @@ export const CaseContextProvider = ({ children }) => {
         const value = queryParams.get('caseId');
         setReqCaseId(value);
         getCaseById(value);
-        console.log("caseData :", caseData)
-        // handleSelectedCase(caseData.filter((el) => {
-        //     el?.caseId === value;
-        // }))
     }
     useEffect(() => {
         getCaseOnLanding();
@@ -90,7 +83,8 @@ export const CaseContextProvider = ({ children }) => {
                 selectedCase,
                 handleSelectedCase,
                 getCaseById,
-                detailedCase
+                detailedCase,
+                loading
             }}
         >{children}
         </CaseContext.Provider>)

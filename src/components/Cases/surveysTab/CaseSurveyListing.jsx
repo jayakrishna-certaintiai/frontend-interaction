@@ -47,7 +47,7 @@ const tableData = {
 
 
 
-const CaseSurveyListing = ({ handleShowSurveyDetails, handleSelectedSurveyId, filledRows = [] }) => {
+const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSurveyDetails, handleSelectedSurveyId, filledRows = [] }) => {
 
     // console.log("filledRows", filledRows);
     const [ anchorEl, setAnchorEl ] = useState(null);
@@ -91,6 +91,10 @@ const CaseSurveyListing = ({ handleShowSurveyDetails, handleSelectedSurveyId, fi
         })
     }, [ allStatus ])
 
+    React.useEffect(() => {
+        getReminderStatusId(reminderStatusId);
+    }, [ reminderStatusId ])
+
     const handleClick = (event, index) => {
         setAnchorEl(event.currentTarget);
         setSelectedIndex(index);
@@ -114,40 +118,43 @@ const CaseSurveyListing = ({ handleShowSurveyDetails, handleSelectedSurveyId, fi
     // );
 
 
-    const handleSendReminder = async () => {
+    const handleSendReminder = async (surveyId) => {
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/updatesurvey`,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: reminderStatusId,
                 }
             );
+            fetchSurveyList();
         } catch (err) {
             console.log(err);
         }
     }
 
-    const handleRevokeAccess = async () => {
+    const handleRevokeAccess = async (surveyId) => {
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/updatesurvey`,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: revokeStatusId,
                 }
             );
+            fetchSurveyList();
         } catch (err) {
             console.log(err);
         }
     }
 
-    const handleGrantAccess = async () => {
+    const handleGrantAccess = async (surveyId) => {
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/updatesurvey`,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: grantStatusId,
                 }
             );
+            fetchSurveyList();
         } catch (err) {
             console.log(err);
         }
@@ -186,14 +193,14 @@ const CaseSurveyListing = ({ handleShowSurveyDetails, handleSelectedSurveyId, fi
                                 sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
                                 onClick={(event) => handleClick(event, rowIndex)}
                             />
-                            {row.status === "Sent" ? (
+                            {row.status === "Sent" || row.status === "Granted" || row.status === "Reminder Sent" ? (
                                 <Menu
                                     anchorEl={anchorEl}
                                     open={Boolean(anchorEl) && selectedIndex === rowIndex}
                                     onClose={handleClose}
                                 >
-                                    <MenuItem onClick={handleSendReminder}>Send Reminder</MenuItem>
-                                    <MenuItem onClick={handleRevokeAccess}>Revoke Access</MenuItem>
+                                    <MenuItem onClick={() => handleSendReminder(row.surveyId)}>Send Reminder</MenuItem>
+                                    <MenuItem onClick={() => handleRevokeAccess(row.surveyId)}>Revoke Access</MenuItem>
                                 </Menu>
                             ) : row.status === "Revoked" ? (
                                 <Menu
@@ -201,7 +208,7 @@ const CaseSurveyListing = ({ handleShowSurveyDetails, handleSelectedSurveyId, fi
                                     open={Boolean(anchorEl) && selectedIndex === rowIndex}
                                     onClose={handleClose}
                                 >
-                                    <MenuItem onClick={handleGrantAccess}>Grant Access</MenuItem>
+                                    <MenuItem onClick={() => { handleGrantAccess(row.surveyId) }}>Grant Access</MenuItem>
                                 </Menu>
                             ) : null}
                         </TableCell>
