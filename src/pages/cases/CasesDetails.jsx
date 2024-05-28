@@ -86,7 +86,7 @@ function CaseDetails() {
     // { name: "Details", isAuth: useHasAccessToFeature("F034", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Surveys", isAuth: useHasAccessToFeature("F035", "P000000003") },
-    { name: "Contacts", isAuth: useHasAccessToFeature("F036", "P000000003") },
+    { name: "Technical Summary", isAuth: useHasAccessToFeature("F036", "P000000003") },
     // { name: "Documentation", isAuth: useHasAccessToFeature("F037", "P000000003"), },
   ];
 
@@ -485,7 +485,7 @@ function CaseDetails() {
                 ))}
               {/* <CaseSurveyListing */}
               {useHasAccessToFeature("F035", "P000000003") &&
-                selectedTab === "Contacts" && (
+                selectedTab === "TechnicalSummary" && (
                   <CaseContactTab company={detailedCase?.companyId} />
                 )}
               {/* {useHasAccessToFeature("F037", "P000000003") &&
