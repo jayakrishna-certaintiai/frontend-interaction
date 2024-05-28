@@ -21,7 +21,6 @@ import { CaseContext } from "../../context/CaseContext";
 const tableData = {
   columns: [
     "Case Code",
-    "Status",
     "Case type",
     "Client",
     "Location",

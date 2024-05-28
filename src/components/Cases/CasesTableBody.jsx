@@ -88,7 +88,6 @@ function CasesTableBody({ data }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <CasesTableCell name={row?.caseCode} id={row?.caseId} sCase={row} />
-            <TableCell sx={cellStyle}>{row?.status}</TableCell>
             <TableCell sx={cellStyle}>
               {row.caseType || ""}{" "}
               <span>
