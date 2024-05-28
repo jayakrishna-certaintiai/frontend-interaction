@@ -1,24 +1,24 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Grid, Paper, Typography, Button, Box, Modal } from '@mui/material';
+import { Typography, Button, Box, Modal, Divider, Tooltip, tooltipClasses } from '@mui/material';
 import TextareaAutosize from 'react-textarea-autosize';
 import toast, { Toaster } from "react-hot-toast";
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { styled } from '@mui/material/styles';
 
 let questions = [
-    { questionId: 11, question: "What is the capital of India?", answer: "New Delhi" },
-    { questionId: 22, question: "Who wrote the book '1984'?", answer: "George Orwell" },
-    { questionId: 33, question: "What is the chemical symbol for Hydrogen?", answer: "jojo" },
-    { questionId: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci" },
+    { questionId: 11, question: "What is the capitalProject Name: Auto Generation of Health Records me: Auto Generation of Health Records me: Auto Generation of Health Records    of India ? ", answer: "New Delhi", info: 'Provide a brief description of the field of science or technology that the project relates to. The following terminology will help you complete the description. Science is the systematic study of the nature and behaviour of the physical and material universe.' },
+    { questionId: 22, question: "Who wrote the book '1984'?", answer: "George Orwell", info: 'Pune' },
+    { questionId: 33, question: "What is the chemical symbol for Hydrogen?", answer: "jojo", info: 'kolkata' },
+    { questionId: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci", info: 'mumbai' },
 ];
-
 const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
-    const [currentQuestion, setCurrentQuestion] = useState(0);
+    // const [currentQuestion, setCurrentQuestion] = useState(0);
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
-    const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
+    const [questionsResponse, setQuestionsResponse] = useState(questions);
     const [unansweredQuestions, setUnansweredQuestions] = useState([]);
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmationPage, setConfirmationPage] = useState(false);
@@ -30,13 +30,11 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
         }
     }, [rightPanelRef.current]);
 
-    const handleQuestionClick = (index) => {
-        setCurrentQuestion(index);
-    };
 
-    const handleAnswerChange = (event) => {
+    const handleAnswerChange = (index, event) => {
         const newAnswers = [...questionsResponse];
-        newAnswers[currentQuestion].answer = event.target.value;
+        newAnswers[index].answer = event.target.value;
+        // setCurrentQuestion(index);
         setQuestionsResponse(newAnswers);
     };
 
@@ -56,7 +54,6 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
             toast.error(error?.response?.data.message || 'Failed to save answer !');
             console.error(error);
         }
-        console.log(`Saved answer for question ${currentQuestion + 1}: ${questionsResponse[currentQuestion].answer}, ${questionsResponse[currentQuestion].questionId}`);
     };
 
     const unanswered = questionsResponse
@@ -156,7 +153,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
                 </Box>
                 <Typography variant="h4" gutterBottom>Thank you for taking the survey. Your feedback is important to us!</Typography>
                 <Typography variant="h6" gutterBottom>Review your responses before submission:</Typography>
-                <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%' , paddingBottom: '5rem' }}>
+                <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%', paddingBottom: '5rem' }}>
                     {questionsResponse.map((question, index) => (
                         <Box key={question.questionId} sx={{ mb: 2 }}>
                             <Typography variant="body1" gutterBottom><strong>Q{index + 1}:</strong> {question.question}</Typography>
@@ -168,75 +165,83 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
         );
     }
 
-    return (
-        <Grid container spacing={2}>
-            {/* Left Panel */}
-            <Grid item xs={3}>
-                <Paper>
-                    <Typography variant="h6" align="center" gutterBottom>Survey</Typography>
-                    <Box sx={{ maxHeight: '58vh', overflowY: 'auto', alignItems: "center", }}>
-                        {questionsResponse.map((question, index) => (
-                            <Typography
-                                key={question?.questionId}
-                                variant="body1"
-                                sx={{
-                                    cursor: "pointer",
-                                    padding: "0.7rem",
-                                    backgroundColor: index === currentQuestion ? "#29B1A880" : "inherit",
-                                    alignItems: "center",
-                                    fontSize: 24,
-                                    display: 'flex',
-                                    color: '#35948e',
-                                    fontWeight: "bold",
-                                    '&:hover': {
-                                        backgroundColor: '#cef5f2',
-                                    },
-                                }}
-                                onClick={() => handleQuestionClick(index)}
-                            >
-                                {`Q${index + 1}`}
-                                {question.answer.trim() !== "" && (
-                                    <CheckCircleIcon sx={{ color: 'green', marginLeft: 1 }} />
-                                )}
-                            </Typography>
-                        ))}
-                    </Box>
-                </Paper>
-                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 2, paddingBottom: '0.7rem' }}>
-                    <Button variant="contained" color="primary" onClick={handleSubmit} style={{ backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8' }}>
-                        Submit
-                    </Button>
-                </Box>
-            </Grid>
+    const HtmlTooltip = styled(({ className, ...props }) => (
+        <Tooltip {...props} classes={{ popper: className }} arrow placement="left"/>
+    ))(({ theme }) => ({
+        [`& .${tooltipClasses.tooltip}`]: {
+            backgroundColor: '#f5f5f9',
+            color: 'rgba(0, 0, 0, 0.87)',
+            maxWidth: 400,
+            fontSize: theme.typography.pxToRem(12),
+            border: '1px solid #dadde9',
+        },
+    }));
 
-            {/* Right Panel */}
-            <Grid item xs={8.5} paddingBottom={'5rem'}>
-                <Paper ref={rightPanelRef}>
-                    <Typography
-                        variant='h6'
-                        gutterBottom
-                        sx={{ fontSize: 20, padding: '0.5rem' }}
-                    >
-                        {questionsResponse[currentQuestion]?.question}
-                    </Typography>
-                    <Box >
+    return (
+        <Box >
+            <Box
+                onClick={scrollToBottom}
+                style={{
+                    position: 'fixed',
+                    bottom: '6rem',
+                    right: '4rem',
+                    width: 50,
+                    height: 50,
+                    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                    borderRadius: '50%',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    color: 'white',
+                    cursor: 'pointer',
+                    transition: 'background-color 0.3s ease'
+                }}
+                onMouseEnter={e => e.currentTarget.style.backgroundColor = '#29B1A8'}
+                onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'}
+            >
+                <ArrowDownwardIcon />
+            </Box>
+            <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%', }}>
+                {questionsResponse.map((question, index) => (
+                    <Box key={question?.questionId} >
+                        <Typography variant="body1" gutterBottom>
+                            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span style={{ fontSize: "16px" }}><strong>{index + 1}:</strong> {question?.question}</span>
+                            
+                                <HtmlTooltip
+                                    title={
+                                        <React.Fragment>
+                                            {/* {question?.info} */}
+                                            { question?.info.split('.').map((sentence, index) => (
+                                                <div key={index}>
+                                                    • {sentence}.
+                                                    <br />
+                                                </div>
+                                            ))}
+                                        </React.Fragment>
+                                    }
+                                >
+                                    <InfoOutlinedIcon sx={{ cursor: 'pointer' }} />
+                                </HtmlTooltip>
+                            </Box>
+                        </Typography>
                         <TextareaAutosize
                             minRows={4}
-                            style={{ width: '100%', maxWidth: maxWidth, minWidth: maxWidth, border: "solid #29B1A880 5px", padding: '8px' }}
-                            value={questionsResponse[currentQuestion]?.answer}
-                            onChange={handleAnswerChange}
+                            style={{ width: '100%', border: "solid #29B1A880 1px", padding: '8px' }}
+                            value={questionsResponse[index]?.answer}
+                            onChange={(e) => handleAnswerChange(index, e)}
                             placeholder="Type your answers here..."
                         />
+                        <Divider sx={{ borderRadius: 1, padding: "10px" }} />
                     </Box>
-
-                    <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 2, paddingBottom: '0.7rem' }}>
-                        <Button variant="contained" color="primary" onClick={handleSaveAnswer} style={{ backgroundColor: questionsResponse[currentQuestion]?.answer.trim() === "" ? '#9e9e9e' : '#29B1A8' }}>
-                            Save
-                        </Button>
-                    </Box>
-                </Paper>
-            </Grid>
-
+                ))}
+            </Box>
+            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 3, paddingBottom: 3 }}>
+                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
+                    Submit
+                </Button>
+            </Box>
+            <Toaster />
             {/* Modal for unanswered questions */}
             <Modal open={modalOpen} onClose={handleClose}>
                 <Box sx={{
@@ -259,7 +264,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
                     </Typography>
                     <ul>
                         {unansweredQuestions.map((q, index) => (
-                            <li key={index}>Q{q}</li>
+                            <li key={index}><b>Q{q}</b></li>
                         ))}
                     </ul>
                     <Box sx={{ display: 'flex', justifyContent: 'center', }}>
@@ -269,8 +274,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
                     </Box>
                 </Box>
             </Modal>
-            <Toaster />
-        </Grid>
+        </Box>
     );
 };
 

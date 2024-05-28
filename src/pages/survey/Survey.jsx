@@ -2,11 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { CompanyLogo } from "../../constants/Baseurl";
 import CertaintiIcon from "../../assets/login-certainti.png";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
-import { Email } from '@mui/icons-material';
 import SurveyQuestions from './surveyComponent/SurveyQuestions';
 import SurveyOtpPage from './surveyComponent/SurveyOtpPage';
 import { Divider } from '@mui/material';
-import { color } from 'highcharts';
 import { useLocation } from 'react-router-dom';
 import { BaseURL } from "../../constants/Baseurl";
 import axios from 'axios';
@@ -21,12 +19,13 @@ const Survey = () => {
         name: 'Sharad Kelkar',
         company: 'RESDEV Tax Consultants',
         userEmail: 'sh***.***kar@in******sols.uk',
-        createdBy: 'Pushpa Lakkala',
-        sentBy: 'Pushpa.lakkala@resdev.com',
         supportEmail: 'support@certainti.ai',
         projectName: 'Auto Generation of Health Records',
         clientName: 'Infinity Solutions, United Kingdom',
-        surveyDate: '24th April 2024',
+        projectId: '234234',
+        projectManager: 'Richard malik',
+        technicalContact: 'John joyguru',
+        assesmentYear: '2024'
     });
     const [authOtpError, setAuthOtpError] = useState();
     const [urlValid, setUrlValid] = useState(false);
@@ -63,9 +62,9 @@ const Survey = () => {
                     otp: otp
                 }
             );
-            const questionsAndANswers = response?.data?.data?.questionsAndANswers?.map((element, index)=>{
-                if(element?.answer === null){
-                    return(
+            const questionsAndANswers = response?.data?.data?.questionsAndANswers?.map((element, index) => {
+                if (element?.answer === null) {
+                    return (
                         {
                             "questionId": element.questionId,
                             "question": element.question,
@@ -74,7 +73,7 @@ const Survey = () => {
                         }
                     )
                 }
-                return(
+                return (
                     {
                         "questionId": element.questionId,
                         "question": element.question,
@@ -105,36 +104,41 @@ const Survey = () => {
             <div style={{
                 justifyContent: 'center',
                 fontSize: 26,
-                color: '#29B1A8', // Change the text color to blue
-                padding: '10px', // Add padding of 10px
-                backgroundColor: '#f8f9fa' // Set a light grey background color
+                color: '#29B1A8', 
+                padding: '10px', 
+                backgroundColor: '#f8f9fa'
             }}>
                 {verifyMessage}
             </div>
 
             :
             <div>
-                <header style={{ top: 0, left: 0, right: 0, zIndex: 100, padding: '1em', width: '100%' }}>
-                    <img src={CompanyLogo || defaultCompanyLogo} alt="RESDEV Logo" style={{ width: '100px' }} />
+                <header style={{ top: 0, zIndex: 100, padding: '1em', width: '100%', textAlign: 'center' }}>
+                    <img src={CompanyLogo || defaultCompanyLogo} alt="RESDEV Logo" style={{ width: '150px' }} />
                     {isValidate &&
                         <>
-                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <div >{pageDetails?.name}</div>
-                                <div>{pageDetails?.clientName}</div>
-                            </div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '5px' }}>
-                                <div>Project Name - {pageDetails?.projectName}</div>
-                                <div>
-                                    {pageDetails?.surveyDate}
+                            <div style={{ fontSize: '24px', padding: '5px' }}>{pageDetails?.clientName}</div>
+                            <Divider style={{ borderColor: '#29B1A8', }} />
+                            <div style={{ padding: '5px' }}>
+                                <div style={{ fontSize: '18px', padding: '4px' }}>Project R&D Assessment Survey - FY{pageDetails?.assesmentYear}</div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                    <div style={{ textAlign: 'left' }}>
+                                        <div style={{ fontSize: '14px' }}>Project ID: {pageDetails?.projectId}</div>
+                                        <div style={{ fontSize: '14px' }}>Project Name: {pageDetails?.projectName}</div>
+                                    </div>
+                                    <div>
+                                        <div style={{ fontSize: '14px' }}>Project Manager: {pageDetails?.projectManager}</div>
+                                        <div style={{ fontSize: '14px' }}>Technical Contact: {pageDetails?.technicalContact}</div>
+                                    </div>
                                 </div>
                             </div>
-                            <Divider style={{ borderColor: '#29B1A8', borderWidth: '1px', }} />
+                            <Divider style={{ borderColor: '#29B1A8', borderWidth: '1.5px', }} />
                         </>
                     }
                 </header>
 
                 {isValidate ?
-                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode}/>
+                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} />
                     :
                     <SurveyOtpPage
                         pageDetails={pageDetails}
@@ -143,17 +147,15 @@ const Survey = () => {
                     />
                 }
 
-                <footer style={{ position: 'fixed', bottom: 0, left: 0, right: 0, padding: '1em', width: '100%' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <div style={{ paddingTop: '1em' }}>Created by - {pageDetails?.createdBy}</div>
-                        <div>
-                            Powered by <img src={CertaintiIcon} alt="Certaintini Logo" style={{ width: '150px' }} />
+                <Divider style={{ borderColor: '#29B1A8', }} />
+                <footer style={{ zIndex: 100, bottom: 0, left: 0, right: 0, padding: '1em', width: '100%' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div style={{ display: 'flex', alignItems: 'center' }}>
+                            <span style={{ paddingRight: '4px', fontSize:'10px' }}> Powered by </span>
+                            <img src={CertaintiIcon} alt="Certaintini Logo" style={{ width: '150px' }} />
                         </div>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <div>Sent by - {pageDetails?.sentBy}</div>
                         <div>
-                            for any queries, suggestions and raising issues please write to us -
+                            For any queries, please contact -
                             <a href={`mailto:${pageDetails?.supportEmail}`} style={{ color: '#29B1A8' }}> {pageDetails?.supportEmail}</a>
                         </div>
                     </div>
