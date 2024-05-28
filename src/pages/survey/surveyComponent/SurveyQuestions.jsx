@@ -18,7 +18,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     // const [currentQuestion, setCurrentQuestion] = useState(0);
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
-    const [questionsResponse, setQuestionsResponse] = useState(questions);
+    const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
     const [unansweredQuestions, setUnansweredQuestions] = useState([]);
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmationPage, setConfirmationPage] = useState(false);
