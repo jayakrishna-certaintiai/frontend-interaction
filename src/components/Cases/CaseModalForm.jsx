@@ -349,9 +349,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                   value={addProjectFormik.values.caseDescription}
                   onChange={addProjectFormik.handleChange}
                 />
-              </Box>
-            {/* // )} */}
-            
+              </Box> 
           </Box>
           <CaseExitsModal
             forceCaseAdd={forceCaseAdd}
