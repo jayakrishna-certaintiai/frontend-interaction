@@ -204,6 +204,7 @@ function NewSurveysInteractionModal({
     };
 
     const getSelectedProjects = (selectedProjects) => {
+        console.log("getSelectedProjects", selectedProjects);
         setSelectedProjects(selectedProjects);
     }
 
@@ -278,73 +279,9 @@ function NewSurveysInteractionModal({
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
                     <Box>
                         <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} />
-                        {/* <div style={styles.divStyle}>
-                            <div style={styles.divTitleStyle}>Projects</div>
-                            <Select
-                                multiple
-                                sx={{ ...styles.inputBase, border: "none" }}
-                                placeholder="Select projects"
-                                value={selectedProjects}
-                                onChange={(e) => {
-                                    setSelectedProjects(e.target.value);
 
-                                    const selectedTo = e.target.value.map(project => {
-                                        const foundProject = caseProjects.find(p => p.caseProjectId === project);
-                                        return foundProject ? foundProject.email : "";
-                                    });
-                                    addNewInteractionFormik.setFieldValue("interactionTo", selectedTo);
-                                }}
-                            >
-                                {caseProjects?.filter((project, index) => {
-                                    return (project.sendSurvey === true);
-                                }).map((project, index) => (
-                                    <MenuItem key={index} value={project.caseProjectId}>
-                                        {project.projectName}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                        </div> */}
-                        {/* <div style={styles.divStyle}>
-                            <div style={styles.divTitleStyle}>To</div>
-                            <EmailInput
-                                name="interactionTo"
-                                defaultValue={addNewInteractionFormik.values.interactionTo.join(', ')}
-                                formik={addNewInteractionFormik}
-                                value={addNewInteractionFormik.values.interactionTo.join(', ')}
-
-                            />
-                        </div> */}
-                        {/* <div style={styles.divStyle}>
-                            <div style={styles.divTitleStyle}>CC</div>
-                            <EmailInput
-                                name="ccRecipients"
-                                defaultValue={addNewInteractionFormik.values.ccRecipients ? addNewInteractionFormik.values.ccRecipients.join(', ') : ""}
-                                formik={addNewInteractionFormik}
-                            />
-                        </div> */}
                     </Box>
 
-                    {/* <TextField
-                        multiline
-                        rows={7}
-                        placeholder="Write a message"
-                        variant="outlined"
-                        fullWidth
-                        value={addNewInteractionFormik.values.interactionDesc}
-                        onChange={addNewInteractionFormik.handleChange}
-                        name="interactionDesc"
-                        sx={{
-                            marginTop: 2,
-                            marginBottom: 2,
-                            borderRadius: "10px",
-                            "& .MuiOutlinedInput-root": {
-                                borderRadius: "10px",
-                            },
-                            width: "95%",
-                            margin: "auto",
-                            display: "block",
-                        }}
-                    /> */}
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
                         <p>{new Date(Date.now()).toLocaleDateString()}</p>
                         <Box sx={styles.buttonBox}>

@@ -80,17 +80,17 @@ function SurveyInfoboxTable({ info, caseSurveyDetails }) {
                         <TableBody>
                             <TableRow sx={styles.tableRow}>
                                 <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : "23"}
+                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : ""}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : "2"}
+                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : ""}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
 
-                                    {caseSurveyDetails?.totalResponsesReceived ? caseSurveyDetails?.totalResponsesReceived : "13"}
+                                    {caseSurveyDetails?.totalResponsesReceived ? caseSurveyDetails?.totalResponsesReceived : ""}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalRemindersSent ? caseSurveyDetails?.totalRemindersSent : "13"}
+                                    {caseSurveyDetails?.totalRemindersSent ? caseSurveyDetails?.totalRemindersSent : ""}
                                 </TableCell>
 
                             </TableRow>

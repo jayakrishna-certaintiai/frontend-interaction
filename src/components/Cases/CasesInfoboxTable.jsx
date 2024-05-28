@@ -115,16 +115,16 @@ function CaseInfoboxTable({ info, row }) {
               <TableRow sx={styles.tableRow}>
 
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : `${new Intl.NumberFormat('en-US').format(227618)}`}
+                  {detailedCase?.totalEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : `${new Intl.NumberFormat('en-US').format(75112884.00)}`}
+                  {detailedCase?.totalCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : `${new Intl.NumberFormat('en-US').format(134646)}`}
+                  {detailedCase?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : `${new Intl.NumberFormat('en-US').format(4443318.00)}`}
+                  {detailedCase?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
                 </TableCell>
               </TableRow>
             </TableBody>

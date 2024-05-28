@@ -156,26 +156,21 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
     }
 
-    // React.useEffect(() => {
-    //     getSelectedProjects(surveyProjects);
-    // }, [ surveyProjects ])
+
 
 
     const fetchData = async () => {
         setLoading(true);
         setCompanyProjects([]);
         try {
-            if (detailedCase.companyId) {
-                const queryParams = new URLSearchParams();
-                if (detailedCase?.companyId) queryParams.append("clientId", detailedCase.companyId);
-                if (detailedCase?.accountingYear) queryParams.append("accountingYear", detailedCase.accountingYear);
-                const queryString = queryParams.toString();
-                const response3 = await axios.get(
-                    `${BaseURL}/api/v1/case/${localStorage.getItem(
-                        "userid"
-                    )}/projects${queryString ? `?${queryString}` : ""}`
+            if (detailedCase?.caseId) {
+
+                const response = await axios.get(
+                    `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
+                    }/projects`
                 );
-                setCompanyProjects(response3.data.data);
+                setCompanyProjects(response.data.data);
+                // setCompanyProjects(response3.data.data);
                 setSelected([]);
                 setLoading(false);
                 setPage(0);
@@ -193,13 +188,13 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
     };
 
-    useEffect(() => {
-        fetchData();
-    }, [ company ]);
+    // useEffect(() => {
+    //     fetchData();
+    // }, [ company ]);
 
     useEffect(() => {
         fetchData();
-    }, []);
+    }, [ detailedCase?.caseId ]);
 
     useEffect(() => {
         if (companyProjects) {
@@ -223,7 +218,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         setSelected([]);
     };
 
-    const handleClick = (event, id, disabled, row) => {
+    const handleClick = (event, id, row) => {
 
         const selectedIndex = selected.indexOf(id);
         let newSelected = [];
@@ -241,6 +236,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
         setSelected(newSelected);
         if (event.target.checked) {
+            console.log("row.caseProjectId", row.caseProjectId);
             setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
@@ -305,12 +301,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     }, [ selected ]);
 
 
-    // const handleSurveyClick = (event, project) => {
-    //     setSurveyProjects([ ...surveyProjects, project.caseProjectId ]);
-    // }
+
 
     return (
-        // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
@@ -418,8 +412,8 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row.projectId, !!row.caseId, row);
-                                                // handleSurveyClick(event, row);
+                                                handleClick(event, row.projectId, row);
+                                                // handleClick(event, row);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
@@ -459,7 +453,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                         </TableRow>
                                     );
                                 })}
-                            {/* {console.log(filteredProject)} */}
+
                         </TableBody>
                     </Table>
 
@@ -498,24 +492,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                     onRowsPerPageChange={handleChangeRowsPerPage}
                 />
             </Box>
-            {/* <Box sx={styles.buttonBox}>
-                <Button
-                    variant="contained"
-                    sx={styles.buttonStyle}
-                    onClick={handleClose}
-                >
-                    Cancel
-                </Button>
-                <Button
-                    variant="contained"
-                    sx={styles.uploadButtonStyle}
-                    onClick={() => getSelectedProjects(surveyProjects)}
-                    disabled={projectVal}
-                >
-                    Add Projects to Surveys
-                </Button>
-            </Box> */}
-            {/* <Toaster /> */}
+
         </Paper>
         // </Modal>
     );
@@ -523,4 +500,3 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
 export default SurveysAddProjectModal;
 
-// selectedCases list of all of the selected projects
