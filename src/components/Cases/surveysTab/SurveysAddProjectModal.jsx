@@ -124,23 +124,23 @@ const styles = {
     },
 };
 const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, getSelectedProjects }) => {
-    const [ search, setSearch ] = useState("");
-    const [ filteredProject, setFilteredProject ] = useState([]);
-    const [ companyProjects, setCompanyProjects ] = useState(null);
-    const [ selected, setSelected ] = React.useState([]);
-    const [ page, setPage ] = React.useState(0);
-    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
-    const [ loading, setLoading ] = useState(false);
-    const [ projectVal, setProjectVal ] = useState(false);
+    const [search, setSearch] = useState("");
+    const [filteredProject, setFilteredProject] = useState([]);
+    const [companyProjects, setCompanyProjects] = useState(null);
+    const [selected, setSelected] = React.useState([]);
+    const [page, setPage] = React.useState(0);
+    const [rowsPerPage, setRowsPerPage] = React.useState(5);
+    const [loading, setLoading] = useState(false);
+    const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    const [ surveyProjects, setSurveyProjects ] = useState([]);
+    const [surveyProjects, setSurveyProjects] = useState([]);
 
     React.useEffect(() => {
         if (surveyProjects) {
             getSelectedProjects(surveyProjects);
             console.log("surveyProjects", surveyProjects);
         }
-    }, [ surveyProjects ])
+    }, [surveyProjects])
 
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
@@ -194,7 +194,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
     useEffect(() => {
         fetchData();
-    }, [ detailedCase?.caseId ]);
+    }, [detailedCase?.caseId]);
 
     useEffect(() => {
         if (companyProjects) {
@@ -206,7 +206,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             );
             setFilteredProject(filteredData);
         }
-    }, [ companyProjects, search ]);
+    }, [companyProjects, search]);
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
@@ -237,7 +237,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         setSelected(newSelected);
         if (event.target.checked) {
             console.log("row.caseProjectId", row.caseProjectId);
-            setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
+            setSurveyProjects([...surveyProjects, row.caseProjectId]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
@@ -298,7 +298,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         if (selected.length !== 0) {
             setProjectVal(false);
         }
-    }, [ selected ]);
+    }, [selected]);
 
 
 
@@ -362,16 +362,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project ID
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
-                                    Sector
+                                    Project Id
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -389,7 +380,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    R&D Hours
+                                    SPOC Name
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -398,7 +389,43 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Value
+                                    SPOC Email
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Total Efforts(Hrs)
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Total Cost
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Total R&D Efforts(Hrs)
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Total R&D Cost
                                 </TableCell>
                             </TableRow>
                         </TableHead>
@@ -423,7 +450,6 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                             sx={{ cursor: "pointer" }}
                                         >
                                             <TableCell padding="checkbox">
-                                                {/* <Tooltip title={"Already associated with caseId- " + row?.caseCode || ''} disableHoverListener={!row?.caseCode}> */}
                                                 <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                     <Checkbox
                                                         color="success"
@@ -431,24 +457,33 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                         inputProps={{
                                                             "aria-labelledby": labelId,
                                                         }}
-                                                    // disabled={!!row?.caseCode}
                                                     />
                                                 </div>
-                                                {/* </Tooltip> */}
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.projectIdentifier}
+                                                {(row?.projectId || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.projectsIndustry || ""}
-                                            </TableCell>
-                                            <ContactTableCell id={row?.contactId} name={`${row?.FirstName + " " + row?.LastName}`} />
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.RnDHoursCumulative || ""}
+                                                {(row?.projectManager || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.TotalExpense || ""}
+                                                {(row?.spocName || "")}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {(row?.spocEmail || "")}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {(row?.totalEfforts || "")}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {(row?.totalCosts || "")}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {(row?.totalRnDEfforts || "")}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {(row?.totalRnDcost || "")}
                                             </TableCell>
                                         </TableRow>
                                     );
@@ -483,7 +518,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[ 5, 10, 25 ]}
+                    rowsPerPageOptions={[5, 10, 25]}
                     component="div"
                     count={filteredProject.length}
                     rowsPerPage={rowsPerPage}
