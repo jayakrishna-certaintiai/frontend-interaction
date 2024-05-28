@@ -284,15 +284,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Project Contact
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      ...styles?.cellStyle,
-                      backgroundColor: "#ECECEC",
-                    }}
-                  >
-                    Contact Email
+                    Project Id
                   </TableCell>
                   <TableCell
                     sx={{
@@ -301,7 +293,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    R&D Value
+                    Project Manager
                   </TableCell>
                   <TableCell
                     sx={{
@@ -310,7 +302,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Weight
+                    SPOC Name
                   </TableCell>
                   <TableCell
                     sx={{
@@ -319,7 +311,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Project Value
+                    SPOC Email
                   </TableCell>
                   <TableCell
                     sx={{
@@ -328,8 +320,44 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Survey Send
+                    Total Efforts(Hrs)
                   </TableCell>
+                  <TableCell
+                    sx={{
+                      ...styles?.cellStyle,
+                      textAlign: "left",
+                      backgroundColor: "#ECECEC",
+                    }}
+                  >
+                    Total Cost
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      ...styles?.cellStyle,
+                      textAlign: "left",
+                      backgroundColor: "#ECECEC",
+                    }}
+                  >
+                    Total R&D Efforts(Hrs)
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      ...styles?.cellStyle,
+                      textAlign: "left",
+                      backgroundColor: "#ECECEC",
+                    }}
+                  >
+                    Total R&D Cost
+                  </TableCell>
+                  {/* <TableCell
+                    sx={{
+                      ...styles?.cellStyle,
+                      textAlign: "left",
+                      backgroundColor: "#ECECEC",
+                    }}
+                  >
+                    Survey Status
+                  </TableCell> */}
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
@@ -359,81 +387,29 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           id={row?.projectId}
                           name={`${row?.projectName}`}
                         />
-                        {row?.FirstName + row?.LastName && row?.contactId ? (
-                          <ContactTableCell
-                            id={row?.contactId}
-                            name={`${row?.FirstName + " " + row?.LastName}`}
-                          />
-                        ) : (
-                          // <Box>
-                          <TableCell sx={styles?.cellStyle} onClick={() => setModalOpen(!modalOpen)}>
-                            <AddDataModal
-                              open={modalOpen}
-                              handleClose={handleModalClose1}
-                              // onAddContact={handleAddContact}
-                              // clients={clientsData}
-                              projectid={row?.projectId}
-                            />
-                            Please add contact
-                          </TableCell>
-                        )}
-
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.email || ""}
+                          {(row?.projectId || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.RnDExpenseCumulative || ""}
+                          {(row?.projectManager || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.RnDExpensePercentage || "") + "%"}
+                          {(row?.spocName || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.TotalExpense || ""}
+                          {(row?.spocEmail || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.surveyCode?.length > 0 ? "Yes" : ""}
+                          {(row?.totalEfforts || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          <MoreVertIcon
-                            sx={{
-                              color: "#9F9F9F",
-                              cursor: "pointer",
-                              transform:
-                                selectedIndex !== rowIndex
-                                  ? "none"
-                                  : "rotate(90deg)",
-                            }}
-                            onClick={(event) =>
-                              handleSubmenuClick(event, rowIndex)
-                            }
-                          />
-                          <Menu
-                            anchorEl={anchorEl}
-                            open={
-                              Boolean(anchorEl) && selectedIndex === rowIndex
-                            }
-                            onClose={handleAnchorClose}
-                          >
-                            {row?.surveyCode &&
-                              <MenuItem onClick={handleAnchorClose}>
-                                {row?.surveyCode}
-                              </MenuItem>
-                            }
-                            <MenuItem
-                              onClick={() =>
-                                handleRemoveProject(row?.projectId)
-                              }
-                            >
-                              Remove Project
-                            </MenuItem>
-                            <MenuItem
-                              onClick={() =>
-                                handleFlagProject(row?.projectId, row?.flag)
-                              }
-                            >
-                              {row?.flag ? "Remove Flag" : "Flag Project"}
-                            </MenuItem>
-                          </Menu>
+                          {(row?.totalCosts || "")}
+                        </TableCell>
+                        <TableCell sx={styles?.cellStyle}>
+                          {(row?.totalRnDEfforts || "")}
+                        </TableCell>
+                        <TableCell sx={styles?.cellStyle}>
+                          {(row?.totalRnDcost || "")}
                         </TableCell>
                       </TableRow>
                     );

@@ -122,7 +122,7 @@ const styles = {
         py: 1,
     },
 };
-const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects }) => {
+const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -188,7 +188,6 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
             const newSelected = filteredProject
-                .filter(row => !row?.caseId)
                 .map((n) => n.projectId);
             setSelected(newSelected);
             return;
@@ -196,11 +195,9 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
         setSelected([]);
     };
 
-    const handleClick = (event, id, disabled) => {
-        if (!disabled) {
+    const handleClick = (event, id) => { 
             const selectedIndex = selected.indexOf(id);
             let newSelected = [];
-
             if (selectedIndex === -1) {
                 newSelected = newSelected.concat(selected, id);
             } else if (selectedIndex === 0) {
@@ -213,8 +210,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                     selected.slice(selectedIndex + 1)
                 );
             }
-            setSelected(newSelected);
-        }
+            setSelected(newSelected);   
     };
 
     const handleChangePage = (event, newPage) => {
@@ -341,15 +337,6 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Sector
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
                                     Project Manager
                                 </TableCell>
                                 <TableCell
@@ -359,7 +346,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    R&D Hours
+                                    SPOC Name
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -368,7 +355,43 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Value
+                                    SPOC Email
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Total Efforts(Hrs)
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Total Cost
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Total R&D Efforts(Hrs)
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Total R&D Cost
                                 </TableCell>
                             </TableRow>
                         </TableHead>
@@ -382,7 +405,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row.projectId, !!row.caseId);
+                                                handleClick(event, row.projectId);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
@@ -392,7 +415,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                                             sx={{ cursor: "pointer" }}
                                         >
                                             <TableCell padding="checkbox">
-                                                <Tooltip title={"Already associated with caseId- " + row?.caseCode || ''} disableHoverListener={!row?.caseCode}>
+                                                {/* <Tooltip title={"Already associated with caseId- " + row?.caseCode || ''} disableHoverListener={!row?.caseCode}>
                                                     <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                         <Checkbox
                                                             color="primary"
@@ -400,24 +423,41 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                                                             inputProps={{
                                                                 "aria-labelledby": labelId,
                                                             }}
-                                                            disabled={!!row?.caseCode}
                                                         />
                                                     </div>
-                                                </Tooltip>
+                                                </Tooltip> */}
+                                                <Checkbox
+                                                    color="primary"
+                                                    checked={isItemSelected}
+                                                    inputProps={{
+                                                        "aria-labelledby": labelId,
+                                                    }}
+                                                />
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.projectIdentifier}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.projectsIndustry || ""}
-                                            </TableCell>
-                                            <ContactTableCell id={row?.contactId} name={`${row?.FirstName + " " + row?.LastName}`} />
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.RnDHoursCumulative || ""}
+                                                {row?.projectManager || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.TotalExpense || ""}
+                                                {row?.spocName || ""}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {row?.spocEmail || ""}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {row?.totalEfforts || ""}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {row?.totalCost || ""}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {row?.totalRnDEfforts || ""}
+                                            </TableCell>
+                                            <TableCell sx={styles?.cellStyle}>
+                                                {row?.totalRnDCost || ""}
                                             </TableCell>
                                         </TableRow>
                                     );
