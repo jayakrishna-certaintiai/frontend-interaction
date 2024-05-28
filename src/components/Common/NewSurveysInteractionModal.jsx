@@ -204,7 +204,7 @@ function NewSurveysInteractionModal({
     };
 
     const getSelectedProjects = (selectedProjects) => {
-        setSelectedProjects(selectedProjects)
+        setSelectedProjects(selectedProjects);
     }
 
     const newInteraction = async (values) => {

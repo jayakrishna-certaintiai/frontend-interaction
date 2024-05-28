@@ -144,6 +144,9 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
+            const newSelected = filteredProject
+                .map((n) => n.caseId);
+            setSelected(newSelected);
             const allProjects = filteredProject.map(f => {
                 return f.caseProjectId;
             })
@@ -213,7 +216,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
             const newSelected = filteredProject
-                .map((n) => n.caseProjectId);
+                .map((n) => n.caseId);
             setSelected(newSelected);
             return;
         }
@@ -340,7 +343,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                     sx={{ backgroundColor: "#ECECEC" }}
                                 >
                                     <Checkbox
-                                        color="primary"
+                                        color="success"
                                         onChange={(e) => {
                                             handleSurveySelectAllClick(e);
                                         }}
