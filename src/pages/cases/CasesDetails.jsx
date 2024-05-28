@@ -475,7 +475,7 @@ function CaseDetails() {
                   //   // latestUpdateTime={latestRnDUpdateTime?.difference}
                   // />
                   showSurveysListing ?
-                    <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} /> :
+                    <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
                     <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
                 )}
               {/* <CaseSurveyListing */}

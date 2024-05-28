@@ -71,7 +71,8 @@ function SurveyInfoboxTable({ info, caseSurveyDetails }) {
                     <Table sx={styles.tableStyle} aria-label="simple table">
                         <TableHead>
                             <TableRow>
-                                <TableCell sx={styles.tableHeadCell}>Total Surveys Sent</TableCell>
+                                <TableCell sx={styles.tableHeadCell}>Total Surveys (Sent)</TableCell>
+                                <TableCell sx={styles.tableHeadCell}>Total Surveys (Not Sent)</TableCell>
                                 <TableCell sx={styles.tableHeadCell}>Total Responses Received</TableCell>
                                 <TableCell sx={styles.tableHeadCell}>Total Reminders Sent</TableCell>
                             </TableRow>
@@ -80,6 +81,9 @@ function SurveyInfoboxTable({ info, caseSurveyDetails }) {
                             <TableRow sx={styles.tableRow}>
                                 <TableCell sx={styles.tableCell}>
                                     {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : "23"}
+                                </TableCell>
+                                <TableCell sx={styles.tableCell}>
+                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : "2"}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
 

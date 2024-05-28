@@ -80,7 +80,7 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId }) => {
+const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const [ filteredSurvey, setFilteredSurvey ] = React.useState([]);
     const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
     const [ page, setPage ] = React.useState(0);
@@ -205,7 +205,8 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={() => handleUploadClick("")} setSelectedEmail={selectedEmail}
+                            onClick={() => handleUploadClick("")}
+                            setSelectedEmail={selectedEmail}
                         >
                             Send Surveys
                         </Button>
@@ -264,7 +265,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
-            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} />
+            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} /> */}
             <Toaster />
         </>

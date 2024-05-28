@@ -122,15 +122,15 @@ const styles = {
         py: 1,
     },
 };
-const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects }) => {
-    const [search, setSearch] = useState("");
-    const [filteredProject, setFilteredProject] = useState([]);
-    const [companyProjects, setCompanyProjects] = useState(null);
-    const [selected, setSelected] = React.useState([]);
-    const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
-    const [loading, setLoading] = useState(false);
-    const [projectVal, setProjectVal] = useState(false);
+const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects }) => {
+    const [ search, setSearch ] = useState("");
+    const [ filteredProject, setFilteredProject ] = useState([]);
+    const [ companyProjects, setCompanyProjects ] = useState(null);
+    const [ selected, setSelected ] = React.useState([]);
+    const [ page, setPage ] = React.useState(0);
+    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
+    const [ loading, setLoading ] = useState(false);
+    const [ projectVal, setProjectVal ] = useState(false);
     const { detailedCase } = useContext(CaseContext);
 
     const fetchData = async () => {
@@ -167,7 +167,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
 
     useEffect(() => {
         fetchData();
-    }, [company]);
+    }, [ company ]);
 
     useEffect(() => {
         fetchData();
@@ -183,7 +183,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
             );
             setFilteredProject(filteredData);
         }
-    }, [companyProjects, search]);
+    }, [ companyProjects, search ]);
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
@@ -271,7 +271,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
         if (selected.length !== 0) {
             setProjectVal(false);
         }
-    }, [selected]);
+    }, [ selected ]);
 
     return (
         // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -400,7 +400,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                                                             inputProps={{
                                                                 "aria-labelledby": labelId,
                                                             }}
-                                                            disabled={!!row?.caseCode}
+                                                            disabled={row?.caseCode}
                                                         />
                                                     </div>
                                                 </Tooltip>
@@ -451,7 +451,7 @@ const CaseAddProjectModal = ({ open, company, handleClose,fetchAddedCaseProjects
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[5, 10, 25]}
+                    rowsPerPageOptions={[ 5, 10, 25 ]}
                     component="div"
                     count={filteredProject.length}
                     rowsPerPage={rowsPerPage}
