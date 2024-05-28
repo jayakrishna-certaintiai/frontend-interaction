@@ -33,7 +33,7 @@ import CaseContactTab from "../../components/Cases/ContactTab/CaseContactTab";
 import AddDataModal from "../../components/Cases/ContactTab/AddDataModal";
 import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuestionDetails";
 // import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
-import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
+// import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 
@@ -483,6 +483,16 @@ function CaseDetails() {
                     reminderStatusId={reminderStatusId}
                   />
                 ))}
+                {selectedTab === "Surveys" && (
+                  //   <RndExpenseTab
+                  //   // data={contactRnd}
+                  //   // modifiedBy={contactRnd?.modifiedBy}
+                  //   // latestUpdateTime={latestRnDUpdateTime?.difference}
+                  // />
+                  showSurveysListing ?
+                    <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
+                    <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
+                )}
               {/* <CaseSurveyListing */}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "TechnicalSummary" && (

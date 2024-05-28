@@ -167,7 +167,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     useEffect(() => {
         fetchData();
-    }, [company]);
+    }, [ company ]);
 
     useEffect(() => {
         fetchData();
@@ -183,7 +183,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             );
             setFilteredProject(filteredData);
         }
-    }, [companyProjects, search]);
+    }, [ companyProjects, search ]);
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
@@ -267,7 +267,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         if (selected.length !== 0) {
             setProjectVal(false);
         }
-    }, [selected]);
+    }, [ selected ]);
 
     return (
         // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -491,7 +491,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[5, 10, 25]}
+                    rowsPerPageOptions={[ 5, 10, 25 ]}
                     component="div"
                     count={filteredProject.length}
                     rowsPerPage={rowsPerPage}
