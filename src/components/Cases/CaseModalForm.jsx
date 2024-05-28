@@ -29,7 +29,7 @@ const styles = {
     borderRadius: "20px",
     margin: "auto",
     maxWidth: "90%",
-    width: "43rem",
+    width: "34rem",
     maxHeight: "90vh",
     overflowY: "auto",
   },
@@ -64,7 +64,6 @@ const styles = {
   flexBox: {
     display: "flex",
     flexDirection: "column",
-    borderBottom: "1px solid #E4E4E4",
   },
   flexBoxItem: {
     display: "flex",
@@ -84,14 +83,6 @@ const styles = {
     pl: 1,
     mb: 0.5,
   },
-  expandMoreIcon: {
-    borderRadius: "50%",
-    fontSize: "15px",
-    backgroundColor: "#404040",
-    color: "white",
-    mr: 1,
-    transition: "transform 0.3s ease",
-  },
   topBoxStyle: {
     borderBottom: "1px solid #E4E4E4",
     px: 2.5,
@@ -99,7 +90,10 @@ const styles = {
     py: 1,
   },
   textFiled: {
-    width: "300px",
+    width: "535px",
+    ml: "19px",
+    borderRadius:"20px"
+    
   },
   caseExitsModal: {
     position: 'absolute',
@@ -130,36 +124,18 @@ const validationSchema = yup.object({
   companyId: yup
     .string("Select Client Name")
     .required("Client Name is required"),
-  // countryId: yup
-  //   .string("Select Client Location")
-  //   .required("Client Location is required"),
   accountingYear: yup
     .string("Select your Accounting Year")
     .required("Accounting Year is required"),
   assessmentYear: yup
     .string("Select your Assessment Year")
     .required("Assessment Year is required"),
-  // primaryContactId: yup
-  //   .string("Select Primary Conatct")
-  //   .required("Primary Conatct is required"),
-  // primaryContactCaseRoleId: yup
-  //   .string("Select Primary Conatct Case Role")
-  //   .required("Primary Conatct Case Role is required"),
-
 });
 
 
 const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) => {
-  const [ visibility, setVisibility ] = useState({
-    contact: false,
-    caseContext: false,
-    additionalDetails: false,
-    keydates: false,
-  });
+  const [ visibility, setVisibility ] = useState({});
   const { clientData, fetchClientData } = useContext(ClientContext);
-  const [ Contacts, setContacts ] = useState([]);
-  const [ countries, setCountries ] = useState([]);
-  const [ caseRoles, setCaseRoles ] = useState([]);
   const [ caseType, setCaseType ] = useState([]);
   const [ accounting_year, setAccounting_year ] = useState("");
   const [ assessment_year, setAssessment_year ] = useState("");
@@ -174,11 +150,6 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
       accountingYear: (parseInt(currentYear) - 1).toString(),
       assessmentYear: currentYear,
       companyId: null,
-      countryId: null,
-      primaryContactId: null,
-      primaryContactCaseRoleId: null,
-      primaryContactEmail: null,
-      primaryContactRole: null,
       caseDescription: null,
       caseCompletionStrategy: null,
       collateDate: null,
@@ -189,7 +160,6 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     validationSchema: validationSchema,
     onSubmit: (values) => {
       addCase(values, false);
-      // console.log("submit", values)
     },
   });
 
@@ -197,20 +167,6 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     const fetchData = async () => {
       try {
         fetchClientData();
-        // const response1 = await axios.get(
-        //   `${BaseURL}/api/v1/company/${localStorage.getItem(
-        //     "userid"
-        //   )}/countries`
-        // );
-        // setCountries(response1?.data.data);
-
-        const response2 = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem(
-            "userid"
-          )}/caseroles`
-        );
-        setCaseRoles(response2?.data.data);
-
         const response3 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
@@ -266,11 +222,9 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   };
 
   useEffect(() => {
-    const { primaryContactId, accountingYear } = addProjectFormik.values;
-    addProjectFormik.setFieldValue("primaryContactEmail", primaryContactId ? Contacts.find(contact => contact.contactId === primaryContactId)?.email : null);
-    addProjectFormik.setFieldValue("primaryContactRole", primaryContactId ? Contacts.find(contact => contact.contactId === primaryContactId)?.employeeTitle : null);
+    const { accountingYear } = addProjectFormik.values;
     setAccounting_year(accountingYear);
-  }, [ addProjectFormik.values.primaryContactId, addProjectFormik.values.accountingYear ]);
+  }, [addProjectFormik.values.accountingYear ]);
 
   useEffect(() => {
     const { assessmentYear } = addProjectFormik.values;
@@ -278,15 +232,6 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   }, [ addProjectFormik.values.assessmentYear ])
 
   useEffect(() => {
-    const fetchContact =async()=>{
-      const response = await axios.get(
-        `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-          "userid"
-        )}/${addProjectFormik?.values?.companyId}/get-contacts?clientContacts=true`
-      );
-      setContacts(response?.data.data);
-    }
-    fetchContact();
   }, [ addProjectFormik?.values?.companyId ]);
 
   const forceCaseAdd = () => {
@@ -308,7 +253,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             justifyContent: "space-between",
           }}>
           <Typography variant="h6" sx={styles.titleStyle}>
-            Add Case
+            Create Case
           </Typography>
           <CancelIcon
             sx={{
@@ -321,15 +266,13 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         </Box>
         <form onSubmit={addProjectFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
-            <Typography sx={{ fontWeight: 600, px: 2 }}>
-              Basic Details
-            </Typography>
-            <InputLabel sx={{ ...styles.label, marginLeft: "15px" }}>Case Owner: {localStorage.getItem("userName")}</InputLabel>
+            <InputLabel sx={{ ...styles.label, marginLeft: "15px",fontWeight:520 }}>Case Owner:
+              <Box sx={{color:"#00A398",mt:"-20px",ml:"95px"}}>{localStorage.getItem("userName")}</Box></InputLabel>
             <Box sx={styles.flexBoxItem}>
               <SelectBox
                 label="Case Type"
                 name="caseTypeId"
-                width="655px"
+                width="515px"
                 formik={addProjectFormik}
                 required={true}
                 selectOptions={caseType?.map((item) => ({
@@ -343,7 +286,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                 type="number"
                 label="Accounting Year"
                 name="accountingYear"
-                width={styles.textFiled}
+                width="250px"
                 formik={addProjectFormik}
                 required={true}
                 selectOptions={AccYears?.map((item) => ({
@@ -355,7 +298,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                 type="number"
                 label="Assessment Year"
                 name="assessmentYear"
-                width={styles.textFiled}
+                width="250px"
                 formik={addProjectFormik}
                 required={true}
                 selectOptions={AccYears?.map((item) => ({
@@ -379,7 +322,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               <SelectBox
                 label="Client"
                 name="companyId"
-                width={styles.textFiled}
+                width="515px"
                 formik={addProjectFormik}
                 required={true}
                 selectOptions={clientData?.map((item) => ({
@@ -387,72 +330,9 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                   name: item?.companyName,
                 }))}
               />
-              {/* <SelectBox
-                label="Client Location"
-                name="countryId"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-                required={true}
-                selectOptions={countries?.map((item) => ({
-                  id: item.countryId,
-                  name: item.countryName,
-                }))}
-              /> */}
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <SelectBox
-                label="Primary Contact"
-                name="primaryContactId"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-                selectOptions={Contacts?.map((item) => ({
-                  id: item.contactId,
-                  name: item.firstName + " " + item.lastName,
-                }))}
-              />
-              <SelectBox
-                label="Primary Contact Case Role"
-                name="primaryContactCaseRoleId"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-                selectOptions={caseRoles?.map((item) => ({
-                  id: item.caseRoleId,
-                  name: item.caseRoleName,
-                }))}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
-              <InputBox
-                disabled={true}
-                label="Primary Contact Email"
-                name="primaryContactEmail"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-              />
-              <InputBox
-                disabled={true}
-                label="Primary Contact Title"
-                name="primaryContactRole"
-                width={styles.textFiled}
-                formik={addProjectFormik}
-              />
             </Box>
           </Box>
           <Box sx={{ ...styles.flexBox }}>
-            <Typography
-              sx={{ fontWeight: 600, px: 2 }}
-              onClick={() => toggleVisibility("caseContext")}>
-              <ExpandMoreIcon
-                sx={{
-                  ...styles.expandMoreIcon,
-                  transform: visibility.caseContext
-                    ? "rotate(180deg)"
-                    : "rotate(0deg)",
-                }}
-              />
-              Case Context
-            </Typography>
-            {visibility.caseContext && (
               <Box sx={{ px: 2, mt: 1 }}>
                 <InputLabel sx={styles.label}>Description</InputLabel>
                 <TextField
@@ -469,118 +349,9 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                   value={addProjectFormik.values.caseDescription}
                   onChange={addProjectFormik.handleChange}
                 />
-                <InputLabel sx={styles.label}>Case Completion Strategy</InputLabel>
-                <TextField
-                  multiline
-                  rows={1}
-                  sx={{ width: "100%", mb: 1 }}
-                  InputProps={{
-                    style: {
-                      borderRadius: "20px",
-                    },
-                  }}
-                  name="caseCompletionStrategy"
-                  type="text"
-                  value={addProjectFormik.values.caseCompletionStrategy}
-                  onChange={addProjectFormik.handleChange}
-                />
               </Box>
-            )}
-          </Box>
-          <Box sx={{ ...styles.flexBox, border: "none" }}>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}>
-              <Typography
-                sx={{ fontWeight: 600, px: 2 }}
-                onClick={() => toggleVisibility("keydates")}>
-                <ExpandMoreIcon
-                  sx={{
-                    ...styles.expandMoreIcon,
-                    transform: visibility.keydates
-                      ? "rotate(180deg)"
-                      : "rotate(0deg)",
-                  }}
-                />
-                Key Dates
-              </Typography>
-            </Box>
-            {visibility.keydates && (
-              <>
-                <Box sx={styles.flexBoxItem}>
-                  <InputBox
-                    type="date"
-                    label="Collate Data"
-                    name={`collateDate`}
-                    formik={addProjectFormik}
-                    selectOptions={countries?.map((item) => ({
-                      id: item,
-                      name: item,
-                    }))}
-                  />
-                  <InputBox
-                    type="date"
-                    label="Report Generation"
-                    name={`reportGenerationDate`}
-                    formik={addProjectFormik}
-                    selectOptions={countries?.map((item) => ({
-                      id: item,
-                      name: item,
-                    }))}
-                  />
-                  <InputBox
-                    type="date"
-                    label="Submission"
-                    name={`submissiondate`}
-                    formik={addProjectFormik}
-                    selectOptions={countries?.map((item) => ({
-                      id: item,
-                      name: item,
-                    }))}
-                  />
-                </Box>
-                <Box sx={{ ...styles.flexBoxItem, mt: 1 }}>
-
-                </Box>
-              </>
-            )}
-          </Box>
-          <Box sx={{ ...styles.flexBox }}>
-            <Typography
-              sx={{ fontWeight: 600, px: 2 }}
-              onClick={() => toggleVisibility("additionalDetails")}>
-              <ExpandMoreIcon
-                sx={{
-                  ...styles.expandMoreIcon,
-                  transform: visibility.additionalDetails
-                    ? "rotate(180deg)"
-                    : "rotate(0deg)",
-                }}
-              />
-              Additional Info
-            </Typography>
-            {visibility.additionalDetails && (
-              <Box sx={{ px: 2, mt: 1 }}>
-                <InputLabel sx={styles.label}>Additional Information</InputLabel>
-                <TextField
-                  multiline
-                  rows={1}
-                  sx={{ width: "100%", mb: 1 }}
-                  InputProps={{
-                    style: {
-                      borderRadius: "20px",
-                    },
-                  }}
-                  name="additionalInformation"
-                  type="text"
-                  value={addProjectFormik.values.caseDescription}
-                  onChange={addProjectFormik.handleChange}
-                />
-              </Box>
-            )}
+            {/* // )} */}
+            
           </Box>
           <CaseExitsModal
             forceCaseAdd={forceCaseAdd}
@@ -599,7 +370,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               variant="contained"
               sx={styles.uploadButtonStyle}
               type="submit">
-              Add Case
+              Create Case
             </Button>
           </Box>
         </form>
