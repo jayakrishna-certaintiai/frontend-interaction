@@ -196,7 +196,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
           caseFlag: !caseFlag,
         }
       );
-      if (response?.data?.success) fetchAddedCaseProjects();
+      fetchAddedCaseProjects();
     } catch (error) {
       console.error(error);
     }
@@ -410,6 +410,41 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           {(row?.totalRnDcost || "")}
+                        </TableCell>
+                        <TableCell sx={styles?.cellStyle}>
+                          <MoreVertIcon
+                            sx={{
+                              color: "#9F9F9F",
+                              cursor: "pointer",
+                              transform:
+                                selectedIndex !== rowIndex
+                                  ? "none"
+                                  : "rotate(90deg)",
+                            }}
+                            onClick={(event) =>
+                              handleSubmenuClick(event, rowIndex)
+                            }
+                          />
+                          <Menu
+                            anchorEl={anchorEl}
+                            open={
+                              Boolean(anchorEl) && selectedIndex === rowIndex
+                            }
+                            onClose={handleAnchorClose}
+                          >
+                            {row?.surveyCode &&
+                              <MenuItem onClick={handleAnchorClose}>
+                                {row?.surveyCode}
+                              </MenuItem>
+                            }
+                            <MenuItem
+                              onClick={() =>
+                                handleRemoveProject(row?.caseProjectId)
+                              }
+                            >
+                              Remove Project
+                            </MenuItem>
+                          </Menu>
                         </TableCell>
                       </TableRow>
                     );

@@ -313,16 +313,15 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               />
             </Box>
             {assessment_year?.length > 0 && assessment_year != currentYear && (
-              <Typography variant="caption" color="error" sx={{ marginLeft: "20px" }}>
-                Warning: The chosen assessment year should correspond to the current calendar year.
+              <Typography variant="caption" color="#ff6700" sx={{ marginLeft: "20px" }}>
+                !Warning: The chosen assessment year should correspond to the current calendar year.
               </Typography>
             )}
             {accounting_year?.length > 0 && assessment_year?.length > 0 && parseInt(assessment_year) <= parseInt(accounting_year) && (
-              <Typography variant="caption" color="error" sx={{ marginLeft: "20px" }}>
-                Warning: The chosen assessment year should be greater than the accounting year.
+              <Typography variant="caption" color="#ff6700" sx={{ marginLeft: "20px" }}>
+                !Warning: The chosen assessment year should be greater than the accounting year.
               </Typography>
             )}
-
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 label="Client"

@@ -69,7 +69,8 @@ const Survey = () => {
                             "questionId": element.questionId,
                             "question": element.question,
                             "answer": '',
-                            "sequence": element.sequence
+                            "sequence": element.sequence,
+                            "info": element.info
                         }
                     )
                 }
@@ -78,7 +79,8 @@ const Survey = () => {
                         "questionId": element.questionId,
                         "question": element.question,
                         "answer": element.answer,
-                        "sequence": element.sequence
+                        "sequence": element.sequence,
+                        "info": element.info
                     }
                 )
             })

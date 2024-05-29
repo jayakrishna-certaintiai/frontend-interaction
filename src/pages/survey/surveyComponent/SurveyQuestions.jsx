@@ -105,7 +105,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
 
     if (thankYouPage) {
         return (
-            <Box sx={{ textAlign: 'center', mt: 4 }}>
+            <Box sx={{ textAlign: 'center', mt: 4 ,paddingBottom:'10%'}}>
                 <Typography variant="h4" gutterBottom>
                     Thank you for taking the survey. Your feedback is important to us!
                 </Typography>
@@ -166,7 +166,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     }
 
     const HtmlTooltip = styled(({ className, ...props }) => (
-        <Tooltip {...props} classes={{ popper: className }} arrow placement="left"/>
+        <Tooltip {...props} classes={{ popper: className }} arrow placement="left" />
     ))(({ theme }) => ({
         [`& .${tooltipClasses.tooltip}`]: {
             backgroundColor: '#f5f5f9',
@@ -207,12 +207,10 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
                         <Typography variant="body1" gutterBottom>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <span style={{ fontSize: "16px" }}><strong>{index + 1}:</strong> {question?.question}</span>
-                            
                                 <HtmlTooltip
                                     title={
                                         <React.Fragment>
-                                            {/* {question?.info} */}
-                                            { question?.info.split('.').map((sentence, index) => (
+                                            {question?.info?.split('.').map((sentence, index) => (
                                                 <div key={index}>
                                                     • {sentence}.
                                                     <br />

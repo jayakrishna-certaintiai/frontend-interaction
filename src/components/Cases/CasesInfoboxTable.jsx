@@ -124,7 +124,7 @@ function CaseInfoboxTable({ info, row }) {
                   {detailedCase?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
+                  {detailedCase?.totalRnDCost ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDCost) : ``}
                 </TableCell>
               </TableRow>
             </TableBody>
