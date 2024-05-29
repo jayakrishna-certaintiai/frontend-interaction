@@ -243,8 +243,13 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     setIsCaseExist(view);
   }
 
+  const handleModalClose = () => {
+    addProjectFormik.resetForm();
+    handleClose();
+  }
+
   return (
-    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+    <Modal open={open} onClose={handleModalClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Box
           sx={{
@@ -261,7 +266,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               cursor: "pointer",
               "&: hover": { color: "#FD5707" },
             }}
-            onClick={handleClose}
+            onClick={handleModalClose}
           />
         </Box>
         <form onSubmit={addProjectFormik.handleSubmit}>
@@ -361,7 +366,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             <Button
               variant="contained"
               sx={styles.buttonStyle}
-              onClick={handleClose}>
+              onClick={handleModalClose}>
               Cancel
             </Button>
             <Button
