@@ -35,7 +35,7 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects, addNewInteract
         >
             <Box sx={style.modalStyle}>
                 <Box sx={{ borderRadius: "20px" }}><img src={Certainityaiicon} alt="image-certainity" width="60px" style={{ borderRadius: "12px" }} /></Box>
-                <Box><Typography>Would you like to proceed with sending the mails ? </Typography></Box>
+                <Box><Typography>Would you like to proceed with sending the surveys ? </Typography></Box>
 
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
                     <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
