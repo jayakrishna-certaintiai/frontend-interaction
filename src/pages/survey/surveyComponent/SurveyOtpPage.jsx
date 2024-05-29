@@ -22,7 +22,7 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, authError }) => {
     }
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1em' , marginTop:'10%'}}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1em' , marginTop:'10%', paddingBottom:'15%'}}>
             <div style={{ marginBottom: '0.5em' }}>
                 <Typography variant="body1" sx={{ marginBottom: '2em' }}>Hello {pageDetails?.name}!</Typography>
                 <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>This survey is sent by <span style={{ fontWeight: 'bold' }}>{pageDetails?.company}</span></Typography>

@@ -105,7 +105,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
 
     if (thankYouPage) {
         return (
-            <Box sx={{ textAlign: 'center', mt: 4 }}>
+            <Box sx={{ textAlign: 'center', mt: 4 ,paddingBottom:'10%'}}>
                 <Typography variant="h4" gutterBottom>
                     Thank you for taking the survey. Your feedback is important to us!
                 </Typography>
