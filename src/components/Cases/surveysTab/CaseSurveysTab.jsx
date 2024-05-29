@@ -58,14 +58,15 @@ const styles = {
 const tableData = {
     columns: [
         "Survey ID",
-        "Status",
+        "Project ID",
         "Project Name",
-        "Sent To",
-        "Sent By",
+        "Status",
         "Sent Date",
         "Response Date",
-        // "Version",
-        ""
+        "Age",
+        "Sent By",
+        "Sent To",
+        "External Link",
     ],
     rows: [
         {
@@ -96,11 +97,17 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [ caseSurveyDetails, setCaseSurveyDetails ] = useState(null);
 
     React.useEffect(() => {
-        setFilteredSurvey(caseSurveysList.filter((_, index) => {
-            return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
-        }));
+        if (Array.isArray(caseSurveysList)) {
+            setFilteredSurvey(caseSurveysList?.filter((_, index) => {
+                return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
+            }));
+        }
 
-    }, [ caseSurveysList ])
+    }, [caseSurveysList?.length > 0])
+    
+    useEffect(() => {
+        console.log("Case survey list",caseSurveysList);
+    },[caseSurveysList?.length>0])
 
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
@@ -108,9 +115,11 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
-        setFilteredSurvey(caseSurveysList.filter((_, index) => {
-            return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
-        }));
+        if (Array.isArray(caseSurveysList)) {
+            setFilteredSurvey(caseSurveysList?.filter((_, index) => {
+                return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
+            }));
+        }
     };
 
     const handleChangeRowsPerPage = (event) => {
@@ -139,7 +148,8 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`
             );
-            setCaseSurveysList(response?.data?.data);
+            console.log("survey list :",response);
+            setCaseSurveysList(response?.data?.data.data);
             setCaseSurveyDetails({ totalSurveysSent: response?.data?.totalSurveysSent, totalResponsesReceived: response?.data?.totalResponsesReceived, totalRemindersSent: response?.data?.totalRemindersSent });
             setLoading(false);
         } catch (error) {

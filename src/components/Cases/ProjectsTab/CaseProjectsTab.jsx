@@ -411,6 +411,9 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                         <TableCell sx={styles?.cellStyle}>
                           {(row?.totalRnDcost || "")}
                         </TableCell>
+                         <TableCell sx={styles?.cellStyle}>
+                          {(row?.action || "")}
+                        </TableCell>
                       </TableRow>
                     );
                   })}

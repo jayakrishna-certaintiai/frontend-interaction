@@ -1,3 +1,4 @@
+
 import {
     Box,
     Table,
@@ -80,10 +81,10 @@ function SurveyInfoboxTable({ info, caseSurveyDetails }) {
                         <TableBody>
                             <TableRow sx={styles.tableRow}>
                                 <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : ""}
+                                    {caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false ? caseSurveyDetails?.totalSurveysSent : ""}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : ""}
+                                    {caseSurveyDetails?.totalSurveysNotSent ? caseSurveyDetails?.totalSurveysNotSent : ""}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
 
