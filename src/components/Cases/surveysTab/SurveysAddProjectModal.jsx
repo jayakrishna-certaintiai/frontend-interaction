@@ -138,14 +138,13 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     React.useEffect(() => {
         if (surveyProjects) {
             getSelectedProjects(surveyProjects);
-            console.log("surveyProjects", surveyProjects);
         }
     }, [ surveyProjects ])
 
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
             const newSelected = filteredProject
-                .map((n) => n.caseId);
+                .map((n) => n.projectId);
             setSelected(newSelected);
             const allProjects = filteredProject.map(f => {
                 return f.caseProjectId;
@@ -153,9 +152,11 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             setSurveyProjects(allProjects);
         } else {
             setSurveyProjects([]);
+            setSelected([]);
         }
     }
 
+    
 
 
 
@@ -188,9 +189,6 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
     };
 
-    // useEffect(() => {
-    //     fetchData();
-    // }, [ company ]);
 
     useEffect(() => {
         fetchData();
@@ -201,22 +199,17 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             const filteredData = companyProjects?.filter(
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.projectIdentifier?.toString()?.includes(search)
+                    task?.projectId?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.projectManager?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.spocName?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.spocEmail?.toString()?.includes(search?.toLowerCase())
                 // Add more conditions as needed
             );
             setFilteredProject(filteredData);
         }
     }, [ companyProjects, search ]);
 
-    const handleSelectAllClick = (event) => {
-        if (event.target.checked) {
-            const newSelected = filteredProject
-                .map((n) => n.caseId);
-            setSelected(newSelected);
-            return;
-        }
-        setSelected([]);
-    };
+
 
     const handleClick = (event, id, row) => {
 
