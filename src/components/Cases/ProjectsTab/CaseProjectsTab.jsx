@@ -451,6 +451,9 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                             </MenuItem>
                           </Menu>
                         </TableCell>
+                         <TableCell sx={styles?.cellStyle}>
+                          {(row?.action || "")}
+                        </TableCell>
                       </TableRow>
                     );
                   })}

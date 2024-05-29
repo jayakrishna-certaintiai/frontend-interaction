@@ -178,17 +178,22 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                         }}>
                             {row?.surveyCode}
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
                         <ProjectTableCell
                             id={row?.projectId}
                             name={`${row?.projectName}`}
                         />
-                        <ContactTableCell id={row?.respondedId} name={row?.respondedBy} />
-                        <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>
+                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sendDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
-                        {/* <TableCell sx={cellStyle}>{row?.version || ""}</TableCell> */}
-                        <TableCell sx={cellStyle}>
+                        <TableCell sx={cellStyle}>{row?.age || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.sendTo || ""}</TableCell>
+                        <TableCell sx={cellLinkStyle}>
+                            <a href={row?.privateUrl}>go to Link</a>
+                        </TableCell>
+                          {/* <TableCell sx={cellStyle}>{row?.internalUrl|| ""}</TableCell> */}
+                        {/* <TableCell sx={cellStyle}>
                             <MoreVertIcon
                                 sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
                                 onClick={(event) => handleClick(event, rowIndex)}
@@ -211,7 +216,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                                     <MenuItem onClick={() => { handleGrantAccess(row.surveyId) }}>Grant Access</MenuItem>
                                 </Menu>
                             ) : null}
-                        </TableCell>
+                        </TableCell> */}
 
                     </TableRow>
                 ))}
