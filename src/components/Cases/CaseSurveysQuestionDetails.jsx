@@ -43,7 +43,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
             try {
                 const caseId = detailedCase.caseId;
                 const surveyId = selectedSurveyId;
-                const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/${caseId}/surveydetails`);
+                const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/surveydetails`);
                 const surveyDetails = res?.data?.data?.surveyDetails;
                 setSurveySentTo(surveyDetails?.sentTo);
                 setSurveySentOn(surveyDetails?.sendOn);
