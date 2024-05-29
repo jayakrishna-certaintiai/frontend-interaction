@@ -50,12 +50,12 @@ const tableData = {
 
 const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSurveyDetails, handleSelectedSurveyId, filledRows = [] }) => {
 
-    const [ anchorEl, setAnchorEl ] = useState(null);
-    const [ selectedIndex, setSelectedIndex ] = useState(null);
-    const [ allStatus, setAllStatus ] = React.useState([]);
-    const [ reminderStatusId, setReminderStatusId ] = React.useState("");
-    const [ revokeStatusId, setRevokeStatusId ] = React.useState("");
-    const [ grantStatusId, setGrantStatusId ] = React.useState("");
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [selectedIndex, setSelectedIndex] = useState(null);
+    const [allStatus, setAllStatus] = React.useState([]);
+    const [reminderStatusId, setReminderStatusId] = React.useState("");
+    const [revokeStatusId, setRevokeStatusId] = React.useState("");
+    const [grantStatusId, setGrantStatusId] = React.useState("");
 
     const getSurveyStatusIds = async () => {
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
@@ -80,11 +80,11 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 setGrantStatusId(st.surveyStatusId);
             }
         })
-    }, [ allStatus ])
+    }, [allStatus])
 
     React.useEffect(() => {
         getReminderStatusId(reminderStatusId);
-    }, [ reminderStatusId ])
+    }, [reminderStatusId])
 
     const handleClick = (event, index) => {
         setAnchorEl(event.currentTarget);
@@ -167,10 +167,10 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                             id={row?.projectId}
                             name={`${row?.projectName}`}
                         />
-                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sendDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.age || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.age !== undefined && row?.age !== null && row?.age !== NaN && row?.age !== false ? row?.age : ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sendTo || ""}</TableCell>
                         <TableCell sx={cellLinkStyle}>
@@ -204,7 +204,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                     </TableRow>
                 ))}
             </TableBody>
-            <Toaster/>
+            <Toaster />
         </>
     );
 };
