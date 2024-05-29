@@ -22,42 +22,28 @@ const style = {
 
 };
 
-const SurveysMailSendModal = ({ surveyIds, mailModalOpen, projectManagers, projects, handleCaseExistModal, caseId, client, code, recieversEmail, fetchSurveyList }) => {
-    const handleClose = () => {
-        handleCaseExistModal(false);
-    }
-
-    const handleYes = () => {
-        fetchSurveyList();
-        handleClose();
-    };
-
-    const handleNo = () => {
-        handleClose();
-    };
+const SurveysMailSendModal = ({ handleSendMail, selectedProjects, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose }) => {
 
     return (
         <Modal
-            open={mailModalOpen}
+            open={confirmationModalOpen}
             onClose={(_, reason) => {
-                handleClose();
+                // handleConfimationModalClose;
             }}
             aria-labelledby="modal-modal-title"
             aria-describedby="modal-modal-description"
         >
             <Box sx={style.modalStyle}>
                 <Box sx={{ borderRadius: "20px" }}><img src={Certainityaiicon} alt="image-certainity" width="60px" style={{ borderRadius: "12px" }} /></Box>
-                {(code === true) && (<Box><Typography id="modal-modal-title" variant="span" component="span">
-                    Mail has been sent to {recieversEmail.length && recieversEmail?.join(", ")}
-                </Typography>
-                    <Typography id="modal-modal-title" variant="span" component="span">
-                    </Typography> </Box>)}
-                {
-                    (code === false) && (<Typography sx={{ color: "red", textAlign: "center" }}>Failed to send survey</Typography>)
-                }
-                
+                <Box><Typography>Would you like to proceed with sending the surveys ? </Typography></Box>
+
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
-                    <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleYes}>Go To Surveys</Button>
+                    <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
+                    <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={() => {
+                        handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects);
+                        handleConfimationModalClose();
+                        handleClose();
+                    }}>Send</Button>
                 </Box>
             </Box>
         </Modal>

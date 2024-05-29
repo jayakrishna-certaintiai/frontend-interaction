@@ -1,3 +1,4 @@
+//////// Case Projects tab
 import {
   Box,
   Table,
@@ -48,6 +49,7 @@ const styles = {
     color: "#29B1A8",
     fontWeight: 400,
     pt: "2px",
+    pl: "20px"
   },
   tableCell1: {
     pl: "0%",
@@ -115,16 +117,16 @@ function CaseInfoboxTable({ info, row }) {
               <TableRow sx={styles.tableRow}>
 
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : ``}
+                  {(detailedCase?.totalEfforts !== null && detailedCase?.totalEfforts !== undefined && detailedCase?.totalEfforts !== NaN) ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
+                  {detailedCase?.totalCosts !== null && detailedCase?.totalCosts !== undefined && detailedCase?.totalCosts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : ``}
+                  {detailedCase?.totalRnDEfforts !== null && detailedCase?.totalRnDEfforts !== undefined && detailedCase?.totalRnDEfforts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
+                  {detailedCase?.totalRnDCost !== null && detailedCase?.totalRnDCost !== undefined && detailedCase?.totalRnDCost !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDCost) : ``}
                 </TableCell>
               </TableRow>
             </TableBody>

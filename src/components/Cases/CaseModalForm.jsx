@@ -243,8 +243,13 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     setIsCaseExist(view);
   }
 
+  const handleModalClose = () => {
+    addProjectFormik.resetForm();
+    handleClose();
+  }
+
   return (
-    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+    <Modal open={open} onClose={handleModalClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Box
           sx={{
@@ -261,7 +266,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               cursor: "pointer",
               "&: hover": { color: "#FD5707" },
             }}
-            onClick={handleClose}
+            onClick={handleModalClose}
           />
         </Box>
         <form onSubmit={addProjectFormik.handleSubmit}>
@@ -308,16 +313,15 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
               />
             </Box>
             {assessment_year?.length > 0 && assessment_year != currentYear && (
-              <Typography variant="caption" color="error" sx={{ marginLeft: "20px" }}>
-                Warning: The chosen assessment year should correspond to the current calendar year.
+              <Typography variant="caption" color="#ff6700" sx={{ marginLeft: "20px" }}>
+                !Warning: The chosen assessment year should correspond to the current calendar year.
               </Typography>
             )}
             {accounting_year?.length > 0 && assessment_year?.length > 0 && parseInt(assessment_year) <= parseInt(accounting_year) && (
-              <Typography variant="caption" color="error" sx={{ marginLeft: "20px" }}>
-                Warning: The chosen assessment year should be greater than the accounting year.
+              <Typography variant="caption" color="#ff6700" sx={{ marginLeft: "20px" }}>
+                !Warning: The chosen assessment year should be greater than the accounting year.
               </Typography>
             )}
-
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 label="Client"
@@ -361,7 +365,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             <Button
               variant="contained"
               sx={styles.buttonStyle}
-              onClick={handleClose}>
+              onClick={handleModalClose}>
               Cancel
             </Button>
             <Button

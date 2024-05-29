@@ -1,3 +1,4 @@
+
 import {
     Box,
     Table,
@@ -56,7 +57,7 @@ const styles = {
     },
 };
 
-function SurveyInfoboxTable({ info, caseSurveyDetails }) {
+function SurveyInfoboxTable({ caseSurveyDetails }) {
     // const { caseSurveyDetails } = React.useContext(CaseContext);
     const [ modalOpen, setModalOpen ] = useState(false);
 
@@ -80,17 +81,17 @@ function SurveyInfoboxTable({ info, caseSurveyDetails }) {
                         <TableBody>
                             <TableRow sx={styles.tableRow}>
                                 <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : ""}
+                                    {caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false ? caseSurveyDetails?.totalSurveysSent : ""}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalSurveysSent ? caseSurveyDetails?.totalSurveysSent : ""}
+                                    {caseSurveyDetails?.totalSurveysNotSent !== undefined && caseSurveyDetails?.totalSurveysNotSent !== null && caseSurveyDetails?.totalSurveysNotSent !== NaN && caseSurveyDetails?.totalSurveysNotSent !== false ? caseSurveyDetails?.totalSurveysNotSent : ""}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
 
-                                    {caseSurveyDetails?.totalResponsesReceived ? caseSurveyDetails?.totalResponsesReceived : ""}
+                                    {caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false ? caseSurveyDetails?.totalResponsesReceived : ""}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
-                                    {caseSurveyDetails?.totalRemindersSent ? caseSurveyDetails?.totalRemindersSent : ""}
+                                    {caseSurveyDetails?.totalRemindersSent !== undefined && caseSurveyDetails?.totalRemindersSent !== null && caseSurveyDetails?.totalRemindersSent !== NaN && caseSurveyDetails?.totalRemindersSent !== false ? caseSurveyDetails?.totalRemindersSent : ""}
                                 </TableCell>
 
                             </TableRow>

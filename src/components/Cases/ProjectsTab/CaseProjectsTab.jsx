@@ -1,3 +1,4 @@
+/////////////////////////// CaseInfoBoxTable
 import SearchIcon from "@mui/icons-material/Search";
 import {
   Box,
@@ -196,7 +197,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
           caseFlag: !caseFlag,
         }
       );
-      if (response?.data?.success) fetchAddedCaseProjects();
+      fetchAddedCaseProjects();
     } catch (error) {
       console.error(error);
     }
@@ -400,16 +401,55 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           {(row?.spocEmail || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.totalEfforts || "")}
+                          {row?.totalEfforts ? new Intl.NumberFormat('en-US').format(row?.totalEfforts) : ""}
+                          {/* {(row?.totalEfforts || "")} */}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.totalCosts || "")}
+                          {row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
+                          {/* {(row?.totalCosts || "")} */}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.totalRnDEfforts || "")}
+                          {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : ""}
+                          {/* {(row?.totalRnDEfforts || "")} */}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.totalRnDcost || "")}
+                          {row?.totalRnDcost ? new Intl.NumberFormat('en-US').format(row?.totalRnDcost) : ""}
+                          {/* {(row?.totalRnDcost || "")} */}
+                        </TableCell>
+                        <TableCell sx={styles?.cellStyle}>
+                          <MoreVertIcon
+                            sx={{
+                              color: "#9F9F9F",
+                              cursor: "pointer",
+                              transform:
+                                selectedIndex !== rowIndex
+                                  ? "none"
+                                  : "rotate(90deg)",
+                            }}
+                            onClick={(event) =>
+                              handleSubmenuClick(event, rowIndex)
+                            }
+                          />
+                          <Menu
+                            anchorEl={anchorEl}
+                            open={
+                              Boolean(anchorEl) && selectedIndex === rowIndex
+                            }
+                            onClose={handleAnchorClose}
+                          >
+                            {row?.surveyCode &&
+                              <MenuItem onClick={handleAnchorClose}>
+                                {row?.surveyCode}
+                              </MenuItem>
+                            }
+                            <MenuItem
+                              onClick={() =>
+                                handleRemoveProject(row?.caseProjectId)
+                              }
+                            >
+                              Remove Project
+                            </MenuItem>
+                          </Menu>
                         </TableCell>
                       </TableRow>
                     );

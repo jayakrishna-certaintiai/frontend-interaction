@@ -6,6 +6,7 @@ import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
+import toast, { Toaster } from "react-hot-toast";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -49,28 +50,18 @@ const tableData = {
 
 const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSurveyDetails, handleSelectedSurveyId, filledRows = [] }) => {
 
-    // console.log("filledRows", filledRows);
-    const [ anchorEl, setAnchorEl ] = useState(null);
-    const [ selectedIndex, setSelectedIndex ] = useState(null);
-    const [ allStatus, setAllStatus ] = React.useState([]);
-    const [ reminderStatusId, setReminderStatusId ] = React.useState("");
-    const [ revokeStatusId, setRevokeStatusId ] = React.useState("");
-    const [ grantStatusId, setGrantStatusId ] = React.useState("");
-
-
-
-    // axios.get(
-    //     `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
-    //         "userid"
-    //     )}/1/timesheet-logs`
-    // );
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [selectedIndex, setSelectedIndex] = useState(null);
+    const [allStatus, setAllStatus] = React.useState([]);
+    const [reminderStatusId, setReminderStatusId] = React.useState("");
+    const [revokeStatusId, setRevokeStatusId] = React.useState("");
+    const [grantStatusId, setGrantStatusId] = React.useState("");
 
     const getSurveyStatusIds = async () => {
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
         )}/surveytypes`)
 
-        // console.log("get survey status :", res.data.data);
         setAllStatus(res.data.data)
     }
 
@@ -89,11 +80,11 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 setGrantStatusId(st.surveyStatusId);
             }
         })
-    }, [ allStatus ])
+    }, [allStatus])
 
     React.useEffect(() => {
         getReminderStatusId(reminderStatusId);
-    }, [ reminderStatusId ])
+    }, [reminderStatusId])
 
     const handleClick = (event, index) => {
         setAnchorEl(event.currentTarget);
@@ -107,18 +98,8 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
         setSelectedIndex(null);
     };
 
-    // const res = await axios.post(
-    //     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/mail`,
-    //     {
-    //         toMail: recieversEmail,
-    //         subject: subject,
-    //         message: description,
-    //         ccMails: cc,
-    //     }
-    // );
-
-
     const handleSendReminder = async (surveyId) => {
+        toast.loading("Sending Reminder...");
         try {
             const res = await axios.post(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
@@ -126,8 +107,12 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                     surveyStatusId: reminderStatusId,
                 }
             );
+            toast.dismiss();
+            toast.success("Remider sent successfully");
             fetchSurveyList();
         } catch (err) {
+            toast.dismiss();
+            toast.error("Failed to send Reminder");
             console.log(err);
         }
     }
@@ -141,8 +126,10 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 }
             );
             fetchSurveyList();
+            toast.success("Access revoked");
         } catch (err) {
             console.log(err);
+            toast.error("Failed to revok access");
         }
     }
 
@@ -155,14 +142,13 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 }
             );
             fetchSurveyList();
+            toast.success("Access Granted");
         } catch (err) {
             console.log(err);
+            toast.error("Failed to grant access");
         }
     }
 
-    // const handleSurveysClick = () => { 
-
-    // };
 
     return (
         <>
@@ -171,29 +157,31 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                     <TableRow key={rowIndex}>
 
                         <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }} onClick={() => {
-                            console.log("Clicked handleShowSurveyDetails");
                             handleShowSurveyDetails();
-                            console.log("returning from handleShowSurveyDetails");
                             handleSelectedSurveyId(row.surveyId);
                         }}>
                             {row?.surveyCode}
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
                         <ProjectTableCell
                             id={row?.projectId}
                             name={`${row?.projectName}`}
                         />
-                        <ContactTableCell id={row?.respondedId} name={row?.respondedBy} />
-                        <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sendDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
-                        {/* <TableCell sx={cellStyle}>{row?.version || ""}</TableCell> */}
+                        <TableCell sx={cellStyle}>{row?.age !== undefined && row?.age !== null && row?.age !== NaN && row?.age !== false ? row?.age : ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.sendTo || ""}</TableCell>
+                        <TableCell sx={cellLinkStyle}>
+                            <a href={row?.privateUrl}>Link</a>
+                        </TableCell>
                         <TableCell sx={cellStyle}>
                             <MoreVertIcon
                                 sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
                                 onClick={(event) => handleClick(event, rowIndex)}
                             />
-                            {row.status === "Sent" || row.status === "Granted" || row.status === "Reminder Sent" ? (
+                            {row?.status.toLowerCase() === "sent" || row.status.toLowerCase() === "granted" || row.status.toLowerCase() === "reminder sent" ? (
                                 <Menu
                                     anchorEl={anchorEl}
                                     open={Boolean(anchorEl) && selectedIndex === rowIndex}
@@ -202,7 +190,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                                     <MenuItem onClick={() => handleSendReminder(row.surveyId)}>Send Reminder</MenuItem>
                                     <MenuItem onClick={() => handleRevokeAccess(row.surveyId)}>Revoke Access</MenuItem>
                                 </Menu>
-                            ) : row.status === "Revoked" ? (
+                            ) : row.status.toLowerCase() === "revoked" ? (
                                 <Menu
                                     anchorEl={anchorEl}
                                     open={Boolean(anchorEl) && selectedIndex === rowIndex}
@@ -216,6 +204,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                     </TableRow>
                 ))}
             </TableBody>
+            <Toaster />
         </>
     );
 };

@@ -58,14 +58,16 @@ const styles = {
 const tableData = {
     columns: [
         "Survey ID",
-        "Status",
+        "Project ID",
         "Project Name",
-        "Sent To",
-        "Sent By",
+        "Status",
         "Sent Date",
         "Response Date",
-        // "Version",
-        ""
+        "Age(Days)",
+        "Sent By",
+        "Sent To",
+        "External Link",
+        "Action"
     ],
     rows: [
         {
@@ -94,23 +96,27 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [ code, setCode ] = React.useState(null);
     const [ loading, setLoading ] = useState(false);
     const [ caseSurveyDetails, setCaseSurveyDetails ] = useState(null);
+    const [ showConfirmationModal, setShowConfirmationModal ] = useState(false);
 
-    React.useEffect(() => {
-        setFilteredSurvey(caseSurveysList.filter((_, index) => {
-            return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
-        }));
-
-    }, [ caseSurveysList ])
-
+    useEffect(() => {
+        if (Array.isArray(caseSurveysList)) {
+            setFilteredSurvey(caseSurveysList?.filter((_, index) => {
+                return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
+            }));
+        }
+    }, [caseSurveysList])
+    
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
     }
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
-        setFilteredSurvey(caseSurveysList.filter((_, index) => {
-            return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
-        }));
+        if (Array.isArray(caseSurveysList)) {
+            setFilteredSurvey(caseSurveysList?.filter((_, index) => {
+                return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
+            }));
+        }
     };
 
     const handleChangeRowsPerPage = (event) => {
@@ -121,7 +127,6 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const fetchAddedCaseProjects = async () => {
         setCaseProjects([]);
         try {
-            console.log(detailedCase);
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
                 }/projects`
@@ -139,8 +144,9 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`
             );
-            setCaseSurveysList(response?.data?.data);
-            setCaseSurveyDetails({ totalSurveysSent: response?.data?.totalSurveysSent, totalResponsesReceived: response?.data?.totalResponsesReceived, totalRemindersSent: response?.data?.totalRemindersSent });
+            setCaseSurveysList(response?.data?.data.data);
+            const count = response?.data?.data?.counts;
+            setCaseSurveyDetails({ totalSurveysSent: count?.totalSurveysSent,totalSurveysNotSent: count?.totalSurveysNotSent, totalResponsesReceived: count?.totalResponsesReceived, totalRemindersSent: count?.totalRemindersSent });
             setLoading(false);
         } catch (error) {
             console.error(error);
@@ -159,12 +165,22 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setinteractionOpen(true);
     };
 
-    const handleModalClose = (value) => {
+    const handleMailModalClose = (value) => {
         setinteractionOpen(false);
     };
 
+    const handleConfirmationModalClose = () => {
+        setShowConfirmationModal(false);
+    }
+
+    const handleConfirmationModalOpen = () => {
+        setShowConfirmationModal(true);
+    }
+
+
+
     const handleSendMail = async (recieversEmail, description, cc, selectedProjects) => {
-        handleModalClose("abc");
+        handleMailModalClose("abc");
         toast.loading("Survey sending...");
         try {
             const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
@@ -187,7 +203,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
             <Box>
                 <CaseAddSurveysModal open={open}
-                    handleClose={handleModalClose}
+                    handleClose={handleMailModalClose}
                     data={filteredSurvey}
                 />
                 <Box
@@ -265,8 +281,8 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
-            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} />
-            {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} /> */}
+            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} />
+            {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />
         </>
     );

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Typography, Button, Box, Modal, Divider, Tooltip, tooltipClasses } from '@mui/material';
 import TextareaAutosize from 'react-textarea-autosize';
 import toast, { Toaster } from "react-hot-toast";
@@ -9,13 +9,13 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { styled } from '@mui/material/styles';
 
 let questions = [
-    { questionId: 11, question: "What is the capitalProject Name: Auto Generation of Health Records me: Auto Generation of Health Records me: Auto Generation of Health Records    of India ? ", answer: "New Delhi", info: 'Provide a brief description of the field of science or technology that the project relates to. The following terminology will help you complete the description. Science is the systematic study of the nature and behaviour of the physical and material universe.' },
+    { questionId: 11, question: "What is the capital of India?", answer: "New Delhi", info: 'Provide a brief description of the field of science or technology that the project relates to. The following terminology will help you complete the description. Science is the systematic study of the nature and behaviour of the physical and material universe.' },
     { questionId: 22, question: "Who wrote the book '1984'?", answer: "George Orwell", info: 'Pune' },
-    { questionId: 33, question: "What is the chemical symbol for Hydrogen?", answer: "jojo", info: 'kolkata' },
-    { questionId: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci", info: 'mumbai' },
+    { questionId: 33, question: "What is the chemical symbol for Hydrogen?", answer: "H", info: 'Kolkata' },
+    { questionId: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci", info: 'Mumbai' },
 ];
+
 const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
-    // const [currentQuestion, setCurrentQuestion] = useState(0);
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
     const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
@@ -24,19 +24,27 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     const [confirmationPage, setConfirmationPage] = useState(false);
     const [thankYouPage, setThankYouPage] = useState(false);
 
+    const debounceTimeoutRef = useRef(null);
+
     useEffect(() => {
         if (rightPanelRef.current) {
             setMaxWidth(`${rightPanelRef.current.clientWidth}px`);
         }
     }, [rightPanelRef.current]);
 
-
     const handleAnswerChange = (index, event) => {
         const newAnswers = [...questionsResponse];
         newAnswers[index].answer = event.target.value;
-        // setCurrentQuestion(index);
         setQuestionsResponse(newAnswers);
+        debounceSaveAnswer();
     };
+
+    const debounceSaveAnswer = useCallback(() => {
+        if (debounceTimeoutRef.current) {
+            clearTimeout(debounceTimeoutRef.current);
+        }
+        debounceTimeoutRef.current = setTimeout(handleSaveAnswer, 10000);
+    }, [questionsResponse]);
 
     const handleSaveAnswer = async () => {
         try {
@@ -51,7 +59,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
             toast.success(`Answer Saved`);
         } catch (error) {
             toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to save answer !');
+            toast.error(error?.response?.data.message || 'Failed to save answer!');
             console.error(error);
         }
     };
@@ -83,7 +91,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
             setThankYouPage(true);
         } catch (error) {
             toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to save answer !');
+            toast.error(error?.response?.data.message || 'Failed to save answer!');
             console.error(error);
         }
     };
@@ -105,7 +113,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
 
     if (thankYouPage) {
         return (
-            <Box sx={{ textAlign: 'center', mt: 4 }}>
+            <Box sx={{ textAlign: 'center', mt: 4, paddingBottom: '10%' }}>
                 <Typography variant="h4" gutterBottom>
                     Thank you for taking the survey. Your feedback is important to us!
                 </Typography>
@@ -166,7 +174,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     }
 
     const HtmlTooltip = styled(({ className, ...props }) => (
-        <Tooltip {...props} classes={{ popper: className }} arrow placement="left"/>
+        <Tooltip {...props} classes={{ popper: className }} arrow placement="left" />
     ))(({ theme }) => ({
         [`& .${tooltipClasses.tooltip}`]: {
             backgroundColor: '#f5f5f9',
@@ -178,7 +186,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     }));
 
     return (
-        <Box >
+        <Box>
             <Box
                 onClick={scrollToBottom}
                 style={{
@@ -201,18 +209,16 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
             >
                 <ArrowDownwardIcon />
             </Box>
-            <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%', }}>
+            <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%' }}>
                 {questionsResponse.map((question, index) => (
-                    <Box key={question?.questionId} >
+                    <Box key={question?.questionId}>
                         <Typography variant="body1" gutterBottom>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <span style={{ fontSize: "16px" }}><strong>{index + 1}:</strong> {question?.question}</span>
-                            
                                 <HtmlTooltip
                                     title={
                                         <React.Fragment>
-                                            {/* {question?.info} */}
-                                            { question?.info.split('.').map((sentence, index) => (
+                                            {question?.info?.split('.').map((sentence, index) => (
                                                 <div key={index}>
                                                     • {sentence}.
                                                     <br />
