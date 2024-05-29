@@ -124,23 +124,23 @@ const styles = {
     },
 };
 const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, getSelectedProjects }) => {
-    const [search, setSearch] = useState("");
-    const [filteredProject, setFilteredProject] = useState([]);
-    const [companyProjects, setCompanyProjects] = useState(null);
-    const [selected, setSelected] = React.useState([]);
-    const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
-    const [loading, setLoading] = useState(false);
-    const [projectVal, setProjectVal] = useState(false);
+    const [ search, setSearch ] = useState("");
+    const [ filteredProject, setFilteredProject ] = useState([]);
+    const [ companyProjects, setCompanyProjects ] = useState(null);
+    const [ selected, setSelected ] = React.useState([]);
+    const [ page, setPage ] = React.useState(0);
+    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
+    const [ loading, setLoading ] = useState(false);
+    const [ projectVal, setProjectVal ] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    const [surveyProjects, setSurveyProjects] = useState([]);
+    const [ surveyProjects, setSurveyProjects ] = useState([]);
 
     React.useEffect(() => {
         if (surveyProjects) {
             getSelectedProjects(surveyProjects);
             console.log("surveyProjects", surveyProjects);
         }
-    }, [surveyProjects])
+    }, [ surveyProjects ])
 
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
@@ -194,7 +194,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
     useEffect(() => {
         fetchData();
-    }, [detailedCase?.caseId]);
+    }, [ detailedCase?.caseId ]);
 
     useEffect(() => {
         if (companyProjects) {
@@ -206,7 +206,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             );
             setFilteredProject(filteredData);
         }
-    }, [companyProjects, search]);
+    }, [ companyProjects, search ]);
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
@@ -237,7 +237,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         setSelected(newSelected);
         if (event.target.checked) {
             console.log("row.caseProjectId", row.caseProjectId);
-            setSurveyProjects([...surveyProjects, row.caseProjectId]);
+            setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
@@ -298,7 +298,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         if (selected.length !== 0) {
             setProjectVal(false);
         }
-    }, [selected]);
+    }, [ selected ]);
 
 
 
@@ -474,16 +474,16 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 {(row?.spocEmail || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalEfforts || "")}
+                                                {(row?.totalEfforts ? new Intl.NumberFormat('en-US').format(row?.totalEfforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalCosts || "")}
+                                                {(row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalRnDEfforts || "")}
+                                                {(row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalRnDcost || "")}
+                                                {(row?.totalRnDcost ? new Intl.NumberFormat('en-US').format(row?.totalRnDcost) : "")}
                                             </TableCell>
                                         </TableRow>
                                     );
@@ -518,7 +518,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[5, 10, 25]}
+                    rowsPerPageOptions={[ 5, 10, 25 ]}
                     component="div"
                     count={filteredProject.length}
                     rowsPerPage={rowsPerPage}

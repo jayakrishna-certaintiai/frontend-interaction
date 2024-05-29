@@ -1,3 +1,4 @@
+/////////////////////////// CaseInfoBoxTable
 import SearchIcon from "@mui/icons-material/Search";
 import {
   Box,
@@ -125,18 +126,18 @@ const styles = {
 };
 
 const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
-  const [search, setSearch] = useState("");
-  const [filteredProject, setFilteredProject] = useState([]);
-  const [caseProjects, setCaseProjects] = useState(null);
-  const [page, setPage] = React.useState(0);
-  const [rowsPerPage, setRowsPerPage] = React.useState(5);
-  const [loading, setLoading] = useState(false);
-  const [open, setOpen] = useState(true);
+  const [ search, setSearch ] = useState("");
+  const [ filteredProject, setFilteredProject ] = useState([]);
+  const [ caseProjects, setCaseProjects ] = useState(null);
+  const [ page, setPage ] = React.useState(0);
+  const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
+  const [ loading, setLoading ] = useState(false);
+  const [ open, setOpen ] = useState(true);
   const { detailedCase } = useContext(CaseContext);
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [selectedIndex, setSelectedIndex] = useState(null);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [clientsData, setClientsData] = useState(null);
+  const [ anchorEl, setAnchorEl ] = useState(null);
+  const [ selectedIndex, setSelectedIndex ] = useState(null);
+  const [ modalOpen, setModalOpen ] = useState(false);
+  const [ clientsData, setClientsData ] = useState(null);
 
   const handleSubmenuClick = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -205,7 +206,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
-  }, [detailedCase?.caseId]);
+  }, [ detailedCase?.caseId ]);
 
   useEffect(() => {
     if (caseProjects) {
@@ -216,7 +217,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
       );
       setFilteredProject(filteredData);
     }
-  }, [caseProjects, search]);
+  }, [ caseProjects, search ]);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -400,16 +401,20 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           {(row?.spocEmail || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.totalEfforts || "")}
+                          {row?.totalEfforts ? new Intl.NumberFormat('en-US').format(row?.totalEfforts) : ""}
+                          {/* {(row?.totalEfforts || "")} */}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.totalCosts || "")}
+                          {row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
+                          {/* {(row?.totalCosts || "")} */}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.totalRnDEfforts || "")}
+                          {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : ""}
+                          {/* {(row?.totalRnDEfforts || "")} */}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {(row?.totalRnDcost || "")}
+                          {row?.totalRnDcost ? new Intl.NumberFormat('en-US').format(row?.totalRnDcost) : ""}
+                          {/* {(row?.totalRnDcost || "")} */}
                         </TableCell>
                       </TableRow>
                     );
@@ -443,7 +448,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
             )}
           </TableContainer>
           <TablePagination
-            rowsPerPageOptions={[5, 10, 25]}
+            rowsPerPageOptions={[ 5, 10, 25 ]}
             component="div"
             count={filteredProject.length}
             rowsPerPage={rowsPerPage}

@@ -16,7 +16,6 @@ import { useFormik } from "formik";
 import React, { useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
-import { EmailInput } from "./EmailInput";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
 import { CaseContext } from "../../context/CaseContext";
@@ -167,7 +166,6 @@ function NewSurveysInteractionModal({
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const { detailedCase } = React.useContext(CaseContext);
     const [ selectedProjects, setSelectedProjects ] = React.useState([]);
-    // const [ allSelectedProjects, setAllSelectedProjects ] = React.useState(null);
     const [ addProjectsOpen, setAddProjectsOPen ] = useState(open);
     const addNewInteractionFormik = useFormik({
         initialValues: {
@@ -255,7 +253,7 @@ function NewSurveysInteractionModal({
                                 {console.log(detailedCase)}
                                 Send Survey - <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
                             </Typography>
-                            <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Fiscal year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
+                            <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
                         </Box>
                         <Box sx={{ padding: "5px 10px" }}>
                             <p>{detailedCase?.companyName}</p>
