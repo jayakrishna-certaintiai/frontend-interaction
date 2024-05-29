@@ -94,6 +94,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [ code, setCode ] = React.useState(null);
     const [ loading, setLoading ] = useState(false);
     const [ caseSurveyDetails, setCaseSurveyDetails ] = useState(null);
+    const [ showConfirmationModal, setShowConfirmationModal ] = useState(false);
 
     React.useEffect(() => {
         setFilteredSurvey(caseSurveysList.filter((_, index) => {
@@ -159,12 +160,22 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setinteractionOpen(true);
     };
 
-    const handleModalClose = (value) => {
+    const handleMailModalClose = (value) => {
         setinteractionOpen(false);
     };
 
+    const handleConfirmationModalClose = () => {
+        setShowConfirmationModal(false);
+    }
+
+    const handleConfirmationModalOpen = () => {
+        setShowConfirmationModal(true);
+    }
+
+
+
     const handleSendMail = async (recieversEmail, description, cc, selectedProjects) => {
-        handleModalClose("abc");
+        handleMailModalClose("abc");
         toast.loading("Survey sending...");
         try {
             const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
@@ -187,7 +198,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
             <Box>
                 <CaseAddSurveysModal open={open}
-                    handleClose={handleModalClose}
+                    handleClose={handleMailModalClose}
                     data={filteredSurvey}
                 />
                 <Box
@@ -265,8 +276,8 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
-            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} />
-            {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal} projectManagers={projectManagers} surveyIds={surveyIds} projects={projects} handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} /> */}
+            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} />
+            {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />
         </>
     );

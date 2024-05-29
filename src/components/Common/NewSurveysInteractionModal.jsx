@@ -20,6 +20,7 @@ import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
 import { CaseContext } from "../../context/CaseContext";
 import SurveysAddProjectModal from "../Cases/surveysTab/SurveysAddProjectModal";
+import SurveysMailSendModal from "../Cases/CaseModalComponets/SurveysMailSendModal";
 
 
 const styles = {
@@ -167,6 +168,7 @@ function NewSurveysInteractionModal({
     const { detailedCase } = React.useContext(CaseContext);
     const [ selectedProjects, setSelectedProjects ] = React.useState([]);
     const [ addProjectsOpen, setAddProjectsOPen ] = useState(open);
+    const [ confirmationModalOpen, setConfirmationModalOpen ] = React.useState(false);
     const addNewInteractionFormik = useFormik({
         initialValues: {
             relatedTo: relatedTo,
@@ -191,6 +193,14 @@ function NewSurveysInteractionModal({
                 });
         },
     });
+
+    const handleConfimationModalOpen = () => {
+        setConfirmationModalOpen(true);
+    }
+
+    const handleConfimationModalClose = () => {
+        setConfirmationModalOpen(false);
+    }
 
     const handleAddClose = () => {
         setAddProjectsOPen(false);
@@ -275,36 +285,41 @@ function NewSurveysInteractionModal({
                     </IconButton>
                 </Box>
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
-                    <Box>
-                        <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} />
+                    <form onSubmit={() => { console.log("form Submitted") }}>
+                        <Box>
+                            <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} />
 
-                    </Box>
-
-                    <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                        <p>{new Date(Date.now()).toLocaleDateString()}</p>
-                        <Box sx={styles.buttonBox}>
-                            <Button
-                                variant="contained"
-                                sx={styles.buttonStyle}
-                                onClick={handleClose}
-                            >
-                                Cancel
-                            </Button>
-                            <Button
-                                variant="contained"
-                                sx={styles.uploadButtonStyle}
-                                type="submit"
-                                onClick={() => {
-                                    handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects);
-                                    handleSurveysMailOpen()
-                                }
-                                }
-                            >
-                                Send
-                            </Button>
                         </Box>
-                    </Box>
+
+                        <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
+                            <p>{new Date(Date.now()).toLocaleDateString()}</p>
+                            <Box sx={styles.buttonBox}>
+                                <Button
+                                    variant="contained"
+                                    sx={styles.buttonStyle}
+                                    onClick={handleClose}
+                                >
+                                    Cancel
+                                </Button>
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle}
+                                    type="submit"
+                                    onClick={(e) => {
+                                        console.log("Loging to Submit");
+                                        e.preventDefault();
+                                        handleConfimationModalOpen()// handleSurveysMailOpen()
+                                    }
+                                    }
+                                >
+                                    Send
+                                </Button>
+                            </Box>
+                        </Box>
+                    </form>
                 </form>
+
+                {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedProjects={selectedProjects} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />}
                 <Toaster />
             </Paper>
         </Modal >
@@ -353,3 +368,5 @@ function NewSurveysInteractionModal({
 }
 
 export default NewSurveysInteractionModal;
+
+// handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects);
