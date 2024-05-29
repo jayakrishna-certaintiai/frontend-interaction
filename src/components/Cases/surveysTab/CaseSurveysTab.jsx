@@ -63,10 +63,11 @@ const tableData = {
         "Status",
         "Sent Date",
         "Response Date",
-        "Age",
+        "Age(Days)",
         "Sent By",
         "Sent To",
         "External Link",
+        "Action"
     ],
     rows: [
         {
@@ -97,19 +98,14 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [ caseSurveyDetails, setCaseSurveyDetails ] = useState(null);
     const [ showConfirmationModal, setShowConfirmationModal ] = useState(false);
 
-    React.useEffect(() => {
+    useEffect(() => {
         if (Array.isArray(caseSurveysList)) {
             setFilteredSurvey(caseSurveysList?.filter((_, index) => {
                 return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
             }));
         }
-
-    }, [caseSurveysList?.length > 0])
+    }, [caseSurveysList])
     
-    useEffect(() => {
-        console.log("Case survey list",caseSurveysList);
-    },[caseSurveysList?.length>0])
-
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
     }
@@ -131,7 +127,6 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const fetchAddedCaseProjects = async () => {
         setCaseProjects([]);
         try {
-            console.log(detailedCase);
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
                 }/projects`
@@ -149,9 +144,9 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`
             );
-            console.log("survey list :",response);
             setCaseSurveysList(response?.data?.data.data);
-            setCaseSurveyDetails({ totalSurveysSent: response?.data?.totalSurveysSent, totalResponsesReceived: response?.data?.totalResponsesReceived, totalRemindersSent: response?.data?.totalRemindersSent });
+            const count = response?.data?.data?.counts;
+            setCaseSurveyDetails({ totalSurveysSent: count?.totalSurveysSent,totalSurveysNotSent: count?.totalSurveysNotSent, totalResponsesReceived: count?.totalResponsesReceived, totalRemindersSent: count?.totalRemindersSent });
             setLoading(false);
         } catch (error) {
             console.error(error);
