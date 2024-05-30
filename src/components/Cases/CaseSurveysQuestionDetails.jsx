@@ -4,7 +4,7 @@ import MultiLineTextField from './MultiLineTextField';
 import { CaseContext } from '../../context/CaseContext';
 import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
-import toast,{ Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 
 const styles = {
     buttonStyle: {
@@ -105,7 +105,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                         <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography>
                     </Box>
                     <Box>
-                        {surveyStatus !== "Revoked" && <Button sx={{...styles.buttonStyle, backgroundColor:'#29B1A8'}} onClick={handleSendReminder}>Send Reminder</Button>}
+                        {surveyStatus?.toLowerCase() !== "revoked" && <Button sx={{ ...styles.buttonStyle, backgroundColor: '#29B1A8' }} onClick={handleSendReminder}>Send Reminder</Button>}
                     </Box>
                 </Box>
                 <Box>
@@ -132,7 +132,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                         </Box>
                     ))}
                 </Box>
-                <Toaster/>
+                <Toaster />
             </>
         )
     );

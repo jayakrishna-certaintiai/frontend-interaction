@@ -32,7 +32,9 @@ const styles = {
         borderRadius: "20px",
         margin: "auto",
         maxWidth: "90%",
-        width: 700,
+        width: 1200,
+        maxHeight: "80%",
+        // height: 700,
         position: "absolute",
 
         transform: "translate(-0%, -0%)",
@@ -291,8 +293,7 @@ function NewSurveysInteractionModal({
 
                         </Box>
 
-                        <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                            <p>{new Date(Date.now()).toLocaleDateString()}</p>
+                        <Box style={{ display: "flex", justifyContent: "end", alignItems: "center", paddingLeft: "1rem" }}>
                             <Box sx={styles.buttonBox}>
                                 <Button
                                     variant="contained"

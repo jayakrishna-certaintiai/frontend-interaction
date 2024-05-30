@@ -156,7 +156,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
     }
 
-    
+
 
 
 
@@ -321,7 +321,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                 />
             </Box>
             <Box sx={{ px: 2 }}>
-                <TableContainer sx={{ height: 180 }}>
+                <TableContainer >
                     <Table stickyHeader aria-label="simple table">
                         <TableHead>
                             <TableRow sx={styles?.headerRowStyle}>
