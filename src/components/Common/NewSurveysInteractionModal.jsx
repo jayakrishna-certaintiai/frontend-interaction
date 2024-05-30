@@ -213,7 +213,6 @@ function NewSurveysInteractionModal({
     };
 
     const getSelectedProjects = (selectedProjects, detailedSelectedProject) => {
-        console.log("detailedSelectedProject", detailedSelectedProject);
         setSelectedProjects(selectedProjects);
         setDetailedSelectedProjects(detailedSelectedProject);
     }
@@ -267,7 +266,6 @@ function NewSurveysInteractionModal({
                         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
 
                             <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
-                                {console.log(detailedCase)}
                                 Send Survey - <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
                             </Typography>
                             <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
@@ -323,7 +321,7 @@ function NewSurveysInteractionModal({
                     {/* </form> */}
                 </form>
 
-                {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedProjects={detailedSelectedProjects} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />}
+                {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedProjects={selectedProjects} detailedSelectedProjects={detailedSelectedProjects} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />}
                 <Toaster />
             </Paper>
         </Modal >

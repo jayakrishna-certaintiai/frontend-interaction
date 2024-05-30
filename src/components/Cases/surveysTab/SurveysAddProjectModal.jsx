@@ -145,16 +145,17 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
             const newSelected = filteredProject
-                .map((n) => n.projectId);
+                .map((n) => n.caseProjectId);
             setSelected(newSelected);
-            const allProjects = filteredProject.map(f => {
-                return f.caseProjectId;
+            const allProjects = filteredProject.filter(f => {
+                return (f.projectId,f.projectName);
             })
-            setSurveyProjects(allProjects);
-            setSelectedProjects(filteredProject);
+            setSurveyProjects(newSelected);
+            setSelectedProjects(allProjects);
         } else {
             setSurveyProjects([]);
             setSelected([]);
+            setSelectedProjects([]);
         }
     }
 
@@ -394,19 +395,19 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                             {filteredProject
                                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 ?.map((row, index) => {
-                                    const isItemSelected = isSelected(row.projectId);
+                                    const isItemSelected = isSelected(row.caseProjectId);
                                     const labelId = `enhanced-table-checkbox-${index}`;
                                     return (
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row.projectId, row);
+                                                handleClick(event, row.caseProjectId, row);
                                                 // handleClick(event, row);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
-                                            key={row.projectId}
+                                            key={row.caseProjectId}
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                         >

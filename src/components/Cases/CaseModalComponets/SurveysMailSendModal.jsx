@@ -26,7 +26,7 @@ const style = {
 
 
 
-const SurveysMailSendModal = ({ handleSendMail, selectedProjects, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose }) => {
+const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelectedProjects, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose }) => {
 
     return (
         <Modal
@@ -50,8 +50,7 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects, addNewInteract
                                     </TableRow>
                                 </TableHead>
                                 <TableBody sx={{ marginLeft: "10%" }}>
-                                    {console.log(selectedProjects)}
-                                    {selectedProjects?.map((row, index) => (
+                                    {detailedSelectedProjects?.map((row, index) => (
                                         <TableRow
                                             key={row?.projectId}
                                         >
