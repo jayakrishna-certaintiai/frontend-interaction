@@ -215,13 +215,14 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
 
   useEffect(() => {
     if (caseProjects) {
+      const searchText = search?.trim();
       const filteredData = caseProjects?.filter(
         (task) =>
-          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectId?.toString()?.includes(search?.toLowerCase()) ||
-          task?.projectManager?.toString()?.includes(search?.toLowerCase()) ||
-          task?.spocName?.toString()?.includes(search?.toLowerCase()) ||
-          task?.spocEmail?.toString()?.includes(search?.toLowerCase())
+          task?.projectName?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
+          task?.projectId?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
+          task?.projectManager?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
+          task?.spocName?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
+          task?.spocEmail?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())
       );
       setFilteredProject(filteredData);
     }
