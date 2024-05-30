@@ -32,6 +32,7 @@ const Survey = () => {
     const [verifyMessage, setVerifyMessage] = useState("Please wait...");
     const [questinsAswer, setQuestionAnswer] = useState([]);
     const [cipher, setCipher] = useState();
+    const [lastSaved, SetLastSaved] = useState();
 
     const verifyUrl = async () => {
         try {
@@ -87,6 +88,7 @@ const Survey = () => {
             setQuestionAnswer(questionsAndANswers);
             setIsValidate(true);
             setCipher(response?.data?.data?.cipher);
+            SetLastSaved(response?.data?.data?.lastSaved)
             toast.dismiss();
             toast.success(`Verify successfully`);
         } catch (error) {
@@ -140,7 +142,7 @@ const Survey = () => {
                 </header>
 
                 {isValidate ?
-                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} />
+                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} lastSaved={lastSaved}/>
                     :
                     <SurveyOtpPage
                         pageDetails={pageDetails}

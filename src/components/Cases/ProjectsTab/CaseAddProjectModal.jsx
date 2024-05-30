@@ -122,7 +122,7 @@ const styles = {
         py: 1,
     },
 };
-const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects }) => {
+const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, fetchCompanyProjects }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -141,6 +141,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 const queryParams = new URLSearchParams();
                 if (detailedCase?.companyId) queryParams.append("clientId", detailedCase.companyId);
                 if (detailedCase?.accountingYear) queryParams.append("accountingYear", detailedCase.accountingYear);
+                if (detailedCase?.caseId) queryParams.append("caseId", detailedCase.caseId);
                 const queryString = queryParams.toString();
                 const response3 = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem(
@@ -167,11 +168,16 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     useEffect(() => {
         fetchData();
-    }, [ company ]);
+    }, [ fetchCompanyProjects ]);
 
     useEffect(() => {
         fetchData();
     }, []);
+
+    const handleAddProjectModal = () => {
+        setSelected([]);
+        handleClose();
+    }
 
     useEffect(() => {
         if (companyProjects) {
@@ -188,6 +194,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
             const newSelected = filteredProject
+                .filter(row => !row?.already_added)
                 .map((n) => n.projectId);
             setSelected(newSelected);
             return;
@@ -195,7 +202,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         setSelected([]);
     };
 
-    const handleClick = (event, id) => { 
+    const handleClick = (event, id, disabled) => { 
+        if(disabled){
             const selectedIndex = selected.indexOf(id);
             let newSelected = [];
             if (selectedIndex === -1) {
@@ -211,6 +219,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 );
             }
             setSelected(newSelected);   
+        }
     };
 
     const handleChangePage = (event, newPage) => {
@@ -241,8 +250,9 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                         // fetchParentData();
                         // setPortfolioName("");
                         // setCompany("");
+                        fetchData();
                         fetchAddedCaseProjects();
-                        handleClose();
+                        handleAddProjectModal();
                     }
                     return response;
                 })(),
@@ -308,7 +318,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             handleSelectAllClick(e);
                                         }}
                                         inputProps={{
-                                            "aria-label": "select all desserts",
+                                            "aria-label": "select all Projects",
                                         }}
                                     />
                                 </TableCell>
@@ -405,7 +415,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row.projectId);
+                                                handleClick(event, row?.projectId, row?.already_added);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
@@ -415,24 +425,18 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             sx={{ cursor: "pointer" }}
                                         >
                                             <TableCell padding="checkbox">
-                                                {/* <Tooltip title={"Already associated with caseId- " + row?.caseCode || ''} disableHoverListener={!row?.caseCode}>
+                                                <Tooltip title={"Already added"} disableHoverListener={row?.already_added}>
                                                     <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                         <Checkbox
                                                             color="primary"
                                                             checked={isItemSelected}
+                                                            disabled={row?.already_added}
                                                             inputProps={{
                                                                 "aria-labelledby": labelId,
                                                             }}
                                                         />
                                                     </div>
-                                                </Tooltip> */}
-                                                <Checkbox
-                                                    color="primary"
-                                                    checked={isItemSelected}
-                                                    inputProps={{
-                                                        "aria-labelledby": labelId,
-                                                    }}
-                                                />
+                                                </Tooltip>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <TableCell sx={styles?.cellStyle}>
@@ -504,7 +508,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 <Button
                     variant="contained"
                     sx={styles.buttonStyle}
-                    onClick={handleClose}
+                    onClick={handleAddProjectModal}
                 >
                     Cancel
                 </Button>

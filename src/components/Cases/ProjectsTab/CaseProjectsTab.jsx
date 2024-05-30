@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   CircularProgress,
+  InputBase,
   InputLabel,
   Menu,
   MenuItem,
@@ -15,6 +16,7 @@ import {
   TableHead,
   TablePagination,
   TableRow,
+  InputAdornment
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -133,11 +135,12 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(true);
-  const { detailedCase } = useContext(CaseContext);
+  const { detailedCase, getCaseById } = useContext(CaseContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
+  const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
 
   const handleSubmenuClick = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -150,6 +153,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   };
 
   const fetchAddedCaseProjects = async () => {
+    getCaseById(detailedCase?.caseId);
     setAnchorEl(null);
     setSelectedIndex(null);
     setLoading(true);
@@ -162,6 +166,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
         );
         setCaseProjects(response.data.data);
         setLoading(false);
+        setFetchCompanyProjects(!fetchCompanyProjects);
       } else {
         console.error("CaseId not available in data object");
         setLoading(false);
@@ -210,10 +215,14 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
 
   useEffect(() => {
     if (caseProjects) {
+      const searchText = search?.trim();
       const filteredData = caseProjects?.filter(
         (task) =>
-          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectId?.toString()?.includes(search)
+          task?.projectName?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
+          task?.projectId?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
+          task?.projectManager?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
+          task?.spocName?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
+          task?.spocEmail?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())
       );
       setFilteredProject(filteredData);
     }
@@ -242,6 +251,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
         company={company}
         handleClose={handleModalClose}
         fetchAddedCaseProjects={fetchAddedCaseProjects}
+        fetchCompanyProjects={fetchCompanyProjects}
       />
       <Paper
         sx={{ ...styles.paperStyle, ...(!open ? { display: "none" } : {}) }}
@@ -256,6 +266,22 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
           }}
         >
           <InputLabel sx={styles.label}>Case Projects</InputLabel>
+          <InputBase
+            type="text"
+            value={search}
+            placeholder="Search..."
+            onChange={(e) => setSearch(e.target.value)}
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styles.searchIconStyle} />
+              </InputAdornment>
+            }
+            sx={{
+              ...styles.inputBase,
+              width: "40%",
+              alignItems: "right"
+            }}
+          />
           <Button
             variant="contained"
             sx={styles.uploadButtonStyle}

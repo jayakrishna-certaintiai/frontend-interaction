@@ -124,22 +124,22 @@ const styles = {
     },
 };
 const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, getSelectedProjects }) => {
-    const [ search, setSearch ] = useState("");
-    const [ filteredProject, setFilteredProject ] = useState([]);
-    const [ companyProjects, setCompanyProjects ] = useState(null);
-    const [ selected, setSelected ] = React.useState([]);
-    const [ page, setPage ] = React.useState(0);
-    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
-    const [ loading, setLoading ] = useState(false);
-    const [ projectVal, setProjectVal ] = useState(false);
+    const [search, setSearch] = useState("");
+    const [filteredProject, setFilteredProject] = useState([]);
+    const [companyProjects, setCompanyProjects] = useState(null);
+    const [selected, setSelected] = React.useState([]);
+    const [page, setPage] = React.useState(0);
+    const [rowsPerPage, setRowsPerPage] = React.useState(5);
+    const [loading, setLoading] = useState(false);
+    const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    const [ surveyProjects, setSurveyProjects ] = useState([]);
+    const [surveyProjects, setSurveyProjects] = useState([]);
 
     React.useEffect(() => {
         if (surveyProjects) {
             getSelectedProjects(surveyProjects);
         }
-    }, [ surveyProjects ])
+    }, [surveyProjects])
 
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
@@ -156,7 +156,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
     }
 
-    
+
 
 
 
@@ -170,13 +170,14 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
                     }/projects`
                 );
-                setCompanyProjects(response.data.data);
-                // setCompanyProjects(response3.data.data);
+                const filterCaseProject = response?.data?.data?.filter(
+                    (task) => task?.already_added === 0
+                );
+                setCompanyProjects(filterCaseProject);
                 setSelected([]);
                 setLoading(false);
                 setPage(0);
             } else {
-                console.error("companyId not available in data object");
                 setLoading(false);
                 setCompanyProjects([]);
                 setPage(0);
@@ -192,22 +193,23 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
     useEffect(() => {
         fetchData();
-    }, [ detailedCase?.caseId ]);
+    }, [detailedCase?.caseId]);
 
     useEffect(() => {
         if (companyProjects) {
+            const trimSearch = search?.trim();
             const filteredData = companyProjects?.filter(
                 (task) =>
-                    task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.projectId?.toString()?.includes(search?.toLowerCase()) ||
-                    task?.projectManager?.toString()?.includes(search?.toLowerCase()) ||
-                    task?.spocName?.toString()?.includes(search?.toLowerCase()) ||
-                    task?.spocEmail?.toString()?.includes(search?.toLowerCase())
+                    task?.projectName?.toLowerCase()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.projectId?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.projectManager?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.spocName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.spocEmail?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase())
                 // Add more conditions as needed
             );
             setFilteredProject(filteredData);
         }
-    }, [ companyProjects, search ]);
+    }, [ search]);
 
 
 
@@ -230,7 +232,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         setSelected(newSelected);
         if (event.target.checked) {
             console.log("row.caseProjectId", row.caseProjectId);
-            setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
+            setSurveyProjects([...surveyProjects, row.caseProjectId]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
@@ -247,43 +249,6 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     };
     const isSelected = (id) => selected.indexOf(id) !== -1;
 
-    const handleFormSubmit = async () => {
-        if (!projectVal) {
-            const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem(
-                "userid"
-            )}/projects/add`;
-            const data = {
-                projectIds: selected,
-                caseId: detailedCase?.caseId,
-                companyId: company
-            };
-
-            toast.promise(
-                (async () => {
-                    const response = await axios.post(apiUrl, data);
-                    if (response?.data?.success) {
-                        // fetchParentData();
-                        // setPortfolioName("");
-                        // setCompany("");
-                        fetchAddedCaseProjects();
-                        handleClose();
-                    }
-                    return response;
-                })(),
-                {
-                    loading: "Adding New Projects to Case...",
-                    success: (response) =>
-                        response?.data?.message || "Projects added to Case successfully",
-                    error: (response) =>
-                        response?.data?.error?.message || "Failed to adding new Projects to Case.",
-                }
-            );
-        }
-        // else {
-        //     CheckValidation();
-        // }
-    };
-
     useEffect(() => {
         if (selected.length === 0) {
             setProjectVal(true);
@@ -291,7 +256,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         if (selected.length !== 0) {
             setProjectVal(false);
         }
-    }, [ selected ]);
+    }, [selected]);
 
 
 
@@ -506,12 +471,12 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                 minHeight: "380px",
                             }}
                         >
-                            No projects found on {detailedCase?.accountingYear} fiscal year.
+                            There are no projects pending for survey send-out.
                         </div>
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[ 5, 10, 25 ]}
+                    rowsPerPageOptions={[5, 10, 25]}
                     component="div"
                     count={filteredProject.length}
                     rowsPerPage={rowsPerPage}
