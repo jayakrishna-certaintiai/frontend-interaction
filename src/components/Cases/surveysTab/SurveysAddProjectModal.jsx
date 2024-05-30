@@ -145,16 +145,17 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
             const newSelected = filteredProject
-                .map((n) => n.projectId);
+                .map((n) => n.caseProjectId);
             setSelected(newSelected);
-            const allProjects = filteredProject.map(f => {
-                return f.caseProjectId;
+            const allProjects = filteredProject.filter(f => {
+                return (f.projectId,f.projectName);
             })
-            setSurveyProjects(allProjects);
-            setSelectedProjects(filteredProject);
+            setSurveyProjects(newSelected);
+            setSelectedProjects(allProjects);
         } else {
             setSurveyProjects([]);
             setSelected([]);
+            setSelectedProjects([]);
         }
     }
 
@@ -172,10 +173,12 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
                     }/projects`
                 );
-                const filterCaseProject = response?.data?.data?.filter(
-                    (task) => task?.already_added === 0
-                );
+
+                const filterCaseProject = await response?.data?.data?.filter((task) => {
+                    return task?.already_added === 0;
+                });
                 setCompanyProjects(filterCaseProject);
+                setFilteredProject(filterCaseProject);
                 setSelected([]);
                 setLoading(false);
                 setPage(0);
@@ -192,7 +195,6 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
     };
 
-
     useEffect(() => {
         fetchData();
     }, [detailedCase?.caseId]);
@@ -207,7 +209,6 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                     task?.projectManager?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocEmail?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase())
-                // Add more conditions as needed
             );
             setFilteredProject(filteredData);
         }
@@ -233,12 +234,12 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
         setSelected(newSelected);
         if (event.target.checked) {
-            console.log("row.caseProjectId", row.caseProjectId);
             setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
             setSelectedProjects([ ...selectedProjects, row ]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
+            setSelectedProjects(newSurveyProject);
         }
     };
 
@@ -289,7 +290,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                 />
             </Box>
             <Box sx={{ px: 2 }}>
-                <TableContainer >
+                <TableContainer sx={{ height: 300 }} >
                     <Table stickyHeader aria-label="simple table">
                         <TableHead>
                             <TableRow sx={styles?.headerRowStyle}>
@@ -394,19 +395,19 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                             {filteredProject
                                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 ?.map((row, index) => {
-                                    const isItemSelected = isSelected(row.projectId);
+                                    const isItemSelected = isSelected(row.caseProjectId);
                                     const labelId = `enhanced-table-checkbox-${index}`;
                                     return (
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row.projectId, row);
+                                                handleClick(event, row.caseProjectId, row);
                                                 // handleClick(event, row);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
-                                            key={row.projectId}
+                                            key={row.caseProjectId}
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                         >
@@ -435,7 +436,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 {(row?.spocEmail || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalEfforts ? new Intl.NumberFormat('en-US').format(row?.totalEfforts) : "")}
+                                                {(row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : "")}
@@ -444,7 +445,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 {(row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalRnDcost ? new Intl.NumberFormat('en-US').format(row?.totalRnDcost) : "")}
+                                                {(row?.totalRnDcosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : "")}
                                             </TableCell>
                                         </TableRow>
                                     );
@@ -459,7 +460,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                 display: "flex",
                                 justifyContent: "center",
                                 marginTop: "50px",
-                                minHeight: "380px",
+                                // minHeight: "380px",
                             }}
                         >
                             <CircularProgress sx={{ color: "#00A398" }} />
@@ -471,10 +472,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                 display: "flex",
                                 justifyContent: "center",
                                 marginTop: "50px",
-                                minHeight: "380px",
+                                // minHeight: "380px",
                             }}
                         >
-                            There are no projects pending for survey send-out.
+                            No projects found.
                         </div>
                     )}
                 </TableContainer>

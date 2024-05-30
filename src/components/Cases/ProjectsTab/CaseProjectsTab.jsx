@@ -1,4 +1,3 @@
-/////////////////////////// CaseInfoBoxTable
 import SearchIcon from "@mui/icons-material/Search";
 import {
   Box,
@@ -427,20 +426,16 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           {(row?.spocEmail || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.totalEfforts ? new Intl.NumberFormat('en-US').format(row?.totalEfforts) : ""}
-                          {/* {(row?.totalEfforts || "")} */}
+                          {row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           {row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
-                          {/* {(row?.totalCosts || "")} */}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : ""}
-                          {/* {(row?.totalRnDEfforts || "")} */}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.totalRnDcost ? new Intl.NumberFormat('en-US').format(row?.totalRnDcost) : ""}
-                          {/* {(row?.totalRnDcost || "")} */}
+                          {row?.totalRnDcosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon
@@ -504,7 +499,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                   minHeight: "380px",
                 }}
               >
-                No projects found. Please add projects.
+                No projects found. 
               </div>
             )}
           </TableContainer>

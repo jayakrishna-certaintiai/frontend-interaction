@@ -233,10 +233,6 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         <>
 
             <Box>
-                <CaseAddSurveysModal open={open}
-                    handleClose={handleMailModalClose}
-                    data={filteredSurvey}
-                />
                 <Box
                     sx={{
                         borderTop: "1px solid #E4E4E4",
@@ -313,7 +309,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                     minHeight: "380px",
                                 }}
                             >
-                                No survey found. Please send any survey.
+                                No survey found.
                             </div>
                         )}
                     </TableContainer>
