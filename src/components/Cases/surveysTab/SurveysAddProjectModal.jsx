@@ -240,6 +240,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
+            setSelectedProjects(newSurveyProject);
         }
     };
 
