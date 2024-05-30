@@ -173,6 +173,11 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         fetchData();
     }, []);
 
+    const handleAddProjectModal = () => {
+        setSelected([]);
+        handleClose();
+    }
+
     useEffect(() => {
         if (companyProjects) {
             const filteredData = companyProjects?.filter(
@@ -242,7 +247,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                         // setPortfolioName("");
                         // setCompany("");
                         fetchAddedCaseProjects();
-                        handleClose();
+                        handleAddProjectModal();
                     }
                     return response;
                 })(),
@@ -308,7 +313,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             handleSelectAllClick(e);
                                         }}
                                         inputProps={{
-                                            "aria-label": "select all desserts",
+                                            "aria-label": "select all Projects",
                                         }}
                                     />
                                 </TableCell>
@@ -504,7 +509,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 <Button
                     variant="contained"
                     sx={styles.buttonStyle}
-                    onClick={handleClose}
+                    onClick={handleAddProjectModal}
                 >
                     Cancel
                 </Button>

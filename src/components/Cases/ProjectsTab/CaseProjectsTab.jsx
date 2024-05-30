@@ -133,7 +133,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(true);
-  const { detailedCase } = useContext(CaseContext);
+  const { detailedCase, getCaseById } = useContext(CaseContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -150,6 +150,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   };
 
   const fetchAddedCaseProjects = async () => {
+    getCaseById(detailedCase?.caseId);
     setAnchorEl(null);
     setSelectedIndex(null);
     setLoading(true);
