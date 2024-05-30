@@ -4,7 +4,7 @@ import MultiLineTextField from './MultiLineTextField';
 import { CaseContext } from '../../context/CaseContext';
 import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
-import toast,{ Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 
 const styles = {
     buttonStyle: {
@@ -24,7 +24,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
     const [ surveySentTo, setSurveySentTo ] = useState(null);
     const [ surveySentOn, setSurveySentOn ] = useState(null);
     const [ surveyStatus, setSurveyStatus ] = useState(null);
-    const [ surveyExpiry, setSurveyExpiry ] = useState(null);
+    const [ surveyResponseDate, setSurveyResponseDate ] = useState(null);
     const [ questionAnswer, setQuestionAnswer ] = useState([]);
     const [ surveyCode, setSurveyCode ] = useState(null);
     const [ projectId, setProjectId ] = useState(null);
@@ -48,7 +48,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 setSurveySentTo(surveyDetails?.sentTo);
                 setSurveySentOn(surveyDetails?.sendOn);
                 setSurveyStatus(surveyDetails?.status);
-                setSurveyExpiry(surveyDetails?.ExpiryDate);
+                setSurveyResponseDate(surveyDetails?.responseDate);
                 setSurveyCode(surveyDetails?.surveyCode);
                 setProjectId(surveyDetails?.projectIdentifier);
                 setProjectName(surveyDetails?.projectName);
@@ -101,11 +101,11 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
             <>
                 <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
                     <Box sx={{ margin: "10px 0" }}>
-                        <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem" }} > <span onClick={handleShowSurveyDetails} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} > Surveys</span>{">"}{surveyCode}</Typography>
-                        <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography>
+                        <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "2.5rem",marginBottom:"2.5rem"}} > <span onClick={handleShowSurveyDetails} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} > Surveys</span>{">"}{surveyCode}</Typography>
+                        {/* <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography> */}
                     </Box>
                     <Box>
-                        {surveyStatus !== "Revoked" && <Button sx={{...styles.buttonStyle, backgroundColor:'#29B1A8'}} onClick={handleSendReminder}>Send Reminder</Button>}
+                        {surveyStatus?.toLowerCase() !== "revoked" && <Button sx={{ ...styles.buttonStyle, backgroundColor: '#29B1A8' }} onClick={handleSendReminder}>Send Reminder</Button>}
                     </Box>
                 </Box>
                 <Box>
@@ -115,7 +115,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                     </Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                         <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent on - <span style={{ color: "#29B1A8" }}>{surveySentOn}</span></Typography>
-                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Expiry Date - <span style={{ color: "#29B1A8" }}>{surveyExpiry}</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Responded Date - <span style={{ color: "#29B1A8" }}>{surveyResponseDate}</span></Typography>
                     </Box>
                 </Box>
                 <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
@@ -132,7 +132,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                         </Box>
                     ))}
                 </Box>
-                <Toaster/>
+                <Toaster />
             </>
         )
     );

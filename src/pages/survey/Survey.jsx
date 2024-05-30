@@ -32,6 +32,7 @@ const Survey = () => {
     const [verifyMessage, setVerifyMessage] = useState("Please wait...");
     const [questinsAswer, setQuestionAnswer] = useState([]);
     const [cipher, setCipher] = useState();
+    const [lastSaved, SetLastSaved] = useState();
 
     const verifyUrl = async () => {
         try {
@@ -43,7 +44,7 @@ const Survey = () => {
             setCipher(response?.data?.data?.cipher);
         } catch (error) {
             setUrlValid(false);
-            setVerifyMessage("url invalid")
+            setVerifyMessage(error?.response?.data?.message);
         }
     }
 
@@ -87,6 +88,7 @@ const Survey = () => {
             setQuestionAnswer(questionsAndANswers);
             setIsValidate(true);
             setCipher(response?.data?.data?.cipher);
+            SetLastSaved(response?.data?.data?.lastSaved)
             toast.dismiss();
             toast.success(`Verify successfully`);
         } catch (error) {
@@ -122,7 +124,7 @@ const Survey = () => {
                             <div style={{ fontSize: '24px', padding: '5px' }}>{pageDetails?.clientName}</div>
                             <Divider style={{ borderColor: '#29B1A8', }} />
                             <div style={{ padding: '5px' }}>
-                                <div style={{ fontSize: '18px', padding: '4px' }}>Project R&D Assessment Survey - FY{pageDetails?.assesmentYear}</div>
+                                <div style={{ fontSize: '18px', padding: '4px' }}>Project R&D Assessment Survey - FY{pageDetails?.accountingyear}</div>
                                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                                     <div style={{ textAlign: 'left' }}>
                                         <div style={{ fontSize: '14px' }}>Project ID: {pageDetails?.projectId}</div>
@@ -140,7 +142,7 @@ const Survey = () => {
                 </header>
 
                 {isValidate ?
-                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} />
+                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} lastSaved={lastSaved}/>
                     :
                     <SurveyOtpPage
                         pageDetails={pageDetails}

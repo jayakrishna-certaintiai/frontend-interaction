@@ -126,7 +126,7 @@ function CaseInfoboxTable({ info, row }) {
                   {detailedCase?.totalRnDEfforts !== null && detailedCase?.totalRnDEfforts !== undefined && detailedCase?.totalRnDEfforts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDCost !== null && detailedCase?.totalRnDCost !== undefined && detailedCase?.totalRnDCost !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDCost) : ``}
+                  {detailedCase?.totalRnDCosts !== null && detailedCase?.totalRnDCosts !== undefined && detailedCase?.totalRnDCosts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDCosts) : ``}
                 </TableCell>
               </TableRow>
             </TableBody>
