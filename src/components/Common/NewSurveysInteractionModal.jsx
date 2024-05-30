@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { ActivityContext } from "../../context/ActivityContext";
@@ -165,12 +165,14 @@ function NewSurveysInteractionModal({
     caseProjects,
     company
 }) {
-    console.log(caseProjects);
+    // console.log(caseProjects);
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const { detailedCase } = React.useContext(CaseContext);
     const [ selectedProjects, setSelectedProjects ] = React.useState([]);
     const [ addProjectsOpen, setAddProjectsOPen ] = useState(open);
     const [ confirmationModalOpen, setConfirmationModalOpen ] = React.useState(false);
+    const [ confirmationProjects, setConfirmationProjects ] = React.useState([]);
+    const [ detailedSelectedProjects, setDetailedSelectedProjects ] = React.useState([]);
     const addNewInteractionFormik = useFormik({
         initialValues: {
             relatedTo: relatedTo,
@@ -213,10 +215,16 @@ function NewSurveysInteractionModal({
         setIsVisible(!isVisible);
     };
 
-    const getSelectedProjects = (selectedProjects) => {
-        console.log("getSelectedProjects", selectedProjects);
+    const getSelectedProjects = (selectedProjects, detailedSelectedProject) => {
+        console.log("detailedSelectedProject", detailedSelectedProject);
         setSelectedProjects(selectedProjects);
+        setDetailedSelectedProjects(detailedSelectedProject);
     }
+
+    useEffect(() => {
+        const ProjectsData = selectedProjects.map((project) => ({ projectName: project.projectName, projectId: project.projectId }));
+        setConfirmationProjects(ProjectsData);
+    }, [ selectedProjects ])
 
     const newInteraction = async (values) => {
         let config = {
@@ -289,8 +297,7 @@ function NewSurveysInteractionModal({
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
                     <form onSubmit={() => { console.log("form Submitted") }}>
                         <Box>
-                            <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} />
-
+                            <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} />
                         </Box>
 
                         <Box style={{ display: "flex", justifyContent: "end", alignItems: "center", paddingLeft: "1rem" }}>
@@ -313,14 +320,14 @@ function NewSurveysInteractionModal({
                                     }
                                     }
                                 >
-                                    Send
+                                    Proceed
                                 </Button>
                             </Box>
                         </Box>
                     </form>
                 </form>
 
-                {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedProjects={selectedProjects} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />}
+                {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedProjects={detailedSelectedProjects} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />}
                 <Toaster />
             </Paper>
         </Modal >

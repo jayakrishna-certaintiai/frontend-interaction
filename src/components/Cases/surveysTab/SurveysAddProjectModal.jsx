@@ -134,10 +134,11 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     const [ projectVal, setProjectVal ] = useState(false);
     const { detailedCase } = useContext(CaseContext);
     const [ surveyProjects, setSurveyProjects ] = useState([]);
+    const [ selectedProjects, setSelectedProjects ] = useState([]);
 
     React.useEffect(() => {
         if (surveyProjects) {
-            getSelectedProjects(surveyProjects);
+            getSelectedProjects(surveyProjects, selectedProjects);
         }
     }, [ surveyProjects ])
 
@@ -150,6 +151,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                 return f.caseProjectId;
             })
             setSurveyProjects(allProjects);
+            setSelectedProjects(filteredProject);
         } else {
             setSurveyProjects([]);
             setSelected([]);
@@ -231,6 +233,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         if (event.target.checked) {
             console.log("row.caseProjectId", row.caseProjectId);
             setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
+            setSelectedProjects([ ...selectedProjects, row ]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
