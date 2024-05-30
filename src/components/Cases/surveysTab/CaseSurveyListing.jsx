@@ -155,7 +155,6 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
             <TableBody>
                 {filledRows?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-
                         <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }} onClick={() => {
                             handleShowSurveyDetails();
                             handleSelectedSurveyId(row.surveyId);
