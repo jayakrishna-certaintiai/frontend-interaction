@@ -31,12 +31,10 @@ const styles = {
         gap: 2,
         borderRadius: "20px",
         margin: "auto",
-        maxWidth: "90%",
+        maxWidth: "80%",
         width: 1200,
-        maxHeight: "80%",
-        // height: 700,
+        height: "800",
         position: "absolute",
-
         transform: "translate(-0%, -0%)",
     },
     titleStyle: {
@@ -165,7 +163,6 @@ function NewSurveysInteractionModal({
     caseProjects,
     company
 }) {
-    // console.log(caseProjects);
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const { detailedCase } = React.useContext(CaseContext);
     const [ selectedProjects, setSelectedProjects ] = React.useState([]);
@@ -295,8 +292,7 @@ function NewSurveysInteractionModal({
                     </IconButton>
                 </Box>
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
-                    <form onSubmit={() => { console.log("form Submitted") }}>
-                        <Box>
+                        <Box sx={{height:'90%'}}>
                             <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} />
                         </Box>
 
@@ -316,7 +312,7 @@ function NewSurveysInteractionModal({
                                     onClick={(e) => {
                                         console.log("Loging to Submit");
                                         e.preventDefault();
-                                        handleConfimationModalOpen()// handleSurveysMailOpen()
+                                        handleConfimationModalOpen()
                                     }
                                     }
                                 >
@@ -324,7 +320,7 @@ function NewSurveysInteractionModal({
                                 </Button>
                             </Box>
                         </Box>
-                    </form>
+                    {/* </form> */}
                 </form>
 
                 {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedProjects={detailedSelectedProjects} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />}

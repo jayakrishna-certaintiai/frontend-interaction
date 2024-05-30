@@ -194,8 +194,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
             const newSelected = filteredProject
-                .filter(row => !row?.already_added)
-                .map((n) => n.projectId);
+                .filter(row => row?.already_added == 0)
+                .map((row) => row.projectId);
             setSelected(newSelected);
             return;
         }
@@ -203,7 +203,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     };
 
     const handleClick = (event, id, disabled) => { 
-        if(disabled){
+        if(disabled == 0){
             const selectedIndex = selected.indexOf(id);
             let newSelected = [];
             if (selectedIndex === -1) {
@@ -425,12 +425,12 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             sx={{ cursor: "pointer" }}
                                         >
                                             <TableCell padding="checkbox">
-                                                <Tooltip title={"Already added"} disableHoverListener={row?.already_added}>
+                                                <Tooltip title={"Already added"} disableHoverListener={row?.already_added == 0}>
                                                     <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                         <Checkbox
                                                             color="primary"
                                                             checked={isItemSelected}
-                                                            disabled={row?.already_added}
+                                                            disabled={row?.already_added == 1}
                                                             inputProps={{
                                                                 "aria-labelledby": labelId,
                                                             }}
@@ -440,7 +440,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.projectIdentifier}
+                                                {row?.projectId}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.projectManager || ""}
@@ -455,13 +455,13 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 {row?.totalEfforts || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalCost || ""}
+                                                {row?.totalCosts || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalRnDCost || ""}
+                                                {row?.totalRnDCosts || ""}
                                             </TableCell>
                                         </TableRow>
                                     );

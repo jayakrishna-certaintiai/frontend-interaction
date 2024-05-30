@@ -172,10 +172,12 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
                     }/projects`
                 );
-                const filterCaseProject = response?.data?.data?.filter(
-                    (task) => task?.already_added === 0
-                );
+
+                const filterCaseProject = await response?.data?.data?.filter((task) => {
+                    return task?.already_added === 0;
+                });
                 setCompanyProjects(filterCaseProject);
+                setFilteredProject(filterCaseProject);
                 setSelected([]);
                 setLoading(false);
                 setPage(0);
@@ -192,7 +194,6 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
     };
 
-
     useEffect(() => {
         fetchData();
     }, [detailedCase?.caseId]);
@@ -207,7 +208,6 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                     task?.projectManager?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocEmail?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase())
-                // Add more conditions as needed
             );
             setFilteredProject(filteredData);
         }
@@ -289,7 +289,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                 />
             </Box>
             <Box sx={{ px: 2 }}>
-                <TableContainer >
+                <TableContainer sx={{ height: 300 }} >
                     <Table stickyHeader aria-label="simple table">
                         <TableHead>
                             <TableRow sx={styles?.headerRowStyle}>
@@ -459,7 +459,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                 display: "flex",
                                 justifyContent: "center",
                                 marginTop: "50px",
-                                minHeight: "380px",
+                                // minHeight: "380px",
                             }}
                         >
                             <CircularProgress sx={{ color: "#00A398" }} />
@@ -471,10 +471,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                 display: "flex",
                                 justifyContent: "center",
                                 marginTop: "50px",
-                                minHeight: "380px",
+                                // minHeight: "380px",
                             }}
                         >
-                            There are no projects pending for survey send-out.
+                            No projects found.
                         </div>
                     )}
                 </TableContainer>
