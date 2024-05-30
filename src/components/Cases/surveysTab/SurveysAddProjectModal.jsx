@@ -435,7 +435,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 {(row?.spocEmail || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalEfforts ? new Intl.NumberFormat('en-US').format(row?.totalEfforts) : "")}
+                                                {(row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : "")}
@@ -444,7 +444,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 {(row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalRnDcost ? new Intl.NumberFormat('en-US').format(row?.totalRnDcost) : "")}
+                                                {(row?.totalRnDcosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : "")}
                                             </TableCell>
                                         </TableRow>
                                     );

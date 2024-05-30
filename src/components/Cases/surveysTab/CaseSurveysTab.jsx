@@ -233,10 +233,10 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         <>
 
             <Box>
-                <CaseAddSurveysModal open={open}
+                {/* <CaseAddSurveysModal open={open}
                     handleClose={handleMailModalClose}
                     data={filteredSurvey}
-                />
+                /> */}
                 <Box
                     sx={{
                         borderTop: "1px solid #E4E4E4",
