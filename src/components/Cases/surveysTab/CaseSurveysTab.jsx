@@ -313,7 +313,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                     minHeight: "380px",
                                 }}
                             >
-                                No survey found. Please send any survey.
+                                No survey found.
                             </div>
                         )}
                     </TableContainer>
