@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   CircularProgress,
+  InputBase,
   InputLabel,
   Menu,
   MenuItem,
@@ -15,6 +16,7 @@ import {
   TableHead,
   TablePagination,
   TableRow,
+  InputAdornment
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -138,6 +140,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
+  const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
 
   const handleSubmenuClick = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -163,6 +166,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
         );
         setCaseProjects(response.data.data);
         setLoading(false);
+        setFetchCompanyProjects(!fetchCompanyProjects);
       } else {
         console.error("CaseId not available in data object");
         setLoading(false);
@@ -214,7 +218,10 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
       const filteredData = caseProjects?.filter(
         (task) =>
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectId?.toString()?.includes(search)
+          task?.projectId?.toString()?.includes(search?.toLowerCase()) ||
+          task?.projectManager?.toString()?.includes(search?.toLowerCase()) ||
+          task?.spocName?.toString()?.includes(search?.toLowerCase()) ||
+          task?.spocEmail?.toString()?.includes(search?.toLowerCase())
       );
       setFilteredProject(filteredData);
     }
@@ -243,6 +250,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
         company={company}
         handleClose={handleModalClose}
         fetchAddedCaseProjects={fetchAddedCaseProjects}
+        fetchCompanyProjects={fetchCompanyProjects}
       />
       <Paper
         sx={{ ...styles.paperStyle, ...(!open ? { display: "none" } : {}) }}
@@ -257,6 +265,22 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
           }}
         >
           <InputLabel sx={styles.label}>Case Projects</InputLabel>
+          <InputBase
+            type="text"
+            value={search}
+            placeholder="Search..."
+            onChange={(e) => setSearch(e.target.value)}
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styles.searchIconStyle} />
+              </InputAdornment>
+            }
+            sx={{
+              ...styles.inputBase,
+              width: "40%",
+              alignItems: "right"
+            }}
+          />
           <Button
             variant="contained"
             sx={styles.uploadButtonStyle}

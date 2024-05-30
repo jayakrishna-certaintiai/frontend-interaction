@@ -122,7 +122,7 @@ const styles = {
         py: 1,
     },
 };
-const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects }) => {
+const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, fetchCompanyProjects }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -168,7 +168,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     useEffect(() => {
         fetchData();
-    }, [ company ]);
+    }, [ fetchCompanyProjects ]);
 
     useEffect(() => {
         fetchData();
@@ -194,7 +194,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
             const newSelected = filteredProject
-                .filter(row => row?.already_added)
+                .filter(row => !row?.already_added)
                 .map((n) => n.projectId);
             setSelected(newSelected);
             return;
@@ -250,6 +250,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                         // fetchParentData();
                         // setPortfolioName("");
                         // setCompany("");
+                        fetchData();
                         fetchAddedCaseProjects();
                         handleAddProjectModal();
                     }
@@ -429,7 +430,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                         <Checkbox
                                                             color="primary"
                                                             checked={isItemSelected}
-                                                            disabled={!row?.already_added}
+                                                            disabled={row?.already_added}
                                                             inputProps={{
                                                                 "aria-labelledby": labelId,
                                                             }}
