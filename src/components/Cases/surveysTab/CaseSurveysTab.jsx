@@ -101,10 +101,10 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     useEffect(() => {
         if (Array.isArray(caseSurveysList)) {
             setFilteredSurvey(caseSurveysList?.filter((_, index) => {
-                return (index >= ((0) * rowsPerPage)) && (index <= (1 * rowsPerPage));
+                return (index >= ((0) * rowsPerPage)) && (index <= (1 * (rowsPerPage - 1)));
             }));
         }
-    }, [caseSurveysList])
+    }, [caseSurveysList, rowsPerPage])
     
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
@@ -273,7 +273,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     <TablePagination
                         rowsPerPageOptions={[ 5, 10, 25 ]}
                         component="div"
-                        count={filteredSurvey.length}
+                        count={caseSurveysList.length}
                         rowsPerPage={rowsPerPage}
                         page={page}
                         onPageChange={handleChangePage}
