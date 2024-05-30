@@ -15,16 +15,45 @@ let questions = [
     { questionId: 44, question: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci", info: 'Mumbai' },
 ];
 
-const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
+const style = {
+    stickySubmitButton: {
+        display: 'flex',
+        gap: 2,
+        mt: 2,
+        paddingBottom: '0.5rem',
+        position: 'fixed',
+        zIndex: 100,
+        bottom: 0,
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+    },
+    arrowScrool: {
+        position: 'fixed',
+        bottom: '10rem',
+        right: '4rem',
+        width: 50,
+        height: 50,
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        borderRadius: '50%',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        color: 'white',
+        cursor: 'pointer',
+        transition: 'background-color 0.3s ease'
+    }
+}
+
+const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
-    const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
+    const [questionsResponse, setQuestionsResponse] = useState(questions);
     const [unansweredQuestions, setUnansweredQuestions] = useState([]);
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmationPage, setConfirmationPage] = useState(false);
     const [thankYouPage, setThankYouPage] = useState(false);
-
     const debounceTimeoutRef = useRef(null);
+    const [lastSave, SetLastSaved] = useState(lastSaved);
 
     useEffect(() => {
         if (rightPanelRef.current) {
@@ -55,6 +84,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
                     answers: questionsResponse
                 }
             );
+            SetLastSaved(response?.data?.data?.lastSaved);
             toast.dismiss();
             toast.success(`Answer Saved`);
         } catch (error) {
@@ -133,27 +163,13 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
     if (confirmationPage) {
         return (
             <Box sx={{ textAlign: 'center', mt: 4 }}>
-                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 2, paddingBottom: '0.5rem' }}>
+                <Box sx={style.stickySubmitButton}>
                     <Button variant="contained" color="primary" onClick={handleEditAnswers} style={{ backgroundColor: "#29B1A8" }}>Edit Answers</Button>
                     <Button variant="contained" color="primary" onClick={handleFinalSubmit} style={{ backgroundColor: "#29B1A8" }}>Submit Response</Button>
                 </Box>
                 <Box
                     onClick={scrollToBottom}
-                    style={{
-                        position: 'fixed',
-                        bottom: '6rem',
-                        right: '4rem',
-                        width: 50,
-                        height: 50,
-                        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-                        borderRadius: '50%',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        color: 'white',
-                        cursor: 'pointer',
-                        transition: 'background-color 0.3s ease'
-                    }}
+                    style={style.arrowScrool}
                     onMouseEnter={e => e.currentTarget.style.backgroundColor = '#29B1A8'}
                     onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'}
                 >
@@ -209,6 +225,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher }) => {
             >
                 <ArrowDownwardIcon />
             </Box>
+            <div style={{justifyContent:'end',paddingLeft:10}}>Last saved: {lastSave} </div>
             <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%' }}>
                 {questionsResponse.map((question, index) => (
                     <Box key={question?.questionId}>
