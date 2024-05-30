@@ -234,7 +234,6 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
         setSelected(newSelected);
         if (event.target.checked) {
-            console.log("row.caseProjectId", row.caseProjectId);
             setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
             setSelectedProjects([ ...selectedProjects, row ]);
         } else {
