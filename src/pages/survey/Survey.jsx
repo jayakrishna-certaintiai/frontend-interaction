@@ -44,7 +44,7 @@ const Survey = () => {
             setCipher(response?.data?.data?.cipher);
         } catch (error) {
             setUrlValid(false);
-            setVerifyMessage("url invalid")
+            setVerifyMessage(error?.response?.data?.message);
         }
     }
 

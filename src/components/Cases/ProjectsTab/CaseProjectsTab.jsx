@@ -211,7 +211,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
-  }, [detailedCase?.caseId]);
+  }, [ detailedCase?.caseId ]);
 
   useEffect(() => {
     if (caseProjects) {
@@ -226,7 +226,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
       );
       setFilteredProject(filteredData);
     }
-  }, [caseProjects, search]);
+  }, [ caseProjects, search ]);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -417,13 +417,13 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                         <TableCell sx={styles?.cellStyle}>
                           {(row?.projectId || "")}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.projectManager || "")}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.spocName || "")}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.spocEmail || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
@@ -509,7 +509,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
             )}
           </TableContainer>
           <TablePagination
-            rowsPerPageOptions={[5, 10, 25]}
+            rowsPerPageOptions={[ 5, 10, 25 ]}
             component="div"
             count={filteredProject.length}
             rowsPerPage={rowsPerPage}
