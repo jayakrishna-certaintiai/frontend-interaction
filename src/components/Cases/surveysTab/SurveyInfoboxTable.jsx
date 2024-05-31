@@ -25,6 +25,7 @@ const styles = {
         paddingBottom: 0,
         fontWeight: 600,
         fontSize: "13px",
+        textAlign:"center"
     },
     tableHeadCell2: {
         border: "none",
@@ -42,6 +43,7 @@ const styles = {
         color: "#29B1A8",
         fontWeight: 400,
         pt: "2px",
+        textAlign: "center"
     },
     tableCell1: {
         pl: "0%",
@@ -72,10 +74,10 @@ function SurveyInfoboxTable({ caseSurveyDetails }) {
                     <Table sx={styles.tableStyle} aria-label="simple table">
                         <TableHead>
                             <TableRow>
-                                <TableCell sx={styles.tableHeadCell}>Total Surveys (Sent)</TableCell>
-                                <TableCell sx={styles.tableHeadCell}>Total Surveys (Not Sent)</TableCell>
-                                <TableCell sx={styles.tableHeadCell}>Total Responses Received</TableCell>
-                                <TableCell sx={styles.tableHeadCell}>Total Reminders Sent</TableCell>
+                                <TableCell sx={{...styles.tableHeadCell}}>Total Surveys (Sent)</TableCell>
+                                <TableCell sx={{...styles.tableHeadCell}}>Total Surveys (Not Sent)</TableCell>
+                                <TableCell sx={{...styles.tableHeadCell}}>Total Responses Received</TableCell>
+                                <TableCell sx={{...styles.tableHeadCell}}>Total Reminders Sent</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
