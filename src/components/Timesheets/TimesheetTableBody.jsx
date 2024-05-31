@@ -40,8 +40,8 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            <TableCell sx={cellLinkStyle}>
-              <Link to="/contacts/info">{row?.uploadedBy || ""}</Link>
+            <TableCell sx={cellStyle}>
+              <Link >{row?.uploadedBy || ""}</Link>
             </TableCell>
             <TableCell sx={cellStyle}>
               {row.timesheetNonRnDHours || ""}

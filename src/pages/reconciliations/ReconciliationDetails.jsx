@@ -414,6 +414,9 @@ function ReconciliationDetails() {
               head={data?.reconciliationIdentifier}
               page={"reconciliations"}
               downloadPermission={isDownload}
+              relatedTo={"Workbench"}
+              relationName={data?.reconciliationIdentifier}
+              relationId={reconcileId}
             />
             <ReconciliationInfoboxTable data={overviewData} />
           </Paper>

@@ -5,6 +5,7 @@ import Wrapper from "./components/Common/Wrapper";
 import LoginLayout from "./components/Routes/LoginLayout";
 import { useAuthContext } from "./context/AuthProvider";
 import { FilterListContext } from "./context/FiltersListContext";
+import { NotificationContext } from "./context/NotificationContext";
 import Activity from "./pages/activity/Activity";
 import ActivityInfo from "./pages/activity/ActivityInfo";
 import Alerts from "./pages/alerts/Alerts";
@@ -18,6 +19,7 @@ import PageNotFound from "./pages/filler/PageNotFound";
 import Home from "./pages/home/Home";
 import Login from "./pages/login/Login";
 import Portfolios from "./pages/portfolios/Portfolios";
+import ProfileSettings from "./pages/profileSettings/ProfileSettings";
 import Projects from "./pages/projects/Projects";
 import ProjectsInfo from "./pages/projects/ProjectsInfo";
 import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails";
@@ -26,8 +28,9 @@ import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
 import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
-import { NotificationContext } from "./context/NotificationContext";
-// const MonthlyTarget = lazy(() => import("./components/MonthlyTarget"));
+import Cases from "./pages/cases/Cases";
+import CaseDetails from "./pages/cases/CasesDetails";
+import Survey from "./pages/survey/Survey";
 
 function App() {
   const { authState, setAuthState } = useAuthContext();
@@ -88,6 +91,16 @@ function App() {
       isAuth: true,
     },
     {
+      path: "cases",
+      element: <Cases />,
+      isAuth: useHasAccessToFeature("F018", "P000000003"),
+    },
+    {
+      path: "cases/details",
+      element: <CaseDetails />,
+      isAuth: true,
+    },
+    {
       path: "contacts",
       element: <Contacts />,
       isAuth: useHasAccessToFeature("F033", "P000000003"),
@@ -119,6 +132,7 @@ function App() {
       isAuth: useHasAccessToFeature("F029", "P000000003"),
     },
     { path: "news", element: <ComingSoon />, isAuth: false },
+    { path: "profile-settings", element: <ProfileSettings />, isAuth: true },
     {
       path: "settings",
       element: <Settings />,
@@ -148,28 +162,9 @@ function App() {
           }
           return null;
         })}
-        {/* <Route path="portfolios" element={<Portfolios />} />
-        <Route path="settings" element={<Settings />} />
-        <Route path="workflows" element={<ComingSoon />} />
-        <Route path="reports" element={<ComingSoon />} />
-        <Route path="clients" element={<Companies />} />
-        <Route path="clients/info" element={<CompanyInfo />} />
-        <Route path="projects" element={<Projects />} />
-        <Route path="projects/info" element={<ProjectsInfo />} />
-        <Route path="timesheets" element={<Timesheets />} />
-        <Route path="timesheets/details" element={<TimesheetDetails />} />
-        <Route path="contacts" element={<Contacts />} />
-        <Route path="contacts/info" element={<ContactDetails />} />
-        <Route path="workbench" element={<Reconciliations />} />
-        <Route path="workbench/details" element={<ReconciliationDetails />} />
-        <Route path="activity" element={<Activity />} />
-        <Route path="activity/info" element={<ActivityInfo />} />
-        <Route path="news" element={<ComingSoon />} />
-        <Route path="documents" element={<Documents />} />
-        <Route path="users" element={<ComingSoon />} />
-        <Route path="alerts" element={<Alerts />} /> */}
       </Route>
       <Route path="*" element={<PageNotFound />} />
+      <Route path="/survey" element={<Survey />}/>
     </Routes>
   );
 }

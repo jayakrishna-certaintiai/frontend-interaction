@@ -15,6 +15,7 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
   paperStyle: {
@@ -93,20 +94,19 @@ const styles = {
   sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
 };
 
-function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
-  const [detailsVisible, setDetailsVisible] = useState(false);
-  const [detailsVisible2, setDetailsVisible2] = useState(false);
-  const [editMode, setEditMode] = useState(false);
-  const [errors, setErrors] = useState({});
-  const { clientData } = useContext(ClientContext);
+function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
+  const [ detailsVisible, setDetailsVisible ] = useState(false);
+  const [ detailsVisible2, setDetailsVisible2 ] = useState(false);
+  const [ editMode, setEditMode ] = useState(false);
+  const [ errors, setErrors ] = useState({});
 
-  const [editedValues, setEditedValues] = useState({
+  const [ editedValues, setEditedValues ] = useState({
     firstName: "",
     lastName: "",
     email: "",
     companyName: "",
     employeeTitle: "",
-    language: "",
+    Language: "",
     phone: "",
     address: "",
     city: "",
@@ -123,7 +123,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
       email: data?.email,
       companyName: data?.companyName,
       employeeTitle: data?.employeeTitle,
-      language: data?.language,
+      Language: data?.Language,
       phone: data?.phone,
       address: data?.address,
       city: data?.city,
@@ -132,12 +132,12 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
       zipcode: data?.zipcode,
       description: data?.overview,
     });
-  }, [data]);
+  }, [ data ]);
 
   const handleChange = (field, value) => {
     setEditedValues((prevValues) => ({
       ...prevValues,
-      [field]: value,
+      [ field ]: value,
     }));
   };
 
@@ -148,7 +148,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
       newErrors.firstName = "First Name is required.";
     if (!editedValues.lastName.trim())
       newErrors.lastName = "Last Name is required.";
-    if (!editedValues.companyName.trim())
+    if (!editedValues?.companyName.trim())
       newErrors.companyName = "Client Name is required.";
 
     if (Object.keys(newErrors).length > 0) {
@@ -157,23 +157,43 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
     }
 
     if (editMode) {
-      try {
-        const response = await axios.put(
-          `${BaseURL}/api/v1/contacts/001/1/update-contact/${data?.contactId}`,
-          editedValues
-        );
-        alert(response.data.message);
-        setErrors({});
-      } catch (error) {
-        console.error("Error updating data:", error);
-      } finally {
-        setEditMode(false);
-      }
+      toast.promise(
+        (async () => {
+          try {
+            const response = await axios.put(
+              `${BaseURL}/api/v1/contacts/${localStorage.getItem(
+                "userid"
+              )}/1/update-contact/${data?.contactId}`,
+              editedValues
+            );
+            setErrors({});
+            return response;
+          } catch (error) {
+            console.error(
+              "Error eith OTP initiation for forgot Password",
+              error.response?.data || "Something went wrong"
+            );
+            throw error.response
+              ? error.response
+              : new Error("Network or server error");
+          } finally {
+            setEditMode(false);
+            getAllData();
+          }
+        })(),
+        {
+          loading: "Updating Contact",
+          success: (response) =>
+            response.data.message || "Conatct updated successfully",
+          error: (response) => {
+            return response.data?.message || "Failed to update contact.";
+          },
+        }
+      );
     } else {
       setEditMode(true);
     }
   };
-  console.log("clientData:", clientData);
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
       <UpdationDetails
@@ -268,6 +288,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy }) {
             Add Contact
           </Button>
         </Box> */}
+      <Toaster />
     </Box>
   );
 }

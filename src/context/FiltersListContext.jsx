@@ -10,6 +10,10 @@ export const FilterListProvider = ({ children }) => {
   const [contactList, setContactList] = useState([]);
   const [userDetails, setUserDetails] = useState([]);
   const [userRolesList, setUserRolesList] = useState([]);
+  const [workbenchList, setWorkbenchList] = useState([]);
+  const [documentList, setDocumentList] = useState([]);
+  const [projectList, setProjectList] = useState([]);
+  const [pinString, setPinString] = useState(null);
 
   const fetchTimesheetList = async () => {
     if (localStorage.getItem("userid")) {
@@ -62,9 +66,10 @@ export const FilterListProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/1/get-user-details?userIds=['${localStorage.getItem("userid")}']`
+          )}/1/get-user-details?userIds=["${localStorage.getItem("userid")}"]`
         );
         setUserDetails(response.data.data);
+        setPinString(response.data.data[0].pin);
       } catch (error) {
         console.error(error);
       }
@@ -82,12 +87,52 @@ export const FilterListProvider = ({ children }) => {
     }
   };
 
+  const fetchWorkbenchList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+          "userid"
+        )}/1/get-reconciliations`
+      );
+      setWorkbenchList(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const fetchDocumentList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs`
+      );
+      setDocumentList(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const fetchProjectList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/projects/${localStorage.getItem(
+          "userid"
+        )}/a0ds/get-projects`
+      );
+      setProjectList(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   const parentFunction = () => {
     fetchTimesheetList();
     fetchClientList();
     fetchContactList();
     fetchUserDetails();
     fetchUserRolesList();
+    fetchWorkbenchList();
+    fetchDocumentList();
+    fetchProjectList();
   };
 
   return (
@@ -103,6 +148,17 @@ export const FilterListProvider = ({ children }) => {
         userDetails,
         userRolesList,
         fetchUserRolesList,
+        setWorkbenchList,
+        workbenchList,
+        fetchWorkbenchList,
+        setDocumentList,
+        documentList,
+        fetchDocumentList,
+        setProjectList,
+        projectList,
+        fetchProjectList,
+        pinString,
+        setPinString,
         parentFunction,
       }}
     >

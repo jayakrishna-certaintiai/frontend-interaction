@@ -3,28 +3,34 @@ import { AppBar, Button, Toolbar } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-// import { AuthContext } from "../../context/AuthProvider";
+import { useNavigate } from "react-router-dom";
+import { useAuthContext } from "../../context/AuthProvider";
 
 const Navbar = () => {
   const NavbarButtons = [
     { name: "Home", isAuth: true },
     { name: "Clients", isAuth: useHasAccessToFeature("F005", "P000000003") },
     { name: "Contacts", isAuth: useHasAccessToFeature("F033", "P000000003") },
-    { name: "Portfolios", isAuth: useHasAccessToFeature("F032", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F013", "P000000003") },
-    { name: "Workflows", isAuth: false },
-    { name: "Reports", isAuth: false },
-    { name: "Activity", isAuth: useHasAccessToFeature("F023", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
-    { name: "Workbench", isAuth: useHasAccessToFeature("F030", "P000000003") },
-    { name: "News", isAuth: false },
     { name: "Documents", isAuth: useHasAccessToFeature("F029", "P000000003") },
-    // { name: "Users", isAuth: true }, // Commented out as per the original array
+    { name: "Activity", isAuth: useHasAccessToFeature("F023", "P000000003") },
+    { name: "Workbench", isAuth: useHasAccessToFeature("F030", "P000000003") },
+    { name: "Cases", isAuth: useHasAccessToFeature("F018", "P000000003") },
   ];
   const [selectedButton, setSelectedButton] = useState("Home");
+  const { logout } = useAuthContext();
+  const navigate = useNavigate();
   const location = useLocation();
-  // const { authState } = useContext(AuthContext);
-  // console.log("rolesInfo", authState?.rolesInfo);
+
+  const handleLogout = () => {
+    logout();
+  };
+  const handleNotificationClick = () => {
+    navigate("/alerts");
+  };
+
+  const isOnAlertsPage = location.pathname === "/alerts";
   useEffect(() => {
     const path = location.pathname.split("/")[1];
     const buttonName = path.charAt(0).toUpperCase() + path.slice(1);
@@ -54,38 +60,60 @@ const Navbar = () => {
     boxShadow: "0px 3px 6px #0000001F",
   };
 
-  const iconStyle = { width: "20px", height: "20px" };
+  const iconStyle = { width: "23px", height: "23px", marginRight: "3px" };
 
   return (
     <AppBar position="static" sx={appStyle}>
       <Toolbar variant="dense">
-        {NavbarButtons.map(({ name, isAuth }) => {
-          if (isAuth) {
-            return (
-              <Button
-                key={name}
-                sx={buttonStyle(name)}
-                component={Link}
-                to={name === "Home" ? "/" : `/${name.toLowerCase()}`}
-                onClick={() => setSelectedButton(name)}
-              >
-                {name}
-                {[
-                  "Clients",
-                  "Projects",
-                  "Contacts",
-                  "Portfolios",
-                  "Workflows",
-                  "Reports",
-                  "Timesheets",
-                  "Documents",
-                  // "Users",
-                ].includes(name) && <KeyboardArrowDownIcon sx={iconStyle} />}
-              </Button>
-            );
-          }
-          return null;
-        })}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            width: "100%",
+            marginLeft: "-1.6rem",
+            padding: "4px 5px",
+          }}
+        >
+          <div>
+            {NavbarButtons.map(({ name, isAuth }) => {
+              if (isAuth) {
+                return (
+                  <Button
+                    key={name}
+                    sx={buttonStyle(name)}
+                    component={Link}
+                    to={name === "Home" ? "/" : `/${name.toLowerCase()}`}
+                    onClick={() => setSelectedButton(name)}
+                  >
+                    {name}
+                    {[
+                      // "Clients",
+                      // "Projects",
+                      // "Contacts",
+                      // "Portfolios",
+                      // "Workflows",
+                      // "project-tasks",
+                      // "Reports",
+                      // "Timesheets",
+                      // "Documents",
+                      // "Cases",
+                      // "Workbench",
+                      // "Activity",
+                      // "Users",
+                    ].includes(name) && (
+                      <KeyboardArrowDownIcon sx={iconStyle} />
+                    )}
+                  </Button>
+                );
+              }
+              return null;
+            })}
+          </div>
+          {/* </Toolbar> */}
+          <div
+            style={{ display: "flex", marginTop: "1%", marginRight: "-38px" }}
+          ></div>
+        </div>
       </Toolbar>
     </AppBar>
   );

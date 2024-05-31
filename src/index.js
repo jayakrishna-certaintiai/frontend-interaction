@@ -15,6 +15,8 @@ import { TimesheetProvider } from "./context/TimesheetContext";
 import { UserManagementProvider } from "./context/UserManagementContext";
 import { WorkbenchProvider } from "./context/WorkbenchContext";
 import "./index.css";
+import { UserRoleManagementProvider } from "./context/UserRoleManagementContext";
+import { CaseContextProvider } from "./context/CaseContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -24,21 +26,25 @@ root.render(
         <ClientProvider>
           <ContactProvider>
             <UserManagementProvider>
-              <TimesheetProvider>
-                <PortfolioProvider>
-                  <ProjectProvider>
-                    <WorkbenchProvider>
-                      <ActivityProvider>
-                        <DocumentProvider>
-                          <NotificationProvider>
-                            <App />
-                          </NotificationProvider>
-                        </DocumentProvider>
-                      </ActivityProvider>
-                    </WorkbenchProvider>
-                  </ProjectProvider>
-                </PortfolioProvider>
-              </TimesheetProvider>
+              <UserRoleManagementProvider>
+                <TimesheetProvider>
+                  <PortfolioProvider>
+                    <ProjectProvider>
+                      <WorkbenchProvider>
+                        <CaseContextProvider>
+                          <ActivityProvider>
+                            <DocumentProvider>
+                              <NotificationProvider>
+                                <App />
+                              </NotificationProvider>
+                            </DocumentProvider>
+                          </ActivityProvider>
+                        </CaseContextProvider>
+                      </WorkbenchProvider>
+                    </ProjectProvider>
+                  </PortfolioProvider>
+                </TimesheetProvider>
+              </UserRoleManagementProvider>
             </UserManagementProvider>
           </ContactProvider>
         </ClientProvider>

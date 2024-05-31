@@ -16,7 +16,7 @@ function CompanySelector({ clients, company, setCompany, disabled, error }) {
         onInputChange={(event, newInputValue) => {
           setCompany(newInputValue ?? "");
         }}
-        heading= {"Clients"}
+        heading= {"Client"}
       />
     </>
   );

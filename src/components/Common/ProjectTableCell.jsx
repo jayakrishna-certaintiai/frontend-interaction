@@ -1,4 +1,4 @@
-import { TableCell } from "@mui/material";
+import { TableCell, Tooltip } from "@mui/material";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -40,7 +40,11 @@ const ProjectTableCell = ({ id, name }) => {
           style={{ all: "unset", cursor: "pointer" }}
           onClick={(e) => handleClick(e, id)}
         >
-          {name}
+          <Tooltip title={name || ""}>
+            <span>
+              {name?.length > 15 ? `${name?.substring(0, 15)}...` : name || ""}
+            </span>
+          </Tooltip>
         </button>
       ) : (
         name || ""
@@ -50,3 +54,4 @@ const ProjectTableCell = ({ id, name }) => {
 };
 
 export default React.memo(ProjectTableCell);
+

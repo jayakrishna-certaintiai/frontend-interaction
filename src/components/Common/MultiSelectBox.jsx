@@ -14,6 +14,7 @@ export default function MultiSelectBox({
   formik,
   required = false,
   width = "210px",
+  disabled = false,
 }) {
   const handleAutocompleteChange = (event, newValue) => {
     // Adjust this to set the value as an array of ids
@@ -95,9 +96,10 @@ export default function MultiSelectBox({
             {...params}
             variant="outlined"
             sx={styles.inputBase}
-            placeholder={`Select ${label}`}
+            placeholder={disabled ? "" : `Select ${label}`}
           />
         )}
+        disabled={disabled}
         name={name}
       />
       {formik.touched[name] && Boolean(formik.errors[name]) ? (

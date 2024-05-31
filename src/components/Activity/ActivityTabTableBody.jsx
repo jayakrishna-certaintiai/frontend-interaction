@@ -1,20 +1,19 @@
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import StarIcon from "@mui/icons-material/Star";
 import StarOutlineIcon from "@mui/icons-material/StarOutline";
 import {
+  Box,
   IconButton,
   TableBody,
   TableCell,
   TableRow,
-  Tooltip,
+  Typography,
 } from "@mui/material";
+import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { BaseURL } from "../../constants/Baseurl.jsx";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference.jsx";
 import NavigationWithId from "../Common/NavigationWithId.jsx";
 import OpenIconButton from "../button/OpenIconButton.jsx";
-import { BaseURL } from "../../constants/Baseurl.jsx";
-import axios from "axios";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -52,9 +51,10 @@ function ActivityTabTableBody({ data, tab }) {
     companyId,
     isCurrentlyStarred
   ) => {
-    
     const newStarredStatus = !isCurrentlyStarred;
-    const apiUrl = `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${companyId}/${interactionID}`;
+    const apiUrl = `${BaseURL}/api/v1/interactions/${localStorage.getItem(
+      "userid"
+    )}/${companyId}/${interactionID}`;
 
     try {
       await axios.put(apiUrl, {
@@ -114,7 +114,26 @@ function ActivityTabTableBody({ data, tab }) {
                   row?.interactionID
                 )}`}
               >
-                <span>{row?.interactionSubject || ""}</span>
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  {row?.EmailSent === 0 && (
+                    <Typography
+                      sx={{
+                        color: "white",
+                        backgroundColor: "#00A398",
+                        width: "30px",
+                        textAlign: "center",
+                        borderRadius: "10px",
+                        fontSize: "10px",
+                        mr: "5px",
+                      }}
+                    >
+                      New
+                    </Typography>
+                  )}
+                  <span style={{ color: "#00A398" }}>
+                    {row?.interactionSubject || ""}
+                  </span>
+                </Box>
               </NavigationWithId>
             </TableCell>
             {/* <TableCell sx={cellStyle}>

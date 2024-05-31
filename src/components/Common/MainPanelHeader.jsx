@@ -1,8 +1,9 @@
+/////////Case Surveys
 import React, { useState, useEffect } from "react";
 import { Toolbar, Button } from "@mui/material";
 
 function MainPanelHeader({ arr, first, onSelectedChange, page, selectedTab }) {
-  const [selectedButton, setSelectedButton] = useState(selectedTab || first);
+  const [ selectedButton, setSelectedButton ] = useState(selectedTab || first);
 
   const handleButtonClick = (buttonName) => {
     setSelectedButton(buttonName);
@@ -15,7 +16,7 @@ function MainPanelHeader({ arr, first, onSelectedChange, page, selectedTab }) {
     } else {
       setSelectedButton(selectedTab);
     }
-  }, [selectedTab, first]);
+  }, [ selectedTab, first ]);
 
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",

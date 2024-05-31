@@ -1,5 +1,5 @@
-import React from "react";
-import { TableBody, TableRow, TableCell } from "@mui/material";
+import { useState } from "react";
+import { TableBody, TableRow, TableCell, Menu, MenuItem } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 const cellStyle = {
@@ -40,33 +40,55 @@ const tableData = {
   ],
 };
 
-function ContactsRndTableBody({ filledRows }) {
-  const rows = Array.from(
-    { length: 10 },
-    (_, index) => filledRows?.[index] || null
-  );
+const ContactsRndTableBody = ({ filledRows = [] }) => {
+  console.log("filledRows", filledRows);
+  const [ anchorEl, setAnchorEl ] = useState(null);
+  const [ selectedIndex, setSelectedIndex ] = useState(null);
+
+  const handleClick = (event, index) => {
+    setAnchorEl(event.currentTarget);
+    setSelectedIndex(index);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+    setSelectedIndex(null);
+  };
+
   return (
     <>
       <TableBody>
-        {tableData?.rows?.map((row, rowIndex) => (
+        {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
+
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              {row?.projectId}
+              {row?.surveyId}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.timesheet || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.month || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.hourlyRate || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.sendDate || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.respondedBy || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.version || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              <MoreVertIcon sx={{ color: "#9F9F9F" }} />
+              <MoreVertIcon
+                sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
+                onClick={(event) => handleClick(event, rowIndex)}
+              />
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl) && selectedIndex === rowIndex}
+                onClose={handleClose}
+              >
+                <MenuItem onClick={handleClose}>Send Reminder</MenuItem>
+                <MenuItem onClick={handleClose}>Revoke Access</MenuItem>
+              </Menu>
             </TableCell>
           </TableRow>
         ))}
       </TableBody>
     </>
   );
-}
+};
 
 export default ContactsRndTableBody;

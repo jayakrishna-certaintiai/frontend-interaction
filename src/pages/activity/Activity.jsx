@@ -13,6 +13,11 @@ import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import ActivityModal from "../../components/Activity/ActivityModal";
+import {
+  getPinString,
+  parsePinnedString,
+} from "../../utils/helper/ParsePinnedString";
 
 const tableData1 = {
   columns: [
@@ -60,7 +65,6 @@ const tableData2 = {
 };
 
 function Activity() {
-  const { pinnedObject } = usePinnedData();
   const {
     activityData,
     fetchActivityData,
@@ -69,26 +73,29 @@ function Activity() {
     currentState,
     setCurrentState,
   } = useContext(ActivityContext);
-  const [selectedTab, setSelectedTab] = useState("Interactions");
-  const [search, setSearch] = useState("");
-  const [filteredRows, setFilteredRows] = useState([]);
-  const [currentPinState, setCurrentPinState] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(20);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { fetchUserDetails } = useContext(FilterListContext);
-  const [pinStates, setPinStates] = useState({
+  const [ selectedTab, setSelectedTab ] = useState("Interactions");
+  const [ search, setSearch ] = useState("");
+  const [ filteredRows, setFilteredRows ] = useState([]);
+  const [ currentPinState, setCurrentPinState ] = useState(false);
+  const [ currentPage, setCurrentPage ] = useState(1);
+  const [ itemsPerPage, setItemsPerPage ] = useState(20);
+  const [ modalOpen, setModalOpen ] = useState(false);
+  const [ latestUpdateTime, setLatestUpdateTime ] = useState("Just now");
+  const { fetchUserDetails, setPinString, pinString } =
+    useContext(FilterListContext);
+  const [ pinStates, setPinStates ] = useState({
     "All Activity": false,
     Starred: false,
   });
-
+  const pinnedObject = parsePinnedString(pinString);
   const totalPages = Math.ceil(activityData?.length / itemsPerPage);
 
   const appliedFilters = {
     ActivityType: activityFilterState.activityType,
     SentTo: activityFilterState.sentTo,
     Date: activityFilterState.date,
+    From: activityFilterState.dateFrom,
+    To: activityFilterState.dateTo,
     ActivityStatus: activityFilterState.status,
   };
 
@@ -122,13 +129,15 @@ function Activity() {
       Starred: pinnedObject.AI === "Starred",
     };
     setPinStates(updatedPinStates);
-  }, [pinnedObject.AI]);
+  }, [ pinnedObject.AI ]);
 
   useEffect(() => {
     const shouldFetchWithFiltersActivity =
       activityFilterState.interactionActivityType.length > 0 ||
       activityFilterState.interactionTo.length > 0 ||
       activityFilterState.status !== "" ||
+      activityFilterState.from !== "" ||
+      activityFilterState.to !== "" ||
       activityFilterState.modifiedTime.length > 0;
     if (shouldFetchWithFiltersActivity) {
       let options = {
@@ -142,14 +151,20 @@ function Activity() {
           modifiedTime: activityFilterState.modifiedTime,
         }),
         ...(activityFilterState.status !== "" && {
-          status: [activityFilterState.status],
+          status: [ activityFilterState.status ],
+        }),
+        ...(activityFilterState.from !== "" && {
+          from: activityFilterState.from,
+        }),
+        ...(activityFilterState.to !== "" && {
+          to: activityFilterState.to,
         }),
       };
       fetchActivityData(options);
     } else {
       fetchActivityData();
     }
-  }, [currentState]);
+  }, [ currentState ]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -179,7 +194,7 @@ function Activity() {
 
   const handleSearch = (input) => {
     setSearch(input);
-    // console.log(search)
+
   };
 
   useEffect(() => {
@@ -203,12 +218,12 @@ function Activity() {
       );
       setFilteredRows(filteredData);
     }
-  }, [activityData, search]);
+  }, [ activityData, search ]);
 
   useEffect(() => {
     const timeDifference = getTimeDifference(activityData, "modifiedTime");
     setLatestUpdateTime(timeDifference);
-  }, [activityData]);
+  }, [ activityData ]);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
@@ -224,18 +239,18 @@ function Activity() {
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {
       const resetStates = Object.keys(prevStates).reduce((acc, key) => {
-        acc[key] = false;
+        acc[ key ] = false;
         return acc;
       }, {});
 
       const newState = {
         ...resetStates,
-        [selectedHeading]: !prevStates[selectedHeading],
+        [ selectedHeading ]: !prevStates[ selectedHeading ],
       };
 
-      const allFalse = !newState["All Activity"] && !newState["Starred"];
+      const allFalse = !newState[ "All Activity" ] && !newState[ "Starred" ];
       if (allFalse) {
-        newState["All Activity"] = true;
+        newState[ "All Activity" ] = true;
       }
 
       return newState;
@@ -248,21 +263,20 @@ function Activity() {
       AI: newState,
     };
 
-    const pinString = Object.entries(newPinnedObject)
-      .map(([key, value]) => `${key}:${value}`)
-      .join("|");
-
+    const pinnedString = getPinString(newPinnedObject);
     const config = {
       method: "put",
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
       headers: { "Content-Type": "application/json" },
-      data: JSON.stringify({ pin: pinString }),
+      data: JSON.stringify({ pin: pinnedString }),
     };
 
     try {
       const response = await axios.request(config);
+      setPinString(pinnedString);
+      console.log("string:", pinnedString);
       console.log(response.data);
       fetchUserDetails();
     } catch (error) {
@@ -272,7 +286,7 @@ function Activity() {
 
   useEffect(() => {
     const newState = Object.keys(pinStates).find(
-      (key) => pinStates[key] === true
+      (key) => pinStates[ key ] === true
     );
 
     if (newState) {
@@ -286,7 +300,11 @@ function Activity() {
           console.error("Failed to update pin state:", error);
         });
     }
-  }, [pinStates]);
+  }, [ pinStates ]);
+
+  useEffect(() => {
+    setPinString(pinString)
+  }, []);
 
   return (
     <>
@@ -304,10 +322,14 @@ function Activity() {
           }}
         >
           <TableIntro
-            heading={pinnedObject?.AI === "ALL" ? "All Activity" : "Starred"}
+            heading={
+              parsePinnedString(pinString).AI === "ALL"
+                ? "All Activity"
+                : "Starred"
+            }
             btnName={"New Activity"}
             page={"activity"}
-            items={["All Activity", "Starred"]}
+            items={[ "All Activity", "Starred" ]}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
             totalItems={filteredRows?.length || 0}
@@ -320,9 +342,10 @@ function Activity() {
             appliedFilters={appliedFilters}
             createPermission={isCreate}
             searchPermission={isSearch}
-            isPinnedState={pinStates[currentState]}
+            isPinnedState={pinStates[ currentState ]}
             onPinClicked={() => togglePinState(currentState)}
           />
+          <ActivityModal open={modalOpen} handleClose={handleModalClose} />
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader2 tableData={tableData2} page={"activity"} />

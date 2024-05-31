@@ -5,22 +5,31 @@ import {
   Logout as LogoutIcon,
   ManageAccounts as ManageAccountsIcon,
   Notifications as NotificationsIcon,
-  Search as SearchIcon,
+  // Search as SearchIcon,
   Settings as SettingsIcon,
 } from "@mui/icons-material";
-import { Box, InputAdornment, InputBase, Link, Paper } from "@mui/material";
+import {
+  Box,
+  InputAdornment,
+  InputBase,
+  Link,
+  Paper,
+  Typography,
+  Popover,
+} from "@mui/material";
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import R_and_D_logo from "../../assets/r&d-credits.png";
+import CertaintiLogo from "../../assets/Certainti.png";
 import CertaintiIcon from "../../assets/login-certainti.png";
 import { useAuthContext } from "../../context/AuthProvider";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { CompanyLogo } from "../../constants/Baseurl";
+import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 
 const containerStyle = {
   display: "flex",
   alignItems: "center",
-  padding: "4px 24px",
+  padding: "4px 15px",
   borderBottom: "1px solid rgba(159, 159, 159, 0.2)",
   backgroundColor: "white",
 };
@@ -77,19 +86,35 @@ const iconStyle2 = {
   height: "20px",
   color: "#404040",
 };
+const flexBoxStyle = {
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "baseline",
+};
+const greetingTextStyle = {
+  color: "#FD5707",
+  display: "inline-flex",
+  fontSize: "13px",
+  fontWeight: "500",
+  marginTop: "6px",
+};
 
 function Header() {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
+  const [anchorEl, setAnchorEl] = useState(null);
   const { logout } = useAuthContext();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleBoxClick = () => {
-    setDropdownVisible(!isDropdownVisible);
-  };
+  // const handleBoxClick = () => {
+  //   setDropdownVisible(!isDropdownVisible);
+  // };
 
   const handleLogout = () => {
     logout();
+  };
+  const handleBoxClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
   };
 
   const handleNotificationClick = () => {
@@ -99,6 +124,14 @@ function Header() {
     navigate("/settings");
   };
 
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  const handleProfileSettingClick = () => {
+    navigate("/profile-settings");
+  };
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
   const isOnAlertsPage = location.pathname === "/alerts";
   const isOnSettingsPage = location.pathname === "/settings";
 
@@ -117,19 +150,34 @@ function Header() {
             alignItems: "flex-end",
           }}
         >
-          <img src={R_and_D_logo} alt="header" height="13rem" style={{ marginBottom: "0.4rem" }}/>
-          <p style={{ color: "#9F9F9F", fontSize: "0.9rem", fontWeight: 500, marginLeft: "0.4rem" ,marginBottom: "0.17rem" }}>
+          <img
+            src={CompanyLogo || defaultCompanyLogo}
+            alt="header"
+            width="90px"
+            height="45px"
+          />
+          <p
+            style={{
+              marginLeft: "8px",
+              color: "#9F9F9F",
+              fontSize: "13px",
+              fontWeight: 500,
+              height: "20px",
+              marginBottom: "6px",
+            }}
+          >
             powered by
           </p>
           <img
             src={CertaintiIcon}
             alt="header"
-            style={{ marginLeft: "5px" }}
-            height="23rem"
+            style={{ marginLeft: "5px", marginBottom: "7px" }}
+            height="25px"
+            width="95px"
           />
         </div>
-        {/* <div style={{ ...divStyle, flex: 2.5 }}>
-          <InputBase
+        <div style={{ ...divStyle, flex: 2.5 }}>
+          {/* <InputBase
             type="text"
             placeholder="Search..."
             startAdornment={
@@ -138,8 +186,8 @@ function Header() {
               </InputAdornment>
             }
             sx={inputStyle}
-          />
-        </div> */}
+          /> */}
+        </div>
         <div
           style={{
             ...divStyle,
@@ -149,7 +197,14 @@ function Header() {
             gap: "10px",
           }}
         >
-          <div style={{ marginTop: "5px", color: "#FD5707", fontSize: "1rem", fontWeight: "420" }}>{localStorage.getItem("userName")}</div>
+          <Box sx={{ ...flexBoxStyle, display: "inline" }}>
+            <Typography sx={greetingTextStyle}>
+              {localStorage
+                .getItem("userName")
+                .split(" ")
+                .map((el) => " " + el.charAt(0).toUpperCase() + el.slice(1))}
+            </Typography>
+          </Box>
           <Link
             to={isOnAlertsPage ? "#" : "/alerts"}
             style={{ textDecoration: "none" }}
@@ -180,21 +235,46 @@ function Header() {
             <AccountCircleIcon />
             <KeyboardArrowDownIcon sx={keyboardArrowIconStyle} />
           </Box>
+          <Popover
+            id={id}
+            open={open}
+            anchorEl={anchorEl}
+            onClose={handleClose}
+            anchorOrigin={{
+              vertical: "bottom",
+              horizontal: "right",
+            }}
+            transformOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
+          >
+            <Box sx={{ p: 1 }}>
+              <Box
+                sx={boxStyle}
+                onClick={() => {
+                  handleProfileSettingClick();
+                  handleClose();
+                }}
+              >
+                <ManageAccountsIcon sx={iconStyle2} /> Profile Settings
+              </Box>
+              <Box sx={boxStyle} onClick={handleClose}>
+                <HelpIcon sx={iconStyle2} /> Walkthrough
+              </Box>
+              <Box
+                sx={boxStyle}
+                onClick={() => {
+                  handleLogout();
+                  handleClose();
+                }}
+              >
+                <LogoutIcon sx={iconStyle2} /> Sign Out
+              </Box>
+            </Box>
+          </Popover>
         </div>
       </div>
-      {isDropdownVisible && (
-        <Paper sx={paperStyle}>
-          <Box sx={boxStyle}>
-            <ManageAccountsIcon sx={iconStyle2} /> Profile Settings
-          </Box>
-          <Box sx={boxStyle}>
-            <HelpIcon sx={iconStyle2} /> Walkthrough
-          </Box>
-          <Box sx={boxStyle} onClick={handleLogout}>
-            <LogoutIcon sx={iconStyle2} /> Sign Out
-          </Box>
-        </Paper>
-      )}
     </>
   );
 }

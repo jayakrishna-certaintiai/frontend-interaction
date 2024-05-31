@@ -17,13 +17,17 @@ import FilledButton from "../../button/FilledButton";
 import UserManagementModal from "./UserManagementModal";
 import UserManagementTableBody from "./UserManagementTableBody";
 import FilterPanel from "../../Common/FilterPanel";
+import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
+import toast, { Toaster } from "react-hot-toast";
+import { formatFilters } from "../../../utils/helper/FormatFilters";
 
 const styles = {
   box1Style: {
     display: "flex",
     justifyContent: "space-between",
-    p: 2,
-    borderBottom: "1px solid #E4E4E4",
+    px: 2,
+    pt: 2,
+    // borderBottom: "1px solid #E4E4E4",
     alignItems: "center",
   },
   newCompanyButtonStyle: {
@@ -67,7 +71,7 @@ const tableData = {
     "User Role",
     "Status",
     "Email Address",
-    "Last Signin Activity",
+    // "Last Signin Activity",
     "",
   ],
   rows: [
@@ -86,14 +90,80 @@ const tableData = {
 };
 
 function UserManagement() {
+  const {
+    userList,
+    fetchUsers,
+    userFilterState,
+    setUserFilterState,
+    isUserFilterApplied,
+    setIsUserFilterApplied,
+    triggerUserClearFilters,
+  } = useContext(UserManagementContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const { userList, fetchUsers } = useContext(UserManagementContext);
+  const [appliedFilterState, setAppliedFilterState] = useState({
+    clients: [],
+    title: [],
+    role: [],
+    status: "",
+    clientName: "",
+    titleName: "",
+    roleType: "",
+    statusType: "",
+  });
+
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
+
+  const appliedFilters = {
+    Client: userFilterState.clientName,
+    Title: userFilterState.titleName,
+    Role: userFilterState.roleType,
+    Status: userFilterState.statusType,
+  };
+
+  useEffect(() => {
+    const shouldFetchWithFiltersUsers =
+      userFilterState.clients.length > 0 ||
+      userFilterState.title.length > 0 ||
+      userFilterState.role.length > 0 ||
+      userFilterState.status !== "";
+    if (shouldFetchWithFiltersUsers) {
+      let options = {
+        ...(userFilterState.clients.length > 0 && {
+          clients: userFilterState.clients,
+        }),
+        ...(userFilterState.title.length > 0 && {
+          title: userFilterState.title,
+        }),
+        ...(userFilterState.role.length > 0 && {
+          role: userFilterState.role,
+        }),
+        ...(userFilterState.status !== "" && {
+          status: userFilterState.status,
+        }),
+        // ...(userFilterState.status !== "" && {
+        //   status: [userFilterState.status],
+        // }),
+      };
+      fetchUsers(options);
+    } else {
+      fetchUsers();
+    }
+  }, [appliedFilterState]);
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchUsers(filters);
+      setAppliedFilterState(userFilterState);
+      setIsUserFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -103,6 +173,10 @@ function UserManagement() {
     setItemsPerPage(items);
     setCurrentPage(1);
   };
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
 
   let currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
@@ -135,6 +209,8 @@ function UserManagement() {
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.role?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.employeeTitle?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.status?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
@@ -153,56 +229,104 @@ function UserManagement() {
     setFilterPanelOpen(false);
   };
 
+  const clearFilters = () => {
+    setUserFilterState({
+      clients: [],
+      title: [],
+      role: [],
+      status: "",
+      clientName: "",
+      titleName: "",
+      roleType: "",
+      statusType: "",
+    });
+    applyFiltersAndFetch({});
+    triggerUserClearFilters();
+    setIsUserFilterApplied(false);
+  };
+
+  console.log(
+    "applied filters:",
+    appliedFilterState,
+    "user filters:",
+    userFilterState
+  );
   return (
     <>
-      <Box sx={styles.box1Style}>
-        <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
-          User Management
-        </Typography>
-        <Box
-          sx={{
-            display: "flex",
-            gap: "10px",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          {isCreate && (
-            <FilledButton btnname={"New User"} onClick={handleUploadClick} />
-          )}
-          {isSearch && (
-            <>
-              <InputBase
-                type="text"
-                placeholder="Search..."
-                onChange={handleSearch}
-                startAdornment={
-                  <InputAdornment position="start">
-                    <SearchIcon sx={styles.searchIconStyle} />
-                  </InputAdornment>
-                }
-                sx={styles.inputStyle}
+      <Box sx={{ display: "flex", flexDirection: "column", mb: 1 }}>
+        <Box sx={styles.box1Style}>
+          <Typography sx={{ fontSize: "23px", fontWeight: "500" }}>
+            User Management
+          </Typography>
+          <Box
+            sx={{
+              display: "flex",
+              gap: "10px",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            {isCreate && (
+              <FilledButton
+                btnname={"New User"}
+                onClick={handleUploadClick}
+                width="130px"
               />
-              <HiFilter
-                style={styles.filterDownloadStyle}
-                onClick={handleFilterClick}
-              />
-              {filterPanelOpen && (
-                <FilterPanel
-                  handleClose={handleFilterClose}
-                  open={filterPanelOpen}
-                  page={"user management"}
-                  // onApplyFilters={onApplyFilters}
+            )}
+            {isSearch && (
+              <>
+                <InputBase
+                  type="text"
+                  placeholder="Search..."
+                  onChange={handleSearch}
+                  startAdornment={
+                    <InputAdornment position="start">
+                      <SearchIcon sx={styles.searchIconStyle} />
+                    </InputAdornment>
+                  }
+                  sx={styles.inputStyle}
                 />
-              )}
+                <HiFilter
+                  style={styles.filterDownloadStyle}
+                  onClick={handleFilterClick}
+                />
+                {filterPanelOpen && (
+                  <FilterPanel
+                    handleClose={handleFilterClose}
+                    open={filterPanelOpen}
+                    page={"user management"}
+                    onApplyFilters={applyFiltersAndFetch}
+                  />
+                )}
+              </>
+            )}
+          </Box>
+          <UserManagementModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            fetchUsersList={fetchUsers}
+          />
+        </Box>
+        <Typography sx={{ px: 2, fontSize: "13px", color: "#9F9F9F" }}>
+          {areFiltersApplied(appliedFilters) && isUserFilterApplied && (
+            <>
+              <span>Filtered By {formatFilters(appliedFilters)}</span>
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
             </>
           )}
-        </Box>
-        <UserManagementModal
-          open={modalOpen}
-          handleClose={handleModalClose}
-          fetchUsersList={fetchUsers}
-        />
+        </Typography>
       </Box>
       {useHasAccessToFeature("F001", "P000000008") && (
         <Box>
@@ -219,7 +343,10 @@ function UserManagement() {
               stickyHeader
             >
               <TableHeader2 tableData={tableData} />
-              <UserManagementTableBody filledRows={currentData} />
+              <UserManagementTableBody
+                filledRows={currentData}
+                fetchUsers={fetchUsers}
+              />
             </Table>
           </TableContainer>
           <CustomPagination
@@ -231,6 +358,7 @@ function UserManagement() {
           />
         </Box>
       )}
+      <Toaster />
     </>
   );
 }
