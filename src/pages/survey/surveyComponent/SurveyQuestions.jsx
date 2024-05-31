@@ -47,7 +47,7 @@ const style = {
 const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
-    const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
+    const [questionsResponse, setQuestionsResponse] = useState(questions);
     const [unansweredQuestions, setUnansweredQuestions] = useState([]);
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmationPage, setConfirmationPage] = useState(false);
@@ -175,8 +175,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                 >
                     <ArrowDownwardIcon />
                 </Box>
-                <Typography variant="h4" gutterBottom>Thank you for taking the survey. Your feedback is important to us!</Typography>
-                <Typography variant="h6" gutterBottom>Review your responses before submission:</Typography>
+                <Typography variant="h4" gutterBottom>Review your responses before submission:</Typography>
                 <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%', paddingBottom: '5rem' }}>
                     {questionsResponse.map((question, index) => (
                         <Box key={question.questionId} sx={{ mb: 2 }}>
@@ -260,7 +259,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                 ))}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 3, paddingBottom: 3 }}>
-                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
+                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ ...style.stickySubmitButton,backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
                     Submit
                 </Button>
             </Box>
