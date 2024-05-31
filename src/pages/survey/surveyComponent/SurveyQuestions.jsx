@@ -7,6 +7,7 @@ import { BaseURL } from '../../../constants/Baseurl';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { styled } from '@mui/material/styles';
+import SurveyAnswer from './SuveyAnswer';
 
 let questions = [
     { questionId: 11, question: "What is the capital of India?", answer: "New Delhi", info: 'Provide a brief description of the field of science or technology that the project relates to. The following terminology will help you complete the description. Science is the systematic study of the nature and behaviour of the physical and material universe.' },
@@ -180,7 +181,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                     {questionsResponse.map((question, index) => (
                         <Box key={question.questionId} sx={{ mb: 2 }}>
                             <Typography variant="body1" gutterBottom><strong>Q{index + 1}:</strong> {question.question}</Typography>
-                            <Typography variant="body2" gutterBottom><strong>Answer:</strong> {question.answer}</Typography>
+                            <SurveyAnswer  answer={question?.answer}/>
                         </Box>
                     ))}
                 </Box>
