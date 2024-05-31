@@ -7,6 +7,7 @@ import { BaseURL } from '../../../constants/Baseurl';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { styled } from '@mui/material/styles';
+import SurveyAnswer from './SuveyAnswer';
 
 let questions = [
     { questionId: 11, question: "What is the capital of India?", answer: "New Delhi", info: 'Provide a brief description of the field of science or technology that the project relates to. The following terminology will help you complete the description. Science is the systematic study of the nature and behaviour of the physical and material universe.' },
@@ -175,13 +176,12 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                 >
                     <ArrowDownwardIcon />
                 </Box>
-                <Typography variant="h4" gutterBottom>Thank you for taking the survey. Your feedback is important to us!</Typography>
-                <Typography variant="h6" gutterBottom>Review your responses before submission:</Typography>
+                <Typography variant="h4" gutterBottom>Review your responses before submission:</Typography>
                 <Box sx={{ textAlign: 'left', m: '0 auto', width: '50%', paddingBottom: '5rem' }}>
                     {questionsResponse.map((question, index) => (
                         <Box key={question.questionId} sx={{ mb: 2 }}>
                             <Typography variant="body1" gutterBottom><strong>Q{index + 1}:</strong> {question.question}</Typography>
-                            <Typography variant="body2" gutterBottom><strong>Answer:</strong> {question.answer}</Typography>
+                            <SurveyAnswer  answer={question?.answer}/>
                         </Box>
                     ))}
                 </Box>
@@ -195,7 +195,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
         [`& .${tooltipClasses.tooltip}`]: {
             backgroundColor: '#f5f5f9',
             color: 'rgba(0, 0, 0, 0.87)',
-            maxWidth: 400,
+            maxWidth: 800,
             fontSize: theme.typography.pxToRem(12),
             border: '1px solid #dadde9',
         },
@@ -225,7 +225,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
             >
                 <ArrowDownwardIcon />
             </Box>
-            <div style={{justifyContent:'end',paddingLeft:10}}>Last saved: {lastSave} </div>
+            <div style={{ justifyContent: 'end', paddingLeft: 10 }}>Last saved: {lastSave} </div>
             <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%' }}>
                 {questionsResponse.map((question, index) => (
                     <Box key={question?.questionId}>
@@ -236,8 +236,8 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                                     title={
                                         <React.Fragment>
                                             {question?.info?.split('.').map((sentence, index) => (
-                                                <div key={index}>
-                                                    • {sentence}.
+                                                <div key={index} style={{ fontSize: '14px' }}>
+                                                    {sentence.length > 3 && `• ${sentence}.`}
                                                     <br />
                                                 </div>
                                             ))}
@@ -260,7 +260,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                 ))}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 3, paddingBottom: 3 }}>
-                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
+                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ ...style.stickySubmitButton,backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
                     Submit
                 </Button>
             </Box>
