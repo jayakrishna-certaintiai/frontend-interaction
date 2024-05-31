@@ -47,7 +47,7 @@ const style = {
 const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
-    const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
+    const [questionsResponse, setQuestionsResponse] = useState(questions);
     const [unansweredQuestions, setUnansweredQuestions] = useState([]);
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmationPage, setConfirmationPage] = useState(false);
@@ -195,7 +195,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
         [`& .${tooltipClasses.tooltip}`]: {
             backgroundColor: '#f5f5f9',
             color: 'rgba(0, 0, 0, 0.87)',
-            maxWidth: 400,
+            maxWidth: 800,
             fontSize: theme.typography.pxToRem(12),
             border: '1px solid #dadde9',
         },
@@ -225,7 +225,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
             >
                 <ArrowDownwardIcon />
             </Box>
-            <div style={{justifyContent:'end',paddingLeft:10}}>Last saved: {lastSave} </div>
+            <div style={{ justifyContent: 'end', paddingLeft: 10 }}>Last saved: {lastSave} </div>
             <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%' }}>
                 {questionsResponse.map((question, index) => (
                     <Box key={question?.questionId}>
@@ -236,8 +236,8 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                                     title={
                                         <React.Fragment>
                                             {question?.info?.split('.').map((sentence, index) => (
-                                                <div key={index}>
-                                                    • {sentence}.
+                                                <div key={index} style={{ fontSize: '14px' }}>
+                                                    {sentence.length > 3 && `• ${sentence}.`}
                                                     <br />
                                                 </div>
                                             ))}
