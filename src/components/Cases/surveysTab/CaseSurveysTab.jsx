@@ -120,7 +120,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 return (index >= ((0) * rowsPerPage)) && (index <= (1 * (rowsPerPage - 1)));
             }));
         }
-    }, [caseSurveysList])
+    }, [caseSurveysList, rowsPerPage])
 
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
