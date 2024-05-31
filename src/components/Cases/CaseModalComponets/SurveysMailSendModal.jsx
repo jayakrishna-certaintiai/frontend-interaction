@@ -20,6 +20,13 @@ const style = {
     caseIds: {
         backgroundColor: '#808080',
         color: '#ffffff'
+    },
+    cellStyle: {
+        whiteSpace: "nowrap",
+        borderRight: "1px solid #ddd",
+        textAlign: "left",
+        fontSize: "13px",
+        py: 1,
     }
 
 };
@@ -40,7 +47,7 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelecte
 
                 <Box sx={{ marginTop: "10px" }}>
                     <Paper sx={{ padding: "10px", overflow: "hidden" }}>
-                        <Typography sx={{ marginLeft: "2%", fontWeight: 800 }}>All Projects</Typography>
+                        <Typography sx={{ marginLeft: "2%", fontWeight: 800, color:"#00A398" }}>Total Projects : {selectedProjects.length}</Typography>
                         <TableContainer sx={{ borderRadius: "5px", maxHeight: 440 }}>
                             <Table sx={{ minWidth: 450, width: 450, margin: "auto" }} aria-label="simple table">
                                 <TableHead sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
@@ -54,10 +61,10 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelecte
                                         <TableRow
                                             key={row?.projectId}
                                         >
-                                            <TableCell align="left">
+                                            <TableCell align="left" sx={{...style.cellStyle, borderLeft: "1px solid #ddd"}}>
                                                 {row?.projectName || ""}
                                             </TableCell>
-                                            <TableCell align="left">{row?.projectId || 0}</TableCell>
+                                            <TableCell align="right" sx={{...style.cellStyle}}>{row?.projectId || 0}</TableCell>
                                         </TableRow>
                                     ))}
                                 </TableBody>
