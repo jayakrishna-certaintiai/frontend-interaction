@@ -102,7 +102,6 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
                     <Box sx={{ margin: "10px 0" }}>
                         <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "2.5rem",marginBottom:"2.5rem"}} > <span onClick={handleShowSurveyDetails} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} > Surveys</span>{">"}{surveyCode}</Typography>
-                        {/* <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography> */}
                     </Box>
                     <Box>
                         {surveyStatus?.toLowerCase() !== "revoked" && <Button sx={{ ...styles.buttonStyle, backgroundColor: '#29B1A8' }} onClick={handleSendReminder}>Send Reminder</Button>}

@@ -1,5 +1,6 @@
 import { Paper } from '@mui/material';
 import React, { useState } from 'react'
+import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 
 const TechnicalSummary = () => {
     const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
@@ -18,7 +19,8 @@ const TechnicalSummary = () => {
             borderRadius: "20px",
             mb: 3,
             boxShadow: "0px 3px 6px #0000001F",
-          }}/>
+      }} />
+      <TechnicalSummaryDetail/>
     </>
   )
 }
