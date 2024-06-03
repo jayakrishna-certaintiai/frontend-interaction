@@ -148,7 +148,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                         "userid"
                     )}/projects${queryString ? `?${queryString}` : ""}`
                 );
-                setCompanyProjects(response3.data.data);
+                setCompanyProjects(response3?.data?.data);
                 setSelected([]);
                 setLoading(false);
                 setPage(0);
@@ -184,10 +184,17 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             const filteredData = companyProjects?.filter(
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.projectIdentifier?.toString()?.includes(search)
-                // Add more conditions as needed
+                    task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
             );
             setFilteredProject(filteredData);
+            setPage(0);
         }
     }, [ companyProjects, search ]);
 
@@ -420,7 +427,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
-                                            key={row.projectId}
+                                            key={`${row.projectId}`}
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                         >

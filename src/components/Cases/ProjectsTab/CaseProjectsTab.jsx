@@ -210,22 +210,27 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
-  }, [ detailedCase?.caseId ]);
+  }, [detailedCase?.caseId]);
 
   useEffect(() => {
     if (caseProjects) {
       const searchText = search?.trim();
       const filteredData = caseProjects?.filter(
         (task) =>
-          task?.projectName?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
-          task?.projectId?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
-          task?.projectManager?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
-          task?.spocName?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
-          task?.spocEmail?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
       );
       setFilteredProject(filteredData);
+      setPage(0);
     }
-  }, [ caseProjects, search ]);
+  }, [caseProjects, search]);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -499,12 +504,12 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                   minHeight: "380px",
                 }}
               >
-                No projects found. 
+                No projects found.
               </div>
             )}
           </TableContainer>
           <TablePagination
-            rowsPerPageOptions={[ 5, 10, 25 ]}
+            rowsPerPageOptions={[5, 10, 25]}
             component="div"
             count={filteredProject.length}
             rowsPerPage={rowsPerPage}
