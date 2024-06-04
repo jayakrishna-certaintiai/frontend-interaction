@@ -21,6 +21,7 @@ const cellLinkStyle = {
     color: "#00A398",
     textDecoration: "underline",
     cursor: "pointer",
+    textAlign: "left"
 };
 
 const tableData = {
@@ -155,7 +156,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
             <TableBody>
                 {filledRows?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-                        <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }} onClick={() => {
+                        <TableCell sx={ cellLinkStyle  } onClick={() => {
                             handleShowSurveyDetails();
                             handleSelectedSurveyId(row.surveyId);
                         }}>
