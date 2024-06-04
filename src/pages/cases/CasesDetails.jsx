@@ -35,6 +35,8 @@ import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuesti
 // import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
+import TechnicalSummaryDetail from "../../components/Cases/TechnicalSummaryTab/TechnicalSummaryDetail";
+import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 
 const fieldMapping = {
@@ -70,6 +72,7 @@ function CaseDetails() {
   const { fetchUserDetails } = useContext(FilterListContext);
   const [selectedTab, setSelectedTab] = useState("Details");
   const [showSurveysListing, setShowSurveysListing] = React.useState("true");
+  const [showSummaryListing, setShowSummaryListing] = React.useState("true");
   const [selectedSurveyId, setSelectedSurveyId] = React.useState(null);
   const [reminderStatusId, setReminderStatusId] = React.useState(null);
   const handleSelectedSurveyId = (id) => {
@@ -130,6 +133,10 @@ function CaseDetails() {
 
   const handleShowSurveyDetails = () => {
     setShowSurveysListing(!showSurveysListing);
+  };
+
+  const handleShowSummaryDetails = () => {
+    setShowSurveysListing(!showSummaryListing);
   };
 
   const handleSelectedItem = async (selectedItemData) => {
@@ -468,11 +475,19 @@ function CaseDetails() {
                   <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
                   <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
               )}
-              {/* <CaseSurveyListing */}
-              {useHasAccessToFeature("F035", "P000000003") &&
-                selectedTab === "TechnicalSummary" && (
-                  <CaseContactTab company={detailedCase?.companyId} />
+              {selectedTab === "TechnicalSummary" && (
+                   showSummaryListing ?
+                  <TechnicalSummary handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
+                  <TechnicalSummaryDetail handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
                 )}
+              
+              {/* <TechnicalSummary */}
+              {/* {useHasAccessToFeature("F035", "P000000003") &&
+                selectedTab === "TechnicalSummary" && (
+                   showSummaryListing ?
+                  <TechnicalSummary handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
+                  <TechnicalSummaryDetail handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
+                )} */}
               {/* {useHasAccessToFeature("F037", "P000000003") &&
                 selectedTab === "Documentation" && (
                   <Salary />
