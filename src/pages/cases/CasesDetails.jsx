@@ -35,7 +35,6 @@ import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuesti
 // import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
-import TechnicalSummaryDetail from "../../components/Cases/TechnicalSummaryTab/TechnicalSummaryDetail";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 
@@ -89,7 +88,7 @@ function CaseDetails() {
     // { name: "Details", isAuth: useHasAccessToFeature("F034", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Surveys", isAuth: useHasAccessToFeature("F035", "P000000003") },
-    { name: "Technical Summary", isAuth: useHasAccessToFeature("F036", "P000000003") },
+    { name: "TechnicalSummary", isAuth: useHasAccessToFeature("F035", "P000000003") },
     // { name: "Documentation", isAuth: useHasAccessToFeature("F037", "P000000003"), },
   ];
 
@@ -470,23 +469,20 @@ function CaseDetails() {
                 selectedTab === "Projects" && (
                   <CaseProjectsTab company={detailedCase?.companyId} />
                 )}
+              {useHasAccessToFeature("F035", "P000000003") &&
+                selectedTab === "TechnicalSummary" && (
+                  // <CaseProjectsTab company={detailedCase?.companyId} />
+                  <TechnicalSummary/>
+                )}
               {selectedTab === "Surveys" && (
                 showSurveysListing ?
                   <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
                   <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
               )}
-              {selectedTab === "TechnicalSummary" && (
-                   showSummaryListing ?
-                  <TechnicalSummary handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
-                  <TechnicalSummaryDetail handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
-                )}
-              
-              {/* <TechnicalSummary */}
+              {/* <CaseSurveyListing */}
               {/* {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "TechnicalSummary" && (
-                   showSummaryListing ?
-                  <TechnicalSummary handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
-                  <TechnicalSummaryDetail handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
+                  <CaseContactTab company={detailedCase?.companyId} />
                 )} */}
               {/* {useHasAccessToFeature("F037", "P000000003") &&
                 selectedTab === "Documentation" && (
