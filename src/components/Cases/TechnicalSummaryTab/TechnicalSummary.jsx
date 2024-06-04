@@ -30,6 +30,8 @@ const TechnicalSummary = () => {
             boxShadow: "0px 3px 6px #0000001F",
           }}>
             <Box>
+            // ;
+              {console.log("******Tech Summary********")}
               {showSummaryListingTab? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} /> : <TechnicalSummaryDetails getTechnicalSummaryId={getTechnicalSummaryId} />}
             </Box>
           </Paper>
