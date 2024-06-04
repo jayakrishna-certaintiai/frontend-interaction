@@ -452,44 +452,24 @@ function CaseDetails() {
                 onSelectedChange={handleSelectedTab}
                 page={"survey-details"}
               />
-              {/* {useHasAccessToFeature("F034", "P000000003") &&
-                selectedTab === "Summary" && (
-                  <DetailsTab />
-                )}
-              {useHasAccessToFeature("F034", "P000000003") &&
-                selectedTab === "Details" && (
-                  <DetailsTab />
-                )} */}
+             
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
                   <CaseProjectsTab company={detailedCase?.companyId} />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "TechnicalSummary" && (
+                  // console.log("******Tech Summary");
                   // <CaseProjectsTab company={detailedCase?.companyId} />
-                  <TechnicalSummary/>
+                  <TechnicalSummary />
                 )}
               {selectedTab === "Surveys" && (
                 showSurveysListing ?
                   <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
                   <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
               )}
-              {/* <CaseSurveyListing */}
-              {/* {useHasAccessToFeature("F035", "P000000003") &&
-                selectedTab === "TechnicalSummary" && (
-                  <CaseContactTab company={detailedCase?.companyId} />
-                )} */}
-              {/* {useHasAccessToFeature("F037", "P000000003") &&
-                selectedTab === "Documentation" && (
-                  <Salary />
-                )} */}
-              {/* <CustomPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                changePage={handleChangePage}
-                changeItemsPerPage={handleChangeItemsPerPage}
-                minRows={20}
-              /> */}
+             
+              
             </Paper>
           </Box>
         </Box>
