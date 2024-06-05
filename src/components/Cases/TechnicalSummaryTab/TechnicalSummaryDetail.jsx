@@ -62,11 +62,21 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing }) => {
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginRight: '50%', marginTop: '5px', marginLeft: "40px", marginBottom: "8px" }}>
                 {isEditable ? (
-                    <Button variant="contained" onClick={handleSaveClick} sx={{ background: "#29B1A8" }}>
+                    <Button variant="contained" onClick={handleSaveClick} sx={{
+                        backgroundColor: "#29B1A8",
+                        '&:hover': {
+                            backgroundColor: "#29B1A8",
+                        },
+                    }}>
                         Save
                     </Button>
                 ) : (
-                    <Button variant="contained" onClick={handleEditClick} sx={{ background: "#29B1A8" }}>
+                    <Button variant="contained" onClick={handleEditClick} sx={{
+                        backgroundColor: "#29B1A8",
+                        '&:hover': {
+                            backgroundColor: "#29B1A8",
+                        },
+                    }}>
                         Edit
                     </Button>
                 )}
