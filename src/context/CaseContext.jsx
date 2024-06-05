@@ -12,6 +12,7 @@ export const CaseContextProvider = ({ children }) => {
     const [detailedCase, setDetailedCase] = React.useState(null);
     const [reqCaseId, setReqCaseId] = React.useState(null);
     const [loading, setLoading] = React.useState(false);
+    const [currency, setCurrency] = React.useState(null);
 
 
 
@@ -80,6 +81,7 @@ export const CaseContextProvider = ({ children }) => {
                 handleSelectedCase,
                 getCaseById,
                 detailedCase,
+                currency,
                 loading,
                 getCaseOnLanding
             }}
