@@ -1,49 +1,78 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Button } from '@mui/material';
-import MultiLineTextField from "./../MultiLineTextField"
+import EditMultiLineText from "./../TechnicalSummaryTab/EditMultiLineText";
 
-const TechnicalSummaryDetail = (handleShowSummaryListing) => {
-
+const TechnicalSummaryDetail = ({ handleShowSummaryListing }) => {
     const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
     const [isEditable, setIsEditable] = useState(false);
-    const [textValue, setTextValue] = useState("This is some dummy text to show in the text field.");
+    const [textValue, setTextValue] = useState("");
+    const [savedText, setSavedText] = useState("");
+    const textFieldRef = useRef(null);
+
+    useEffect(() => {
+        // Load saved text from local storage
+        const saved = localStorage.getItem('technicalSummaryText');
+        if (saved) {
+            setTextValue(saved);
+            setSavedText(saved);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (isEditable && textFieldRef.current) {
+            textFieldRef.current.focus();
+        }
+    }, [isEditable]);
 
     const getTechnicalSummaryId = (id = null) => {
         console.log(id);
         setTechnicalSummaryId(id);
-    }
+    };
+
     const handleEditClick = () => {
         setIsEditable(true);
-    }
+    };
 
     const handleTextChange = (event) => {
         setTextValue(event.target.value);
-    }
+    };
 
     const handleSaveClick = () => {
+        setSavedText(textValue);
         setIsEditable(false);
-    }
+        // Save text to local storage
+        localStorage.setItem('technicalSummaryText', textValue);
+    };
+
     return (
         <>
             <Box sx={{ margin: "10px 0" }}>
-                <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "2.5rem", marginBottom: "2.5rem" }} > <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} >Technical Summary</span>{">"}{TechnicalSummaryId}</Typography>
+                <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
+                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary</span>{">"}{TechnicalSummaryId}
+                </Typography>
             </Box>
             <Box sx={{ width: "96%", marginLeft: "15px", border: "none" }}>
-                <MultiLineTextField
+                <EditMultiLineText
                     width="20rem"
                     editable={isEditable}
                     value={textValue}
-                    onChange={handleTextChange} />
+                    onChange={handleTextChange}
+                    inputRef={textFieldRef}
+                />
             </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'center', marginRight: '15px', marginTop: '5px', marginLeft: "10px", marginBottom: "8px" }}>
-                <Button variant="contained" onClick={handleEditClick} sx={{ marginRight: '10px', background: "#29B1A8" }}>
-                    Edit
-                </Button>
-                <Button variant="contained" onClick={handleSaveClick} sx={{ background: "#29B1A8" }}>
-                    Save
-                </Button>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginRight: '50%', marginTop: '5px', marginLeft: "40px", marginBottom: "8px" }}>
+                {isEditable ? (
+                    <Button variant="contained" onClick={handleSaveClick} sx={{ background: "#29B1A8" }}>
+                        Save
+                    </Button>
+                ) : (
+                    <Button variant="contained" onClick={handleEditClick} sx={{ background: "#29B1A8" }}>
+                        Edit
+                    </Button>
+                )}
             </Box>
         </>
-    )
-}
+    );
+};
+
 export default TechnicalSummaryDetail;

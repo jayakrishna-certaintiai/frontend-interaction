@@ -67,7 +67,7 @@ const styles = {
 
 function CaseInfoboxTable({ info, row }) {
   const { detailedCase } = React.useContext(CaseContext);
-  const [ modalOpen, setModalOpen ] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -98,7 +98,7 @@ function CaseInfoboxTable({ info, row }) {
                   {detailedCase?.accountingYear ? detailedCase?.accountingYear : "2024"}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {formattedDate(detailedCase?.createdOn).split(" ")[ 0 ]}
+                  {formattedDate(detailedCase?.createdOn).split(" ")[0]}
                 </TableCell>
 
               </TableRow>
@@ -115,7 +115,6 @@ function CaseInfoboxTable({ info, row }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-
                 <TableCell sx={styles.tableCell}>
                   {(detailedCase?.totalEfforts !== null && detailedCase?.totalEfforts !== undefined && detailedCase?.totalEfforts !== NaN) ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : ``}
                 </TableCell>
