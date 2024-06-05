@@ -8,7 +8,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import ContactTableCell from "../Common/ContactTableCell";
@@ -66,12 +66,16 @@ const styles = {
 };
 
 function CaseInfoboxTable({ info, row }) {
-  const { detailedCase } = React.useContext(CaseContext);
+  const { detailedCase, getCaseOnLanding } = React.useContext(CaseContext);
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
     setModalOpen(false);
   };
+
+  useEffect(() => {
+    getCaseOnLanding();
+  }, []);
 
   return (
     <>

@@ -27,10 +27,6 @@ export const CaseContextProvider = ({ children }) => {
         }
     };
 
-    useEffect(() => {
-        getCaseById(selectedCase?.caseId)
-    }, [selectedCase?.caseId]);
-
     const getAllCases = async () => {
         setLoading(true);
         try {
@@ -67,9 +63,9 @@ export const CaseContextProvider = ({ children }) => {
         setReqCaseId(value);
         getCaseById(value);
     }
-    useEffect(() => {
-        getCaseOnLanding();
-    }, [caseData])
+    // useEffect(() => {
+    //     getCaseOnLanding();
+    // }, [caseData])
 
     const handleSelectedCase = (c) => {
         setSelectedCase(c);
@@ -84,7 +80,8 @@ export const CaseContextProvider = ({ children }) => {
                 handleSelectedCase,
                 getCaseById,
                 detailedCase,
-                loading
+                loading,
+                getCaseOnLanding
             }}
         >{children}
         </CaseContext.Provider>)
