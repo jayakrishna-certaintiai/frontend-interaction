@@ -98,7 +98,7 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
     enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log("note:", values);
+
       addNote(values);
     },
   });
@@ -113,7 +113,7 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
             )}/${comId}/add-new-note`,
             values
           );
-          console.log(response.data.data);
+
           if (response.data.success) {
             handleClose();
           }

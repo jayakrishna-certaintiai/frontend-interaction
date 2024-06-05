@@ -60,7 +60,7 @@ export const TimesheetProvider = ({ children }) => {
       "userid"
     )}/1/timesheet-logs${queryString ? `?${queryString}` : ""}`;
     setIsTimesheetFilterApplied(queryString);
-    console.log(queryString);
+
     try {
       const response = await axios.get(url);
       setTimesheets(response.data.data);

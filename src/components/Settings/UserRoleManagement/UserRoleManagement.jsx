@@ -146,7 +146,7 @@ function UserRoleManagement() {
     enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+
     },
   });
 
@@ -160,7 +160,6 @@ function UserRoleManagement() {
         (item) => item?.roleId === selectRoleFormik.values.userRole
       );
       setSelectedRole(selectedRoleInfo ? selectedRoleInfo?.roleFeatures : []);
-      console.log("selectedRoleInfo", selectedRoleInfo);
       setselectedEditRoleState(flattenRolesData(selectedRoleInfo));
       setChangedPermission([]);
     }

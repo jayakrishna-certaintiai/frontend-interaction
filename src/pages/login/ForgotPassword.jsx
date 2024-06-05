@@ -248,7 +248,7 @@ const ForgotPasswords = () => {
     }
 
     const handleFormSubmit = async (values) => {
-        console.log("sujit", values, otpValid);
+
         if (!otpValid && !isOtpSend) {
             handleOtpSend(values);
         } else {

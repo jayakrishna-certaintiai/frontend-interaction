@@ -159,7 +159,7 @@ function NewContact({
         ...values,
         company: JSON.stringify(values.company),
       };
-      console.log("values:", submitValues);
+
       addNewContact(submitValues)
         .then(() => {
           addNewContactFormik.resetForm();

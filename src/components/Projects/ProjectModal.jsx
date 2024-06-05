@@ -178,7 +178,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
             "userid"
           )}/get-portfolios`
         );
-        // console.log(response.data.data);
+
         setContacts(response.data.data);
         setPortfolios(response1.data.data);
       } catch (error) {
@@ -228,7 +228,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
       milestones: [{ milestoneName: "", startDate: "", endDate: "" }],
     },
     onSubmit: (values) => {
-      console.log("milestones", values);
+
     },
   });
 
@@ -274,9 +274,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
     );
   };
 
-  useEffect(() => {
-    console.log(addProjectFormik.values);
-  }, [addProjectFormik.values]);
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>

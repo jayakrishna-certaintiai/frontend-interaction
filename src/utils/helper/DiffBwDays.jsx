@@ -17,7 +17,7 @@ export const DiffBwDays = (dates) => {
     (date) => (date - minDate) / (1000 * 60 * 60 * 24)
   ); // in days
 
-  console.log(differences);
+
   return differences;
 };
 

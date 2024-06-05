@@ -159,7 +159,7 @@ function Details({
                 }/${data?.projectId}/edit-project`,
                 editedValues
               );
-              console.log("Data updated successfully:", response.data);
+              
               if (response.data.success) {
                 setErrors({});
                 fetchData();
@@ -201,7 +201,6 @@ function Details({
           { headers: { "Content-Type": "application/json" } }
         );
         fetchData();
-        console.log("Milestone added successfully:", response.data);
       } catch (error) {
         console.error("Error adding milestone:", error);
       }

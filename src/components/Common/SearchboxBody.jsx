@@ -52,8 +52,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
       return i === index;
     });
     handleSelectedCase(sCase[0]);
-    console.log("selected Index :", index);
-    console.log(sCase[0]);
+
   };
 
   const initialIndex = useMemo(() => {

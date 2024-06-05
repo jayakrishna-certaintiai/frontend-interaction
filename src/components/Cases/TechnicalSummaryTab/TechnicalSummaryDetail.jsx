@@ -27,7 +27,6 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing }) => {
     }, [isEditable]);
 
     const getTechnicalSummaryId = (id = null) => {
-        console.log(id);
         setTechnicalSummaryId(id);
     };
 

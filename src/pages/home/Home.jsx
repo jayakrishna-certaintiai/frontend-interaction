@@ -117,7 +117,7 @@ function Home() {
             authState?.userInfo?.companyId
           }/get-interactions`
         );
-        // console.log(response.data.data);
+
         setData(response.data.data);
       } catch (error) {
         console.error(error);

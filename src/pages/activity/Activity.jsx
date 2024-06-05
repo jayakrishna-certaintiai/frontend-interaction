@@ -276,8 +276,7 @@ function Activity() {
     try {
       const response = await axios.request(config);
       setPinString(pinnedString);
-      console.log("string:", pinnedString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -294,7 +293,6 @@ function Activity() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);

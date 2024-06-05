@@ -114,7 +114,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
         } catch (err) {
             toast.dismiss();
             toast.error("Failed to send Reminder");
-            console.log(err);
+            console.error(err);
         }
     }
 
@@ -129,7 +129,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
             fetchSurveyList();
             toast.success("Access revoked");
         } catch (err) {
-            console.log(err);
+            console.error(err);
             toast.error("Failed to revok access");
         }
     }
@@ -145,7 +145,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
             fetchSurveyList();
             toast.success("Access Granted");
         } catch (err) {
-            console.log(err);
+            console.error(err);
             toast.error("Failed to grant access");
         }
     }

@@ -40,7 +40,7 @@ export const PortfolioProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
       "userid"
     )}/get-portfolios${queryString ? `?${queryString}` : ""}`;
-    console.log(queryString);
+
     try {
       const response = await axios.get(url);
       setPortfolios(response.data.data);

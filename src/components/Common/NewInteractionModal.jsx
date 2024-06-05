@@ -225,7 +225,7 @@ function NewInteractionModal({
         handleClose();
       })
       .catch((error) => {
-        console.log(error);
+
         toast.error("Error sending the mail!");
       });
   };

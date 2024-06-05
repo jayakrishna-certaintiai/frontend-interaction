@@ -56,9 +56,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
   const toggleVisibility = () => {
     setVisibility((prevVisibility) => !prevVisibility);
   };
-  useEffect(() => {
-    console.log(editedValues);
-  }, [editedValues]);
+
 
   return (
     <Box sx={styles.flexBox}>

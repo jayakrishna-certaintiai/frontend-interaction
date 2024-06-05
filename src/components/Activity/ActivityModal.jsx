@@ -141,7 +141,6 @@ function ActivityModal({ open, handleClose }) {
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log("values:", values);
       //   addNewContact(submitValues)
       //     .then(() => {
       //       addNewActivityFormik.resetForm();
@@ -228,7 +227,7 @@ function ActivityModal({ open, handleClose }) {
       addNewActivityFormik.values.relatedTo
     );
     setSelectOptions(transformedData);
-    console.log("transformed data:", transformedData);
+    
   }, [ data, addNewActivityFormik.values.relatedTo ]);
 
   useEffect(() => { }, [ addNewActivityFormik.values.relationId ]);

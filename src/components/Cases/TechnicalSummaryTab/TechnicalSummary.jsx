@@ -13,7 +13,6 @@ const TechnicalSummary = () => {
   }
 
   const getTechnicalSummaryId = (id = null) => {
-    console.log(id);
     setTechnicalSummaryId(id);
   }
 

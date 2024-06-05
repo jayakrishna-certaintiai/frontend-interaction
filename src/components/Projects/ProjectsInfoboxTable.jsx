@@ -52,7 +52,7 @@ const styles = {
 
 function ProjectsInfoboxTable({ info, onSelectedChange }) {
   const handleClick = (tab) => {
-    console.log(tab);
+
     onSelectedChange(tab);
   };
   return (

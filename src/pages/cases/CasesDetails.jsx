@@ -112,7 +112,6 @@ function CaseDetails() {
     setisLoading(true);
     try {
       const response = await axios.get(apiUrl);
-      console.log(response.data.data.tasks);
       setTimesheetData(response.data.data?.tasks);
       setTotalPages(response.data.data?.totalCount || 50);
     } catch (error) {
@@ -227,7 +226,7 @@ function CaseDetails() {
     const fetchCaseData = async () => {
       const allCases = await getAllCases();
       setAllCaseData(allCases);
-      console.log(allCases);
+
     };
     fetchCaseData();
   }, []);
@@ -278,7 +277,6 @@ function CaseDetails() {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);
     } else {
-      console.log("Please select at least one filter.");
     }
   };
 
@@ -344,7 +342,7 @@ function CaseDetails() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -364,7 +362,6 @@ function CaseDetails() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);

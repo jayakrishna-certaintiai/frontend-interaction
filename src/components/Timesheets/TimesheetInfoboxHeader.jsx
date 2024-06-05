@@ -95,7 +95,7 @@ function TimesheetInfoboxHeader({
           "Content-Type": "multipart/form-data",
         },
       });
-      console.log(response);
+
 
       handleModalClose();
     } catch (error) {

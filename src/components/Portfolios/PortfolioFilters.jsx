@@ -11,7 +11,7 @@ function PortfolioFilters({ clientData }) {
 
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
-    // console.log(`Changing ${field} to:`, value);
+
     setPortfolioFilters({
       ...portfolioFilters,
       [field]: value,
@@ -38,9 +38,7 @@ function PortfolioFilters({ clientData }) {
       });
     }
   }, [clearPortfolioFilterTrigger]);
-  useEffect(() => {
-    console.log(company);
-  }, [company]);
+
   return (
     <Box>
       <CompanySelector

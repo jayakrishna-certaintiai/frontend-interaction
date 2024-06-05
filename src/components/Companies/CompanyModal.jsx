@@ -175,7 +175,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
           return response.data.message || "Client added successfully";
         },
         error: (error) => {
-          console.log("first error: ", error);
+          console.error("first error: ", error);
           return error?.data?.error?.message || "Failed to add new Client.";
         },
       }

@@ -296,13 +296,7 @@ function FilterPanel({
     }
   }, [timesheetFilterState]);
 
-  useEffect(() => {
-    console.log("timesheetFilterState", timesheetFilterState);
-  }, [timesheetFilterState]);
 
-  useEffect(() => {
-    console.log("timesheetOptions", timesheetOptions);
-  }, [timesheetOptions]);
 
   let workbenchOptions;
   useEffect(() => {
@@ -555,7 +549,7 @@ function FilterPanel({
     }
     if (page === "activity") {
       onApplyFilters(activityOptions);
-      console.log("options:", activityOptions);
+
     }
     if (page === "user management") {
       onApplyFilters(userOptions);

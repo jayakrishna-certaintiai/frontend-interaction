@@ -81,7 +81,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
         } catch (err) {
             toast.dismiss();
             toast.error("Failed to send reminder")
-            console.log(err);
+            console.error(err);
         }
     }
 

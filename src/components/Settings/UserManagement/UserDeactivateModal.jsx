@@ -91,13 +91,13 @@ const UserDeactivateModal = ({
     axios
       .request(config)
       .then((response) => {
-        console.log(JSON.stringify(response.data));
+
         fetchUsers();
         handleClose();
         toast.success("User successfully removed");
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
         toast.error("User deactivation failed!");
       });
   };

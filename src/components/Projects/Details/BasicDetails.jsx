@@ -80,7 +80,7 @@ function BasicDetails({
         const response1 = await axios.get(
           `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`
         );
-        // console.log(response.data.data);
+
         setContacts(response.data.data);
         setPortfolios(response1.data.data);
       } catch (error) {

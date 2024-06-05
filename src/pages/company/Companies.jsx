@@ -79,7 +79,7 @@ function Companies() {
           authState?.userInfo?.companyId
         }/get-company-kpi`
       );
-      // console.log(response1.data.data)
+
       setCompanyData1(response1.data.data?.kpi1?.companyName);
       setPercentageRnd(response1.data.data?.kpi1?.percentageRnD);
       setCompanyData2(response1.data.data?.kpi2?.companyName);

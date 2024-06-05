@@ -47,9 +47,7 @@ function ProjectFilters({ clientData }) {
     });
   }, [accYear]);
 
-  useEffect(() => {
-    console.log(projectFilterState);
-  }, [projectFilterState]);
+
 
   const fetchPortfolioList = async () => {
     
