@@ -102,7 +102,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
     const handleSearch = (value) => {
         setSearch(value);
     }
-    const [summaryDetails, setSummaryDetails] = useState(null);
+    // const [summaryDetails, setSummaryDetails] = useState(null);
     return (
         <Box>
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
@@ -111,9 +111,9 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
                     <InputBase type="text" placeholders="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} />
                 </Box>
             </Box>
-            <Box>
+            {/* <Box>
                 <SummaryInfoboxTable summaryDetails={summaryDetails} />
-            </Box>
+            </Box> */}
             <Box>
                 <TableContainer sx={{ height: 300 }}>
                     <Table stickyHeader aria-label="simple table">
