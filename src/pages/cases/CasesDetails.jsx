@@ -20,8 +20,7 @@ import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/Technic
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
-  const { getAllCases, detailedCase } = useContext(CaseContext);
-  const [allCaseData, setAllCaseData] = React.useState([]);
+  const { detailedCase, getCaseOnLanding } = useContext(CaseContext);
   const [data, setData] = useState(null);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [selectedTab, setSelectedTab] = useState("Details");
@@ -57,9 +56,7 @@ function CaseDetails() {
 
   useEffect(() => {
     const fetchCaseData = async () => {
-      const allCases = await getAllCases();
-      setAllCaseData(allCases);
-
+      getCaseOnLanding();
     };
     fetchCaseData();
   }, []);
