@@ -111,7 +111,7 @@ const styles = {
   cellStyle: {
     whiteSpace: "nowrap",
     borderRight: "1px solid #ddd",
-    textAlign: "center",
+    textAlign: "left",
     fontSize: "13px",
     py: 1,
   },
