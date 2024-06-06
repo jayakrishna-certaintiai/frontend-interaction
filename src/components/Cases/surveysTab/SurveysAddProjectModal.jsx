@@ -138,7 +138,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
     React.useEffect(() => {
         if (surveyProjects) {
-            getSelectedProjects(surveyProjects, selectedProjects);
+            getSelectedProjects(surveyProjects, selectedProjects, companyProjects);
         }
     }, [surveyProjects])
 
