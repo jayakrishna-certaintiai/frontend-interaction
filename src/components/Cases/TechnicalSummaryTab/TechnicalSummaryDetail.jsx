@@ -3,13 +3,19 @@ import { Box, Typography, Button } from '@mui/material';
 import EditMultiLineText from "./../TechnicalSummaryTab/EditMultiLineText";
 import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 
-const TechnicalSummaryDetail = ({ handleShowSummaryListing }) => {
+const TechnicalSummaryDetail = ({ handleShowSummaryListing, selectedTechnicalSummaryId }) => {
     const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
     const [isEditable, setIsEditable] = useState(false);
     const [textValue, setTextValue] = useState("");
     const [savedText, setSavedText] = useState("");
     const textFieldRef = useRef(null);
     const [summaryDetails, setSummaryDetails] = useState(null);
+
+    useEffect(() => {
+        const getSummaryDetailsByTechnicalSummaryId = async () => {
+            setTechnicalSummaryId(summaryDetails?.TechnicalSummaryId);
+        }
+    }, [summaryDetails, selectedTechnicalSummaryId]);
 
     useEffect(() => {
         // Load saved text from local storage
