@@ -1,3 +1,4 @@
+
 import SearchIcon from "@mui/icons-material/Search";
 import {
     Box,
@@ -238,8 +239,9 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             setSelectedProjects([ ...selectedProjects, row ]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
+            const newSelectedProjects = selectedProjects.filter((survey) => { return survey.caseProjectId !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
-            setSelectedProjects(newSurveyProject);
+            setSelectedProjects(newSelectedProjects);
         }
     };
 
