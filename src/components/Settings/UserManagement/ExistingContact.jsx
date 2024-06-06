@@ -1,14 +1,15 @@
 import { Box, Button } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { mixed } from "yup";
 import { BaseURL } from "../../../constants/Baseurl";
 import { timeZones } from "../../../constants/Timezones";
-import SelectBox from "../../Common/SelectBox";
+import { FilterListContext } from "../../../context/FiltersListContext";
 import MultiSelectBox from "../../Common/MultiSelectBox";
+import SelectBox from "../../Common/SelectBox";
 
 const validationSchema = yup.object({
   roleId: yup.string("Select Your User Role").required("User Role is required"),
@@ -53,12 +54,15 @@ const styles = {
 const userTypes = ["Consultant", "Client"];
 
 function ExistingContact({
-  contactList,
+  // contactList,
   handleClose,
   userRolesList,
   clientList,
   fetchUsersList,
+  open,
+  companyId,
 }) {
+  const { fetchContactList, contactList } = useContext(FilterListContext);
   const addExistingContactFormik = useFormik({
     initialValues: {
       roleId: null,
@@ -85,6 +89,10 @@ function ExistingContact({
     },
   });
 
+  let options = {
+    clients: [companyId],
+  };
+
   const addExistingContact = async (values) => {
     toast.promise(
       (async () => {
@@ -92,14 +100,13 @@ function ExistingContact({
           const response = await axios.post(
             `${BaseURL}/api/v1/users/${localStorage.getItem(
               "userid"
-            )}/0/create-user-with-contactId/${
-              addExistingContactFormik.values?.contact
+            )}/0/create-user-with-contactId/${addExistingContactFormik.values?.contact
             }`,
             values
           );
           if (response.data.success) {
             handleClose();
-            fetchUsersList();
+            fetchUsersList(options);
           }
           return response;
         } catch (error) {
@@ -118,6 +125,23 @@ function ExistingContact({
     );
   };
 
+  useEffect(() => {
+    fetchContactList();
+  }, []);
+
+  useEffect(() => {
+    if (companyId && clientList && clientList?.length > 0) {
+      const selectedCompany = clientList?.find(
+        (client) => client?.companyId === companyId
+      );
+      if (selectedCompany) {
+        addExistingContactFormik.setFieldValue("company", [
+          selectedCompany?.companyId,
+        ]);
+      }
+    }
+  }, [companyId, clientList, addExistingContactFormik.setFieldValue]);
+
   return (
     <form onSubmit={addExistingContactFormik.handleSubmit}>
       <Box sx={{ mx: "auto", mb: 1, px: 2 }}>
@@ -131,6 +155,7 @@ function ExistingContact({
           }))}
           required={true}
           width="465px"
+          disabled={Boolean(companyId)}
         />
       </Box>
       <Box sx={styles.box1Style}>

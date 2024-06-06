@@ -11,16 +11,22 @@ export const ActivityProvider = ({ children }) => {
   const [activityData, setActivityData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isVisible, setIsVisible] = useState(true);
+  const [interactionModalOpen, setInteractionModalOpen] = useState(false);
   const [clearActivityFilterCounter, setClearActivityFilterCounter] =
     useState(0);
   const [activityFilterState, setActivityFilterState] = useState({
     interactionActivityType: [],
     interactionTo: [],
     modifiedTime: [],
+    to: "",
+    from: "",
     activityStatus: [],
     activityType: "",
     sentTo: "",
     date: "",
+    dateFrom: "",
+    dateTo: "",
     status: "",
   });
 
@@ -47,6 +53,8 @@ export const ActivityProvider = ({ children }) => {
       );
     if (options.modifiedTime)
       queryParams.append("modifiedTime", JSON.stringify(options.modifiedTime));
+    if (options.to) queryParams.append("to", options.to);
+    if (options.from) queryParams.append("from", options.from);
     if (options.status)
       queryParams.append("status", JSON.stringify(options.status));
 
@@ -87,6 +95,10 @@ export const ActivityProvider = ({ children }) => {
         clearActivityFilterTrigger,
         isActivityFilterApplied,
         triggerActivityClearFilters,
+        isVisible,
+        setIsVisible,
+        interactionModalOpen,
+        setInteractionModalOpen
       }}
     >
       {children}

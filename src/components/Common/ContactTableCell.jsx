@@ -23,11 +23,11 @@ const cellLinkStyle = {
 const ContactTableCell = ({ id, name }) => {
   const navigate = useNavigate();
 
-  const handleClick = (e, id) => {
-    e.stopPropagation();
+  const handleClick = (id) => {
+    console.log(id);
     (async () => {
       await postRecentlyViewed(id, "contact");
-      navigate(`/contacts/info?contactId=${encodeURIComponent(id)}`);
+      navigate(`/contacts/info?contactId=${id}`);
     })();
   };
 
@@ -36,13 +36,12 @@ const ContactTableCell = ({ id, name }) => {
   return (
     <TableCell sx={hasAccess ? cellLinkStyle : cellStyle}>
       {hasAccess ? (
-        <Tooltip title={name?.length > 15 ? name : ''}>
-          <button
-            style={{ all: "unset", cursor: "pointer" }}
-            onClick={(e) => handleClick(e, id)}
-          >
-            {name?.length > 15 ? `${name?.substring(0, 15)}...` : name}
-          </button>
+        <Tooltip
+          style={{ all: "unset", cursor: "pointer" }}
+          title={name?.length > 15 ? name : ''}
+          onClick={() => handleClick(id)}
+        >
+          {name?.length > 15 ? `${name?.substring(0, 15)}...` : name}
         </Tooltip>
       ) : (
         name || ""

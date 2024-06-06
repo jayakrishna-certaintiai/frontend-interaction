@@ -200,6 +200,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
 
     try {
       const response = await axios.request(config);
+      console.log("string:", pinString);
       console.log(response.data);
       fetchUserDetails();
     } catch (error) {
@@ -224,7 +225,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         });
     }
   }, [pinStates]);
-
+  console.log("pin states:", pinStates);
   return (
     <>
       <TableIntro

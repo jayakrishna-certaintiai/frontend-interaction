@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Box, Button, Checkbox, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import * as yup from "yup";
@@ -8,6 +8,10 @@ import InputBox from "../Common/InputBox";
 import EditIcon from "@mui/icons-material/Edit";
 import toast, { Toaster } from "react-hot-toast";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
+import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
+import SelectBox from "../Common/SelectBox";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -53,8 +57,16 @@ const styles = {
   },
 };
 
+const countries = ["United States", "Canada"];
+
 function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
   const [editMode, setEditMode] = useState(false);
+  const [isSameAddress, setIsSameAddress] = useState(false);
+  const [cities, setCities] = useState([]);
+  const [shippingCities, setShippingCities] = useState([]);
+  const [countryStates, setCountryStates] = useState([]);
+  const [countryShippingStates, setCountryShippingStates] = useState([]);
+  const { clientList } = useContext(FilterListContext);
   const addCompanyFormik = useFormik({
     initialValues: {
       companyId: data?.companyId,
@@ -107,6 +119,83 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
       }
     );
   };
+
+  const handleCheckboxChange = (event) => {
+    setIsSameAddress(event.target.checked);
+    if (event.target.checked) {
+      const { billingAddress, billingCity, billingState, billingCountry } =
+        addCompanyFormik.values;
+      addCompanyFormik.setValues({
+        ...addCompanyFormik.values,
+        shippingAddress: billingAddress,
+        shippingCity: billingCity,
+        shippingState: billingState,
+        shippingCountry: billingCountry,
+      });
+    } else {
+      addCompanyFormik.setValues({
+        ...addCompanyFormik.values,
+        shippingAddress: "",
+        shippingCity: "",
+        shippingState: "",
+        shippingCountry: "",
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (addCompanyFormik.values?.billingCountry) {
+      fetchStatesForCountry(addCompanyFormik.values?.billingCountry).then(
+        (statesArray) => {
+          setCountryStates(statesArray);
+        }
+      );
+    }
+  }, [addCompanyFormik.values?.billingCountry]);
+
+  useEffect(() => {
+    if (addCompanyFormik.values?.shippingCountry) {
+      fetchStatesForCountry(addCompanyFormik.values?.shippingCountry).then(
+        (statesArray) => {
+          setCountryShippingStates(statesArray);
+        }
+      );
+    }
+  }, [addCompanyFormik.values?.shippingCountry]);
+
+  useEffect(() => {
+    if (
+      addCompanyFormik.values?.billingCountry &&
+      addCompanyFormik.values?.billingState
+    ) {
+      fetchCitiesForStateAndCountry(
+        addCompanyFormik.values?.billingCountry,
+        addCompanyFormik.values?.billingState
+      ).then((citiesArray) => {
+        setCities(citiesArray);
+      });
+    }
+  }, [
+    addCompanyFormik.values?.billingCountry,
+    addCompanyFormik.values?.billingState,
+  ]);
+
+  useEffect(() => {
+    if (
+      addCompanyFormik.values?.shippingCountry &&
+      addCompanyFormik.values?.shippingState
+    ) {
+      fetchCitiesForStateAndCountry(
+        addCompanyFormik.values?.shippingCountry,
+        addCompanyFormik.values?.shippingState
+      ).then((citiesArray) => {
+        setShippingCities(citiesArray);
+      });
+    }
+  }, [
+    addCompanyFormik.values?.shippingCountry,
+    addCompanyFormik.values?.shippingState,
+  ]);
 
   return (
     <form onSubmit={addCompanyFormik.handleSubmit}>
@@ -168,11 +257,16 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             disabled={!editMode}
             type="number"
           />
-          <InputBox
+          <SelectBox
             label="Parent Client"
             name="parentCompanyId"
             formik={addCompanyFormik}
-            disabled={true}
+            selectOptions={clientList?.map((item) => ({
+              id: item?.companyId,
+              name: item?.companyName,
+            }))}
+            disabled={!editMode}
+            required={true}
           />
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
@@ -247,29 +341,41 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
         <Typography sx={{ fontWeight: 600, px: 2 }}>Billing Address</Typography>
 
         <Box sx={styles.flexBoxItem}>
-          <InputBox
-            label="Address Line"
-            name="billingAddress"
+          <SelectBox
+            label="Country"
+            name="billingCountry"
             formik={addCompanyFormik}
+            selectOptions={countries?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
             disabled={!editMode}
           />
-          <InputBox
-            label="City"
-            name="billingCity"
-            formik={addCompanyFormik}
-            disabled={!editMode}
-          />
-          <InputBox
+          <SelectBox
             label="State"
             name="billingState"
             formik={addCompanyFormik}
+            selectOptions={countryStates?.map((item) => ({
+              id: item?.name,
+              name: item?.name,
+            }))}
+            disabled={!editMode}
+          />
+          <SelectBox
+            label="City"
+            name="billingCity"
+            formik={addCompanyFormik}
+            selectOptions={cities?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
             disabled={!editMode}
           />
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
           <InputBox
-            label="Country"
-            name="billingCountry"
+            label="Address Line"
+            name="billingAddress"
             formik={addCompanyFormik}
             disabled={!editMode}
           />
@@ -283,34 +389,48 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
         </Typography>
         <Typography sx={{ display: "flex", alignItems: "center", ml: 1 }}>
           <Checkbox
+            checked={isSameAddress}
+            onChange={handleCheckboxChange}
             sx={{ color: "#00A398", "&.Mui-checked": { color: "#00A398" } }}
           />{" "}
           Same as Billing Address
         </Typography>
         <Box sx={styles.flexBoxItem}>
-          <InputBox
-            label="Address Line"
-            name="shippingAddress"
+          <SelectBox
+            label="Country"
+            name="shippingCountry"
             formik={addCompanyFormik}
+            selectOptions={countries?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
             disabled={!editMode}
           />
-          <InputBox
-            label="City"
-            name="shippingCity"
-            formik={addCompanyFormik}
-            disabled={!editMode}
-          />
-          <InputBox
+          <SelectBox
             label="State"
             name="shippingState"
             formik={addCompanyFormik}
+            selectOptions={countryShippingStates?.map((item) => ({
+              id: item?.name,
+              name: item?.name,
+            }))}
+            disabled={!editMode}
+          />
+          <SelectBox
+            label="City"
+            name="shippingCity"
+            formik={addCompanyFormik}
+            selectOptions={shippingCities?.map((item) => ({
+              id: item,
+              name: item,
+            }))}
             disabled={!editMode}
           />
         </Box>
         <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
           <InputBox
-            label="Country"
-            name="shippingCountry"
+            label="Address Line"
+            name="shippingAddress"
             formik={addCompanyFormik}
             disabled={!editMode}
           />

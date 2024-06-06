@@ -4,19 +4,7 @@ import { ContactContext } from "../../context/ContactContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import TitleSelector from "../FilterComponents/TitleSelector";
-
-const titles = [
-  "CTO",
-  "President",
-  "VP",
-  "Director",
-  "Manager",
-  "Team Lead",
-  "Senior Engineer",
-  "Engineer",
-  "Consultant",
-  "Intern",
-];
+import { titles } from "../../constants/Titles";
 
 function ContactFilters() {
   const {

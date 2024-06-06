@@ -9,3 +9,12 @@ export function parsePinnedString(pinnedString) {
 
   return pinnedObject;
 }
+
+export const getPinString = (newPinnedObject) =>{
+  const result = Object.entries(newPinnedObject)
+  .map(([key, value]) => `${key}:${value}`)
+  .join("|")
+
+  return result;
+}
+ 

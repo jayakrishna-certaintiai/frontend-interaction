@@ -76,7 +76,14 @@ const headerCellStyle = {
 export default function RnDHistory() {
   return (
     <>
-      <Box sx={{ ml: 1, mb: 1 }}>
+      <Box
+        sx={{
+          borderTop: "1px solid #E4E4E4",
+          p: 1,
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
         <UpdationDetails2 />
       </Box>
       <TableContainer component={Paper}>

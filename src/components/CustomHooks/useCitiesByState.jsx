@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 export const useCitiesByState = (country, state) => {
-  const [cities, setCities] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [ cities, setCities ] = useState([]);
+  const [ isLoading, setIsLoading ] = useState(false);
+  const [ error, setError ] = useState(null);
 
   useEffect(() => {
     if (!country || !state) {
@@ -20,7 +20,7 @@ export const useCitiesByState = (country, state) => {
           country,
           state,
         });
-        setCities(response.data.data || []);
+        setCities(response?.data?.data || []);
       } catch (error) {
         setError(error);
       } finally {
@@ -29,7 +29,7 @@ export const useCitiesByState = (country, state) => {
     };
 
     fetchData();
-  }, [country, state]);
+  }, [ country, state ]);
 
   return { cities, isLoading, error };
 };

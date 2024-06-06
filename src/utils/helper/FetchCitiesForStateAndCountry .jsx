@@ -9,14 +9,14 @@ export const fetchCitiesForStateAndCountry = async (country, state) => {
         state: state,
       }
     );
-    if (response.data && response.data.data) {
-      return response.data.data;
+    if (response?.data && response?.data?.data) {
+      return response?.data?.data;
     } else {
       console.log("No cities data received");
       return [];
     }
   } catch (error) {
     console.error("Error fetching cities:", error);
-    throw error;
+    // throw error;
   }
 };
