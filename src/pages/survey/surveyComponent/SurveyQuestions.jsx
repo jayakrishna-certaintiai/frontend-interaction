@@ -104,7 +104,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
             setUnansweredQuestions(unanswered);
             setModalOpen(true);
         } else {
-            console.log(questionsResponse);
+
             setConfirmationPage(true);
         }
     };

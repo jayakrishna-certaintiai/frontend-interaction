@@ -112,7 +112,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [loading, setLoading] = useState(false);
     const [caseSurveyDetails, setCaseSurveyDetails] = useState(null);
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
-    const [search, setSearch] = useState();
+    const [search, setSearch] = useState("");
 
     useEffect(() => {
         if (Array.isArray(caseSurveysList)) {

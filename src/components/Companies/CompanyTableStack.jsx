@@ -101,7 +101,7 @@ function CompanyTableStack({
 
   const handleSearch = (input) => {
     setSearch(input);
-    // console.log(search)
+
   };
 
   useEffect(() => {
@@ -178,8 +178,7 @@ function CompanyTableStack({
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -196,7 +195,6 @@ function CompanyTableStack({
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);

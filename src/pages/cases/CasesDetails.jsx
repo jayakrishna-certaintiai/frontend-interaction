@@ -35,6 +35,7 @@ import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuesti
 // import CaseSurveysTab from "../../components/Cases/CaseSurveysTab";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
+import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 // import CaseSurveysTab2 from "../../components/Cases/surveysTab/CaseDetrailQuestionsTab";
 
 const fieldMapping = {
@@ -70,6 +71,7 @@ function CaseDetails() {
   const { fetchUserDetails } = useContext(FilterListContext);
   const [selectedTab, setSelectedTab] = useState("Details");
   const [showSurveysListing, setShowSurveysListing] = React.useState("true");
+  const [showSummaryListing, setShowSummaryListing] = React.useState("true");
   const [selectedSurveyId, setSelectedSurveyId] = React.useState(null);
   const [reminderStatusId, setReminderStatusId] = React.useState(null);
   const handleSelectedSurveyId = (id) => {
@@ -86,7 +88,7 @@ function CaseDetails() {
     // { name: "Details", isAuth: useHasAccessToFeature("F034", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Surveys", isAuth: useHasAccessToFeature("F035", "P000000003") },
-    { name: "Technical Summary", isAuth: useHasAccessToFeature("F036", "P000000003") },
+    { name: "TechnicalSummary", isAuth: useHasAccessToFeature("F035", "P000000003") },
     // { name: "Documentation", isAuth: useHasAccessToFeature("F037", "P000000003"), },
   ];
 
@@ -110,7 +112,6 @@ function CaseDetails() {
     setisLoading(true);
     try {
       const response = await axios.get(apiUrl);
-      console.log(response.data.data.tasks);
       setTimesheetData(response.data.data?.tasks);
       setTotalPages(response.data.data?.totalCount || 50);
     } catch (error) {
@@ -130,6 +131,10 @@ function CaseDetails() {
 
   const handleShowSurveyDetails = () => {
     setShowSurveysListing(!showSurveysListing);
+  };
+
+  const handleShowSummaryDetails = () => {
+    setShowSurveysListing(!showSummaryListing);
   };
 
   const handleSelectedItem = async (selectedItemData) => {
@@ -221,7 +226,7 @@ function CaseDetails() {
     const fetchCaseData = async () => {
       const allCases = await getAllCases();
       setAllCaseData(allCases);
-      console.log(allCases);
+
     };
     fetchCaseData();
   }, []);
@@ -272,7 +277,6 @@ function CaseDetails() {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);
     } else {
-      console.log("Please select at least one filter.");
     }
   };
 
@@ -338,7 +342,7 @@ function CaseDetails() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -358,7 +362,6 @@ function CaseDetails() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -463,16 +466,21 @@ function CaseDetails() {
                 selectedTab === "Projects" && (
                   <CaseProjectsTab company={detailedCase?.companyId} />
                 )}
+              {useHasAccessToFeature("F035", "P000000003") &&
+                selectedTab === "TechnicalSummary" && (
+                  // <CaseProjectsTab company={detailedCase?.companyId} />
+                  <TechnicalSummary/>
+                )}
               {selectedTab === "Surveys" && (
                 showSurveysListing ?
                   <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
                   <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
               )}
               {/* <CaseSurveyListing */}
-              {useHasAccessToFeature("F035", "P000000003") &&
+              {/* {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "TechnicalSummary" && (
                   <CaseContactTab company={detailedCase?.companyId} />
-                )}
+                )} */}
               {/* {useHasAccessToFeature("F037", "P000000003") &&
                 selectedTab === "Documentation" && (
                   <Salary />

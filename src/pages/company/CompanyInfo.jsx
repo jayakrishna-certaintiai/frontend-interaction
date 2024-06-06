@@ -93,7 +93,6 @@ function CompanyInfo() {
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
   const companyId = data?.companyId;
@@ -104,8 +103,7 @@ function CompanyInfo() {
         clients: [companyId],
       };
       fetchUsers(options);
-      console.log("options:", options);
-      console.log("user data:", fetchUsers(options));
+     
     } else {
       fetchUsers();
     }
@@ -204,7 +202,7 @@ function CompanyInfo() {
       const response4 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`
       );
-      console.log(response4.data.data);
+
       setCompanyHighlights(response4.data.data);
       if (response4.data.data && response4.data.data.kpi) {
         setTotalBudget(
@@ -287,7 +285,7 @@ function CompanyInfo() {
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(search);
+
   };
 
   useEffect(() => {
@@ -392,7 +390,7 @@ function CompanyInfo() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -409,7 +407,6 @@ function CompanyInfo() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);

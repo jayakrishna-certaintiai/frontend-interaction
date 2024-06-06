@@ -185,13 +185,12 @@ function EditUser({
     axios
       .request(config)
       .then((response) => {
-        console.log(JSON.stringify(response.data));
         fetchUsersList();
         handleClose();
         toast.success("User Edited Successfully!");
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
         toast.error("Error Editing the User");
       });
   };

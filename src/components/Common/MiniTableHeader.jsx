@@ -26,7 +26,7 @@ function MiniTableHeader({ tableData }) {
     <>
       <TableHead>
         <TableRow sx={headerRowStyle}>
-          {tableData.columns.map((column, index) => (
+          {tableData.columns?.map((column, index) => (
             <TableCell key={index} sx={headerCellStyle}>
               {column}
             </TableCell>

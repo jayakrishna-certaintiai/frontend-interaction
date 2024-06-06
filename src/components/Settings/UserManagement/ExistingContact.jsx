@@ -78,7 +78,7 @@ function ExistingContact({
         ...values,
         company: JSON.stringify(values.company),
       };
-      console.log("values:", submitValues);
+
       addExistingContact(submitValues)
         .then(() => {
           addExistingContactFormik.resetForm();

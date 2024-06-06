@@ -134,7 +134,7 @@ const ResetPasswordModal = ({ open, handleClose }) => {
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+
       handleResetFormSubmit(values);
     },
   });
@@ -185,7 +185,7 @@ const ResetPasswordModal = ({ open, handleClose }) => {
       tokens: data?.tokens,
       rolesInfo: data?.rolesInfo,
     };
-    console.log(updatedJson);
+
     setAuthState(updatedJson);
     localStorage.setItem("role", JSON.stringify(updatedJson));
   };

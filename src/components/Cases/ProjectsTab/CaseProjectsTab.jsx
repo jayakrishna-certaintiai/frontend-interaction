@@ -111,7 +111,7 @@ const styles = {
   cellStyle: {
     whiteSpace: "nowrap",
     borderRight: "1px solid #ddd",
-    textAlign: "center",
+    textAlign: "left",
     fontSize: "13px",
     py: 1,
   },
@@ -140,6 +140,8 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
   const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
+  const [currency, setCurrency] = useState('');
+  const [currencySymbol, setCurrencySymbol] = useState('');
 
   const handleSubmenuClick = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -210,6 +212,23 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
+  }, [detailedCase?.caseId]);
+
+  const fetchCurrency = async () => {
+    try {
+      const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
+      const currency = res?.data?.data?.currency;
+      setCurrency(currency);
+      const symbol = res?.data?.data?.symbol;
+      setCurrencySymbol(symbol);
+    }
+    catch (error) {
+      console.error("Error fetching in currency", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchCurrency();
   }, [detailedCase?.caseId]);
 
   useEffect(() => {
@@ -360,7 +379,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Total Cost
+                    {`Total Cost (${currencySymbol} ${currency})`}
                   </TableCell>
                   <TableCell
                     sx={{
@@ -378,7 +397,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Total R&D Cost
+                    {`Total R&D Cost (${currencySymbol} ${currency})`}
                   </TableCell>
                   {/* <TableCell
                     sx={{

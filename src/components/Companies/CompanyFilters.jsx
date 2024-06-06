@@ -15,7 +15,7 @@ function CompanyFilters() {
 
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
-    // console.log(`Changing ${field} to:`, value);
+
     setClientFilters({
       ...clientFilters,
       [field]: value,

@@ -44,12 +44,12 @@ function App() {
       rolesInfo: data?.rolesInfo,
     });
   }, []);
-  const { parentFunction } = useContext(FilterListContext);
-  const { fetchAlertData } = useContext(NotificationContext);
-  useEffect(() => {
-    parentFunction();
-    fetchAlertData();
-  }, []);
+  // const { parentFunction } = useContext(FilterListContext);
+  // const { fetchAlertData } = useContext(NotificationContext);
+  // useEffect(() => {
+  //   parentFunction();
+  //   fetchAlertData();
+  // }, []);
 
   const userAccess = useHasAccessToFeature("F001", "P000000003");
   const roleAccess = useHasAccessToFeature("F002", "P000000003");

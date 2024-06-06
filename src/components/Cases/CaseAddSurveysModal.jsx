@@ -138,9 +138,6 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
     const [ companyVal, setCompanyVal ] = useState(false);
     const [ surveyVal, setSurveyVal ] = useState(false);
 
-    useEffect(() => {
-        console.log("selected", selected);
-    }, [ selected ]);
 
     const fetchData = async () => {
         setLoading(true);
@@ -397,7 +394,6 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {console.log("data :", data)}
                             {data
                                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 ?.map((row, index) => {

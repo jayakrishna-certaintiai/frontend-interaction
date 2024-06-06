@@ -92,7 +92,6 @@ function ProjectsInfo() {
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
 
@@ -166,7 +165,7 @@ function ProjectsInfo() {
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(search);
+
   };
 
   useEffect(() => {
@@ -309,7 +308,7 @@ function ProjectsInfo() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -326,7 +325,6 @@ function ProjectsInfo() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);

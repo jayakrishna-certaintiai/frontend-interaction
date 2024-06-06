@@ -243,7 +243,7 @@ function NewSurveysInteractionModal({
                 handleClose();
             })
             .catch((error) => {
-                console.log(error);
+                console.error(error);
                 toast.error("Error sending the mail!");
             });
     };
@@ -308,7 +308,7 @@ function NewSurveysInteractionModal({
                                     sx={styles.uploadButtonStyle}
                                     type="submit"
                                     onClick={(e) => {
-                                        console.log("Loging to Submit");
+
                                         e.preventDefault();
                                         handleConfimationModalOpen()
                                     }

@@ -37,11 +37,9 @@ function CasesTableBody({ data }) {
   const [selectedEmail, setSelectedEmail] = React.useState("");
 
   const handleInfoBoxHover = () => {
-    console.log("InfoBox hovered");
   };
 
   const handleUploadClick = (val) => {
-    console.log("Opening email modal", val);
     setSelectedEmail(val);
     setinteractionOpen(true);
   };
@@ -52,16 +50,6 @@ function CasesTableBody({ data }) {
   };
 
   const handleSendMail = async (recieversEmail, description, subject, cc) => {
-    console.log(
-      "reciever's email :",
-      recieversEmail,
-      "/n Description :",
-      description,
-      "/n Subject :",
-      subject,
-      "/n CC :",
-      cc
-    );
     handleModalClose("abc");
     try {
       toast.loading("Sending an Email...");

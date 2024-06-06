@@ -20,7 +20,6 @@ const ChevronIcon = (comId = "") => {
 
     onSubmit: (values) => {
       // addCase(values, false);
-      // console.log("submit", values)
     },
   });
 

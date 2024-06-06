@@ -120,7 +120,7 @@ const ModalForm = ({
         year: data?.year,
       });
     } else {
-      console.log("error");
+
     }
   };
 
@@ -159,9 +159,7 @@ const ModalForm = ({
     });
   }
 
-  useEffect(() => {
-    console.log("file:", file);
-  }, [file]);
+
 
   const handleFileDrop = (event) => {
     event.preventDefault();

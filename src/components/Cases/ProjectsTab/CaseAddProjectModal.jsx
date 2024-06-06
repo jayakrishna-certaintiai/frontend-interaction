@@ -108,7 +108,7 @@ const styles = {
     cellStyle: {
         whiteSpace: "nowrap",
         borderRight: "1px solid #ddd",
-        textAlign: "center",
+        textAlign: "left",
         fontSize: "13px",
         py: 1,
     },
@@ -132,6 +132,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     const [loading, setLoading] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
+    const [currency, setCurrency] = useState('');
+    const [currencySymbol, setCurrencySymbol] = useState('');
 
     const fetchData = async () => {
         setLoading(true);
@@ -168,7 +170,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     useEffect(() => {
         fetchData();
-    }, [ fetchCompanyProjects ]);
+    }, [fetchCompanyProjects]);
 
     useEffect(() => {
         fetchData();
@@ -196,7 +198,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             setFilteredProject(filteredData);
             setPage(0);
         }
-    }, [ companyProjects, search ]);
+    }, [companyProjects, search]);
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
@@ -209,8 +211,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         setSelected([]);
     };
 
-    const handleClick = (event, id, disabled) => { 
-        if(disabled == 0){
+    const handleClick = (event, id, disabled) => {
+        if (disabled == 0) {
             const selectedIndex = selected.indexOf(id);
             let newSelected = [];
             if (selectedIndex === -1) {
@@ -225,7 +227,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     selected.slice(selectedIndex + 1)
                 );
             }
-            setSelected(newSelected);   
+            setSelected(newSelected);
         }
     };
 
@@ -284,7 +286,24 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         if (selected.length !== 0) {
             setProjectVal(false);
         }
-    }, [ selected ]);
+    }, [selected]);
+
+    const fetchCurrency = async () => {
+        try {
+            const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
+            const currency = res?.data?.data?.currency;
+            setCurrency(currency);
+            const symbol = res?.data?.data?.symbol;
+            setCurrencySymbol(symbol);
+        }
+        catch (error) {
+            console.error("Error fetching in currency", error);
+        }
+    };
+
+    useEffect(() => {
+        fetchCurrency();
+    }, [detailedCase?.caseId]);
 
     return (
         // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -390,7 +409,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total Cost
+                                    {`Total Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -408,8 +427,9 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total R&D Cost
+                                    {`Total R&D Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
+
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -502,7 +522,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[ 5, 10, 25 ]}
+                    rowsPerPageOptions={[5, 10, 25]}
                     component="div"
                     count={filteredProject.length}
                     rowsPerPage={rowsPerPage}

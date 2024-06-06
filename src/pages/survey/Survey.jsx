@@ -50,7 +50,6 @@ const Survey = () => {
 
     useEffect(() => {
         verifyUrl();
-        // console.log("verifycode", verifycode);
     }, []);
 
     const verifyOtp = async (otp) => {

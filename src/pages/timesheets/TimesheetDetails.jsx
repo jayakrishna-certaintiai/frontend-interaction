@@ -126,7 +126,7 @@ function TimesheetDetails() {
     setisLoading(true);
     try {
       const response = await axios.get(apiUrl);
-      console.log(response.data.data.tasks);
+
       setTimesheetData(response.data.data?.tasks);
       setTotalPages(response.data.data?.totalCount / itemsPerPage);
       setTotalCount(response.data.data?.totalCount);
@@ -272,7 +272,6 @@ function TimesheetDetails() {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);
     } else {
-      console.log("Please select at least one filter.");
     }
   };
 
@@ -335,7 +334,7 @@ function TimesheetDetails() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -352,7 +351,6 @@ function TimesheetDetails() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
