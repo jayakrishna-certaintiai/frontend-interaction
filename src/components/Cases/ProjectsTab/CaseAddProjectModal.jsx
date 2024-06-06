@@ -227,6 +227,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     selected.slice(selectedIndex + 1)
                 );
             }
+            console.log(selected);
             setSelected(newSelected);
         }
     };
@@ -436,18 +437,18 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                             {filteredProject
                                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 ?.map((row, index) => {
-                                    const isItemSelected = isSelected(row.projectId);
+                                    const isItemSelected = isSelected(row.projectIdentifier);
                                     const labelId = `enhanced-table-checkbox-${index}`;
                                     return (
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row?.projectId, row?.already_added);
+                                                handleClick(event, row?.projectIdentifier, row?.already_added);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
-                                            key={`${row.projectId}`}
+                                            key={`${row.projectIdentifier}`}
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                         >
