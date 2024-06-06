@@ -108,7 +108,7 @@ const TechnicalSummaryListing = ({handleShowSummaryListing, getTechnicalSummaryI
                 </TableContainer>
             </Box>
             <TablePagination
-                rowsPerPageOptions={[5, 10, 25]} component="div" count={sumaryData.length} rowsPerPage={rowsPerPage} page={currentPageNumber} onPageChange={handlePageChange} onRowsPerPageChange={handleRowsPerPageChange} />
+                rowsPerPageOptions={[5, 10, 25]} component="div" count={filteredData.length} rowsPerPage={rowsPerPage} page={currentPageNumber} onPageChange={handlePageChange} onRowsPerPageChange={handleRowsPerPageChange} />
         </Box>
     )
 }
