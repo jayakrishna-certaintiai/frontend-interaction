@@ -55,10 +55,7 @@ function CaseDetails() {
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
-    const fetchCaseData = async () => {
-      getCaseOnLanding();
-    };
-    fetchCaseData();
+    getCaseOnLanding();
   }, []);
 
   const isDownload = useHasAccessToFeature("F018", "P000000006");
@@ -81,11 +78,9 @@ function CaseDetails() {
       ...pinnedObject,
       CASES: newState,
     };
-
     const pinString = Object.entries(newPinnedObject)
       .map(([key, value]) => `${key}:${value}`)
       .join("|");
-
     const config = {
       method: "put",
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
@@ -94,7 +89,6 @@ function CaseDetails() {
       headers: { "Content-Type": "application/json" },
       data: JSON.stringify({ pin: pinString }),
     };
-
     try {
       const response = await axios.request(config);
 
@@ -103,6 +97,7 @@ function CaseDetails() {
       console.error(error);
     }
   };
+
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };

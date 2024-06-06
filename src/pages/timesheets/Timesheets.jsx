@@ -56,7 +56,7 @@ function Timesheets() {
     currentState,
     setCurrentState,
   } = useContext(TimesheetContext);
-  const { clientList, fetchUserDetails } = useContext(FilterListContext);
+  const { clientList, fetchUserDetails, fetchClientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [timesheetData, setTimesheetData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -119,6 +119,7 @@ function Timesheets() {
   };
 
   useEffect(() => {
+    fetchClientList();
     setCurrentState(
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
     );
