@@ -227,7 +227,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     selected.slice(selectedIndex + 1)
                 );
             }
-            console.log(selected);
             setSelected(newSelected);
         }
     };
