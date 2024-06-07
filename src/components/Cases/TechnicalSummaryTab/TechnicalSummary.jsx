@@ -6,13 +6,14 @@ import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 const TechnicalSummary = () => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
   const [technicalSummaryId, setTechnicalSummaryId] = useState("");
+  const [selectedSummaryId, setSelectedSummaryId] = React.useState(null);
 
   const handleShowSummaryListing = () => {
 
     setShowSummaryListingPage(!showSummaryListingTab);
   }
 
-  const getTechnicalSummaryId = (id = null) => {
+  const getTechnicalSummaryId = (id) => {
     setTechnicalSummaryId(id);
   }
 
@@ -27,10 +28,12 @@ const TechnicalSummary = () => {
           flexDirection: "column",
           borderRadius: "20px",
           mb: 3,
-          boxShadow: "0px 3px 6px #0000001F",
+          // boxShadow: "0px 3px 6px #0000001F",
         }}>
         <Box>
-          {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} />}
+          {showSummaryListingTab ?
+            <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} /> :
+            <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} summaryId={technicalSummaryId} />}
         </Box>
       </Paper>
     </>

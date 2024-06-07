@@ -26,6 +26,10 @@ function CaseDetails() {
   const [selectedTab, setSelectedTab] = useState("Details");
   const [showSurveysListing, setShowSurveysListing] = React.useState("true");
   const [selectedSurveyId, setSelectedSurveyId] = React.useState(null);
+  const [selectedSummaryId, setSelectedSummaryId] = React.useState(null);
+  const handleSelectedSummaryId = (id) => {
+    setSelectedSummaryId(id);
+  }
   const [reminderStatusId, setReminderStatusId] = React.useState(null);
   const handleSelectedSurveyId = (id) => {
     setSelectedSurveyId(id);

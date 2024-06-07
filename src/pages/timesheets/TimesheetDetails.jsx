@@ -39,7 +39,7 @@ const tableData = {
     "Employee",
     "R&D Classification",
     "Hourly Rate",
-    "Task Effort",
+    "Task Effort(Hrs)",
     "Total Expense",
     "R&D Expense",
     "Created By",
@@ -143,7 +143,7 @@ function TimesheetDetails() {
   };
 
   const handleChangePage = (event, newPage) => {
-      setPage(newPage);
+    setPage(newPage);
   };
 
   const handleChangeRowsPerPage = (event) => {
