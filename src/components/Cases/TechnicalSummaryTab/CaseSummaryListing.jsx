@@ -18,26 +18,26 @@ const cellLinkStyle = {
     textAlign: "left"
 };
 
-const CaseSummaryListing = ({rowData, handleShowSummaryListing, getTechnicalSummaryId}) => {
-  return (
-    <>
-    <TableBody>
-        {rowData?.map((row, index) => (
-            <TableRow key={row?.TechnicalSummaryId}>
-                <TableCell sx={cellLinkStyle} onClick={() => {
-                    handleShowSummaryListing();
-                    getTechnicalSummaryId(row?.TechnicalSummaryId || "");
-                }}>{row?.TechnicalSummaryId || ""}</TableCell>
-                <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
-                <TableCell sx={cellStyle}>{row?.ProjectName}</TableCell>
-                <TableCell sx={cellStyle}>{row?.TaxConsultantName || ""}</TableCell>
-                <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
-                <TableCell sx={cellStyle}>{row?.LastEditedOn || ""}</TableCell>
-            </TableRow>
-        ))}
-    </TableBody>
-    </>
-  )
+const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSummaryId }) => {
+    return (
+        <>
+            <TableBody>
+                {rowData?.map((row, index) => (
+                    <TableRow key={row?.TechnicalSummaryId}>
+                        <TableCell sx={cellLinkStyle} onClick={() => {
+                            handleShowSummaryListing();
+                            getTechnicalSummaryId(row?.TechnicalSummaryId || "");
+                        }}>{row?.TechnicalSummaryId || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.ProjectName}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.TaxConsultantName || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.LastEditedOn || ""}</TableCell>
+                    </TableRow>
+                ))}
+            </TableBody>
+        </>
+    )
 }
 
 export default CaseSummaryListing
