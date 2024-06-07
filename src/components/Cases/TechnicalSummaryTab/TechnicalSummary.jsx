@@ -33,7 +33,7 @@ const TechnicalSummary = () => {
         <Box>
           {showSummaryListingTab ?
             <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} /> :
-            <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} />}
+            <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} summaryId={technicalSummaryId} />}
         </Box>
       </Paper>
     </>

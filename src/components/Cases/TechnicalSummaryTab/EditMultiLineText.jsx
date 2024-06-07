@@ -14,7 +14,7 @@ const EditMultiLineText = ({ onChange, value, editable, inputRef }) => {
             <TextField
                 id="outlined-multiline-static"
                 multiline
-                rows={8}
+                rows={15}
                 value={value}
                 onChange={onChange}
                 inputRef={inputRef}

@@ -6,21 +6,18 @@ import { BaseURL } from '../../../constants/Baseurl';
 import axios from 'axios';
 import { CaseContext } from '../../../context/CaseContext';
 
-const TechnicalSummaryDetail = ({ handleShowSummaryListing, handleShowSummaryDetails, selectedSummaryId, summaryId, getTechnicalSummaryId }) => {
-    const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
+const TechnicalSummaryDetail = ({ handleShowSummaryListing, summaryId }) => {
     const [isEditable, setIsEditable] = useState(false);
     const [textValue, setTextValue] = useState("");
     const [savedText, setSavedText] = useState("");
     const textFieldRef = useRef(null);
-    const [summaryDetails, setSummaryDetails] = useState(null);
     const { detailedCase } = useContext(CaseContext);
     const [sumaryData, setSumaryData] = useState(null);
-    const [filteredData, setFilteredData] = useState([]);
 
     const getSummaryDetailsById = async () => {
         try {
             const caseId = detailedCase.caseId
-            const summaryId = selectedSummaryId;
+            // const summaryId = selectedSummaryId;
             const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${summaryId}/summarydetails`);
             console.log(response?.data.data);
             setSumaryData(response?.data.data);
@@ -31,11 +28,8 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, handleShowSummaryDet
 
     useEffect(() => {
         getSummaryDetailsById();
-    }, [detailedCase?.summaryId])
+    }, [summaryId])
 
-    if (detailedCase && selectedSummaryId) {
-        getSummaryDetailsById()
-    }
 
     useEffect(() => {
         const saved = localStorage.getItem('technicalSummaryText');
@@ -50,10 +44,6 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, handleShowSummaryDet
             textFieldRef.current.focus();
         }
     }, [isEditable]);
-
-    // const getTechnicalSummaryId = (id = null) => {
-    //     setTechnicalSummaryId(id);
-    // };
 
     const handleEditClick = () => {
         setIsEditable(true);
@@ -72,14 +62,16 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, handleShowSummaryDet
 
     return (
         <>
-            <Box sx={{ margin: "10px 0" }}>
-                <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
-                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary :</span>{summaryId}
+            <Box sx={{ margin: "5px 0" }}>
+                <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "0.3px", marginLeft: "1.5rem", marginTop: "0.1rem", marginBottom: "1.1rem" }}>
+                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary</span>{">"}{summaryId}
                 </Typography>
+                <Box sx={{ marginLeft: "78.5%", marginBottom: "0rem", marginTop: "-3rem", padding: "0" }}>
+                    <SummaryInfoboxTable />
+                </Box>
             </Box>
             <Box>
                 {/* <SummaryInfoboxTable summaryDetails={summaryDetails} /> */}
-                <SummaryInfoboxTable handleShowSummaryDetails={handleShowSummaryDetails} getTechnicalSummaryId={getTechnicalSummaryId} rowData={filteredData} />
             </Box>
             <Box sx={{ width: "96%", marginLeft: "15px", border: "none" }}>
                 <EditMultiLineText
