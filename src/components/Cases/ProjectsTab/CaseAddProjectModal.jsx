@@ -204,7 +204,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         if (event.target.checked) {
             const newSelected = filteredProject
                 .filter(row => row?.already_added == 0)
-                .map((row) => row.projectId);
+                .map((row) => row.projectIdentifier);
             setSelected(newSelected);
             return;
         }
