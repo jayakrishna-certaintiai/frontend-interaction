@@ -6,7 +6,6 @@ import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 const TechnicalSummary = () => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
   const [technicalSummaryId, setTechnicalSummaryId] = useState("");
-  const [selectedSummaryId, setSelectedSummaryId] = React.useState(null);
 
   const handleShowSummaryListing = () => {
 

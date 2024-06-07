@@ -5,7 +5,7 @@ import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 import { BaseURL } from '../../../constants/Baseurl';
 import axios from 'axios';
 import { CaseContext } from '../../../context/CaseContext';
-import TextareaAutosize from 'react-textarea-autosize';
+// import TextareaAutosize from 'react-textarea-autosize';
 
 const TechnicalSummaryDetail = ({ handleShowSummaryListing, summaryId }) => {
     const [isEditable, setIsEditable] = useState(false);
@@ -18,7 +18,6 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, summaryId }) => {
     const getSummaryDetailsById = async () => {
         try {
             const caseId = detailedCase.caseId
-            // const summaryId = selectedSummaryId;
             const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${summaryId}/summarydetails`);
             console.log(response?.data.data);
             setSumaryData(response?.data.data);
