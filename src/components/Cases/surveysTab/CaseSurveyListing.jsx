@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { TableBody, TableRow, TableCell, Menu, MenuItem } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { useNavigate } from "react-router-dom";
 import ProjectTableCell from "../../Common/ProjectTableCell";
-import ContactTableCell from "../../Common/ContactTableCell";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
@@ -156,7 +154,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
             <TableBody>
                 {filledRows?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-                        <TableCell sx={ cellLinkStyle  } onClick={() => {
+                        <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowSurveyDetails();
                             handleSelectedSurveyId(row.surveyId);
                         }}>

@@ -1,11 +1,9 @@
-import { Box, SvgIcon, TableBody, TableCell, TableRow } from "@mui/material";
+import { TableBody, TableCell, TableRow } from "@mui/material";
 import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
-import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
 import React from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import CasesTableCell from "../Common/CasesTableCell";
-import ContactTableCell from "../Common/ContactTableCell";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import NewInteractionModal from "../Common/NewInteractionModal";
 import axios from "axios";
@@ -44,7 +42,7 @@ function CasesTableBody({ data }) {
     setinteractionOpen(true);
   };
 
-  const handleModalClose = (value) => {
+  const handleModalClose = () => {
     setinteractionOpen(false);
     // handleClose();
   };
@@ -98,22 +96,6 @@ function CasesTableBody({ data }) {
               {row?.countryName?.charAt(0).toUpperCase() +
                 row?.countryName?.slice(1) || ""}
             </TableCell>
-            {/* <ContactTableCell
-              id={row.contactId}
-              name={`${row?.contactName || ""}`}
-            />
-            <TableCell sx={cellStyle}>{row?.caseRoleName || ""}</TableCell> */}
-            {/* <TableCell
-              sx={{
-                ...cellStyle,
-                textDecoration: "underline",
-                cursor: "pointer",
-              }}
-              onClick={() => handleUploadClick(row.email)}
-              selectedEmail={selectedEmail}
-            >
-              {row?.email || ""}
-            </TableCell> */}
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.caseOwnerName}
             </TableCell>

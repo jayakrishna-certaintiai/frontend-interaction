@@ -1,4 +1,4 @@
-import { Box, Paper } from '@mui/material';
+import { Box } from '@mui/material';
 import React, { useState } from 'react'
 import TechnicalSummaryListing from './TechnicalSummaryListing';
 import TechnicalSummaryDetail from './TechnicalSummaryDetail';

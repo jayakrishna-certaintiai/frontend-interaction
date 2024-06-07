@@ -56,7 +56,6 @@ function CaseDetails() {
     setShowSurveysListing(!showSurveysListing);
   };
 
-  const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
     getCaseOnLanding();

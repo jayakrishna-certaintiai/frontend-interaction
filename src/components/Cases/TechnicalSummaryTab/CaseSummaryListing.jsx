@@ -22,7 +22,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
     return (
         <>
             <TableBody>
-                {rowData?.map((row, index) => (
+                {rowData?.map((row) => (
                     <TableRow key={row?.TechnicalSummaryId}>
                         <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowSummaryListing();

@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useState } from "react";
 import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
 import CaseSurveyListing from "./CaseSurveyListing";
-import CaseAddSurveysModal from "../CaseAddSurveysModal";
 import { BaseURL } from "../../../constants/Baseurl";
 import axios from "axios";
 import MiniTableHeader from "../../Common/MiniTableHeader";
@@ -97,11 +96,10 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
+const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const [filteredSurvey, setFilteredSurvey] = React.useState([]);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [page, setPage] = React.useState(0);
-    const [open, setOpen] = React.useState(true);
     const [interactionOpen, setinteractionOpen] = React.useState(false);
     const [selectedEmail, setSelectedEmail] = React.useState("");
     const [openSurveyMailModal, setOpenSurveyMailModal] = React.useState(false);
@@ -126,7 +124,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setOpenSurveyMailModal(true);
     }
 
-    const handleChangePage = (event, newPage) => {
+    const handleChangePage = (newPage) => {
         setPage(newPage);
         if (Array.isArray(caseSurveysList)) {
             setFilteredSurvey(caseSurveysList?.filter((_, index) => {
@@ -181,7 +179,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setinteractionOpen(true);
     };
 
-    const handleMailModalClose = (value) => {
+    const handleMailModalClose = () => {
         setinteractionOpen(false);
     };
 
