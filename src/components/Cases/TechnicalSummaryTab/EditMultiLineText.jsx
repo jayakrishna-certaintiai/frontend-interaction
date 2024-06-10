@@ -25,7 +25,7 @@ const EditMultiLineText = ({ onChange, value, editable, inputRef }) => {
                     },
                 }}
                 sx={{
-                    backgroundColor: "#29B1A81A",
+                    // backgroundColor: "#29B1A81A",                                   
                     '& .MuiOutlinedInput-notchedOutline': {
                         border: 'none',
                     }
