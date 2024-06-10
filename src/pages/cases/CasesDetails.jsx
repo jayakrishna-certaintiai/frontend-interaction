@@ -17,6 +17,7 @@ import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab"
 import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuestionDetails";
 import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
+import Interaction from "../../components/Cases/IneractionTab/Interaction"
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
@@ -45,6 +46,7 @@ function CaseDetails() {
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Surveys", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "TechnicalSummary", isAuth: useHasAccessToFeature("F035", "P000000003") },
+    { name: "Interaction", isAuth: useHasAccessToFeature("F035", "P000000003") },
     // { name: "Documentation", isAuth: useHasAccessToFeature("F037", "P000000003"), },
   ];
 
@@ -172,6 +174,10 @@ function CaseDetails() {
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "TechnicalSummary" && (
                   <TechnicalSummary />
+                )}
+              {useHasAccessToFeature("F035", "P000000003") &&
+                selectedTab === "Interaction" && (
+                  <Interaction />
                 )}
               {selectedTab === "Surveys" && (
                 showSurveysListing ?
