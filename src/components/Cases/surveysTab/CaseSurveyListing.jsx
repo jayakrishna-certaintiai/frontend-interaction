@@ -176,7 +176,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                         </TableCell>
                         <TableCell sx={cellStyle}>
                             <MoreVertIcon
-                                sx={{ color: '#9F9F9F', cursor: 'pointer', transform: (selectedIndex !== rowIndex && row.status !== "Response Received") ? 'none' : 'rotate(90deg)' }}
+                                sx={{ color: '#9F9F9F', cursor: 'pointer', transform: (selectedIndex !== rowIndex || row.status.toLowerCase() === "response received") ? 'none' : 'rotate(90deg)' }}
                                 onClick={(event) => handleClick(event, rowIndex)}
                             />
                             {row?.status.toLowerCase() === "sent" || row.status.toLowerCase() === "granted" || row.status.toLowerCase() === "reminder sent" ? (
