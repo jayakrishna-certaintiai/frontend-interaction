@@ -1,4 +1,4 @@
-import { Box, Paper } from '@mui/material';
+import { Box } from '@mui/material';
 import React, { useState } from 'react'
 import TechnicalSummaryListing from './TechnicalSummaryListing';
 import TechnicalSummaryDetail from './TechnicalSummaryDetail';
@@ -6,7 +6,6 @@ import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 const TechnicalSummary = () => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
   const [technicalSummaryId, setTechnicalSummaryId] = useState("");
-  const [selectedSummaryId, setSelectedSummaryId] = React.useState(null);
 
   const handleShowSummaryListing = () => {
 
@@ -20,7 +19,7 @@ const TechnicalSummary = () => {
   return (
     <>
       <Box>
-        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} />}
+        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} summaryId={technicalSummaryId} />}
       </Box>
     </>
   )

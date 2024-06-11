@@ -9,16 +9,8 @@ import {
   TableRow,
 } from "@mui/material";
 import React, { useState, useEffect } from "react";
-import { useFormik } from "formik";
-import { Link } from "react-router-dom";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
-import ContactTableCell from "../Common/ContactTableCell";
 import { CaseContext } from "../../context/CaseContext";
-import MailLogo from "../../components/Cases/ContactTab/img/pc.png";
-import PrimaryContactModal from "./ContactTab/PrimaryContactModal";
-import AddDataModal from "./ContactTab/AddDataModal";
-import CaseContactModal from "./ContactTab/CaseContactModal";
-import MailLogo3 from "../../../src/components/Cases/ContactTab/img/nnn.png";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 
@@ -68,10 +60,9 @@ const styles = {
   },
 };
 
-function CaseInfoboxTable({ selectedCompanyId, comId }) {
+function CaseInfoboxTable() {
   const { detailedCase, setDetailedCase } = React.useContext(CaseContext);
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedCase, setSelectedCase] = React.useState(null);
   const [currency, setCurrency] = useState('');
   const [currencySymbol, setCurrencySymbol] = useState('');
 

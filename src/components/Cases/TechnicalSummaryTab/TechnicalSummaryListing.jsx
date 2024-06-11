@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, InputAdornment, InputBase, InputLabel, Pagination, Table, TableContainer, TablePagination } from '@mui/material'
+import { Box, CircularProgress, InputAdornment, InputBase, InputLabel, Table, TableContainer, TablePagination } from '@mui/material'
 import React, { useContext, useEffect, useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
 import MiniTableHeader from '../../Common/MiniTableHeader';
@@ -6,7 +6,7 @@ import CaseSummaryListing from './CaseSummaryListing';
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import { CaseContext } from '../../../context/CaseContext';
-import TechnicalSummaryDetail from './TechnicalSummaryDetail';
+// import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 
 const tableData = {
     columns: [
@@ -49,56 +49,7 @@ const styles = {
 //     TaxConsultantName: "Raghav Deverakonda",
 //     GeneratedOn: "4/2/2024 12:00:00 AM",
 //     LastEditedOn: "4/2/2024 12:00:00 AM",
-
-// }, {
-//     TechnicalSummaryId: "TS-000002",
-//     ProjectId: "Y.IN2202907",
-//     ProjectName: "IAD-Airbus Americas, Inc.",
-//     TaxConsultantName: "Adrian Newey",
-//     GeneratedOn: "4/2/2024 12:00:00 AM",
-//     LastEditedOn: "4/2/2024 12:00:00 AM",
-
-// }, {
-//     TechnicalSummaryId: "TS-000003",
-//     ProjectId: "PS001",
-//     ProjectName: "Ploughing the field",
-//     TaxConsultantName: "Raghav Deverakonda",
-//     GeneratedOn: "4/2/2024 12:00:00 AM",
-//     LastEditedOn: "4/2/2024 12:00:00 AM",
-
-// }, {
-//     TechnicalSummaryId: "TS-000004",
-//     ProjectId: "Y.IN2202907",
-//     ProjectName: "IAD-Airbus Americas, Inc.",
-//     TaxConsultantName: "Adrian Newey",
-//     GeneratedOn: "4/2/2024 12:00:00 AM",
-//     LastEditedOn: "4/2/2024 12:00:00 AM",
-
-// }, {
-//     TechnicalSummaryId: "TS-000005",
-//     ProjectId: "Y.IN2202907",
-//     ProjectName: "IAD-Airbus Americas, Inc.",
-//     TaxConsultantName: "Adrian Newey",
-//     GeneratedOn: "4/2/2024 12:00:00 AM",
-//     LastEditedOn: "4/2/2024 12:00:00 AM",
-
-// }, {
-//     TechnicalSummaryId: "TS-000006",
-//     ProjectId: "PS001",
-//     ProjectName: "Ploughing the field",
-//     TaxConsultantName: "Raghav Deverakonda",
-//     GeneratedOn: "4/2/2024 12:00:00 AM",
-//     LastEditedOn: "4/2/2024 12:00:00 AM",
-
-// }, {
-//     TechnicalSummaryId: "TS-000007",
-//     ProjectId: "Y.IN2202907",
-//     ProjectName: "IAD-Airbus Americas, Inc.",
-//     TaxConsultantName: "Adrian Newey",
-//     GeneratedOn: "4/2/2024 12:00:00 AM",
-//     LastEditedOn: "4/2/2024 12:00:00 AM",
-
-// },];
+//];
 
 
 const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummaryId }) => {

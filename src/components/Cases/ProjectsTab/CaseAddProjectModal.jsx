@@ -23,7 +23,6 @@ import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
-import ContactTableCell from "../../Common/ContactTableCell";
 import { CaseContext } from "../../../context/CaseContext";
 
 const styles = {
@@ -274,9 +273,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 }
             );
         }
-        // else {
-        //     CheckValidation();
-        // }
     };
 
     useEffect(() => {
@@ -306,7 +302,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     }, [detailedCase?.caseId]);
 
     return (
-        // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
         <Paper sx={{ ...styles.paperStyle, ...(open ? { display: "none" } : {}) }}>
             <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
@@ -550,7 +545,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             </Box>
             <Toaster />
         </Paper>
-        // </Modal>
     );
 };
 

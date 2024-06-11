@@ -19,15 +19,12 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
-import ContactTableCell from "../../Common/ContactTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import CaseContactModal from "../ContactTab/CaseContactModal";
-import AddDataModal from "../ContactTab/AddDataModal";
 
 const styles = {
   flexBoxItem: {
@@ -399,15 +396,6 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                   >
                     {`Total R&D Cost (${currencySymbol} ${currency})`}
                   </TableCell>
-                  {/* <TableCell
-                    sx={{
-                      ...styles?.cellStyle,
-                      textAlign: "left",
-                      backgroundColor: "#ECECEC",
-                    }}
-                  >
-                    Survey Status
-                  </TableCell> */}
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
