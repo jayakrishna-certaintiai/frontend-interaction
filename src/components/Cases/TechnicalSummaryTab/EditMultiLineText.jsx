@@ -14,7 +14,7 @@ const EditMultiLineText = ({ onChange, value, editable, inputRef }) => {
             <TextField
                 id="outlined-multiline-static"
                 multiline
-                rows={20}
+                rows={12}
                 value={value}
                 onChange={onChange}
                 inputRef={inputRef}
@@ -25,9 +25,8 @@ const EditMultiLineText = ({ onChange, value, editable, inputRef }) => {
                     },
                 }}
                 sx={{
-                    // backgroundColor: "#29B1A81A",                                   
                     '& .MuiOutlinedInput-notchedOutline': {
-                        border: 'none',
+                        border: "1.5px solid #E4E4E4",
                     }
                 }}
             />

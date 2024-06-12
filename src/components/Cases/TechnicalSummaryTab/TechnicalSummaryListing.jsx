@@ -13,9 +13,9 @@ const tableData = {
         "Technical Summary ID",
         "Project ID",
         "Project Name",
-        "Tax Consultant",
-        "Generated On",
-        "Last Edited On",
+        // "Summary History",
+        "Created On",
+        "Created By",
     ]
 };
 
@@ -42,7 +42,7 @@ const styles = {
         height: "20px",
     },
 }
-// const sumaryData = [{
+// const summaryData = [{
 //     TechnicalSummaryId: "TS-000001",
 //     ProjectId: "PS001",
 //     ProjectName: "Ploughing the field",
@@ -52,20 +52,20 @@ const styles = {
 //];
 
 
-const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummaryId }) => {
+const TechnicalSummaryListing = ({ handleShowSummaryListing, getProjectId }) => {
     const [search, setSearch] = useState("");
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const { detailedCase } = useContext(CaseContext);
-    const [sumaryData, setSumaryData] = useState([]);
+    const [summaryData, setSummaryData] = useState([]);
     const [loader, setLoader] = useState(false);
 
     const getSummaryListing = async () => {
         setLoader(true);
         try {
             const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/summarylist`);
-            setSumaryData(response.data.data);
+            setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
             setLoader(false);
@@ -75,7 +75,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
 
     useEffect(() => {
         getSummaryListing();
-    }, [detailedCase?.caseId])
+    }, [detailedCase?.caseId]);
 
     const handleSearch = (value) => {
         setSearch(value);
@@ -87,7 +87,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
     }, [])
 
     useEffect(() => {
-        const newData = sumaryData?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+        const newData = summaryData?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
     }, [rowsPerPage, currentPageNumber]);
 
@@ -101,9 +101,9 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
     }
 
     useEffect(() => {
-        if (sumaryData) {
+        if (summaryData) {
             const trimSearch = search;
-            const searchFilterData = sumaryData?.filter((data) =>
+            const searchFilterData = summaryData?.filter((data) =>
                 data?.TechnicalSummaryId?.toLocaleLowerCase().includes(trimSearch?.toLocaleLowerCase()) ||
                 data?.ProjectId?.toLocaleLowerCase().includes(trimSearch?.toLocaleLowerCase()) ||
                 data?.ProjectName?.toLocaleLowerCase().includes(trimSearch?.toLocaleLowerCase()) ||
@@ -114,21 +114,21 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
             setFilteredData(searchFilterData);
             setCurrentPageNumber(0);
         }
-    }, [sumaryData, search])
+    }, [summaryData, search])
 
     return (
         <>
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                     <InputLabel sx={styles.label}>Technical Summary</InputLabel>
-                    <InputBase type="text" placeholders="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} />
+                    {/* <InputBase type="text" placeholders="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} /> */}
                 </Box>
             </Box>
 
             <TableContainer sx={{ height: 300 }}>
                 <Table stickyHeader aria-label="simple table">
                     <MiniTableHeader tableData={tableData} />
-                    <CaseSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} rowData={filteredData} />
+                    <CaseSummaryListing handleShowSummaryListing={handleShowSummaryListing} getProjectId={getProjectId} rowData={filteredData} />
                 </Table>
                 {loader && (
                     <div
@@ -159,7 +159,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
             <TablePagination
                 rowsPerPageOptions={[5, 10, 25]}
                 component="div"
-                count={sumaryData?.length}
+                count={summaryData?.length}
                 rowsPerPage={rowsPerPage}
                 page={currentPageNumber}
                 onPageChange={handlePageChange}

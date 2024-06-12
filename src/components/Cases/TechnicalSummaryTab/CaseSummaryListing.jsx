@@ -18,7 +18,7 @@ const cellLinkStyle = {
     textAlign: "left"
 };
 
-const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSummaryId }) => {
+const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getProjectId }) => {
     return (
         <>
             <TableBody>
@@ -26,11 +26,11 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                     <TableRow key={row?.TechnicalSummaryId}>
                         <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowSummaryListing();
-                            getTechnicalSummaryId(row?.TechnicalSummaryId || "");
-                        }}>{row?.TechnicalSummaryId || ""}</TableCell>
+                            getProjectId(row?.ProjectId || "");
+                        }}>{row?.TechnicalSummaryIdentifier || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.ProjectName}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.TaxConsultantName || ""}</TableCell>
+                        {/* <TableCell sx={cellStyle}>{row?.TaxConsultantName || ""}</TableCell> */}
                         <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.LastEditedOn || ""}</TableCell>
                     </TableRow>
