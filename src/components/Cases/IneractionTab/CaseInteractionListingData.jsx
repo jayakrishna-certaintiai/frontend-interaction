@@ -18,7 +18,7 @@ const cellLinkStyle = {
     textAlign: "left"
 };
 
-const InteractionListingData = ({ rowData, handleShowInteractionListing, getInteractionId }) => {
+const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, getInteractionId }) => {
     return (
         <>
             <TableBody>
@@ -39,4 +39,4 @@ const InteractionListingData = ({ rowData, handleShowInteractionListing, getInte
     )
 }
 
-export default InteractionListingData
+export default CaseInteractionListingData
