@@ -1,6 +1,6 @@
 import React from 'react'
 
-const CaseInteractionListing = () => {
+const CaseInteractionListing = ({handleShowInteractionListing, handleProjectId}) => {
     return
     (
         <div>
@@ -9,4 +9,4 @@ const CaseInteractionListing = () => {
     )
 }
 
-export default CaseInteractionListing
+export default CaseInteractionListing;

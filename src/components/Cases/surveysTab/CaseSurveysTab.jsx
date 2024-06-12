@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
 import CaseSurveyListing from "./CaseSurveyListing";
+import CaseAddSurveysModal from "../CaseAddSurveysModal";
 import { BaseURL } from "../../../constants/Baseurl";
 import axios from "axios";
 import MiniTableHeader from "../../Common/MiniTableHeader";
@@ -96,10 +97,11 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
+const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const [filteredSurvey, setFilteredSurvey] = React.useState([]);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [page, setPage] = React.useState(0);
+    const [open, setOpen] = React.useState(true);
     const [interactionOpen, setinteractionOpen] = React.useState(false);
     const [selectedEmail, setSelectedEmail] = React.useState("");
     const [openSurveyMailModal, setOpenSurveyMailModal] = React.useState(false);
@@ -124,7 +126,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         setOpenSurveyMailModal(true);
     }
 
-    const handleChangePage = (newPage) => {
+    const handleChangePage = (event, newPage) => {
         setPage(newPage);
         if (Array.isArray(caseSurveysList)) {
             setFilteredSurvey(caseSurveysList?.filter((_, index) => {
@@ -179,7 +181,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         setinteractionOpen(true);
     };
 
-    const handleMailModalClose = () => {
+    const handleMailModalClose = (value) => {
         setinteractionOpen(false);
     };
 
@@ -212,20 +214,34 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         }
     }
 
+    // useEffect(() => {
+    //     if (caseSurveysList) {
+    //         const searchText = search?.trim();
+    //         const filteredData = caseSurveysList?.filter(
+    //             (task) =>
+    //                 task?.surveyCode?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
+    //                 task?.projectId?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
+    //                 task?.projectName?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
+    //                 task?.sendTo?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
+    //                 task?.status?.toLowerCase().toString()?.includes(searchText?.toLowerCase())
+    //         );
+    //         setFilteredSurvey(filteredData);
+    //     }
+    // }, [search]);
+
     useEffect(() => {
         if (caseSurveysList) {
             const searchText = search?.trim();
-            const filteredData = caseSurveysList?.filter(
-                (task) =>
-                    task?.surveyCode?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
-                    task?.projectId?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.projectName?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.sendTo?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.status?.toLowerCase().toString()?.includes(searchText?.toLowerCase())
-            );
+            const filteredData = caseSurveysList?.filter((task) => {
+                const values = Object.values(task);
+                const bools = values?.filter((value) => {
+                    return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()));
+                });
+                return bools.length;
+            })
             setFilteredSurvey(filteredData);
         }
-    }, [search]);
+    }, [search])
 
     return (
         <>
