@@ -30,7 +30,7 @@ function TeamTableBody({ filledRows, rowsPerPage }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell> */}
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {/* <Link to="/projects/info"> */}
                 {row?.contactFirstName && row?.contactLastName
