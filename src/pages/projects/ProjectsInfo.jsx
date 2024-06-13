@@ -27,6 +27,7 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import TechnicalSummaryDetail from "../../components/Cases/TechnicalSummaryTab/TechnicalSummaryDetail";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -42,14 +43,7 @@ function ProjectsInfo() {
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
-    {
-      name: "R&D History",
-      isAuth: useHasAccessToFeature("F022", "P000000003"),
-    },
-    {
-      name: "R&D Override",
-      isAuth: useHasAccessToFeature("F019", "P000000003"),
-    },
+    { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") }
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -63,6 +57,7 @@ function ProjectsInfo() {
   const [data, setData] = useState(null);
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
+  // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
@@ -97,6 +92,7 @@ function ProjectsInfo() {
 
   const projectId = data?.projectId;
   const companyId = data?.companyId;
+  const id = data?.id;
 
   const handleDocumentUploadSuccess = () => {
     setShouldRefetch(true);
@@ -138,7 +134,7 @@ function ProjectsInfo() {
           ),
         ]);
 
-        const [response1, response2, response3, response4] = results?.map(
+        const [response1, response2, response3, response4, response5] = results?.map(
           (result) => (result?.status === "fulfilled" ? result?.value : null)
         );
         setTeamData(response1?.data?.data);
@@ -447,8 +443,12 @@ function ProjectsInfo() {
                     modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
                   />
                 )}
-              {useHasAccessToFeature("F022", "P000000003") &&
-                selectedTab === "R&D History" && <RnDHistory />}
+              {console.log(details)}
+              {useHasAccessToFeature("F018", "P000000003") &&
+                selectedTab === "Technical Summary" && (
+                  <TechnicalSummaryDetail
+                    projectId={details?.overview[0]?.id} />
+                )}
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
@@ -463,8 +463,6 @@ function ProjectsInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {useHasAccessToFeature("F019", "P000000003") &&
-                selectedTab === "R&D Override" && <ComingSoonTab />}
               {/* {selectedTab === "R&D History" && <RnDHistory />}*/}
             </Paper>
             <Paper
