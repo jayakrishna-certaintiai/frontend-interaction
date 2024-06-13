@@ -67,7 +67,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId }) => {
         <>
             <Box sx={{ margin: "10px 0" }}>
                 <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
-                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" < "}</span>{TechnicalSummaryId}
+                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{TechnicalSummaryId}
                 </Typography>
             </Box>
             <Box>
