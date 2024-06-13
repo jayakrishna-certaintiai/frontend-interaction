@@ -20,14 +20,14 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId }) => {
     const getSummaryDetails = async () => {
         try {
             const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
-            console.log("Response...",response.data.data);
+            console.log("Response...", response.data.data);
             setTextValue(response.data.data[0].TechnicalSummary);
             setSavedText(response.data.data[0].TechnicalSummary);
             setSummaryDetails(response.data.data[0]);
-        } catch(err) {
+        } catch (err) {
             console.error(err);
         }
-    } 
+    }
 
     useEffect(() => {
         getSummaryDetails();
@@ -67,7 +67,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId }) => {
         <>
             <Box sx={{ margin: "10px 0" }}>
                 <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
-                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary :</span>{projectId}
+                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{TechnicalSummaryId}
                 </Typography>
             </Box>
             <Box>

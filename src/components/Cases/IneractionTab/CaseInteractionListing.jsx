@@ -1,12 +1,142 @@
-import React from 'react'
+import { Box, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from '@mui/material'
+import React, { useEffect, useState } from 'react'
+import MiniTableHeader from '../../Common/MiniTableHeader';
+import CaseInteractionListingData from './CaseInteractionListingData';
+const tableData = {
+    columns: [
+        "Interaction ID",
+        "Project ID",
+        "Project Name",
+        "Created By",
+        "Created Time",
+    ]
+};
+const styles = {
+    inputBase: {
+        borderRadius: "20px",
+        height: "40px",
+        pl: 1,
+        width: "200px",
+    },
+    label: {
+        color: "#404040",
+        fontSize: "14px",
+        fontWeight: 600,
+    },
+    searchIconStyle: {
+        color: "#9F9F9F",
+        ml: "3px",
+        mr: "-3px",
+        width: "20px",
+        height: "20px",
+    },
+    uploadButtonStyle: {
+        borderRadius: "20px",
+        textTransform: "capitalize",
+        backgroundColor: "#00A398",
+        "&:hover": { backgroundColor: "#00A398" },
+    },
+}
+const interactionData = [{
+    interactionId: "IN-000001",
+    ProjectId: "PS001",
+    ProjectName: "Ploughing the field",
+    CreatedBy: "Manisha Verma",
+    CreatedOn: "4/2/2024 12:00:00 AM",
+},
+{
+    interactionId: "IN-000002",
+    ProjectId: "PS002",
+    ProjectName: "Sowing the seeds",
+    CreatedBy: "Anjali Sharma",
+    CreatedOn: "5/2/2024 12:00:00 AM",
+},
+{
+    interactionId: "IN-000003",
+    ProjectId: "PS003",
+    ProjectName: "Automation",
+    CreatedBy: "Praneeth",
+    CreatedOn: "5/2/2024 12:00:00 AM",
+},
+{
+    interactionId: "IN-000004",
+    ProjectId: "PS004",
+    ProjectName: "Manufacture",
+    CreatedBy: "Sujit Mondal",
+    CreatedOn: "5/2/2024 12:00:00 AM",
+},];
+const CaseInteractionListing = ({ handleShowInteractionListing, getInteractionId }) => {
+    const [rowsPerPage, setRowsPerPage] = useState(5)
+    const [filteredData, setFilteredData] = useState([]);
+    const [currentPageNumber, setCurrentPageNumber] = useState(0);
+    const [loader, setLoader] = useState(false);
+    useEffect(() => {
+        setRowsPerPage(5);
+        setCurrentPageNumber(0);
+    }, [])
+    useEffect(() => {
+        const newData = interactionData?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+        setFilteredData(newData);
+    }, [rowsPerPage, currentPageNumber]);
 
-const CaseInteractionListing = ({handleShowInteractionListing, handleProjectId}) => {
-    return
-    (
-        <div>
-            CaseInteractionListing
-        </div>
+    const handlePageChange = (event, value) => {
+        setCurrentPageNumber(value);
+    }
+    const handleRowsPerPageChange = (event) => {
+        setRowsPerPage(parseInt(event.target.value, 10));
+        setCurrentPageNumber(0);
+    }
+    return (
+        <>
+            <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
+                <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
+                    <InputLabel sx={styles.label}>Case Interaction</InputLabel>
+                </Box>
+                <Box>
+                    <TableContainer sx={{ height: 300 }}>
+                        <Table stickyHeader aria-label="simple table">
+                            <MiniTableHeader tableData={tableData} />
+                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} getInteractionId={getInteractionId} rowData={filteredData} />
+                        </Table>
+                        {loader && (
+                            <div
+                                style={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    marginTop: "50px",
+                                    minHeight: "380px",
+                                }}
+                            >
+                                <CircularProgress sx={{ color: "#00A398" }} />
+                            </div>
+                        )}
+                        {filteredData.length === 0 && (
+                            <div
+                                style={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    marginTop: "50px",
+                                    minHeight: "380px",
+                                }}
+                            >
+                                No Interaction found.
+                            </div>
+                        )}
+                    </TableContainer>
+                    <TablePagination
+                        rowsPerPageOptions={[5, 10, 25]}
+                        component="div"
+                        count={interactionData?.length}
+                        rowsPerPage={rowsPerPage}
+                        page={currentPageNumber}
+                        onPageChange={handlePageChange}
+                        onRowsPerPageChange={handleRowsPerPageChange}
+                    />
+                </Box>
+            </Box>
+        </>
     )
 }
+export default CaseInteractionListing
 
-export default CaseInteractionListing;
+
