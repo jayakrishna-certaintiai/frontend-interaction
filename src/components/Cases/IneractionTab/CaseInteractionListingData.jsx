@@ -1,0 +1,42 @@
+
+import { TableBody, TableCell, TableRow } from '@mui/material'
+import React from 'react';
+
+const cellStyle = {
+    whiteSpace: "nowrap",
+    borderRight: "1px solid #ddd",
+    textAlign: "center",
+    py: 1,
+    fontSize: "12px",
+};
+
+const cellLinkStyle = {
+    ...cellStyle,
+    color: "#00A398",
+    textDecoration: "underline",
+    cursor: "pointer",
+    textAlign: "left"
+};
+
+const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, getInteractionId }) => {
+    return (
+        <>
+            <TableBody>
+                {rowData?.map((row) => (
+                    <TableRow key={row?.interactionId}>
+                        <TableCell sx={cellLinkStyle} onClick={() => {
+                            handleShowInteractionListing();
+                            getInteractionId(row?.interactionId || "");
+                        }}>{row?.interactionId || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.ProjectName}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.CreatedBy || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.CreatedOn || ""}</TableCell>
+                    </TableRow>
+                ))}
+            </TableBody>
+        </>
+    )
+}
+
+export default CaseInteractionListingData

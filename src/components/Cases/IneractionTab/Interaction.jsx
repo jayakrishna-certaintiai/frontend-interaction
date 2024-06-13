@@ -1,14 +1,23 @@
-import React from 'react'
-import CaseInteractionListing from "../../Cases/IneractionTab/CaseInteractionListing"
+import React, { useState } from 'react'
+import CaseInteractionListing from "./CaseInteractionListing"
+import CaseInteractionDetails from './CaseInteractionDetails';
 
 const Interaction = () => {
-    return
-    (
-        <>
+    const [showIntercationListing, setShowInteractionListingPage] = useState(true);
+    const [interactionId, setInteractionId] = useState("");
 
-            <CaseInteractionListing />
+    const handleShowInteractionListing = () => {
+        setShowInteractionListingPage(!showIntercationListing);
+    }
+
+    const handleInteractionId = (id = null) => {
+        setInteractionId(id);
+    }
+    return (
+        <>
+            {showIntercationListing ? <CaseInteractionListing handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} /> : <CaseInteractionDetails handleShowInteractionListing={handleShowInteractionListing} interactionId={interactionId} />}
         </>
     )
 }
 
-export default Interaction
+export default Interaction;

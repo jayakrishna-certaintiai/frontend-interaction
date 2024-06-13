@@ -1,49 +1,52 @@
-import React, { useState, useEffect, useRef, useContext } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Button } from '@mui/material';
 import EditMultiLineText from "./../TechnicalSummaryTab/EditMultiLineText";
 import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
-import { BaseURL } from '../../../constants/Baseurl';
 import axios from 'axios';
-import { CaseContext } from '../../../context/CaseContext';
-// import TextareaAutosize from 'react-textarea-autosize';
+import { BaseURL } from '../../../constants/Baseurl';
 
-const TechnicalSummaryDetail = ({ handleShowSummaryListing, summaryId }) => {
+const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId }) => {
+    const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
     const [isEditable, setIsEditable] = useState(false);
     const [textValue, setTextValue] = useState("");
     const [savedText, setSavedText] = useState("");
     const textFieldRef = useRef(null);
-    const { detailedCase } = useContext(CaseContext);
-    const [sumaryData, setSumaryData] = useState(null);
+    const [summaryDetails, setSummaryDetails] = useState(null);
 
-    const getSummaryDetailsById = async () => {
+    // localhost:8081/api/v1/case/275f37fec11411eebf180242ac100010/ea582c24-a18f-4deb-9735-20ea17d94e4a/summarylist
+    // const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/summarylist`);
+
+
+    const getSummaryDetails = async () => {
         try {
-            const caseId = detailedCase.caseId
-            const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${summaryId}/summarydetails`);
-            console.log(response?.data.data);
-            setSumaryData(response?.data.data);
-        } catch (error) {
-            console.log(error);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
+            console.log("Response...", response.data.data);
+            setTextValue(response.data.data[0].TechnicalSummary);
+            setSavedText(response.data.data[0].TechnicalSummary);
+            setSummaryDetails(response.data.data[0]);
+        } catch (err) {
+            console.error(err);
         }
-    };
+    }
 
     useEffect(() => {
-        getSummaryDetailsById();
-    }, [summaryId])
-
-
-    useEffect(() => {
-        const saved = localStorage.getItem('technicalSummaryText');
-        if (saved) {
-            setTextValue(saved);
-            setSavedText(saved);
-        }
+        getSummaryDetails();
     }, []);
+
+    useEffect(() => {
+        setTechnicalSummaryId(summaryDetails?.TechnicalSummaryId);
+    }, [summaryDetails])
+
 
     useEffect(() => {
         if (isEditable && textFieldRef.current) {
             textFieldRef.current.focus();
         }
     }, [isEditable]);
+
+    const getTechnicalSummaryId = (id = null) => {
+        setTechnicalSummaryId(id);
+    };
 
     const handleEditClick = () => {
         setIsEditable(true);
@@ -62,13 +65,13 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, summaryId }) => {
 
     return (
         <>
-            <Box sx={{ margin: "3px 0" }}>
-                <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "0.3px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "0rem" }}>
-                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary</span>{">"}{summaryId}
+            <Box sx={{ margin: "10px 0" }}>
+                <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
+                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{TechnicalSummaryId}
                 </Typography>
-                <Box sx={{ marginLeft: "73.5%", marginBottom: "0rem", marginTop: "-1.5rem", padding: "0" }}>
-                    <SummaryInfoboxTable />
-                </Box>
+            </Box>
+            <Box>
+                <SummaryInfoboxTable summaryDetails={summaryDetails} />
             </Box>
             <Box sx={{ width: "96%", marginLeft: "15px", border: "none" }}>
                 <EditMultiLineText
@@ -78,15 +81,6 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, summaryId }) => {
                     onChange={handleTextChange}
                     inputRef={textFieldRef}
                 />
-
-                {/* <TextareaAutosize
-                    minRows={4}
-                    style={{ width: '100%', border: "solid #29B1A880 1px", padding: '8px', backgroundColor: "#29B1A81A", }}
-                    value={textValue}
-                    editable={isEditable}
-                    onChange={handleTextChange}
-                    placeholder="Type your answers here..."
-                /> */}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginRight: '50%', marginTop: '5px', marginLeft: "40px", marginBottom: "8px" }}>
                 {isEditable ? (
