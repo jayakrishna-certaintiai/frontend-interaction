@@ -393,7 +393,7 @@ function ProjectsInfo() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "66%",
+                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -465,7 +465,7 @@ function ProjectsInfo() {
                 )}
               {/* {selectedTab === "R&D History" && <RnDHistory />}*/}
             </Paper>
-            <Paper
+            {/* <Paper
               sx={{
                 borderRadius: "20px",
                 width: "34%",
@@ -474,7 +474,7 @@ function ProjectsInfo() {
               }}
             >
               <SidePanelHeader type="projects" id={projectId} />
-            </Paper>
+            </Paper> */}
           </Box>
         </Box>
         <Toaster />
