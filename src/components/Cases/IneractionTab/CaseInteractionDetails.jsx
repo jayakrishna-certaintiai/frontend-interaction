@@ -86,12 +86,12 @@ const CaseInteractionDetails = ({handleShowInteractionListing, interactionId}) =
 
     return (
         <>
-         <Box sx={{ display: "flex", flexDirection: "row" }}>
+         <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
                 <Box>
                     <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer",  '&:hover': {textDecoration: 'underline',}, }} onClick={handleShowInteractionListing}>Interactions {">"} {interactionId}</Typography> 
                     <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }}>Project {">"} Proj0003 {" "} Auto-generation of Health Records</Typography>
                 </Box>
-                <Box sx={{marginLeft: "50%"}}>
+                <Box sx={{paddingRight: "5%"}}>
                     <Button sx={styles.buttonStyle}>Send Reminder</Button>
                 </Box>
             </Box>
