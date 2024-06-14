@@ -13,6 +13,7 @@ const Interaction = () => {
     const handleInteractionId = (id = null) => {
         setInteractionId(id);
     }
+    
     return (
         <>
             {showIntercationListing ? <CaseInteractionListing handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} /> : <CaseInteractionDetails handleShowInteractionListing={handleShowInteractionListing} interactionId={interactionId} />}

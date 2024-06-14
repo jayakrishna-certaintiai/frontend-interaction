@@ -18,7 +18,7 @@ const cellLinkStyle = {
     textAlign: "left"
 };
 
-const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, getInteractionId }) => {
+const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, handleInteractionId }) => {
     return (
         <>
             <TableBody>
@@ -26,7 +26,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, get
                     <TableRow key={row?.interactionId}>
                         <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowInteractionListing();
-                            getInteractionId(row?.interactionId || "");
+                            handleInteractionId(row?.interactionId || "");
                         }}>{row?.interactionId || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.ProjectName}</TableCell>
