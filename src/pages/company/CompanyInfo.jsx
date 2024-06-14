@@ -1,11 +1,9 @@
 import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
 import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
 import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
@@ -43,8 +41,6 @@ function CompanyInfo() {
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     { name: "Users", isAuth: true },
-    { name: "Workflows", isAuth: useHasAccessToFeature("F009", "P000000003") },
-    { name: "Configuration", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
@@ -103,7 +99,7 @@ function CompanyInfo() {
         clients: [companyId],
       };
       fetchUsers(options);
-     
+
     } else {
       fetchUsers();
     }
@@ -221,7 +217,7 @@ function CompanyInfo() {
     } catch (error) {
       console.error(error);
     }
-  };  
+  };
 
   useEffect(() => {
     if (companyId) {
@@ -262,8 +258,7 @@ function CompanyInfo() {
     // Step 4: Separate the combined array back into individual arrays
     const sortedDates = combinedArray?.map(
       (item) =>
-        `${
-          item?.sortableDate?.getMonth() + 1
+        `${item?.sortableDate?.getMonth() + 1
         }/${item?.sortableDate?.getFullYear()}`
     );
     const sortedTotalBudgets = combinedArray?.map((item) => item?.totalBudget);
@@ -476,7 +471,7 @@ function CompanyInfo() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "66%",
+                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -523,11 +518,6 @@ function CompanyInfo() {
                     fetchCompanyProjects={fetchCompanyProjects}
                   />
                 )}
-              {useHasAccessToFeature("F009", "P000000003") &&
-                selectedTab === "Workflows" && <ComingSoonTab />}
-              {/* {selectedTab === "Users" && <ComingSoonTab />} */}
-              {selectedTab === "Configuration" && <ComingSoonTab />}
-              {/* {useHasAccessToFeature("F006", "P000000003") && selectedTab === "Workflows" && <CompanyWorkflows />} */}
               {useHasAccessToFeature("F010", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
@@ -549,17 +539,6 @@ function CompanyInfo() {
                   companyId={companyId}
                 />
               )}
-              {/* {selectedTab === "Configuration" && <Configuration />} */}
-            </Paper>
-            <Paper
-              sx={{
-                borderRadius: "20px",
-                width: "34%",
-                height: "70vh",
-                boxShadow: "0px 3px 6px #0000001F",
-              }}
-            >
-              <SidePanelHeader  type="clients" id={companyId} />
             </Paper>
           </Box>
         </Box>
