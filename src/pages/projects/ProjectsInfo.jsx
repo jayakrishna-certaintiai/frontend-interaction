@@ -28,6 +28,7 @@ import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import TechnicalSummaryDetail from "../../components/Cases/TechnicalSummaryTab/TechnicalSummaryDetail";
+import CaseInteractionDetails from "../../components/Cases/IneractionTab/CaseInteractionDetails";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -43,7 +44,8 @@ function ProjectsInfo() {
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
-    { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") }
+    { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
+    { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -81,6 +83,7 @@ function ProjectsInfo() {
     "All Projects": false,
     "Recently Viewed": false,
   });
+  const [interactionId, setInteractionId] = useState("");
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -448,6 +451,13 @@ function ProjectsInfo() {
                   <TechnicalSummaryDetail
                     projectId={details?.overview[0]?.id} />
                 )}
+              {useHasAccessToFeature("F022", "P000000003") &&
+                selectedTab === "Interactions" && (
+                  // <TechnicalSummaryDetail
+                  <CaseInteractionDetails handleShowInteractionListing={() => {}} interactionId={interactionId} />
+                    
+                )}
+                
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
