@@ -12,7 +12,7 @@ import DocumentTableBody from "./DocumentTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
-  columns: ["Name", "Category", "Uploaded On", "Uploaded By", ""],
+  columns: ["Name", "Category", "Uploaded On", "Uploaded Date", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",
