@@ -65,7 +65,7 @@ const interactionData = [{
     CreatedBy: "Sujit Mondal",
     CreatedOn: "5/2/2024 12:00:00 AM",
 },];
-const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractionId }) => {
+const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId }) => {
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
@@ -96,7 +96,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
-                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />
+                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleProjectId={handleProjectId} rowData={filteredData} />
                         </Table>
                         {loader && (
                             <div
