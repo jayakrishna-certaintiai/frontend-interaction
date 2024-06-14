@@ -30,8 +30,11 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         }}>{row?.interactionId || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.ProjectName}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.CreatedBy || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.CreatedOn || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.sentDate || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.sentTo || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.externalLink || ""}</TableCell>
                     </TableRow>
                 ))}
             </TableBody>

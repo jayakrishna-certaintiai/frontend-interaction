@@ -443,7 +443,6 @@ function ProjectsInfo() {
                     modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
                   />
                 )}
-              {console.log(details)}
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Technical Summary" && (
                   <TechnicalSummaryDetail

@@ -7,8 +7,11 @@ const tableData = {
         "Interaction ID",
         "Project ID",
         "Project Name",
-        "Created By",
-        "Created Time",
+        "Status",
+        "Sent Date",
+        "Response Date",
+        "Sent To",
+        "External Link"
     ]
 };
 const styles = {
