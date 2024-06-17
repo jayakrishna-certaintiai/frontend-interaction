@@ -32,7 +32,6 @@ import CaseInteractionDetails from "../../components/Cases/IneractionTab/CaseInt
 
 const fieldMapping = {
   Field0: "companyName",
-  // Field1: "projectId",
   Field2: "projectManager",
   Field3: "projectName",
 };
@@ -383,7 +382,7 @@ function ProjectsInfo() {
           >
             <InfoboxHeader
               head={data?.projectName}
-              projectId={data?.projectIdentifier}
+              projectId={data?.projectCode}
               page={"projects"}
               downloadPermission={isDownload}
             />
@@ -454,10 +453,10 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Interactions" && (
                   // <TechnicalSummaryDetail
-                  <CaseInteractionDetails handleShowInteractionListing={() => {}} interactionId={interactionId} />
-                    
+                  <CaseInteractionDetails handleShowInteractionListing={() => { }} interactionId={interactionId} />
+
                 )}
-                
+
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents

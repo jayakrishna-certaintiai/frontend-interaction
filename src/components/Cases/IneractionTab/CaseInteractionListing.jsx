@@ -42,28 +42,28 @@ const styles = {
 }
 const interactionData = [{
     interactionId: "IN-000001",
-    ProjectId: "PS001",
+    ProjectId: "000000000011258",
     ProjectName: "Ploughing the field",
     CreatedBy: "Manisha Verma",
     CreatedOn: "4/2/2024 12:00:00 AM",
 },
 {
     interactionId: "IN-000002",
-    ProjectId: "PS002",
+    ProjectId: "Y.IN2101358",
     ProjectName: "Sowing the seeds",
     CreatedBy: "Anjali Sharma",
     CreatedOn: "5/2/2024 12:00:00 AM",
 },
 {
     interactionId: "IN-000003",
-    ProjectId: "PS003",
+    ProjectId: "Y.IN2200777",
     ProjectName: "Automation",
     CreatedBy: "Praneeth",
     CreatedOn: "5/2/2024 12:00:00 AM",
 },
 {
     interactionId: "IN-000004",
-    ProjectId: "PS004",
+    ProjectId: "Y.IN2201303",
     ProjectName: "Manufacture",
     CreatedBy: "Sujit Mondal",
     CreatedOn: "5/2/2024 12:00:00 AM",

@@ -7,18 +7,18 @@ import ContactsProjectsTableBody from "./ContactsProjectsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
-  columns: ["Project ID", "Role", "Start Date", "End Date", ""],
+  columns: ["Project Name", "Project ID", "Role", "Employee Title"],
   rows: [
     {
       id: 1,
-      projectId: "PR-000000049",
+      projectId: "000000000011258",
       role: "Finance Head",
       startDate: Date.now(),
       endDate: Date.now(),
     },
     {
       id: 2,
-      projectId: "PR-000000048",
+      projectId: "000000000011258",
       role: "Finance Head",
       startDate: Date.now(),
       endDate: Date.now(),
