@@ -5,25 +5,19 @@ import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 
-const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId }) => {
+const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, data }) => {
     const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
     const [isEditable, setIsEditable] = useState(false);
     const [textValue, setTextValue] = useState("");
     const [savedText, setSavedText] = useState("");
     const textFieldRef = useRef(null);
     const [summaryDetails, setSummaryDetails] = useState(null);
-
-    // localhost:8081/api/v1/case/275f37fec11411eebf180242ac100010/ea582c24-a18f-4deb-9735-20ea17d94e4a/summarylist
-    // const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/summarylist`);
-
-
     const getSummaryDetails = async () => {
         try {
             const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
-            console.log("Response...", response.data.data);
-            setTextValue(response.data.data[0].TechnicalSummary);
-            setSavedText(response.data.data[0].TechnicalSummary);
-            setSummaryDetails(response.data.data[0]);
+            setTextValue(response?.data?.data[0].TechnicalSummary);
+            setSavedText(response?.data?.data[0].TechnicalSummary);
+            setSummaryDetails(response?.data?.data[0]);
         } catch (err) {
             console.error(err);
         }
@@ -31,22 +25,17 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId }) => {
 
     useEffect(() => {
         getSummaryDetails();
-    }, []);
+    }, [projectId]);
 
     useEffect(() => {
         setTechnicalSummaryId(summaryDetails?.TechnicalSummaryId);
-    }, [summaryDetails])
-
-
+    }, [summaryDetails, data])
     useEffect(() => {
         if (isEditable && textFieldRef.current) {
             textFieldRef.current.focus();
         }
     }, [isEditable]);
 
-    const getTechnicalSummaryId = (id = null) => {
-        setTechnicalSummaryId(id);
-    };
 
     const handleEditClick = () => {
         setIsEditable(true);

@@ -4,19 +4,20 @@ import CaseInteractionDetails from './CaseInteractionDetails';
 
 const Interaction = () => {
     const [showIntercationListing, setShowInteractionListingPage] = useState(true);
-    const [interactionId, setInteractionId] = useState("");
+    const [projectId, setProjectId] = useState("");
 
     const handleShowInteractionListing = () => {
         setShowInteractionListingPage(!showIntercationListing);
     }
 
-    const handleInteractionId = (id = null) => {
-        setInteractionId(id);
+    const handleProjectId = (id = null) => {
+        setProjectId(id);
     }
+
     
     return (
         <>
-            {showIntercationListing ? <CaseInteractionListing handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} /> : <CaseInteractionDetails handleShowInteractionListing={handleShowInteractionListing} interactionId={interactionId} />}
+            {showIntercationListing ? <CaseInteractionListing handleShowInteractionListing={handleShowInteractionListing} handleProjectId={handleProjectId} /> : <CaseInteractionDetails handleShowInteractionListing={handleShowInteractionListing} projectId={projectId} />}
         </>
     )
 }

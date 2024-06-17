@@ -27,8 +27,6 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 const fieldMapping = {
   Field0: "companyName",
   Field1: "timesheetIdentifier",
-  // Field2: "month",
-  // Field3: "projectID",
 };
 
 const tableData = {

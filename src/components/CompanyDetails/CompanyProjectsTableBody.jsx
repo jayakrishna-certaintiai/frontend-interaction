@@ -31,7 +31,7 @@ function CompanyProjectsTableBody({ filledRows }) {
           <TableRow key={rowIndex}>
             {/* <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell> */}
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-            <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.projectCode || ""}</TableCell>
             {/* <TableCell sx={{ ...cellLinkStyle }}>
               <Link to={"/portfolios"}>{row?.PortfolioName || ""}</Link>
             </TableCell> */}

@@ -27,10 +27,11 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import TechnicalSummaryDetail from "../../components/Cases/TechnicalSummaryTab/TechnicalSummaryDetail";
+import CaseInteractionDetails from "../../components/Cases/IneractionTab/CaseInteractionDetails";
 
 const fieldMapping = {
   Field0: "companyName",
-  // Field1: "projectId",
   Field2: "projectManager",
   Field3: "projectName",
 };
@@ -42,14 +43,8 @@ function ProjectsInfo() {
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
-    {
-      name: "R&D History",
-      isAuth: useHasAccessToFeature("F022", "P000000003"),
-    },
-    {
-      name: "R&D Override",
-      isAuth: useHasAccessToFeature("F019", "P000000003"),
-    },
+    { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
+    { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -60,9 +55,10 @@ function ProjectsInfo() {
     currentState,
   } = useContext(ProjectContext);
   const [selectedTab, setSelectedTab] = useState("Financial");
-  const [data, setData] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
+  // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
@@ -82,21 +78,23 @@ function ProjectsInfo() {
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
+  const [projectId, setProjectId] = useState();
+  const [companyId, setCompanyId] = useState();
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
+  const [interactionId, setInteractionId] = useState("");
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    setData(selectedItemData);
+    setSelectedProject(selectedItemData);
+    setProjectId(selectedItemData?.projectId);
+    setCompanyId(selectedItemData?.companyId);
   };
-
-  const projectId = data?.projectId;
-  const companyId = data?.companyId;
 
   const handleDocumentUploadSuccess = () => {
     setShouldRefetch(true);
@@ -138,7 +136,7 @@ function ProjectsInfo() {
           ),
         ]);
 
-        const [response1, response2, response3, response4] = results?.map(
+        const [response1, response2, response3, response4, response5] = results?.map(
           (result) => (result?.status === "fulfilled" ? result?.value : null)
         );
         setTeamData(response1?.data?.data);
@@ -383,13 +381,13 @@ function ProjectsInfo() {
             }}
           >
             <InfoboxHeader
-              head={data?.projectName}
-              projectId={data?.projectIdentifier}
+              head={selectedProject?.projectName}
+              projectId={selectedProject?.projectIdentifier}
               page={"projects"}
               downloadPermission={isDownload}
             />
             <ProjectsInfoboxTable
-              info={data}
+              info={selectedProject}
               onSelectedChange={handleSelectedTab}
             />
           </Paper>
@@ -397,7 +395,7 @@ function ProjectsInfo() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "66%",
+                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -447,8 +445,20 @@ function ProjectsInfo() {
                     modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
                   />
                 )}
+              {useHasAccessToFeature("F018", "P000000003") &&
+                selectedTab === "Technical Summary" && (
+                  <TechnicalSummaryDetail
+                    data={selectedProject}
+                    projectId={details?.overview[0]?.id} 
+                    />
+                )}
               {useHasAccessToFeature("F022", "P000000003") &&
-                selectedTab === "R&D History" && <RnDHistory />}
+                selectedTab === "Interactions" && (
+                  // <TechnicalSummaryDetail
+                  <CaseInteractionDetails handleShowInteractionListing={() => { }} interactionId={interactionId} />
+
+                )}
+
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
@@ -456,18 +466,16 @@ function ProjectsInfo() {
                     page="project"
                     onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
                     comId={companyId}
-                    comName={data?.companyName}
+                    comName={selectedProject?.companyName}
                     projId={projectId}
-                    projName={data?.projectName}
+                    projName={selectedProject?.projectName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {useHasAccessToFeature("F019", "P000000003") &&
-                selectedTab === "R&D Override" && <ComingSoonTab />}
               {/* {selectedTab === "R&D History" && <RnDHistory />}*/}
             </Paper>
-            <Paper
+            {/* <Paper
               sx={{
                 borderRadius: "20px",
                 width: "34%",
@@ -476,7 +484,7 @@ function ProjectsInfo() {
               }}
             >
               <SidePanelHeader type="projects" id={projectId} />
-            </Paper>
+            </Paper> */}
           </Box>
         </Box>
         <Toaster />

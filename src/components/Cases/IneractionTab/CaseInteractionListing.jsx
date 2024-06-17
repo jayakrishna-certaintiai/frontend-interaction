@@ -1,14 +1,20 @@
 import { Box, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from '@mui/material'
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import MiniTableHeader from '../../Common/MiniTableHeader';
 import CaseInteractionListingData from './CaseInteractionListingData';
+import { BaseURL } from '../../../constants/Baseurl';
+import axios from 'axios';
+import { CaseContext } from '../../../context/CaseContext';
 const tableData = {
     columns: [
         "Interaction ID",
         "Project ID",
         "Project Name",
-        "Created By",
-        "Created Time",
+        "Status",
+        "Sent Date",
+        "Response Date",
+        "Sent To",
+        "External Link"
     ]
 };
 const styles = {
@@ -39,37 +45,52 @@ const styles = {
 }
 const interactionData = [{
     interactionId: "IN-000001",
-    ProjectId: "PS001",
+    ProjectId: "000000000011258",
     ProjectName: "Ploughing the field",
     CreatedBy: "Manisha Verma",
     CreatedOn: "4/2/2024 12:00:00 AM",
 },
 {
     interactionId: "IN-000002",
-    ProjectId: "PS002",
+    ProjectId: "Y.IN2101358",
     ProjectName: "Sowing the seeds",
     CreatedBy: "Anjali Sharma",
     CreatedOn: "5/2/2024 12:00:00 AM",
 },
 {
     interactionId: "IN-000003",
-    ProjectId: "PS003",
+    ProjectId: "Y.IN2200777",
     ProjectName: "Automation",
     CreatedBy: "Praneeth",
     CreatedOn: "5/2/2024 12:00:00 AM",
 },
 {
     interactionId: "IN-000004",
-    ProjectId: "PS004",
+    ProjectId: "Y.IN2201303",
     ProjectName: "Manufacture",
     CreatedBy: "Sujit Mondal",
     CreatedOn: "5/2/2024 12:00:00 AM",
 },];
-const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractionId }) => {
+const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId }) => {
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const [loader, setLoader] = useState(false);
+    const {detailedCase} = useContext(CaseContext);
+    
+
+    // const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
+
+    const getAllInteractions = async () => {
+        try {
+        const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${detailedCase?.caseId}/interactions-list`);
+        } catch (error) {
+            console.error("error :",error);
+        }
+    };
+    useEffect(() => {
+        getAllInteractions();
+    }, [])
     useEffect(() => {
         setRowsPerPage(5);
         setCurrentPageNumber(0);
@@ -96,7 +117,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
-                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />
+                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleProjectId={handleProjectId} rowData={filteredData} />
                         </Table>
                         {loader && (
                             <div

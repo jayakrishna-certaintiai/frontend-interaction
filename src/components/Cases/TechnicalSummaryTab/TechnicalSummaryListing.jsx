@@ -51,7 +51,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getProjectId }) => 
     const getSummaryListing = async () => {
         setLoader(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/summarylist`);
+            const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/summarylist`);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {

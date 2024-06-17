@@ -9,7 +9,6 @@ import CaseInfoboxHeader from "../../components/Cases/CasesInfoboxHeader";
 import CaseInfoboxTable from "../../components/Cases/CasesInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { NotificationContext } from "../../context/NotificationContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { CaseContext } from "../../context/CaseContext";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
@@ -41,13 +40,10 @@ function CaseDetails() {
   });
 
   const arr = [
-    // { name: "Summary", isAuth: useHasAccessToFeature("F034", "P000000003") },
-    // { name: "Details", isAuth: useHasAccessToFeature("F034", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Surveys", isAuth: useHasAccessToFeature("F035", "P000000003") },
-    { name: "TechnicalSummary", isAuth: useHasAccessToFeature("F035", "P000000003") },
+    { name: "Technical Summary", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Interaction", isAuth: useHasAccessToFeature("F035", "P000000003") },
-    // { name: "Documentation", isAuth: useHasAccessToFeature("F037", "P000000003"), },
   ];
 
   useEffect(() => {
@@ -172,7 +168,7 @@ function CaseDetails() {
                   <CaseProjectsTab company={detailedCase?.companyId} />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
-                selectedTab === "TechnicalSummary" && (
+                selectedTab === "Technical Summary" && (
                   <TechnicalSummary />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
