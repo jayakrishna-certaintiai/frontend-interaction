@@ -1,6 +1,8 @@
 import { Box, Button, Typography } from '@mui/material';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import MultiLineTextField from '../MultiLineTextField';
+import axios from 'axios';
+import { BaseURL } from '../../../constants/Baseurl';
 
 const styles = {
     buttonStyle: {
@@ -17,7 +19,7 @@ const styles = {
 
 
 
-const CaseInteractionDetails = ({handleShowInteractionListing, interactionId}) => {
+const CaseInteractionDetails = ({handleShowInteractionListing, interactionId, projectId}) => {
     const [questions, setQuestions] = useState([
         {
             "id": 1,
@@ -81,6 +83,16 @@ const CaseInteractionDetails = ({handleShowInteractionListing, interactionId}) =
             }
         });
         setQuestions(newQuestion);
+
+        // const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${detailedCase?.caseId}/interactions-list`);
+
+        const getInteractionDetails = async () => {
+            const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${projectId}/interaction-by-id`)
+        }
+
+        useEffect(() => {
+
+        }, [])
     }
 
     return (
