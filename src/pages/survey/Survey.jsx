@@ -33,6 +33,7 @@ const Survey = () => {
     const [questinsAswer, setQuestionAnswer] = useState([]);
     const [cipher, setCipher] = useState();
     const [lastSaved, SetLastSaved] = useState();
+    const [thankYouPage, setThankYouPage] = useState(false);
 
     const verifyUrl = async () => {
         try {
@@ -102,6 +103,43 @@ const Survey = () => {
         verifyOtp(otp);
     };
 
+    const handleSaveAnswer = async (questionsResponse) => {
+        try {
+            const response = await axios.post(
+                `${BaseURL}/api/v1/survey/${verifycode}/save`,
+                {
+                    cipher: cipher,
+                    answers: questionsResponse
+                }
+            );
+            SetLastSaved(response?.data?.data?.lastSaved);
+            toast.dismiss();
+            toast.success(`Answer Saved`);
+        } catch (error) {
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to save answer!');
+            console.error(error);
+        }
+    };
+
+    const handleFinalSubmit = async (questionsResponse,cipher) => {
+        try {
+            const response = await axios.post(
+                `${BaseURL}/api/v1/survey/${verifycode}/save`,
+                {
+                    submit: true,
+                    cipher: cipher,
+                    answers: questionsResponse
+                }
+            );
+            setThankYouPage(true);
+        } catch (error) {
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to save answer!');
+            console.error(error);
+        }
+    };
+
     return (<>
         {!urlValid ?
             <div style={{
@@ -141,7 +179,7 @@ const Survey = () => {
                 </header>
 
                 {isValidate ?
-                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} lastSaved={lastSaved}/>
+                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} lastSaved={lastSaved} handleSaveAnswer={handleSaveAnswer} handleFinalSubmit={handleFinalSubmit} thankYouPage={thankYouPage}/>
                     :
                     <SurveyOtpPage
                         pageDetails={pageDetails}

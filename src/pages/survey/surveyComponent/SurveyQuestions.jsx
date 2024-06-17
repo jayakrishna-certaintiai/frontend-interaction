@@ -45,16 +45,14 @@ const style = {
     }
 }
 
-const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
+const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleSaveAnswer, handleFinalSubmit, thankYouPage }) => {
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
     const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
     const [unansweredQuestions, setUnansweredQuestions] = useState([]);
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmationPage, setConfirmationPage] = useState(false);
-    const [thankYouPage, setThankYouPage] = useState(false);
     const debounceTimeoutRef = useRef(null);
-    const [lastSave, SetLastSaved] = useState(lastSaved);
 
     useEffect(() => {
         if (rightPanelRef.current) {
@@ -73,27 +71,13 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
         if (debounceTimeoutRef.current) {
             clearTimeout(debounceTimeoutRef.current);
         }
-        debounceTimeoutRef.current = setTimeout(handleSaveAnswer, 10000);
+        debounceTimeoutRef.current = setTimeout(saveAnswer, 10000);
     }, [questionsResponse]);
 
-    const handleSaveAnswer = async () => {
-        try {
-            const response = await axios.post(
-                `${BaseURL}/api/v1/survey/${verifycode}/save`,
-                {
-                    cipher: cipher,
-                    answers: questionsResponse
-                }
-            );
-            SetLastSaved(response?.data?.data?.lastSaved);
-            toast.dismiss();
-            toast.success(`Answer Saved`);
-        } catch (error) {
-            toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to save answer!');
-            console.error(error);
-        }
-    };
+    const saveAnswer = async () => {
+        handleSaveAnswer(questionsResponse);
+    }
+
 
     const unanswered = questionsResponse
         .map((q, index) => (q.answer.trim() === "" ? index + 1 : null))
@@ -109,23 +93,10 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
         }
     };
 
-    const handleFinalSubmit = async () => {
-        try {
-            const response = await axios.post(
-                `${BaseURL}/api/v1/survey/${verifycode}/save`,
-                {
-                    submit: true,
-                    cipher: cipher,
-                    answers: questionsResponse
-                }
-            );
-            setThankYouPage(true);
-        } catch (error) {
-            toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to save answer!');
-            console.error(error);
-        }
-    };
+    const finalSubmit = async () => {
+        handleFinalSubmit(questionsResponse, cipher);
+    }
+
 
     const handleClose = () => {
         setModalOpen(false);
@@ -166,7 +137,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
             <Box sx={{ textAlign: 'center', mt: 4 }}>
                 <Box sx={style.stickySubmitButton}>
                     <Button variant="contained" color="primary" onClick={handleEditAnswers} style={{ backgroundColor: "#29B1A8" }}>Edit Answers</Button>
-                    <Button variant="contained" color="primary" onClick={handleFinalSubmit} style={{ backgroundColor: "#29B1A8" }}>Submit Response</Button>
+                    <Button variant="contained" color="primary" onClick={finalSubmit} style={{ backgroundColor: "#29B1A8" }}>Submit Response</Button>
                 </Box>
                 <Box
                     onClick={scrollToBottom}
@@ -181,7 +152,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                     {questionsResponse.map((question, index) => (
                         <Box key={question.questionId} sx={{ mb: 2 }}>
                             <Typography variant="body1" gutterBottom><strong>Q{index + 1}:</strong> {question.question}</Typography>
-                            <SurveyAnswer  answer={question?.answer}/>
+                            <SurveyAnswer answer={question?.answer} />
                         </Box>
                     ))}
                 </Box>
@@ -225,27 +196,29 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
             >
                 <ArrowDownwardIcon />
             </Box>
-            <div style={{ justifyContent: 'end', paddingLeft: 10 }}>Last saved: {lastSave} </div>
+            <div style={{ justifyContent: 'end', paddingLeft: 10 }}>Last saved: {lastSaved} </div>
             <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%' }}>
                 {questionsResponse.map((question, index) => (
                     <Box key={question?.questionId}>
                         <Typography variant="body1" gutterBottom>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <span style={{ fontSize: "16px" }}><strong>{index + 1}:</strong> {question?.question}</span>
-                                <HtmlTooltip
-                                    title={
-                                        <React.Fragment>
-                                            {question?.info?.split('.').map((sentence, index) => (
-                                                <div key={index} style={{ fontSize: '14px' }}>
-                                                    {sentence.length > 3 && `• ${sentence}.`}
-                                                    <br />
-                                                </div>
-                                            ))}
-                                        </React.Fragment>
-                                    }
-                                >
-                                    <InfoOutlinedIcon sx={{ cursor: 'pointer' }} />
-                                </HtmlTooltip>
+                                {question?.info?.length > 0 &&
+                                    <HtmlTooltip
+                                        title={
+                                            <React.Fragment>
+                                                {question?.info?.split('.').map((sentence, index) => (
+                                                    <div key={index} style={{ fontSize: '14px' }}>
+                                                        {sentence.length > 3 && `• ${sentence}.`}
+                                                        <br />
+                                                    </div>
+                                                ))}
+                                            </React.Fragment>
+                                        }
+                                    >
+                                        <InfoOutlinedIcon sx={{ cursor: 'pointer' }} />
+                                    </HtmlTooltip>
+                                }
                             </Box>
                         </Typography>
                         <TextareaAutosize
@@ -260,7 +233,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved }) => {
                 ))}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 3, paddingBottom: 3 }}>
-                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ ...style.stickySubmitButton,backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
+                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ ...style.stickySubmitButton, backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
                     Submit
                 </Button>
             </Box>
