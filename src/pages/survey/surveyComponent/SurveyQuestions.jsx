@@ -45,7 +45,7 @@ const style = {
     }
 }
 
-const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleSaveAnswer, handleFinalSubmit, thankYouPage }) => {
+const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleSaveAnswer, handleFinalSubmit, thankYouPage, pageName = "" }) => {
     const rightPanelRef = useRef(null);
     const [maxWidth, setMaxWidth] = useState('100%');
     const [questionsResponse, setQuestionsResponse] = useState(questinsAswer);
@@ -71,7 +71,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleS
         if (debounceTimeoutRef.current) {
             clearTimeout(debounceTimeoutRef.current);
         }
-        debounceTimeoutRef.current = setTimeout(saveAnswer, 10000);
+        debounceTimeoutRef.current = setTimeout(saveAnswer, 5000);
     }, [questionsResponse]);
 
     const saveAnswer = async () => {
@@ -80,7 +80,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleS
 
 
     const unanswered = questionsResponse
-        .map((q, index) => (q.answer.trim() === "" ? index + 1 : null))
+        ?.map((q, index) => (q.answer.trim() === "" ? index + 1 : null))
         .filter(q => q !== null);
 
     const handleSubmit = () => {
@@ -117,10 +117,10 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleS
         return (
             <Box sx={{ textAlign: 'center', mt: 4, paddingBottom: '10%' }}>
                 <Typography variant="h4" gutterBottom>
-                    Thank you for taking the survey. Your feedback is important to us!
+                    Thank you for taking the {pageName}. Your feedback is important to us!
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                    Thank you for taking time to complete our survey. Your feedback is incredibly valuable to us and will help us improve our services.
+                    Thank you for taking time to complete our {pageName}. Your feedback is incredibly valuable to us and will help us improve our services.
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                     If you have any additional comments, please feel free to contact us.
@@ -198,7 +198,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleS
             </Box>
             <div style={{ justifyContent: 'end', paddingLeft: 10 }}>Last saved: {lastSaved} </div>
             <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%' }}>
-                {questionsResponse.map((question, index) => (
+                {questionsResponse?.map((question, index) => (
                     <Box key={question?.questionId}>
                         <Typography variant="body1" gutterBottom>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -233,7 +233,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleS
                 ))}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 3, paddingBottom: 3 }}>
-                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ ...style.stickySubmitButton, backgroundColor: unanswered.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
+                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ ...style.stickySubmitButton, backgroundColor: unanswered?.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
                     Submit
                 </Button>
             </Box>

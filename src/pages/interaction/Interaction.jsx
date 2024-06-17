@@ -38,7 +38,7 @@ const Interaction = () => {
     const verifyUrl = async () => {
         try {
             const response = await axios.get(
-                `${BaseURL}/api/v1/survey/${verifycode}/authenticate`,
+                `${BaseURL}/api/v1/assessment/${verifycode}/authenticate`,
             );
             setUrlValid(true);
             setPageDetails(response?.data?.data);
@@ -57,21 +57,19 @@ const Interaction = () => {
         toast.loading('Verifying otp...');
         try {
             const response = await axios.post(
-                `${BaseURL}/api/v1/survey/${verifycode}/verifyotp`,
+                `${BaseURL}/api/v1/assessment/${verifycode}/verifyotp`,
                 {
                     cipher: cipher,
                     otp: otp
                 }
             );
-            const questionsAndANswers = response?.data?.data?.questionsAndANswers?.map((element, index) => {
+            const questionsAndANswers = response?.data?.data?.questionsAndAnswers?.map((element, index) => {
                 if (element?.answer === null) {
                     return (
                         {
                             "questionId": element.questionId,
                             "question": element.question,
                             "answer": '',
-                            "sequence": element.sequence,
-                            "info": element.info
                         }
                     )
                 }
@@ -80,11 +78,10 @@ const Interaction = () => {
                         "questionId": element.questionId,
                         "question": element.question,
                         "answer": element.answer,
-                        "sequence": element.sequence,
-                        "info": element.info
                     }
                 )
             })
+            console.log(response?.data?.data);
             setQuestionAnswer(questionsAndANswers);
             setIsValidate(true);
             setCipher(response?.data?.data?.cipher);
@@ -106,7 +103,7 @@ const Interaction = () => {
     const handleSaveAnswer = async (questionsResponse) => {
         try {
             const response = await axios.post(
-                `${BaseURL}/api/v1/survey/${verifycode}/save`,
+                `${BaseURL}/api/v1/assessment/${verifycode}/save`,
                 {
                     cipher: cipher,
                     answers: questionsResponse
@@ -122,10 +119,10 @@ const Interaction = () => {
         }
     };
 
-    const handleFinalSubmit = async (questionsResponse,cipher) => {
+    const handleFinalSubmit = async (questionsResponse, cipher) => {
         try {
             const response = await axios.post(
-                `${BaseURL}/api/v1/survey/${verifycode}/save`,
+                `${BaseURL}/api/v1/assessment/${verifycode}/save`,
                 {
                     submit: true,
                     cipher: cipher,
@@ -145,8 +142,8 @@ const Interaction = () => {
             <div style={{
                 justifyContent: 'center',
                 fontSize: 26,
-                color: '#29B1A8', 
-                padding: '10px', 
+                color: '#29B1A8',
+                padding: '10px',
                 backgroundColor: '#f8f9fa'
             }}>
                 {verifyMessage}
@@ -179,12 +176,22 @@ const Interaction = () => {
                 </header>
 
                 {isValidate ?
-                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} lastSaved={lastSaved} handleSaveAnswer={handleSaveAnswer} handleFinalSubmit={handleFinalSubmit} thankYouPage={thankYouPage}/>
+                    <SurveyQuestions
+                        questinsAswer={questinsAswer}
+                        cipher={cipher}
+                        verifycode={verifycode}
+                        lastSaved={lastSaved}
+                        handleSaveAnswer={handleSaveAnswer}
+                        handleFinalSubmit={handleFinalSubmit}
+                        thankYouPage={thankYouPage}
+                        pageName={"interaction"}
+                    />
                     :
                     <SurveyOtpPage
                         pageDetails={pageDetails}
                         handleSubmit={handleOtpSubmit}
                         authError={authOtpError}
+                        pageName={"interaction"}
                     />
                 }
 
@@ -192,7 +199,7 @@ const Interaction = () => {
                 <footer style={{ zIndex: 100, bottom: 0, left: 0, right: 0, padding: '1em', width: '100%' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center' }}>
-                            <span style={{ paddingRight: '4px', fontSize:'10px' }}> Powered by </span>
+                            <span style={{ paddingRight: '4px', fontSize: '10px' }}> Powered by </span>
                             <img src={CertaintiIcon} alt="Certaintini Logo" style={{ width: '150px' }} />
                         </div>
                         <div>
