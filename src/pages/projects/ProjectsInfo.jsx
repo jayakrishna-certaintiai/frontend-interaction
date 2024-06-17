@@ -92,7 +92,6 @@ function ProjectsInfo() {
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    console.log(selectedItemData);
     setSelectedProject(selectedItemData);
     setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);

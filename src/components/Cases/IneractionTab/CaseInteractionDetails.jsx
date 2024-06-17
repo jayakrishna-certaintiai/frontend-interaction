@@ -73,7 +73,6 @@ const CaseInteractionDetails = ({handleShowInteractionListing, interactionId}) =
 
     const handleAnswerChange = (e, id) => {
         const newQuestion = questions.map((qn) => {
-            console.log(id);
             if (qn.id === id) {
                 
                 return {...qn, answer: e.target.value}
