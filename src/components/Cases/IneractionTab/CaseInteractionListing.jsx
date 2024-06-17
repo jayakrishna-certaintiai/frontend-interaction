@@ -43,38 +43,39 @@ const styles = {
         "&:hover": { backgroundColor: "#00A398" },
     },
 }
-const interactionData = [{
-    interactionId: "IN-000001",
-    ProjectId: "000000000011258",
-    ProjectName: "Ploughing the field",
-    CreatedBy: "Manisha Verma",
-    CreatedOn: "4/2/2024 12:00:00 AM",
-},
-{
-    interactionId: "IN-000002",
-    ProjectId: "Y.IN2101358",
-    ProjectName: "Sowing the seeds",
-    CreatedBy: "Anjali Sharma",
-    CreatedOn: "5/2/2024 12:00:00 AM",
-},
-{
-    interactionId: "IN-000003",
-    ProjectId: "Y.IN2200777",
-    ProjectName: "Automation",
-    CreatedBy: "Praneeth",
-    CreatedOn: "5/2/2024 12:00:00 AM",
-},
-{
-    interactionId: "IN-000004",
-    ProjectId: "Y.IN2201303",
-    ProjectName: "Manufacture",
-    CreatedBy: "Sujit Mondal",
-    CreatedOn: "5/2/2024 12:00:00 AM",
-},];
+// const interactionData = [{
+//     interactionId: "IN-000001",
+//     ProjectId: "000000000011258",
+//     ProjectName: "Ploughing the field",
+//     CreatedBy: "Manisha Verma",
+//     CreatedOn: "4/2/2024 12:00:00 AM",
+// },
+// {
+//     interactionId: "IN-000002",
+//     ProjectId: "Y.IN2101358",
+//     ProjectName: "Sowing the seeds",
+//     CreatedBy: "Anjali Sharma",
+//     CreatedOn: "5/2/2024 12:00:00 AM",
+// },
+// {
+//     interactionId: "IN-000003",
+//     ProjectId: "Y.IN2200777",
+//     ProjectName: "Automation",
+//     CreatedBy: "Praneeth",
+//     CreatedOn: "5/2/2024 12:00:00 AM",
+// },
+// {
+//     interactionId: "IN-000004",
+//     ProjectId: "Y.IN2201303",
+//     ProjectName: "Manufacture",
+//     CreatedBy: "Sujit Mondal",
+//     CreatedOn: "5/2/2024 12:00:00 AM",
+// },];
 const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId }) => {
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
+    const [interactionData, setInteractionData] = useState([]);
     const [loader, setLoader] = useState(false);
     const {detailedCase} = useContext(CaseContext);
     
@@ -84,6 +85,8 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId 
     const getAllInteractions = async () => {
         try {
         const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${detailedCase?.caseId}/interactions-list`);
+        console.log("interaction data :", response.data.data);
+        setInteractionData(response.data.data);
         } catch (error) {
             console.error("error :",error);
         }
@@ -94,11 +97,12 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId 
     useEffect(() => {
         setRowsPerPage(5);
         setCurrentPageNumber(0);
+       
     }, [])
     useEffect(() => {
         const newData = interactionData?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
-    }, [rowsPerPage, currentPageNumber]);
+    }, [rowsPerPage, currentPageNumber, interactionData]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
