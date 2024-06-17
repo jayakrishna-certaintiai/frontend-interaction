@@ -1,3 +1,4 @@
+/******************************************************Company_Contacts***************************************************************************/
 import AddIcon from "@mui/icons-material/Add";
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
@@ -33,22 +34,22 @@ function CompanyContacts({
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
 
-  const fetchCompanyData = async () => {
-    try {
-      const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/get-company-list`
-      );
-      setClientsData(response1.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  // const fetchCompanyData = async () => {
+  //   try {
+  //     const response1 = await axios.get(
+  //       `${BaseURL}/api/v1/company/${localStorage.getItem(
+  //         "userid"
+  //       )}/get-company-list`
+  //     );
+  //     setClientsData(response1.data.data);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
-  useEffect(() => {
-    fetchCompanyData();
-  }, []);
+  // useEffect(() => {
+  //   fetchCompanyData();
+  // }, []);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(

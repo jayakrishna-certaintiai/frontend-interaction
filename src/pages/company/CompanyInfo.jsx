@@ -1,3 +1,4 @@
+
 import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -220,9 +221,13 @@ function CompanyInfo() {
   };
 
   useEffect(() => {
+    fetchCompanyContacts();
+  }, [])
+
+  useEffect(() => {
     if (companyId) {
-      fetchCompanyDetails();
       fetchCompanyContacts();
+      fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
     } else {

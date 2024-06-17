@@ -5,7 +5,7 @@ import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 
-const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, id }) => {
+const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, id, data }) => {
     const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
     const [isEditable, setIsEditable] = useState(false);
     const [textValue, setTextValue] = useState("");
@@ -25,20 +25,17 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, id }) => 
 
     useEffect(() => {
         getSummaryDetails();
-    }, [id]);
+    }, [id, data]);
 
     useEffect(() => {
         setTechnicalSummaryId(summaryDetails?.TechnicalSummaryId);
-    }, [summaryDetails])
+    }, [summaryDetails, data])
     useEffect(() => {
         if (isEditable && textFieldRef.current) {
             textFieldRef.current.focus();
         }
     }, [isEditable]);
 
-    const getTechnicalSummaryId = (id = null) => {
-        setTechnicalSummaryId(id);
-    };
 
     const handleEditClick = () => {
         setIsEditable(true);
