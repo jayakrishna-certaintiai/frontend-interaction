@@ -84,9 +84,8 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId 
     const getAllInteractions = async () => {
         try {
         const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${detailedCase?.caseId}/interactions-list`);
-        console.log("interaction logs :", response);
         } catch (error) {
-            console.log("error :",error);
+            console.error("error :",error);
         }
     };
     useEffect(() => {
