@@ -27,7 +27,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getProjectId })
                         <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowSummaryListing();
                             getProjectId(row?.ProjectIdentifier || "");
-                        }}>{row?.ProjectId || ""}</TableCell>
+                        }}>{row?.TechnicalSummaryIdentifier || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.ProjectName}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
