@@ -5,7 +5,7 @@ import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 
-const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, id, data }) => {
+const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, data }) => {
     const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
     const [isEditable, setIsEditable] = useState(false);
     const [textValue, setTextValue] = useState("");
@@ -25,7 +25,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, id, data 
 
     useEffect(() => {
         getSummaryDetails();
-    }, [id, data]);
+    }, [projectId]);
 
     useEffect(() => {
         setTechnicalSummaryId(summaryDetails?.TechnicalSummaryId);

@@ -92,18 +92,11 @@ function ProjectsInfo() {
   };
 
   const handleSelectedItem = (selectedItemData) => {
+    console.log(selectedItemData);
     setSelectedProject(selectedItemData);
     setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);
   };
-
-  // const projectId = data?.projectId;
-  // const companyId = data?.companyId;
-
-  // useEffect(() => {
-  //   setProjectId(selectedProject?.projectId);
-  //   setCompanyId(selectedProject?.companyId);
-  // }, [data])
 
   const handleDocumentUploadSuccess = () => {
     setShouldRefetch(true);
@@ -458,7 +451,8 @@ function ProjectsInfo() {
                 selectedTab === "Technical Summary" && (
                   <TechnicalSummaryDetail
                     data={selectedProject}
-                    projectId={details?.overview[0]?.id} />
+                    projectId={details?.overview[0]?.id} 
+                    />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Interactions" && (

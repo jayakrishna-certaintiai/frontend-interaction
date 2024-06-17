@@ -27,7 +27,6 @@ function CompanyDetailsTableBody({ filledRows }) {
   return (
     <>
       <TableBody>
-        {console.log("rows : ",rows)}
         {rows?.map((row, rowIndex) => (
           <TableRow key={row.companyId}>
             {/* <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell> */}

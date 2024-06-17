@@ -58,7 +58,6 @@ const styles = {
 };
 
 function SummaryInfoboxTable({ summaryDetails }) {
-    console.log("summaryDetails.....", summaryDetails);
     const [modalOpen, setModalOpen] = useState(false);
 
     const handleModalClose = () => {
