@@ -73,6 +73,12 @@ const CaseInteractionDetails = ({handleShowInteractionListing, interactionId, pr
         }
     ]);
 
+    useEffect(() => {
+        getInteractionDetails();
+    }, [])
+
+
+
     const handleAnswerChange = (e, id) => {
         const newQuestion = questions.map((qn) => {
             if (qn.id === id) {
@@ -84,16 +90,19 @@ const CaseInteractionDetails = ({handleShowInteractionListing, interactionId, pr
         });
         setQuestions(newQuestion);
 
-        // const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${detailedCase?.caseId}/interactions-list`);
-
-        const getInteractionDetails = async () => {
-            const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${projectId}/interaction-by-id`)
-        }
-
-        useEffect(() => {
-
-        }, [])
+        // const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${detailedCase?.caseId}/interactions-list`)        
     }
+    const getInteractionDetails = async () => {
+        try {
+        const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${projectId}/interaction-by-id`);
+        console.log("response in interactions details", response);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    
+
 
     return (
         <>

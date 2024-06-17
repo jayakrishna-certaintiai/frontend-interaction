@@ -77,6 +77,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId 
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const [interactionData, setInteractionData] = useState([]);
     const [loader, setLoader] = useState(false);
+    
     const {detailedCase} = useContext(CaseContext);
     
 
