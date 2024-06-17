@@ -2,7 +2,7 @@ import { Button, Typography } from '@mui/material';
 import { useState } from 'react';
 import OTPInput from 'react-otp-input';
 
-const SurveyOtpPage = ({ pageDetails, handleSubmit, authError }) => {
+const SurveyOtpPage = ({ pageDetails, handleSubmit, authError,pageName = "" }) => {
     const [isOtpSend, setIsOtpSend] = useState(true);
     const [otp, setOtp] = useState("");
     const [otpError, setOtpError] = useState(false);
@@ -25,7 +25,7 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, authError }) => {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1em' , marginTop:'10%', paddingBottom:'15%'}}>
             <div style={{ marginBottom: '0.5em' }}>
                 <Typography variant="body1" sx={{ marginBottom: '2em' }}>Hello {pageDetails?.name}!</Typography>
-                <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>This survey is sent by <span style={{ fontWeight: 'bold' }}>{pageDetails?.company}</span></Typography>
+                <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>This {pageName} is sent by <span style={{ fontWeight: 'bold' }}>{pageDetails?.company}</span></Typography>
                 <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>
                     To start enter OTP sent to your Email ({pageDetails?.userEmail})
                 </Typography>
