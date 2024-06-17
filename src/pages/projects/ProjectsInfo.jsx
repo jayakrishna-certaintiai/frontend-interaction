@@ -56,7 +56,7 @@ function ProjectsInfo() {
     currentState,
   } = useContext(ProjectContext);
   const [selectedTab, setSelectedTab] = useState("Financial");
-  const [data, setData] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
@@ -79,6 +79,8 @@ function ProjectsInfo() {
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
+  const [projectId, setProjectId] = useState();
+  const [companyId, setCompanyId] = useState();
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
@@ -90,12 +92,18 @@ function ProjectsInfo() {
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    setData(selectedItemData);
+    setSelectedProject(selectedItemData);
+    setProjectId(selectedItemData?.projectId);
+    setCompanyId(selectedItemData?.companyId);
   };
 
-  const projectId = data?.projectId;
-  const companyId = data?.companyId;
-  const id = data?.id;
+  // const projectId = data?.projectId;
+  // const companyId = data?.companyId;
+
+  // useEffect(() => {
+  //   setProjectId(selectedProject?.projectId);
+  //   setCompanyId(selectedProject?.companyId);
+  // }, [data])
 
   const handleDocumentUploadSuccess = () => {
     setShouldRefetch(true);
@@ -382,13 +390,13 @@ function ProjectsInfo() {
             }}
           >
             <InfoboxHeader
-              head={data?.projectName}
-              projectId={data?.projectIdentifier}
+              head={selectedProject?.projectName}
+              projectId={selectedProject?.projectIdentifier}
               page={"projects"}
               downloadPermission={isDownload}
             />
             <ProjectsInfoboxTable
-              info={data}
+              info={selectedProject}
               onSelectedChange={handleSelectedTab}
             />
           </Paper>
@@ -449,7 +457,7 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Technical Summary" && (
                   <TechnicalSummaryDetail
-                    data={data}
+                    data={selectedProject}
                     projectId={details?.overview[0]?.id} />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
@@ -466,9 +474,9 @@ function ProjectsInfo() {
                     page="project"
                     onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
                     comId={companyId}
-                    comName={data?.companyName}
+                    comName={selectedProject?.companyName}
                     projId={projectId}
-                    projName={data?.projectName}
+                    projName={selectedProject?.projectName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
