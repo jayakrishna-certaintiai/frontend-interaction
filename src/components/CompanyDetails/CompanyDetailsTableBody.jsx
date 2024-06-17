@@ -1,3 +1,4 @@
+/****************************************************Company_DetailsTable_Body*************************************************************************/
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
@@ -26,25 +27,27 @@ function CompanyDetailsTableBody({ filledRows }) {
   return (
     <>
       <TableBody>
+        {console.log("rows : ",rows)}
         {rows?.map((row, rowIndex) => (
-          <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
+          <TableRow key={row.companyId}>
+            {/* <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell> */}
             <ContactTableCell
               id={row?.contactId}
               name={
-                row?.firstName && row?.lastName
-                  ? row?.firstName + " " + row?.lastName
+                row?.firstName || row?.lastName
+                  ? (row?.firstName && row.firstName) + " " + (row?.lastName ? row.lastName : "")
                   : ""
-              }
+              } 
+              nameLength={25}
             />
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.email || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               <MoreVertIcon sx={{ color: "#9F9F9F" }} />
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

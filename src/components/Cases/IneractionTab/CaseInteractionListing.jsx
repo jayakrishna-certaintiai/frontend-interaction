@@ -1,7 +1,10 @@
 import { Box, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from '@mui/material'
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import MiniTableHeader from '../../Common/MiniTableHeader';
 import CaseInteractionListingData from './CaseInteractionListingData';
+import { BaseURL } from '../../../constants/Baseurl';
+import axios from 'axios';
+import { CaseContext } from '../../../context/CaseContext';
 const tableData = {
     columns: [
         "Interaction ID",
@@ -73,6 +76,22 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId 
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const [loader, setLoader] = useState(false);
+    const {detailedCase} = useContext(CaseContext);
+    
+
+    // const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
+
+    const getAllInteractions = async () => {
+        try {
+        const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${detailedCase?.caseId}/interactions-list`);
+        console.log("interaction logs :", response);
+        } catch (error) {
+            console.log("error :",error);
+        }
+    };
+    useEffect(() => {
+        getAllInteractions();
+    }, [])
     useEffect(() => {
         setRowsPerPage(5);
         setCurrentPageNumber(0);

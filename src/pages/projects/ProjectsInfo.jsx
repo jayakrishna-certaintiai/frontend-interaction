@@ -448,6 +448,7 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Technical Summary" && (
                   <TechnicalSummaryDetail
+                    data={data}
                     projectId={details?.overview[0]?.id} />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
