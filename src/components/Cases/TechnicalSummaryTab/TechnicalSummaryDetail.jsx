@@ -5,8 +5,7 @@ import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 
-const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, data }) => {
-    const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
+const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, data }) => {
     const [isEditable, setIsEditable] = useState(false);
     const [textValue, setTextValue] = useState("");
     const [savedText, setSavedText] = useState("");
@@ -14,7 +13,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, data }) =
     const [summaryDetails, setSummaryDetails] = useState(null);
     const getSummaryDetails = async () => {
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary`);
             setTextValue(response?.data?.data[0].TechnicalSummary);
             setSavedText(response?.data?.data[0].TechnicalSummary);
             setSummaryDetails(response?.data?.data[0]);
@@ -25,11 +24,8 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, data }) =
 
     useEffect(() => {
         getSummaryDetails();
-    }, [projectId]);
+    }, [TechnicalSummaryId]);
 
-    useEffect(() => {
-        setTechnicalSummaryId(summaryDetails?.TechnicalSummaryId);
-    }, [summaryDetails, data])
     useEffect(() => {
         if (isEditable && textFieldRef.current) {
             textFieldRef.current.focus();
@@ -48,15 +44,13 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, data }) =
     const handleSaveClick = () => {
         setSavedText(textValue);
         setIsEditable(false);
-        // Save text to local storage
-        localStorage.setItem('technicalSummaryText', textValue);
     };
 
     return (
         <>
             <Box sx={{ margin: "10px 0" }}>
                 <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
-                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{TechnicalSummaryId}
+                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{summaryDetails?.TechnicalSummaryIdentifier}
                 </Typography>
             </Box>
             <Box>
@@ -71,7 +65,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, data }) =
                     inputRef={textFieldRef}
                 />
             </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginRight: '50%', marginTop: '5px', marginLeft: "40px", marginBottom: "8px" }}>
+            {/* <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginRight: '50%', marginTop: '5px', marginLeft: "40px", marginBottom: "8px" }}>
                 {isEditable ? (
                     <Button variant="contained" onClick={handleSaveClick} sx={{
                         backgroundColor: "#29B1A8",
@@ -91,7 +85,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, projectId, data }) =
                         Edit
                     </Button>
                 )}
-            </Box>
+            </Box> */}
         </>
     );
 };
