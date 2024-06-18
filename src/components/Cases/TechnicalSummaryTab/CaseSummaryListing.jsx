@@ -15,10 +15,10 @@ const cellLinkStyle = {
     color: "#00A398",
     textDecoration: "underline",
     cursor: "pointer",
-    textAlign: "left"
+    textAlign: "center"
 };
 
-const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getProjectId }) => {
+const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSummaryId }) => {
     return (
         <>
             <TableBody>
@@ -26,7 +26,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getProjectId })
                     <TableRow key={row?.TechnicalSummaryId}>
                         <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowSummaryListing();
-                            getProjectId(row?.ProjectIdentifier || "");
+                            getTechnicalSummaryId(row?.TechnicalSummaryId || "");
                         }}>{row?.TechnicalSummaryIdentifier || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.ProjectName}</TableCell>
