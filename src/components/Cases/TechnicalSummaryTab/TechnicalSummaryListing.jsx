@@ -49,10 +49,10 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
 
     const getSummaryListing = async () => {
         let url_suffix;
-        if(usedfor == 'case'){
+        if (usedfor == 'case') {
             url_suffix = `caseId=${caseId}`;
-        } else if(usedfor == 'project'){
-            url_suffix = `projectId=${projectId}`;
+        } else if (usedfor == 'project') {
+            url_suffix = `projectIdentifier=${projectId}`;
         }
         setLoader(true);
         try {
@@ -64,7 +64,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
             console.error(error);
         }
     };
-    
+
     useEffect(() => {
         getSummaryListing();
     }, [caseId, projectId]);
