@@ -71,21 +71,27 @@ const styles = {
 //     CreatedBy: "Sujit Mondal",
 //     CreatedOn: "5/2/2024 12:00:00 AM",
 // },];
-const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId }) => {
+const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const [interactionData, setInteractionData] = useState([]);
     const [loader, setLoader] = useState(false);
     
-    const {detailedCase} = useContext(CaseContext);
+    // const {detailedCase} = useContext(CaseContext);
     
 
     // const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
 
     const getAllInteractions = async () => {
+        let url_suffix;
+        if (usedfor == 'case') {
+            url_suffix = `caseId=${caseId}`;
+        } else if (usedfor == 'project') {
+            url_suffix = `projectIdentifier=${projectId}`;
+        }
         try {
-        const response = await axios.get(`${BaseURL}/api/v1/assessment/${localStorage?.getItem("userid")}/${detailedCase?.caseId}/interactions-list`);
+        const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`);
         console.log("interaction data :", response.data.data);
         setInteractionData(response.data.data);
         } catch (error) {
@@ -94,7 +100,8 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId 
     };
     useEffect(() => {
         getAllInteractions();
-    }, [])
+    }, [caseId, projectId]);
+
     useEffect(() => {
         setRowsPerPage(5);
         setCurrentPageNumber(0);
@@ -122,7 +129,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleProjectId 
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
-                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleProjectId={handleProjectId} rowData={filteredData} />
+                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />
                         </Table>
                         {loader && (
                             <div

@@ -173,7 +173,7 @@ function CaseDetails() {
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Interaction" && (
-                  <Interaction />
+                  <Interaction usedfor={'case'} caseId={detailedCase?.caseId}/>
                 )}
               {selectedTab === "Surveys" && (
                 showSurveysListing ?

@@ -1,23 +1,29 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import CaseInteractionListing from "./CaseInteractionListing"
 import CaseInteractionDetails from './CaseInteractionDetails';
 
-const Interaction = () => {
+const Interaction = ({ usedfor, caseId, projectId }) => {
     const [showIntercationListing, setShowInteractionListingPage] = useState(true);
-    const [projectId, setProjectId] = useState("");
+    const [interactionId, setInteractionId] = useState();
+    const [intrIndentifier, setIntrIndentifier] = useState();
 
     const handleShowInteractionListing = () => {
         setShowInteractionListingPage(!showIntercationListing);
     }
 
-    const handleProjectId = (id = null) => {
-        setProjectId(id);
+    const handleInteractionId = (id = null, indentifier=null) => {
+        setInteractionId(id);
+        setIntrIndentifier(indentifier);
     }
+
+    useEffect(()=>{
+        setShowInteractionListingPage(true);
+    },[caseId,projectId]);
 
     
     return (
         <>
-            {showIntercationListing ? <CaseInteractionListing handleShowInteractionListing={handleShowInteractionListing} handleProjectId={handleProjectId} /> : <CaseInteractionDetails handleShowInteractionListing={handleShowInteractionListing} projectId={projectId} />}
+            {showIntercationListing ? <CaseInteractionListing handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} usedfor={usedfor} caseId={caseId} projectId={projectId}/> : <CaseInteractionDetails handleShowInteractionListing={handleShowInteractionListing} interactionId={interactionId} intrIndentifier={intrIndentifier}/>}
         </>
     )
 }
