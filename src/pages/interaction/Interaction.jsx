@@ -34,6 +34,7 @@ const Interaction = () => {
     const [cipher, setCipher] = useState();
     const [lastSaved, SetLastSaved] = useState();
     const [thankYouPage, setThankYouPage] = useState(false);
+    const [isOtpSend, setIsOtpSend] = useState(false);
 
     const verifyUrl = async () => {
         try {
@@ -42,7 +43,6 @@ const Interaction = () => {
             );
             setUrlValid(true);
             setPageDetails(response?.data?.data);
-            setCipher(response?.data?.data?.cipher);
         } catch (error) {
             setUrlValid(false);
             setVerifyMessage(error?.response?.data?.message || 'Server error!');
@@ -52,6 +52,24 @@ const Interaction = () => {
     useEffect(() => {
         verifyUrl();
     }, []);
+
+    const handleGenarateOtp = async () => {
+        toast.loading("Sending Otp...");
+        try {
+            const response = await axios.get(
+                `${BaseURL}/api/v1/assessment/${verifycode}/authenticate?genarateotp=true`,
+            );
+            setCipher(response?.data?.data?.cipher);
+            setIsOtpSend(true);
+            toast.dismiss();
+            toast.success(`Otp send successfully`);
+        } catch (error) {
+            setIsOtpSend(false);
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to send otp!');
+            console.error(error);
+        }
+    }
 
     const verifyOtp = async (otp) => {
         toast.loading('Verifying otp...');
@@ -192,6 +210,8 @@ const Interaction = () => {
                         handleSubmit={handleOtpSubmit}
                         authError={authOtpError}
                         pageName={"interaction"}
+                        handleGenarateOtp={handleGenarateOtp}
+                        isOtpSend={isOtpSend}
                     />
                 }
 
