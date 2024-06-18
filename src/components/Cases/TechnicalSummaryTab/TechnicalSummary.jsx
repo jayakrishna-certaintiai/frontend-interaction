@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import TechnicalSummaryListing from './TechnicalSummaryListing';
 import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 
-const TechnicalSummary = () => {
+const TechnicalSummary = ({usedfor, caseId, projectId}) => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
   const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
 
@@ -19,7 +19,7 @@ const TechnicalSummary = () => {
   return (
     <>
       <Box>
-        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} />}
+        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId}/> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId}/>}
       </Box>
     </>
   )

@@ -39,19 +39,24 @@ const styles = {
     },
 };
 
-const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummaryId }) => {
+const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummaryId, usedfor, caseId, projectId }) => {
     const [search, setSearch] = useState("");
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
-    const { detailedCase } = useContext(CaseContext);
     const [summaryData, setSummaryData] = useState([]);
     const [loader, setLoader] = useState(false);
 
     const getSummaryListing = async () => {
+        let url_suffix;
+        if(usedfor == 'case'){
+            url_suffix = `caseId=${caseId}`;
+        } else if(usedfor == 'project'){
+            url_suffix = `projectId=${projectId}`;
+        }
         setLoader(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?caseId=${detailedCase?.caseId}`);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${url_suffix}`);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
@@ -59,10 +64,10 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
             console.error(error);
         }
     };
-
+    
     useEffect(() => {
         getSummaryListing();
-    }, [detailedCase?.caseId]);
+    }, [caseId, projectId]);
 
     const handleSearch = (value) => {
         setSearch(value);
