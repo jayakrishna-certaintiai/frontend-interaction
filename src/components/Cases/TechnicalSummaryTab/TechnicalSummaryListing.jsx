@@ -47,11 +47,12 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getProjectId }) => 
     const { detailedCase } = useContext(CaseContext);
     const [summaryData, setSummaryData] = useState([]);
     const [loader, setLoader] = useState(false);
+    // const [caseId, setCaseId] = useState("");
 
     const getSummaryListing = async () => {
         setLoader(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/summarylist`);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?caseId=${detailedCase?.caseId}`);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
@@ -70,7 +71,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getProjectId }) => 
 
     useEffect(() => {
         const filtered = summaryData.filter((data) =>
-            data?.TechnicalSummaryId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
             data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
             data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||

@@ -5,7 +5,7 @@ import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 
 const TechnicalSummary = () => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
-  const [projectId, setProjectId] = useState("");
+  const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
 
   const handleShowSummaryListing = () => {
 
@@ -13,13 +13,13 @@ const TechnicalSummary = () => {
   }
 
   const getProjectId = (id = null) => {
-    setProjectId(id);
+    setTechnicalSummaryId(id);
   }
 
   return (
     <>
       <Box>
-        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getProjectId={getProjectId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} projectId={projectId} />}
+        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getProjectId={getProjectId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} />}
       </Box>
     </>
   )
