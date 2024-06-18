@@ -5,15 +5,22 @@ import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 
-const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, data }) => {
+const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, usedfor, projectId, caseId }) => {
     const [isEditable, setIsEditable] = useState(false);
     const [textValue, setTextValue] = useState("");
     const [savedText, setSavedText] = useState("");
     const textFieldRef = useRef(null);
     const [summaryDetails, setSummaryDetails] = useState(null);
+
     const getSummaryDetails = async () => {
+        let url_suffix;
+        if (usedfor == 'case') {
+            url_suffix = `caseId=${caseId}`;
+        } else if (usedfor == 'project') {
+            url_suffix = `projectIdentifier=${projectId}`;
+        }
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary`);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary??${url_suffix}`);
             setTextValue(response?.data?.data[0].TechnicalSummary);
             setSavedText(response?.data?.data[0].TechnicalSummary);
             setSummaryDetails(response?.data?.data[0]);
@@ -24,7 +31,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
 
     useEffect(() => {
         getSummaryDetails();
-    }, [TechnicalSummaryId]);
+    }, [TechnicalSummaryId, caseId, projectId]);
 
     useEffect(() => {
         if (isEditable && textFieldRef.current) {
@@ -50,7 +57,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
         <>
             <Box sx={{ margin: "10px 0" }}>
                 <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
-                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{summaryDetails?.TechnicalSummaryIdentifier}
+                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{summaryDetails?.TechnicalSummaryId}
                 </Typography>
             </Box>
             <Box>

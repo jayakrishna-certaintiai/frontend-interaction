@@ -15,7 +15,7 @@ const cellLinkStyle = {
     color: "#00A398",
     textDecoration: "underline",
     cursor: "pointer",
-    textAlign: "left"
+    textAlign: "center"
 };
 
 const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSummaryId }) => {
