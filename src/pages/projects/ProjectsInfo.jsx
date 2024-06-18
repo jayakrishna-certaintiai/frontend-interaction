@@ -30,6 +30,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import TechnicalSummaryDetail from "../../components/Cases/TechnicalSummaryTab/TechnicalSummaryDetail";
 import CaseInteractionDetails from "../../components/Cases/IneractionTab/CaseInteractionDetails";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
+import Interaction from "../../components/Cases/IneractionTab/Interaction";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -457,7 +458,8 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Interactions" && (
                   // <TechnicalSummaryDetail
-                  <CaseInteractionDetails handleShowInteractionListing={() => { }} interactionId={interactionId} />
+                  // <CaseInteractionDetails handleShowInteractionListing={() => { }} interactionId={interactionId} />
+                  <Interaction usedfor={'project'} projectId={details?.overview[0]?.id}/>
 
                 )}
 

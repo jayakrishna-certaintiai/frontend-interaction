@@ -19,7 +19,7 @@ const styles = {
 
 
 
-const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId }) => {
+const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, intrIndentifier }) => {
     const [message, setMessage] = useState("");
     const [questionAnswers, setQuestionAnswers] = useState([]);
 
@@ -30,9 +30,7 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId })
         setQuestionAnswers(response?.data?.data?.interactionDetails)
         console.log("response", response?.data?.data?.interactionDetails);
     };
-    // useEffect(() => {
-    //     getInteractionDetails();
-    // }, [])
+
     useEffect(() => {
         getInteractionDetails();
     }, [interactionId]);
@@ -41,8 +39,7 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId })
         <>
             <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
                 <Box>
-                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer", '&:hover': { textDecoration: 'underline', }, }} onClick={handleShowInteractionListing}>Interactions {">"} {interactionId}</Typography>
-                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }}>Project {">"} Proj0003 {" "} {message}</Typography>
+                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowInteractionListing}><span style={{ color: "#29B1A8", cursor: "pointer" , textDecoration:"underline" }}>Interactions {">"}</span> {intrIndentifier}</Typography>
                     <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
                         {questionAnswers?.map((qn) => (
                             <Box sx={{ display: "flex", flexDirection: "column", boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px", marginBottom: "10px", padding: "10px", borderRadius: "5px" }} key={qn?.id}>

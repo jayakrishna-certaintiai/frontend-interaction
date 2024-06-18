@@ -27,7 +27,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                     <TableRow key={row?.interactionsIdentifier}>
                         <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowInteractionListing();
-                            handleInteractionId(row?.interactionId || "");
+                            handleInteractionId(row?.interactionId || "", row?.interactionsIdentifier);
                         }}>{row?.interactionsIdentifier || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.projectName}</TableCell>
