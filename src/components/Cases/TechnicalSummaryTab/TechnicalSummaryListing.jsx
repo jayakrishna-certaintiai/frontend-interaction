@@ -39,7 +39,7 @@ const styles = {
     },
 };
 
-const TechnicalSummaryListing = ({ handleShowSummaryListing, getProjectId }) => {
+const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummaryId }) => {
     const [search, setSearch] = useState("");
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [filteredData, setFilteredData] = useState([]);
@@ -47,7 +47,6 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getProjectId }) => 
     const { detailedCase } = useContext(CaseContext);
     const [summaryData, setSummaryData] = useState([]);
     const [loader, setLoader] = useState(false);
-    // const [caseId, setCaseId] = useState("");
 
     const getSummaryListing = async () => {
         setLoader(true);
@@ -103,7 +102,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getProjectId }) => 
             <TableContainer sx={{ height: 300 }}>
                 <Table stickyHeader aria-label="simple table">
                     <MiniTableHeader tableData={tableData} />
-                    <CaseSummaryListing handleShowSummaryListing={handleShowSummaryListing} getProjectId={getProjectId} rowData={filteredData} />
+                    <CaseSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} rowData={filteredData} />
                 </Table>
                 {loader && (
                     <div style={{ display: "flex", justifyContent: "center", marginTop: "50px", minHeight: "380px" }}>

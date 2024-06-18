@@ -12,14 +12,14 @@ const TechnicalSummary = () => {
     setShowSummaryListingPage(!showSummaryListingTab);
   }
 
-  const getProjectId = (id = null) => {
+  const getTechnicalSummaryId = (id = null) => {
     setTechnicalSummaryId(id);
   }
 
   return (
     <>
       <Box>
-        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getProjectId={getProjectId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} />}
+        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} />}
       </Box>
     </>
   )
