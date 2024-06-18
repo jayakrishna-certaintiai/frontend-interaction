@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import CaseInteractionListing from "./CaseInteractionListing"
 import CaseInteractionDetails from './CaseInteractionDetails';
 
@@ -15,6 +15,10 @@ const Interaction = ({ usedfor, caseId, projectId }) => {
         setInteractionId(id);
         setIntrIndentifier(indentifier);
     }
+
+    useEffect(()=>{
+        setShowInteractionListingPage(true);
+    },[caseId,projectId]);
 
     
     return (

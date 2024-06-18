@@ -1,5 +1,5 @@
 import { Box, Paper } from '@mui/material';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import TechnicalSummaryListing from './TechnicalSummaryListing';
 import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 
@@ -15,6 +15,10 @@ const TechnicalSummary = ({ usedfor, caseId, projectId }) => {
   const getTechnicalSummaryId = (id = null) => {
     setTechnicalSummaryId(id);
   }
+
+  useEffect(() => {
+    setShowSummaryListingPage(true);
+  }, [caseId, projectId]);
 
   return (
     <>
