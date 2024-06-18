@@ -1,25 +1,29 @@
 import { Box, Paper } from '@mui/material';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import TechnicalSummaryListing from './TechnicalSummaryListing';
 import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 
-const TechnicalSummary = () => {
+const TechnicalSummary = ({ usedfor, caseId, projectId }) => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
-  const [projectId, setProjectId] = useState("");
+  const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
 
   const handleShowSummaryListing = () => {
 
     setShowSummaryListingPage(!showSummaryListingTab);
   }
 
-  const getProjectId = (id = null) => {
-    setProjectId(id);
+  const getTechnicalSummaryId = (id = null) => {
+    setTechnicalSummaryId(id);
   }
+
+  useEffect(() => {
+    setShowSummaryListingPage(true);
+  }, [caseId, projectId]);
 
   return (
     <>
       <Box>
-        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getProjectId={getProjectId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} projectId={projectId} />}
+        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId} />}
       </Box>
     </>
   )
