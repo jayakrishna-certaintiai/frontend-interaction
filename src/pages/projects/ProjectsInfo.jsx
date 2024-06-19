@@ -97,7 +97,7 @@ function ProjectsInfo() {
     console.log("ProjectId", ProjectId);
     console.log("SelectedTab", SelectedTab);
     setProjectId(ProjectId);
-  setSelectedTab(SelectedTab);
+  setSelectedTab(SelectedTab || "Financial");
   },[])
   
 
