@@ -43,7 +43,7 @@ function CaseDetails() {
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Surveys", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F035", "P000000003") },
-    { name: "Interaction", isAuth: useHasAccessToFeature("F035", "P000000003") },
+    { name: "Project Interactions", isAuth: useHasAccessToFeature("F035", "P000000003") },
   ];
 
   useEffect(() => {
@@ -169,11 +169,11 @@ function CaseDetails() {
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Technical Summary" && (
-                  <TechnicalSummary usedfor={'case'} caseId={detailedCase?.caseId}/>
+                  <TechnicalSummary usedfor={'case'} caseId={detailedCase?.caseId} />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
-                selectedTab === "Interaction" && (
-                  <Interaction usedfor={'case'} caseId={detailedCase?.caseId}/>
+                selectedTab === "Project Interactions" && (
+                  <Interaction usedfor={'case'} caseId={detailedCase?.caseId} />
                 )}
               {selectedTab === "Surveys" && (
                 showSurveysListing ?

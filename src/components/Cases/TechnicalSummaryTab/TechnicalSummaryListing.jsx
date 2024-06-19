@@ -12,6 +12,7 @@ const tableData = {
         "Technical Summary ID",
         "Project ID",
         "Project Name",
+        "Status",
         "Created On",
         "Created By",
     ]

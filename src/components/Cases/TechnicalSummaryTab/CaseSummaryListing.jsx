@@ -1,12 +1,13 @@
 
 import { TableBody, TableCell, TableRow } from '@mui/material'
 import React from 'react';
+import SummaryHistoryList from '../TechnicalSummaryTab/SummaryHistoryList';
 
 const cellStyle = {
     whiteSpace: "nowrap",
     borderRight: "1px solid #ddd",
     textAlign: "center",
-    py: 1.8,
+    py: 1.2,
     fontSize: "12px",
 };
 
@@ -28,8 +29,20 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                             handleShowSummaryListing();
                             getTechnicalSummaryId(row?.TechnicalSummaryId || "");
                         }}>{row?.TechnicalSummaryIdentifier || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.ProjectId || ""}</TableCell>
-                        <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.ProjectName}</TableCell>
+                        <TableCell sx={cellStyle}>
+                            {row?.ProjectId ? (
+                                <SummaryHistoryList
+                                    title={row?.ProjectId}
+                                    redirectTo="/projects/info"
+                                    projectId={row?.projectIdentifier}
+                                // TechnicallSummaryId={row?.TechnicalSummaryId}
+                                />
+                            ) : (
+                                ""
+                            )}
+                        </TableCell>
+                        <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.ProjectName}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.Status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedBy || ""}</TableCell>
                     </TableRow>
