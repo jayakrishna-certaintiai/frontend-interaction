@@ -471,7 +471,7 @@ function ProjectsInfo() {
                   <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id} />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
-                selectedTab === "Project Interactions" && (
+                selectedTab === "Interactions" && (
                   // <TechnicalSummaryDetail
                   // <CaseInteractionDetails handleShowInteractionListing={() => { }} interactionId={interactionId} />
                   <Interaction usedfor={'project'} projectId={details?.overview[0]?.id} />
