@@ -1,6 +1,8 @@
 
 import { TableBody, TableCell, TableRow } from '@mui/material'
 import React from 'react';
+import CaseProjectRedirect from './CaseProjectRedirect';
+import ProjectTableCell from '../../Common/ProjectTableCell';
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -29,7 +31,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                             handleShowInteractionListing();
                             handleInteractionId(row?.interactionId || "", row?.interactionsIdentifier);
                         }}>{row?.interactionsIdentifier || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
+                        <ProjectTableCell id={row.projectIdentifier} name={row?.projectName} tabName={""}>{row?.projectId}</ProjectTableCell>
                         <TableCell sx={cellStyle}>{row?.projectName}</TableCell>
                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sentDate || ""}</TableCell>
