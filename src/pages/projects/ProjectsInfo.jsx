@@ -31,6 +31,7 @@ import TechnicalSummaryDetail from "../../components/Cases/TechnicalSummaryTab/T
 import CaseInteractionDetails from "../../components/Cases/IneractionTab/CaseInteractionDetails";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
+import { useLocation } from "react-router-dom";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -87,6 +88,18 @@ function ProjectsInfo() {
     "Recently Viewed": false,
   });
   const [interactionId, setInteractionId] = useState("");
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  // queryParams.get('verifycode');
+  const ProjectId = queryParams.get('projectId');
+  const SelectedTab = queryParams.get('tabName');
+  useEffect(() => {
+    console.log("ProjectId", ProjectId);
+    console.log("SelectedTab", SelectedTab);
+    setProjectId(ProjectId);
+  setSelectedTab(SelectedTab);
+  },[])
+  
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -113,8 +126,8 @@ function ProjectsInfo() {
 
   const fetchData = async () => {
     try {
-      console.log("ProjectId", projectId);
-      console.log("CompanyId", companyId);
+      // console.log("ProjectId", projectId);
+      // console.log("CompanyId", companyId);
       if (projectId && companyId) {
         const results = await Promise.allSettled([
           axios.get(

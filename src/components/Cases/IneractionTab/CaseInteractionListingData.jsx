@@ -24,14 +24,14 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
     return (
         <>
             <TableBody>
-                {console.log("interaction data :", rowData)}
+                
                 {rowData?.map((row) => (
                     <TableRow key={row?.interactionsIdentifier}>
                         <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowInteractionListing();
                             handleInteractionId(row?.interactionId || "", row?.interactionsIdentifier);
                         }}>{row?.interactionsIdentifier || ""}</TableCell>
-                        <ProjectTableCell id={row.projectIdentifier} name={row?.projectName} tabName={""}>{row?.projectId}</ProjectTableCell>
+                        <ProjectTableCell id={row.projectIdentifier} name={row?.projectId} tabName={"Interactions"} />
                         <TableCell sx={cellStyle}>{row?.projectName}</TableCell>
                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sentDate || ""}</TableCell>
