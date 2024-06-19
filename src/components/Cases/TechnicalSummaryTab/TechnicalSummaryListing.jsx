@@ -7,16 +7,16 @@ import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import { CaseContext } from '../../../context/CaseContext';
 
-const tableData = {
-    columns: [
-        "Technical Summary ID",
-        "Project ID",
-        "Project Name",
-        "Status",
-        "Created On",
-        "Created By",
-    ]
-};
+
+const columns = [
+    "Technical Summary ID",
+    "Summary History",
+    "Project ID",
+    "Project Name",
+    "Status",
+    "Created On",
+    "Created By",
+];
 
 const styles = {
     inputBase: {
@@ -47,6 +47,8 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const [summaryData, setSummaryData] = useState([]);
     const [loader, setLoader] = useState(false);
+
+
 
     const getSummaryListing = async () => {
         let url_suffix;
@@ -96,6 +98,14 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
         setCurrentPageNumber(0);
     };
 
+    const filteredColumns = (usedfor === 'project')
+        ? columns.filter(column => column !== "Summary History")
+        : columns;
+
+    const tableData = {
+        columns: filteredColumns
+    };
+
     return (
         <>
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
@@ -107,8 +117,8 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
 
             <TableContainer sx={{ height: 300 }}>
                 <Table stickyHeader aria-label="simple table">
-                    <MiniTableHeader tableData={tableData} />
-                    <CaseSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} rowData={filteredData} />
+                    <MiniTableHeader tableData={tableData} usedfor={usedfor} />
+                    <CaseSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} rowData={filteredData} usedfor={usedfor} />
                 </Table>
                 {loader && (
                     <div style={{ display: "flex", justifyContent: "center", marginTop: "50px", minHeight: "380px" }}>
