@@ -73,7 +73,7 @@ function SummaryInfoboxTable({ summaryDetails }) {
                             <TableRow>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Technical Summary ID</TableCell>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Created By</TableCell>
-                                <TableCell sx={{ ...styles.tableHeadCell }}>Creation Time</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Created On</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>

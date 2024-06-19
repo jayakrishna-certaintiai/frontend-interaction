@@ -11,14 +11,18 @@ const tableData = {
   columns: [
     "Name",
     "Title",
-    "Role",
-    "Client",
+    // "Role",
+    // "Client",
+    "Hourly Rate",
+    "Total Hours",
     "Status",
     "Start Date",
     "End Date",
-    "Phone",
+    // "Phone",
     "Email Address",
-    "",
+    "R&D Hours",
+    "R&D Expense",
+    "R&D Description",
   ],
   rows: [
     {

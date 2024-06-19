@@ -20,14 +20,14 @@ const cellLinkStyle = {
   textAlign: "left",
 };
 
-const ProjectTableCell = ({ id, name }) => {
+const ProjectTableCell = ({ id, name, tabName="" }) => {
   const navigate = useNavigate();
 
   const handleClick = (e, id) => {
     e.stopPropagation();
     (async () => {
       await postRecentlyViewed(id, "projects");
-      navigate(`/projects/info?projectId=${encodeURIComponent(id)}`);
+      navigate(`/projects/info?projectId=${encodeURIComponent(id)}&tabName=${tabName}`);
     })();
   };
 

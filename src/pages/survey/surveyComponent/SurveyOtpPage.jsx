@@ -51,17 +51,17 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
             <div style={{ marginBottom: '0.5em' }}>
                 <Typography variant="body1" sx={{ marginBottom: '2em' }}>Hello {pageDetails?.name}!</Typography>
                 <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>This {pageName} is sent by 
-                &nbsp;<span style={{ fontWeight: 'bold' }}>{pageDetails?.company}</span> for projectId-
-                <span style={{ fontWeight: 'bold' }}>{pageDetails?.projectId}</span> and projectName-
-                <span style={{ fontWeight: 'bold' }}>{pageDetails?.projectName}</span>.
+                &nbsp;<span style={{ fontWeight: 'bold' }}>{pageDetails?.company}</span> for projectId
+                &nbsp;<span style={{ fontWeight: 'bold' }}>{pageDetails?.projectId}</span> and projectName
+                &nbsp;<span style={{ fontWeight: 'bold' }}>{pageDetails?.projectName}</span>.
                 </Typography>
                 {!isOtpSend ?
                     <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>
-                        To start please genarate OTP which will sent to your Email ({pageDetails?.userEmail}).
+                        Please start by generating an OTP, which will be sent to your Email ({pageDetails?.userEmail}).
                     </Typography>
                     :
                     <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>
-                        OTP has sent to your Email ({pageDetails?.userEmail}).
+                        The OTP has been sent to your Email ({pageDetails?.userEmail}).
                     </Typography>
                 }
             </div>

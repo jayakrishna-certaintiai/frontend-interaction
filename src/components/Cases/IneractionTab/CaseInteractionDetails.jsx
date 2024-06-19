@@ -37,15 +37,23 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
 
     return (
         <>
-            <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
-                <Box>
-                    <Typography sx={{ fontFamily: "Poppins", fontWeight: "400", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowInteractionListing}><span style={{ color: "#29B1A8", cursor: "pointer" , textDecoration:"underline" }}>Interactions {">"}</span> {intrIndentifier}</Typography>
-                    <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
+            <Box sx={{ display: "flex", flexDirection: "row", }}>
+                <Box sx={{ width: "100%" }}>
+                    <Typography sx={{ fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowInteractionListing}>
+                        <span 
+                        style={{ color: "#29B1A8", cursor: "pointer", }}
+                        onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} 
+                        onMouseLeave={(e) => e.target.style.textDecoration = 'none'}
+                        >Interactions{">"}
+                        </span> 
+                        {intrIndentifier}
+                    </Typography>
+                    <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", overflowY: "auto" }}>
                         {questionAnswers?.map((qn) => (
                             <Box sx={{ display: "flex", flexDirection: "column", boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px", marginBottom: "10px", padding: "10px", borderRadius: "5px" }} key={qn?.id}>
                                 <Box width={"97%"}>{qn?.question}</Box>
                                 <Box width={"97%"}>
-                                    <MultiLineTextField value={qn?.answer} width="10rem" />
+                                    <MultiLineTextField value={qn?.answer} />
                                 </Box>
                             </Box>
                         ))}
