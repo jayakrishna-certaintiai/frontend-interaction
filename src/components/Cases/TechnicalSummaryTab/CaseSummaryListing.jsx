@@ -1,7 +1,6 @@
 
 import { TableBody, TableCell, TableRow } from '@mui/material'
 import React from 'react';
-import { redirect } from 'react-router-dom';
 import SummaryHistoryList from '../TechnicalSummaryTab/SummaryHistoryList';
 
 const cellStyle = {
@@ -35,7 +34,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                                 <SummaryHistoryList
                                     title={row?.ProjectId}
                                     redirectTo="/projects/info"
-                                // projectId={row?.ProjectId}
+                                    projectId={row?.projectIdentifier}
                                 // TechnicallSummaryId={row?.TechnicalSummaryId}
                                 />
                             ) : (

@@ -46,7 +46,7 @@ function ProjectsInfo() {
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
-    { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
+    { name: "Project Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -456,7 +456,7 @@ function ProjectsInfo() {
                   <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id} />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
-                selectedTab === "Interactions" && (
+                selectedTab === "Project Interactions" && (
                   // <TechnicalSummaryDetail
                   // <CaseInteractionDetails handleShowInteractionListing={() => { }} interactionId={interactionId} />
                   <Interaction usedfor={'project'} projectId={details?.overview[0]?.id} />
