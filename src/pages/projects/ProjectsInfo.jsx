@@ -56,7 +56,7 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
-  const [selectedTab, setSelectedTab] = useState("Financial");
+  const [selectedTab, setSelectedTab] = useState("Technical Summary");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
@@ -453,13 +453,13 @@ function ProjectsInfo() {
                   //   data={selectedProject}
                   //   projectId={details?.overview[0]?.id} 
                   //   />
-                  <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id}/>
+                  <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id} />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Interactions" && (
                   // <TechnicalSummaryDetail
                   // <CaseInteractionDetails handleShowInteractionListing={() => { }} interactionId={interactionId} />
-                  <Interaction usedfor={'project'} projectId={details?.overview[0]?.id}/>
+                  <Interaction usedfor={'project'} projectId={details?.overview[0]?.id} />
 
                 )}
 

@@ -114,7 +114,7 @@ function ActivitySection({ data }) {
                         {activity?.interactionSubject?.length <= 20
                           ? activity?.interactionSubject
                           : activity?.interactionSubject?.substring(0, 20) +
-                            "..."}
+                          "..."}
                       </Typography>
                     </Typography>
                     <Typography sx={textStyle}>
