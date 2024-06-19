@@ -2,6 +2,8 @@
 import { TableBody, TableCell, TableRow } from '@mui/material'
 import React from 'react';
 import SummaryHistoryList from '../TechnicalSummaryTab/SummaryHistoryList';
+import NavigationWithId from '../../Common/NavigationWithId';
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -19,7 +21,9 @@ const cellLinkStyle = {
     textAlign: "center"
 };
 
-const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSummaryId }) => {
+const iconStyle = { fontSize: "20px", color: "#9F9F9F" };
+
+const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSummaryId, usedfor }) => {
     return (
         <>
             <TableBody>
@@ -28,18 +32,15 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                         <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowSummaryListing();
                             getTechnicalSummaryId(row?.TechnicalSummaryId || "");
-                        }}>{row?.TechnicalSummaryIdentifier || ""}</TableCell>
+                        }}>{row?.TechnicalSummaryIdentifier || ""}
+                        </TableCell>
+                        {usedfor == 'case' && <TableCell sx={cellStyle}>
+                            <NavigationWithId route={`/projects/info?projectId=${row?.ProjectIdentifier}&tabName=Technical Summary`}>
+                                <OpenInNewIcon sx={iconStyle} />
+                            </NavigationWithId>
+                        </TableCell>}
                         <TableCell sx={cellStyle}>
-                            {row?.ProjectId ? (
-                                <SummaryHistoryList
-                                    title={row?.ProjectId}
-                                    redirectTo="/projects/info"
-                                    projectId={row?.projectIdentifier}
-                                // TechnicallSummaryId={row?.TechnicalSummaryId}
-                                />
-                            ) : (
-                                ""
-                            )}
+                            {row?.ProjectId}
                         </TableCell>
                         <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.ProjectName}</TableCell>
                         <TableCell sx={cellStyle}>{row?.Status || ""}</TableCell>

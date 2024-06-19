@@ -56,7 +56,7 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
-  const [selectedTab, setSelectedTab] = useState("Technical Summary");
+  const [selectedTab, setSelectedTab] = useState("Financial");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
