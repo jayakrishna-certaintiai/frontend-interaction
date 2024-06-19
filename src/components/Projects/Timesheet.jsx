@@ -11,10 +11,11 @@ const tableData = {
     "Status",
     "Timesheet",
     "Uploaded On",
+    "Total Hours"
     // "Workbench ID",
-    "R&D Hours",
-    "R&D Expense",
-    "Uncertain Hours",
+    // "R&D Hours",
+    // "R&D Expense",
+    // "Uncertain Hours",
     // "Reconciled Hours",
   ],
   rows: [
@@ -116,7 +117,7 @@ function Timesheet({ data, latestUpdateTime, modifiedBy }) {
         >
           <Table stickyHeader aria-label="simple table">
             <PanelTableHeader tableData={tableData} />
-            <MiniTimesheetTableBody filledRows={filteredProjectTimeheet}  rowsPerPage={rowsPerPage} />
+            <MiniTimesheetTableBody filledRows={filteredProjectTimeheet} rowsPerPage={rowsPerPage} />
           </Table>
         </TableContainer>
         <TablePagination

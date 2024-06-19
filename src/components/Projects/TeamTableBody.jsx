@@ -8,7 +8,7 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
-  py: 0.5,
+  py: 1.5,
   fontSize: "12px",
 };
 
@@ -33,15 +33,18 @@ function TeamTableBody({ filledRows, rowsPerPage }) {
             {/* <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell> */}
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {/* <Link to="/projects/info"> */}
-                {row?.contactFirstName && row?.contactLastName
-                  ? row.contactFirstName + " " + row.contactLastName
-                  : ""}
+              {row?.contactFirstName && row?.contactLastName
+                ? row.contactFirstName + " " + row.contactLastName
+                : ""}
               {/* </Link> */}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.companyName || ""}</TableCell> */}
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.companyName || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.status || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{FormatDatetime(row?.startDate) || ""}</TableCell>
             <TableCell sx={cellStyle}>{FormatDatetime(row?.EndDate) || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>

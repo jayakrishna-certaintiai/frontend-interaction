@@ -35,8 +35,8 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
               {/* <Link to="/projects/info"> */}
               {row?.timesheetMonth && row?.timesheetYear
                 ? row?.timesheetMonth?.substring(0, 3) +
-                  " " +
-                  row?.timesheetYear
+                " " +
+                row?.timesheetYear
                 : ""}
               {/* </Link> */}
             </TableCell>
@@ -53,14 +53,15 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
+            <TableCell sx={cellStyle}>{row?.totalHours || ""}</TableCell>
             {/* <TableCell sx={cellStyle}>
               {row?.reconciliationIdentifier || ""}
             </TableCell> */}
-            <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.uncertainHours !== undefined ? row.uncertainHours : ""}
-            </TableCell>
+            </TableCell> */}
             {/* <TableCell sx={cellStyle}>
               {row?.reconciledHours !== undefined ? row.reconciledHours : ""}
             </TableCell> */}
