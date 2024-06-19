@@ -80,7 +80,7 @@ function ProjectsInfo() {
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
-  const [projectId, setProjectId] = useState();
+  const [projectId, setProjectId] = useState("");
   const [companyId, setCompanyId] = useState();
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
@@ -113,6 +113,8 @@ function ProjectsInfo() {
 
   const fetchData = async () => {
     try {
+      console.log("ProjectId", projectId);
+      console.log("CompanyId", companyId);
       if (projectId && companyId) {
         const results = await Promise.allSettled([
           axios.get(
