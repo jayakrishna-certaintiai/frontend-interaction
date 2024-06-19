@@ -3,6 +3,7 @@ import React from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import LineChart from "../Common/LineChart";
 import UpdationDetails from "../Common/UpdationDetails";
+import CustomLineChart from "./CustomLineChart";
 
 const styles = {
   label: {
@@ -78,12 +79,8 @@ function Financial({
           </Box>
         </Box>
         <Box sx={{ px: 1 }}>
-          <LineChart
-            totalBudget={totalBudget}
-            totalExpense={totalExpense}
-            rndExpense={rndExpense}
-            date={date}
-          />
+        
+          <CustomLineChart totalBudget={totalBudget} totalExpense={totalExpense} rndExpense={rndExpense} date={data} />
         </Box>
       </Box>
     </>
