@@ -24,6 +24,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import TimesheetProject from "../../components/Timesheets/TimesheetProject";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -457,6 +458,15 @@ function TimesheetDetails() {
               onSelectedChange={handleSelectedTab}
               selectedTab={selectedTab}
             />
+            {useHasAccessToFeature("F024", "P000000008") &&
+              selectedTab === "Projects" && (
+                <>
+                  <TimesheetProject
+                    timesheetId={data?.timesheetId}
+                    search={searchInput}
+                  />
+                </>
+              )}
             {useHasAccessToFeature("F024", "P000000008") &&
               selectedTab === "Tasks" && (
                 <>

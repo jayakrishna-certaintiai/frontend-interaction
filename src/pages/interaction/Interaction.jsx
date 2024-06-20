@@ -118,24 +118,26 @@ const Interaction = () => {
         verifyOtp(otp);
     };
 
-    const handleSaveAnswer = async (questionsResponse) => {
-        try {
-            const response = await axios.post(
-                `${BaseURL}/api/v1/assessment/${verifycode}/save`,
-                {
-                    cipher: cipher,
-                    answers: questionsResponse
-                }
-            );
-            SetLastSaved(response?.data?.data?.lastSaved);
-            toast.dismiss();
-            toast.success(`Answer Saved`);
-        } catch (error) {
-            toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to save answer!');
-            console.error(error);
-        }
-    };
+    // const handleSaveAnswer = async (questionsResponse) => {
+    //     try {
+    //         const response = await axios.post(
+    //             `${BaseURL}/api/v1/assessment/${verifycode}/save`,
+    //             {
+    //                 cipher: cipher,
+    //                 answers: questionsResponse
+    //             }
+    //         );
+    //         SetLastSaved(response?.data?.data?.lastSaved);
+    //         toast.dismiss();
+    //         toast.success(`Answer Saved`);
+    //     } catch (error) {
+    //         toast.dismiss();
+    //         toast.error(error?.response?.data.message || 'Failed to save answer!');
+    //         console.error(error);
+    //     }
+    // };
+    const handleSaveAnswer = () =>{
+    }
 
     const handleFinalSubmit = async (questionsResponse, cipher) => {
         try {
