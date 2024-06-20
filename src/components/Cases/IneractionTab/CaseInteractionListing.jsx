@@ -1,10 +1,11 @@
-import { Box, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from '@mui/material'
+import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from '@mui/material'
 import React, { useContext, useEffect, useState } from 'react'
 import MiniTableHeader from '../../Common/MiniTableHeader';
 import CaseInteractionListingData from './CaseInteractionListingData';
 import { BaseURL } from '../../../constants/Baseurl';
 import axios from 'axios';
 import { CaseContext } from '../../../context/CaseContext';
+import NewInteractionModal from '../../Common/NewInteractionModal';
 const tableData = {
     columns: [
         "Interaction ID",
@@ -42,46 +43,42 @@ const styles = {
         backgroundColor: "#00A398",
         "&:hover": { backgroundColor: "#00A398" },
     },
+    buttonStyle: {
+        mr: 1,
+        borderRadius: "20px",
+        textTransform: "capitalize",
+        backgroundColor: "#9F9F9F",
+        "&:hover": { backgroundColor: "#9F9F9F" },
+    }
 }
-// const interactionData = [{
-//     interactionId: "IN-000001",
-//     ProjectId: "000000000011258",
-//     ProjectName: "Ploughing the field",
-//     CreatedBy: "Manisha Verma",
-//     CreatedOn: "4/2/2024 12:00:00 AM",
-// },
-// {
-//     interactionId: "IN-000002",
-//     ProjectId: "Y.IN2101358",
-//     ProjectName: "Sowing the seeds",
-//     CreatedBy: "Anjali Sharma",
-//     CreatedOn: "5/2/2024 12:00:00 AM",
-// },
-// {
-//     interactionId: "IN-000003",
-//     ProjectId: "Y.IN2200777",
-//     ProjectName: "Automation",
-//     CreatedBy: "Praneeth",
-//     CreatedOn: "5/2/2024 12:00:00 AM",
-// },
-// {
-//     interactionId: "IN-000004",
-//     ProjectId: "Y.IN2201303",
-//     ProjectName: "Manufacture",
-//     CreatedBy: "Sujit Mondal",
-//     CreatedOn: "5/2/2024 12:00:00 AM",
-// },];
+
 const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const [interactionData, setInteractionData] = useState([]);
     const [loader, setLoader] = useState(false);
+    const [showSendInteractions, setShowSendInteractions] = useState(false);
+    const [interactionIds, setInteractionIds] = useState([]);
+    const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
     
     // const {detailedCase} = useContext(CaseContext);
     
 
     // const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
+
+    const handleSendMail = (data) => {
+        console.log(interactionIds);
+    }
+
+    const handleUploadClick = (val) => {
+        setInteractionIds([]);
+        setShowSendInteractions(true);
+    }
+
+    const handleShowSendInteractions = () => {
+        setShowSendInteractions(!showSendInteractions);
+    }
 
     const getAllInteractions = async () => {
         let url_suffix;
@@ -124,7 +121,14 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
                     <InputLabel sx={styles.label}>Case Interaction</InputLabel>
-                    
+                    <Button
+                            variant="contained"
+                            sx={styles.uploadButtonStyle}
+                            onClick={() => handleUploadClick("")}
+                            // setSelectedEmail={selectedEmail}
+                        >
+                            Send Interactions
+                        </Button>
                 </Box>
                 <Box>
                     <TableContainer sx={{ height: 300 }}>
@@ -168,6 +172,8 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     />
                 </Box>
             </Box>
+            {/* <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} /> */}
+            <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} />
         </>
     )
 }
