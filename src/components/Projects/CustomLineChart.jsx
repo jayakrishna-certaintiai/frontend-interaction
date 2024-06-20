@@ -14,9 +14,9 @@ const CustomLineChart = ({ totalBudget, totalExpense, rndExpense, date }) => {
   // Assuming that totalBudget, totalExpense, rndExpense, and date are arrays of the same length
   const data = date?.map((d, index) => ({
     date: d,
-    totalBudget: totalBudget[index],
-    totalExpense: totalExpense[index],
-    rndExpense: rndExpense[index],
+    totalBudget: (totalBudget[index] && totalBudget !== NaN) || 0,
+    totalExpense: (totalExpense[index] && totalExpense != NaN) || 0,
+    rndExpense: (rndExpense[index] && rndExpense[index] !== NaN) || 0,
   }));
 
   return (

@@ -84,12 +84,16 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleS
         .filter(q => q !== null);
 
     const handleSubmit = () => {
-        if (unanswered.length > 0) {
-            setUnansweredQuestions(unanswered);
-            setModalOpen(true);
-        } else {
-
+        if (pageName == 'interaction') {
             setConfirmationPage(true);
+        } else {
+            if (unanswered.length > 0) {
+                setUnansweredQuestions(unanswered);
+                setModalOpen(true);
+            } else {
+
+                setConfirmationPage(true);
+            }
         }
     };
 
@@ -196,7 +200,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleS
             >
                 <ArrowDownwardIcon />
             </Box>
-            <div style={{ justifyContent: 'end', paddingLeft: 10 }}>Last saved: {lastSaved} </div>
+            {!(pageName == 'interaction') && <div style={{ justifyContent: 'end', paddingLeft: 10 }}>Last saved: {lastSaved} </div>}
             <Box sx={{ textAlign: 'left', m: '0 auto', width: '95%' }}>
                 {questionsResponse?.map((question, index) => (
                     <Box key={question?.questionId}>
@@ -233,7 +237,7 @@ const SurveyQuestions = ({ questinsAswer, verifycode, cipher, lastSaved, handleS
                 ))}
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, marginTop: 3, paddingBottom: 3 }}>
-                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ ...style.stickySubmitButton, backgroundColor: unanswered?.length > 0 ? '#9e9e9e' : '#29B1A8', paddingInline: 40 }}>
+                <Button variant="contained" color="primary" onClick={handleSubmit} style={{ ...style.stickySubmitButton, backgroundColor: (pageName == 'interaction')? '#29B1A8' : (unanswered?.length > 0 ? '#9e9e9e' : '#29B1A8'), paddingInline: 40 }}>
                     Submit
                 </Button>
             </Box>

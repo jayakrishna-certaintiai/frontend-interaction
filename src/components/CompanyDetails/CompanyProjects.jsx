@@ -11,7 +11,6 @@ const tableData = {
   columns: [
     "Project Name",
     "Project ID",
-    // "Portfolio",
     "Accounting Year",
     "Project Manager",
     "Total Expense",
