@@ -25,10 +25,10 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
 
     const getInteractionDetails = async () => {
         const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/${interactionId}/interaction`)
-        console.log(response);
+       
         setMessage(response?.data?.data?.message);
         setQuestionAnswers(response?.data?.data?.interactionDetails)
-        console.log("response", response?.data?.data?.interactionDetails);
+      
     };
 
     useEffect(() => {
