@@ -13,16 +13,10 @@ import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody
 import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { NotificationContext } from "../../context/NotificationContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-
-// const fieldMapping = {
-//     Field0: "companyName",
-//     Field1: "timesheetIdentifier",
-// };
 
 const tableData = {
     columns: [
@@ -57,7 +51,7 @@ const tableData = {
     ],
 };
 
-function TaskDetails() {
+function ProjectTaskDetails(projectIdentifier) {
     const { pinnedObject } = usePinnedData();
     const {
         fetchTimesheets,
@@ -76,7 +70,7 @@ function TaskDetails() {
     const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
     const [page, setPage] = useState(0);
     const [itemsPerPage, setItemsPerPage] = useState(10);
-    const [totalPages, setTotalPages] = useState(1);
+    // const [totalPages, setTotalPages] = useState(1);
     const [totalCount, setTotalCount] = useState(10);
     const [isLoading, setisLoading] = useState(false);
     const { fetchUserDetails } = useContext(FilterListContext);
@@ -97,31 +91,19 @@ function TaskDetails() {
         fetchData();
     }, []);
 
-    const timesheetId = data?.timesheetId;
+    const getTaskDetails = async () => {
+        try {
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectIdentifier}/tasks`);
+            getTaskDetails(response?.data?.data[0]);
+        } catch (err) {
+            console.error(err);
+        }
+    };
     useEffect(() => {
         if (data) {
-            fetchTimesheetDetails(timesheetId);
+            getTaskDetails();
         }
-    }, [data, page, itemsPerPage]);
-
-    const fetchTimesheetDetails = async (timesheetId) => {
-        const companyId = data?.companyId;
-        const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
-            "userid"
-        )}/${companyId}/${timesheetId}/get-timesheet-details?page=${page}&limit=${itemsPerPage}`;
-
-        setisLoading(true);
-        try {
-            const response = await axios.get(apiUrl);
-
-            setTimesheetData(response.data.data?.tasks);
-            setTotalPages(response.data.data?.totalCount / itemsPerPage);
-            setTotalCount(response.data.data?.totalCount);
-        } catch (error) {
-            console.error("Error:", error.message);
-        }
-        setisLoading(false);
-    };
+    }, [data, page, itemsPerPage, projectIdentifier]);
 
     const handleSelectedItem = async (selectedItemData) => {
         if (selectedItemData?.timesheetId !== data?.timesheetId) {
@@ -167,16 +149,7 @@ function TaskDetails() {
         setLatestUpdateTime(timeDifference);
     }, [Tsdata]);
 
-    const { updateAlertCriteria } = useContext(NotificationContext);
-
-    useEffect(() => {
-        const pageName = "timesheet";
-        const relationId = timesheetId;
-
-        updateAlertCriteria(pageName, relationId);
-
-        return () => updateAlertCriteria(null, null);
-    }, [timesheetId]);
+    // const { updateAlertCriteria } = useContext(NotificationContext);
 
     const appliedFilters = {
         Clients: timesheetFilterState.company,
@@ -330,4 +303,4 @@ function TaskDetails() {
     );
 }
 
-export default TaskDetails;
+export default ProjectTaskDetails;
