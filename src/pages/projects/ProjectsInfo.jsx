@@ -27,7 +27,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
-import ProjectTask from "../../pages/timesheets/ProjectTask";
+import ProjectTaskDetails from "../timesheets/ProjectTaskDetails"
 // import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 // import { Task } from "@mui/icons-material";
 // import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
@@ -519,7 +519,7 @@ function ProjectsInfo() {
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Task" && (
-                  <ProjectTask usedfor={'project'} projectId={details?.overview[0]?.id} />
+                  <ProjectTaskDetails usedfor={'project'} projectId={details?.overview[0]?.id} />
 
                 )}
               {/* {useHasAccessToFeature("F024", "P000000008") &&
