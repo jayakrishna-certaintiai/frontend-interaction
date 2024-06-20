@@ -23,6 +23,8 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import TimesheetProject from "../../components/Timesheets/TimesheetProject";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -90,6 +92,16 @@ function TimesheetDetails() {
     "All Timesheets": false,
     "Recently Viewed": false,
   });
+  const [selectedTab, setSelectedTab] = useState("Projects");
+
+  const arr = [
+    { name: "Projects", isAuth: useHasAccessToFeature("F014", "P000000003") },
+    { name: "Tasks", isAuth: useHasAccessToFeature("F015", "P000000003") },
+  ];
+
+  const handleSelectedTab = (tab) => {
+    setSelectedTab(tab);
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -440,37 +452,53 @@ function TimesheetDetails() {
               onSearchInput={handleSearchInput}
               searchPermission={isSearchTask}
             />
-            {useHasAccessToFeature("F024", "P000000008") && (
-              <>
-                <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
-                  <Table stickyHeader aria-label="sticky table">
-                    <PanelTableHeader tableData={tableData} />
-                    {!isLoading && <PanelTableBody filledRows={filteredRows} />}
-                  </Table>
-                  {isLoading && (
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "center",
-                        marginTop: "50px",
-                        minHeight: "47vh",
-                      }}
-                    >
-                      <CircularProgress sx={{ color: "#00A398" }} />
-                    </div>
-                  )}
-                </TableContainer>
-                <TablePagination
-                  rowsPerPageOptions={[10, 50, 100, 200]}
-                  component="div"
-                  count={totalCount}
-                  rowsPerPage={itemsPerPage}
-                  page={page}
-                  onPageChange={handleChangePage}
-                  onRowsPerPageChange={handleChangeRowsPerPage}
-                />
-              </>
-            )}
+            <MainPanelHeader
+              arr={arr}
+              first={arr?.[0]?.name}
+              onSelectedChange={handleSelectedTab}
+              selectedTab={selectedTab}
+            />
+            {useHasAccessToFeature("F024", "P000000008") &&
+              selectedTab === "Projects" && (
+                <>
+                  <TimesheetProject
+                    timesheetId={data?.timesheetId}
+                    search={searchInput}
+                  />
+                </>
+              )}
+            {useHasAccessToFeature("F024", "P000000008") &&
+              selectedTab === "Tasks" && (
+                <>
+                  <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
+                    <Table stickyHeader aria-label="sticky table">
+                      <PanelTableHeader tableData={tableData} />
+                      {!isLoading && <PanelTableBody filledRows={filteredRows} />}
+                    </Table>
+                    {isLoading && (
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "center",
+                          marginTop: "50px",
+                          minHeight: "47vh",
+                        }}
+                      >
+                        <CircularProgress sx={{ color: "#00A398" }} />
+                      </div>
+                    )}
+                  </TableContainer>
+                  <TablePagination
+                    rowsPerPageOptions={[10, 50, 100, 200]}
+                    component="div"
+                    count={totalCount}
+                    rowsPerPage={itemsPerPage}
+                    page={page}
+                    onPageChange={handleChangePage}
+                    onRowsPerPageChange={handleChangeRowsPerPage}
+                  />
+                </>
+              )}
           </Paper>
         </Box>
       </Box>

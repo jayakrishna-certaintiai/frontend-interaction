@@ -1,0 +1,108 @@
+import { Table, TableContainer } from "@mui/material";
+import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
+import TableHeader from "../Common/TableHeader";
+import ProjectsTableBody from "../Projects/ProjectsTableBody";
+import CustomPagination from "../Common/CustomPagination";
+import { ProjectContext } from "../../context/ProjectContext";
+
+const tableData = {
+    columns: [
+        "Project Name",
+        "Project ID",
+        "Company",
+        "Portfolio",
+        "Accounting Year",
+        "Project Manager",
+        "Total Expense",
+        "R&D Expense",
+        "Description",
+    ],
+};
+
+function TimesheetProject({ timesheetId, search }) {
+    const {
+        timesheetProject,
+        fetchProjects,
+    } = useContext(ProjectContext);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [itemsPerPage, setItemsPerPage] = useState(10);
+    const [filteredRows, setFilteredRows] = useState([]);
+
+    useEffect(() => {
+        let options = {
+            timesheetId: timesheetId
+        }
+        fetchProjects(options);
+    }, [timesheetId]);
+
+    const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
+
+    const handleChangePage = (newPage) => {
+        setCurrentPage(newPage);
+    };
+
+    const handleChangeItemsPerPage = (items) => {
+        setItemsPerPage(items);
+        setCurrentPage(1);
+    };
+
+    const currentData = filteredRows?.slice(
+        (currentPage - 1) * itemsPerPage,
+        currentPage * itemsPerPage
+    );
+
+    while (currentData?.length < itemsPerPage) {
+        currentData?.push({});
+    }
+
+    //   const handleSearch = (input) => {
+    //     setSearch(input);
+    //   };
+
+    useEffect(() => {
+        if (timesheetProject) {
+            const filteredData = timesheetProject?.filter(
+                (task) =>
+                    task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task.firstName?.toLowerCase().includes(search.toLowerCase()) ||
+                    task.lastName?.toLowerCase().includes(search.toLowerCase()) ||
+                    task.middleName?.toLowerCase().includes(search.toLowerCase()) ||
+                    task.companyName?.toLowerCase().includes(search.toLowerCase()) ||
+                    task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.companyId?.toString()?.includes(search) ||
+                    task?.accountingYear?.toString()?.includes(search) ||
+                    task?.TotalExpense?.toString()?.includes(search) ||
+                    task?.RnDExpenseCumulative?.toString()?.includes(search)
+            );
+            setFilteredRows(filteredData);
+            setCurrentPage(1);
+        }
+    }, [timesheetProject, search]);
+
+    return (
+        <>
+            <TableContainer>
+                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                    <TableHeader tableData={tableData} />
+                    <ProjectsTableBody
+                        data={currentData}
+                        currentPage={currentPage}
+                        itemsPerPage={itemsPerPage}
+                    />
+                </Table>
+            </TableContainer>
+            <CustomPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                changePage={handleChangePage}
+                changeItemsPerPage={handleChangeItemsPerPage}
+            />
+            <Toaster />
+        </>
+    );
+}
+
+export default TimesheetProject;

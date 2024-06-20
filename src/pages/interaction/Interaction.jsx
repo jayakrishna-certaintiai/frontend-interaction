@@ -62,11 +62,11 @@ const Interaction = () => {
             setCipher(response?.data?.data?.cipher);
             setIsOtpSend(true);
             toast.dismiss();
-            toast.success(`Otp send successfully`);
+            toast.success(`OTP sent successfully.`);
         } catch (error) {
             setIsOtpSend(false);
             toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to send otp!');
+            toast.error(error?.response?.data.message || 'Failed to sent otp!');
             console.error(error);
         }
     }
@@ -105,7 +105,7 @@ const Interaction = () => {
             setCipher(response?.data?.data?.cipher);
             SetLastSaved(response?.data?.data?.lastSaved)
             toast.dismiss();
-            toast.success(`Verify successfully`);
+            toast.success(`OTP verified successfully.`);
         } catch (error) {
             setIsValidate(false);
             setAuthOtpError("Otp invalid");
@@ -118,24 +118,26 @@ const Interaction = () => {
         verifyOtp(otp);
     };
 
-    const handleSaveAnswer = async (questionsResponse) => {
-        try {
-            const response = await axios.post(
-                `${BaseURL}/api/v1/assessment/${verifycode}/save`,
-                {
-                    cipher: cipher,
-                    answers: questionsResponse
-                }
-            );
-            SetLastSaved(response?.data?.data?.lastSaved);
-            toast.dismiss();
-            toast.success(`Answer Saved`);
-        } catch (error) {
-            toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to save answer!');
-            console.error(error);
-        }
-    };
+    // const handleSaveAnswer = async (questionsResponse) => {
+    //     try {
+    //         const response = await axios.post(
+    //             `${BaseURL}/api/v1/assessment/${verifycode}/save`,
+    //             {
+    //                 cipher: cipher,
+    //                 answers: questionsResponse
+    //             }
+    //         );
+    //         SetLastSaved(response?.data?.data?.lastSaved);
+    //         toast.dismiss();
+    //         toast.success(`Answer Saved`);
+    //     } catch (error) {
+    //         toast.dismiss();
+    //         toast.error(error?.response?.data.message || 'Failed to save answer!');
+    //         console.error(error);
+    //     }
+    // };
+    const handleSaveAnswer = () =>{
+    }
 
     const handleFinalSubmit = async (questionsResponse, cipher) => {
         try {
