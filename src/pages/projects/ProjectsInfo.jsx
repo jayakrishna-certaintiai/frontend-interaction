@@ -94,8 +94,6 @@ function ProjectsInfo() {
   const ProjectId = queryParams.get('projectId');
   const SelectedTab = queryParams.get('tabName');
   useEffect(() => {
-    console.log("ProjectId", ProjectId);
-    console.log("SelectedTab", SelectedTab);
     setProjectId(ProjectId);
   setSelectedTab(SelectedTab || "Financial");
   },[])
@@ -126,8 +124,8 @@ function ProjectsInfo() {
 
   const fetchData = async () => {
     try {
-      // console.log("ProjectId", projectId);
-      // console.log("CompanyId", companyId);
+
+
       if (projectId && companyId) {
         const results = await Promise.allSettled([
           axios.get(

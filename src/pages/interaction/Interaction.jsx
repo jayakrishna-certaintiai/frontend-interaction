@@ -99,7 +99,6 @@ const Interaction = () => {
                     }
                 )
             })
-            console.log(response?.data?.data);
             setQuestionAnswer(questionsAndANswers);
             setIsValidate(true);
             setCipher(response?.data?.data?.cipher);

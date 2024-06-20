@@ -6,6 +6,7 @@ import { BaseURL } from '../../../constants/Baseurl';
 import axios from 'axios';
 import { CaseContext } from '../../../context/CaseContext';
 import NewInteractionModal from '../../Common/NewInteractionModal';
+import toast from 'react-hot-toast';
 const tableData = {
     columns: [
         "Interaction ID",
@@ -62,14 +63,24 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     const [interactionIds, setInteractionIds] = useState([]);
     const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
     
-    // const {detailedCase} = useContext(CaseContext);
-    
 
-    // const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/summary`);
+    const handleSendMail = async ({interactionIds, sendInteraction}) => {
+        toast.loading("Interactions sending...");
+        try {
+            const res = await axios.post(`${BaseURL}/api/v1/assessment/${localStorage.getItem(
+                "userid"
+            )}/send-interactions`, {interactionIds: [...interactionIds], sendInteraction: true});
+            toast.dismiss();
+            toast.success("Interactions sent successfully...");
+            getAllInteractions();
+        } catch (error) {
+            toast.dismiss();
+            toast.error(error?.response?.data?.message || "Failed to send Interaction. Server error");
+            console.error(error);
 
-    const handleSendMail = (data) => {
-        console.log(interactionIds);
+        }
     }
+
 
     const handleUploadClick = (val) => {
         setInteractionIds([]);

@@ -250,7 +250,7 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                     }}
                 />
             </Box>
-            {console.log("interaction data :",interactionData)}
+           
             <Box sx={{ px: 2 }}>
                 <TableContainer sx={{ height: 300 }} >
                     <Table stickyHeader aria-label="simple table">
