@@ -43,15 +43,18 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>
               <Link >{row?.uploadedBy || ""}</Link>
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row.timesheetNonRnDHours || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row.timesheetRnDHours || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
+            <TableCell sx={cellStyle}>{row.timesheetRnDHours || ""}</TableCell> */}
+            {/* <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row.timesheetUncertainHours || ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398" }}>
               {row.timesheetReconciledHours || ""}
+            </TableCell> */}
+            <TableCell sx={cellStyle}>
+              <Link >{row?.totalHours || ""}</Link>
             </TableCell>
           </TableRow>
         ))}

@@ -27,7 +27,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
-import ProjectTaskDetails from "../timesheets/ProjectTaskDetails"
+import ProjectTask from "../../pages/timesheets/ProjectTask";
 // import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 // import { Task } from "@mui/icons-material";
 // import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";

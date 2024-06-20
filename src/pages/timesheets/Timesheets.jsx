@@ -24,10 +24,11 @@ const tableData = {
     "Client",
     "Uploaded On",
     "Uploaded By",
-    "Non R&D Hours",
-    "R&D Hours",
-    "Uncertain Hours",
-    "Reconciled Hours",
+    // "Non R&D Hours",
+    // "R&D Hours",
+    // "Uncertain Hours",
+    // "Reconciled Hours",
+    "Total Hours",
   ],
   rows: [
     {

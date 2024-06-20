@@ -44,7 +44,10 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                             id={row?.projectId}
                             name={`${row?.ProjectId}`}
                         />
-                        <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.ProjectName}</TableCell>
+                        <ProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.ProjectName}`}
+                        />
                         <TableCell sx={cellStyle}>{row?.Status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedBy || ""}</TableCell>
