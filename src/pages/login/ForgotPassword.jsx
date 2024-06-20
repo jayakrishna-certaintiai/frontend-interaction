@@ -174,15 +174,16 @@ const ForgotPasswords = () => {
                 const response = await axios.post(`${BaseURL}/api/v1/auth/verify-otp`, {
                     email: email,
                     otp: otp,
-                    cipher: cipher,
                     forgotPassword: true,
                 });
                 const msgId = response.data.data.messageId;
                 const msg = response.data.message;
+                const resCipher = response.data.data.cipher;
                 if (msgId === 1) {
                     setError(null);
                     setIsOtpSend(false);
                     setOtpValid(true);
+                    setCipher(resCipher);
                 } else {
                     setError(msg);
                     setErrorId(-1);
@@ -209,7 +210,7 @@ const ForgotPasswords = () => {
                 setError(null);
                 setIsOtpSend(true);
                 startResendTimer();
-                setCipher(resCipher);
+
             } else {
                 setError(msg);
                 setErrorId(msgId);
