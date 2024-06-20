@@ -9,6 +9,7 @@ import Details from "../../components/Projects/Details";
 import Financial from "../../components/Projects/Financial";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
 import Team from "../../components/Projects/Team";
+import Task from "../../components/Projects/TaskTab"
 import Timesheet from "../../components/Projects/Timesheet";
 import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
@@ -27,7 +28,8 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
-import ProjectTaskDetails from "../timesheets/ProjectTaskDetails";
+import ProjectTaskDetails from "../../pages/timesheets/ProjectTaskDetails";
+// import { Task } from "@mui/icons-material";
 // import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 // import { Task } from "@mui/icons-material";
 // import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
@@ -93,6 +95,7 @@ function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
+  const [taskData, setTaskData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
@@ -110,6 +113,7 @@ function ProjectsInfo() {
   const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] =
     useState("Just now");
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
+  const [latestTaskUpdateTime, setLatestTaskUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setDetailLatestUpdateTime] =
     useState("Just now");
   const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] =
@@ -118,6 +122,7 @@ function ProjectsInfo() {
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [projectId, setProjectId] = useState("");
+  const [projectIdentifier, setProjectIdentifier] = useState("")
   const [companyId, setCompanyId] = useState();
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
@@ -230,6 +235,15 @@ function ProjectsInfo() {
   };
 
   useEffect(() => {
+    const response = axios.get(
+      `${BaseURL}/api/v1/projects/${localStorage.getItem(
+        "userid"
+      )}/${details?.overview[0]?.id}/tasks`
+    );
+    setTaskData(response?.data?.data);
+  }, [details?.overview[0]?.id])
+
+  useEffect(() => {
     if (projects) {
       const filteredData = projects?.filter(
         (task) =>
@@ -252,12 +266,13 @@ function ProjectsInfo() {
 
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
-
+    const timeDifference6 = getTimeDifference(taskData, "modifiedTime");
+    setLatestTaskUpdateTime(timeDifference6);
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     const timeDifference5 = getTimeDifference(documents, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
     setDocumentLatestUpdateTime(timeDifference5);
-  }, [projects, details, financialData, teamData, timesheetData]);
+  }, [projects, details, financialData, teamData, taskData, timesheetData]);
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
@@ -508,6 +523,16 @@ function ProjectsInfo() {
                     modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
                   />
                 )}
+              {useHasAccessToFeature("F017", "P000000003") &&
+                selectedTab === "Task" && (
+                  <Task
+                    data={taskData}
+                    latestUpdateTime={latestTaskUpdateTime?.difference}
+                    modifiedBy={latestTaskUpdateTime?.modifiedBy}
+                    fetchTaskMembers={fetchData}
+                    details={details?.overview[0]}
+                  />
+                )}
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Technical Summary" && (
                   <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id} />
@@ -517,43 +542,6 @@ function ProjectsInfo() {
                   <Interaction usedfor={'project'} projectId={details?.overview[0]?.id} />
 
                 )}
-              {useHasAccessToFeature("F022", "P000000003") &&
-                selectedTab === "Task" && (
-                  <ProjectTaskDetails usedfor={'project'} projectId={details?.overview[0]?.id} />
-
-                )}
-              {/* {useHasAccessToFeature("F024", "P000000008") &&
-                selectedTab === "Tasks" && (
-                  <>
-                    <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
-                      <Table stickyHeader aria-label="sticky table">
-                        <PanelTableHeader tableData={tableData} />
-                        {!isLoading && <PanelTableBody filledRows={filteredRows} />}
-                      </Table>
-                      {isLoading && (
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            marginTop: "50px",
-                            minHeight: "47vh",
-                          }}
-                        >
-                          <CircularProgress sx={{ color: "#00A398" }} />
-                        </div>
-                      )}
-                    </TableContainer>
-                    <TablePagination
-                      rowsPerPageOptions={[10, 50, 100, 200]}
-                      component="div"
-                      count={totalCount}
-                      rowsPerPage={itemsPerPage}
-                      page={page}
-                      onPageChange={handleChangePage}
-                      onRowsPerPageChange={handleChangeRowsPerPage}
-                    />
-                  </>
-                )} */}
 
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
