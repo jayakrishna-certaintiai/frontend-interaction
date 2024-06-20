@@ -358,7 +358,7 @@ function ContactDetails() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "66%",
+                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -401,16 +401,6 @@ function ContactDetails() {
                     latestUpdateTime={latestSalaryUpdateTime}
                   />
                 )}
-            </Paper>
-            <Paper
-              sx={{
-                borderRadius: "20px",
-                width: "34%",
-                height: "70vh",
-                boxShadow: "0px 3px 6px #0000001F",
-              }}
-            >
-              <SidePanelHeader type="contacts" id={contactId} />
             </Paper>
           </Box>
         </Box>
