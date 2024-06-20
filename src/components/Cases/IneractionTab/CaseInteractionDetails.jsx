@@ -49,9 +49,9 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                         {intrIndentifier}
                     </Typography>
                     <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", overflowY: "auto" }}>
-                        {questionAnswers?.map((qn) => (
+                        {questionAnswers?.map((qn,index) => (
                             <Box sx={{ display: "flex", flexDirection: "column", boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px", marginBottom: "10px", padding: "10px", borderRadius: "5px" }} key={qn?.id}>
-                                <Box width={"97%"}>{qn?.question}</Box>
+                                <Box width={"97%"}>{index+1}. {qn?.question}</Box>
                                 <Box width={"97%"}>
                                     <MultiLineTextField value={qn?.answer} />
                                 </Box>
