@@ -62,11 +62,11 @@ const Survey = () => {
             setCipher(response?.data?.data?.cipher);
             setIsOtpSend(true);
             toast.dismiss();
-            toast.success(`Otp send successfully`);
+            toast.success(`OTP sent successfully.`);
         } catch (error) {
             setIsOtpSend(false);
             toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to send otp!');
+            toast.error(error?.response?.data.message || 'Failed to sent otp!');
             console.error(error);
         }
     }
@@ -108,7 +108,7 @@ const Survey = () => {
             setCipher(response?.data?.data?.cipher);
             SetLastSaved(response?.data?.data?.lastSaved)
             toast.dismiss();
-            toast.success(`Verify successfully`);
+            toast.success(`OTP verified successfully.`);
         } catch (error) {
             setIsValidate(false);
             setAuthOtpError("Otp invalid");
