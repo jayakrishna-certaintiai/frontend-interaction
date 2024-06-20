@@ -24,7 +24,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
     return (
         <>
             <TableBody>
-                
+
                 {rowData?.map((row) => (
                     <TableRow key={row?.interactionsIdentifier}>
                         <TableCell sx={cellLinkStyle} onClick={() => {
@@ -32,7 +32,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                             handleInteractionId(row?.interactionId || "", row?.interactionsIdentifier);
                         }}>{row?.interactionsIdentifier || ""}</TableCell>
                         <ProjectTableCell id={row.projectIdentifier} name={row?.projectId} tabName={"Interactions"} />
-                        <TableCell sx={cellStyle}>{row?.projectName}</TableCell>
+                        <ProjectTableCell id={row.projectIdentifier} name={row?.projectName || ""} />
                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sentDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>

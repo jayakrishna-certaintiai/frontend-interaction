@@ -31,7 +31,8 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell> */}
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-            <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell>
+            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
+            {/* <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <PortfolioTableCell name={row?.PortfolioName || ""} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>

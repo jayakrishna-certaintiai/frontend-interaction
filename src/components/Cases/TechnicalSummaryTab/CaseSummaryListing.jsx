@@ -4,6 +4,7 @@ import React from 'react';
 import SummaryHistoryList from '../TechnicalSummaryTab/SummaryHistoryList';
 import NavigationWithId from '../../Common/NavigationWithId';
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import ProjectTableCell from '../../Common/ProjectTableCell';
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -39,9 +40,10 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                                 <OpenInNewIcon sx={iconStyle} />
                             </NavigationWithId>
                         </TableCell>}
-                        <TableCell sx={cellStyle}>
-                            {row?.ProjectId}
-                        </TableCell>
+                        <ProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.ProjectId}`}
+                        />
                         <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.ProjectName}</TableCell>
                         <TableCell sx={cellStyle}>{row?.Status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>

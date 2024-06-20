@@ -160,7 +160,10 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                         }}>
                             {row?.surveyCode}
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
+                        <ProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.projectId}`}
+                        />
                         <ProjectTableCell
                             id={row?.projectId}
                             name={`${row?.projectName}`}

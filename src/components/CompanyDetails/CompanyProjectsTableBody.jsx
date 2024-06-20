@@ -29,12 +29,8 @@ function CompanyProjectsTableBody({ filledRows }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell> */}
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-            <TableCell sx={cellStyle}>{row?.projectCode || ""}</TableCell>
-            {/* <TableCell sx={{ ...cellLinkStyle }}>
-              <Link to={"/portfolios"}>{row?.PortfolioName || ""}</Link>
-            </TableCell> */}
+            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.projectManager || ""}
