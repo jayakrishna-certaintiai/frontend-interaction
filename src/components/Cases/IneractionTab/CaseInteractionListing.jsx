@@ -124,6 +124,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
                     <InputLabel sx={styles.label}>Case Interaction</InputLabel>
+                    
                 </Box>
                 <Box>
                     <TableContainer sx={{ height: 300 }}>
