@@ -52,7 +52,7 @@ function PanelHeader({ data, onSearchInput, searchPermission = true }) {
           justifyContent: "space-evenly",
         }}
       >
-        <Typography sx={styles.typography}>
+        {/* <Typography sx={styles.typography}>
           Non R&D Hours :{" "}
           <span style={styles.spanStyle}>{data?.timesheetNonRnDHours}</span>
         </Typography>
@@ -71,7 +71,7 @@ function PanelHeader({ data, onSearchInput, searchPermission = true }) {
           <span style={{ ...styles.spanStyle, color: "#00A398" }}>
             {data?.timesheetReconciledHours}
           </span>
-        </Typography>
+        </Typography> */}
       </Box>
       {searchPermission && (
         <Box sx={styles.searchBox}>
