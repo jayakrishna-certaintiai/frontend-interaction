@@ -120,7 +120,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
                     {questionAnswer.map((qn, index) => (
                         <Box sx={{ display: "flex", flexDirection: "row", boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px", marginBottom: "10px", padding: "10px", borderRadius: "5px" }} key={qn.questionId}>
-                            <Box width={"50%"} sx={{ margin: "10px" }}>{qn.question}</Box>
+                            <Box width={"50%"} sx={{ margin: "10px" }}>{index+1}. {qn.question}</Box>
                             <Box width={"50%"}>
                                 <MultiLineTextField
                                     value={answers[ index ].ans}

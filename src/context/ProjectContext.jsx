@@ -22,6 +22,7 @@ export const ProjectProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
   );
+  const [timesheetProject, setTimesheetProject] = useState([]);
 
   const triggerProjectClearFilters = () => {
     setClearProjectFilterTrigger((prev) => !prev);
@@ -31,6 +32,8 @@ export const ProjectProvider = ({ children }) => {
     const queryParams = new URLSearchParams();
     if (options.companyId)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
+    if (options.timesheetId)
+      queryParams.append("timesheetId", JSON.stringify(options.timesheetId));
     if (options.portfolioId)
       queryParams.append("portfolioIds", JSON.stringify(options.portfolioId));
     if (options.accountingYear)
@@ -49,6 +52,9 @@ export const ProjectProvider = ({ children }) => {
     try {
       const response = await axios.get(url);
       setProjects(response.data.data);
+      if(options?.timesheetId){
+        setTimesheetProject(response?.data?.data)
+      }
     } catch (error) {
       console.error("Failed to fetch Projects:", error);
     }
@@ -58,6 +64,7 @@ export const ProjectProvider = ({ children }) => {
     <ProjectContext.Provider
       value={{
         projects,
+        timesheetProject,
         fetchProjects,
         projectFilterState,
         setProjectFilterState,

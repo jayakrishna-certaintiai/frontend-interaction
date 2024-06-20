@@ -1,12 +1,10 @@
-import { Box, Paper } from "@mui/material";
+import { Box, Paper, TableContainer, Table, CircularProgress, TablePagination } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import Details from "../../components/Projects/Details";
 import Financial from "../../components/Projects/Financial";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
@@ -18,7 +16,6 @@ import {
   getTimeDifference,
   updateTimeDiff,
 } from "../../utils/helper/UpdateTimeDifference";
-import RnDHistory from "../../components/Projects/RnDHistory";
 import toast, { Toaster } from "react-hot-toast";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Documents from "../../components/Projects/Documents";
@@ -27,11 +24,13 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import TechnicalSummaryDetail from "../../components/Cases/TechnicalSummaryTab/TechnicalSummaryDetail";
-import CaseInteractionDetails from "../../components/Cases/IneractionTab/CaseInteractionDetails";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
+import ProjectTaskDetails from "../../pages/timesheets/ProjectTaskDetails";
+// import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
+// import { Task } from "@mui/icons-material";
+// import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -39,12 +38,45 @@ const fieldMapping = {
   Field3: "projectName",
 };
 
+const tableData = {
+  columns: [
+    "Task Date",
+    "Project ID",
+    "Task Description",
+    "Employee",
+    "R&D Classification",
+    "Hourly Rate",
+    "Task Effort(Hrs)",
+    "Total Expense",
+    "R&D Expense",
+    "Created By",
+    "Created Time",
+    "Modified By",
+    "Modified Time",
+    "Task ID",
+  ],
+  rows: [
+    {
+      id: 1,
+      taskDate: "12/10/2023",
+      taskID: "43568",
+      taskDesc: "Task Description",
+      employee: "Ezra Romero",
+      rndClassification: "R&D",
+      hourlyRate: "$ 70.00",
+      taskEffort: "8.00",
+      totalExpense: "$ 560.00",
+      rndExpense: "$ 560.00",
+    },
+  ],
+};
 function ProjectsInfo() {
   const arr = [
     { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
+    { name: "Task", isAuth: useHasAccessToFeature("F024", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
     { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
@@ -57,12 +89,16 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
+  const [isLoading, setLoading] = useState(false)
   const [selectedTab, setSelectedTab] = useState("Financial");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
+  const [totalCount, setTotalCount] = useState(10);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [totalBudget, setTotalBudget] = useState([0]);
@@ -97,9 +133,9 @@ function ProjectsInfo() {
     console.log("ProjectId", ProjectId);
     console.log("SelectedTab", SelectedTab);
     setProjectId(ProjectId);
-  setSelectedTab(SelectedTab || "Financial");
-  },[])
-  
+    setSelectedTab(SelectedTab || "Financial");
+  }, [])
+
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -113,6 +149,16 @@ function ProjectsInfo() {
 
   const handleDocumentUploadSuccess = () => {
     setShouldRefetch(true);
+  };
+
+
+  const handleChangePage = (newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setItemsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
   };
 
   useEffect(() => {
@@ -464,19 +510,50 @@ function ProjectsInfo() {
                 )}
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Technical Summary" && (
-                  // <TechnicalSummaryDetail
-                  //   data={selectedProject}
-                  //   projectId={details?.overview[0]?.id} 
-                  //   />
                   <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id} />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Interactions" && (
-                  // <TechnicalSummaryDetail
-                  // <CaseInteractionDetails handleShowInteractionListing={() => { }} interactionId={interactionId} />
                   <Interaction usedfor={'project'} projectId={details?.overview[0]?.id} />
 
                 )}
+              {useHasAccessToFeature("F022", "P000000003") &&
+                selectedTab === "Task" && (
+                  <ProjectTaskDetails usedfor={'project'} projectId={details?.overview[0]?.id} />
+
+                )}
+              {/* {useHasAccessToFeature("F024", "P000000008") &&
+                selectedTab === "Tasks" && (
+                  <>
+                    <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
+                      <Table stickyHeader aria-label="sticky table">
+                        <PanelTableHeader tableData={tableData} />
+                        {!isLoading && <PanelTableBody filledRows={filteredRows} />}
+                      </Table>
+                      {isLoading && (
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "center",
+                            marginTop: "50px",
+                            minHeight: "47vh",
+                          }}
+                        >
+                          <CircularProgress sx={{ color: "#00A398" }} />
+                        </div>
+                      )}
+                    </TableContainer>
+                    <TablePagination
+                      rowsPerPageOptions={[10, 50, 100, 200]}
+                      component="div"
+                      count={totalCount}
+                      rowsPerPage={itemsPerPage}
+                      page={page}
+                      onPageChange={handleChangePage}
+                      onRowsPerPageChange={handleChangeRowsPerPage}
+                    />
+                  </>
+                )} */}
 
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
@@ -492,18 +569,7 @@ function ProjectsInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {/* {selectedTab === "R&D History" && <RnDHistory />}*/}
             </Paper>
-            {/* <Paper
-              sx={{
-                borderRadius: "20px",
-                width: "34%",
-                height: "70vh",
-                boxShadow: "0px 3px 6px #0000001F",
-              }}
-            >
-              <SidePanelHeader type="projects" id={projectId} />
-            </Paper> */}
           </Box>
         </Box>
         <Toaster />

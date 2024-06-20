@@ -425,9 +425,10 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           id={row?.projectId}
                           name={`${row?.projectName}`}
                         />
-                        <TableCell sx={styles?.cellStyle}>
-                          {(row?.projectId || "")}
-                        </TableCell>
+                        <ProjectTableCell
+                          id={row?.projectId}
+                          name={`${row?.projectId || ""}`}
+                        />
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.projectManager || "")}
                         </TableCell>

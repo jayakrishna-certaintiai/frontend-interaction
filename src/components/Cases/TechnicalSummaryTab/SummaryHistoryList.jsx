@@ -17,8 +17,6 @@ const textStyle = {
 const iconStyle = { mr: -8.1, ml: -10.5, fontSize: "20px", color: "#9F9F9F" };
 
 function SummaryHistoryList({ title, redirectTo }) {
-    // const finalRedirectTo = `${redirectTo}/${projectId}`;
-
     return (
         <Box sx={boxStyle}>
             <Typography component="div" sx={textStyle}>
