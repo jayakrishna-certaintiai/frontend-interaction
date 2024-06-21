@@ -95,7 +95,7 @@ function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
-  const [taskData, setTaskData] = useState(null);
+
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
@@ -232,14 +232,7 @@ function ProjectsInfo() {
 
   };
 
-  useEffect(() => {
-    const response = axios.get(
-      `${BaseURL}/api/v1/projects/${localStorage.getItem(
-        "userid"
-      )}/${details?.overview[0]?.id}/tasks`
-    );
-    setTaskData(response?.data?.data);
-  }, [details?.overview[0]?.id])
+
 
   useEffect(() => {
     if (projects) {
@@ -258,19 +251,16 @@ function ProjectsInfo() {
     setLatestUpdateTime(timeDifference);
     // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
     // setLatestFinancialUpdateTime(timeDifference1);
-
     const timeDifference2 = updateTimeDiff(details);
     setDetailLatestUpdateTime(timeDifference2);
 
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
-    const timeDifference6 = getTimeDifference(taskData, "modifiedTime");
-    setLatestTaskUpdateTime(timeDifference6);
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     const timeDifference5 = getTimeDifference(documents, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
     setDocumentLatestUpdateTime(timeDifference5);
-  }, [projects, details, financialData, teamData, taskData, timesheetData]);
+  }, [projects, details, financialData, teamData, timesheetData]);
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
@@ -524,10 +514,10 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F017", "P000000003") &&
                 selectedTab === "Task" && (
                   <Task
-                    data={taskData}
-                    latestUpdateTime={latestTaskUpdateTime?.difference}
-                    modifiedBy={latestTaskUpdateTime?.modifiedBy}
-                    fetchTaskMembers={fetchData}
+                    // details={details}
+                    //   latestUpdateTime={latestTaskUpdateTime?.difference}
+                    //   modifiedBy={latestTaskUpdateTime?.modifiedBy}
+                    //   fetchTaskMembers={fetchData}
                     details={details?.overview[0]}
                   />
                 )}

@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Box, Table, TableContainer, TablePagination } from "@mui/material";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import TaskTableBody from "./TaskTableBody";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
 
 const tableData = {
     columns: [
@@ -36,11 +38,25 @@ const tableData = {
 };
 
 function Task({
-    data
+    details
 }) {
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
     const [filteredProjectTask, setFilteredProjectTask] = useState([]);
+    const [taskData, setTaskData] = useState([]);
+
+    const projectTask = async () => {
+        const response = await axios.get(
+            `${BaseURL}/api/v1/projects/${localStorage.getItem(
+                "userid"
+            )}/${details?.id}/tasks`
+        );
+        setTaskData(response?.data?.data);
+    }
+
+    useEffect(() => {
+        projectTask();
+    }, [details?.id])
 
     const handleChangePage = (newPage) => {
         setPage(newPage);
@@ -52,11 +68,12 @@ function Task({
     };
 
     useEffect(() => {
-        if (data) {
-            const filteredData = data?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+        if (taskData) {
+            const filteredData = taskData?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
+            console.log(taskData);
             setFilteredProjectTask(filteredData);
         }
-    }, [data, page, rowsPerPage]);
+    }, [taskData, page, rowsPerPage]);
 
     return (
         <>
@@ -82,13 +99,13 @@ function Task({
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} />
-                        <TaskTableBody filledRows={filteredProjectTask} rowsPerPage={rowsPerPage} />
+                        <TaskTableBody filteredProjectTask={filteredProjectTask} rowsPerPage={rowsPerPage} />
                     </Table>
                 </TableContainer>
                 <TablePagination
                     rowsPerPageOptions={[10, 25, 50, 100]}
                     component="div"
-                    count={data?.length}
+                    count={taskData?.length}
                     rowsPerPage={rowsPerPage}
                     page={page}
                     onPageChange={handleChangePage}

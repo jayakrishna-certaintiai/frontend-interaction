@@ -19,18 +19,11 @@ const cellLinkStyle = {
     cursor: "pointer",
 };
 
-function TaskTableBody({ filledRows, rowsPerPage }) {
-    const rows = Array.from(
-        { length: rowsPerPage || 10 },
-        (_, index) => filledRows?.[index] || null
-    );
-
-    console.log("filledRows:", filledRows);
-    console.log("rows:", rows);
+function TaskTableBody({ filteredProjectTask, rowsPerPage }) {
     return (
         <>
             <TableBody>
-                {rows?.map((row, rowIndex) => (
+                {filteredProjectTask?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
                         <TableCell sx={cellStyle}>
                             {formattedDateOnly(row?.taskDate) || ""}
