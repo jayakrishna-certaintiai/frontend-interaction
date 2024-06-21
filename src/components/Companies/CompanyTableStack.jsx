@@ -1,4 +1,4 @@
-import { Table, TableContainer } from "@mui/material";
+import { CircularProgress, Table, TableContainer } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -57,6 +57,7 @@ function CompanyTableStack({
   getData,
   onApplyFilters,
   appliedFilters,
+  loading
 }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -233,12 +234,37 @@ function CompanyTableStack({
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
-          <CompanyTableBody
+          {!loading && <CompanyTableBody
             filledRows={currentData}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
           />
+          }
         </Table>
+        {loading && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "50px",
+              minHeight: "380px",
+            }}
+          >
+            <CircularProgress sx={{ color: "#00A398" }} />
+          </div>
+        )}
+        {currentData.length === 0 && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "50px",
+              minHeight: "380px",
+            }}
+          >
+            No client found.
+          </div>
+        )}
       </TableContainer>
       <CustomPagination
         currentPage={currentPage}

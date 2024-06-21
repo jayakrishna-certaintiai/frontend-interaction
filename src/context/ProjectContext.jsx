@@ -23,12 +23,14 @@ export const ProjectProvider = ({ children }) => {
     pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
   );
   const [timesheetProject, setTimesheetProject] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const triggerProjectClearFilters = () => {
     setClearProjectFilterTrigger((prev) => !prev);
   };
 
   const fetchProjects = async (options = {}) => {
+    setLoading(true);
     const queryParams = new URLSearchParams();
     if (options.companyId)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
@@ -55,7 +57,9 @@ export const ProjectProvider = ({ children }) => {
       if(options?.timesheetId){
         setTimesheetProject(response?.data?.data)
       }
+      setLoading(false)
     } catch (error) {
+      setLoading(false);
       console.error("Failed to fetch Projects:", error);
     }
   };
@@ -74,6 +78,7 @@ export const ProjectProvider = ({ children }) => {
         setIsProjectFilterApplied,
         setCurrentState,
         currentState,
+        loading
       }}
     >
       {children}

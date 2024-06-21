@@ -95,11 +95,11 @@ function ProjectFilters({ clientData }) {
         company={company}
         setCompany={setCompany}
       />
-      <PortfolioSelector
+      {/* <PortfolioSelector
         clients={portfolioList}
         project={project}
         setProject={setProject}
-      />
+      /> */}
       <AccYearSelector
         accountingYear={accYear}
         setAccountingYear={setAccYear}

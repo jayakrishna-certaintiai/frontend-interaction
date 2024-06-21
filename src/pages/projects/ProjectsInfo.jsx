@@ -9,7 +9,7 @@ import Details from "../../components/Projects/Details";
 import Financial from "../../components/Projects/Financial";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
 import Team from "../../components/Projects/Team";
-import Task from "../../components/Projects/TaskTab"
+import Task from "../../components/Projects/Task"
 import Timesheet from "../../components/Projects/Timesheet";
 import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
@@ -79,9 +79,9 @@ function ProjectsInfo() {
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Task", isAuth: useHasAccessToFeature("F024", "P000000003") },
-    { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
     { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
+    { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -95,7 +95,7 @@ function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Financial");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
-  const [taskData, setTaskData] = useState(null);
+
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
@@ -232,14 +232,7 @@ function ProjectsInfo() {
 
   };
 
-  useEffect(() => {
-    const response = axios.get(
-      `${BaseURL}/api/v1/projects/${localStorage.getItem(
-        "userid"
-      )}/${details?.overview[0]?.id}/tasks`
-    );
-    setTaskData(response?.data?.data);
-  }, [details?.overview[0]?.id])
+
 
   useEffect(() => {
     if (projects) {
@@ -258,19 +251,16 @@ function ProjectsInfo() {
     setLatestUpdateTime(timeDifference);
     // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
     // setLatestFinancialUpdateTime(timeDifference1);
-
     const timeDifference2 = updateTimeDiff(details);
     setDetailLatestUpdateTime(timeDifference2);
 
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
-    const timeDifference6 = getTimeDifference(taskData, "modifiedTime");
-    setLatestTaskUpdateTime(timeDifference6);
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     const timeDifference5 = getTimeDifference(documents, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
     setDocumentLatestUpdateTime(timeDifference5);
-  }, [projects, details, financialData, teamData, taskData, timesheetData]);
+  }, [projects, details, financialData, teamData, timesheetData]);
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
@@ -463,7 +453,7 @@ function ProjectsInfo() {
               downloadPermission={isDownload}
             />
             <ProjectsInfoboxTable
-              info={selectedProject}
+              info={details?.overview[0]}
               onSelectedChange={handleSelectedTab}
             />
           </Paper>
@@ -524,10 +514,6 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F017", "P000000003") &&
                 selectedTab === "Task" && (
                   <Task
-                    data={taskData}
-                    latestUpdateTime={latestTaskUpdateTime?.difference}
-                    modifiedBy={latestTaskUpdateTime?.modifiedBy}
-                    fetchTaskMembers={fetchData}
                     details={details?.overview[0]}
                   />
                 )}

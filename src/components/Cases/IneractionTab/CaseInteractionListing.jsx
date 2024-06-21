@@ -62,36 +62,64 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     const [showSendInteractions, setShowSendInteractions] = useState(false);
     const [interactionIds, setInteractionIds] = useState([]);
     const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
-    
+    const [interactionPurpose, setInteractionPurpose] = useState(null);
 
-    const handleSendMail = async ({interactionIds, sendInteraction}) => {
-        toast.loading("Interactions sending...");
+
+    const handleSendMail = async ({ interactionIds, sendInteraction }) => {
+        toast.loading(`${interactionPurpose} sending...`);
+        const querryData = {interactionIds: [...interactionIds]};
+        if (interactionPurpose === "interactions") {
+            querryData.sendInteraction = true;
+        } else if (interactionPurpose === "reminder") {
+            querryData.sendReminder = true;
+        }
         try {
             const res = await axios.post(`${BaseURL}/api/v1/assessment/${localStorage.getItem(
                 "userid"
-            )}/send-interactions`, {interactionIds: [...interactionIds], sendInteraction: true});
+            )}/send-interactions`, querryData);
             toast.dismiss();
-            toast.success("Interactions sent successfully...");
+            toast.success(`${interactionPurpose} sent successfully...`);
+            console.log(res);
             getAllInteractions();
         } catch (error) {
             toast.dismiss();
-            toast.error(error?.response?.data?.message || "Failed to send Interaction. Server error");
+            toast.error(error?.response?.data?.message || `Failed to send ${interactionPurpose}. Server error`);
             console.error(error);
-
         }
     }
 
 
-    const handleUploadClick = (val) => {
+    const handleSendInteractionsClick = (val) => {
         setInteractionIds([]);
-        setShowSendInteractions(true);
+        if (interactionPurpose == 'interactions') {
+            setShowSendInteractions(true);
+        }
+        setInteractionPurpose("interactions");
     }
+
+    const handleSendReminderClick = () => {
+        setInteractionIds([]);
+        if (interactionPurpose == 'reminder') {
+            setShowSendInteractions(true);
+        }
+        setInteractionPurpose("reminder");
+    }
+
+    useEffect(() => {
+        if (interactionPurpose) {
+            setShowSendInteractions(true);
+        }
+    }, [interactionPurpose])
+
 
     const handleShowSendInteractions = () => {
         setShowSendInteractions(!showSendInteractions);
     }
 
+
+
     const getAllInteractions = async () => {
+        setLoader(true);
         let url_suffix;
         if (usedfor == 'case') {
             url_suffix = `caseId=${caseId}`;
@@ -102,7 +130,9 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`);
         
         setInteractionData(response.data.data);
+        setLoader(false);
         } catch (error) {
+            setLoader(false);
             console.error("error :",error);
         }
     };
@@ -113,7 +143,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     useEffect(() => {
         setRowsPerPage(5);
         setCurrentPageNumber(0);
-       
+
     }, [])
     useEffect(() => {
         const newData = interactionData?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
@@ -132,20 +162,28 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
                     <InputLabel sx={styles.label}>Case Interaction</InputLabel>
-                    <Button
+                    <Box>
+                    
+                        <Button
                             variant="contained"
-                            sx={styles.uploadButtonStyle}
-                            onClick={() => handleUploadClick("")}
-                            // setSelectedEmail={selectedEmail}
+                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            onClick={() => handleSendInteractionsClick("")}
                         >
                             Send Interactions
                         </Button>
+                        <Button
+                            variant="contained"
+                            sx={styles.uploadButtonStyle}
+                            onClick={handleSendReminderClick} >
+                            Send Reminder
+                        </Button>
+                    </Box>
                 </Box>
                 <Box>
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
-                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />
+                            {!loader && <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />}
                         </Table>
                         {loader && (
                             <div
@@ -183,8 +221,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     />
                 </Box>
             </Box>
-            {/* <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} /> */}
-            <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} />
+            <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} interactionPurpose={interactionPurpose} />
         </>
     )
 }
