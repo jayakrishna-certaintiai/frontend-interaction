@@ -228,7 +228,6 @@ function NewInteractionModal({
     const newInteractions = interactionData?.filter((i) => {
       console.log(i);
       return (i.status.toLowerCase() === "not sent")})
-    // const newInteractions = interactionData;
     setFeedInteractions(newInteractions);
   }
 
@@ -240,7 +239,6 @@ function NewInteractionModal({
   }
 
   useEffect(() => {
-    // interactionPurpose === "interactions" ? getUnsentData() : getSentData() ;
     if (interactionPurpose === "interactions") {getUnsentData()}
     else if (interactionPurpose === "reminder") {getSentData()}
   }, [interactionPurpose]);
@@ -263,7 +261,6 @@ function NewInteractionModal({
       },
       data: values,
     };
-
     axios
       .request(config)
       .then((response) => {
@@ -302,7 +299,6 @@ function NewInteractionModal({
               <p>{detailedCase?.companyName}</p>
             </Box>
           </Box>
-
           <IconButton
             sx={{ border: "1px solid #E4E4E4" }}
             onClick={handleExpandIconClick}
@@ -346,10 +342,7 @@ function NewInteractionModal({
               </Button>
             </Box>
           </Box>
-          {/* </form> */}
         </form>
-
-        {/* {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedInteractions={selectedInteractions} detailedSelectedInteractions={detailedSelectedInteractions} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />} */}
         {confirmationModalOpen && <InteractionMailSendModal handleSendMail={handleSendMail} selectedInteractions={selectedInteractions} detailedSelectedInteractions={detailedSelectedInteractions} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} interactionPurpose={interactionPurpose} />}
         <Toaster />
       </Paper>
@@ -400,4 +393,4 @@ function NewInteractionModal({
 
 export default NewInteractionModal;
 
-// handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedInteractions);
+
