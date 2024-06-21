@@ -74,6 +74,7 @@ function Team({
 
   return (
     <>
+    {console.log(data)}
       <Box
         sx={{
           borderTop: "1px solid #E4E4E4",

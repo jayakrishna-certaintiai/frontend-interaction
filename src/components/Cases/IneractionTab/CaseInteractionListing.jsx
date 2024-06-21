@@ -166,14 +166,14 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     
                         <Button
                             variant="contained"
-                            sx={styles.uploadButtonStyle}
+                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
                             onClick={() => handleSendInteractionsClick("")}
                         >
                             Send Interactions
                         </Button>
                         <Button
                             variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            sx={styles.uploadButtonStyle}
                             onClick={handleSendReminderClick} >
                             Send Reminder
                         </Button>
