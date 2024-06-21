@@ -37,7 +37,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.TotalExpense
-                ? parseFloat(row?.TotalExpense?.toLocaleString('en-US'))?.toFixed(2)
+                ? parseFloat(row?.TotalExpense).toLocaleString('en-US')
                 : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
