@@ -26,9 +26,6 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>
-              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell> */}
             <TimesheetTableCell
               name={row?.timesheetIdentifier}
               id={row?.timesheetId}
@@ -38,26 +35,13 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>
-              {row?.status}
-            </TableCell>
-            <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               <Link >{row?.uploadedBy || ""}</Link>
             </TableCell>
-            {/* <TableCell sx={cellStyle}>
-              {row.timesheetNonRnDHours || ""}
-            </TableCell>
-            <TableCell sx={cellStyle}>{row.timesheetRnDHours || ""}</TableCell> */}
-            {/* <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
-              {row.timesheetUncertainHours || ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398" }}>
-              {row.timesheetReconciledHours || ""}
-            </TableCell> */}
             <TableCell sx={cellStyle}>
-              <Link >{row?.totalHours || ""}</Link>
+              <Link >{row?.totalhours || ""}</Link>
             </TableCell>
           </TableRow>
         ))}
