@@ -16,7 +16,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData = {
-  columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
+  columns: ["Name", "Title", "Client", "Phone", "Email Address", "Actions"],
   rows: [
     {
       id: 1,
@@ -40,7 +40,6 @@ function Contacts() {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  // const [dummy, setDummy] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const {
     contactData,
