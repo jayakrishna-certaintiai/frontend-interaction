@@ -163,6 +163,7 @@ function NewInteractionModal({
   handleSurveysMailOpen,
   interactionData,
   tableColumn,
+  interactionPurpose
 }) {
   const { isVisible, setIsVisible } = useContext(ActivityContext);
   const { detailedCase } = React.useContext(CaseContext);
@@ -224,14 +225,26 @@ function NewInteractionModal({
   }
 
   const getUnsentData = () => {
-    const newInteractions = interactionData?.filter((i) => (i.status.toLowerCase() === "not sent"))
+    const newInteractions = interactionData?.filter((i) => {
+      console.log(i);
+      return (i.status.toLowerCase() === "not sent")})
     // const newInteractions = interactionData;
     setFeedInteractions(newInteractions);
   }
 
+  const getSentData = () => {
+    const newInteractions = interactionData?.filter((i) => {
+     
+      return (i.status.toLowerCase() === "sent")})
+    setFeedInteractions(newInteractions);
+  }
+
   useEffect(() => {
-    getUnsentData();
-  }, [interactionData])
+    // interactionPurpose === "interactions" ? getUnsentData() : getSentData() ;
+    if (interactionPurpose === "interactions") {getUnsentData()}
+    else if (interactionPurpose === "reminder") {getSentData()}
+  }, [interactionPurpose]);
+  
 
   useEffect(() => {
     const InteractionsData = selectedInteractions.map((project) => ({ interactionId: project.interactionId, projectId: project.projectId }));
@@ -281,9 +294,9 @@ function NewInteractionModal({
             <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
 
               <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
-                Send Interactions  <span style={{ color: "#29B1A8" }}></span>
+                Send {interactionPurpose?.charAt(0)?.toUpperCase() + interactionPurpose?.slice(1)}  <span style={{ color: "#29B1A8" }}></span>
               </Typography>
-              <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
+              {/* <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography> */}
             </Box>
             <Box sx={{ padding: "5px 10px" }}>
               <p>{detailedCase?.companyName}</p>
@@ -306,10 +319,10 @@ function NewInteractionModal({
         </Box>
         <form onSubmit={addNewInteractionFormik.handleSubmit}>
           <Box sx={{ height: '90%' }}>
-            <InteractionsAddProjectModal open={addInteractionsOpen} getSelectedInteractions={getSelectedInteractions} handleClose={handleClose} confirmationInteractions={confirmationInteractions} interactionData={feedInteractions} />
+            <InteractionsAddProjectModal open={addInteractionsOpen} getSelectedInteractions={getSelectedInteractions} handleClose={handleClose} confirmationInteractions={confirmationInteractions} interactionData={feedInteractions}  />
           </Box>
           <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-            <Box><Typography>Selected {selectedInteractions.length} projects out of {allInteractions.length}</Typography></Box>
+            <Box><Typography>Selected {selectedInteractions?.length} projects out of {interactionData?.length}</Typography></Box>
             <Box sx={styles.buttonBox}>
               <Button
                 variant="contained"
@@ -337,7 +350,7 @@ function NewInteractionModal({
         </form>
 
         {/* {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedInteractions={selectedInteractions} detailedSelectedInteractions={detailedSelectedInteractions} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />} */}
-        {confirmationModalOpen && <InteractionMailSendModal handleSendMail={handleSendMail} selectedInteractions={selectedInteractions} detailedSelectedInteractions={detailedSelectedInteractions} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />}
+        {confirmationModalOpen && <InteractionMailSendModal handleSendMail={handleSendMail} selectedInteractions={selectedInteractions} detailedSelectedInteractions={detailedSelectedInteractions} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} interactionPurpose={interactionPurpose} />}
         <Toaster />
       </Paper>
     </Modal >
