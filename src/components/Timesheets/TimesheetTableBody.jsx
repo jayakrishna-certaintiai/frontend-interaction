@@ -38,6 +38,9 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>
+              {row?.status}
+            </TableCell>
+            <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
             <TableCell sx={cellStyle}>

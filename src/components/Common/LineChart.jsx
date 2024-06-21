@@ -77,7 +77,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
         data: totalBudget,
         type: 'spline',
         color: "#078BFD",
-        lineWidth: 2,
+        lineWidth: 1.5,
         marker: {
           enabled: true,
           symbol: "circle", // Changed marker symbol to circle
@@ -88,7 +88,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
         data: totalExpense,
         type: 'spline',
         color: "#00A398",
-        lineWidth: 2,
+        lineWidth: 1.5,
         marker: {
           enabled: true,
           symbol: "circle", // Changed marker symbol to circle
@@ -99,7 +99,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
         data: rndExpense,
         type: 'spline',
         color: "#FD5707",
-        lineWidth: 2,
+        lineWidth: 1.5,
         marker: {
           enabled: true,
           symbol: "circle", // Changed marker symbol to circle

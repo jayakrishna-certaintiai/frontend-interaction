@@ -22,6 +22,7 @@ const tableData = {
     "Month",
     // "Project",
     "Client",
+    "Status",
     "Uploaded On",
     "Uploaded By",
     // "Non R&D Hours",
