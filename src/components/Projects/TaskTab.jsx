@@ -1,11 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Table, TableContainer, TablePagination } from "@mui/material";
-import UpdationDetails2 from "../Common/UpdationDetails2";
-import AddIcon from "@mui/icons-material/Add";
+import { Box, Table, TableContainer, TablePagination } from "@mui/material";
 import MiniTableHeader from "../Common/MiniTableHeader";
-import TeamTableBody from "./TeamTableBody";
-import TeamModal from "./Team/TeamModal";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import TaskTableBody from "./TaskTableBody";
 
 const tableData = {
@@ -13,16 +8,15 @@ const tableData = {
         "Task Date",
         "Project ID",
         "Task Description",
-        // "Employee",
-        "R&D Classification",
+        // "R&D Classification",
         "Hourly Rate",
         "Task Effort(Hrs)",
         "Total Expense",
         "R&D Expense",
         "Created By",
         "Created Time",
-        "Modified By",
-        "Modified Time",
+        // "Modified By",
+        // "Modified Time",
         "Task ID",
     ],
     rows: [
@@ -42,22 +36,13 @@ const tableData = {
 };
 
 function Task({
-    data,
-    latestUpdateTime,
-    modifiedBy,
-    fetchTaskMembers,
-    details,
+    data
 }) {
-    const [modalOpen, setModalOpen] = useState(false);
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
-    const [filteredProjectTeam, setFilteredProjectTeam] = useState([]);
+    const [filteredProjectTask, setFilteredProjectTask] = useState([]);
 
-    const handleModalClose = () => {
-        setModalOpen(false);
-    };
-
-    const handleChangePage = (event, newPage) => {
+    const handleChangePage = (newPage) => {
         setPage(newPage);
     };
 
@@ -69,7 +54,7 @@ function Task({
     useEffect(() => {
         if (data) {
             const filteredData = data?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-            setFilteredProjectTeam(filteredData);
+            setFilteredProjectTask(filteredData);
         }
     }, [data, page, rowsPerPage]);
 
@@ -97,7 +82,7 @@ function Task({
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} />
-                        <TaskTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} />
+                        <TaskTableBody filledRows={filteredProjectTask} rowsPerPage={rowsPerPage} />
                     </Table>
                 </TableContainer>
                 <TablePagination
