@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -49,6 +49,7 @@ function Contacts() {
     setIsContactFilterApplied,
     setCurrentState,
     currentState,
+    loading
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Contacts": false,
@@ -305,12 +306,37 @@ function Contacts() {
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
-              <ContactsTableBody
+              {!loading && <ContactsTableBody
                 data={currentData}
                 currentPage={currentPage}
                 itemsPerPage={itemsPerPage}
               />
+              }
             </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {currentData.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No contacts found.
+              </div>
+            )}
           </TableContainer>
           <CustomPagination
             currentPage={currentPage}
