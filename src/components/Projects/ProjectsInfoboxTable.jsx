@@ -103,7 +103,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   {info?.totalEfforts}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.totalRnDEfforts}
+                  {info?.rndPotential}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.totalCosts}

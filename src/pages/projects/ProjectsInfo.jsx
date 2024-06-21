@@ -9,7 +9,7 @@ import Details from "../../components/Projects/Details";
 import Financial from "../../components/Projects/Financial";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
 import Team from "../../components/Projects/Team";
-import Task from "../../components/Projects/TaskTab"
+import Task from "../../components/Projects/Task"
 import Timesheet from "../../components/Projects/Timesheet";
 import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
@@ -514,10 +514,6 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F017", "P000000003") &&
                 selectedTab === "Task" && (
                   <Task
-                    // details={details}
-                    //   latestUpdateTime={latestTaskUpdateTime?.difference}
-                    //   modifiedBy={latestTaskUpdateTime?.modifiedBy}
-                    //   fetchTaskMembers={fetchData}
                     details={details?.overview[0]}
                   />
                 )}

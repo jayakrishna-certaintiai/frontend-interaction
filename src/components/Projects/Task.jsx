@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Table, TableContainer, TablePagination } from "@mui/material";
+import { Box, CircularProgress, Table, TableContainer, TablePagination } from "@mui/material";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import TaskTableBody from "./TaskTableBody";
 import axios from "axios";
@@ -44,19 +44,34 @@ function Task({
     const [rowsPerPage, setRowsPerPage] = useState(10);
     const [filteredProjectTask, setFilteredProjectTask] = useState([]);
     const [taskData, setTaskData] = useState([]);
+    const [error, setError] = useState(null);
+    const [totalTask, setTotalTask] = useState(0);
+    const [loading, setLoading] = useState(false);
 
     const projectTask = async () => {
-        const response = await axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-                "userid"
-            )}/${details?.id}/tasks`
-        );
-        setTaskData(response?.data?.data);
-    }
+        setLoading(true);
+        try {
+            const response = await axios.get(
+                `${BaseURL}/api/v1/projects/${localStorage.getItem(
+                    "userid"
+                )}/${details?.id}/tasks?page=${page}&limit=${rowsPerPage}`
+            );
+            setTaskData(response?.data?.data?.tasks || []);
+            setTotalTask(response?.data?.data?.taskCount)
+            setLoading(false);
+        } catch (error) {
+            setLoading(false);
+            setError("An error occurred");
+        }
+    };
+
+    // useEffect(() => {
+    //     projectTask(page, rowsPerPage);
+    // }, [details?.id, page, rowsPerPage]);
 
     useEffect(() => {
         projectTask();
-    }, [details?.id])
+    }, [details?.id, page, rowsPerPage]);
 
     const handleChangePage = (newPage) => {
         setPage(newPage);
@@ -68,9 +83,8 @@ function Task({
     };
 
     useEffect(() => {
-        if (taskData) {
-            const filteredData = taskData?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
-            console.log(taskData);
+        if (taskData && taskData.length > 0) {
+            const filteredData = taskData.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
             setFilteredProjectTask(filteredData);
         }
     }, [taskData, page, rowsPerPage]);
@@ -101,11 +115,35 @@ function Task({
                         <MiniTableHeader tableData={tableData} />
                         <TaskTableBody filteredProjectTask={filteredProjectTask} rowsPerPage={rowsPerPage} />
                     </Table>
+                    {loading && (
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                marginTop: "50px",
+                                minHeight: "380px",
+                            }}
+                        >
+                            <CircularProgress sx={{ color: "#00A398" }} />
+                        </div>
+                    )}
+                    {filteredProjectTask.length === 0 && (
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                marginTop: "50px",
+                                minHeight: "380px",
+                            }}
+                        >
+                            No task found.
+                        </div>
+                    )}
                 </TableContainer>
                 <TablePagination
                     rowsPerPageOptions={[10, 25, 50, 100]}
                     component="div"
-                    count={taskData?.length}
+                    count={totalTask}
                     rowsPerPage={rowsPerPage}
                     page={page}
                     onPageChange={handleChangePage}
