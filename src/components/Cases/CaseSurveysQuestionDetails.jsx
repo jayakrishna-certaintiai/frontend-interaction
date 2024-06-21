@@ -5,6 +5,7 @@ import { CaseContext } from '../../context/CaseContext';
 import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
+import TypographyDemo from '../Common/TypographyDemo';
 
 const styles = {
     buttonStyle: {
@@ -87,16 +88,17 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
 
     return (
         loading ? (
-            <div
-                style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    marginTop: "50px",
-                    minHeight: "380px",
-                }}
-            >
-                <CircularProgress sx={{ color: "#00A398" }} />
-            </div>
+            // <div
+            //     style={{
+            //         display: "flex",
+            //         justifyContent: "center",
+            //         marginTop: "50px",
+            //         minHeight: "380px",
+            //     }}
+            // >
+            //     <CircularProgress sx={{ color: "#00A398" }} />
+            // </div>
+            <TypographyDemo />
         ) : (
             <>
                 <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>

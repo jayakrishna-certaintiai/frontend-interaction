@@ -4,6 +4,7 @@ import EditMultiLineText from "./../TechnicalSummaryTab/EditMultiLineText";
 import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
+import TypographyDemo from '../../Common/TypographyDemo';
 
 const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, usedfor, projectId, caseId }) => {
     const [isEditable, setIsEditable] = useState(false);
@@ -11,8 +12,10 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
     const [savedText, setSavedText] = useState("");
     const textFieldRef = useRef(null);
     const [summaryDetails, setSummaryDetails] = useState(null);
+    const [loading, setLoading] = useState(false);
 
     const getSummaryDetails = async () => {
+        setLoading(true);
         let url_suffix;
         if (usedfor == 'case') {
             url_suffix = `caseId=${caseId}`;
@@ -24,7 +27,9 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
             setTextValue(response?.data?.data[0].TechnicalSummary);
             setSavedText(response?.data?.data[0].TechnicalSummary);
             setSummaryDetails(response?.data?.data[0]);
+            setLoading(false);
         } catch (err) {
+            setLoading(false);
             console.error(err);
         }
     }
@@ -55,23 +60,27 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
 
     return (
         <>
-            <Box sx={{ margin: "10px 0" }}>
-                <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
-                    <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{summaryDetails?.TechnicalSummaryId}
-                </Typography>
-            </Box>
-            <Box>
-                <SummaryInfoboxTable summaryDetails={summaryDetails} />
-            </Box>
-            <Box sx={{ width: "96%", marginLeft: "15px", border: "none" }}>
-                <EditMultiLineText
-                    width="20rem"
-                    editable={isEditable}
-                    value={textValue}
-                    onChange={handleTextChange}
-                    inputRef={textFieldRef}
-                />
-            </Box>
+            {loading ? <TypographyDemo /> :
+                <>
+                    <Box sx={{ margin: "10px 0" }}>
+                        <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
+                            <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{summaryDetails?.TechnicalSummaryId}
+                        </Typography>
+                    </Box>
+                    <Box>
+                        <SummaryInfoboxTable summaryDetails={summaryDetails} />
+                    </Box>
+                    <Box sx={{ width: "96%", marginLeft: "15px", border: "none" }}>
+                        <EditMultiLineText
+                            width="20rem"
+                            editable={isEditable}
+                            value={textValue}
+                            onChange={handleTextChange}
+                            inputRef={textFieldRef}
+                        />
+                    </Box>
+                </>
+            }
             {/* <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginRight: '50%', marginTop: '5px', marginLeft: "40px", marginBottom: "8px" }}>
                 {isEditable ? (
                     <Button variant="contained" onClick={handleSaveClick} sx={{
