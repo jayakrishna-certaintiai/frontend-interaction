@@ -111,22 +111,22 @@ function App() {
       element: <ContactDetails />,
       isAuth: true,
     },
-    {
-      path: "workbench",
-      element: <Reconciliations />,
-      isAuth: useHasAccessToFeature("F030", "P000000003"),
-    },
-    {
-      path: "workbench/details",
-      element: <ReconciliationDetails />,
-      isAuth: true,
-    },
-    {
-      path: "activity",
-      element: <Activity />,
-      isAuth: useHasAccessToFeature("F023", "P000000003"),
-    },
-    { path: "activity/info", element: <ActivityInfo />, isAuth: true },
+    // {
+    //   path: "workbench",
+    //   element: <Reconciliations />,
+    //   isAuth: useHasAccessToFeature("F030", "P000000003"),
+    // },
+    // {
+    //   path: "workbench/details",
+    //   element: <ReconciliationDetails />,
+    //   isAuth: true,
+    // },
+    // {
+    //   path: "activity",
+    //   element: <Activity />,
+    //   isAuth: useHasAccessToFeature("F023", "P000000003"),
+    // },
+    // { path: "activity/info", element: <ActivityInfo />, isAuth: true },
     {
       path: "documents",
       element: <Documents />,

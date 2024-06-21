@@ -54,7 +54,7 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
               {row.timesheetReconciledHours || ""}
             </TableCell> */}
             <TableCell sx={cellStyle}>
-              <Link >{row?.totalHours || ""}</Link>
+              <Link >{row?.totalHours?.toLocaleString('en-US') || ""}</Link>
             </TableCell>
           </TableRow>
         ))}

@@ -51,9 +51,7 @@ const styles = {
 };
 
 function ProjectsInfoboxTable({ info, onSelectedChange }) {
-  console.log("info",info)
   const handleClick = (tab) => {
-
     onSelectedChange(tab);
   };
   return (
@@ -101,16 +99,16 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {info?.totalEfforts}
+                  {`${info?.totalEfforts?.toLocaleString('en-US')|| ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.rndPotential}
+                  {info?.rndPotential?.toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.totalCosts}
+                  {`${info?.totalCosts?.toLocaleString('en-US')|| ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.totalRnDCosts}
+                  {`${info?.totalRnDCosts?.toLocaleString('en-US')|| ""}` }
                 </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
                   {info?.RnDExpenseCumulative
