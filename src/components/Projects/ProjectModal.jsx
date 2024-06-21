@@ -161,11 +161,12 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
     additionalDetails: false,
     milestones: false,
   });
-  const { clientList } = useContext(FilterListContext);
+  const { clientList, fetchClientList } = useContext(FilterListContext);
   const [Contacts, setContacts] = useState([]);
   const [Portfolios, setPortfolios] = useState([]);
 
   useEffect(() => {
+    fetchClientList();
     const fetchData = async () => {
       try {
         const response = await axios.get(
