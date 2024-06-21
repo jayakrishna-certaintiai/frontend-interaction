@@ -23,7 +23,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
             url_suffix = `projectIdentifier=${projectId}`;
         }
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary??${url_suffix}`);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary?${url_suffix}`);
             setTextValue(response?.data?.data[0].TechnicalSummary);
             setSavedText(response?.data?.data[0].TechnicalSummary);
             setSummaryDetails(response?.data?.data[0]);
