@@ -65,15 +65,11 @@ function Task({
         }
     };
 
-    // useEffect(() => {
-    //     projectTask(page, rowsPerPage);
-    // }, [details?.id, page, rowsPerPage]);
-
     useEffect(() => {
         projectTask();
     }, [details?.id, page, rowsPerPage]);
 
-    const handleChangePage = (newPage) => {
+    const handleChangePage = (event, newPage) => {
         setPage(newPage);
     };
 
@@ -82,12 +78,6 @@ function Task({
         setPage(0);
     };
 
-    useEffect(() => {
-        if (taskData && taskData.length > 0) {
-            const filteredData = taskData.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
-            setFilteredProjectTask(filteredData);
-        }
-    }, [taskData, page, rowsPerPage]);
 
     return (
         <>
@@ -99,9 +89,6 @@ function Task({
                     flexDirection: "column",
                 }}
             >
-                {/* <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight: 500 }}>
-                    Project Task
-                </Box> */}
             </Box>
             <Box>
                 <TableContainer
@@ -113,7 +100,7 @@ function Task({
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} />
-                        <TaskTableBody filteredProjectTask={filteredProjectTask} rowsPerPage={rowsPerPage} />
+                        {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} />}
                     </Table>
                     {loading && (
                         <div
@@ -127,7 +114,7 @@ function Task({
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
-                    {filteredProjectTask.length === 0 && (
+                    {taskData.length === 0 && (
                         <div
                             style={{
                                 display: "flex",
