@@ -51,6 +51,7 @@ const styles = {
 };
 
 function ProjectsInfoboxTable({ info, onSelectedChange }) {
+  console.log("info",info)
   const handleClick = (tab) => {
 
     onSelectedChange(tab);
@@ -134,11 +135,9 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                 )} */}
                 <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
                 <ContactTableCell
-                  id={info?.contactId}
+                  id={info?.projectManagerId }
                   name={
-                    info?.firstName && info?.lastName
-                      ? info?.firstName + " " + info?.lastName
-                      : ""
+                    info?.projectManager
                   }
                 />
                 <TableCell sx={styles.tableCell}>

@@ -453,7 +453,7 @@ function ProjectsInfo() {
               downloadPermission={isDownload}
             />
             <ProjectsInfoboxTable
-              info={selectedProject}
+              info={details?.overview[0]}
               onSelectedChange={handleSelectedTab}
             />
           </Paper>
