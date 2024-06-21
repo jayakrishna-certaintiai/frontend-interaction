@@ -35,13 +35,16 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>
+              <Link >{row?.status || ""}</Link>
+            </TableCell>
+            <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               <Link >{row?.uploadedBy || ""}</Link>
             </TableCell>
             <TableCell sx={cellStyle}>
-              <Link >{row?.totalhours?.toLocaleString('en-US') || ""}</Link>
+              <Link >{row?.totalHours?.toLocaleString('en-US') || ""}</Link>
             </TableCell>
           </TableRow>
         ))}
