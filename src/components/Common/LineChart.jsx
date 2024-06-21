@@ -3,7 +3,7 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { Box } from "@mui/material";
 
-const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
+const LineChart = ({ totalExpense, totalBudget, rndExpense, date, symbol }) => {
   const options = {
     chart: {
       type: "spline", // Smooth lines
@@ -12,7 +12,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
       zooming: { mouseWheel: { enabled: false } },
     },
     title: {
-      text: "Cumulated Expense (in '000s $)",
+      text: `Cumulated Expense (in '000s ${symbol})`,
       align: "left",
       style: {
         fontSize: "13px",
@@ -103,7 +103,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
     <Box
       sx={{ border: "1px solid #E4E4E4", borderRadius: "20px", p: 1, mt: 2 }}
     >
-      <HighchartsReact highcharts={Highcharts} options={options} />
+      <HighchartsReact highcharts={Highcharts} options={options}/>
     </Box>
   );
 };
