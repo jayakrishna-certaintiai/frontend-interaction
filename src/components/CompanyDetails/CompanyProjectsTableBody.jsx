@@ -33,7 +33,7 @@ function CompanyProjectsTableBody({ filledRows }) {
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.projectManager || ""}
+              {row?.spocName || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}

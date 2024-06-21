@@ -14,7 +14,7 @@ const tableData = {
         "Company",
         // "Portfolio",
         "Accounting Year",
-        "Project Manager",
+        "SPOC Name",
         "Total Expense",
         "R&D Expense",
         // "Description",

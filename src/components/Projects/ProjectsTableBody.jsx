@@ -36,14 +36,9 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             {/* <PortfolioTableCell name={row?.PortfolioName || ""} /> */}
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <ContactTableCell
-              id={row?.contactId}
-              name={
-                row?.firstName && row?.lastName
-                  ? row?.firstName + " " + row?.lastName
-                  : ""
-              }
-            />
+            <TableCell sx={cellStyle}>
+              {row?.spocName || ""}
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.TotalExpense
                 ? parseFloat(row?.TotalExpense)?.toFixed(2)

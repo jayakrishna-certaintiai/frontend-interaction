@@ -13,7 +13,6 @@ const tableData = {
     "Role",
     "Hourly Rate",
     "Total Hours",
-    "Email Address",
     "R&D Hours",
     "R&D Expense",
   ],
