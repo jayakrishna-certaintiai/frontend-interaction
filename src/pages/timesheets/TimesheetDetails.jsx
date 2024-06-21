@@ -487,6 +487,18 @@ function TimesheetDetails() {
                         <CircularProgress sx={{ color: "#00A398" }} />
                       </div>
                     )}
+                    {filteredRows.length === 0 && (
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "center",
+                          marginTop: "50px",
+                          minHeight: "380px",
+                        }}
+                      >
+                        No task found.
+                      </div>
+                    )}
                   </TableContainer>
                   <TablePagination
                     rowsPerPageOptions={[10, 50, 100, 200]}
