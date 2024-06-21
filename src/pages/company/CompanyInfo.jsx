@@ -489,9 +489,9 @@ function CompanyInfo() {
                 selectedTab === "Highlights" && (
                   <Highlights
                     data={companyHighlights}
-                    totalBudget={sortedData?.sortedTotalBudgets}
-                    totalExpense={sortedData?.sortedTotalExpenses}
-                    rndExpense={sortedData?.sortedRndExpenses}
+                    totalBudget={sortedData?.sortedTotalBudgets.toLocaleString('en-US')}
+                    totalExpense={sortedData?.sortedTotalExpenses.toLocaleString('en-US')}
+                    rndExpense={sortedData?.sortedRndExpenses.toLocaleString('en-US')}
                     date={sortedData?.sortedDates}
                   />
                 )}

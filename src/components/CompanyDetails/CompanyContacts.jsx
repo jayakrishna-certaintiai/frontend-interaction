@@ -12,7 +12,7 @@ import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
-  columns: ["Name", "Role", "Phone", "Email Address"],
+  columns: ["Name", "Title", "Phone", "Email Address"],
   rows: [
     {
       id: 1,

@@ -41,7 +41,7 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
               <Link >{row?.uploadedBy || ""}</Link>
             </TableCell>
             <TableCell sx={cellStyle}>
-              <Link >{row?.totalhours || ""}</Link>
+              <Link >{row?.totalhours?.toLocaleString('en-US') || ""}</Link>
             </TableCell>
           </TableRow>
         ))}

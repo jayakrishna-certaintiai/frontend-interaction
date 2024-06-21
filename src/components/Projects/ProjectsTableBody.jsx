@@ -37,12 +37,12 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.TotalExpense
-                ? parseFloat(row?.TotalExpense)?.toFixed(2)
+                ? parseFloat(row?.TotalExpense?.toLocaleString('en-US'))?.toFixed(2)
                 : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.RnDExpenseCumulative
-                ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
+                ? parseFloat(row?.RnDExpenseCumulative?.toLocaleString('en-US'))?.toFixed(2)
                 : ""}
             </TableCell>
             {/* <TableCell

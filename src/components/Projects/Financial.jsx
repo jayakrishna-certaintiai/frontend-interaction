@@ -56,7 +56,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${totalBudgetSum?.toLocaleString() || "" }`}
+              value={`$ ${totalBudgetSum?.toLocaleString('en-US') || "" }`}
               disabled
             />
           </Box>
@@ -65,7 +65,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${totalExpenseSum?.toLocaleString() || "" }`}
+              value={`$ ${totalExpenseSum?.toLocaleString('en-US') || "" }`}
               disabled
             />
           </Box>
@@ -74,7 +74,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${rndExpenseSum?.toLocaleString() || "" }`}
+              value={`$ ${rndExpenseSum?.toLocaleString('en-US') || "" }`}
               disabled
             />
           </Box>

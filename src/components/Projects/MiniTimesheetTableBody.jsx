@@ -53,7 +53,7 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.totalHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.totalHours?.toLocaleString('en-US') || ""}</TableCell>
             {/* <TableCell sx={cellStyle}>
               {row?.reconciliationIdentifier || ""}
             </TableCell> */}
