@@ -65,15 +65,7 @@ function UserManagementFilters() {
     setStatus("");
   }, [clearUserFilterCounter]);
 
-  useEffect(() => {
-    console.log(
-      "filter states:",
-      userFilterState.clients,
-      userFilterState.title,
-      userFilterState.role,
-      userFilterState.status
-    );
-  }, [userFilterState]);
+
 
   return (
     <Box>

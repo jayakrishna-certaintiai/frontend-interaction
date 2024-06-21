@@ -42,7 +42,7 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
+            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
             <TableCell
               sx={{
                 ...cellStyle,

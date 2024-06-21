@@ -5,6 +5,7 @@ import { CaseContext } from '../../context/CaseContext';
 import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
+import TypographyDemo from '../Common/TypographyDemo';
 
 const styles = {
     buttonStyle: {
@@ -81,28 +82,28 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
         } catch (err) {
             toast.dismiss();
             toast.error("Failed to send reminder")
-            console.log(err);
+            console.error(err);
         }
     }
 
     return (
         loading ? (
-            <div
-                style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    marginTop: "50px",
-                    minHeight: "380px",
-                }}
-            >
-                <CircularProgress sx={{ color: "#00A398" }} />
-            </div>
+            // <div
+            //     style={{
+            //         display: "flex",
+            //         justifyContent: "center",
+            //         marginTop: "50px",
+            //         minHeight: "380px",
+            //     }}
+            // >
+            //     <CircularProgress sx={{ color: "#00A398" }} />
+            // </div>
+            <TypographyDemo />
         ) : (
             <>
                 <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
                     <Box sx={{ margin: "10px 0" }}>
                         <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "2.5rem",marginBottom:"2.5rem"}} > <span onClick={handleShowSurveyDetails} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} > Surveys</span>{">"}{surveyCode}</Typography>
-                        {/* <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "0.7rem", marginLeft: "1.5rem", marginTop: "0.5rem" }} onClick={handleShowSurveyDetails}>Project {">"} {projectId} {" "} - {projectName}</Typography> */}
                     </Box>
                     <Box>
                         {surveyStatus?.toLowerCase() !== "revoked" && <Button sx={{ ...styles.buttonStyle, backgroundColor: '#29B1A8' }} onClick={handleSendReminder}>Send Reminder</Button>}
@@ -121,7 +122,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
                     {questionAnswer.map((qn, index) => (
                         <Box sx={{ display: "flex", flexDirection: "row", boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px", marginBottom: "10px", padding: "10px", borderRadius: "5px" }} key={qn.questionId}>
-                            <Box width={"50%"} sx={{ margin: "10px" }}>{qn.question}</Box>
+                            <Box width={"50%"} sx={{ margin: "10px" }}>{index+1}. {qn.question}</Box>
                             <Box width={"50%"}>
                                 <MultiLineTextField
                                     value={answers[ index ].ans}

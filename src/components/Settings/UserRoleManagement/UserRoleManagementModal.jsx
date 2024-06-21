@@ -125,17 +125,13 @@ const UserRoleManagementModal = ({ open, handleClose }) => {
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+
       handleAdduserRole(values);
     },
   });
 
   const handleAdduserRole = async (values) => {
-    console.log({
-      roleName: values.userRole,
-      description: "Description for new role.",
-      featurePermissions: selectedAddRoleState,
-    });
+    
     toast.promise(
       (async () => {
         try {

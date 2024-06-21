@@ -132,16 +132,7 @@ const CaseContactModal = ({
     },
   });
   const handleSendMail = async (recieversEmail, description, subject, cc) => {
-    console.log(
-      "reciever's email :",
-      recieversEmail,
-      "/n Description :",
-      description,
-      "/n Subject :",
-      subject,
-      "/n CC :",
-      cc
-    );
+   
     handleModalClose("abc");
     try {
       toast.loading("Sending an Email...");
@@ -215,14 +206,12 @@ const CaseContactModal = ({
         }/contacts`
       );
       setClientsData(response1?.data.data);
-      console.log("response1:", response1?.data.data);
+      
     } catch (error) {
       console.error(error);
     }
   };
-  useEffect(() => {
-    console.log("clientdata", clientsData);
-  }, [clientsData]);
+
 
   const { caseData } = useContext(CaseContext);
   const [currentPage, setCurrentPage] = useState(1);

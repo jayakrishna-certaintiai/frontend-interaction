@@ -41,7 +41,7 @@ const tableData = {
 };
 
 const ContactsRndTableBody = ({ filledRows = [] }) => {
-  console.log("filledRows", filledRows);
+
   const [ anchorEl, setAnchorEl ] = useState(null);
   const [ selectedIndex, setSelectedIndex ] = useState(null);
 

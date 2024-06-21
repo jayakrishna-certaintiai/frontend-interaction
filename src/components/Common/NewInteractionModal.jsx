@@ -3,29 +3,27 @@ import MailIcon from "@mui/icons-material/Mail";
 import {
   Box,
   Button,
-  FormControl,
-  FormControlLabel,
-  FormLabel,
   IconButton,
-  InputBase,
+  MenuItem,
   Modal,
   Paper,
-  Radio,
-  RadioGroup,
+  Select,
   TextField,
   Typography,
 } from "@mui/material";
 import axios from "axios";
-import { Formik, useFormik } from "formik";
-import React, { useContext, useState } from "react";
+import { useFormik } from "formik";
+import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
-// import { BaseURL } from "../../constants/Baseurl";
-import { EmailInput } from "./EmailInput";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
-import { Add } from "@mui/icons-material";
-// import { ActivityContext } from "../../context/ActivityContext";
+import { CaseContext } from "../../context/CaseContext";
+import SurveysAddProjectModal from "../Cases/surveysTab/SurveysAddProjectModal";
+import SurveysMailSendModal from "../Cases/CaseModalComponets/SurveysMailSendModal";
+import InteractionsAddProjectModal from "../Cases/IneractionTab/InteractionsAddProjectModal";
+import InteractionMailSendModal from "../Cases/IneractionTab/InteractionMailSendModal";
+
 
 const styles = {
   paperStyle: {
@@ -33,13 +31,12 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     gap: 2,
-    borderRadius: "20px 20px 0px 0px",
+    borderRadius: "20px",
     margin: "auto",
-    maxWidth: "90%",
-    width: 700,
+    maxWidth: "80%",
+    width: 1200,
+    height: "800",
     position: "absolute",
-    right: "2%",
-    bottom: "0%",
     transform: "translate(-0%, -0%)",
   },
   titleStyle: {
@@ -63,6 +60,8 @@ const styles = {
   },
   modalStyle: {
     display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
   buttonBox: {
     mt: 1,
@@ -145,15 +144,6 @@ const styles = {
 };
 
 const validationSchema = yup.object({
-  // interactionTo: yup
-  //   .string("Enter the mail id you want to send to")
-  //   .required("Mail Id is required"),
-  // interactionSubject: yup
-  //   .string("Insert a subject for the mail")
-  //   .required("Subject is required"),
-  // interactionDesc: yup
-  //   .string("Insert a mail body")
-  //   .required("Mail body is required"),
 });
 
 const templateMessages = {
@@ -169,17 +159,28 @@ function NewInteractionModal({
   relatedTo,
   relationId,
   relationName,
-  recieversEmail,
-  handleSendMail
+  handleSendMail,
+  handleSurveysMailOpen,
+  interactionData,
+  tableColumn,
+  interactionPurpose
 }) {
   const { isVisible, setIsVisible } = useContext(ActivityContext);
-  const [ selectedTemplate, setSelectedTemplate ] = useState(null);
+  const { detailedCase } = React.useContext(CaseContext);
+  const [selectedInteractions, setSelectedInteractions] = React.useState([]);
+  const [addInteractionsOpen, setAddInteractionsOpen] = useState(open);
+  const [confirmationModalOpen, setConfirmationModalOpen] = React.useState(false);
+  const [confirmationInteractions, setConfirmationInteractions] = React.useState([]);
+  const [detailedSelectedInteractions, setDetailedSelectedInteractions] = React.useState([]);
+  const [allInteractions, setAllInteractions] = React.useState([]);
+  const [feedInteractions, setFeedInteractions] = useState([]);
+  const [loading, setLoading] = React.useState(false);
 
   const addNewInteractionFormik = useFormik({
     initialValues: {
       relatedTo: relatedTo,
       relationId: relationId,
-      interactionDesc: null,
+      interactionDesc: "We trust this email finds you well.As we progress with the application for R&D Credits for project Auto generation of health records, we require additional information from your end to ensure comprehensive documentation. To facilitate this process, we have prepared a brief survey designed to gather essential data related to the project. Your input will greatly assist us in accurately assessing the project's eligibility for R&D Credits.Please take a moment to complete the survey by clicking theSURVEY LINK. Your responses are invaluable to us and will contribute significantly to our efforts.Upon completion, simply submit the survey, and your responses will be securely forwarded to us for further processing.",
       interactionSubject: null,
       interactionActivityType: "Interactions",
       ccRecipients: [],
@@ -200,9 +201,53 @@ function NewInteractionModal({
     },
   });
 
+  const handleConfimationModalOpen = () => {
+    setConfirmationModalOpen(true);
+  }
+
+  const handleConfimationModalClose = () => {
+    setConfirmationModalOpen(false);
+  }
+
+  const handleAddClose = () => {
+    setAddInteractionsOpen(false);
+  }
+
+
   const handleExpandIconClick = () => {
     setIsVisible(!isVisible);
   };
+
+  const getSelectedInteractions = (selectedInteractions, detailedSelectedProject, interactionData = "null") => {
+    setSelectedInteractions(selectedInteractions);
+    setDetailedSelectedInteractions(detailedSelectedProject);
+    setAllInteractions(interactionData);
+  }
+
+  const getUnsentData = () => {
+    const newInteractions = interactionData?.filter((i) => {
+      console.log(i);
+      return (i.status.toLowerCase() === "not sent")})
+    setFeedInteractions(newInteractions);
+  }
+
+  const getSentData = () => {
+    const newInteractions = interactionData?.filter((i) => {
+     
+      return (i.status.toLowerCase() === "sent")})
+    setFeedInteractions(newInteractions);
+  }
+
+  useEffect(() => {
+    if (interactionPurpose === "interactions") {getUnsentData()}
+    else if (interactionPurpose === "reminder") {getSentData()}
+  }, [interactionPurpose]);
+  
+
+  useEffect(() => {
+    const InteractionsData = selectedInteractions.map((project) => ({ interactionId: project.interactionId, projectId: project.projectId }));
+    setConfirmationInteractions(InteractionsData);
+  }, [selectedInteractions])
 
   const newInteraction = async (values) => {
     let config = {
@@ -216,16 +261,14 @@ function NewInteractionModal({
       },
       data: values,
     };
-
     axios
       .request(config)
       .then((response) => {
-
         toast.success("Mail sent Successfully!");
         handleClose();
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
         toast.error("Error sending the mail!");
       });
   };
@@ -244,16 +287,18 @@ function NewInteractionModal({
     >
       <Paper sx={styles.paperStyle}>
         <Box sx={{ ...styles.box1Style, py: 1 }}>
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            <MailIcon />
-            <Typography variant="h6" sx={styles.titleStyle}>
-              New Interaction - Email
-            </Typography>
+          <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
+            <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
+
+              <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
+                Send {interactionPurpose?.charAt(0)?.toUpperCase() + interactionPurpose?.slice(1)}  <span style={{ color: "#29B1A8" }}></span>
+              </Typography>
+              {/* <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography> */}
+            </Box>
+            <Box sx={{ padding: "5px 10px" }}>
+              <p>{detailedCase?.companyName}</p>
+            </Box>
           </Box>
-
-          <Typography sx={styles.selStyle}>{relatedTo}</Typography>
-          <Typography sx={styles.selStyle}>{relationName}</Typography>
-
           <IconButton
             sx={{ border: "1px solid #E4E4E4" }}
             onClick={handleExpandIconClick}
@@ -269,149 +314,39 @@ function NewInteractionModal({
           </IconButton>
         </Box>
         <form onSubmit={addNewInteractionFormik.handleSubmit}>
-          <FormControl sx={{ px: 2, mb: 1 }}>
-            <FormLabel
-              sx={{
-                color: "#404040 !important",
-                fontWeight: 600,
-                fontSize: "13px",
-              }}
-            >
-              {!recieversEmail && <>Templates</>}
-            </FormLabel>
-            {!recieversEmail &&
-              <RadioGroup
-                row
-                name="interactionDesc"
-                value={selectedTemplate}
-                onChange={(event) => {
-                  const newSelectedTemplate = event.target.value;
-                  setSelectedTemplate(newSelectedTemplate);
-
-                  const message = templateMessages[ newSelectedTemplate ];
-
-                  addNewInteractionFormik.setFieldValue(
-                    "interactionDesc",
-                    message
-                  );
-                }}
-              >
-                <FormControlLabel
-                  value="reconcileHours"
-                  control={<Radio sx={styles.radioStyle} />}
-                  label={
-                    <Typography sx={styles.labelStyle}>
-                      Reconcile Hours
-                    </Typography>
-                  }
-                />
-                <FormControlLabel
-                  value="uploadTimesheet"
-                  control={<Radio sx={styles.radioStyle} />}
-                  label={
-                    <Typography sx={styles.labelStyle}>
-                      Upload Timesheet
-                    </Typography>
-                  }
-                />
-                <FormControlLabel
-                  value="uploadDocument"
-                  control={<Radio sx={styles.radioStyle} />}
-                  label={
-                    <Typography sx={styles.labelStyle}>
-                      Upload Document
-                    </Typography>
-                  }
-                />
-                <FormControlLabel
-                  value="updateDetails"
-                  control={<Radio sx={styles.radioStyle} />}
-                  label={
-                    <Typography sx={styles.labelStyle}>Update Details</Typography>
-                  }
-                />
-              </RadioGroup>}
-          </FormControl>
-
-          <Box>
-            <div style={styles.divStyle}>
-              <div style={styles.divTitleStyle}>To</div>
-
-
-              <EmailInput
-                name="interactionTo"
-                // defaultValue={addNewInteractionFormik.values.interactionTo ? addNewInteractionFormik.values.interactionTo.join(', ') : recieversEmail}
-                defaultValue={recieversEmail}
-                formik={addNewInteractionFormik}
-              />
-            </div>
-            <div style={styles.divStyle}>
-              <div style={styles.divTitleStyle}>CC</div>
-              <EmailInput
-                name="ccRecipients"
-                defaultValue={addNewInteractionFormik.values.ccRecipients ? addNewInteractionFormik.values.ccRecipients.join(', ') : ""}
-                formik={addNewInteractionFormik}
-              />
-            </div>
-            {/* <div style={styles.divStyle}>
-            <div style={styles.divTitleStyle}>BCC</div>
-            <InputBase sx={styles.inputBase} />
-          </div> */}
-            <div style={styles.divStyle}>
-              <div style={styles.divTitleStyle}>Subject</div>
-              <InputBase
-                sx={styles.inputBase}
-                name="interactionSubject"
-                value={addNewInteractionFormik.values.interactionSubject}
-                onChange={addNewInteractionFormik.handleChange}
-              />
-            </div>
+          <Box sx={{ height: '90%' }}>
+            <InteractionsAddProjectModal open={addInteractionsOpen} getSelectedInteractions={getSelectedInteractions} handleClose={handleClose} confirmationInteractions={confirmationInteractions} interactionData={feedInteractions}  />
           </Box>
+          <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
+            <Box><Typography>Selected {selectedInteractions?.length} projects out of {interactionData?.length}</Typography></Box>
+            <Box sx={styles.buttonBox}>
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                onClick={handleClose}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="contained"
+                sx={styles.uploadButtonStyle}
+                type="submit"
+                onClick={(e) => {
 
-          <TextField
-            multiline
-            rows={7}
-            placeholder="Write a message"
-            variant="outlined"
-            fullWidth
-            value={addNewInteractionFormik.values.interactionDesc}
-            onChange={addNewInteractionFormik.handleChange}
-            name="interactionDesc"
-            sx={{
-              marginTop: 2,
-              marginBottom: 2,
-              borderRadius: "10px",
-              "& .MuiOutlinedInput-root": {
-                borderRadius: "10px",
-              },
-              width: "95%",
-              margin: "auto",
-              display: "block",
-            }}
-          />
-
-          <Box sx={styles.buttonBox}>
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={handleClose}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="contained"
-              sx={styles.uploadButtonStyle}
-              type="submit"
-              onClick={() => handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.interactionSubject, addNewInteractionFormik.values.ccRecipients)}
-            // onClick={handleAddContact}
-            >
-              Send
-            </Button>
+                  e.preventDefault();
+                  handleConfimationModalOpen()
+                }
+                }
+              >
+                Proceed
+              </Button>
+            </Box>
           </Box>
         </form>
+        {confirmationModalOpen && <InteractionMailSendModal handleSendMail={handleSendMail} selectedInteractions={selectedInteractions} detailedSelectedInteractions={detailedSelectedInteractions} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} interactionPurpose={interactionPurpose} />}
         <Toaster />
       </Paper>
-    </Modal>
+    </Modal >
   ) : (
     <>
       {open && (
@@ -419,13 +354,14 @@ function NewInteractionModal({
           sx={{
             width: 700,
             borderRadius: "20px 20px 0px 0px",
-            position: "absolute",
-            bottom: 0,
+            position: "fixed",
+            bottom: isVisible ? 0 : 25,
             right: 25,
+            transition: "bottom 0.3s ease",
           }}
         >
           <Box sx={{ ...styles.box1Style, py: 1 }}>
-            <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Box sx={{ display: "flex", alignItems: "flex-start" }}>
               <MailIcon />
               <Typography variant="h6" sx={styles.titleStyle}>
                 New Interaction - Email
@@ -456,3 +392,5 @@ function NewInteractionModal({
 }
 
 export default NewInteractionModal;
+
+

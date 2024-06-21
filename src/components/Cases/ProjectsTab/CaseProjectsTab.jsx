@@ -19,15 +19,12 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
-import ContactTableCell from "../../Common/ContactTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import CaseContactModal from "../ContactTab/CaseContactModal";
-import AddDataModal from "../ContactTab/AddDataModal";
 
 const styles = {
   flexBoxItem: {
@@ -111,7 +108,7 @@ const styles = {
   cellStyle: {
     whiteSpace: "nowrap",
     borderRight: "1px solid #ddd",
-    textAlign: "center",
+    textAlign: "left",
     fontSize: "13px",
     py: 1,
   },
@@ -140,6 +137,8 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
   const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
+  const [currency, setCurrency] = useState('');
+  const [currencySymbol, setCurrencySymbol] = useState('');
 
   const handleSubmenuClick = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -210,22 +209,44 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
-  }, [ detailedCase?.caseId ]);
+  }, [detailedCase?.caseId]);
+
+  const fetchCurrency = async () => {
+    try {
+      const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
+      const currency = res?.data?.data?.currency;
+      setCurrency(currency);
+      const symbol = res?.data?.data?.symbol;
+      setCurrencySymbol(symbol);
+    }
+    catch (error) {
+      console.error("Error fetching in currency", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchCurrency();
+  }, [detailedCase?.caseId]);
 
   useEffect(() => {
     if (caseProjects) {
       const searchText = search?.trim();
       const filteredData = caseProjects?.filter(
         (task) =>
-          task?.projectName?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
-          task?.projectId?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
-          task?.projectManager?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
-          task?.spocName?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()) ||
-          task?.spocEmail?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
       );
       setFilteredProject(filteredData);
+      setPage(0);
     }
-  }, [ caseProjects, search ]);
+  }, [caseProjects, search]);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -355,7 +376,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Total Cost
+                    {`Total Cost (${currencySymbol} ${currency})`}
                   </TableCell>
                   <TableCell
                     sx={{
@@ -373,17 +394,8 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Total R&D Cost
+                    {`Total R&D Cost (${currencySymbol} ${currency})`}
                   </TableCell>
-                  {/* <TableCell
-                    sx={{
-                      ...styles?.cellStyle,
-                      textAlign: "left",
-                      backgroundColor: "#ECECEC",
-                    }}
-                  >
-                    Survey Status
-                  </TableCell> */}
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
@@ -413,9 +425,10 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           id={row?.projectId}
                           name={`${row?.projectName}`}
                         />
-                        <TableCell sx={styles?.cellStyle}>
-                          {(row?.projectId || "")}
-                        </TableCell>
+                        <ProjectTableCell
+                          id={row?.projectId}
+                          name={`${row?.projectId || ""}`}
+                        />
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.projectManager || "")}
                         </TableCell>
@@ -499,14 +512,14 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                   minHeight: "380px",
                 }}
               >
-                No projects found. 
+                No projects found.
               </div>
             )}
           </TableContainer>
           <TablePagination
-            rowsPerPageOptions={[ 5, 10, 25 ]}
+            rowsPerPageOptions={[5, 10, 25]}
             component="div"
-            count={filteredProject.length}
+            count={filteredProject?.length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={handleChangePage}

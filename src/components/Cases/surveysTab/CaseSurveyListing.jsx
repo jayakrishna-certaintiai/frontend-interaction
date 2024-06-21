@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { TableBody, TableRow, TableCell, Menu, MenuItem } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { useNavigate } from "react-router-dom";
 import ProjectTableCell from "../../Common/ProjectTableCell";
-import ContactTableCell from "../../Common/ContactTableCell";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
@@ -21,6 +19,7 @@ const cellLinkStyle = {
     color: "#00A398",
     textDecoration: "underline",
     cursor: "pointer",
+    textAlign: "left"
 };
 
 const tableData = {
@@ -113,7 +112,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
         } catch (err) {
             toast.dismiss();
             toast.error("Failed to send Reminder");
-            console.log(err);
+            console.error(err);
         }
     }
 
@@ -128,7 +127,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
             fetchSurveyList();
             toast.success("Access revoked");
         } catch (err) {
-            console.log(err);
+            console.error(err);
             toast.error("Failed to revok access");
         }
     }
@@ -144,7 +143,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
             fetchSurveyList();
             toast.success("Access Granted");
         } catch (err) {
-            console.log(err);
+            console.error(err);
             toast.error("Failed to grant access");
         }
     }
@@ -155,13 +154,16 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
             <TableBody>
                 {filledRows?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-                        <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }} onClick={() => {
+                        <TableCell sx={cellLinkStyle} onClick={() => {
                             handleShowSurveyDetails();
                             handleSelectedSurveyId(row.surveyId);
                         }}>
                             {row?.surveyCode}
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
+                        <ProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.projectId}`}
+                        />
                         <ProjectTableCell
                             id={row?.projectId}
                             name={`${row?.projectName}`}
@@ -177,7 +179,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                         </TableCell>
                         <TableCell sx={cellStyle}>
                             <MoreVertIcon
-                                sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
+                                sx={{ color: '#9F9F9F', cursor: 'pointer', transform: (selectedIndex !== rowIndex || row.status.toLowerCase() === "response received") ? 'none' : 'rotate(90deg)' }}
                                 onClick={(event) => handleClick(event, rowIndex)}
                             />
                             {row?.status.toLowerCase() === "sent" || row.status.toLowerCase() === "granted" || row.status.toLowerCase() === "reminder sent" ? (

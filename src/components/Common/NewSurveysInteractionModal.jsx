@@ -170,6 +170,9 @@ function NewSurveysInteractionModal({
     const [ confirmationModalOpen, setConfirmationModalOpen ] = React.useState(false);
     const [ confirmationProjects, setConfirmationProjects ] = React.useState([]);
     const [ detailedSelectedProjects, setDetailedSelectedProjects ] = React.useState([]);
+    const [allProjects, setAllProjects] = React.useState([]);
+    const [loading, setLoading] = React.useState(false);
+    
     const addNewInteractionFormik = useFormik({
         initialValues: {
             relatedTo: relatedTo,
@@ -195,6 +198,43 @@ function NewSurveysInteractionModal({
         },
     });
 
+    const fetchData = async () => {
+        setLoading(true);
+        setAllProjects([]);
+        try {
+            if (detailedCase?.caseId) {
+
+                const response = await axios.get(
+                    `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
+                    }/projects`
+                );
+
+                const filterCaseProject = await response?.data?.data?.filter((task) => {
+                    return task?.already_added === 0;
+                });
+                setAllProjects(filterCaseProject);
+                // setFilteredProject(filterCaseProject);
+                setSelectedProjects([]);
+                setLoading(false);
+                // setPage(0);
+            } else {
+                setLoading(false);
+                setAllProjects([]);
+                // setPage(0);
+            }
+        } catch (error) {
+            console.error(error);
+            setLoading(false);
+            setAllProjects([]);
+            // setPage(0);
+        }
+    };
+
+    useEffect(() => {
+        fetchData();
+    }, [detailedCase?.caseId]);
+
+
     const handleConfimationModalOpen = () => {
         setConfirmationModalOpen(true);
     }
@@ -212,9 +252,10 @@ function NewSurveysInteractionModal({
         setIsVisible(!isVisible);
     };
 
-    const getSelectedProjects = (selectedProjects, detailedSelectedProject) => {
+    const getSelectedProjects = (selectedProjects, detailedSelectedProject, companyProjects) => {
         setSelectedProjects(selectedProjects);
         setDetailedSelectedProjects(detailedSelectedProject);
+        // setAllProjects(companyProjects);
     }
 
     useEffect(() => {
@@ -243,7 +284,7 @@ function NewSurveysInteractionModal({
                 handleClose();
             })
             .catch((error) => {
-                console.log(error);
+                console.error(error);
                 toast.error("Error sending the mail!");
             });
     };
@@ -294,7 +335,8 @@ function NewSurveysInteractionModal({
                             <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} />
                         </Box>
 
-                        <Box style={{ display: "flex", justifyContent: "end", alignItems: "center", paddingLeft: "1rem" }}>
+                        <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
+                            <Box><Typography>Selected {selectedProjects.length} projects out of {allProjects.length}</Typography></Box>
                             <Box sx={styles.buttonBox}>
                                 <Button
                                     variant="contained"
@@ -308,7 +350,7 @@ function NewSurveysInteractionModal({
                                     sx={styles.uploadButtonStyle}
                                     type="submit"
                                     onClick={(e) => {
-                                        console.log("Loging to Submit");
+
                                         e.preventDefault();
                                         handleConfimationModalOpen()
                                     }

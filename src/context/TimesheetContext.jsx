@@ -25,12 +25,14 @@ export const TimesheetProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
   );
+  const [loading, setLoading] = useState(false);
 
   const triggerTimesheetClearFilters = () => {
     setClearTimesheetFilterTrigger((prev) => !prev);
   };
 
   const fetchTimesheets = async (options = {}) => {
+    setLoading(true);
     const queryParams = new URLSearchParams();
     if (options.client)
       queryParams.append("client", JSON.stringify(options.client));
@@ -60,11 +62,13 @@ export const TimesheetProvider = ({ children }) => {
       "userid"
     )}/1/timesheet-logs${queryString ? `?${queryString}` : ""}`;
     setIsTimesheetFilterApplied(queryString);
-    console.log(queryString);
+
     try {
       const response = await axios.get(url);
       setTimesheets(response.data.data);
+      setLoading(false);
     } catch (error) {
+      setLoading(false);
       console.error(error);
     }
   };
@@ -82,6 +86,7 @@ export const TimesheetProvider = ({ children }) => {
         setIsTimesheetFilterApplied,
         currentState,
         setCurrentState,
+        loading
       }}
     >
       {children}

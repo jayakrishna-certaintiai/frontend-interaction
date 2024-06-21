@@ -46,6 +46,7 @@ function Companies() {
     clientData,
     currentState,
     setCurrentState,
+    loading
   } = useContext(ClientContext);
 
   useEffect(() => {
@@ -75,11 +76,10 @@ function Companies() {
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${
-          authState?.userInfo?.companyId
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
         }/get-company-kpi`
       );
-      // console.log(response1.data.data)
+
       setCompanyData1(response1.data.data?.kpi1?.companyName);
       setPercentageRnd(response1.data.data?.kpi1?.percentageRnD);
       setCompanyData2(response1.data.data?.kpi2?.companyName);
@@ -164,6 +164,7 @@ function Companies() {
           sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
         >
           <CompanyTableStack
+            loading={loading}
             data={clientData}
             getData={fetchClientData}
             latestUpdateTime={latestUpdateTime}

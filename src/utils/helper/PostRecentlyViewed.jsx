@@ -21,7 +21,6 @@ export const postRecentlyViewed = async (viewedId, viewedEntity) => {
 
   try {
     const response = await axios.request(config);
-    console.log("Recently viewed posted successfully:", response.data);
   } catch (error) {
     console.error("Error posting recently viewed:", error);
   }

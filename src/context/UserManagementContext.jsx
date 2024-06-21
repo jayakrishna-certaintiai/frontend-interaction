@@ -67,9 +67,9 @@ export const UserManagementProvider = ({ children }) => {
     }
   };
 
-  useEffect(() => {
-    fetchUsers();
-  }, []);
+  // useEffect(() => {
+  //   fetchUsers();
+  // }, []);
 
   return (
     <UserManagementContext.Provider

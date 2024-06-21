@@ -47,9 +47,7 @@ function ProjectFilters({ clientData }) {
     });
   }, [accYear]);
 
-  useEffect(() => {
-    console.log(projectFilterState);
-  }, [projectFilterState]);
+
 
   const fetchPortfolioList = async () => {
     
@@ -97,11 +95,11 @@ function ProjectFilters({ clientData }) {
         company={company}
         setCompany={setCompany}
       />
-      <PortfolioSelector
+      {/* <PortfolioSelector
         clients={portfolioList}
         project={project}
         setProject={setProject}
-      />
+      /> */}
       <AccYearSelector
         accountingYear={accYear}
         setAccountingYear={setAccYear}

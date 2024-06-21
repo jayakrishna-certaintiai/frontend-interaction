@@ -1,3 +1,4 @@
+
 import SearchIcon from "@mui/icons-material/Search";
 import {
     Box,
@@ -133,12 +134,12 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     const [loading, setLoading] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    const [ surveyProjects, setSurveyProjects ] = useState([]);
-    const [ selectedProjects, setSelectedProjects ] = useState([]);
+    const [surveyProjects, setSurveyProjects] = useState([]);
+    const [selectedProjects, setSelectedProjects] = useState([]);
 
     React.useEffect(() => {
         if (surveyProjects) {
-            getSelectedProjects(surveyProjects, selectedProjects);
+            getSelectedProjects(surveyProjects, selectedProjects, companyProjects);
         }
     }, [surveyProjects])
 
@@ -148,7 +149,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                 .map((n) => n.caseProjectId);
             setSelected(newSelected);
             const allProjects = filteredProject.filter(f => {
-                return (f.projectId,f.projectName);
+                return (f.projectId, f.projectName);
             })
             setSurveyProjects(newSelected);
             setSelectedProjects(allProjects);
@@ -212,7 +213,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             );
             setFilteredProject(filteredData);
         }
-    }, [ search]);
+    }, [search]);
 
 
 
@@ -234,12 +235,13 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
         setSelected(newSelected);
         if (event.target.checked) {
-            setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
-            setSelectedProjects([ ...selectedProjects, row ]);
+            setSurveyProjects([...surveyProjects, row.caseProjectId]);
+            setSelectedProjects([...selectedProjects, row]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
+            const newSelectedProjects = selectedProjects.filter((survey) => { return survey.caseProjectId !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
-            setSelectedProjects(newSurveyProject);
+            setSelectedProjects(newSelectedProjects);
         }
     };
 
@@ -423,9 +425,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 </div>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {(row?.projectId || "")}
-                                            </TableCell>
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.projectManager || "")}
                                             </TableCell>

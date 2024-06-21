@@ -1,0 +1,61 @@
+
+import { TableBody, TableCell, TableRow } from '@mui/material'
+import React from 'react';
+import SummaryHistoryList from '../TechnicalSummaryTab/SummaryHistoryList';
+import NavigationWithId from '../../Common/NavigationWithId';
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import ProjectTableCell from '../../Common/ProjectTableCell';
+
+const cellStyle = {
+    whiteSpace: "nowrap",
+    borderRight: "1px solid #ddd",
+    textAlign: "center",
+    py: 1.2,
+    fontSize: "12px",
+};
+
+const cellLinkStyle = {
+    ...cellStyle,
+    color: "#00A398",
+    textDecoration: "underline",
+    cursor: "pointer",
+    textAlign: "center"
+};
+
+const iconStyle = { fontSize: "20px", color: "#9F9F9F" };
+
+const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSummaryId, usedfor }) => {
+    return (
+        <>
+            <TableBody>
+                {rowData?.map((row, index) => (
+                    <TableRow key={row?.TechnicalSummaryId}>
+                        <TableCell sx={cellLinkStyle} onClick={() => {
+                            handleShowSummaryListing();
+                            getTechnicalSummaryId(row?.TechnicalSummaryId || "");
+                        }}>{row?.TechnicalSummaryIdentifier || ""}
+                        </TableCell>
+                        {usedfor == 'case' && <TableCell sx={cellStyle}>
+                            <NavigationWithId route={`/projects/info?projectId=${row?.ProjectIdentifier}&tabName=Technical Summary`}>
+                                <OpenInNewIcon sx={iconStyle} />
+                            </NavigationWithId>
+                        </TableCell>}
+                        <ProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.ProjectId}`}
+                        />
+                        <ProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.ProjectName}`}
+                        />
+                        <TableCell sx={cellStyle}>{row?.Status || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.GeneratedBy || ""}</TableCell>
+                    </TableRow>
+                ))}
+            </TableBody>
+        </>
+    )
+}
+
+export default CaseSummaryListing

@@ -1,10 +1,6 @@
 import {
   Box,
-  CircularProgress,
   Paper,
-  Table,
-  TableContainer,
-  TablePagination,
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -12,8 +8,6 @@ import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import PanelHeader from "../../components/Timesheets/MainPanel/PanelHeader";
-import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
-import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 import TimesheetInfoboxHeader from "../../components/Timesheets/TimesheetInfoboxHeader";
 import TimesheetInfoboxTable from "../../components/Timesheets/TimesheetsInfoboxTable";
 import { BaseURL } from "../../constants/Baseurl";
@@ -23,46 +17,15 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import MainPanelHeader from "../../components/Common/MainPanelHeader";
+import TimesheetProject from "../../components/Timesheets/TimesheetProject";
+import TimesheetTask from "../../components/Timesheets/MainPanel/TimesheetTask";
 
 const fieldMapping = {
   Field0: "companyName",
   Field1: "timesheetIdentifier",
-  // Field2: "month",
-  // Field3: "projectID",
 };
 
-const tableData = {
-  columns: [
-    "Task Date",
-    "Project ID",
-    "Task Description",
-    "Employee",
-    "R&D Classification",
-    "Hourly Rate",
-    "Task Effort",
-    "Total Expense",
-    "R&D Expense",
-    "Created By",
-    "Created Time",
-    "Modified By",
-    "Modified Time",
-    "Task ID",
-  ],
-  rows: [
-    {
-      id: 1,
-      taskDate: "12/10/2023",
-      taskID: "43568",
-      taskDesc: "Task Description",
-      employee: "Ezra Romero",
-      rndClassification: "R&D",
-      hourlyRate: "$ 70.00",
-      taskEffort: "8.00",
-      totalExpense: "$ 560.00",
-      rndExpense: "$ 560.00",
-    },
-  ],
-};
 
 function TimesheetDetails() {
   const { pinnedObject } = usePinnedData();
@@ -75,23 +38,25 @@ function TimesheetDetails() {
   } = useContext(TimesheetContext);
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
-  const [timesheetData, setTimesheetData] = useState(null);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  const [filteredRows, setFilteredRows] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [page, setPage] = useState(0); // New state for current page
-  const [itemsPerPage, setItemsPerPage] = useState(10); // New state for items per page
-  // const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalCount, setTotalCount] = useState(10);
-  const [isLoading, setisLoading] = useState(false);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [pinStates, setPinStates] = useState({
     "All Timesheets": false,
     "Recently Viewed": false,
   });
+  const [selectedTab, setSelectedTab] = useState("Projects");
+
+  const arr = [
+    { name: "Projects", isAuth: useHasAccessToFeature("F014", "P000000003") },
+    { name: "Tasks", isAuth: useHasAccessToFeature("F015", "P000000003") },
+  ];
+
+  const handleSelectedTab = (tab) => {
+    setSelectedTab(tab);
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -106,35 +71,10 @@ function TimesheetDetails() {
         console.error(error);
       }
     };
-
     fetchData();
   }, []);
 
   const timesheetId = data?.timesheetId;
-  useEffect(() => {
-    if (data) {
-      fetchTimesheetDetails(timesheetId);
-    }
-  }, [data, page, itemsPerPage]);
-
-  const fetchTimesheetDetails = async (timesheetId) => {
-    const companyId = data?.companyId;
-    const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
-      "userid"
-    )}/${companyId}/${timesheetId}/get-timesheet-details?page=${page}&limit=${itemsPerPage}`;
-
-    setisLoading(true);
-    try {
-      const response = await axios.get(apiUrl);
-      console.log(response.data.data.tasks);
-      setTimesheetData(response.data.data?.tasks);
-      setTotalPages(response.data.data?.totalCount / itemsPerPage);
-      setTotalCount(response.data.data?.totalCount);
-    } catch (error) {
-      console.error("Error:", error.message);
-    }
-    setisLoading(false);
-  };
 
   const handleSelectedItem = async (selectedItemData) => {
     if (selectedItemData?.timesheetId !== data?.timesheetId) {
@@ -142,44 +82,7 @@ function TimesheetDetails() {
     }
   };
 
-  const handleChangePage = (event, newPage) => {
-      setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    setItemsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
-
-  const handleChangeItemsPerPage = (newItemsPerPage) => {
-    setItemsPerPage(newItemsPerPage);
-    // setPage(1);
-  };
-
-  const handleSearchInput = (input) => {
-    setSearchInput(input);
-  };
-
-  const handleSearch = (input) => {
-    setSearch(input);
-  };
-
   useEffect(() => {
-    if (timesheetData) {
-      const filteredData = timesheetData?.filter(
-        (task) =>
-          task?.taskDescription
-            ?.toLowerCase()
-            ?.includes(searchInput?.toLowerCase()) ||
-          // task.employee.toLowerCase().includes(searchInput.toLowerCase()) ||
-          task?.taskClassification
-            ?.toLowerCase()
-            ?.includes(searchInput?.toLowerCase()) ||
-          task?.taskId?.toString()?.includes(searchInput)
-        // Add more conditions as needed
-      );
-      setFilteredRows(filteredData);
-    }
     if (timesheets) {
       const filteredData = timesheets?.filter(
         (task) =>
@@ -189,7 +92,15 @@ function TimesheetDetails() {
       );
       setFilteredData(filteredData);
     }
-  }, [timesheetData, searchInput, timesheets, search]);
+  }, [ searchInput, timesheets, search]);
+
+  const handleSearchInput = (input) => {
+    setSearchInput(input);
+  };
+
+  const handleSearch = (input) => {
+    setSearch(input);
+  };
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(Tsdata, "uploadedOn");
@@ -272,7 +183,6 @@ function TimesheetDetails() {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);
     } else {
-      console.log("Please select at least one filter.");
     }
   };
 
@@ -335,7 +245,7 @@ function TimesheetDetails() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -352,7 +262,6 @@ function TimesheetDetails() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -375,7 +284,7 @@ function TimesheetDetails() {
             flexDirection: "column",
             height: "100vh",
             mb: 3,
-            overflowY: "hidden", // Set overflow to hidden for the main container
+            overflowY: "hidden",
           }}
         >
           <SearchboxHeader
@@ -444,37 +353,32 @@ function TimesheetDetails() {
               onSearchInput={handleSearchInput}
               searchPermission={isSearchTask}
             />
-            {useHasAccessToFeature("F024", "P000000008") && (
-              <>
-                <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
-                  <Table stickyHeader aria-label="sticky table">
-                    <PanelTableHeader tableData={tableData} />
-                    {!isLoading && <PanelTableBody filledRows={filteredRows} />}
-                  </Table>
-                  {isLoading && (
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "center",
-                        marginTop: "50px",
-                        minHeight: "47vh",
-                      }}
-                    >
-                      <CircularProgress sx={{ color: "#00A398" }} />
-                    </div>
-                  )}
-                </TableContainer>
-                <TablePagination
-                  rowsPerPageOptions={[10, 50, 100, 200]}
-                  component="div"
-                  count={totalCount}
-                  rowsPerPage={itemsPerPage}
-                  page={page}
-                  onPageChange={handleChangePage}
-                  onRowsPerPageChange={handleChangeRowsPerPage}
-                />
-              </>
-            )}
+            <MainPanelHeader
+              arr={arr}
+              first={arr?.[0]?.name}
+              onSelectedChange={handleSelectedTab}
+              selectedTab={selectedTab}
+            />
+            {useHasAccessToFeature("F024", "P000000008") &&
+              selectedTab === "Projects" && (
+                <>
+                  <TimesheetProject
+                    timesheetId={data?.timesheetId}
+                    search={searchInput}
+                  />
+                </>
+              )}
+            {useHasAccessToFeature("F024", "P000000008") &&
+              selectedTab === "Tasks" && (
+                <>
+                  <TimesheetTask
+                    data={data}
+                    timesheetId={data?.timesheetId}
+                    searchInput={searchInput}
+                    timesheets={timesheets}
+                  />
+                </>
+              )}
           </Paper>
         </Box>
       </Box>

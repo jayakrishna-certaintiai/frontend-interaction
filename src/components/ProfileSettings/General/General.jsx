@@ -127,7 +127,7 @@ const General = () => {
     enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log("values:", values);
+
       editDetails(values)
         .then(() => {
           editProfileFormik.resetForm();
@@ -176,12 +176,12 @@ const General = () => {
     axios
       .request(config)
       .then((response) => {
-        console.log(JSON.stringify(response.data));
+
         fetchUserDetails();
         toast.success("Profile Edited Successfully!");
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
         toast.error("Error Editing the Profile");
       });
   };

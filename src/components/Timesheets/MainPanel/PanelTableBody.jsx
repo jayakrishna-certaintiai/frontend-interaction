@@ -21,15 +21,11 @@ const cellLinkStyle = {
 };
 
 function PanelTableBody({ filledRows }) {
-  const rows =
-    filledRows?.length > 10
-      ? filledRows
-      : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
 
   return (
     <>
       <TableBody>
-        {rows?.map((row, rowIndex) => (
+        {filledRows?.map((row, rowIndex) => (
           <TableRow
             key={rowIndex}
             sx={{

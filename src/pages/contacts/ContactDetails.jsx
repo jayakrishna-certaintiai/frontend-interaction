@@ -74,7 +74,6 @@ function ContactDetails() {
   const { fetchUserDetails } = useContext(FilterListContext);
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
 
@@ -128,25 +127,21 @@ function ContactDetails() {
         const response1 = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
         );
-        // console.log(response1.data.data)
         setContactDetails(response1.data.data);
 
         const response2 = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`
         );
-        // console.log(response2.data.data)
         setContactProjects(response2.data.data);
 
         const response3 = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`
         );
-        // console.log(response3.data.data)
         setContactSalary(response3.data.data);
 
         const response4 = await axios.get(
           `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`
         );
-        // console.log(response4.data.data)
         setContactRnd(response4.data.data);
       } else {
         console.error("contactId not available in data object");
@@ -159,8 +154,6 @@ function ContactDetails() {
   useEffect(() => {
     fetchData();
   }, [contactId]);
-  // console.log(contactId)
-  // console.log(contactDetails, contactProjects, contactSalary)
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -277,7 +270,7 @@ function ContactDetails() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -294,7 +287,6 @@ function ContactDetails() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -366,7 +358,7 @@ function ContactDetails() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "66%",
+                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -409,16 +401,6 @@ function ContactDetails() {
                     latestUpdateTime={latestSalaryUpdateTime}
                   />
                 )}
-            </Paper>
-            <Paper
-              sx={{
-                borderRadius: "20px",
-                width: "34%",
-                height: "70vh",
-                boxShadow: "0px 3px 6px #0000001F",
-              }}
-            >
-              <SidePanelHeader type="contacts" id={contactId} />
             </Paper>
           </Box>
         </Box>

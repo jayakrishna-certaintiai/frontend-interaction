@@ -11,7 +11,7 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
-  py: 0,
+  py: 2,
   fontSize: "12px",
 };
 
@@ -52,9 +52,9 @@ function DocumentTableBody({ filledRows }) {
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.modifiedBy || ""}</TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {<MoreVertIcon sx={{ color: "#9F9F9F" }} />}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

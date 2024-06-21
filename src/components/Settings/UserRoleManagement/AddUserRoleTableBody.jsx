@@ -38,9 +38,7 @@ function AddUserRoleTableBody({ selectedRole = [] }) {
 
     setselectedAddRoleState(updatedRoles);
   };
-  useEffect(() => {
-    console.log("Hello Add", selectedAddRoleState);
-  }, [selectedAddRoleState]);
+
   return (
     <>
       <TableBody>

@@ -249,7 +249,7 @@ function MailPrimaryModal({
         handleClose();
       })
       .catch((error) => {
-        console.log(error);
+        console.e(error);
         toast.error("Error sending the mail!");
       });
   };
@@ -277,7 +277,6 @@ function MailPrimaryModal({
             }}
           >
             <Typography variant="h6" sx={styles.titleStyle}>
-              {console.log(detailedCase)}
               <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
               <p>{detailedCase?.companyName}</p>
             </Typography>

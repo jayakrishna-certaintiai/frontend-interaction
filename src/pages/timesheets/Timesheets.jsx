@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
@@ -24,10 +24,11 @@ const tableData = {
     "Client",
     "Uploaded On",
     "Uploaded By",
-    "Non R&D Hours",
-    "R&D Hours",
-    "Uncertain Hours",
-    "Reconciled Hours",
+    // "Non R&D Hours",
+    // "R&D Hours",
+    // "Uncertain Hours",
+    // "Reconciled Hours",
+    "Total Hours",
   ],
   rows: [
     {
@@ -55,8 +56,9 @@ function Timesheets() {
     timesheetFilterState,
     currentState,
     setCurrentState,
+    loading
   } = useContext(TimesheetContext);
-  const { clientList, fetchUserDetails } = useContext(FilterListContext);
+  const { clientList, fetchUserDetails, fetchClientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [timesheetData, setTimesheetData] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -119,6 +121,7 @@ function Timesheets() {
   };
 
   useEffect(() => {
+    fetchClientList();
     setCurrentState(
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
     );
@@ -301,7 +304,6 @@ function Timesheets() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -357,12 +359,37 @@ function Timesheets() {
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
-              <TimesheetTableBody
+              {!loading && <TimesheetTableBody
                 data={currentData}
                 currentPage={currentPage}
                 itemsPerPage={itemsPerPage}
               />
+              }
             </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {currentData.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No timesheet found.
+              </div>
+            )}
           </TableContainer>
           <CustomPagination
             currentPage={currentPage}

@@ -245,12 +245,7 @@ function UserManagement() {
     setIsUserFilterApplied(false);
   };
 
-  console.log(
-    "applied filters:",
-    appliedFilterState,
-    "user filters:",
-    userFilterState
-  );
+
   return (
     <>
       <Box sx={{ display: "flex", flexDirection: "column", mb: 1 }}>

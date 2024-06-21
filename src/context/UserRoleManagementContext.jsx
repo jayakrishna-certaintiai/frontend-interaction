@@ -22,9 +22,9 @@ export const UserRoleManagementProvider = ({ children }) => {
       }
     }
   };
-  useEffect(() => {
-    fetchUserRolesInfo();
-  }, []);
+  // useEffect(() => {
+  //   fetchUserRolesInfo();
+  // }, []);
 
   return (
     <UserRoleManagementContext.Provider

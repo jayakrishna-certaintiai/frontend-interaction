@@ -27,6 +27,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { FilterListContext } from "../../context/FiltersListContext";
+import ProjectTableCell from "../Common/ProjectTableCell";
 
 const styles = {
   flexBoxItem: {
@@ -148,9 +149,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
   const [companyVal, setCompanyVal] = useState(false);
   const [projectVal, setProjectVal] = useState(false);
 
-  useEffect(() => {
-    console.log("selected", selected);
-  }, [selected]);
+
 
   const fetchData = async () => {
     setLoading(true);
@@ -489,9 +488,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                         >
                           {row?.projectName || ""}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
-                          {row?.projectId || ""}
-                        </TableCell>
+                        <ProjectTableCell id={row?.projectId} name={row?.projectId || ""} />
                       </TableRow>
                     );
                   })}

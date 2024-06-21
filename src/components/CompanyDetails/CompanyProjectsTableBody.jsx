@@ -29,27 +29,17 @@ function CompanyProjectsTableBody({ filledRows }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-            <TableCell sx={cellStyle}>{row?.projectId || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle }}>
-              <Link to={"/portfolios"}>{row?.PortfolioName || ""}</Link>
-            </TableCell>
+            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.firstName && row?.lastName
-                ? row?.firstName + " " + row?.lastName
-                : ""}
+              {row?.projectManager || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.TotalExpense
-                ? parseFloat(row?.TotalExpense)?.toFixed(2)
-                : ""}
+              {row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.RnDExpenseCumulative
-                ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
-                : ""}
+              {row?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.description || ""}

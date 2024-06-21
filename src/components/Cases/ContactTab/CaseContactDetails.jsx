@@ -39,7 +39,6 @@ const cellLinkStyle = {
 };
 
 function CaseContactDetails({ data }) {
-  console.log("case data", data);
   const rows = data?.filter((row) => row !== null && row !== undefined);
   return (
     <>

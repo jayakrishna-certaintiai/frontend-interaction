@@ -175,7 +175,7 @@ const DocumentsModal = ({
           console.error("Submission error", error);
         });
     } else {
-      console.log("Error: Missing required submission data.");
+      
     }
   };
 
@@ -275,7 +275,7 @@ const DocumentsModal = ({
   const isProjectSelectDisabled =
     !!projName || !!projId || !isProjectEnabled || type === "reupload";
 
-  console.log("props:", company);
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>

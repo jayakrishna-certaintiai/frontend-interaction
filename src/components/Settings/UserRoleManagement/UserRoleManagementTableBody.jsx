@@ -64,9 +64,7 @@ function UserRoleManagementTableBody({ selectedRole = [], edit, roleId }) {
 
     setselectedEditRoleState(updatedRoles);
   };
-  useEffect(() => {
-    console.log("Hello", changedPermission);
-  }, [changedPermission]);
+
   return (
     <>
       <TableBody>

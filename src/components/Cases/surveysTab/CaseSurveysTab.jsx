@@ -112,7 +112,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [loading, setLoading] = useState(false);
     const [caseSurveyDetails, setCaseSurveyDetails] = useState(null);
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
-    const [search, setSearch] = useState();
+    const [search, setSearch] = useState("");
 
     useEffect(() => {
         if (Array.isArray(caseSurveysList)) {
@@ -214,20 +214,34 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         }
     }
 
+    // useEffect(() => {
+    //     if (caseSurveysList) {
+    //         const searchText = search?.trim();
+    //         const filteredData = caseSurveysList?.filter(
+    //             (task) =>
+    //                 task?.surveyCode?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
+    //                 task?.projectId?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
+    //                 task?.projectName?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
+    //                 task?.sendTo?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
+    //                 task?.status?.toLowerCase().toString()?.includes(searchText?.toLowerCase())
+    //         );
+    //         setFilteredSurvey(filteredData);
+    //     }
+    // }, [search]);
+
     useEffect(() => {
         if (caseSurveysList) {
             const searchText = search?.trim();
-            const filteredData = caseSurveysList?.filter(
-                (task) =>
-                    task?.surveyCode?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
-                    task?.projectId?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.projectName?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.sendTo?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.status?.toLowerCase().toString()?.includes(searchText?.toLowerCase())
-            );
+            const filteredData = caseSurveysList?.filter((task) => {
+                const values = Object.values(task);
+                const bools = values?.filter((value) => {
+                    return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()));
+                });
+                return bools.length;
+            })
             setFilteredSurvey(filteredData);
         }
-    }, [search]);
+    }, [search])
 
     return (
         <>

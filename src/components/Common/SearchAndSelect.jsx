@@ -18,9 +18,7 @@ export default function SearchAndSelect() {
   const [value, setValue] = React.useState(options[0].companyId);
   const [inputValue, setInputValue] = React.useState("");
 
-  useEffect(() => {
-    console.log(value, inputValue);
-  }, [value, inputValue]);
+
 
   return (
     <div>
@@ -30,13 +28,11 @@ export default function SearchAndSelect() {
       <Autocomplete
         value={value}
         onChange={(event, newValue) => {
-            console.log(event)
-        //   setValue(event.target.value);
+
         }}
         inputValue={inputValue}
         onInputChange={(event, newInputValue) => {
-            console.log(event)
-        //   setInputValue(event.target.value);
+
         }}
         id="controllable-states-demo"
         options={options}

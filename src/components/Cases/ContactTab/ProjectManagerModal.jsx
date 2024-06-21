@@ -121,8 +121,6 @@ const ProjectManagerModal = ({
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      // addContacts(values, false);
-      // console.log("submit", values)
     },
   });
 

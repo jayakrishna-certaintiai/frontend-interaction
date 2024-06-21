@@ -31,6 +31,7 @@ import { useHasAccessToFeature } from "./utils/helper/HasAccessToFeature";
 import Cases from "./pages/cases/Cases";
 import CaseDetails from "./pages/cases/CasesDetails";
 import Survey from "./pages/survey/Survey";
+import Interaction from "./pages/interaction/Interaction";
 
 function App() {
   const { authState, setAuthState } = useAuthContext();
@@ -44,12 +45,12 @@ function App() {
       rolesInfo: data?.rolesInfo,
     });
   }, []);
-  const { parentFunction } = useContext(FilterListContext);
-  const { fetchAlertData } = useContext(NotificationContext);
-  useEffect(() => {
-    parentFunction();
-    fetchAlertData();
-  }, []);
+  // const { parentFunction } = useContext(FilterListContext);
+  // const { fetchAlertData } = useContext(NotificationContext);
+  // useEffect(() => {
+  //   parentFunction();
+  //   fetchAlertData();
+  // }, []);
 
   const userAccess = useHasAccessToFeature("F001", "P000000003");
   const roleAccess = useHasAccessToFeature("F002", "P000000003");
@@ -164,7 +165,8 @@ function App() {
         })}
       </Route>
       <Route path="*" element={<PageNotFound />} />
-      <Route path="/survey" element={<Survey />}/>
+      <Route path="/survey" element={<Survey />} />
+      <Route path="/interaction" element={<Interaction />} />
     </Routes>
   );
 }

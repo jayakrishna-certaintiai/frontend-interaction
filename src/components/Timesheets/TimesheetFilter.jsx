@@ -17,7 +17,6 @@ function TimesheetFilters({ clientData }) {
 
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
-    // console.log(`Changing ${field} to:`, value);
     setTimesheetFilterState({
       ...timesheetFilterState,
       [field]: value,
@@ -57,9 +56,7 @@ function TimesheetFilters({ clientData }) {
       });
     }
   }, [clearTimesheetFilterTrigger]);
-  useEffect(() => {
-    console.log(company, monthName);
-  }, [company, monthName]);
+
   return (
     <Box>
       <CompanySelector

@@ -1,4 +1,4 @@
-import { Table, TableContainer } from "@mui/material";
+import { CircularProgress, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -35,6 +35,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
     projectFilterState,
     setCurrentState,
     currentState,
+    loading
   } = useContext(ProjectContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -123,7 +124,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(search);
+
   };
 
   useEffect(() => {
@@ -200,8 +201,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -218,14 +218,12 @@ function ProjectsTableStack({ latestUpdateTime }) {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
         });
     }
   }, [pinStates]);
-  console.log("pin states:", pinStates);
   return (
     <>
       <TableIntro
@@ -258,12 +256,37 @@ function ProjectsTableStack({ latestUpdateTime }) {
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
-          <ProjectsTableBody
+          {!loading && <ProjectsTableBody
             data={currentData}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
           />
+          }
         </Table>
+        {loading && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "50px",
+              minHeight: "380px",
+            }}
+          >
+            <CircularProgress sx={{ color: "#00A398" }} />
+          </div>
+        )}
+        {currentData.length === 0 && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "50px",
+              minHeight: "380px",
+            }}
+          >
+            No projects found.
+          </div>
+        )}
       </TableContainer>
       <CustomPagination
         currentPage={currentPage}

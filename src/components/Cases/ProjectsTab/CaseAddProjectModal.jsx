@@ -23,7 +23,6 @@ import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
-import ContactTableCell from "../../Common/ContactTableCell";
 import { CaseContext } from "../../../context/CaseContext";
 
 const styles = {
@@ -108,7 +107,7 @@ const styles = {
     cellStyle: {
         whiteSpace: "nowrap",
         borderRight: "1px solid #ddd",
-        textAlign: "center",
+        textAlign: "left",
         fontSize: "13px",
         py: 1,
     },
@@ -132,6 +131,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     const [loading, setLoading] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
+    const [currency, setCurrency] = useState('');
+    const [currencySymbol, setCurrencySymbol] = useState('');
 
     const fetchData = async () => {
         setLoading(true);
@@ -148,7 +149,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                         "userid"
                     )}/projects${queryString ? `?${queryString}` : ""}`
                 );
-                setCompanyProjects(response3.data.data);
+                setCompanyProjects(response3?.data?.data);
                 setSelected([]);
                 setLoading(false);
                 setPage(0);
@@ -168,7 +169,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     useEffect(() => {
         fetchData();
-    }, [ fetchCompanyProjects ]);
+    }, [fetchCompanyProjects]);
 
     useEffect(() => {
         fetchData();
@@ -184,26 +185,33 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             const filteredData = companyProjects?.filter(
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.projectIdentifier?.toString()?.includes(search)
-                // Add more conditions as needed
+                    task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
             );
             setFilteredProject(filteredData);
+            setPage(0);
         }
-    }, [ companyProjects, search ]);
+    }, [companyProjects, search]);
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
             const newSelected = filteredProject
                 .filter(row => row?.already_added == 0)
-                .map((row) => row.projectId);
+                .map((row) => row.projectIdentifier);
             setSelected(newSelected);
             return;
         }
         setSelected([]);
     };
 
-    const handleClick = (event, id, disabled) => { 
-        if(disabled == 0){
+    const handleClick = (event, id, disabled) => {
+        if (disabled == 0) {
             const selectedIndex = selected.indexOf(id);
             let newSelected = [];
             if (selectedIndex === -1) {
@@ -218,7 +226,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     selected.slice(selectedIndex + 1)
                 );
             }
-            setSelected(newSelected);   
+            setSelected(newSelected);
         }
     };
 
@@ -265,9 +273,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 }
             );
         }
-        // else {
-        //     CheckValidation();
-        // }
     };
 
     useEffect(() => {
@@ -277,10 +282,26 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         if (selected.length !== 0) {
             setProjectVal(false);
         }
-    }, [ selected ]);
+    }, [selected]);
+
+    const fetchCurrency = async () => {
+        try {
+            const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
+            const currency = res?.data?.data?.currency;
+            setCurrency(currency);
+            const symbol = res?.data?.data?.symbol;
+            setCurrencySymbol(symbol);
+        }
+        catch (error) {
+            console.error("Error fetching in currency", error);
+        }
+    };
+
+    useEffect(() => {
+        fetchCurrency();
+    }, [detailedCase?.caseId]);
 
     return (
-        // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
         <Paper sx={{ ...styles.paperStyle, ...(open ? { display: "none" } : {}) }}>
             <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
@@ -383,7 +404,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total Cost
+                                    {`Total Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -401,26 +422,27 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total R&D Cost
+                                    {`Total R&D Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
+
                             </TableRow>
                         </TableHead>
                         <TableBody>
                             {filteredProject
                                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 ?.map((row, index) => {
-                                    const isItemSelected = isSelected(row.projectId);
+                                    const isItemSelected = isSelected(row.projectIdentifier);
                                     const labelId = `enhanced-table-checkbox-${index}`;
                                     return (
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row?.projectId, row?.already_added);
+                                                handleClick(event, row?.projectIdentifier, row?.already_added);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
-                                            key={row.projectId}
+                                            key={`${row.projectIdentifier}`}
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                         >
@@ -439,9 +461,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 </Tooltip>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.projectId}
-                                            </TableCell>
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.projectManager || ""}
                                             </TableCell>
@@ -495,7 +515,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[ 5, 10, 25 ]}
+                    rowsPerPageOptions={[5, 10, 25]}
                     component="div"
                     count={filteredProject.length}
                     rowsPerPage={rowsPerPage}
@@ -523,7 +543,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             </Box>
             <Toaster />
         </Paper>
-        // </Modal>
     );
 };
 

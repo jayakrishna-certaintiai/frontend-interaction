@@ -100,7 +100,6 @@ function ReconciliationDetails() {
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
 
@@ -167,7 +166,6 @@ function ReconciliationDetails() {
           "userid"
         )}/${companyId}/get-reconciliations`
       );
-      // console.log(response.data.data);
       setReconciliationData(response.data.data);
     } catch (error) {
       console.error(error);
@@ -197,7 +195,7 @@ function ReconciliationDetails() {
       );
       setInteractionsData(response2.data.data);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -224,7 +222,7 @@ function ReconciliationDetails() {
     try {
       const response = await axios.post(apiUrl, data);
       getOverviewData();
-      console.log("Hours reconciled:", response);
+
     } catch (error) {
       console.error("Error reconciling data:", error);
     }
@@ -323,7 +321,7 @@ function ReconciliationDetails() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -345,7 +343,6 @@ function ReconciliationDetails() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -353,7 +350,6 @@ function ReconciliationDetails() {
     }
   }, [pinStates]);
 
-  // console.log(overviewData);
   return (
     <>
       <Box

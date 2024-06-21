@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -16,7 +16,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData = {
-  columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
+  columns: ["Name", "Title", "Client", "Phone", "Email Address", "Actions"],
   rows: [
     {
       id: 1,
@@ -40,7 +40,6 @@ function Contacts() {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  // const [dummy, setDummy] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const {
     contactData,
@@ -49,6 +48,7 @@ function Contacts() {
     setIsContactFilterApplied,
     setCurrentState,
     currentState,
+    loading
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Contacts": false,
@@ -163,7 +163,7 @@ function Contacts() {
 
   const handleSearch = (input) => {
     setSearch(input);
-    // console.log(search)
+
   };
 
   useEffect(() => {
@@ -235,8 +235,7 @@ function Contacts() {
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -253,7 +252,6 @@ function Contacts() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -307,12 +305,37 @@ function Contacts() {
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
-              <ContactsTableBody
+              {!loading && <ContactsTableBody
                 data={currentData}
                 currentPage={currentPage}
                 itemsPerPage={itemsPerPage}
               />
+              }
             </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {currentData.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No contacts found.
+              </div>
+            )}
           </TableContainer>
           <CustomPagination
             currentPage={currentPage}
