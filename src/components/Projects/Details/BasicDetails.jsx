@@ -72,7 +72,7 @@ function BasicDetails({
 
   useEffect(() => {
     const fetchData = async () => {
-      
+
       try {
         const response = await axios.get(
           `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`
@@ -151,8 +151,8 @@ function BasicDetails({
             }))}
           />
           <EditableInput
-            label="Project Manager"
-            value={editedValues.projectManager}
+            label="SPOC Name"
+            value={editedValues.spocName}
             onChange={(e) =>
               handleEditChange("projectManagerId", e.target.value)
             }

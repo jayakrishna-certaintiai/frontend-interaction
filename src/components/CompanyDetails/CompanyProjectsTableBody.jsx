@@ -33,7 +33,7 @@ function CompanyProjectsTableBody({ filledRows }) {
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <TableCell sx={cellStyle}>
-              {row?.projectManager || ""}
+              {row?.spocName || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
@@ -41,9 +41,9 @@ function CompanyProjectsTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+            {/* <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.description || ""}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

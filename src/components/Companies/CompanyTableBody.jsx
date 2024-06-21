@@ -33,7 +33,7 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
             <TableCell sx={cellLinkStyle}>
               <Link to="/projects">{row?.projectsCount || ""}</Link>
             </TableCell>
-            <PortfolioTableCell name={row?.portfoliosCount || ""} />
+            {/* <PortfolioTableCell name={row?.portfoliosCount || ""} /> */}
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.companyType || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>

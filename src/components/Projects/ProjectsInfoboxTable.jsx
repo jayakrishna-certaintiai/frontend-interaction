@@ -51,7 +51,7 @@ const styles = {
 };
 
 function ProjectsInfoboxTable({ info, onSelectedChange }) {
-  console.log("info",info)
+  console.log("info", info)
   const handleClick = (tab) => {
 
     onSelectedChange(tab);
@@ -94,7 +94,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   </TableCell>
                 )} */}
                 <TableCell sx={styles.tableHeadCell}>Client</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Project Manager</TableCell>
+                <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Accounting Year</TableCell>
               </TableRow>
             </TableHead>
@@ -134,12 +134,9 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   </TableCell>
                 )} */}
                 <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
-                <ContactTableCell
-                  id={info?.projectManagerId }
-                  name={
-                    info?.projectManager
-                  }
-                />
+                <TableCell sx={styles.tableCell}>
+                  {info?.spocName || ""}
+                </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.accountingYear}
                 </TableCell>
