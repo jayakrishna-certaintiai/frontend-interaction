@@ -45,10 +45,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
     },
     plotOptions: {
       series: {
-        marker: {
-          enabled: true,
-          symbol: "circle", // Changed marker symbol to circle
-        },
+        
         showInLegend: true,
       },
     },
@@ -78,10 +75,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
         type: 'spline',
         color: "#078BFD",
         lineWidth: 1.5,
-        marker: {
-          enabled: true,
-          symbol: "circle", // Changed marker symbol to circle
-        },
+        
       },
       {
         name: "Total Expense",
@@ -89,10 +83,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
         type: 'spline',
         color: "#00A398",
         lineWidth: 1.5,
-        marker: {
-          enabled: true,
-          symbol: "circle", // Changed marker symbol to circle
-        },
+        
       },
       {
         name: "R&D Expense",
@@ -100,10 +91,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
         type: 'spline',
         color: "#FD5707",
         lineWidth: 1.5,
-        marker: {
-          enabled: true,
-          symbol: "circle", // Changed marker symbol to circle
-        },
+        
       },
     ],
     credits: {
