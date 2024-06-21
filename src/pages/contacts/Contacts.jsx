@@ -16,7 +16,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 
 const tableData = {
-  columns: ["Name", "Title", "Client", "Phone", "Email Address", "Actions"],
+  columns: ["Name", "Role", "Client", "Phone", "Actions"],
   rows: [
     {
       id: 1,

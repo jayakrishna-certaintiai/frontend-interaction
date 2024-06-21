@@ -53,18 +53,7 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.totalHours || ""}</TableCell>
-            {/* <TableCell sx={cellStyle}>
-              {row?.reconciliationIdentifier || ""}
-            </TableCell> */}
-            {/* <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.uncertainHours !== undefined ? row.uncertainHours : ""}
-            </TableCell> */}
-            {/* <TableCell sx={cellStyle}>
-              {row?.reconciledHours !== undefined ? row.reconciledHours : ""}
-            </TableCell> */}
+            <TableCell sx={cellStyle}>{row?.totalHours.toLocaleString('en-US') || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

@@ -1,4 +1,4 @@
-import { Box, InputBase, InputLabel} from "@mui/material";
+import { Box, InputBase, InputLabel } from "@mui/material";
 import React from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import LineChart from "../Common/LineChart";
@@ -29,11 +29,12 @@ function Financial({
   date,
   latestUpdateTime,
   modifiedBy,
+  symbol
 }) {
   const totalExpenseSum = totalExpense.reduce((acc, expense) => acc + expense, 0) || "0";
   const totalBudgetSum = totalBudget.reduce((acc, expense) => acc + expense, 0) || "0";
   const rndExpenseSum = rndExpense.reduce((acc, expense) => acc + expense, 0) || "0";
-  
+
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
@@ -56,7 +57,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${totalBudgetSum?.toLocaleString() || "" }`}
+              value={`${symbol} ${totalBudgetSum?.toLocaleString('en-US') || ""}`}
               disabled
             />
           </Box>
@@ -65,7 +66,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${totalExpenseSum?.toLocaleString() || "" }`}
+              value={`${symbol} ${totalExpenseSum?.toLocaleString('en-US') || ""}`}
               disabled
             />
           </Box>
@@ -74,19 +75,20 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${rndExpenseSum?.toLocaleString() || "" }`}
+              value={`${symbol} ${rndExpenseSum?.toLocaleString('en-US') || ""}`}
               disabled
             />
           </Box>
         </Box>
         <Box sx={{ px: 1 }}>
-        <LineChart
+          <LineChart
+            symbol={symbol}
             totalBudget={totalBudget}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
             date={date}
           />
-           {/* <CustomLineChart totalBudget={totalBudget} totalExpense={totalExpense} rndExpense={rndExpense} date={data} /> */}
+          {/* <CustomLineChart totalBudget={totalBudget} totalExpense={totalExpense} rndExpense={rndExpense} date={data} /> */}
           {/* <CustomLineChart totalBudget={totalBudget} totalExpense={totalExpense} rndExpense={rndExpense} date={data} /> */}
         </Box>
       </Box>

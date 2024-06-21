@@ -17,7 +17,7 @@ const tableData = {
     "Client Name",
     "Client ID",
     "Projects",
-    "Portfolios",
+    // "Portfolios",
     "Billing Country",
     "Type",
     "Primary Contact",
