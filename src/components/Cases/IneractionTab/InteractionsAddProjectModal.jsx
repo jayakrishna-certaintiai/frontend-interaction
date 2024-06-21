@@ -231,7 +231,7 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
-                    Choose Projects
+                    Choose Interactions
                 </InputLabel>
                 <InputBase
                     type="text"

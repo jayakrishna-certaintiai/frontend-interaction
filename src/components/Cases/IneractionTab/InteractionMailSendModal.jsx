@@ -30,7 +30,7 @@ const style = {
 
 };
 
-const InteractionMailSendModal = ({ handleSendMail, selectedInteractions, detailedSelectedInteractions, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose }) => {
+const InteractionMailSendModal = ({ handleSendMail, selectedInteractions, detailedSelectedInteractions, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose, interactionPurpose }) => {
     const [allInteractions, setAllInteractions] = useState([]);
     const interactionsToSend = () => {
         const saveInteractiobs = detailedSelectedInteractions.map((int) => (int.interactionId))
@@ -70,7 +70,7 @@ const InteractionMailSendModal = ({ handleSendMail, selectedInteractions, detail
                 </Table>
                 </TableContainer>
                
-                <Box sx={{ marginTop: "10px" }}><Typography>Would you like to proceed with sending the Interactions ? </Typography></Box>
+                <Box sx={{ marginTop: "10px" }}><Typography>Would you like to proceed with sending the {interactionPurpose} ? </Typography></Box>
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
                     <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
                     <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={() => {

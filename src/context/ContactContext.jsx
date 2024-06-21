@@ -8,7 +8,7 @@ export const ContactContext = createContext();
 export const ContactProvider = ({ children }) => {
   const { pinnedObject } = usePinnedData();
   const [contactData, setContactData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [contactFilterState, setContactFilterState] = useState({
     companyId: [],
@@ -31,7 +31,7 @@ export const ContactProvider = ({ children }) => {
 
   const fetchContactData = async (options = {}) => {
     const queryParams = new URLSearchParams();
-
+    setLoading(true);
     if (options.companyIds)
       queryParams.append("companyIds", JSON.stringify(options.companyIds));
     if (options.employeeTitles)

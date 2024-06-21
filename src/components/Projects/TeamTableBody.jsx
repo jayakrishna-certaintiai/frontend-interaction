@@ -30,28 +30,16 @@ function TeamTableBody({ filledRows, rowsPerPage }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell> */}
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {/* <Link to="/projects/info"> */}
-              {row?.contactFirstName && row?.contactLastName
-                ? row.contactFirstName + " " + row.contactLastName
-                : ""}
-              {/* </Link> */}
+              {row?.contactFirstName && row?.contactFirstName + " " + row?.contactLastName}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
-            {/* <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.companyName || ""}</TableCell> */}
-            <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.companyName || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textTransform: "capitalize" }}>{row?.status || ""}</TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.startDate) || ""}</TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.EndDate) || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.hourlyRate || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.totalHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.contactEmail || ""}</TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.contactFirstName && <MoreVertIcon sx={{ color: "#9F9F9F" }} />}
-            </TableCell>
+            <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.rndCost || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

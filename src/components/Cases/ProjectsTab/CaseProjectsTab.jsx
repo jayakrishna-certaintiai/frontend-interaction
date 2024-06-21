@@ -519,7 +519,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
           <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
-            count={filteredProject.length}
+            count={filteredProject?.length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={handleChangePage}

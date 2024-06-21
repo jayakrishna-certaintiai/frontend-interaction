@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
@@ -56,6 +56,7 @@ function Timesheets() {
     timesheetFilterState,
     currentState,
     setCurrentState,
+    loading
   } = useContext(TimesheetContext);
   const { clientList, fetchUserDetails, fetchClientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
@@ -358,12 +359,37 @@ function Timesheets() {
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
-              <TimesheetTableBody
+              {!loading && <TimesheetTableBody
                 data={currentData}
                 currentPage={currentPage}
                 itemsPerPage={itemsPerPage}
               />
+              }
             </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {currentData.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No timesheet found.
+              </div>
+            )}
           </TableContainer>
           <CustomPagination
             currentPage={currentPage}

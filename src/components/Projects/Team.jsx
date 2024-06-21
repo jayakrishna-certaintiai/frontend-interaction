@@ -11,18 +11,11 @@ const tableData = {
   columns: [
     "Name",
     "Title",
-    // "Role",
-    // "Client",
     "Hourly Rate",
     "Total Hours",
-    "Status",
-    "Start Date",
-    "End Date",
-    // "Phone",
     "Email Address",
     "R&D Hours",
     "R&D Expense",
-    "R&D Description",
   ],
   rows: [
     {
@@ -74,6 +67,7 @@ function Team({
 
   return (
     <>
+    {console.log(data)}
       <Box
         sx={{
           borderTop: "1px solid #E4E4E4",

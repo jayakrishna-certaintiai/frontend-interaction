@@ -41,12 +41,12 @@ export const PortfolioProvider = ({ children }) => {
       "userid"
     )}/get-portfolios${queryString ? `?${queryString}` : ""}`;
 
-    try {
-      const response = await axios.get(url);
-      setPortfolios(response.data.data);
-    } catch (error) {
-      console.error(error);
-    }
+    // try {
+    //   const response = await axios.get(url);
+    //   setPortfolios(response.data.data);
+    // } catch (error) {
+    //   console.error(error);
+    // }
   };
 
   return (
