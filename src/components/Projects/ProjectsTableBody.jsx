@@ -34,7 +34,6 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             {/* <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
-            <PortfolioTableCell name={row?.PortfolioName || ""} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
             <ContactTableCell
               id={row?.contactId}
@@ -54,7 +53,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
                 ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
                 : ""}
             </TableCell>
-            <TableCell
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textTransform: "capitalize",
@@ -62,7 +61,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
               }}
             >
               {row?.description || ""}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

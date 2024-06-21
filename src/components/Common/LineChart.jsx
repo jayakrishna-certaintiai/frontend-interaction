@@ -6,7 +6,7 @@ import { Box } from "@mui/material";
 const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
   const options = {
     chart: {
-      type: "line",
+      type: "spline", // Smooth lines
       zoomType: "x",
       height: "350px",
       zooming: { mouseWheel: { enabled: false } },
@@ -46,8 +46,8 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
     plotOptions: {
       series: {
         marker: {
-          enabled: false,
-          symbol: "square",
+          enabled: true,
+          symbol: "circle", // Changed marker symbol to circle
         },
         showInLegend: true,
       },
@@ -75,28 +75,34 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
       {
         name: "Total Budget",
         data: totalBudget,
+        type: 'spline',
         color: "#078BFD",
         lineWidth: 2,
         marker: {
           enabled: true,
+          symbol: "circle", // Changed marker symbol to circle
         },
       },
       {
         name: "Total Expense",
         data: totalExpense,
+        type: 'spline',
         color: "#00A398",
         lineWidth: 2,
         marker: {
           enabled: true,
+          symbol: "circle", // Changed marker symbol to circle
         },
       },
       {
         name: "R&D Expense",
         data: rndExpense,
+        type: 'spline',
         color: "#FD5707",
         lineWidth: 2,
         marker: {
           enabled: true,
+          symbol: "circle", // Changed marker symbol to circle
         },
       },
     ],
