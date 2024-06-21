@@ -50,10 +50,11 @@ const styles = {
   },
 };
 
-function ProjectsInfoboxTable({ info, onSelectedChange }) {
+function ProjectsInfoboxTable({ info, onSelectedChange,symbol }) {
   const handleClick = (tab) => {
     onSelectedChange(tab);
   };
+
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -99,16 +100,16 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {`${info?.totalEfforts?.toLocaleString('en-US')|| ""}`}
+                  {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.rndPotential?.toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {`${info?.totalCosts?.toLocaleString('en-US')|| ""}`}
+                  {symbol}{`${info?.totalCosts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {`${info?.totalRnDCosts?.toLocaleString('en-US')|| ""}` }
+                  {`${info?.totalRnDCosts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
                   {info?.RnDExpenseCumulative

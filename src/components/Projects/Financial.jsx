@@ -29,6 +29,7 @@ function Financial({
   date,
   latestUpdateTime,
   modifiedBy,
+  symbol
 }) {
   const totalExpenseSum = totalExpense.reduce((acc, expense) => acc + expense, 0) || "0";
   const totalBudgetSum = totalBudget.reduce((acc, expense) => acc + expense, 0) || "0";
@@ -56,7 +57,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${totalBudgetSum?.toLocaleString('en-US') || "" }`}
+              value={`${symbol} ${totalBudgetSum?.toLocaleString('en-US') || "" }`}
               disabled
             />
           </Box>
@@ -65,7 +66,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${totalExpenseSum?.toLocaleString('en-US') || "" }`}
+              value={`${symbol} ${totalExpenseSum?.toLocaleString('en-US') || "" }`}
               disabled
             />
           </Box>
@@ -74,7 +75,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${rndExpenseSum?.toLocaleString('en-US') || "" }`}
+              value={`${symbol} ${rndExpenseSum?.toLocaleString('en-US') || "" }`}
               disabled
             />
           </Box>

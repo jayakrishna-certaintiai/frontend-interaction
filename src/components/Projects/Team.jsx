@@ -38,6 +38,7 @@ function Team({
   modifiedBy,
   fetchTeamMembers,
   details,
+  symbol
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -117,7 +118,7 @@ function Team({
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <TeamTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} />
+            <TeamTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} symbol={symbol} />
           </Table>
         </TableContainer>
         <TablePagination

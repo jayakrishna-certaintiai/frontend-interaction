@@ -19,7 +19,7 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function TeamTableBody({ filledRows, rowsPerPage }) {
+function TeamTableBody({ filledRows, rowsPerPage, symbol }) {
   const rows = Array.from(
     { length: rowsPerPage || 10 },
     (_, index) => filledRows?.[index] || null
@@ -39,7 +39,7 @@ function TeamTableBody({ filledRows, rowsPerPage }) {
             <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.contactEmail || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndHours?.toLocaleString('en-US') || ""}</TableCell>
-            <TableCell sx={cellStyle}>{`${row?.rndCost?.toLocaleString('en-US') || "" }`}</TableCell>
+            <TableCell sx={cellStyle}>{`${symbol} ${row?.rndCost?.toLocaleString('en-US') || "" }`}</TableCell>
           </TableRow>
         ))}
       </TableBody>

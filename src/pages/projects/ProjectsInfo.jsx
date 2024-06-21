@@ -396,6 +396,9 @@ function ProjectsInfo() {
     }
   }, [pinStates]);
 
+  const codePoint = parseInt(details?.overview[0]?.currencySymbol, 16);
+  const symbol = String.fromCharCode(codePoint);
+
   return (
     <>
       <Box
@@ -455,6 +458,7 @@ function ProjectsInfo() {
             <ProjectsInfoboxTable
               info={details?.overview[0]}
               onSelectedChange={handleSelectedTab}
+              symbol={symbol}
             />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
@@ -474,6 +478,7 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial
+                    symbol={symbol}
                     data={details?.overview}
                     totalBudget={totalBudget}
                     totalExpense={totalExpense}
@@ -496,6 +501,7 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F017", "P000000003") &&
                 selectedTab === "Team" && (
                   <Team
+                    symbol={symbol}
                     data={teamData}
                     latestUpdateTime={latestTeamUpdateTime?.difference}
                     modifiedBy={latestTeamUpdateTime?.modifiedBy}
@@ -515,6 +521,7 @@ function ProjectsInfo() {
                 selectedTab === "Task" && (
                   <Task
                     details={details?.overview[0]}
+                    symbol={symbol}
                   />
                 )}
               {useHasAccessToFeature("F018", "P000000003") &&

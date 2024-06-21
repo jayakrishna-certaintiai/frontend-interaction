@@ -38,7 +38,8 @@ const tableData = {
 };
 
 function Task({
-    details
+    details,
+    symbol
 }) {
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -100,7 +101,7 @@ function Task({
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} />
-                        {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} />}
+                        {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} symbol={symbol}/>}
                     </Table>
                     {loading && (
                         <div
