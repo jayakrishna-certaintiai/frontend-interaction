@@ -1,4 +1,4 @@
-import { Table, TableContainer } from "@mui/material";
+import { CircularProgress, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -25,10 +25,12 @@ function TimesheetProject({ timesheetId, search }) {
     const {
         timesheetProject,
         fetchProjects,
+        loading
     } = useContext(ProjectContext);
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [filteredRows, setFilteredRows] = useState([]);
+
 
     useEffect(() => {
         let options = {
@@ -87,12 +89,37 @@ function TimesheetProject({ timesheetId, search }) {
             <TableContainer>
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                     <TableHeader tableData={tableData} />
-                    <ProjectsTableBody
+                    {!loading && <ProjectsTableBody
                         data={currentData}
                         currentPage={currentPage}
                         itemsPerPage={itemsPerPage}
                     />
+                    }
                 </Table>
+                {loading && (
+                    <div
+                        style={{
+                            display: "flex",
+                            justifyContent: "center",
+                            marginTop: "50px",
+                            minHeight: "380px",
+                        }}
+                    >
+                        <CircularProgress sx={{ color: "#00A398" }} />
+                    </div>
+                )}
+                {currentData.length === 0 && (
+                    <div
+                        style={{
+                            display: "flex",
+                            justifyContent: "center",
+                            marginTop: "50px",
+                            minHeight: "380px",
+                        }}
+                    >
+                        No projects found.
+                    </div>
+                )}
             </TableContainer>
             <CustomPagination
                 currentPage={currentPage}

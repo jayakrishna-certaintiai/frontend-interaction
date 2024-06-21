@@ -119,6 +119,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
 
 
     const getAllInteractions = async () => {
+        setLoader(true);
         let url_suffix;
         if (usedfor == 'case') {
             url_suffix = `caseId=${caseId}`;
@@ -126,11 +127,13 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             url_suffix = `projectIdentifier=${projectId}`;
         }
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`);
-
-            setInteractionData(response.data.data);
+        const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`);
+        
+        setInteractionData(response.data.data);
+        setLoader(false);
         } catch (error) {
-            console.error("error :", error);
+            setLoader(false);
+            console.error("error :",error);
         }
     };
     useEffect(() => {
@@ -179,7 +182,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
-                            <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />
+                            {!loader && <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />}
                         </Table>
                         {loader && (
                             <div
