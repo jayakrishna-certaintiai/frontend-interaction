@@ -36,7 +36,6 @@ function TeamTableBody({ filledRows, rowsPerPage }) {
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.hourlyRate || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.totalHours || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.contactEmail || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndCost || ""}</TableCell>

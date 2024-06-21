@@ -15,7 +15,7 @@ const tableData = {
     "Project Manager",
     "Total Expense",
     "R&D Expense",
-    "Description",
+    // "Description",
   ],
   rows: [
     {

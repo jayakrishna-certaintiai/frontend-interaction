@@ -10,7 +10,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 const tableData = {
   columns: [
     "Name",
-    "Title",
+    "Role",
     "Hourly Rate",
     "Total Hours",
     "Email Address",
@@ -67,7 +67,7 @@ function Team({
 
   return (
     <>
-    {console.log(data)}
+      {console.log(data)}
       <Box
         sx={{
           borderTop: "1px solid #E4E4E4",

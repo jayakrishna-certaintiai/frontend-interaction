@@ -41,9 +41,9 @@ function CompanyProjectsTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+            {/* <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.description || ""}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>
