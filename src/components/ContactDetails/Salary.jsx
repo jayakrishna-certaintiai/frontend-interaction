@@ -49,7 +49,7 @@ function Salary({ data, modifiedBy }) {
               name="firstName"
               type="text"
               sx={styles.inputBase}
-              value={Number(data?.annualRate)?.toLocaleString() || ""}
+              value={`${Number(data?.annualRate)?.toLocaleString()} $` || ""}
               disabled
             />
           </Box>
@@ -60,7 +60,7 @@ function Salary({ data, modifiedBy }) {
               name="lastName"
               type="text"
               value={
-                data?.HourlyRate ? parseFloat(data?.HourlyRate)?.toFixed(2) : ""
+                data?.HourlyRate ? `${parseFloat(data?.HourlyRate)?.toFixed(2).toLocaleString('en-US')} $` : ""
               }
               disabled
             />
