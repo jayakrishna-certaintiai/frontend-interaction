@@ -122,9 +122,9 @@ function CaseInfoboxTable() {
             <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>{`Total Efforts (${(("hrs")[0]).toUpperCase() + ("hrs").slice(1)})`}</TableCell>
-                <TableCell sx={styles.tableHeadCell}>{`Total Cost (${currencySymbol} ${currency})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total Cost (${currencySymbol} ${currency.toLocaleString('en-US')})`}</TableCell>
                 <TableCell sx={styles.tableHeadCell}>{`Total R&D Efforts (${(("hrs")[0]).toUpperCase() + ("hrs").slice(1)})`}</TableCell>
-                <TableCell sx={styles.tableHeadCell}>{`Total R&D Cost (${currencySymbol} ${currency})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total R&D Cost (${currencySymbol} ${currency.toLocaleString('en-US')})`}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>

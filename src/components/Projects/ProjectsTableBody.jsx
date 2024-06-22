@@ -27,34 +27,27 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>
-              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell> */}
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             {/* <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
-            <PortfolioTableCell name={row?.PortfolioName || ""} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <ContactTableCell
-              id={row?.contactId}
-              name={
-                row?.firstName && row?.lastName
-                  ? row?.firstName + " " + row?.lastName
-                  : ""
-              }
-            />
             <TableCell sx={cellStyle}>
+              {row?.spocName || ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {String.fromCharCode(parseInt(row?.symbol, 16))}
               {row?.TotalExpense
-                ? parseFloat(row?.TotalExpense)?.toFixed(2)
+                ? parseFloat(row?.TotalExpense).toLocaleString('en-US')
                 : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
+            {String.fromCharCode(parseInt(row?.symbol, 16))}
               {row?.RnDExpenseCumulative
-                ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
+                ? parseFloat(row?.RnDExpenseCumulative?.toLocaleString('en-US'))?.toFixed(2)
                 : ""}
             </TableCell>
-            <TableCell
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textTransform: "capitalize",
@@ -62,7 +55,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
               }}
             >
               {row?.description || ""}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

@@ -8,7 +8,7 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
-  py: 0.5,
+  py: 2,
   fontSize: "12px",
 };
 
@@ -44,9 +44,6 @@ function CompanyDetailsTableBody({ filledRows }) {
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.email || ""}
             </TableCell>
-            {/* <TableCell sx={cellStyle}>
-              <MoreVertIcon sx={{ color: "#9F9F9F" }} />
-            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

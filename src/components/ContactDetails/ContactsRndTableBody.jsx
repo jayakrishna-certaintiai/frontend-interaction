@@ -25,7 +25,7 @@ const tableData = {
     "Total R&D Hours",
     "Hourly Rate",
     "R&D Expense",
-    "",
+   
   ],
   rows: [
     {
@@ -70,7 +70,7 @@ const ContactsRndTableBody = ({ filledRows = [] }) => {
             <TableCell sx={cellStyle}>{row?.respondedBy || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.version || ""}</TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               <MoreVertIcon
                 sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
                 onClick={(event) => handleClick(event, rowIndex)}
@@ -83,7 +83,7 @@ const ContactsRndTableBody = ({ filledRows = [] }) => {
                 <MenuItem onClick={handleClose}>Send Reminder</MenuItem>
                 <MenuItem onClick={handleClose}>Revoke Access</MenuItem>
               </Menu>
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

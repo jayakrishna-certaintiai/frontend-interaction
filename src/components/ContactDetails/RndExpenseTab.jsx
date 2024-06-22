@@ -14,7 +14,7 @@ const tableData = {
     "Total R&D Hours",
     "Hourly Rate",
     "R&D Expense",
-    "",
+   
   ],
   rows: [
     {

@@ -10,10 +10,9 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 const tableData = {
   columns: [
     "Name",
-    "Title",
+    "Role",
     "Hourly Rate",
     "Total Hours",
-    "Email Address",
     "R&D Hours",
     "R&D Expense",
   ],
@@ -39,6 +38,7 @@ function Team({
   modifiedBy,
   fetchTeamMembers,
   details,
+  symbol
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -67,7 +67,7 @@ function Team({
 
   return (
     <>
-    {console.log(data)}
+      {console.log(data)}
       <Box
         sx={{
           borderTop: "1px solid #E4E4E4",
@@ -118,7 +118,7 @@ function Team({
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <TeamTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} />
+            <TeamTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} symbol={symbol} />
           </Table>
         </TableContainer>
         <TablePagination

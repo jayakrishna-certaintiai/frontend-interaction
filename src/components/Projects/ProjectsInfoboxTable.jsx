@@ -50,12 +50,11 @@ const styles = {
   },
 };
 
-function ProjectsInfoboxTable({ info, onSelectedChange }) {
-  console.log("info",info)
+function ProjectsInfoboxTable({ info, onSelectedChange,symbol }) {
   const handleClick = (tab) => {
-
     onSelectedChange(tab);
   };
+
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -94,23 +93,23 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   </TableCell>
                 )} */}
                 <TableCell sx={styles.tableHeadCell}>Client</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Project Manager</TableCell>
+                <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Accounting Year</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {info?.totalEfforts}
+                  {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.rndPotential}
+                  {info?.rndPotential?.toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.totalCosts}
+                  {symbol}{`${info?.totalCosts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.totalRnDCosts}
+                  {`${info?.totalRnDCosts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
                   {info?.RnDExpenseCumulative
@@ -134,12 +133,9 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   </TableCell>
                 )} */}
                 <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
-                <ContactTableCell
-                  id={info?.projectManagerId }
-                  name={
-                    info?.projectManager
-                  }
-                />
+                <TableCell sx={styles.tableCell}>
+                  {info?.spocName || ""}
+                </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.accountingYear}
                 </TableCell>

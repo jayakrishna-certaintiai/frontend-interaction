@@ -19,7 +19,7 @@ const cellLinkStyle = {
     cursor: "pointer",
 };
 
-function TaskTableBody({ filteredProjectTask, rowsPerPage }) {
+function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
     return (
         <>
             <TableBody>
@@ -54,18 +54,18 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage }) {
                         </TableCell>
                         {/* <TableCell sx={cellStyle}>{row?.rndClassification || ""}</TableCell> */}
                         <TableCell sx={cellStyle}>
-                            {row?.taskHourlyRate
-                                ? parseFloat(row?.taskHourlyRate)?.toFixed(2)
+                            {symbol}{row?.taskHourlyRate
+                                ? parseFloat(row?.taskHourlyRate?.toLocaleString('en-US'))?.toFixed(2)
                                 : ""}
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.taskEffort || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.taskEffort?.toLocaleString('en-US') || ""}</TableCell>
                         <TableCell sx={cellStyle}>
-                            {row?.taskTotalExpense
-                                ? parseFloat(row?.taskTotalExpense)?.toFixed(2)
+                            {symbol}{row?.taskTotalExpense
+                                ? parseFloat(row?.taskTotalExpense?.toLocaleString('en-US'))?.toFixed(2)
                                 : ""}
                         </TableCell>
                         <TableCell sx={cellStyle}>
-                            {row?.RnDExpense ? parseFloat(row?.RnDExpense)?.toFixed(2) : ""}
+                            {symbol}{row?.RnDExpense ? parseFloat(row?.RnDExpense?.toLocaleString('en-US'))?.toFixed(2) : "0"}
                         </TableCell>
                         <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
                         <TableCell sx={cellStyle}>
