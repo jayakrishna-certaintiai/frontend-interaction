@@ -36,10 +36,8 @@ function TeamTableBody({ filledRows, rowsPerPage, symbol }) {
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{`${row?.hourlyRate?.toLocaleString('en-US') || ""} `}</TableCell>
             <TableCell sx={cellStyle}>{row?.totalHours?.toLocaleString('en-US') || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.contactEmail || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndHours?.toLocaleString('en-US') || ""}</TableCell>
-            <TableCell sx={cellStyle}>{`${symbol} ${row?.rndCost?.toLocaleString('en-US') || "" }`}</TableCell>
+            <TableCell sx={cellStyle}>{`${symbol} ${row?.rndCost?.toLocaleString('en-US') || ""}`}</TableCell>
           </TableRow>
         ))}
       </TableBody>
