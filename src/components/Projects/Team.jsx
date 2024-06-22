@@ -113,7 +113,8 @@ function Team({
           sx={{
             width: "100%",
             overflowX: "auto",
-            maxHeight: "50vh",
+            // maxHeight: "50vh",
+            height: 300
           }}
         >
           <Table stickyHeader aria-label="simple table">

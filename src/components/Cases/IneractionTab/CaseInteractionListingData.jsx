@@ -38,7 +38,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sentTo || ""}</TableCell>
                         <TableCell sx={cellLinkStyle}>
-                            <a href={row?.externalLink} target='blank'>Link</a>
+                            {row?.externalLink && <a href={row?.externalLink} target='blank'>Link</a>}
                         </TableCell>
                     </TableRow>
                 ))}

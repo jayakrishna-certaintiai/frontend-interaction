@@ -36,13 +36,13 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
               {row?.spocName || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {String.fromCharCode(parseInt(row?.symbol, 16))}
+              {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.TotalExpense
                 ? parseFloat(row?.TotalExpense).toLocaleString('en-US')
                 : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-            {String.fromCharCode(parseInt(row?.symbol, 16))}
+              {row?.RnDExpenseCumulative && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.RnDExpenseCumulative
                 ? parseFloat(row?.RnDExpenseCumulative?.toLocaleString('en-US'))?.toFixed(2)
                 : ""}
