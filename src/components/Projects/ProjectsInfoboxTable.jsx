@@ -50,7 +50,7 @@ const styles = {
   },
 };
 
-function ProjectsInfoboxTable({ info, onSelectedChange,symbol }) {
+function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
   const handleClick = (tab) => {
     onSelectedChange(tab);
   };
@@ -109,7 +109,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange,symbol }) {
                   {symbol}{`${info?.totalCosts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {`${info?.totalRnDCosts?.toLocaleString('en-US') || ""}`}
+                  {symbol}{`${info?.rndExpense?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
                   {info?.RnDExpenseCumulative

@@ -29,7 +29,8 @@ function Financial({
   date,
   latestUpdateTime,
   modifiedBy,
-  symbol
+  symbol,
+  info
 }) {
   const totalExpenseSum = totalExpense.reduce((acc, expense) => acc + expense, 0) || "0";
   const totalBudgetSum = totalBudget.reduce((acc, expense) => acc + expense, 0) || "0";

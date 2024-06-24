@@ -480,6 +480,7 @@ function ProjectsInfo() {
                   <Financial
                     symbol={symbol}
                     data={details?.overview}
+                    info={details?.overview[0]}
                     totalBudget={totalBudget}
                     totalExpense={totalExpense}
                     rndExpense={rndExpense}

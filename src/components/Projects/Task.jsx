@@ -96,12 +96,13 @@ function Task({
                     sx={{
                         width: "100%",
                         overflowX: "auto",
-                        maxHeight: "50vh",
+                        // maxHeight: "50vh",
+                        height: 300
                     }}
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} />
-                        {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} symbol={symbol}/>}
+                        {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} symbol={symbol} />}
                     </Table>
                     {loading && (
                         <div
