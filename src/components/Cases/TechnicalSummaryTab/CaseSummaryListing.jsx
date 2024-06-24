@@ -5,6 +5,7 @@ import SummaryHistoryList from '../TechnicalSummaryTab/SummaryHistoryList';
 import NavigationWithId from '../../Common/NavigationWithId';
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ProjectTableCell from '../../Common/ProjectTableCell';
+import { Link } from "react-router-dom";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -48,7 +49,16 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                             id={row?.projectId}
                             name={`${row?.ProjectName}`}
                         />
-                        <TableCell sx={cellStyle}>{row?.Status || ""}</TableCell>
+                        <TableCell sx={cellStyle}>
+                            <Link>
+                                {row?.Status
+                                    ? row?.Status
+                                        .toLowerCase()
+                                        .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                                        .trim()
+                                    : ""}
+                            </Link>
+                        </TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedBy || ""}</TableCell>
                     </TableRow>

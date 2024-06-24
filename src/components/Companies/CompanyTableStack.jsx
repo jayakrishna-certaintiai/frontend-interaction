@@ -16,7 +16,7 @@ const tableData = {
   columns: [
     "Client Name",
     "Client ID",
-    "Projects",
+    "Total Projects",
     // "Portfolios",
     "Billing Country",
     "Type",

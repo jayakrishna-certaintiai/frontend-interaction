@@ -35,7 +35,14 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>
-              <Link >{row?.status || ""}</Link>
+              <Link>
+                {row?.status
+                  ? row?.status
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
             </TableCell>
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
