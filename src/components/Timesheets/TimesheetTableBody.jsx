@@ -5,13 +5,6 @@ import FormatDatetime from "../../utils/helper/FormatDatetime";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import TimesheetTableCell from "../Common/TimesheetTableCell";
 
-// Utility function to convert string to camel case
-function toCamelCase(str) {
-  return str
-    .toLowerCase()
-    .replace(/[^a-zA-Z0-9]+(.)/g, (match, chr) => chr.toUpperCase());
-}
-
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
@@ -42,7 +35,14 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>
-              <Link>{toCamelCase(row?.status || "")}</Link>
+              <Link>
+                {row?.status
+                  ? row?.status
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
             </TableCell>
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
