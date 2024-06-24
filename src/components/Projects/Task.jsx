@@ -10,15 +10,12 @@ const tableData = {
         "Task Date",
         "Project ID",
         "Task Description",
-        // "R&D Classification",
         "Hourly Rate",
         "Task Effort(Hrs)",
         "Total Expense",
         "R&D Expense",
         "Created By",
         "Created Time",
-        // "Modified By",
-        // "Modified Time",
         "Task ID",
     ],
     rows: [
@@ -96,12 +93,13 @@ function Task({
                     sx={{
                         width: "100%",
                         overflowX: "auto",
-                        maxHeight: "50vh",
+                        // maxHeight: "50vh",
+                        height: 300
                     }}
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} />
-                        {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} symbol={symbol}/>}
+                        {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} symbol={symbol} />}
                     </Table>
                     {loading && (
                         <div

@@ -1,8 +1,8 @@
 
 import { TableBody, TableCell, TableRow } from '@mui/material'
 import React from 'react';
-import CaseProjectRedirect from './CaseProjectRedirect';
 import ProjectTableCell from '../../Common/ProjectTableCell';
+import { Link } from "react-router-dom";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -33,12 +33,21 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         }}>{row?.interactionsIdentifier || ""}</TableCell>
                         <ProjectTableCell id={row.projectIdentifier} name={row?.projectId} tabName={"Interactions"} />
                         <ProjectTableCell id={row.projectIdentifier} name={row?.projectName || ""} />
-                        <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+                        <TableCell sx={cellStyle}>
+                            <Link>
+                                {row?.status
+                                    ? row?.status
+                                        .toLowerCase()
+                                        .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                                        .trim()
+                                    : ""}
+                            </Link>
+                        </TableCell>
                         <TableCell sx={cellStyle}>{row?.sentDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.sentTo || ""}</TableCell>
                         <TableCell sx={cellLinkStyle}>
-                            <a href={row?.externalLink} target='blank'>Link</a>
+                            {row?.externalLink && <a href={row?.externalLink} target='blank'>Link</a>}
                         </TableCell>
                     </TableRow>
                 ))}

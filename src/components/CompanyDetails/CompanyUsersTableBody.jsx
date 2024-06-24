@@ -13,6 +13,7 @@ import UserDeactivateModal from "../Settings/UserManagement/UserDeactivateModal"
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import EditIcon from "@mui/icons-material/Edit";
 import ContactTableCell from "../Common/ContactTableCell";
+import { Link } from "react-router-dom";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -75,7 +76,16 @@ function CompanyUsersTableBody({ filledRows, fetchUsers }) {
             />
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              <Link>
+                {row?.status
+                  ? row?.status
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.email || ""}
             </TableCell>

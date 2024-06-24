@@ -14,6 +14,7 @@ import EditUserModal from "./EditUserModal";
 import UserDeactivateModal from "./UserDeactivateModal";
 import CompanyTableCell from "../../Common/CompanyTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
+import { Link } from "react-router-dom";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -78,7 +79,16 @@ function UserManagementTableBody({ filledRows, fetchUsers }) {
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.role || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              <Link>
+                {row?.status
+                  ? row?.status
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.email || ""}</TableCell>
             {/* <TableCell sx={cellStyle}>{row?.lastSignin || ""}</TableCell> */}
             <TableCell sx={cellStyle}>

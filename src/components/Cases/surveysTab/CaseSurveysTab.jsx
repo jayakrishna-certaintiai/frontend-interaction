@@ -214,21 +214,6 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         }
     }
 
-    // useEffect(() => {
-    //     if (caseSurveysList) {
-    //         const searchText = search?.trim();
-    //         const filteredData = caseSurveysList?.filter(
-    //             (task) =>
-    //                 task?.surveyCode?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
-    //                 task?.projectId?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-    //                 task?.projectName?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-    //                 task?.sendTo?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-    //                 task?.status?.toLowerCase().toString()?.includes(searchText?.toLowerCase())
-    //         );
-    //         setFilteredSurvey(filteredData);
-    //     }
-    // }, [search]);
-
     useEffect(() => {
         if (caseSurveysList) {
             const searchText = search?.trim();

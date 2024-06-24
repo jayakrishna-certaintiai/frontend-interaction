@@ -6,6 +6,7 @@ import { iconMapping } from "../../utils/icons/IconMapping";
 import { getType } from "../../utils/helper/GetType";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { BaseURL } from "../../constants/Baseurl";
+import { Link } from "react-router-dom";
 import axios from "axios";
 
 const cellStyle = {
@@ -25,22 +26,22 @@ const cellLinkStyle = {
 };
 
 async function downloadDocument(documentName) {
-    try {
-        const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, {
-            responseType: 'blob', 
-        });
-        //URL for the blob
-        const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = documentName;
-        document.body.appendChild(link);
-        link.click();
-        window.URL.revokeObjectURL(blobUrl);
-        link.remove();
-    } catch (error) {
-        console.error('Error downloading file:', error.message);
-    }
+  try {
+    const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, {
+      responseType: 'blob',
+    });
+    //URL for the blob
+    const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = documentName;
+    document.body.appendChild(link);
+    link.click();
+    window.URL.revokeObjectURL(blobUrl);
+    link.remove();
+  } catch (error) {
+    console.error('Error downloading file:', error.message);
+  }
 }
 
 function DocumentsTableBody({ data }) {
@@ -77,7 +78,16 @@ function DocumentsTableBody({ data }) {
             )}
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.RnDScope || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              <Link>
+                {row?.status
+                  ? row?.status
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
             <TableCell sx={cellStyle}>
               <span>{row?.relatedTo || ""}</span>
             </TableCell>
