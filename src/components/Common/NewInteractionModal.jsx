@@ -226,7 +226,6 @@ function NewInteractionModal({
 
   const getUnsentData = () => {
     const newInteractions = interactionData?.filter((i) => {
-      console.log(i);
       return (i.status.toLowerCase() === "not sent")})
     setFeedInteractions(newInteractions);
   }

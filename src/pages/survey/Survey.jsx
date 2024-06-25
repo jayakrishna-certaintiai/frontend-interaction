@@ -160,12 +160,16 @@ const Survey = () => {
 
     return (<>
         {!urlValid ?
-            <div style={{
+             <div style={{
                 justifyContent: 'center',
                 fontSize: 26,
                 color: '#29B1A8',
                 padding: '10px',
-                backgroundColor: '#f8f9fa'
+                backgroundColor: '#f8f9fa',
+                display: 'flex',
+                height: '100vh',
+                textAlign: 'center',
+                paddingTop:'10%',
             }}>
                 {verifyMessage}
             </div>

@@ -136,6 +136,8 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     const { detailedCase } = useContext(CaseContext);
     const [surveyProjects, setSurveyProjects] = useState([]);
     const [selectedProjects, setSelectedProjects] = useState([]);
+    const [currency, setCurrency] = useState('');
+    const [currencySymbol, setCurrencySymbol] = useState('');
 
     React.useEffect(() => {
         if (surveyProjects) {
@@ -159,6 +161,23 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             setSelectedProjects([]);
         }
     }
+
+    const fetchCurrency = async () => {
+        try {
+          const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
+          const currency = res?.data?.data?.currency;
+          setCurrency(currency);
+          const symbol = res?.data?.data?.symbol;
+          setCurrencySymbol(symbol);
+        }
+        catch (error) {
+          console.error("Error fetching in currency", error);
+        }
+      };
+    
+      useEffect(() => {
+        fetchCurrency();
+      }, [detailedCase?.caseId]);
 
 
 
@@ -402,10 +421,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                     return (
                                         <TableRow
                                             hover
-                                            onClick={(event) => {
-                                                handleClick(event, row.caseProjectId, row);
-                                                // handleClick(event, row);
-                                            }}
+                                            // onClick={(event) => {
+                                            //     handleClick(event, row.caseProjectId, row);
+                                            //     // handleClick(event, row);
+                                            // }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
@@ -418,6 +437,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                     <Checkbox
                                                         color="success"
                                                         checked={isItemSelected}
+                                                        onClick={(event) => {
+                                                            handleClick(event, row.caseProjectId, row);
+                                                            // handleClick(event, row);
+                                                        }}
                                                         inputProps={{
                                                             "aria-labelledby": labelId,
                                                         }}
@@ -439,13 +462,13 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 {(row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : "")}
+                                                {(row?.totalCosts ? `${currencySymbol}${new Intl.NumberFormat('en-US').format(row?.totalCosts)}` : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalRnDcosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : "")}
+                                                {(row?.totalRnDcosts ? `${currencySymbol}${new Intl.NumberFormat('en-US').format(row?.totalRnDcosts)}` : "")}
                                             </TableCell>
                                         </TableRow>
                                     );
