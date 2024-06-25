@@ -402,10 +402,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                     return (
                                         <TableRow
                                             hover
-                                            onClick={(event) => {
-                                                handleClick(event, row.caseProjectId, row);
-                                                // handleClick(event, row);
-                                            }}
+                                            // onClick={(event) => {
+                                            //     handleClick(event, row.caseProjectId, row);
+                                            //     // handleClick(event, row);
+                                            // }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
@@ -418,6 +418,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                     <Checkbox
                                                         color="success"
                                                         checked={isItemSelected}
+                                                        onClick={(event) => {
+                                                            handleClick(event, row.caseProjectId, row);
+                                                            // handleClick(event, row);
+                                                        }}
                                                         inputProps={{
                                                             "aria-labelledby": labelId,
                                                         }}
