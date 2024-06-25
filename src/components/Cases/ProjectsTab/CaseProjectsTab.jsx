@@ -140,6 +140,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   const [currency, setCurrency] = useState('');
   const [currencySymbol, setCurrencySymbol] = useState('');
 
+
   const handleSubmenuClick = (event, index) => {
     setAnchorEl(event.currentTarget);
     setSelectedIndex(index);
@@ -377,6 +378,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                     }}
                   >
                     {`Total Cost (${currencySymbol} ${currency})`}
+                    
                   </TableCell>
                   <TableCell
                     sx={{
@@ -442,13 +444,13 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                           {row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
+                        {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}  
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.totalRnDcosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""}
+                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""} 
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon
