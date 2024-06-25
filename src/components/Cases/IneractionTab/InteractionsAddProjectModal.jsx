@@ -134,9 +134,9 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
     const [loading, setLoading] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    const [ interactionProjects, setInteractionProjects ] = useState([]);
-    const [ selectedInteractions, setSelectedInteractions ] = useState([]);
-    
+    const [interactionProjects, setInteractionProjects] = useState([]);
+    const [selectedInteractions, setSelectedInteractions] = useState([]);
+
 
     React.useEffect(() => {
         if (interactionProjects) {
@@ -161,7 +161,7 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
         }
     }
 
-   
+
 
     useEffect(() => {
         if (interactionData) {
@@ -170,12 +170,12 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                 (task) =>
                     task?.interactionsIdentifier?.toLowerCase()?.includes(trimSearch?.toLowerCase()) ||
                     task?.projectId?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
-                    task?.projectName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) 
-                    
+                    task?.projectName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase())
+
             );
             setFilteredInteractions(filteredData);
         }
-    }, [ search]);
+    }, [search]);
 
 
 
@@ -196,8 +196,8 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
         }
         setSelected(newSelected);
         if (event.target.checked) {
-            setInteractionProjects([ ...interactionProjects, row.interactionId ]);
-            setSelectedInteractions([ ...selectedInteractions, row ]);
+            setInteractionProjects([...interactionProjects, row.interactionId]);
+            setSelectedInteractions([...selectedInteractions, row]);
         } else {
             const newSurveyProject = interactionProjects.filter((survey) => { return survey !== row.interactionId });
             const newSelectedProjects = selectedInteractions.filter((survey) => { return survey.interactionId !== row.interactionId });
@@ -250,7 +250,7 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                     }}
                 />
             </Box>
-           
+
             <Box sx={{ px: 2 }}>
                 <TableContainer sx={{ height: 300 }} >
                     <Table stickyHeader aria-label="simple table">
@@ -333,7 +333,7 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                                 >
                                     Sent To
                                 </TableCell>
-                                
+
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -345,10 +345,10 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                                     return (
                                         <TableRow
                                             hover
-                                            onClick={(event) => {
-                                                handleClick(event, row.interactionId, row);
-                                                // handleClick(event, row);
-                                            }}
+                                            // onClick={(event) => {
+                                            //     handleClick(event, row.interactionId, row);
+                                            //     // handleClick(event, row);
+                                            // }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
@@ -359,6 +359,10 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                                             <TableCell padding="checkbox">
                                                 <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                     <Checkbox
+                                                        onClick={(event) => {
+                                                            handleClick(event, row.interactionId, row);
+                                                            // handleClick(event, row);
+                                                        }}
                                                         color="success"
                                                         checked={isItemSelected}
                                                         inputProps={{
@@ -385,9 +389,9 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                                                 {(row?.responseDate || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.sentTo|| "")}
+                                                {(row?.sentTo || "")}
                                             </TableCell>
-                                            
+
                                         </TableRow>
                                     );
                                 })}
