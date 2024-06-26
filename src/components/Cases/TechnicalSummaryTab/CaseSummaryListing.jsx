@@ -50,14 +50,12 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                             name={`${row?.ProjectName}`}
                         />
                         <TableCell sx={cellStyle}>
-                            <Link>
                                 {row?.Status
                                     ? row?.Status
                                         .toLowerCase()
                                         .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
                                         .trim()
                                     : ""}
-                            </Link>
                         </TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedOn || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedBy || ""}</TableCell>

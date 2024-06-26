@@ -3,6 +3,8 @@ import { TableBody, TableCell, TableRow } from '@mui/material'
 import React from 'react';
 import ProjectTableCell from '../../Common/ProjectTableCell';
 import { Link } from "react-router-dom";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import NavigationWithId from '../../Common/NavigationWithId';
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -20,7 +22,9 @@ const cellLinkStyle = {
     textAlign: "left"
 };
 
-const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, handleInteractionId }) => {
+const iconStyle = { fontSize: "20px", color: "#9F9F9F" };
+
+const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, handleInteractionId, usedfor }) => {
     return (
         <>
             <TableBody>
@@ -31,17 +35,20 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                             handleShowInteractionListing();
                             handleInteractionId(row?.interactionId || "", row?.interactionsIdentifier);
                         }}>{row?.interactionsIdentifier || ""}</TableCell>
-                        <ProjectTableCell id={row.projectIdentifier} name={row?.projectId} tabName={"Interactions"} />
+                         {usedfor == 'case' && <TableCell sx={cellStyle}>
+                        <NavigationWithId route={`/projects/info?projectId=${row.projectIdentifier}&tabName=Interactions`}><OpenInNewIcon style={iconStyle}/></NavigationWithId>
+                        </TableCell>}
+                        <ProjectTableCell id={row.projectIdentifier} name={row?.projectId} tabName={""} />
                         <ProjectTableCell id={row.projectIdentifier} name={row?.projectName || ""} />
                         <TableCell sx={cellStyle}>
-                            <Link>
+                           
                                 {row?.status
                                     ? row?.status
                                         .toLowerCase()
                                         .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
                                         .trim()
                                     : ""}
-                            </Link>
+                           
                         </TableCell>
                         <TableCell sx={cellStyle}>{row?.sentDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>

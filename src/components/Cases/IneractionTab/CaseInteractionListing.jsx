@@ -7,9 +7,10 @@ import axios from 'axios';
 import { CaseContext } from '../../../context/CaseContext';
 import NewInteractionModal from '../../Common/NewInteractionModal';
 import toast from 'react-hot-toast';
-const tableData = {
-    columns: [
+
+    const columns = [
         "Interaction ID",
+        "Interaction History",
         "Project ID",
         "Project Name",
         "Status",
@@ -18,7 +19,7 @@ const tableData = {
         "Sent To",
         "External Link"
     ]
-};
+
 const styles = {
     inputBase: {
         borderRadius: "20px",
@@ -50,8 +51,9 @@ const styles = {
         textTransform: "capitalize",
         backgroundColor: "#9F9F9F",
         "&:hover": { backgroundColor: "#9F9F9F" },
-    }
+    }, iconStyle : { fontSize: "20px", color: "#9F9F9F" },
 }
+
 
 const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
     const [rowsPerPage, setRowsPerPage] = useState(5)
@@ -86,6 +88,11 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             toast.error(error?.response?.data?.message || `Failed to send ${interactionPurpose}. Server error`);
             console.error(error);
         }
+    }
+
+    const filteredColumns = (usedfor === 'project') ? columns.filter(column => column != "Interaction History") : columns;
+    const tableData = {
+        columns: filteredColumns
     }
 
 
@@ -127,15 +134,15 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             url_suffix = `projectIdentifier=${projectId}`;
         }
         try {
-        const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`);
-        
-        setInteractionData(response.data.data);
+        const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`);     
+        setInteractionData(response?.data?.data || []);
         setLoader(false);
         } catch (error) {
             setLoader(false);
             console.error("error :",error);
         }
     };
+
     useEffect(() => {
         getAllInteractions();
     }, [caseId, projectId]);
@@ -182,8 +189,8 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                 <Box>
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
-                            <MiniTableHeader tableData={tableData} />
-                            {!loader && <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />}
+                            <MiniTableHeader tableData={tableData} usedfor={usedfor} />
+                            {!loader && <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} usedfor={usedfor} />}
                         </Table>
                         {loader && (
                             <div
