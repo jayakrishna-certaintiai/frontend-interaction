@@ -6,6 +6,7 @@ import CaseSummaryListing from './CaseSummaryListing';
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import { CaseContext } from '../../../context/CaseContext';
+import { Authorization_header } from '../../../utils/helper/Constant';
 
 
 const columns = [
@@ -59,7 +60,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
         }
         setLoader(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${url_suffix}`);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${url_suffix}`, Authorization_header);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
