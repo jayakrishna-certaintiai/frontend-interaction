@@ -4,6 +4,7 @@ import MultiLineTextField from '../MultiLineTextField';
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import TypographyDemo from '../../Common/TypographyDemo';
+import { Authorization_header } from '../../../utils/helper/Constant';
 
 const styles = {
     buttonStyle: {
@@ -28,7 +29,7 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
     const getInteractionDetails = async () => {
         setLoading(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/${interactionId}/interaction`)
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/${interactionId}/interaction`,Authorization_header)
             setMessage(response?.data?.data?.message);
             setQuestionAnswers(response?.data?.data?.interactionDetails)
             setLoading(false);

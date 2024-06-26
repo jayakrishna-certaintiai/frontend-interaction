@@ -5,6 +5,7 @@ import SummaryInfoboxTable from "../TechnicalSummaryTab/SummaryInfoboxTable"
 import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import TypographyDemo from '../../Common/TypographyDemo';
+import { Authorization_header } from '../../../utils/helper/Constant';
 
 const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, usedfor, projectId, caseId }) => {
     const [isEditable, setIsEditable] = useState(false);
@@ -23,7 +24,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
             url_suffix = `projectIdentifier=${projectId}`;
         }
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary?${url_suffix}`);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary?${url_suffix}`, Authorization_header);
             setTextValue(response?.data?.data[0].TechnicalSummary);
             setSavedText(response?.data?.data[0].TechnicalSummary);
             setSummaryDetails(response?.data?.data[0]);

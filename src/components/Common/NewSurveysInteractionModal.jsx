@@ -21,6 +21,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { CaseContext } from "../../context/CaseContext";
 import SurveysAddProjectModal from "../Cases/surveysTab/SurveysAddProjectModal";
 import SurveysMailSendModal from "../Cases/CaseModalComponets/SurveysMailSendModal";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 
 const styles = {
@@ -206,7 +207,7 @@ function NewSurveysInteractionModal({
 
                 const response = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-                    }/projects`
+                    }/projects`, Authorization_header
                 );
 
                 const filterCaseProject = await response?.data?.data?.filter((task) => {
@@ -274,6 +275,7 @@ function NewSurveysInteractionModal({
                 "Content-Type": "application/json",
             },
             data: values,
+            Authorization_header
         };
 
         axios

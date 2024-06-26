@@ -5,6 +5,7 @@ import ProjectTableCell from "../../Common/ProjectTableCell";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -59,7 +60,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
     const getSurveyStatusIds = async () => {
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
-        )}/surveytypes`)
+        )}/surveytypes`,Authorization_header)
 
         setAllStatus(res.data.data)
     }
@@ -101,7 +102,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
         toast.loading("Sending Reminder...");
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,Authorization_header,
                 {
                     surveyStatusId: reminderStatusId,
                 }
@@ -119,7 +120,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
     const handleRevokeAccess = async (surveyId) => {
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,Authorization_header,
                 {
                     surveyStatusId: revokeStatusId,
                 }
@@ -135,7 +136,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
     const handleGrantAccess = async (surveyId) => {
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,Authorization_header,
                 {
                     surveyStatusId: grantStatusId,
                 }
