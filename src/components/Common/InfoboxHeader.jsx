@@ -14,6 +14,7 @@ import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
 import { useNavigate } from "react-router-dom";
 import NewInteractionModal from "./NewInteractionModal";
+import { Authorization_header } from "../../utils/helper/Constant";
 // import NewInteractionModal from "../Activity/NewInteractionModal";
 
 const theme = createTheme({
@@ -110,10 +111,10 @@ function InfoboxHeader({
   relationName,
   relationId,
 }) {
-  const [ modalOpen, setModalOpen ] = useState(false);
-  const [ noteModal, setNoteModal ] = useState(false);
-  const [ interactionModal, setInteractionModal ] = useState(false);
-  const [ clientsData, setClientsData ] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [noteModal, setNoteModal] = useState(false);
+  const [interactionModal, setInteractionModal] = useState(false);
+  const [clientsData, setClientsData] = useState(null);
   const { portfolioFilters, setPortfolioFilters, setIsPortfolioFilterApplied } =
     useContext(PortfolioContext);
   const navigate = useNavigate();
@@ -135,7 +136,7 @@ function InfoboxHeader({
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/get-company-list`
+        )}/get-company-list`, Authorization_header
       );
       setClientsData(response1.data.data);
     } catch (error) {
@@ -179,7 +180,7 @@ function InfoboxHeader({
   const RedirectToPortfolio = async (val) => {
     setPortfolioFilters({
       ...portfolioFilters,
-      companyId: [ val?.companyId ],
+      companyId: [val?.companyId],
       company: val?.companyName,
     });
     setIsPortfolioFilterApplied(true);
