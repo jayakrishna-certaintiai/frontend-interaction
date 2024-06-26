@@ -41,14 +41,14 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         <ProjectTableCell id={row.projectIdentifier} name={row?.projectId} tabName={""} />
                         <ProjectTableCell id={row.projectIdentifier} name={row?.projectName || ""} />
                         <TableCell sx={cellStyle}>
-                            <Link>
+                           
                                 {row?.status
                                     ? row?.status
                                         .toLowerCase()
                                         .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
                                         .trim()
                                     : ""}
-                            </Link>
+                           
                         </TableCell>
                         <TableCell sx={cellStyle}>{row?.sentDate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
