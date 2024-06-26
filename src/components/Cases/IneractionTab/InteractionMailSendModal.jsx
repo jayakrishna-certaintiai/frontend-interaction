@@ -45,10 +45,10 @@ const InteractionMailSendModal = ({ handleSendMail, selectedInteractions, detail
         }}>
             <Box sx={style.modalStyle}>
             <Box sx={{borderRadius: "10px"}}>
-                <Paper sx={{ padding: "10px", overflow: "hidden" }}>
+                <Paper sx={{ padding: "10px", overflow: "hidden", }}>
                 <Typography sx={{ marginLeft: "2%", fontWeight: 800, color:"#00A398" }}>Total Projects : {selectedInteractions.length}</Typography>
                 <TableContainer sx={{borderRadius: "5px", maxHeight: 440}}>
-                <Table sx={{ minWidth: 450, width: 450, margin: "auto" }} aria-label="simple table">
+                <Table sx={{ minWidth: 450, maxHeight: 400, width: 450, margin: "auto" }} aria-label="simple table">
                     <TableHead sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
                         <TableRow>
                         <TableCell align="center">Project Name</TableCell>
