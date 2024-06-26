@@ -10,6 +10,7 @@ import toast from 'react-hot-toast';
 const tableData = {
     columns: [
         "Interaction ID",
+        "Interaction History",
         "Project ID",
         "Project Name",
         "Status",
@@ -50,8 +51,9 @@ const styles = {
         textTransform: "capitalize",
         backgroundColor: "#9F9F9F",
         "&:hover": { backgroundColor: "#9F9F9F" },
-    }
+    }, iconStyle : { fontSize: "20px", color: "#9F9F9F" },
 }
+
 
 const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
     const [rowsPerPage, setRowsPerPage] = useState(5)
@@ -183,7 +185,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} />
-                            {!loader && <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} />}
+                            {!loader && <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} usedfor={usedfor} />}
                         </Table>
                         {loader && (
                             <div
