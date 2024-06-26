@@ -17,6 +17,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import SelectBox from "../Common/SelectBox";
 import CaseExitsModal from "./CaseModalComponets/CaseExistsModal";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   paperStyle: {
@@ -168,7 +169,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         const response3 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
-          )}/casetypes`
+          )}/casetypes`, Authorization_header
         );
         setCaseType(response3?.data.data);
       } catch (error) {
@@ -193,11 +194,12 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
       const response = await axios.post(
         `${BaseURL}/api/v1/case/${localStorage.getItem(
           "userid"
-        )}/${companyId}/create`,
+        )}/${companyId}/create`, 
         {
           caseDetails: values,
           forceCaseCreate: isForceAdd,
-        }
+        },
+        Authorization_header
       );
       const { caseCompositionExists, casesWithSameComposition, caseData } = response?.data?.data;
       if (caseCompositionExists && !isForceAdd) {

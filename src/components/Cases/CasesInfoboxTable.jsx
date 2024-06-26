@@ -13,6 +13,7 @@ import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { CaseContext } from "../../context/CaseContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   boxStyle: {
@@ -71,7 +72,7 @@ function CaseInfoboxTable() {
   };
   const fetchCurrency = async () => {
     try {
-      const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
+      const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`, Authorization_header);
       const currency = res?.data?.data?.currency;
       setCurrency(currency);
       const symbol = res?.data?.data?.symbol;

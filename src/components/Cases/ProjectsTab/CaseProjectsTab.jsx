@@ -183,7 +183,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
       const response = await axios.put(
         `${BaseURL}/api/v1/case/${localStorage.getItem(
           "userid"
-        )}/projects/${projectId}/remove`, Authorization_header
+        )}/projects/${projectId}/remove`, {}, Authorization_header
       );
       if (response?.data?.success) fetchAddedCaseProjects();
     } catch (error) {
@@ -214,7 +214,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
 
   const fetchCurrency = async () => {
     try {
-      const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
+      const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`, Authorization_header);
       const currency = res?.data?.data?.currency;
       setCurrency(currency);
       const symbol = res?.data?.data?.symbol;

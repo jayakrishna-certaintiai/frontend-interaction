@@ -102,10 +102,11 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
         toast.loading("Sending Reminder...");
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,Authorization_header,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: reminderStatusId,
-                }
+                },
+                Authorization_header
             );
             toast.dismiss();
             toast.success("Remider sent successfully");
@@ -120,10 +121,11 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
     const handleRevokeAccess = async (surveyId) => {
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,Authorization_header,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: revokeStatusId,
-                }
+                },
+                Authorization_header
             );
             fetchSurveyList();
             toast.success("Access revoked");
@@ -136,10 +138,11 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
     const handleGrantAccess = async (surveyId) => {
         try {
             const res = await axios.post(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,Authorization_header,
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: grantStatusId,
-                }
+                },
+                Authorization_header
             );
             fetchSurveyList();
             toast.success("Access Granted");
