@@ -14,7 +14,7 @@ const tableData = {
     "Total R&D Hours",
     "Hourly Rate",
     "R&D Expense",
-   
+
   ],
   rows: [
     {
@@ -55,9 +55,9 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime }) => {
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
-          {useHasAccessToFeature("F036", "P000000009") && (
+          {/* {useHasAccessToFeature("F036", "P000000009") && (
             <HiFilter style={filterIcon} />
-          )}
+          )} */}
         </Box>
       </Box>
       <Box>
