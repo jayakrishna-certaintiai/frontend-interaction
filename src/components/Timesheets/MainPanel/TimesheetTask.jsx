@@ -4,6 +4,7 @@ import axios from "axios";
 import { CircularProgress, Table, TableContainer, TablePagination } from "@mui/material";
 import PanelTableHeader from "./PanelTableHeader";
 import PanelTableBody from "./PanelTableBody";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const tableData = {
     columns: [
@@ -55,7 +56,7 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
 
         setisLoading(true);
         try {
-            const response = await axios.get(apiUrl);
+            const response = await axios.get(apiUrl, Authorization_header);
 
             setTimesheetData(response.data.data?.tasks);
             setTotalPages(response.data.data?.totalCount / itemsPerPage);
@@ -84,26 +85,26 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
     const handleChangeItemsPerPage = (newItemsPerPage) => {
         setItemsPerPage(newItemsPerPage);
         // setPage(1);
-      };
+    };
 
     useEffect(() => {
         if (timesheetData) {
-          const filteredData = timesheetData?.filter(
-            (task) =>
-              task?.taskDescription
-                ?.toLowerCase()
-                ?.includes(searchInput?.toLowerCase()) ||
-              task?.firstName?.toLowerCase().includes(searchInput.toLowerCase()) ||
-              task?.projectId?.toLowerCase().includes(searchInput.toLowerCase()) ||
-              task?.taskClassification
-                ?.toLowerCase()
-                ?.includes(searchInput?.toLowerCase()) ||
-              task?.taskId?.toString()?.includes(searchInput)
-            // Add more conditions as needed
-          );
-          setFilteredRows(filteredData);
+            const filteredData = timesheetData?.filter(
+                (task) =>
+                    task?.taskDescription
+                        ?.toLowerCase()
+                        ?.includes(searchInput?.toLowerCase()) ||
+                    task?.firstName?.toLowerCase().includes(searchInput.toLowerCase()) ||
+                    task?.projectId?.toLowerCase().includes(searchInput.toLowerCase()) ||
+                    task?.taskClassification
+                        ?.toLowerCase()
+                        ?.includes(searchInput?.toLowerCase()) ||
+                    task?.taskId?.toString()?.includes(searchInput)
+                // Add more conditions as needed
+            );
+            setFilteredRows(filteredData);
         }
-      }, [timesheetData, searchInput]);
+    }, [timesheetData, searchInput]);
     return (
         <>
             <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>

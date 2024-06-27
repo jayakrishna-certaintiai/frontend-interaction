@@ -29,6 +29,7 @@ import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/Technic
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
 import ProjectTaskDetails from "../../pages/timesheets/ProjectTaskDetails";
+import { Authorization_header } from "../../utils/helper/Constant";
 // import { Task } from "@mui/icons-material";
 // import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
 // import { Task } from "@mui/icons-material";
@@ -182,23 +183,23 @@ function ProjectsInfo() {
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-team-members`
+            )}/${companyId}/${projectId}/get-team-members`, Authorization_header
           ),
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-project-financials`
+            )}/${companyId}/${projectId}/get-project-financials`, Authorization_header
           ),
 
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/project-details`
+            )}/${companyId}/${projectId}/project-details`, Authorization_header
           ),
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-timesheets-by-project`
+            )}/${companyId}/${projectId}/get-timesheets-by-project`, Authorization_header
           ),
         ]);
 

@@ -24,6 +24,7 @@ import {
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -125,22 +126,22 @@ function ContactDetails() {
     try {
       if (contactId) {
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`, Authorization_header
         );
         setContactDetails(response1.data.data);
 
         const response2 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, Authorization_header
         );
         setContactProjects(response2.data.data);
 
         const response3 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`, Authorization_header
         );
         setContactSalary(response3.data.data);
 
         const response4 = await axios.get(
-          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`
+          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`, Authorization_header
         );
         setContactRnd(response4.data.data);
       } else {

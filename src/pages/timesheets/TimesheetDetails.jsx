@@ -20,6 +20,7 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import TimesheetProject from "../../components/Timesheets/TimesheetProject";
 import TimesheetTask from "../../components/Timesheets/MainPanel/TimesheetTask";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -64,7 +65,7 @@ function TimesheetDetails() {
         const response = await axios.get(
           `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
             "userid"
-          )}/1/timesheet-logs`
+          )}/1/timesheet-logs`, Authorization_header
         );
         setTsData(response.data.data);
       } catch (error) {
@@ -92,7 +93,7 @@ function TimesheetDetails() {
       );
       setFilteredData(filteredData);
     }
-  }, [ searchInput, timesheets, search]);
+  }, [searchInput, timesheets, search]);
 
   const handleSearchInput = (input) => {
     setSearchInput(input);

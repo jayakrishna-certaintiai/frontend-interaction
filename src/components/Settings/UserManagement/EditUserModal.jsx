@@ -5,6 +5,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { BaseURL } from "../../../constants/Baseurl";
 import { FilterListContext } from "../../../context/FiltersListContext";
 import EditUser from "./EditUser";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
   paperStyle: {
@@ -110,7 +111,7 @@ const EditUserModal = ({ open, handleClose, fetchUsers, userToBeEdited }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/1/get-user-details?userIds=["${userToBeEdited}"]`
+          )}/1/get-user-details?userIds=["${userToBeEdited}"]`, Authorization_header
         );
         setDetails(response.data.data);
       } catch (error) {

@@ -20,6 +20,7 @@ import { ClientContext } from "../../context/ClientContext";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   projectName: yup
@@ -172,12 +173,12 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/contacts/${localStorage.getItem(
             "userid"
-          )}/1/get-contacts`
+          )}/1/get-contacts`, Authorization_header
         );
         const response1 = await axios.get(
           `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
             "userid"
-          )}/get-portfolios`
+          )}/get-portfolios`, Authorization_header
         );
 
         setContacts(response.data.data);
