@@ -60,31 +60,13 @@ const styles = {
   },
 };
 
-function CaseInfoboxTable() {
+function CaseInfoboxTable({currencySymbol, currency}) {
   const { detailedCase, setDetailedCase } = React.useContext(CaseContext);
   const [modalOpen, setModalOpen] = useState(false);
-  const [currency, setCurrency] = useState('');
-  const [currencySymbol, setCurrencySymbol] = useState('');
 
   const handleModalClose = () => {
     setModalOpen(false);
   };
-  const fetchCurrency = async () => {
-    try {
-      const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
-      const currency = res?.data?.data?.currency;
-      setCurrency(currency);
-      const symbol = res?.data?.data?.symbol;
-      setCurrencySymbol(symbol);
-    }
-    catch (error) {
-      console.error("Error fetching in currency", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchCurrency();
-  }, [detailedCase?.caseId]);
 
 
   return (
@@ -122,9 +104,9 @@ function CaseInfoboxTable() {
             <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>{`Total Efforts (${(("hrs")[0]).toUpperCase() + ("hrs").slice(1)})`}</TableCell>
-                <TableCell sx={styles.tableHeadCell}>{`Total Cost (${currencySymbol} ${currency.toLocaleString('en-US')})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
                 <TableCell sx={styles.tableHeadCell}>{`Total R&D Efforts (${(("hrs")[0]).toUpperCase() + ("hrs").slice(1)})`}</TableCell>
-                <TableCell sx={styles.tableHeadCell}>{`Total R&D Cost (${currencySymbol} ${currency.toLocaleString('en-US')})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total R&D Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
