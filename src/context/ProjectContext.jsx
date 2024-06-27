@@ -3,6 +3,7 @@ import React, { createContext, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const ProjectContext = createContext();
 
@@ -25,6 +26,7 @@ export const ProjectProvider = ({ children }) => {
   );
   const [timesheetProject, setTimesheetProject] = useState([]);
   const [loading, setLoading] = useState(false);
+  const { logout } = useAuthContext();
 
   const triggerProjectClearFilters = () => {
     setClearProjectFilterTrigger((prev) => !prev);
@@ -61,6 +63,9 @@ export const ProjectProvider = ({ children }) => {
       setLoading(false)
     } catch (error) {
       setLoading(false);
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       console.error("Failed to fetch Projects:", error);
     }
   };

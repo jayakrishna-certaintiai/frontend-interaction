@@ -3,6 +3,7 @@ import React, { createContext, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const ClientContext = createContext();
 
@@ -20,6 +21,7 @@ export const ClientProvider = ({ children }) => {
     useState(false);
   const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
   const [currentState, setCurrentState] = useState(pinnedObject?.CLNT);
+  const { logout } = useAuthContext();
 
   const triggerClientClearFilters = () => {
     setClearClientFilterTrigger((prev) => !prev);
@@ -48,6 +50,9 @@ export const ClientProvider = ({ children }) => {
       setLoading(false);
     } catch (error) {
       console.error(error);
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       setError(error.toString());
     } finally {
       setLoading(false);

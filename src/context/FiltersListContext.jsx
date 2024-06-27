@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { createContext, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const FilterListContext = createContext();
 
@@ -15,6 +16,7 @@ export const FilterListProvider = ({ children }) => {
   const [documentList, setDocumentList] = useState([]);
   const [projectList, setProjectList] = useState([]);
   const [pinString, setPinString] = useState(null);
+  const { logout } = useAuthContext();
 
   const fetchTimesheetList = async () => {
     if (localStorage.getItem("userid")) {
@@ -26,6 +28,9 @@ export const FilterListProvider = ({ children }) => {
         );
         setTimesheetList(response.data.data);
       } catch (error) {
+        if (error?.response?.data?.logout === true) {
+          logout();
+        }
         console.error(error);
       }
     }
@@ -41,6 +46,9 @@ export const FilterListProvider = ({ children }) => {
         );
         setClientList(response.data.data);
       } catch (error) {
+        if (error?.response?.data?.logout === true) {
+          logout();
+        }
         console.error(error);
       }
     }
@@ -56,6 +64,9 @@ export const FilterListProvider = ({ children }) => {
         );
         setContactList(response.data.data);
       } catch (error) {
+        if (error?.response?.data?.logout === true) {
+          logout();
+        }
         console.error(error);
       }
     }
@@ -72,6 +83,9 @@ export const FilterListProvider = ({ children }) => {
         setUserDetails(response.data.data);
         setPinString(response.data.data[0].pin);
       } catch (error) {
+        if (error?.response?.data?.logout === true) {
+          logout();
+        }
         console.error(error);
       }
     }
@@ -84,6 +98,9 @@ export const FilterListProvider = ({ children }) => {
       );
       setUserRolesList(response.data.data);
     } catch (error) {
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       console.error(error);
     }
   };
@@ -97,6 +114,9 @@ export const FilterListProvider = ({ children }) => {
       );
       setWorkbenchList(response.data.data);
     } catch (error) {
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       console.error(error);
     }
   };
@@ -108,6 +128,9 @@ export const FilterListProvider = ({ children }) => {
       );
       setDocumentList(response.data.data);
     } catch (error) {
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       console.error(error);
     }
   };
@@ -121,6 +144,9 @@ export const FilterListProvider = ({ children }) => {
       );
       setProjectList(response.data.data);
     } catch (error) {
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       console.error(error);
     }
   };

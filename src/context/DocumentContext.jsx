@@ -2,6 +2,7 @@ import React, { createContext, useState } from "react";
 import axios from "axios";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const DocumentContext = createContext();
 
@@ -20,6 +21,7 @@ export const DocumentProvider = ({ children }) => {
   const triggerClearFilters = () => {
     setClearFilterTrigger((prev) => !prev);
   };
+  const { logout } = useAuthContext();
 
   const fetchDocuments = async (options = {}) => {
 
@@ -41,6 +43,9 @@ export const DocumentProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       setDocuments(response.data.data);
     } catch (error) {
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       console.error("Failed to fetch documents:", error);
     }
   };

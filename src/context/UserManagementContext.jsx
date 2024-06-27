@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { createContext, useEffect, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const UserManagementContext = createContext();
 
@@ -23,6 +24,7 @@ export const UserManagementProvider = ({ children }) => {
 
   const [clearUserFilterTrigger, setClearUserFilterTrigger] = useState(false);
   const [isUserFilterApplied, setIsUserFilterApplied] = useState(false);
+  const { logout } = useAuthContext();
 
   const triggerUserClearFilters = () => {
     setClearUserFilterCounter((prevCounter) => prevCounter + 1);
@@ -63,6 +65,9 @@ export const UserManagementProvider = ({ children }) => {
         );
         setUserList(response.data.data);
       } catch (error) {
+        if (error?.response?.data?.logout === true) {
+          logout();
+        }
         console.error(error);
       }
     }
