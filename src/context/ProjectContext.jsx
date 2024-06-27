@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { createContext, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
+import { Authorization_header } from "../utils/helper/Constant";
 
 export const ProjectContext = createContext();
 
@@ -52,9 +53,9 @@ export const ProjectProvider = ({ children }) => {
     )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
-      const response = await axios.get(url);
+      const response = await axios.get(url, Authorization_header());
       setProjects(response.data.data);
-      if(options?.timesheetId){
+      if (options?.timesheetId) {
         setTimesheetProject(response?.data?.data)
       }
       setLoading(false)

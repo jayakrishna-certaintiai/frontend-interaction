@@ -29,6 +29,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import { Add, Padding } from "@mui/icons-material";
 import { CaseContext } from "../../../context/CaseContext";
 // import { ActivityContext } from "../../context/ActivityContext";
+import { token_obj } from "../../../constants";
 
 const styles = {
   paperStyle: {
@@ -238,6 +239,7 @@ function MailPrimaryModal({
       )}/1/create-activity`,
       headers: {
         "Content-Type": "application/json",
+        'Authorization': `Bearer ${token_obj.accessToken}`
       },
       data: values,
     };
@@ -394,7 +396,7 @@ function MailPrimaryModal({
               paddingLeft: "1rem",
             }}
           >
-            <p>date : {}</p>
+            <p>date : { }</p>
             <Box sx={styles.buttonBox}>
               <Button
                 variant="contained"
@@ -416,7 +418,7 @@ function MailPrimaryModal({
                   );
                   handleSurveysMailOpen();
                 }}
-                // onClick={handleAddContact}
+              // onClick={handleAddContact}
               >
                 Send
               </Button>

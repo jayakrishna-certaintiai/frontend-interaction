@@ -7,6 +7,7 @@ import axios from 'axios';
 import { CaseContext } from '../../../context/CaseContext';
 import NewInteractionModal from '../../Common/NewInteractionModal';
 import toast from 'react-hot-toast';
+import { Authorization_header } from '../../../utils/helper/Constant';
 
     const columns = [
         "Interaction ID",
@@ -78,7 +79,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         try {
             const res = await axios.post(`${BaseURL}/api/v1/assessment/${localStorage.getItem(
                 "userid"
-            )}/send-interactions`, querryData);
+            )}/send-interactions`, querryData, Authorization_header());
             toast.dismiss();
             toast.success(`${interactionPurpose} sent successfully...`);
             console.log(res);
@@ -134,8 +135,9 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             url_suffix = `projectIdentifier=${projectId}`;
         }
         try {
-        const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`);     
-        setInteractionData(response?.data?.data || []);
+        const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`, Authorization_header());
+        
+        setInteractionData(response.data.data);
         setLoader(false);
         } catch (error) {
             setLoader(false);

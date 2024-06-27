@@ -23,6 +23,7 @@ import SurveysAddProjectModal from "../Cases/surveysTab/SurveysAddProjectModal";
 import SurveysMailSendModal from "../Cases/CaseModalComponets/SurveysMailSendModal";
 import InteractionsAddProjectModal from "../Cases/IneractionTab/InteractionsAddProjectModal";
 import InteractionMailSendModal from "../Cases/IneractionTab/InteractionMailSendModal";
+import { token_obj } from "../../utils/helper/Constant";
 
 
 const styles = {
@@ -232,16 +233,17 @@ function NewInteractionModal({
 
   const getSentData = () => {
     const newInteractions = interactionData?.filter((i) => {
-     
-      return (i.status.toLowerCase() === "sent")})
+
+      return (i.status.toLowerCase() === "sent")
+    })
     setFeedInteractions(newInteractions);
   }
 
   useEffect(() => {
-    if (interactionPurpose === "interactions") {getUnsentData()}
-    else if (interactionPurpose === "reminder") {getSentData()}
+    if (interactionPurpose === "interactions") { getUnsentData() }
+    else if (interactionPurpose === "reminder") { getSentData() }
   }, [interactionPurpose]);
-  
+
 
   useEffect(() => {
     const InteractionsData = selectedInteractions.map((project) => ({ interactionId: project.interactionId, projectId: project.projectId }));
@@ -257,6 +259,7 @@ function NewInteractionModal({
       )}/1/create-activity`,
       headers: {
         "Content-Type": "application/json",
+        'Authorization': `Bearer ${token_obj.accessToken}`
       },
       data: values,
     };
@@ -314,7 +317,7 @@ function NewInteractionModal({
         </Box>
         <form onSubmit={addNewInteractionFormik.handleSubmit}>
           <Box sx={{ height: '90%' }}>
-            <InteractionsAddProjectModal open={addInteractionsOpen} getSelectedInteractions={getSelectedInteractions} handleClose={handleClose} confirmationInteractions={confirmationInteractions} interactionData={feedInteractions}  />
+            <InteractionsAddProjectModal open={addInteractionsOpen} getSelectedInteractions={getSelectedInteractions} handleClose={handleClose} confirmationInteractions={confirmationInteractions} interactionData={feedInteractions} />
           </Box>
           <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
             <Box><Typography>Selected {selectedInteractions?.length} projects out of {interactionData?.length}</Typography></Box>

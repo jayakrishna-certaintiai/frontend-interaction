@@ -1,6 +1,7 @@
 import React, { createContext, useState } from "react";
 import axios from "axios";
 import { BaseURL } from "../constants/Baseurl";
+import { Authorization_header } from "../utils/helper/Constant";
 
 export const DocumentContext = createContext();
 
@@ -21,7 +22,7 @@ export const DocumentProvider = ({ children }) => {
   };
 
   const fetchDocuments = async (options = {}) => {
-    
+
     const queryParams = new URLSearchParams();
     if (options.companyIds)
       queryParams.append("companyIds", JSON.stringify(options.companyIds));
@@ -34,11 +35,10 @@ export const DocumentProvider = ({ children }) => {
       queryParams.append("documentType", options.documentType);
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${
-      queryString ? `?${queryString}` : ""
-    }`;
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""
+      }`;
     try {
-      const response = await axios.get(url);
+      const response = await axios.get(url, Authorization_header());
       setDocuments(response.data.data);
     } catch (error) {
       console.error("Failed to fetch documents:", error);

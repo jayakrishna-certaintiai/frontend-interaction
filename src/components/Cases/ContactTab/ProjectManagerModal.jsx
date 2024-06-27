@@ -10,6 +10,7 @@ import { ClientContext } from "../../../context/ClientContext";
 import InputBox from "../../Common/InputBox";
 import SelectBox from "../../Common/SelectBox";
 import { CaseContext } from "../../../context/CaseContext";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
   paperStyle: {
@@ -156,7 +157,7 @@ const ProjectManagerModal = ({
 
       toast.promise(
         (async () => {
-          const response = await axios.post(apiUrl, data);
+          const response = await axios.post(apiUrl, data, Authorization_header());
           if (response?.data?.success) {
             // fetchParentData();
             // setPortfolioName("");
@@ -221,8 +222,8 @@ const ProjectManagerModal = ({
         "primaryContactEmail",
         primaryContactName
           ? `${primaryContactName
-              .toLowerCase()
-              .replace(/\s+/g, ".")}@example.com`
+            .toLowerCase()
+            .replace(/\s+/g, ".")}@example.com`
           : ""
       );
       addProjectFormik.setFieldValue(
@@ -235,14 +236,14 @@ const ProjectManagerModal = ({
       "primaryContactEmail",
       primaryContactId
         ? Contacts.find((contact) => contact.contactId === primaryContactId)
-            ?.email
+          ?.email
         : null
     );
     addProjectFormik.setFieldValue(
       "primaryContactRole",
       primaryContactId
         ? Contacts.find((contact) => contact.contactId === primaryContactId)
-            ?.employeeTitle
+          ?.employeeTitle
         : null
     );
   }, [
@@ -250,7 +251,7 @@ const ProjectManagerModal = ({
     addProjectFormik.values.primaryContactName,
   ]);
 
-  useEffect(() => {}, [addProjectFormik.values]);
+  useEffect(() => { }, [addProjectFormik.values]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>

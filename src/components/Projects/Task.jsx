@@ -4,6 +4,7 @@ import MiniTableHeader from "../Common/MiniTableHeader";
 import TaskTableBody from "./TaskTableBody";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const tableData = {
     columns: [
@@ -52,7 +53,7 @@ function Task({
             const response = await axios.get(
                 `${BaseURL}/api/v1/projects/${localStorage.getItem(
                     "userid"
-                )}/${details?.id}/tasks?page=${page}&limit=${rowsPerPage}`
+                )}/${details?.id}/tasks?page=${page}&limit=${rowsPerPage}`, Authorization_header()
             );
             setTaskData(response?.data?.data?.tasks || []);
             setTotalTask(response?.data?.data?.taskCount)

@@ -10,6 +10,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const paperContainerStyle = {
   width: "98%",
@@ -91,7 +92,7 @@ function Home() {
     const fetchData = async () => {
       try {
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/home/${localStorage.getItem("userid")}/get-kpis`
+          `${BaseURL}/api/v1/home/${localStorage.getItem("userid")}/get-kpis`, Authorization_header()
         );
         setCompanies(response1.data.data?.rndPercent?.companyName);
         setRndExpenses(response1.data.data?.rndPercent?.percentageRnD);
@@ -114,7 +115,7 @@ function Home() {
       try {
         const response = await axios.get(
           `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
-          }/get-interactions`
+          }/get-interactions`, Authorization_header()
         );
 
         setData(response.data.data);

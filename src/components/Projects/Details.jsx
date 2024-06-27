@@ -10,6 +10,7 @@ import BasicDetails from "./Details/BasicDetails";
 import Milestones from "./Details/Milestones";
 import ProjectTimeline from "./Details/ProjectTimeline";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const styles = {
   mainBox: {
@@ -154,12 +155,11 @@ function Details({
           (async () => {
             try {
               const response = await axios.put(
-                `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-                  data?.companyId
+                `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${data?.companyId
                 }/${data?.projectId}/edit-project`,
                 editedValues
               );
-              
+
               if (response.data.success) {
                 setErrors({});
                 fetchData();
@@ -194,11 +194,16 @@ function Details({
     for (const milestone of newMilestones) {
       try {
         const response = await axios.post(
-          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-            data?.overview?.[0]?.companyId
+          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${data?.overview?.[0]?.companyId
           }/${data?.overview?.[0]?.projectId}/add-new-milestone`,
           milestone,
-          { headers: { "Content-Type": "application/json" } }
+          {
+            headers: {
+              "Content-Type": "application/json",
+              'Authorization': `Bearer ${token_obj.accessToken}`
+
+            }
+          }
         );
         fetchData();
       } catch (error) {
