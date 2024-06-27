@@ -132,7 +132,7 @@ function Companies() {
 
   return (
     <div>
-      <Box sx={layoutBoxStyle}>
+      {/* <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart
             title={"R&D Expense Cumulated (% of Total Expense)"}
@@ -158,7 +158,7 @@ function Companies() {
             customLabel={customLabel3}
           />
         </Paper>
-      </Box>
+      </Box> */}
       {useHasAccessToFeature("F005", "P000000008") && (
         <Paper
           sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}

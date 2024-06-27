@@ -110,10 +110,10 @@ function InfoboxHeader({
   relationName,
   relationId,
 }) {
-  const [ modalOpen, setModalOpen ] = useState(false);
-  const [ noteModal, setNoteModal ] = useState(false);
-  const [ interactionModal, setInteractionModal ] = useState(false);
-  const [ clientsData, setClientsData ] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [noteModal, setNoteModal] = useState(false);
+  const [interactionModal, setInteractionModal] = useState(false);
+  const [clientsData, setClientsData] = useState(null);
   const { portfolioFilters, setPortfolioFilters, setIsPortfolioFilterApplied } =
     useContext(PortfolioContext);
   const navigate = useNavigate();
@@ -179,7 +179,7 @@ function InfoboxHeader({
   const RedirectToPortfolio = async (val) => {
     setPortfolioFilters({
       ...portfolioFilters,
-      companyId: [ val?.companyId ],
+      companyId: [val?.companyId],
       company: val?.companyName,
     });
     setIsPortfolioFilterApplied(true);
@@ -235,7 +235,7 @@ function InfoboxHeader({
             onAddContact={handleAddContact}
             clients={clientsData}
           />
-          {(page === "projects" || page === "companies") && (
+          {/* {(page === "projects" || page === "companies") && (
             <Button
               variant="contained"
               sx={styles.buttonStyle}
@@ -243,13 +243,13 @@ function InfoboxHeader({
             >
               <AddIcon /> New Note
             </Button>
-          )}
-          <AddNoteModal
+          )} */}
+          {/* <AddNoteModal
             open={noteModal}
             handleClose={handleNoteModalClose}
             comId={comId}
-          />
-          {useHasAccessToFeature("F023", "P000000007") &&
+          /> */}
+          {/* {useHasAccessToFeature("F023", "P000000007") &&
             page === "contacts" && (
               <Button
                 variant="contained"
@@ -258,7 +258,7 @@ function InfoboxHeader({
               >
                 <AddIcon /> New Activity
               </Button>
-            )}
+            )} */}
           {useHasAccessToFeature("F023", "P000000007") &&
             page === "reconciliations" && (
               <Button
