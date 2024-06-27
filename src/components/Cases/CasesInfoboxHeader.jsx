@@ -4,6 +4,7 @@ import { Typography, Box } from "@mui/material";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { CaseContext } from "../../context/CaseContext";
+import { token_obj } from "../../utils/helper/Constant";
 
 const styles = {
   flexBox: {
@@ -42,6 +43,7 @@ function CaseInfoboxHeader({ head }) {
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj.accessToken}`
         },
       });
     } catch (error) {

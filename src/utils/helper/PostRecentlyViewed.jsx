@@ -1,6 +1,6 @@
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
-import { Authorization_header } from "./Constant";
+import { Authorization_header, token_obj } from "./Constant";
 
 export const postRecentlyViewed = async (viewedId, viewedEntity) => {
   const data = JSON.stringify({
@@ -17,7 +17,8 @@ export const postRecentlyViewed = async (viewedId, viewedEntity) => {
     data: data,
     headers: {
       "Content-Type": "application/json",
-    }, Authorization_header
+      'Authorization': `Bearer ${token_obj.accessToken}`
+    },
   };
 
   try {
