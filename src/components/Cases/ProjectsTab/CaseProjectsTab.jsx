@@ -199,7 +199,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
           projectId: projectId,
           caseId: detailedCase?.caseId,
           caseFlag: !caseFlag,
-        }
+        }, Authorization_header
       );
       fetchAddedCaseProjects();
     } catch (error) {

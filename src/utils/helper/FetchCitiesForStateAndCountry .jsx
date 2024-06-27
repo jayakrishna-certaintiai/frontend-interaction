@@ -1,4 +1,5 @@
 import axios from "axios";
+import { Authorization_header } from "./Constant";
 
 export const fetchCitiesForStateAndCountry = async (country, state) => {
   try {
@@ -7,6 +8,7 @@ export const fetchCitiesForStateAndCountry = async (country, state) => {
       {
         country: country,
         state: state,
+        Authorization_header
       }
     );
     if (response?.data && response?.data?.data) {

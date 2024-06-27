@@ -6,6 +6,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import CaseContactModal from "./CaseContactModal";
 import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 import MailLogo2 from "../../Cases/ContactTab/img/npc.png";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 function PrimaryContactModal({ comId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
@@ -17,7 +18,7 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
     )}/${comId}/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header);
       return response.data;
     } catch (error) {
       throw error;

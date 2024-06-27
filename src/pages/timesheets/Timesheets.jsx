@@ -14,6 +14,7 @@ import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
@@ -194,6 +195,7 @@ function Timesheets() {
         const response = await axios.post(apiUrl, data, {
           headers: {
             "Content-Type": "multipart/form-data",
+            'Authorization': `Bearer ${token_obj.accessToken}`
           },
         });
         setTimesheetData(response.data.data);

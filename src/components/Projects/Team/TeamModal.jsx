@@ -16,6 +16,7 @@ import InputBox from "../../Common/InputBox";
 import { BaseURL } from "../../../constants/Baseurl";
 import axios from "axios";
 import toast, { Toaster } from "react-hot-toast";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   firstName: yup
@@ -146,10 +147,9 @@ const TeamModal = ({ open, handleClose, fetchTeamMembers, details }) => {
       (async () => {
         try {
           const response = await axios.post(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${
-              details?.companyId
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${details?.companyId
             }/${details?.projectId}/add-team-member`,
-            values
+            values, Authorization_header
           );
           if (response.data.success) {
             handleClose();

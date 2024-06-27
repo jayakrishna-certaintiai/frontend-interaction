@@ -14,6 +14,7 @@ import { useAuthContext } from "../../context/AuthProvider";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   password: yup
@@ -145,7 +146,7 @@ const ResetPasswordModal = ({ open, handleClose }) => {
         try {
           const response = await axios.post(
             `${BaseURL}/api/v1/auth/reset-password`,
-            values
+            values, Authorization_header
           );
           if (response.status) {
             updateAuthAndLocalStorage();

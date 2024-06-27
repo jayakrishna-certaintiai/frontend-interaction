@@ -5,6 +5,7 @@ import * as yup from "yup";
 import toast, { Toaster } from "react-hot-toast";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const ResetPassword = () => {
   const validationSchema = yup.object({
@@ -44,7 +45,7 @@ const ResetPassword = () => {
               password: values.oldPassword,
               newPassword: values.newPassword,
               confirmNewPassword: values.confirmNewPassword,
-            }
+            },Authorization_header
           );
           if (response.status) {
             updateIsPassResetRequired();

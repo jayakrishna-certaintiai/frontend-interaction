@@ -14,6 +14,7 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: ["Name", "Role", "Client", "Phone", "Actions"],
@@ -138,7 +139,7 @@ function Contacts() {
     )}/1/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header);
       return response.data;
     } catch (error) {
       throw error;
@@ -229,7 +230,7 @@ function Contacts() {
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
       data: JSON.stringify({ pin: pinString }),
     };
 

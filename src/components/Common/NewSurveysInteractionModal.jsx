@@ -22,6 +22,7 @@ import { CaseContext } from "../../context/CaseContext";
 import SurveysAddProjectModal from "../Cases/surveysTab/SurveysAddProjectModal";
 import SurveysMailSendModal from "../Cases/CaseModalComponets/SurveysMailSendModal";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { token_obj } from "../../utils/helper/Constant";
 
 
 const styles = {
@@ -166,14 +167,14 @@ function NewSurveysInteractionModal({
 }) {
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const { detailedCase } = React.useContext(CaseContext);
-    const [ selectedProjects, setSelectedProjects ] = React.useState([]);
-    const [ addProjectsOpen, setAddProjectsOPen ] = useState(open);
-    const [ confirmationModalOpen, setConfirmationModalOpen ] = React.useState(false);
-    const [ confirmationProjects, setConfirmationProjects ] = React.useState([]);
-    const [ detailedSelectedProjects, setDetailedSelectedProjects ] = React.useState([]);
+    const [selectedProjects, setSelectedProjects] = React.useState([]);
+    const [addProjectsOpen, setAddProjectsOPen] = useState(open);
+    const [confirmationModalOpen, setConfirmationModalOpen] = React.useState(false);
+    const [confirmationProjects, setConfirmationProjects] = React.useState([]);
+    const [detailedSelectedProjects, setDetailedSelectedProjects] = React.useState([]);
     const [allProjects, setAllProjects] = React.useState([]);
     const [loading, setLoading] = React.useState(false);
-    
+
     const addNewInteractionFormik = useFormik({
         initialValues: {
             relatedTo: relatedTo,
@@ -262,7 +263,7 @@ function NewSurveysInteractionModal({
     useEffect(() => {
         const ProjectsData = selectedProjects.map((project) => ({ projectName: project.projectName, projectId: project.projectId }));
         setConfirmationProjects(ProjectsData);
-    }, [ selectedProjects ])
+    }, [selectedProjects])
 
     const newInteraction = async (values) => {
         let config = {
@@ -273,6 +274,7 @@ function NewSurveysInteractionModal({
             )}/1/create-activity`,
             headers: {
                 "Content-Type": "application/json",
+                'Authorization': `Bearer ${token_obj.accessToken}`
             },
             data: values,
             Authorization_header
@@ -333,35 +335,35 @@ function NewSurveysInteractionModal({
                     </IconButton>
                 </Box>
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
-                        <Box sx={{height:'90%'}}>
-                            <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} />
-                        </Box>
+                    <Box sx={{ height: '90%' }}>
+                        <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} />
+                    </Box>
 
-                        <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                            <Box><Typography>Selected {selectedProjects.length} projects out of {allProjects.length}</Typography></Box>
-                            <Box sx={styles.buttonBox}>
-                                <Button
-                                    variant="contained"
-                                    sx={styles.buttonStyle}
-                                    onClick={handleClose}
-                                >
-                                    Cancel
-                                </Button>
-                                <Button
-                                    variant="contained"
-                                    sx={styles.uploadButtonStyle}
-                                    type="submit"
-                                    onClick={(e) => {
+                    <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
+                        <Box><Typography>Selected {selectedProjects.length} projects out of {allProjects.length}</Typography></Box>
+                        <Box sx={styles.buttonBox}>
+                            <Button
+                                variant="contained"
+                                sx={styles.buttonStyle}
+                                onClick={handleClose}
+                            >
+                                Cancel
+                            </Button>
+                            <Button
+                                variant="contained"
+                                sx={styles.uploadButtonStyle}
+                                type="submit"
+                                onClick={(e) => {
 
-                                        e.preventDefault();
-                                        handleConfimationModalOpen()
-                                    }
-                                    }
-                                >
-                                    Proceed
-                                </Button>
-                            </Box>
+                                    e.preventDefault();
+                                    handleConfimationModalOpen()
+                                }
+                                }
+                            >
+                                Proceed
+                            </Button>
                         </Box>
+                    </Box>
                     {/* </form> */}
                 </form>
 

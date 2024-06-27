@@ -253,7 +253,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
             {
               projectDetails: values,
               milestones: addMilestoneFormik.values,
-            }
+            }, Authorization_header
           );
           if (response.data.success) {
             handleClose();

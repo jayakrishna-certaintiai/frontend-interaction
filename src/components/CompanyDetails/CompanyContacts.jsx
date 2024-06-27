@@ -10,6 +10,7 @@ import UpdationDetails2 from "../Common/UpdationDetails2";
 import ContactModal from "../Contacts/ContactModal";
 import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: ["Name", "Role", "Phone", "Email Address"],
@@ -57,7 +58,7 @@ function CompanyContacts({
     )}/${comId}/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header);
       return response.data;
     } catch (error) {
       throw error;
