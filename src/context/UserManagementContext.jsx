@@ -1,15 +1,16 @@
 import axios from "axios";
 import React, { createContext, useEffect, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
+import { Authorization_header } from "../utils/helper/Constant";
 
 export const UserManagementContext = createContext();
 
 export const UserManagementProvider = ({ children }) => {
-  const [ userList, setUserList ] = useState([]);
-  const [ loading, setLoading ] = useState(true);
-  const [ error, setError ] = useState(null);
-  const [ clearUserFilterCounter, setClearUserFilterCounter ] = useState(0);
-  const [ userFilterState, setUserFilterState ] = useState({
+  const [userList, setUserList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [clearUserFilterCounter, setClearUserFilterCounter] = useState(0);
+  const [userFilterState, setUserFilterState] = useState({
     clients: [],
     title: [],
     role: [],
@@ -20,8 +21,8 @@ export const UserManagementProvider = ({ children }) => {
     statusType: "",
   });
 
-  const [ clearUserFilterTrigger, setClearUserFilterTrigger ] = useState(false);
-  const [ isUserFilterApplied, setIsUserFilterApplied ] = useState(false);
+  const [clearUserFilterTrigger, setClearUserFilterTrigger] = useState(false);
+  const [isUserFilterApplied, setIsUserFilterApplied] = useState(false);
 
   const triggerUserClearFilters = () => {
     setClearUserFilterCounter((prevCounter) => prevCounter + 1);
@@ -58,7 +59,7 @@ export const UserManagementProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/1/get-user-list`
+          )}/1/get-user-list`, Authorization_header
         );
         setUserList(response.data.data);
       } catch (error) {
