@@ -111,7 +111,7 @@ const EditUserModal = ({ open, handleClose, fetchUsers, userToBeEdited }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/1/get-user-details?userIds=["${userToBeEdited}"]`, Authorization_header
+          )}/1/get-user-details?userIds=["${userToBeEdited}"]`, Authorization_header()
         );
         setDetails(response.data.data);
       } catch (error) {

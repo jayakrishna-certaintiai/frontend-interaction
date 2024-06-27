@@ -45,7 +45,7 @@ const ResetPassword = () => {
               password: values.oldPassword,
               newPassword: values.newPassword,
               confirmNewPassword: values.confirmNewPassword,
-            },Authorization_header
+            }
           );
           if (response.status) {
             updateIsPassResetRequired();

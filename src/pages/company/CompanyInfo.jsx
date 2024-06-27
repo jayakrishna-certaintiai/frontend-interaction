@@ -162,7 +162,7 @@ function CompanyInfo() {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${companyId}/get-company-details`, Authorization_header
+        )}/${companyId}/get-company-details`, Authorization_header()
       );
       setCompanyDetails(response1.data.data);
     } catch (error) {
@@ -175,7 +175,7 @@ function CompanyInfo() {
       const response2 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${companyId}/get-contacts-by-company`, Authorization_header
+        )}/${companyId}/get-contacts-by-company`, Authorization_header()
       );
       setCompanyContacts(response2.data.data);
     } catch (error) {
@@ -188,7 +188,7 @@ function CompanyInfo() {
       const response3 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header()
       );
       setCompanyProjects(response3.data.data);
     } catch (error) {
@@ -198,7 +198,7 @@ function CompanyInfo() {
   const fetchCompanyHighlights = async () => {
     try {
       const response4 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`, Authorization_header
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`, Authorization_header()
       );
 
       setCompanyHighlights(response4.data.data);

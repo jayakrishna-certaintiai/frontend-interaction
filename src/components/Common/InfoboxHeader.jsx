@@ -136,7 +136,7 @@ function InfoboxHeader({
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/get-company-list`, Authorization_header
+        )}/get-company-list`, Authorization_header()
       );
       setClientsData(response1.data.data);
     } catch (error) {
@@ -154,7 +154,7 @@ function InfoboxHeader({
     )}/${comId}/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo, Authorization_header);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header());
       return response.data;
     } catch (error) {
       throw error;

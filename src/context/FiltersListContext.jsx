@@ -37,7 +37,7 @@ export const FilterListProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/company/${localStorage.getItem(
             "userid"
-          )}/get-company-list`, Authorization_header
+          )}/get-company-list`, Authorization_header()
         );
         setClientList(response.data.data);
       } catch (error) {
@@ -52,7 +52,7 @@ export const FilterListProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/contacts/${localStorage.getItem(
             "userid"
-          )}/1/get-contacts`, Authorization_header
+          )}/1/get-contacts`, Authorization_header()
         );
         setContactList(response.data.data);
       } catch (error) {
@@ -67,7 +67,7 @@ export const FilterListProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/1/get-user-details?userIds=["${localStorage.getItem("userid")}"]`, Authorization_header
+          )}/1/get-user-details?userIds=["${localStorage.getItem("userid")}"]`, Authorization_header()
         );
         setUserDetails(response.data.data);
         setPinString(response.data.data[0].pin);
@@ -80,7 +80,7 @@ export const FilterListProvider = ({ children }) => {
   const fetchUserRolesList = async () => {
     try {
       const response = await axios.get(
-        `${BaseURL}/api/v1/users/settings/get-roles-list`, Authorization_header
+        `${BaseURL}/api/v1/users/settings/get-roles-list`, Authorization_header()
       );
       setUserRolesList(response.data.data);
     } catch (error) {
@@ -93,7 +93,7 @@ export const FilterListProvider = ({ children }) => {
       const response = await axios.get(
         `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
           "userid"
-        )}/1/get-reconciliations`, Authorization_header
+        )}/1/get-reconciliations`, Authorization_header()
       );
       setWorkbenchList(response.data.data);
     } catch (error) {
@@ -104,7 +104,7 @@ export const FilterListProvider = ({ children }) => {
   const fetchDocumentList = async () => {
     try {
       const response = await axios.get(
-        `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs`, Authorization_header
+        `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs`, Authorization_header()
       );
       setDocumentList(response.data.data);
     } catch (error) {
@@ -117,7 +117,7 @@ export const FilterListProvider = ({ children }) => {
       const response = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/a0ds/get-projects`, Authorization_header
+        )}/a0ds/get-projects`, Authorization_header()
       );
       setProjectList(response.data.data);
     } catch (error) {

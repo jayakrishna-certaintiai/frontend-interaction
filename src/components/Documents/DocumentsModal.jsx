@@ -244,7 +244,7 @@ const DocumentsModal = ({
       const response = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${id}/get-projects-by-company`, Authorization_header
+        )}/${id}/get-projects-by-company`, Authorization_header()
       );
       setCompanyProjects(response.data.data);
     } catch (error) {

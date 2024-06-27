@@ -60,7 +60,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
     const getSurveyStatusIds = async () => {
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
-        )}/surveytypes`,Authorization_header)
+        )}/surveytypes`,Authorization_header())
 
         setAllStatus(res.data.data)
     }
@@ -106,7 +106,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 {
                     surveyStatusId: reminderStatusId,
                 },
-                Authorization_header
+                Authorization_header()
             );
             toast.dismiss();
             toast.success("Remider sent successfully");
@@ -125,7 +125,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 {
                     surveyStatusId: revokeStatusId,
                 },
-                Authorization_header
+                Authorization_header()
             );
             fetchSurveyList();
             toast.success("Access revoked");
@@ -142,7 +142,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 {
                     surveyStatusId: grantStatusId,
                 },
-                Authorization_header
+                Authorization_header()
             );
             fetchSurveyList();
             toast.success("Access Granted");

@@ -53,7 +53,7 @@ function Task({
             const response = await axios.get(
                 `${BaseURL}/api/v1/projects/${localStorage.getItem(
                     "userid"
-                )}/${details?.id}/tasks?page=${page}&limit=${rowsPerPage}`, Authorization_header
+                )}/${details?.id}/tasks?page=${page}&limit=${rowsPerPage}`, Authorization_header()
             );
             setTaskData(response?.data?.data?.tasks || []);
             setTotalTask(response?.data?.data?.taskCount)

@@ -11,7 +11,6 @@ import React, { useState } from "react";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
-import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   Email: yup
@@ -115,7 +114,7 @@ function ForgetPassword({ setIsLoginView }) {
           // initiate otp
           let response = await axios.post(`${BaseURL}/api/v1/auth/forgot-password`, {
             email: formik.values.Email
-          }, Authorization_header);
+          });
           setStep(1)
           return response
         } catch (error) {
@@ -153,7 +152,7 @@ function ForgetPassword({ setIsLoginView }) {
             inputedOtp: parseInt(values.OTP),
             email: values.Email,
             newPassword: values.Password
-          }, Authorization_header);
+          });
           setIsLoginView(true);
           return response
         } catch (error) {

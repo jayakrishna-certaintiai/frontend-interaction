@@ -24,7 +24,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import { CaseContext } from "../../../context/CaseContext";
-import { Authorization_header } from "../../../utils/helper/Constant";
+import { Authorization_header} from "../../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -148,7 +148,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 const response3 = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem(
                         "userid"
-                    )}/projects${queryString ? `?${queryString}` : ""}`, Authorization_header
+                    )}/projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
                 );
                 setCompanyProjects(response3?.data?.data);
                 setSelected([]);
@@ -254,7 +254,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
             toast.promise(
                 (async () => {
-                    const response = await axios.post(apiUrl, data, Authorization_header);
+                    const response = await axios.post(apiUrl, data, Authorization_header());
                     if (response?.data?.success) {
                         // fetchParentData();
                         // setPortfolioName("");
@@ -287,7 +287,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     const fetchCurrency = async () => {
         try {
-            const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`, Authorization_header);
+            const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`, Authorization_header());
             const currency = res?.data?.data?.currency;
             setCurrency(currency);
             const symbol = res?.data?.data?.symbol;

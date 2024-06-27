@@ -29,7 +29,7 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
     const getInteractionDetails = async () => {
         setLoading(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/${interactionId}/interaction`,Authorization_header)
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/${interactionId}/interaction`,Authorization_header())
             setMessage(response?.data?.data?.message);
             setQuestionAnswers(response?.data?.data?.interactionDetails)
             setLoading(false);

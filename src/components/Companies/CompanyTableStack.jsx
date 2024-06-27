@@ -11,6 +11,7 @@ import CompanyTableBody from "./CompanyTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
@@ -173,7 +174,7 @@ function CompanyTableStack({
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
       data: JSON.stringify({ pin: pinString }),
     };
 

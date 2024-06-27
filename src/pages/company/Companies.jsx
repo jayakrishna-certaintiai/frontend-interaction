@@ -78,7 +78,7 @@ function Companies() {
     try {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
-        }/get-company-kpi`, Authorization_header
+        }/get-company-kpi`, Authorization_header()
       );
 
       setCompanyData1(response1.data.data?.kpi1?.companyName);

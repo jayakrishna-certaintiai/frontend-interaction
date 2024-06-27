@@ -183,23 +183,23 @@ function ProjectsInfo() {
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-team-members`, Authorization_header
+            )}/${companyId}/${projectId}/get-team-members`, Authorization_header()
           ),
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-project-financials`, Authorization_header
+            )}/${companyId}/${projectId}/get-project-financials`, Authorization_header()
           ),
 
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/project-details`, Authorization_header
+            )}/${companyId}/${projectId}/project-details`, Authorization_header()
           ),
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-timesheets-by-project`, Authorization_header
+            )}/${companyId}/${projectId}/get-timesheets-by-project`, Authorization_header()
           ),
         ]);
 

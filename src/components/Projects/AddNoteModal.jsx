@@ -112,7 +112,7 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
             `${BaseURL}/api/v1/notes/${localStorage.getItem(
               "userid"
             )}/${comId}/add-new-note`,
-            values, Authorization_header
+            values, Authorization_header()
           );
 
           if (response.data.success) {

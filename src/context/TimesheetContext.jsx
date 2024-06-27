@@ -65,7 +65,7 @@ export const TimesheetProvider = ({ children }) => {
     setIsTimesheetFilterApplied(queryString);
 
     try {
-      const response = await axios.get(url, Authorization_header);
+      const response = await axios.get(url, Authorization_header());
       setTimesheets(response.data.data);
       setLoading(false);
     } catch (error) {

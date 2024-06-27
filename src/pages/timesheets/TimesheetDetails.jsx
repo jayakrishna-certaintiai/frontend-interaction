@@ -65,7 +65,7 @@ function TimesheetDetails() {
         const response = await axios.get(
           `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
             "userid"
-          )}/1/timesheet-logs`, Authorization_header
+          )}/1/timesheet-logs`, Authorization_header()
         );
         setTsData(response.data.data);
       } catch (error) {

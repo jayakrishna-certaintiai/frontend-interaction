@@ -43,7 +43,7 @@ export const ClientProvider = ({ children }) => {
       "userid"
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
-      const response = await axios.get(url, Authorization_header);
+      const response = await axios.get(url, Authorization_header());
       setClientData(response.data.data);
       setLoading(false);
     } catch (error) {

@@ -9,6 +9,7 @@ import NewInteractionModal from "../Common/NewInteractionModal";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -58,7 +59,8 @@ function CasesTableBody({ data }) {
           subject: subject,
           message: description,
           ccMails: cc,
-        }
+        },
+        Authorization_header()
       );
       toast.dismiss();
       toast.success("Email has been sent...");

@@ -169,7 +169,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         const response3 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
-          )}/casetypes`, Authorization_header
+          )}/casetypes`, Authorization_header()
         );
         setCaseType(response3?.data.data);
       } catch (error) {
@@ -199,7 +199,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
           caseDetails: values,
           forceCaseCreate: isForceAdd,
         },
-        Authorization_header
+        Authorization_header()
       );
       const { caseCompositionExists, casesWithSameComposition, caseData } = response?.data?.data;
       if (caseCompositionExists && !isForceAdd) {

@@ -173,7 +173,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
                 const response = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-                    }/projects`, Authorization_header
+                    }/projects`, Authorization_header()
                 );
 
                 const filterCaseProject = await response?.data?.data?.filter((task) => {

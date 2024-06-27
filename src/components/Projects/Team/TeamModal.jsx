@@ -149,7 +149,7 @@ const TeamModal = ({ open, handleClose, fetchTeamMembers, details }) => {
           const response = await axios.post(
             `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${details?.companyId
             }/${details?.projectId}/add-team-member`,
-            values, Authorization_header
+            values, Authorization_header()
           );
           if (response.data.success) {
             handleClose();

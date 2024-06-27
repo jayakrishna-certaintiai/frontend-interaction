@@ -60,7 +60,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
         }
         setLoader(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${url_suffix}`, Authorization_header);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${url_suffix}`, Authorization_header());
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {

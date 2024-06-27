@@ -157,7 +157,7 @@ const ProjectManagerModal = ({
 
       toast.promise(
         (async () => {
-          const response = await axios.post(apiUrl, data, Authorization_header);
+          const response = await axios.post(apiUrl, data, Authorization_header());
           if (response?.data?.success) {
             // fetchParentData();
             // setPortfolioName("");

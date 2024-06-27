@@ -7,6 +7,7 @@ import axios from "axios";
 import * as yup from "yup";
 import { useFormik } from "formik";
 import { BaseURL } from "../../../constants/Baseurl";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const ChevronIcon = (comId = "") => {
   const [ activeStep, setActiveStep ] = useState(0);
@@ -34,7 +35,8 @@ const ChevronIcon = (comId = "") => {
           {
             caseDetails: values,
             forceCaseCreate: isForceAdd,
-          }
+          },
+          Authorization_header()
         );
         setStepsData(response.data);
         const newOpacity = [ 100, 20, 0, 0, 0, 0 ];

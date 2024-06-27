@@ -38,7 +38,7 @@ export const DocumentProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""
       }`;
     try {
-      const response = await axios.get(url, Authorization_header);
+      const response = await axios.get(url, Authorization_header());
       setDocuments(response.data.data);
     } catch (error) {
       console.error("Failed to fetch documents:", error);

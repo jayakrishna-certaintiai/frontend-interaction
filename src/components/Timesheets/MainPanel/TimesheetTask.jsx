@@ -56,7 +56,7 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
 
         setisLoading(true);
         try {
-            const response = await axios.get(apiUrl, Authorization_header);
+            const response = await axios.get(apiUrl, Authorization_header());
 
             setTimesheetData(response.data.data?.tasks);
             setTotalPages(response.data.data?.totalCount / itemsPerPage);

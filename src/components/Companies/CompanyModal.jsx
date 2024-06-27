@@ -157,7 +157,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
             `${BaseURL}/api/v1/company/${localStorage.getItem(
               "userid"
             )}/create-company`,
-            values, Authorization_header
+            values, Authorization_header()
           );
           if (response.data.success) {
             handleClose();

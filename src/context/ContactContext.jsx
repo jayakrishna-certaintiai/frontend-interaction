@@ -51,7 +51,7 @@ export const ContactProvider = ({ children }) => {
     )}/1/get-contacts?${finalQueryString}`;
 
     try {
-      const response = await axios.get(url,Authorization_header);
+      const response = await axios.get(url,Authorization_header());
       setContactData(response.data.data);
       setLoading(false);
     } catch (error) {

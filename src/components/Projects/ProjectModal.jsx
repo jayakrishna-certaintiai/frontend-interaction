@@ -173,12 +173,12 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/contacts/${localStorage.getItem(
             "userid"
-          )}/1/get-contacts`, Authorization_header
+          )}/1/get-contacts`, Authorization_header()
         );
         const response1 = await axios.get(
           `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
             "userid"
-          )}/get-portfolios`, Authorization_header
+          )}/get-portfolios`, Authorization_header()
         );
 
         setContacts(response.data.data);
@@ -253,7 +253,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
             {
               projectDetails: values,
               milestones: addMilestoneFormik.values,
-            }, Authorization_header
+            }, Authorization_header()
           );
           if (response.data.success) {
             handleClose();

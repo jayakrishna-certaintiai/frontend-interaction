@@ -21,7 +21,7 @@ export const CaseContextProvider = ({ children }) => {
         try {
             const response1 = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/${id}/casedetails`,Authorization_header);
+            )}/${id}/casedetails`,Authorization_header());
             const singleCase = response1?.data?.data?.casedetails;
             setDetailedCase(singleCase);
         } catch (error) {
@@ -34,7 +34,7 @@ export const CaseContextProvider = ({ children }) => {
         try {
             const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/cases`,Authorization_header)
+            )}/cases`,Authorization_header())
             const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
                 caseCode: elemnt.caseCode,
                 caseId: elemnt.caseId,

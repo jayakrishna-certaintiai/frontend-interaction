@@ -48,7 +48,7 @@ function Projects() {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/1/projects-kpi`, Authorization_header
+        )}/1/projects-kpi`, Authorization_header()
       );
       setProjectRnd(response1.data.data?.rndPercent?.projectName);
       setRndPercentages(response1.data.data?.rndPercent?.rndPercentage);

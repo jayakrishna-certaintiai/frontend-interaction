@@ -18,7 +18,7 @@ export const useStatesByCountry = (country) => {
       setError(null);
       try {
         const response = await axios.post('https://countriesnow.space/api/v0.1/countries/states', {
-          country, Authorization_header
+          country
         });
         setStates(response?.data?.data?.states || []);
       } catch (error) {

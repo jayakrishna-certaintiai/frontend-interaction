@@ -146,7 +146,7 @@ const ResetPasswordModal = ({ open, handleClose }) => {
         try {
           const response = await axios.post(
             `${BaseURL}/api/v1/auth/reset-password`,
-            values, Authorization_header
+            values
           );
           if (response.status) {
             updateAuthAndLocalStorage();

@@ -19,7 +19,7 @@ export const useCitiesByState = (country, state) => {
       try {
         const response = await axios.post('https://countriesnow.space/api/v0.1/countries/state/cities', {
           country,
-          state, Authorization_header
+          state
         });
         setCities(response?.data?.data || []);
       } catch (error) {

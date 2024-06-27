@@ -139,7 +139,7 @@ function Contacts() {
     )}/1/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo, Authorization_header);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header());
       return response.data;
     } catch (error) {
       throw error;

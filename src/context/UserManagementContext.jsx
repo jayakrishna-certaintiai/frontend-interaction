@@ -59,7 +59,7 @@ export const UserManagementProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/users/${localStorage.getItem(
             "userid"
-          )}/1/get-user-list`, Authorization_header
+          )}/1/get-user-list`, Authorization_header()
         );
         setUserList(response.data.data);
       } catch (error) {
