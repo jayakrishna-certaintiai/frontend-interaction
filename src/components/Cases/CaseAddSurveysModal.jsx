@@ -22,6 +22,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
 import ProjectTableCell from "../Common/ProjectTableCell";
 import ContactTableCell from "../Common/ContactTableCell";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -229,7 +230,7 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
 
             toast.promise(
                 (async () => {
-                    const response = await axios.post(apiUrl, data);
+                    const response = await axios.post(apiUrl, data, Authorization_header());
                     if (response.data.success) {
                         setPortfolioName("");
                         handleClose();

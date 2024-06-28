@@ -3,6 +3,7 @@ import { Box, Typography } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const AccYears = [
   "2010",
@@ -75,10 +76,10 @@ function BasicDetails({
 
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`
+          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`, Authorization_header()
         );
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`
+          `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`, Authorization_header()
         );
 
         setContacts(response.data.data);

@@ -14,6 +14,7 @@ import {
   getMonthYear,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const chartPaperStyle = {
   p: 1,
@@ -47,7 +48,7 @@ function Projects() {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/1/projects-kpi`
+        )}/1/projects-kpi`, Authorization_header()
       );
       setProjectRnd(response1.data.data?.rndPercent?.projectName);
       setRndPercentages(response1.data.data?.rndPercent?.rndPercentage);

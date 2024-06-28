@@ -10,6 +10,7 @@ import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesFor
 import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -156,7 +157,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
             `${BaseURL}/api/v1/company/${localStorage.getItem(
               "userid"
             )}/create-company`,
-            values
+            values, Authorization_header()
           );
           if (response.data.success) {
             handleClose();

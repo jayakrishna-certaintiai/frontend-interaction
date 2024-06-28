@@ -183,7 +183,7 @@ const AddDataModal = ({
               : false,
           sendSurvey: values.sendSurvey == "yes" ? true : false,
           primaryCaseContact: primaryContact
-        }
+        },
       );
       addProjectFormik.resetForm();
       toast.dismiss();

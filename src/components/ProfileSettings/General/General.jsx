@@ -14,6 +14,8 @@ import FilledButton from "../../button/FilledButton";
 import { BaseURL } from "../../../constants/Baseurl";
 import axios from "axios";
 import toast, { Toaster } from "react-hot-toast";
+import { token_obj } from "../../../utils/helper/Constant";
+import { useAuthContext } from "../../../context/AuthProvider";
 
 const styles = {
   buttonStyle2: {
@@ -99,6 +101,7 @@ const General = () => {
   const [countryStates, setCountryStates] = useState([]);
   const [isEditMode, setIsEditMode] = useState(false);
   const { userDetails, fetchUserDetails } = useContext(FilterListContext);
+  const { logout } = useAuthContext();
 
   const handleEditClick = () => {
     setIsEditMode(true);
@@ -168,7 +171,7 @@ const General = () => {
         "userid"
       )}/edit-user`,
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}`
       },
       data: values,
     };
@@ -182,6 +185,9 @@ const General = () => {
       })
       .catch((error) => {
         console.error(error);
+        if (error?.response?.data?.logout === true) {
+          logout();
+      }
         toast.error("Error Editing the Profile");
       });
   };

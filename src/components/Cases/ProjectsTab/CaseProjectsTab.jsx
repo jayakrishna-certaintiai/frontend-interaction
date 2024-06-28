@@ -25,6 +25,7 @@ import ProjectTableCell from "../../Common/ProjectTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
   flexBoxItem: {
@@ -160,8 +161,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
     try {
       if (company) {
         const response = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-          }/projects`
+          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/projects`, Authorization_header()
         );
         setCaseProjects(response.data.data);
         setLoading(false);
@@ -183,7 +183,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
       const response = await axios.put(
         `${BaseURL}/api/v1/case/${localStorage.getItem(
           "userid"
-        )}/projects/${projectId}/remove`
+        )}/projects/${projectId}/remove`, {}, Authorization_header()
       );
       if (response?.data?.success) fetchAddedCaseProjects();
     } catch (error) {
@@ -199,7 +199,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
           projectId: projectId,
           caseId: detailedCase?.caseId,
           caseFlag: !caseFlag,
-        }
+        }, Authorization_header()
       );
       fetchAddedCaseProjects();
     } catch (error) {
@@ -364,7 +364,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                     }}
                   >
                     {`Total Cost (${currencySymbol} ${currency})`}
-                    
+
                   </TableCell>
                   <TableCell
                     sx={{
@@ -430,13 +430,13 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                           {row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                        {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}  
+                          {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""} 
+                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon

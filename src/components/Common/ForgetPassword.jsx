@@ -81,7 +81,7 @@ const styles = {
     border: "none",
     cursor: "pointer",
   },
-  forgotPasswordEmail : {
+  forgotPasswordEmail: {
     color: "rgb(0, 163, 152)"
   }
 };
@@ -107,33 +107,34 @@ function ForgetPassword({ setIsLoginView }) {
     },
   });
 
-  const intiateOTP = () =>{toast.promise(
-    (async () => {
-      try {
-        // initiate otp
-        let response = await axios.post(`${BaseURL}/api/v1/auth/forgot-password`, {
-          email: formik.values.Email
-        });
-        setStep(1)
-        return response
-      } catch (error) {
-        console.error(
-          "Error eith OTP initiation for forgot Password",
-          error.response?.data || "Something went wrong"
-        );
-        throw error.response
-          ? error.response
-          : new Error("Network or server error");
+  const intiateOTP = () => {
+    toast.promise(
+      (async () => {
+        try {
+          // initiate otp
+          let response = await axios.post(`${BaseURL}/api/v1/auth/forgot-password`, {
+            email: formik.values.Email
+          });
+          setStep(1)
+          return response
+        } catch (error) {
+          console.error(
+            "Error eith OTP initiation for forgot Password",
+            error.response?.data || "Something went wrong"
+          );
+          throw error.response
+            ? error.response
+            : new Error("Network or server error");
+        }
+      })(),
+      {
+        loading: "Initiated password change. Check you mail for OTP",
+        success: (response) => response.data.message || "Password Change Initialted",
+        error: (response) => {
+          return response.data?.error?.message || "Failed to Change Password."
+        }
       }
-    })(),
-    {
-      loading: "Initiated password change. Check you mail for OTP",
-      success: (response) => response.data.message || "Password Change Initialted",
-      error: (response) =>{
-        return response.data?.error?.message || "Failed to Change Password."
-      }
-    }
-  );
+    );
 
   }
 
@@ -143,7 +144,7 @@ function ForgetPassword({ setIsLoginView }) {
       (async () => {
         try {
           // check password and confirm password.
-          if(values.Password !== values.ResetPassword){
+          if (values.Password !== values.ResetPassword) {
             throw new Error("Password and reset Password doesn't match")
           }
           // check otp
@@ -167,7 +168,7 @@ function ForgetPassword({ setIsLoginView }) {
       {
         loading: "Password Change",
         success: (response) => response.data.message || "Password Change Successful",
-        error: (response) =>{
+        error: (response) => {
           return response.data?.error?.message || "Failed to Change Password."
         }
       }
@@ -239,7 +240,7 @@ function ForgetPassword({ setIsLoginView }) {
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                intiateOTP ()
+                intiateOTP()
               }}
             >
               Continue
@@ -253,7 +254,7 @@ function ForgetPassword({ setIsLoginView }) {
         <>
           <div className="form-group">
             <div className="label">
-              Enter the OTP received on 
+              Enter the OTP received on
               <span style={styles.forgotPasswordEmail}>{` ${formik.values.Email}`}</span>
             </div>
           </div>

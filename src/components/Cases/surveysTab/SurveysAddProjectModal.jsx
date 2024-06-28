@@ -27,6 +27,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
 import { CaseContext } from "../../../context/CaseContext";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -191,7 +192,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
                 const response = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-                    }/projects`
+                    }/projects`, Authorization_header()
                 );
 
                 const filterCaseProject = await response?.data?.data?.filter((task) => {

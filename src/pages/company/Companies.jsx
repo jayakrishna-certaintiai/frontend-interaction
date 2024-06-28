@@ -11,6 +11,7 @@ import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const chartPaperStyle = {
   p: 1,
@@ -77,7 +78,7 @@ function Companies() {
     try {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
-        }/get-company-kpi`
+        }/get-company-kpi`, Authorization_header()
       );
 
       setCompanyData1(response1.data.data?.kpi1?.companyName);
