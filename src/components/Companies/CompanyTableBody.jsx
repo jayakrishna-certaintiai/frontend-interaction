@@ -33,7 +33,8 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
             <TableCell sx={cellLinkStyle}>
               <Link to="/projects">{row?.projectsCount || ""}</Link>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.billingCountry || ""}</TableCell>
+            {/* <PortfolioTableCell name={row?.portfoliosCount || ""} /> */}
+            <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
               {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
               {row?.totalProjectCost

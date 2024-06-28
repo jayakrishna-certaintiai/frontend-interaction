@@ -31,7 +31,7 @@ function Highlights({ data, totalExpense, rndExpense, date }) {
           }}
         >
           <Box>
-            <InputLabel sx={styles.label}>Total Expenses Cumulated</InputLabel>
+            <InputLabel sx={styles.label}>Total Expenses</InputLabel>
             <InputBase
               type="text"
               sx={styles.inputBase}
@@ -40,7 +40,7 @@ function Highlights({ data, totalExpense, rndExpense, date }) {
             />
           </Box>
           <Box>
-            <InputLabel sx={styles.label}>R&D Expenses Cumulated</InputLabel>
+            <InputLabel sx={styles.label}>R&D Expenses</InputLabel>
             <InputBase
               type="text"
               sx={styles.inputBase}
