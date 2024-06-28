@@ -42,9 +42,7 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableHeadCell}>Client ID</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Projects</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Industry</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Contacts</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -56,11 +54,7 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableCell}>
                   {info?.projectsCount}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{info?.companyType}</TableCell>
                 <TableCell sx={styles.tableCell}>{info?.industry}</TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.employeesCount}
-                </TableCell>
               </TableRow>
             </TableBody>
           </Table>

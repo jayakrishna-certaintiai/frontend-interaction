@@ -35,7 +35,18 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
             </TableCell>
             {/* <PortfolioTableCell name={row?.portfoliosCount || ""} /> */}
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.companyType || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
+              {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
+              {row?.totalProjectCost
+                ? parseFloat(row?.totalProjectCost).toLocaleString('en-US')
+                : ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
+              {row?.totalRnDCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
+              {row?.totalRnDCost
+                ? parseFloat(row?.totalRnDCost).toLocaleString('en-US')
+                : ""}
+            </TableCell>
             <TableCell sx={cellLinkStyle}>
               <Link to="/contacts/info">{row?.primaryContact || ""}</Link>
             </TableCell>
