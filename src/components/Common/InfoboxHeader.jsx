@@ -200,7 +200,7 @@ function InfoboxHeader({
               <span style={styles.optionalIdentifierStyle}>{projectId} - </span>
             )}
             {head}
-            <ThemeProvider theme={theme}>
+            {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
                 <Tooltip
@@ -210,7 +210,7 @@ function InfoboxHeader({
                   <BusinessCenterIcon sx={styles.lanIcon} />
                 </Tooltip>
               )}
-            </ThemeProvider>
+            </ThemeProvider> */}
           </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>

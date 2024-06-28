@@ -114,7 +114,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
             {fieldMapping?.Field1 && (
               <span style={styles.projectTypography}>
                 {typeof item?.[fieldMapping?.Field1] === "string"
-                  ? `${index + 1} - ${item?.[fieldMapping?.Field1]?.substring(0, 15)}` +
+                  ? item?.[fieldMapping?.Field1]?.substring(0, 15) +
                   (page === "workbench" || page === "cases"
                     ? ""
                     : item?.lastName && page !== "timesheet"
@@ -145,7 +145,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           {fieldMapping?.Field3 && (
             <Typography sx={styles.detailText}>
               {typeof item?.[fieldMapping?.Field3] === "string"
-                ? `${index + 1} - ${item?.[fieldMapping?.Field3]}`
+                ? item?.[fieldMapping?.Field3]
                 : ""}
             </Typography>
           )}
