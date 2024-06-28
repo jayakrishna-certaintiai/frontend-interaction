@@ -2,6 +2,8 @@ import axios from "axios";
 import React, { createContext, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
+import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const ContactContext = createContext();
 
@@ -24,6 +26,7 @@ export const ContactProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
   );
+  const { logout } = useAuthContext();
 
   const triggerContactClearFilters = () => {
     setClearContactFilterCounter((prevCounter) => prevCounter + 1);
@@ -41,7 +44,7 @@ export const ContactProvider = ({ children }) => {
       );
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
-    
+
     const queryString = queryParams.toString();
     const finalQueryString = queryString ? `${queryString}` : "";
 
@@ -50,11 +53,14 @@ export const ContactProvider = ({ children }) => {
     )}/1/get-contacts?${finalQueryString}`;
 
     try {
-      const response = await axios.get(url);
+      const response = await axios.get(url, Authorization_header());
       setContactData(response.data.data);
       setLoading(false);
     } catch (error) {
       setError(error);
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       setLoading(false);
     }
   };

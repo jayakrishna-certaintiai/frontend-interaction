@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { createContext, useEffect, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
+import { useAuthContext } from "./AuthProvider";
 
 export const NotificationContext = createContext();
 
@@ -10,6 +11,7 @@ export const NotificationProvider = ({ children }) => {
   const [alerts, setAlerts] = useState([]);
   const [currentPage, setCurrentPage] = useState(null);
   const [currentRelationId, setCurrentRelationId] = useState(null);
+  const { logout } = useAuthContext();
 
   const fetchAlertData = async () => {
     if (localStorage.getItem("userid")) {
@@ -27,6 +29,9 @@ export const NotificationProvider = ({ children }) => {
         );
         setAlerts(results.data.data);
       } catch (error) {
+        if (error?.response?.data?.logout === true) {
+          logout();
+        }
         console.error(error);
       }
     }

@@ -6,6 +6,7 @@ import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
 import TypographyDemo from '../Common/TypographyDemo';
+import { Authorization_header } from '../../utils/helper/Constant';
 
 const styles = {
     buttonStyle: {
@@ -74,7 +75,8 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${selectedSurveyId}/updatesurvey`,
                 {
                     surveyStatusId: reminderStatusId,
-                }
+                },
+                Authorization_header()
             );
             // fetchSurveyList();
             toast.dismiss();

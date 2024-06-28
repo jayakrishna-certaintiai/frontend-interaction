@@ -24,6 +24,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import { CaseContext } from "../../../context/CaseContext";
+import { Authorization_header} from "../../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -121,7 +122,7 @@ const styles = {
         py: 1,
     },
 };
-const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, fetchCompanyProjects }) => {
+const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, fetchCompanyProjects, currencySymbol, currency }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -131,8 +132,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     const [loading, setLoading] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    const [currency, setCurrency] = useState('');
-    const [currencySymbol, setCurrencySymbol] = useState('');
+    // const [currency, setCurrency] = useState('');
+    // const [currencySymbol, setCurrencySymbol] = useState('');
 
     const fetchData = async () => {
         setLoading(true);
@@ -147,7 +148,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 const response3 = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem(
                         "userid"
-                    )}/projects${queryString ? `?${queryString}` : ""}`
+                    )}/projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
                 );
                 setCompanyProjects(response3?.data?.data);
                 setSelected([]);
@@ -253,7 +254,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
             toast.promise(
                 (async () => {
-                    const response = await axios.post(apiUrl, data);
+                    const response = await axios.post(apiUrl, data, Authorization_header());
                     if (response?.data?.success) {
                         // fetchParentData();
                         // setPortfolioName("");
@@ -284,22 +285,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         }
     }, [selected]);
 
-    const fetchCurrency = async () => {
-        try {
-            const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
-            const currency = res?.data?.data?.currency;
-            setCurrency(currency);
-            const symbol = res?.data?.data?.symbol;
-            setCurrencySymbol(symbol);
-        }
-        catch (error) {
-            console.error("Error fetching in currency", error);
-        }
-    };
-
-    useEffect(() => {
-        fetchCurrency();
-    }, [detailedCase?.caseId]);
 
     return (
         <Paper sx={{ ...styles.paperStyle, ...(open ? { display: "none" } : {}) }}>
@@ -475,13 +460,13 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 {row?.totalEfforts || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalCosts || ""}
+                                                {row?.totalCosts? `${currencySymbol}${row.totalCosts}` : ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalRnDCosts || ""}
+                                                {row?.totalRnDCosts? `${currencySymbol}${row?.totalRnDCosts}` :""}
                                             </TableCell>
                                         </TableRow>
                                     );

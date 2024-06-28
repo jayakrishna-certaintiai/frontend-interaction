@@ -14,6 +14,7 @@ import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
@@ -188,28 +189,23 @@ function Timesheets() {
       month: formData.month,
       year: formData.year,
     };
-
-    toast.promise(
-      (async () => {
-        const response = await axios.post(apiUrl, data, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        });
-        setTimesheetData(response.data.data);
-        fetchTimesheets();
-        handleModalClose();
-        return response; // Return response for toast.promise
-      })(),
-      {
-        loading: "Uploading timesheet...",
-        success: (response) =>
-          response?.data?.message ||
-          "The file has been uploaded successfully and is currently in the processing queue.",
-        error: (response) =>
-          response?.data?.error?.message || "Failed to upload timesheet.",
-      }
-    );
+    toast.loading("Uploading timesheet...");
+    try {
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj.accessToken}`
+        },
+      });
+      setTimesheetData(response.data.data);
+      fetchTimesheets();
+      handleModalClose();
+      toast.dismiss();
+      toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue.");
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload timesheet.")
+    }
   };
 
   const handleSearch = (input) => {

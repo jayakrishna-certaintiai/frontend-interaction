@@ -215,8 +215,8 @@ const ForgotPasswords = () => {
                 setError(msg);
                 setErrorId(msgId);
             }
-        } catch {
-            setError("Server Error");
+        } catch (error) {
+            setError(error?.response?.data?.message || "Server Error");
             setErrorId(-1);
         }
     }

@@ -11,6 +11,7 @@ import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const chartPaperStyle = {
   p: 1,
@@ -77,7 +78,7 @@ function Companies() {
     try {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
-        }/get-company-kpi`
+        }/get-company-kpi`, Authorization_header()
       );
 
       setCompanyData1(response1.data.data?.kpi1?.companyName);
@@ -132,7 +133,7 @@ function Companies() {
 
   return (
     <div>
-      <Box sx={layoutBoxStyle}>
+      {/* <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
           <BarChart
             title={"R&D Expense Cumulated (% of Total Expense)"}
@@ -158,10 +159,10 @@ function Companies() {
             customLabel={customLabel3}
           />
         </Paper>
-      </Box>
+      </Box> */}
       {useHasAccessToFeature("F005", "P000000008") && (
         <Paper
-          sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
+          sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3, height: "100%" }}
         >
           <CompanyTableStack
             loading={loading}

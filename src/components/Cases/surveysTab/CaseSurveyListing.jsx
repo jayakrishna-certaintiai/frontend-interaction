@@ -5,6 +5,7 @@ import ProjectTableCell from "../../Common/ProjectTableCell";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -59,7 +60,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
     const getSurveyStatusIds = async () => {
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
-        )}/surveytypes`)
+        )}/surveytypes`,Authorization_header())
 
         setAllStatus(res.data.data)
     }
@@ -104,7 +105,8 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: reminderStatusId,
-                }
+                },
+                Authorization_header()
             );
             toast.dismiss();
             toast.success("Remider sent successfully");
@@ -122,7 +124,8 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: revokeStatusId,
-                }
+                },
+                Authorization_header()
             );
             fetchSurveyList();
             toast.success("Access revoked");
@@ -138,7 +141,8 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/updatesurvey`,
                 {
                     surveyStatusId: grantStatusId,
-                }
+                },
+                Authorization_header()
             );
             fetchSurveyList();
             toast.success("Access Granted");

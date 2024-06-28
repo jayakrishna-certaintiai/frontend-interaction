@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { BaseURL } from "../constants/Baseurl";
 import axios from 'axios';
 import FormatDatetime from '../utils/helper/FormatDatetime';
+import { Authorization_header } from '../utils/helper/Constant';
+import { useAuthContext } from './AuthProvider';
 
 
 export const CaseContext = React.createContext();
@@ -13,17 +15,20 @@ export const CaseContextProvider = ({ children }) => {
     const [reqCaseId, setReqCaseId] = React.useState(null);
     const [loading, setLoading] = React.useState(false);
     const [currency, setCurrency] = React.useState(null);
-
+    const { logout } = useAuthContext();
 
 
     const getCaseById = async (id) => {
         try {
             const response1 = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/${id}/casedetails`);
+            )}/${id}/casedetails`, Authorization_header());
             const singleCase = response1?.data?.data?.casedetails;
             setDetailedCase(singleCase);
         } catch (error) {
+            if (error?.response?.data?.logout === true) {
+                logout();
+            }
             console.error("Error fetching case by ID:", error);
         }
     };
@@ -33,7 +38,7 @@ export const CaseContextProvider = ({ children }) => {
         try {
             const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/cases`)
+            )}/cases`, Authorization_header())
             const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
                 caseCode: elemnt.caseCode,
                 caseId: elemnt.caseId,
@@ -54,6 +59,9 @@ export const CaseContextProvider = ({ children }) => {
             setLoading(false);
             return caseList;
         } catch (error) {
+            if (error?.response?.data?.logout === true) {
+                logout();
+            }
             setLoading(false);
         }
     };

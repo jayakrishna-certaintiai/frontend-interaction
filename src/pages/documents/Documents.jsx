@@ -172,28 +172,21 @@ function Documents() {
     formDataToSubmit.append("relationId", formData.relationId);
     formDataToSubmit.append("docType", formData.doc);
 
-    toast.promise(
-      axios
-        .post(apiUrl, formDataToSubmit, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        })
-        .then((response) => {
-          fetchDocuments();
-          handleModalClose();
-          return response;
-        })
-        .catch((error) => {
-          throw error;
-        }),
-      {
-        loading: "Uploading Documents...",
-        success:
-          "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.",
-        error: "Failed to upload document.",
-      }
-    );
+    toast.loading("Uploading Documents...");
+    try {
+      const response = await axios.post(apiUrl, formDataToSubmit, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      fetchDocuments();
+      handleModalClose();
+      toast.dismiss();
+      toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.");
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload document.")
+    }
   };
 
   const isUpload = useHasAccessToFeature("F029", "P000000002");

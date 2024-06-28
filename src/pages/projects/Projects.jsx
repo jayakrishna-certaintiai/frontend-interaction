@@ -14,6 +14,7 @@ import {
   getMonthYear,
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const chartPaperStyle = {
   p: 1,
@@ -47,7 +48,7 @@ function Projects() {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/1/projects-kpi`
+        )}/1/projects-kpi`, Authorization_header()
       );
       setProjectRnd(response1.data.data?.rndPercent?.projectName);
       setRndPercentages(response1.data.data?.rndPercent?.rndPercentage);
@@ -97,9 +98,8 @@ function Projects() {
 
   return (
     <>
-      <Box sx={layoutBoxStyle}>
+      {/* <Box sx={layoutBoxStyle}>
         <Paper sx={chartPaperStyle}>
-          {/* <SingleBarChart title={"R&D Percentage out of Total Expense"} seriesTitle="Total Expense" /> */}
           <BarChart
             title={"R&D Percentage out of Total Expense"}
             categories={projectRnD}
@@ -109,13 +109,10 @@ function Projects() {
           />
         </Paper>
         <Paper sx={chartPaperStyle}>
-          {/* <DoubleBarChart title={"Upcoming Project TTC"} /> */}
           <BarChart
             title={"R&D Expense by Projects(in $)"}
             categories={projectTtc}
             data={ttc}
-            // labels={ttc?.map((item) => getMonthYear(item))}
-            // dataType={"datetime"}
             customLabel={customLabel2}
           />
         </Paper>
@@ -127,7 +124,7 @@ function Projects() {
             customLabel={customLabel3}
           />
         </Paper>
-      </Box>
+      </Box> */}
       {useHasAccessToFeature("F013", "P000000008") && (
         <Paper
           sx={{

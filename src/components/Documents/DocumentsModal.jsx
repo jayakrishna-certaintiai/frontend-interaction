@@ -7,6 +7,7 @@ import ClientSelect from "./ModalComponents/ClientSelect";
 import ProjectSelect from "./ModalComponents/ProjectSelect";
 import DocumentTypeSelect from "./ModalComponents/DocumentSelect";
 import FileUploadBox from "./ModalComponents/FileUploadBox ";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   flexBoxItem: {
@@ -175,7 +176,7 @@ const DocumentsModal = ({
           console.error("Submission error", error);
         });
     } else {
-      
+
     }
   };
 
@@ -243,7 +244,7 @@ const DocumentsModal = ({
       const response = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${id}/get-projects-by-company`
+        )}/${id}/get-projects-by-company`, Authorization_header()
       );
       setCompanyProjects(response.data.data);
     } catch (error) {

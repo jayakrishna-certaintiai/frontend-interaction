@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Table, TableContainer, TablePagination } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -11,6 +11,7 @@ import CompanyTableBody from "./CompanyTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
@@ -60,10 +61,11 @@ function CompanyTableStack({
   loading
 }) {
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  // const [page, setPage] = useState(1);
   const { currentState, setCurrentState } = useContext(ClientContext);
   const { pinnedObject } = usePinnedData();
   const [pinStates, setPinStates] = useState({
@@ -78,11 +80,16 @@ function CompanyTableStack({
     setCurrentPage(newPage);
   };
 
+
+
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
     // setCurrentPage(1);
   };
-
+  const handleChangeRowsPerPage = (event) => {
+    setItemsPerPage(parseInt(event.target.value, 10));
+    setCurrentPage(0);
+  };
   const currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
@@ -173,7 +180,7 @@ function CompanyTableStack({
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
       data: JSON.stringify({ pin: pinString }),
     };
 
@@ -265,6 +272,15 @@ function CompanyTableStack({
             No client found.
           </div>
         )}
+        {/* <TablePagination
+          rowsPerPageOptions={[10, 25, 50, 100]}
+          component="div"
+          count={data?.length}
+          rowsPerPage={itemsPerPage}
+          page={currentPage}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+        /> */}
       </TableContainer>
       <CustomPagination
         currentPage={currentPage}
