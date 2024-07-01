@@ -113,6 +113,13 @@ const styles = {
     fontSize: "13px",
     py: 1,
   },
+  cellCurrencyStyle: {
+    whiteSpace: "nowrap",
+    borderRight: "1px solid #ddd",
+    textAlign: "right",
+    fontSize: "13px",
+    py: 1,
+  },
   headerRowStyle: {
     backgroundColor: "rgba(64, 64, 64, 0.1)",
   },
