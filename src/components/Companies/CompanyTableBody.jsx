@@ -12,6 +12,14 @@ const cellStyle = {
   py: 1,
 };
 
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  fontSize: "13px",
+  py: 1,
+}
+
 const cellLinkStyle = {
   ...cellStyle,
   color: "#00A398",
@@ -35,13 +43,13 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
             </TableCell>
             {/* <PortfolioTableCell name={row?.portfoliosCount || ""} /> */}
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
+            <TableCell sx={currencyCellStyle}>
               {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
               {row?.totalProjectCost
                 ? parseFloat(row?.totalProjectCost).toLocaleString('en-US')
                 : ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
+            <TableCell sx={currencyCellStyle}>
               {row?.totalRnDCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
               {row?.totalRnDCost
                 ? parseFloat(row?.totalRnDCost).toLocaleString('en-US')

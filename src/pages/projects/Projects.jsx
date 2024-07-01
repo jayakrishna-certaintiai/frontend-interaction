@@ -63,12 +63,12 @@ function Projects() {
 
   useEffect(() => {
     fetchProjectKPIData();
-  }, []);
+  }, [Authorization_header]);
 
   useEffect(() => {
     const timeDifference = getTimeDifference(projects, "modifiedTime");
     setLatestUpdateTime(timeDifference);
-  }, [projects]);
+  }, [projects, Authorization_header]);
 
   useEffect(() => {
     setLabelObj(
@@ -77,7 +77,7 @@ function Projects() {
         ttc?.map((item) => getMonthYear(item))
       )
     );
-  }, [ttc]);
+  }, [ttc, Authorization_header]);
 
   const customLabel1 = {
     rotation: 0,

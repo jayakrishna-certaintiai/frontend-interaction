@@ -29,6 +29,8 @@ const layoutBoxStyle = {
   gap: "20px",
 };
 
+
+
 function Companies() {
   const { pinnedObject } = usePinnedData();
   const [data, setData] = useState(null);
@@ -72,7 +74,7 @@ function Companies() {
     } else {
       fetchClientData();
     }
-  }, [currentState]);
+  }, [currentState, Authorization_header]);
 
   const fetchData = async () => {
     try {
@@ -97,7 +99,7 @@ function Companies() {
     setCurrentState(
       pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
     );
-  }, []);
+  }, [Authorization_header]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(data, "createdTime");

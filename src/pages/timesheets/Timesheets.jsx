@@ -127,7 +127,7 @@ function Timesheets() {
     setCurrentState(
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
     );
-  }, []);
+  }, [Authorization_header]);
 
   useEffect(() => {
     const updatedPinStates = {
@@ -177,7 +177,7 @@ function Timesheets() {
     } else {
       fetchTimesheets();
     }
-  }, [currentState]);
+  }, [currentState, Authorization_header]);
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
