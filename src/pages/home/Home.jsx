@@ -118,7 +118,6 @@ function Home() {
     };
 
     fetchData();
-  }, [Authorization_header]);
 
   useEffect(() => {
     const newCompanies = companiWiseMatrix.map(c => c.companyName);
@@ -128,7 +127,8 @@ function Home() {
     const totalExpenseSum = companiWiseMatrix.map(c => c.totalExpenseSum);
     setTotalExpense(totalExpenseSum);
 
-  }, [companiWiseMatrix])
+  }, [localStorage?.getItem("keys"), companiWiseMatrix]);
+
 
   useEffect(() => {
     const fetchData = async () => {
@@ -149,7 +149,9 @@ function Home() {
     };
 
     fetchData();
-  }, [Authorization_header, authState]);
+
+  }, [localStorage?.getItem("keys")]);
+
 
   const customLabel = {
     rotation: 0,

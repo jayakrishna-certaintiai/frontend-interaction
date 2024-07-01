@@ -406,7 +406,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
             sx={styles.uploadButtonStyle}
             onClick={handleAddContact}
           >
-            Add Contact
+            Add Employee
           </Button>
         </Box>
       </Paper>

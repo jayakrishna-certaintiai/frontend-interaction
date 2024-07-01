@@ -21,14 +21,14 @@ const cellLinkStyle = {
   textAlign: "left",
 };
 
-const ContactTableCell = ({ id, name, nameLength=15 }) => {
+const ContactTableCell = ({ id, name, nameLength = 15 }) => {
   const navigate = useNavigate();
 
   const handleClick = (id) => {
 
     (async () => {
       await postRecentlyViewed(id, "contact");
-      navigate(`/contacts/info?contactId=${id}`);
+      navigate(`/employees/info?contactId=${id}`);
     })();
   };
 

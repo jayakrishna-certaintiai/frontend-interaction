@@ -17,6 +17,7 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const tableData = {
     columns: [
@@ -80,7 +81,7 @@ function ProjectTaskDetails(projectIdentifier) {
                 const response = await axios.get(
                     `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
                         "userid"
-                    )}/1/timesheet-logs`
+                    )}/1/timesheet-logs`, Authorization_header()
                 );
                 setTsData(response.data.data);
             } catch (error) {
@@ -89,7 +90,7 @@ function ProjectTaskDetails(projectIdentifier) {
         };
 
         fetchData();
-    }, []);
+    }, [localStorage?.getItem("keys")]);
 
     const getTaskDetails = async () => {
         try {

@@ -94,7 +94,7 @@ function UserRoleManagement() {
 
   useEffect(() => {
     fetchUserRolesInfo();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const handleSaveChangesClick = async () => {
     toast.promise(
@@ -172,7 +172,7 @@ function UserRoleManagement() {
       );
       setselectedAddRoleState(flattenAddRolesData(selectedRoleInfo));
     }
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     if (selectedRole) {

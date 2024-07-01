@@ -127,7 +127,7 @@ function ExistingContact({
 
   useEffect(() => {
     fetchContactList();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     if (companyId && clientList && clientList?.length > 0) {

@@ -188,7 +188,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
       }
     };
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const toggleVisibility = (key) => {
     setVisibility((prevState) => ({

@@ -4,14 +4,10 @@ import "./App.css";
 import Wrapper from "./components/Common/Wrapper";
 import LoginLayout from "./components/Routes/LoginLayout";
 import { useAuthContext } from "./context/AuthProvider";
-import { FilterListContext } from "./context/FiltersListContext";
-import { NotificationContext } from "./context/NotificationContext";
-import Activity from "./pages/activity/Activity";
-import ActivityInfo from "./pages/activity/ActivityInfo";
 import Alerts from "./pages/alerts/Alerts";
 import Companies from "./pages/company/Companies";
 import CompanyInfo from "./pages/company/CompanyInfo";
-import ContactDetails from "./pages/contacts/ContactDetails";
+import EmployeeDetails from "./pages/contacts/ContactDetails";
 import Contacts from "./pages/contacts/Contacts";
 import Documents from "./pages/documents/Documents";
 import ComingSoon from "./pages/filler/ComingSoon";
@@ -22,8 +18,6 @@ import Portfolios from "./pages/portfolios/Portfolios";
 import ProfileSettings from "./pages/profileSettings/ProfileSettings";
 import Projects from "./pages/projects/Projects";
 import ProjectsInfo from "./pages/projects/ProjectsInfo";
-import ReconciliationDetails from "./pages/reconciliations/ReconciliationDetails";
-import Reconciliations from "./pages/reconciliations/Reconciliations";
 import Settings from "./pages/settings/Settings";
 import TimesheetDetails from "./pages/timesheets/TimesheetDetails";
 import Timesheets from "./pages/timesheets/Timesheets";
@@ -102,31 +96,15 @@ function App() {
       isAuth: true,
     },
     {
-      path: "contacts",
+      path: "Employees",
       element: <Contacts />,
       isAuth: useHasAccessToFeature("F033", "P000000003"),
     },
     {
-      path: "contacts/info",
-      element: <ContactDetails />,
+      path: "employees/info",
+      element: <EmployeeDetails />,
       isAuth: true,
     },
-    // {
-    //   path: "workbench",
-    //   element: <Reconciliations />,
-    //   isAuth: useHasAccessToFeature("F030", "P000000003"),
-    // },
-    // {
-    //   path: "workbench/details",
-    //   element: <ReconciliationDetails />,
-    //   isAuth: true,
-    // },
-    // {
-    //   path: "activity",
-    //   element: <Activity />,
-    //   isAuth: useHasAccessToFeature("F023", "P000000003"),
-    // },
-    // { path: "activity/info", element: <ActivityInfo />, isAuth: true },
     {
       path: "documents",
       element: <Documents />,

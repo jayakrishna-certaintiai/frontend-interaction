@@ -50,7 +50,7 @@ function CaseDetails() {
 
   useEffect(() => {
     setSelectedTab("Projects");
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const handleShowSurveyDetails = () => {
     setShowSurveysListing(!showSurveysListing);
@@ -59,14 +59,14 @@ function CaseDetails() {
 
   useEffect(() => {
     getCaseOnLanding();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
-  useEffect(()=>{
+  useEffect(() => {
     const codePoint = parseInt(detailedCase?.currencySymbol, 16);
     const symbol = String.fromCharCode(codePoint);
     setCurrencySymbol(symbol);
     setCurrency(detailedCase?.currency);
-  },[detailedCase]);
+  }, [detailedCase]);
 
   const isDownload = useHasAccessToFeature("F018", "P000000006");
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
@@ -155,7 +155,7 @@ function CaseDetails() {
               downloadPermission={isDownload}
               uploadPermission={isReUpload}
             />
-            <CaseInfoboxTable info={data} currencySymbol={currencySymbol} currency={currency}/>
+            <CaseInfoboxTable info={data} currencySymbol={currencySymbol} currency={currency} />
           </Paper>
           {/* <CaseChevron /> */}
           <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
@@ -174,7 +174,7 @@ function CaseDetails() {
               />
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
-                  <CaseProjectsTab company={detailedCase?.companyId} currencySymbol={currencySymbol} currency={currency}/>
+                  <CaseProjectsTab company={detailedCase?.companyId} currencySymbol={currencySymbol} currency={currency} />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Technical Summary" && (

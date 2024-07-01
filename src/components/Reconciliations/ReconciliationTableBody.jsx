@@ -35,9 +35,6 @@ function ReconciliationTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
-            {/* <TableCell sx={cellLinkStyle}>
-              <Link to="contacts/info">{row?.projectManager || ""}</Link>
-            </TableCell> */}
             <TableCell sx={cellStyle}>{row?.routineHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>

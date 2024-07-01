@@ -98,7 +98,7 @@ function Documents() {
     } else {
       fetchDocuments();
     }
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {

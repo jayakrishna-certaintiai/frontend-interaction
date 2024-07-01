@@ -73,7 +73,7 @@ function TimesheetDetails() {
       }
     };
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const timesheetId = data?.timesheetId;
 
@@ -136,7 +136,7 @@ function TimesheetDetails() {
     setCurrentState(
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =

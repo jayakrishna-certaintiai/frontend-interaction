@@ -226,7 +226,7 @@ const AddDataModal = ({
           }}
         >
           <Typography variant="h6" sx={styles.titleStyle}>
-            Add Contact into Case
+            Add Employee into Case
           </Typography>
           <CancelIcon
             sx={{
@@ -242,7 +242,7 @@ const AddDataModal = ({
           <Box sx={styles.flexBox}>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Choose from existing Contacts"
+                label="Choose from existing Employees"
                 name="contactId"
                 width={styles.textFiled}
                 formik={addProjectFormik}
@@ -293,7 +293,7 @@ const AddDataModal = ({
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1, width: "20px" }}>
               <SelectBox
-              required={true}
+                required={true}
                 label="Choose Role"
                 name="roleId"
                 width={styles.textFiled1}
@@ -304,7 +304,7 @@ const AddDataModal = ({
                 }))}
               />
               <SelectBox
-              required={true}
+                required={true}
                 label="Survey Participation"
                 name="sendSurvey"
                 width={styles.textFiled1}
@@ -315,32 +315,32 @@ const AddDataModal = ({
                 ]}
               />
             </Box>
-            {!projectid && 
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <Box sx={{ width: "100%" }} required={true}>
-                Choose Project<span style={{color:'red'}}>*</span>
+            {!projectid &&
+              <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+                <Box sx={{ width: "100%" }} required={true}>
+                  Choose Project<span style={{ color: 'red' }}>*</span>
 
-                <Select
-                  multiple
-                  sx={{ ...styles.inputBase, border: "none", width: "100%" }}
-                  placeholder="Select projects"
-                  value={selectedProjects}
-                  onChange={(e) => {
-                    setSelectedProjects(e.target.value);
-                    addProjectFormik.setFieldValue(
-                      "associationIds",
-                      e.target.value
-                    );
-                  }}
-                >
-                  {companyProjects?.map((project, index) => (
-                    <MenuItem key={index} value={project.caseProjectId}>
-                      {project.projectName}
-                    </MenuItem>
-                  ))}
-                </Select>
+                  <Select
+                    multiple
+                    sx={{ ...styles.inputBase, border: "none", width: "100%" }}
+                    placeholder="Select projects"
+                    value={selectedProjects}
+                    onChange={(e) => {
+                      setSelectedProjects(e.target.value);
+                      addProjectFormik.setFieldValue(
+                        "associationIds",
+                        e.target.value
+                      );
+                    }}
+                  >
+                    {companyProjects?.map((project, index) => (
+                      <MenuItem key={index} value={project.caseProjectId}>
+                        {project.projectName}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </Box>
               </Box>
-            </Box>
             }
           </Box>
           <Box sx={styles.buttonBox}>
@@ -356,7 +356,7 @@ const AddDataModal = ({
               sx={styles.uploadButtonStyle}
               type="submit"
             >
-              Add Contact
+              Add Employee
             </Button>
           </Box>
         </form>
