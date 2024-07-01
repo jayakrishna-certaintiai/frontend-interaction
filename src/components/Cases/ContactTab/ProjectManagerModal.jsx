@@ -168,12 +168,12 @@ const ProjectManagerModal = ({
           return response;
         })(),
         {
-          loading: "Adding New Contacts to Case...",
+          loading: "Adding New Employees to Case...",
           success: (response) =>
-            response?.data?.message || "Contacts added to Case successfully",
+            response?.data?.message || "Employees added to Case successfully",
           error: (response) =>
             response?.data?.error?.message ||
-            "Failed to adding new Contacts to Case.",
+            "Failed to adding new Employees to Case.",
         }
       );
     }

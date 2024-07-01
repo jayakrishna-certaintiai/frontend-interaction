@@ -164,16 +164,16 @@ function InfoboxHeader({
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Contact...",
-        success: (data) => data?.message || "Contact added successfully",
+        loading: "Adding New Employees...",
+        success: (data) => data?.message || "Employees added successfully",
         error: (error) =>
-          error.response?.data?.error?.message || "Failed to add contact.",
+          error.response?.data?.error?.message || "Failed to add Employees.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Contact addition failed:", error);
+        console.error("Employees addition failed:", error);
       });
   };
 
@@ -227,7 +227,7 @@ function InfoboxHeader({
                 sx={styles.buttonStyle}
                 onClick={() => setModalOpen(!modalOpen)}
               >
-                <AddIcon /> New Contact
+                <AddIcon /> New Employee
               </Button>
             )}
           <ContactModal
@@ -236,30 +236,6 @@ function InfoboxHeader({
             onAddContact={handleAddContact}
             clients={clientsData}
           />
-          {/* {(page === "projects" || page === "companies") && (
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={() => setNoteModal(!noteModal)}
-            >
-              <AddIcon /> New Note
-            </Button>
-          )} */}
-          {/* <AddNoteModal
-            open={noteModal}
-            handleClose={handleNoteModalClose}
-            comId={comId}
-          /> */}
-          {/* {useHasAccessToFeature("F023", "P000000007") &&
-            page === "contacts" && (
-              <Button
-                variant="contained"
-                sx={styles.buttonStyle}
-              // onClick={() => setNoteModal(!noteModal)}
-              >
-                <AddIcon /> New Activity
-              </Button>
-            )} */}
           {useHasAccessToFeature("F023", "P000000007") &&
             page === "reconciliations" && (
               <Button

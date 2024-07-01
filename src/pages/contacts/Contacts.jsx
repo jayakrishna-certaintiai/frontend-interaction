@@ -52,7 +52,7 @@ function Contacts() {
     loading
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
-    "All Contacts": false,
+    "All Employees": false,
     "Recently Viewed": false,
   });
 
@@ -65,13 +65,13 @@ function Contacts() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
     );
   }, []);
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Contacts": pinnedObject.CONT === "ALL",
+      "All Employees": pinnedObject.CONT === "ALL",
       "Recently Viewed": pinnedObject.CONT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -206,9 +206,9 @@ function Contacts() {
       };
 
       const allFalse =
-        !newState["All Contacts"] && !newState["Recently Viewed"];
+        !newState["All Employees"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Contacts"] = true;
+        newState["All Employees"] = true;
       }
 
       return newState;
@@ -249,7 +249,7 @@ function Contacts() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Contacts" ? "ALL" : "RV";
+      const newStateValue = newState === "All Employees" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -277,9 +277,9 @@ function Contacts() {
         >
           <TableIntro
             heading={
-              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
             }
-            btnName={"New Contact"}
+            btnName={"New Employee"}
             page={"contact"}
             data={contactData}
             totalItems={filteredRows?.length || 0}
@@ -288,7 +288,7 @@ function Contacts() {
             onUploadClick={handleUploadClick}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
-            items={["All Contacts", "Recently Viewed"]}
+            items={["All Employees", "Recently Viewed"]}
             onApplyFilters={applyFiltersAndFetch}
             appliedFilters={appliedFilters}
             createPermission={isCreate}
@@ -334,7 +334,7 @@ function Contacts() {
                   minHeight: "380px",
                 }}
               >
-                No contacts found.
+                No Employees found.
               </div>
             )}
           </TableContainer>

@@ -28,18 +28,18 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Case Contact...",
+        loading: "Adding New Case Employees...",
         success: (data) =>
-          data?.message || "Primary Case Contact added successfully",
+          data?.message || "Primary Case Employees added successfully",
         error: (error) =>
           error.response?.data?.error?.message ||
-          "Failed to add Primary Case Contact.",
+          "Failed to add Primary Case Employees.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Primary Case Contact addition failed:", error);
+        console.error("Primary Case Employees addition failed:", error);
       });
   };
 

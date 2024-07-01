@@ -1,4 +1,4 @@
-/******************************************************Company_Contacts***************************************************************************/
+/******************************************************Company_Employees***************************************************************************/
 import AddIcon from "@mui/icons-material/Add";
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
@@ -68,16 +68,16 @@ function CompanyContacts({
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Contact...",
-        success: (data) => data?.message || "Contact added successfully",
+        loading: "Adding New Employees...",
+        success: (data) => data?.message || "Employees added successfully",
         error: (error) =>
-          error.response?.data?.error?.message || "Failed to add contact.",
+          error.response?.data?.error?.message || "Failed to add Employees.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Contact addition failed:", error);
+        console.error("Employees addition failed:", error);
       });
   };
 
@@ -115,7 +115,7 @@ function CompanyContacts({
               onClick={() => setModalOpen(!modalOpen)}
             >
               <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-              New Contact
+              New Employee
             </Button>
           )}
           <ContactModal

@@ -10,12 +10,10 @@ const Navbar = () => {
   const NavbarButtons = [
     { name: "Home", isAuth: true },
     { name: "Clients", isAuth: useHasAccessToFeature("F005", "P000000003") },
-    { name: "Contacts", isAuth: useHasAccessToFeature("F033", "P000000003") },
+    { name: "Employees", isAuth: useHasAccessToFeature("F033", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F013", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F029", "P000000003") },
-    // { name: "Activity", isAuth: useHasAccessToFeature("F023", "P000000003") },
-    // { name: "Workbench", isAuth: useHasAccessToFeature("F030", "P000000003") },
     { name: "Cases", isAuth: useHasAccessToFeature("F018", "P000000003") },
   ];
   const [selectedButton, setSelectedButton] = useState("Home");
@@ -89,7 +87,7 @@ const Navbar = () => {
                     {[
                       // "Clients",
                       // "Projects",
-                      // "Contacts",
+                      // "Employees",
                       // "Portfolios",
                       // "Workflows",
                       // "project-tasks",
@@ -101,15 +99,14 @@ const Navbar = () => {
                       // "Activity",
                       // "Users",
                     ].includes(name) && (
-                      <KeyboardArrowDownIcon sx={iconStyle} />
-                    )}
+                        <KeyboardArrowDownIcon sx={iconStyle} />
+                      )}
                   </Button>
                 );
               }
               return null;
             })}
           </div>
-          {/* </Toolbar> */}
           <div
             style={{ display: "flex", marginTop: "1%", marginRight: "-38px" }}
           ></div>

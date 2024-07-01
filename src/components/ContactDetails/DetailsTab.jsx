@@ -95,12 +95,12 @@ const styles = {
 };
 
 function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
-  const [ detailsVisible, setDetailsVisible ] = useState(false);
-  const [ detailsVisible2, setDetailsVisible2 ] = useState(false);
-  const [ editMode, setEditMode ] = useState(false);
-  const [ errors, setErrors ] = useState({});
+  const [detailsVisible, setDetailsVisible] = useState(false);
+  const [detailsVisible2, setDetailsVisible2] = useState(false);
+  const [editMode, setEditMode] = useState(false);
+  const [errors, setErrors] = useState({});
 
-  const [ editedValues, setEditedValues ] = useState({
+  const [editedValues, setEditedValues] = useState({
     firstName: "",
     lastName: "",
     email: "",
@@ -132,12 +132,12 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
       zipcode: data?.zipcode,
       description: data?.overview,
     });
-  }, [ data ]);
+  }, [data]);
 
   const handleChange = (field, value) => {
     setEditedValues((prevValues) => ({
       ...prevValues,
-      [ field ]: value,
+      [field]: value,
     }));
   };
 
@@ -224,7 +224,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
               transform: detailsVisible ? "rotate(180deg)" : "rotate(0deg)",
             }}
           />
-          Contact
+          Employees
         </Typography>
         {detailsVisible && (
           <>
