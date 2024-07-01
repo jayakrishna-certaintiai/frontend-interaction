@@ -10,6 +10,7 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CaseModalForm from "../../components/Cases/CaseModalForm";
 import { CaseContext } from "../../context/CaseContext";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
@@ -72,7 +73,7 @@ function Cases() {
 
   useEffect(() => {
     getAllCases();
-  }, []);
+  }, [Authorization_header]);
 
 
 
