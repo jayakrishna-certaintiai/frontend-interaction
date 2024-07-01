@@ -93,7 +93,7 @@ function ContactDetails() {
     setCurrentState(
       pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =

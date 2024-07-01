@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { createContext, useEffect, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import { useAuthContext } from "./AuthProvider";
+import { Authorization_header } from "../utils/helper/Constant";
 
 export const NotificationContext = createContext();
 
@@ -19,7 +20,7 @@ export const NotificationProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/home/${localStorage.getItem(
             "userid"
-          )}/welcome-alerts`
+          )}/welcome-alerts`, Authorization_header()
         );
         setNotifData(response.data.data);
         const results = await axios.get(

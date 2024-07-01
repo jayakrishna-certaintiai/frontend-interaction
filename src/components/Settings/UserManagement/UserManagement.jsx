@@ -176,7 +176,7 @@ function UserManagement() {
 
   useEffect(() => {
     fetchUsers();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   let currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,

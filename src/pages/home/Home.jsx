@@ -112,7 +112,7 @@ function Home() {
     };
 
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -132,7 +132,7 @@ function Home() {
     };
 
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const customLabel = {
     rotation: 0,
