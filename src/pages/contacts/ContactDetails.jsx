@@ -41,7 +41,7 @@ function ContactDetails() {
       name: "R&D Expense",
       isAuth: useHasAccessToFeature("F036", "P000000003"),
     },
-    { name: "Wage", isAuth: useHasAccessToFeature("F037", "P000000003") },
+    { name: "Wages", isAuth: useHasAccessToFeature("F037", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Details");
@@ -350,7 +350,7 @@ function ContactDetails() {
                   ? data?.firstName + " " + data?.lastName
                   : ""
               }
-              page={"contacts"}
+              page={"Employees"}
               downloadPermission={isDownload}
             />
             <ContactInfoboxTable data={data} />
@@ -395,7 +395,7 @@ function ContactDetails() {
                   />
                 )}
               {useHasAccessToFeature("F037", "P000000003") &&
-                selectedTab === "Wage" && (
+                selectedTab === "Wages" && (
                   <Salary
                     data={contactSalary}
                     modifiedBy={contactSalary?.modifiedBy}

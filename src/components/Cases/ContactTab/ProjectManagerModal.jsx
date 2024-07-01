@@ -341,7 +341,7 @@ const ProjectManagerModal = ({
               sx={styles.uploadButtonStyle}
               type="submit"
             >
-              Add Contact
+              Add Employee
             </Button>
           </Box>
         </form>

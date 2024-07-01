@@ -149,16 +149,16 @@ function Contacts() {
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Contact...",
-        success: (data) => data?.message || "Contact added successfully",
+        loading: "Adding New Employee...",
+        success: (data) => data?.message || "Employee added successfully",
         error: (error) =>
-          error.response?.data?.error?.message || "Failed to add contact.",
+          error.response?.data?.error?.message || "Failed to add employee.",
       })
       .then(() => {
         fetchContactData();
       })
       .catch((error) => {
-        console.error("Contact addition failed:", error);
+        console.error("Employee addition failed:", error);
       });
   };
 

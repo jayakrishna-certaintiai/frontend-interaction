@@ -133,33 +133,6 @@ function Companies() {
 
   return (
     <div>
-      {/* <Box sx={layoutBoxStyle}>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"R&D Expense Cumulated (% of Total Expense)"}
-            data={percentageRnd}
-            categories={companyData1}
-            customLabel={customLabel1}
-            dataType={"percentage"}
-          />
-        </Paper>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"Uncertain Hours by Company"}
-            data={uncertainHrs}
-            categories={companyData2}
-            customLabel={customLabel3}
-          />
-        </Paper>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"Uncertain Hours by Timesheet"}
-            data={totalUncertainHrs}
-            categories={timesheets}
-            customLabel={customLabel3}
-          />
-        </Paper>
-      </Box> */}
       {useHasAccessToFeature("F005", "P000000008") && (
         <Paper
           sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3, height: "100%" }}

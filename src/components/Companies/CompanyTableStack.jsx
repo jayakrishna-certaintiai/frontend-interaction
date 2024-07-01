@@ -64,7 +64,6 @@ function CompanyTableStack({
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  // const [page, setPage] = useState(1);
   const { currentState, setCurrentState } = useContext(ClientContext);
   const { pinnedObject } = usePinnedData();
   const [pinStates, setPinStates] = useState({
@@ -95,7 +94,7 @@ function CompanyTableStack({
   );
 
   while (currentData?.length < itemsPerPage) {
-    currentData?.push({}); // Push an empty object or a placeholder object
+    currentData?.push({});
   }
 
   const handleUploadClick = () => {
@@ -123,8 +122,6 @@ function CompanyTableStack({
             ?.includes(search?.toLowerCase()) ||
           task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
-        // task?.reconcileRevision?.toString()?.includes(search)
-        // Add more conditions as needed
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

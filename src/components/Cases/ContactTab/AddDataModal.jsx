@@ -226,7 +226,7 @@ const AddDataModal = ({
           }}
         >
           <Typography variant="h6" sx={styles.titleStyle}>
-            Add Contact into Case
+            Add Employee into Case
           </Typography>
           <CancelIcon
             sx={{
@@ -356,7 +356,7 @@ const AddDataModal = ({
               sx={styles.uploadButtonStyle}
               type="submit"
             >
-              Add Contact
+              Add Employee
             </Button>
           </Box>
         </form>

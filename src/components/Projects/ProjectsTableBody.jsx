@@ -1,10 +1,7 @@
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
-import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
-import ContactTableCell from "../Common/ContactTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
-import PortfolioTableCell from "../Common/PortfolioTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -32,7 +29,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             {/* <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.spocName || ""}
             </TableCell>
             <TableCell sx={cellStyle}>

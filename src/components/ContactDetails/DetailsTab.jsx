@@ -272,22 +272,6 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
         )}
       </Box>
 
-      {/* <Box sx={styles.buttonBox}>
-          <Button
-            variant="contained"
-            sx={styles.buttonStyle}
-            // onClick={handleClose}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            sx={styles.uploadButtonStyle}
-            // onClick={handleAddContact}
-          >
-            Add Contact
-          </Button>
-        </Box> */}
       <Toaster />
     </Box>
   );
