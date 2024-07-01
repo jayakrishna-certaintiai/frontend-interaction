@@ -12,11 +12,12 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { CaseContext } from "../../context/CaseContext";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
-import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
+// import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
 import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuestionDetails";
 import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction"
+import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
@@ -175,6 +176,7 @@ function CaseDetails() {
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
                   <CaseProjectsTab company={detailedCase?.companyId} currencySymbol={currencySymbol} currency={currency} />
+                
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Technical Summary" && (

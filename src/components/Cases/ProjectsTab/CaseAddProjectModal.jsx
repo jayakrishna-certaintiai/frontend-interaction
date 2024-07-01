@@ -24,7 +24,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import { CaseContext } from "../../../context/CaseContext";
-import { Authorization_header } from "../../../utils/helper/Constant";
+import { Authorization_header} from "../../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -112,6 +112,13 @@ const styles = {
         fontSize: "13px",
         py: 1,
     },
+    currencyCellStyle: {
+        whiteSpace: "nowrap",
+        borderRight: "1px solid #ddd",
+        textAlign: "right",
+        fontSize: "13px",
+        py: 1,
+    },
     headerRowStyle: {
         backgroundColor: "rgba(64, 64, 64, 0.1)",
     },
@@ -174,7 +181,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     useEffect(() => {
         fetchData();
-    }, [localStorage?.getItem("keys")]);
+    }, []);
 
     const handleAddProjectModal = () => {
         setSelected([]);
@@ -459,14 +466,14 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalEfforts || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalCosts ? `${currencySymbol}${row.totalCosts}` : ""}
+                                            <TableCell sx={styles?.currencyCellStyle}>
+                                                {row?.totalCosts? `${currencySymbol}${row.totalCosts}` : ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalRnDCosts ? `${currencySymbol}${row?.totalRnDCosts}` : ""}
+                                            <TableCell sx={styles?.currencyCellStyle}>
+                                                {row?.totalRnDCosts? `${currencySymbol}${row?.totalRnDCosts}` :""}
                                             </TableCell>
                                         </TableRow>
                                     );
