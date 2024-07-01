@@ -131,7 +131,7 @@ function CompanyInfo() {
     setCurrentState(
       pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
@@ -223,7 +223,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     fetchCompanyContacts();
-  }, [])
+  }, [localStorage?.getItem("keys")])
 
   useEffect(() => {
     if (companyId) {

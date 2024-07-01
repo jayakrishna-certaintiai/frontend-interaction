@@ -120,7 +120,7 @@ function Portfolios() {
     setCurrentState(
       pinnedObject?.PORT === "RV" ? "Recently Viewed" : "All Portfolios"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const updatedPinStates = {

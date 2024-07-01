@@ -89,7 +89,7 @@ function BasicDetails({
       }
     };
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
   return (
     <Box sx={styles.flexBox}>
       <Typography sx={styles.textStyle}>Basic Details</Typography>

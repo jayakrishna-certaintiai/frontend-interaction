@@ -138,7 +138,7 @@ function ProjectsInfo() {
   useEffect(() => {
     setProjectId(ProjectId);
     setSelectedTab(SelectedTab || "Financial");
-  }, [])
+  }, [localStorage?.getItem("keys")])
 
 
   const handleSelectedTab = (tab) => {
@@ -291,7 +291,7 @@ function ProjectsInfo() {
     setCurrentState(
       pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =

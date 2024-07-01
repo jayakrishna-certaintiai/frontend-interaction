@@ -156,7 +156,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
     setCurrentState(
       pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {

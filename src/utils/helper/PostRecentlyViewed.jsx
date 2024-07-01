@@ -17,7 +17,7 @@ export const postRecentlyViewed = async (viewedId, viewedEntity) => {
     data: data,
     headers: {
       "Content-Type": "application/json",
-      'Authorization': `Bearer ${token_obj.accessToken}`
+      'Authorization': `Bearer ${token_obj?.accessToken}`
     },
   };
 

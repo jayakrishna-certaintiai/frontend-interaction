@@ -146,7 +146,7 @@ function InfoboxHeader({
 
   useEffect(() => {
     fetchCompanyData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
