@@ -94,7 +94,7 @@ function Contacts() {
     } else {
       fetchContactData();
     }
-  }, [currentState]);
+  }, [currentState, Authorization_header]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
