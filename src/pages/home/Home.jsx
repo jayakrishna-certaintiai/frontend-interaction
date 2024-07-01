@@ -118,6 +118,7 @@ function Home() {
     };
 
     fetchData();
+  },[localStorage?.getItem("keys")])
 
   useEffect(() => {
     const newCompanies = companiWiseMatrix.map(c => c.companyName);
