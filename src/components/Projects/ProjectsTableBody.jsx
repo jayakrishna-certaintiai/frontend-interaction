@@ -14,6 +14,14 @@ const cellStyle = {
   py: 1,
 };
 
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  fontSize: "13px",
+  py: 1,
+}
+
 const cellLinkStyle = {
   ...cellStyle,
   color: "#00A398",
@@ -35,16 +43,17 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>
               {row?.spocName || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
               {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.TotalExpense
-                ? parseFloat(row?.TotalExpense).toLocaleString('en-US')
+                ? parseFloat(parseFloat(row.TotalExpense).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
               {row?.RnDExpenseCumulative && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.RnDExpenseCumulative
-                ? parseFloat(row?.RnDExpenseCumulative?.toLocaleString('en-US'))?.toFixed(2)
+                ? 
+                parseFloat(parseFloat(row.RnDExpenseCumulative).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
             {/* <TableCell
