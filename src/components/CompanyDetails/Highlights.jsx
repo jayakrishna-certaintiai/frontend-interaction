@@ -17,7 +17,7 @@ const styles = {
   },
 };
 
-function Highlights({ data, totalExpense, totalBudget, rndExpense, date }) {
+function Highlights({ data, totalExpense, rndExpense, date }) {
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
@@ -51,7 +51,6 @@ function Highlights({ data, totalExpense, totalBudget, rndExpense, date }) {
         </Box>
         <Box sx={{ px: 1 }}>
           <LineChart
-            totalBudget={totalBudget}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
             date={date}

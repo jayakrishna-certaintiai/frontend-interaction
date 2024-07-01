@@ -24,7 +24,7 @@ export const ContactProvider = ({ children }) => {
     useState(false);
   const [isContactFilterApplied, setIsContactFilterApplied] = useState(false);
   const [currentState, setCurrentState] = useState(
-    pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+    pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
   );
   const { logout } = useAuthContext();
 

@@ -41,7 +41,7 @@ function ContactDetails() {
       name: "R&D Expense",
       isAuth: useHasAccessToFeature("F036", "P000000003"),
     },
-    { name: "Salary", isAuth: useHasAccessToFeature("F037", "P000000003") },
+    { name: "Wages", isAuth: useHasAccessToFeature("F037", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Details");
@@ -69,7 +69,7 @@ function ContactDetails() {
   } = useContext(ContactContext);
   const [latestRnDUpdateTime, setLatestRnDUpdateTime] = useState("Just now");
   const [pinStates, setPinStates] = useState({
-    "All Contacts": false,
+    "All Employees": false,
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -91,7 +91,7 @@ function ContactDetails() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
     );
   }, []);
 
@@ -222,7 +222,7 @@ function ContactDetails() {
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Contacts": pinnedObject.CONT === "ALL",
+      "All Employees": pinnedObject.CONT === "ALL",
       "Recently Viewed": pinnedObject.CONT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -241,9 +241,9 @@ function ContactDetails() {
       };
 
       const allFalse =
-        !newState["All Contacts"] && !newState["Recently Viewed"];
+        !newState["All Employees"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Contacts"] = true;
+        newState["All Employees"] = true;
       }
 
       return newState;
@@ -284,7 +284,7 @@ function ContactDetails() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Contacts" ? "ALL" : "RV";
+      const newStateValue = newState === "All Employees" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -314,12 +314,12 @@ function ContactDetails() {
         >
           <SearchboxHeader
             type={
-              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
             }
             data={filteredRows}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
-            items={["All Contacts", "Recently Viewed"]}
+            items={["All Employees", "Recently Viewed"]}
             page="contact"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F033", "P000000009")}
@@ -350,7 +350,7 @@ function ContactDetails() {
                   ? data?.firstName + " " + data?.lastName
                   : ""
               }
-              page={"contacts"}
+              page={"Employees"}
               downloadPermission={isDownload}
             />
             <ContactInfoboxTable data={data} />
@@ -395,7 +395,7 @@ function ContactDetails() {
                   />
                 )}
               {useHasAccessToFeature("F037", "P000000003") &&
-                selectedTab === "Salary" && (
+                selectedTab === "Wages" && (
                   <Salary
                     data={contactSalary}
                     modifiedBy={contactSalary?.modifiedBy}

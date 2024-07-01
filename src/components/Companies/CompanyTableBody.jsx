@@ -7,7 +7,7 @@ import PortfolioTableCell from "../Common/PortfolioTableCell";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
-  textAlign: "center",
+  textAlign: "left",
   fontSize: "13px",
   py: 1,
 };
@@ -22,9 +22,8 @@ const currencyCellStyle = {
 
 const cellLinkStyle = {
   ...cellStyle,
-  color: "#00A398",
-  textDecoration: "underline",
-  cursor: "pointer",
+  textAlign: "right",
+  color: "#00A398"
 };
 
 function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
@@ -33,15 +32,13 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>
-              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
-            <TableCell sx={cellLinkStyle}>
-              <Link to="/projects">{row?.projectsCount || ""}</Link>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
+              <Link to="/projects">
+                <span style={{ color: "#00A398", textDecoration: "underline", cursor: "pointer" }}>{row?.projectsCount || ""}</span>
+              </Link>
             </TableCell>
-            {/* <PortfolioTableCell name={row?.portfoliosCount || ""} /> */}
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
@@ -55,11 +52,11 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
                 ? parseFloat(row?.totalRnDCost).toLocaleString('en-US')
                 : ""}
             </TableCell>
-            <TableCell sx={cellLinkStyle}>
-              <Link to="/contacts/info">{row?.primaryContact || ""}</Link>
+            <TableCell sx={cellStyle}>
+              <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+            <TableCell sx={cellStyle}>
               {row?.email || ""}
             </TableCell>
           </TableRow>

@@ -39,7 +39,7 @@ function CompanyInfo() {
   const arr = [
     { name: "Highlights", isAuth: useHasAccessToFeature("F006", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F007", "P000000003") },
-    { name: "Contacts", isAuth: useHasAccessToFeature("F011", "P000000003") },
+    { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     { name: "Users", isAuth: true },
@@ -505,7 +505,7 @@ function CompanyInfo() {
                   />
                 )}
               {useHasAccessToFeature("F011", "P000000003") &&
-                selectedTab === "Contacts" && (
+                selectedTab === "Employees" && (
                   <CompanyContacts
                     data={companyContacts}
                     latestUpdateTime={latestContactUpdateTime?.difference}

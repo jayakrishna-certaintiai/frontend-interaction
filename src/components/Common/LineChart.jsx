@@ -3,7 +3,7 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { Box } from "@mui/material";
 
-const LineChart = ({ totalExpense, totalBudget, rndExpense, date, symbol }) => {
+const LineChart = ({ totalExpense, rndExpense, date, symbol }) => {
   const options = {
     chart: {
       type: "spline", // Smooth lines

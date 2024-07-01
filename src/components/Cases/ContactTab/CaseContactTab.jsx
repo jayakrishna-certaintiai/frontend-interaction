@@ -47,8 +47,7 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
     setLoading(true);
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
-          detailedCase?.caseId
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
         }/contacts`
       );
       setContactList(response1?.data.data);
@@ -68,9 +67,9 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
     setModalOpen(false);
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     setFilterContact(contactList?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage));
-  },[page,rowsPerPage]);
+  }, [page, rowsPerPage]);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -93,7 +92,7 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Box sx={{ mt: "10px" }}>
-            <b>Case Contacts :</b>
+            <b>Case Employees :</b>
           </Box>
           {useHasAccessToFeature("F011", "P000000007") && (
             <Button
@@ -123,48 +122,48 @@ function CaseContactTab({ data, comId, caseId, fetchCompanyContacts }) {
       </Box>
       <Box>
         <TableContainer
-         sx={{ height: 300 }}
+          sx={{ height: 300 }}
         >
-          <Table  aria-label="simple table">
+          <Table aria-label="simple table">
             <TableHeader tableData={tableData} />
             <CaseContactDetails
               data={filteredContact}
             />
           </Table>
           {loading && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginTop: "50px",
-                  minHeight: "380px",
-                }}
-              >
-                <CircularProgress sx={{ color: "#00A398" }} />
-              </div>
-            )}
-            {contactList?.length === 0 && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginTop: "50px",
-                  minHeight: "380px",
-                }}
-              >
-                No contact found. Please add conatct.
-              </div>
-            )}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                marginTop: "50px",
+                minHeight: "380px",
+              }}
+            >
+              <CircularProgress sx={{ color: "#00A398" }} />
+            </div>
+          )}
+          {contactList?.length === 0 && (
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                marginTop: "50px",
+                minHeight: "380px",
+              }}
+            >
+              No contact found. Please add conatct.
+            </div>
+          )}
         </TableContainer>
         <TablePagination
-            rowsPerPageOptions={[5, 10, 25]}
-            component="div"
-            count={contactList?.length}
-            rowsPerPage={rowsPerPage}
-            page={page}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
+          rowsPerPageOptions={[5, 10, 25]}
+          component="div"
+          count={contactList?.length}
+          rowsPerPage={rowsPerPage}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+        />
       </Box>
       <Toaster />
     </>

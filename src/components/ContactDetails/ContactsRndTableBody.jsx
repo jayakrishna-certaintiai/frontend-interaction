@@ -25,7 +25,7 @@ const tableData = {
     "Total R&D Hours",
     "Hourly Rate",
     "R&D Expense",
-   
+
   ],
   rows: [
     {
@@ -42,8 +42,8 @@ const tableData = {
 
 const ContactsRndTableBody = ({ filledRows = [] }) => {
 
-  const [ anchorEl, setAnchorEl ] = useState(null);
-  const [ selectedIndex, setSelectedIndex ] = useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
 
   const handleClick = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -70,20 +70,6 @@ const ContactsRndTableBody = ({ filledRows = [] }) => {
             <TableCell sx={cellStyle}>{row?.respondedBy || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.version || ""}</TableCell>
-            {/* <TableCell sx={cellStyle}>
-              <MoreVertIcon
-                sx={{ color: '#9F9F9F', cursor: 'pointer', transform: selectedIndex !== rowIndex ? 'none' : 'rotate(90deg)' }}
-                onClick={(event) => handleClick(event, rowIndex)}
-              />
-              <Menu
-                anchorEl={anchorEl}
-                open={Boolean(anchorEl) && selectedIndex === rowIndex}
-                onClose={handleClose}
-              >
-                <MenuItem onClick={handleClose}>Send Reminder</MenuItem>
-                <MenuItem onClick={handleClose}>Revoke Access</MenuItem>
-              </Menu>
-            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>
