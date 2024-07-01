@@ -18,7 +18,6 @@ const tableData = {
     "Client Name",
     "Client ID",
     "Total Projects",
-    // "Portfolios",
     "Billing Country",
     "Total Expense",
     "Total R&D Expense",
@@ -49,7 +48,6 @@ const tableData = {
       phone: "(632) 782-2619",
       mail: "col.trisha@btca.com",
     },
-    // ...add more rows as needed
   ],
 };
 

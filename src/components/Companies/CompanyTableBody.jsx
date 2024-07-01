@@ -25,23 +25,21 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>
-              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
             <TableCell sx={cellLinkStyle}>
-              <Link to="/projects">{row?.projectsCount || ""}</Link>
+              <Link to="/projects">
+                <span style={{ color: "#00A398" }}>{row?.projectsCount || ""}</span>
+              </Link>
             </TableCell>
-            {/* <PortfolioTableCell name={row?.portfoliosCount || ""} /> */}
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
+            <TableCell sx={{ ...cellStyle, textAlign: "right", color: "#FD5707" }}>
               {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
               {row?.totalProjectCost
                 ? parseFloat(row?.totalProjectCost).toLocaleString('en-US')
                 : ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
+            <TableCell sx={{ ...cellStyle, textAlign: "right", color: "#FD5707" }}>
               {row?.totalRnDCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
               {row?.totalRnDCost
                 ? parseFloat(row?.totalRnDCost).toLocaleString('en-US')
