@@ -204,7 +204,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 "userid"
             )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects }, Authorization_header());
             toast.dismiss();
-            toast.success("Survey send successfully...");
+            toast.success("Survey sent successfully...");
             fetchSurveyList();
             setCode(true);
         } catch (error) {
