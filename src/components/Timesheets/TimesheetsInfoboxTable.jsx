@@ -69,7 +69,7 @@ function TimesheetInfoboxTable({ info }) {
                     cursor: "pointer",
                   }}
                 >
-                  <Link to="/contacts/info">{info?.uploadedBy}</Link>
+                  <Link to="/employees/info">{info?.uploadedBy}</Link>
                 </TableCell>
               </TableRow>
             </TableBody>

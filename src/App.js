@@ -11,7 +11,7 @@ import ActivityInfo from "./pages/activity/ActivityInfo";
 import Alerts from "./pages/alerts/Alerts";
 import Companies from "./pages/company/Companies";
 import CompanyInfo from "./pages/company/CompanyInfo";
-import ContactDetails from "./pages/contacts/ContactDetails";
+import EmployeeDetails from "./pages/contacts/ContactDetails";
 import Contacts from "./pages/contacts/Contacts";
 import Documents from "./pages/documents/Documents";
 import ComingSoon from "./pages/filler/ComingSoon";
@@ -107,8 +107,8 @@ function App() {
       isAuth: useHasAccessToFeature("F033", "P000000003"),
     },
     {
-      path: "contacts/info",
-      element: <ContactDetails />,
+      path: "employees/info",
+      element: <EmployeeDetails />,
       isAuth: true,
     },
     {

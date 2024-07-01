@@ -164,16 +164,16 @@ function InfoboxHeader({
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Employees...",
-        success: (data) => data?.message || "Employees added successfully",
+        loading: "Adding New Employee...",
+        success: (data) => data?.message || "Employee added successfully",
         error: (error) =>
-          error.response?.data?.error?.message || "Failed to add Employees.",
+          error.response?.data?.error?.message || "Failed to add Employee.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Employees addition failed:", error);
+        console.error("Employee addition failed:", error);
       });
   };
 
