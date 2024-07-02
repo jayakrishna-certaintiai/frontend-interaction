@@ -18,6 +18,8 @@ const styles = {
     border: "1px solid #E4E4E4",
     pl: 1,
     mb: 1,
+    textAlign: "right",
+    alignItems: "right",
   },
 };
 
