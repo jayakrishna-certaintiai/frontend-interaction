@@ -56,7 +56,6 @@ function CompanyInfo() {
   const [companyHighlights, setCompanyHighlights] = useState(null);
   const [totalBudget, setTotalBudget] = useState(null);
   const [totalExpense, setTotalExpense] = useState(null);
-  const [details, setDetails] = useState(null);
   const [rndExpense, setRndExpense] = useState(null);
   const [date, setDate] = useState(null);
   const [search, setSearch] = useState("");
@@ -202,32 +201,21 @@ function CompanyInfo() {
         `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`, Authorization_header()
       );
 
-      setCompanyHighlights(response4?.data?.data);
-      const totalExpenseNumbers = response4?.data?.data?.totalExpense?.map(expense => parseInt(expense, 10)) || [0];
-      setTotalExpense(totalExpenseNumbers);
-      const TotalBudgetNumbers = response4?.data?.data?.totalBudget?.map(expense => parseInt(expense, 10)) || [0];
-      setTotalBudget(TotalBudgetNumbers);
-      const projectRnDExpenseNumbers = response4?.data?.data?.rndExpenseCumulative?.map(expense => parseInt(expense, 10)) || [0];
-      setRndExpense(projectRnDExpenseNumbers);
-      setDate(response4?.data?.data?.projectDate);
-      setDetails(response4?.data?.data);
-
-      // setCompanyHighlights(response4.data.data);
-      // if (response4.data.data && response4.data.data.kpi) {
-      //   setTotalBudget(
-      //     response4.data.data?.kpi?.map((item) => parseFloat(item?.totalBudget))
-      //   );
-      //   setTotalExpense(
-      //     response4.data.data?.kpi?.map((item) => parseFloat(item?.totalExpense))
-      //   );
-      //   setRndExpense(
-      //     response4.data.data?.kpi?.map((item) => parseFloat(item?.rndExpenseCumulative))
-      //   );
-      //   setDate(
-      //     response4.data.data.kpi.map((item) => `${item.month}/${item.year}`)
-      //   );
-      //   setDetails(response4?.data?.data);
-      // }
+      setCompanyHighlights(response4.data.data);
+      if (response4.data.data && response4.data.data.kpi) {
+        setTotalBudget(
+          response4.data.data?.kpi?.map((item) => parseFloat(item?.totalBudget))
+        );
+        setTotalExpense(
+          response4.data.data?.kpi?.map((item) => parseFloat(item?.totalExpense))
+        );
+        setRndExpense(
+          response4.data.data?.kpi?.map((item) => parseFloat(item?.rndExpenseCumulative))
+        );
+        setDate(
+          response4.data.data.kpi.map((item) => `${item.month}/${item.year}`)
+        );
+      }
     } catch (error) {
       console.error(error);
     }
@@ -427,9 +415,6 @@ function CompanyInfo() {
     }
   }, [pinStates]);
 
-  const codePoint = parseInt(details?.overview[0]?.currencySymbol, 16);
-  const currencySymbol = String.fromCharCode(codePoint);
-
   return (
     <>
       <Box
@@ -504,7 +489,6 @@ function CompanyInfo() {
               {useHasAccessToFeature("F006", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <Highlights
-                    currencySymbol={currencySymbol}
                     data={companyHighlights}
                     totalBudget={sortedData?.sortedTotalBudgets?.toLocaleString('en-US')}
                     totalExpense={sortedData?.sortedTotalExpenses?.toLocaleString('en-US')}

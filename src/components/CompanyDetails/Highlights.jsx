@@ -54,7 +54,7 @@ function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.highlights?.[0]?.rndExpenseCumulative?.toLocaleString() || ""}`}
+              value={`${currencySymbol} ${data?.highlights?.[0]?.rndExpenseCumulative?.toLocaleString() || ""}`}
               disabled
             />
           </Box>
