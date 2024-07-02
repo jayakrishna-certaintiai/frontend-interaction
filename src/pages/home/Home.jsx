@@ -191,6 +191,8 @@ function Home() {
               customLabel={customLabel1}
               dataType={"percentage"}
               labels={companies}
+              xaxis={"companies"}
+              yaxis={"Total RnD Expenses"}
             />
           </Paper>
           <Paper sx={chartPaperStyle}>
@@ -200,6 +202,8 @@ function Home() {
               categories={companies}
               redirect={false}
               customLabel={customLabel}
+              xaxis={"companies"}
+              yaxis={"Total Expenses"}
             />
           </Paper>
           {/* <Paper sx={chartPaperStyle}>
