@@ -17,7 +17,7 @@ const styles = {
   },
 };
 
-function Highlights({ data, totalExpense, rndExpense, date }) {
+function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
@@ -35,9 +35,19 @@ function Highlights({ data, totalExpense, rndExpense, date }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.highlights?.[0]?.totalExpense?.toLocaleString() || ""}`}
+              value={`${currencySymbol} ${data?.highlights?.[0]?.totalExpense?.toLocaleString() || ""}`}
               disabled
             />
+            {/* <InputBase
+              sx={styles.inputBase}
+              value={
+                data?.totalExpense
+                  ? `${String.fromCharCode(parseInt(data?.currencySymbol, 16))} ${parseFloat(data?.highlights?.[0]?.totalExpense).toLocaleString() || ""}}`
+                  : ''
+              }
+              disabled
+            /> */}
+
           </Box>
           <Box>
             <InputLabel sx={styles.label}>R&D Expenses</InputLabel>
@@ -51,6 +61,7 @@ function Highlights({ data, totalExpense, rndExpense, date }) {
         </Box>
         <Box sx={{ px: 1 }}>
           <LineChart
+            currencySymbol={currencySymbol}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
             date={date}
