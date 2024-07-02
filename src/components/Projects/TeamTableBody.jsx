@@ -12,6 +12,14 @@ const cellStyle = {
   fontSize: "12px",
 };
 
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  py: 1.5,
+  fontSize: "12px",
+}
+
 const cellLinkStyle = {
   ...cellStyle,
   color: "#00A398",
@@ -34,10 +42,10 @@ function TeamTableBody({ filledRows, rowsPerPage, symbol }) {
               {row?.contactFirstName && row?.contactFirstName + " " + row?.contactLastName}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
-            <TableCell sx={cellStyle}>{`${symbol}${row?.hourlyRate?.toLocaleString('en-US') || ""} `}</TableCell>
+            <TableCell sx={currencyCellStyle}>{`${symbol}${row?.hourlyRate?.toLocaleString('en-US') || ""} `}</TableCell>
             <TableCell sx={cellStyle}>{row?.totalHours?.toLocaleString('en-US') || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.rndHours?.toLocaleString('en-US') || ""}</TableCell>
-            <TableCell sx={cellStyle}>{`${symbol}${row?.rndCost?.toLocaleString('en-US') || ""}`}</TableCell>
+            <TableCell sx={currencyCellStyle}>{`${symbol}${row?.rndCost?.toLocaleString('en-US') || ""}`}</TableCell>
           </TableRow>
         ))}
       </TableBody>
