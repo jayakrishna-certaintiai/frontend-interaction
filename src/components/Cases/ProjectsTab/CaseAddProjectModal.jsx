@@ -112,6 +112,13 @@ const styles = {
         fontSize: "13px",
         py: 1,
     },
+    currencyCellStyle: {
+        whiteSpace: "nowrap",
+        borderRight: "1px solid #ddd",
+        textAlign: "right",
+        fontSize: "13px",
+        py: 1,
+    },
     headerRowStyle: {
         backgroundColor: "rgba(64, 64, 64, 0.1)",
     },
@@ -459,13 +466,13 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalEfforts || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            <TableCell sx={styles?.currencyCellStyle}>
                                                 {row?.totalCosts ? `${currencySymbol}${row.totalCosts}` : ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            <TableCell sx={styles?.currencyCellStyle}>
                                                 {row?.totalRnDCosts ? `${currencySymbol}${row?.totalRnDCosts}` : ""}
                                             </TableCell>
                                         </TableRow>

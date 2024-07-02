@@ -11,6 +11,13 @@ const cellStyle = {
     py: 1.5,
     fontSize: "12px",
 };
+const currencyCellStyle = {
+    whiteSpace: "nowrap",
+    borderRight: "1px solid #ddd",
+    textAlign: "right",
+    py: 1.5,
+    fontSize: "12px",
+};
 
 const cellLinkStyle = {
     ...cellStyle,
@@ -53,18 +60,18 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
                             )}
                         </TableCell>
                         {/* <TableCell sx={cellStyle}>{row?.rndClassification || ""}</TableCell> */}
-                        <TableCell sx={cellStyle}>
+                        <TableCell sx={currencyCellStyle}>
                             {symbol}{row?.taskHourlyRate
                                 ? parseFloat(row?.taskHourlyRate?.toLocaleString('en-US'))?.toFixed(2)
                                 : ""}
                         </TableCell>
                         <TableCell sx={cellStyle}>{row?.taskEffort?.toLocaleString('en-US') || ""}</TableCell>
-                        <TableCell sx={cellStyle}>
+                        <TableCell sx={currencyCellStyle}>
                             {symbol}{row?.taskTotalExpense
                                 ? parseFloat(row?.taskTotalExpense?.toLocaleString('en-US'))?.toFixed(2)
                                 : ""}
                         </TableCell>
-                        <TableCell sx={cellStyle}>
+                        <TableCell sx={currencyCellStyle}>
                             {symbol}{row?.RnDExpense ? parseFloat(row?.RnDExpense?.toLocaleString('en-US'))?.toFixed(2) : "0"}
                         </TableCell>
                         <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>

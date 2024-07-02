@@ -436,13 +436,13 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                         <TableCell sx={styles?.cellStyle}>
                           {row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : ""}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : ""}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
