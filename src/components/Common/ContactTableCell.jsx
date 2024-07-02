@@ -1,4 +1,3 @@
-/********************************************************CONTACT TABLE CELL***********************************************************/
 import { TableCell, Tooltip } from "@mui/material";
 import React from "react";
 import { useNavigate } from "react-router-dom";
@@ -21,7 +20,7 @@ const cellLinkStyle = {
   textAlign: "left",
 };
 
-const ContactTableCell = ({ id, name, nameLength = 15 }) => {
+const ContactTableCell = ({ id, name, nameLength = 30 }) => {
   const navigate = useNavigate();
 
   const handleClick = (id) => {
