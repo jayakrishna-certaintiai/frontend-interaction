@@ -366,7 +366,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
-                      textAlign: "left",
+                      textAlign: "right",
                       backgroundColor: "#ECECEC",
                     }}
                   >

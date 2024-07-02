@@ -24,7 +24,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import { CaseContext } from "../../../context/CaseContext";
-import { Authorization_header } from "../../../utils/helper/Constant";
+import { Authorization_header} from "../../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -181,7 +181,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     useEffect(() => {
         fetchData();
-    }, [localStorage?.getItem("keys")]);
+    }, []);
 
     const handleAddProjectModal = () => {
         setSelected([]);
@@ -467,13 +467,17 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 {row?.totalEfforts || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.currencyCellStyle}>
-                                                {row?.totalCosts ? `${currencySymbol}${row.totalCosts}` : ""}
+
+                                                {row?.totalCosts? `${currencySymbol}${row.totalCosts}` : ""}
+
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.currencyCellStyle}>
-                                                {row?.totalRnDCosts ? `${currencySymbol}${row?.totalRnDCosts}` : ""}
+
+                                                {row?.totalRnDCosts? `${currencySymbol}${row?.totalRnDCosts}` :""}
+
                                             </TableCell>
                                         </TableRow>
                                     );
