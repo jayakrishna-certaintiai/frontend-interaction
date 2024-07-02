@@ -379,8 +379,18 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.projectName || "")}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.status || "")}
+                                            </TableCell> */}
+                                            <TableCell sx={styles?.cellStyle}>
+
+                                                {row?.status
+                                                    ? row?.status
+                                                        .toLowerCase()
+                                                        .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                                                        .trim()
+                                                    : ""}
+
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.sentDate || "")}
