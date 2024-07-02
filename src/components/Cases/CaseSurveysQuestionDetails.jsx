@@ -21,21 +21,21 @@ const styles = {
 };
 
 const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId, reminderStatusId }) => {
-    const [ answers, setAnswers ] = useState([]);
+    const [answers, setAnswers] = useState([]);
     const { detailedCase } = useContext(CaseContext);
-    const [ surveySentTo, setSurveySentTo ] = useState(null);
-    const [ surveySentOn, setSurveySentOn ] = useState(null);
-    const [ surveyStatus, setSurveyStatus ] = useState(null);
-    const [ surveyResponseDate, setSurveyResponseDate ] = useState(null);
-    const [ questionAnswer, setQuestionAnswer ] = useState([]);
-    const [ surveyCode, setSurveyCode ] = useState(null);
-    const [ projectId, setProjectId ] = useState(null);
-    const [ projectName, setProjectName ] = useState(null);
-    const [ loading, setLoading ] = useState(false);
+    const [surveySentTo, setSurveySentTo] = useState(null);
+    const [surveySentOn, setSurveySentOn] = useState(null);
+    const [surveyStatus, setSurveyStatus] = useState(null);
+    const [surveyResponseDate, setSurveyResponseDate] = useState(null);
+    const [questionAnswer, setQuestionAnswer] = useState([]);
+    const [surveyCode, setSurveyCode] = useState(null);
+    const [projectId, setProjectId] = useState(null);
+    const [projectName, setProjectName] = useState(null);
+    const [loading, setLoading] = useState(false);
 
     const handleAnswerChange = (e, index) => {
-        const newAnswers = [ ...answers ];
-        newAnswers[ index ].ans = e.target.value;
+        const newAnswers = [...answers];
+        newAnswers[index].ans = e.target.value;
         setAnswers(newAnswers);
     };
 
@@ -45,7 +45,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
             try {
                 const caseId = detailedCase.caseId;
                 const surveyId = selectedSurveyId;
-                const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/surveydetails`);
+                const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${surveyId}/surveydetails`, Authorization_header());
                 const surveyDetails = res?.data?.data?.surveyDetails;
                 setSurveySentTo(surveyDetails?.sentTo);
                 setSurveySentOn(surveyDetails?.sendOn);
@@ -66,7 +66,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
         if (detailedCase && selectedSurveyId) {
             getCaseDetailsByCaseAndSurveyId();
         }
-    }, [ detailedCase, selectedSurveyId ]);
+    }, [detailedCase, selectedSurveyId]);
 
     const handleSendReminder = async () => {
         toast.loading("Sending reminder...")
@@ -105,7 +105,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
             <>
                 <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
                     <Box sx={{ margin: "10px 0" }}>
-                        <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "2.5rem",marginBottom:"2.5rem"}} > <span onClick={handleShowSurveyDetails} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} > Surveys</span>{">"}{surveyCode}</Typography>
+                        <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "2.5rem", marginBottom: "2.5rem" }} > <span onClick={handleShowSurveyDetails} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} > Surveys</span>{">"}{surveyCode}</Typography>
                     </Box>
                     <Box>
                         {surveyStatus?.toLowerCase() !== "revoked" && <Button sx={{ ...styles.buttonStyle, backgroundColor: '#29B1A8' }} onClick={handleSendReminder}>Send Reminder</Button>}
@@ -124,10 +124,10 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
                     {questionAnswer.map((qn, index) => (
                         <Box sx={{ display: "flex", flexDirection: "row", boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px", marginBottom: "10px", padding: "10px", borderRadius: "5px" }} key={qn.questionId}>
-                            <Box width={"50%"} sx={{ margin: "10px" }}>{index+1}. {qn.question}</Box>
+                            <Box width={"50%"} sx={{ margin: "10px" }}>{index + 1}. {qn.question}</Box>
                             <Box width={"50%"}>
                                 <MultiLineTextField
-                                    value={answers[ index ].ans}
+                                    value={answers[index].ans}
                                     onChange={(e) => handleAnswerChange(e, index)}
                                     width="10rem"
                                 />
