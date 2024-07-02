@@ -47,7 +47,7 @@ function BarChart({
   const options = {
     chart: {
       type: "bar",
-      height: 250,
+      height: "70%",
       // width: 416,
       plotBackgroundColor: null,
       plotBorderWidth: 1,
@@ -62,7 +62,7 @@ function BarChart({
     xAxis: {
       categories: sortedCategories,
       title: {
-        text: null,
+        text: "Total Expenses",
       },
       labels: {
         rotation: 0,
@@ -81,7 +81,7 @@ function BarChart({
     yAxis: {
       min: 0,
       title: {
-        text: null,
+        text: "R&D Expenses",
         align: "high",
       },
       labels: customLabel,
@@ -133,6 +133,7 @@ function BarChart({
 
   return (
     <div style={chartContainerStyle}>
+      {console.log(sortedData)}
       <div style={headerStyle}>
         <BarChartTitle
           title={title}

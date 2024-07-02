@@ -14,7 +14,7 @@ const tableData = {
     "Status",
     "Email Address",
     // "Last Login Activity",
-    "",
+    "Actions",
   ],
   rows: [
     {

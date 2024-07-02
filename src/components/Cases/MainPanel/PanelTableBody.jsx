@@ -1,9 +1,10 @@
-import { TableBody, TableCell, TableRow } from "@mui/material";
+import { TableBody, TableCell, TableRow, Tooltip } from "@mui/material";
 import React from "react";
-import FormatDatetime, {
-  formattedDateOnly,
-} from "../../../utils/helper/FormatDatetime";
+// import FormatDatetime, {
+//   formattedDateOnly,
+// } from "../../../utils/helper/FormatDatetime";
 import ContactTableCell from "../../Common/ContactTableCell";
+import FormatDatetime, { formattedDateOnly } from "../../../utils/helper/FormatDatetime";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -13,6 +14,14 @@ const cellStyle = {
   fontSize: "12px",
 };
 
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  px: 0.5,
+  fontSize: "12px",
+}
+
 const cellLinkStyle = {
   ...cellStyle,
   color: "#00A398",
@@ -21,15 +30,11 @@ const cellLinkStyle = {
 };
 
 function PanelTableBody({ filledRows }) {
-  const rows =
-    filledRows?.length > 10
-      ? filledRows
-      : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
 
   return (
     <>
       <TableBody>
-        {rows?.map((row, rowIndex) => (
+        {filledRows?.map((row, rowIndex) => (
           <TableRow
             key={rowIndex}
             sx={{
@@ -42,7 +47,15 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
-            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
+            <TableCell sx={cellStyle}>
+              {row?.projectId ? (
+                <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
+                  <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectId}</span>
+                </Tooltip>
+              ) : (
+                ""
+              )}
+            </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
@@ -50,7 +63,13 @@ function PanelTableBody({ filledRows }) {
                 textAlign: "left",
               }}
             >
-              {row?.taskDescription || ""}
+              {row?.taskDescription && row?.taskDescription.length > 20 ? (
+                <Tooltip title={row?.taskDescription}>
+                  <span>{row?.taskDescription.substring(0, 20)}...</span>
+                </Tooltip>
+              ) : (
+                row?.taskDescription || ""
+              )}
             </TableCell>
             <ContactTableCell
               id={row?.contactId}
@@ -63,18 +82,21 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.taskClassification || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
+              {row?.taskHourlyRate && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.taskHourlyRate
                 ? parseFloat(row?.taskHourlyRate)?.toFixed(2)
                 : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.taskEffort || ""}</TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
+              {row?.taskTotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.taskTotalExpense
                 ? parseFloat(row?.taskTotalExpense)?.toFixed(2)
                 : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
+              {row?.RnDExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.RnDExpense ? parseFloat(row?.RnDExpense)?.toFixed(2) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>

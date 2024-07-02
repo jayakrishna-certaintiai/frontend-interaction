@@ -38,7 +38,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
     loading
   } = useContext(ProjectContext);
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
@@ -156,7 +156,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
     setCurrentState(
       pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {

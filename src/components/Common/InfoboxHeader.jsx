@@ -14,6 +14,7 @@ import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
 import { useNavigate } from "react-router-dom";
 import NewInteractionModal from "./NewInteractionModal";
+import { Authorization_header } from "../../utils/helper/Constant";
 // import NewInteractionModal from "../Activity/NewInteractionModal";
 
 const theme = createTheme({
@@ -110,10 +111,10 @@ function InfoboxHeader({
   relationName,
   relationId,
 }) {
-  const [ modalOpen, setModalOpen ] = useState(false);
-  const [ noteModal, setNoteModal ] = useState(false);
-  const [ interactionModal, setInteractionModal ] = useState(false);
-  const [ clientsData, setClientsData ] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [noteModal, setNoteModal] = useState(false);
+  const [interactionModal, setInteractionModal] = useState(false);
+  const [clientsData, setClientsData] = useState(null);
   const { portfolioFilters, setPortfolioFilters, setIsPortfolioFilterApplied } =
     useContext(PortfolioContext);
   const navigate = useNavigate();
@@ -135,7 +136,7 @@ function InfoboxHeader({
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/get-company-list`
+        )}/get-company-list`, Authorization_header()
       );
       setClientsData(response1.data.data);
     } catch (error) {
@@ -145,7 +146,7 @@ function InfoboxHeader({
 
   useEffect(() => {
     fetchCompanyData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
@@ -153,7 +154,7 @@ function InfoboxHeader({
     )}/${comId}/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header());
       return response.data;
     } catch (error) {
       throw error;
@@ -163,23 +164,23 @@ function InfoboxHeader({
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Contact...",
-        success: (data) => data?.message || "Contact added successfully",
+        loading: "Adding New Employee...",
+        success: (data) => data?.message || "Employee added successfully",
         error: (error) =>
-          error.response?.data?.error?.message || "Failed to add contact.",
+          error.response?.data?.error?.message || "Failed to add Employee.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Contact addition failed:", error);
+        console.error("Employee addition failed:", error);
       });
   };
 
   const RedirectToPortfolio = async (val) => {
     setPortfolioFilters({
       ...portfolioFilters,
-      companyId: [ val?.companyId ],
+      companyId: [val?.companyId],
       company: val?.companyName,
     });
     setIsPortfolioFilterApplied(true);
@@ -200,7 +201,7 @@ function InfoboxHeader({
               <span style={styles.optionalIdentifierStyle}>{projectId} - </span>
             )}
             {head}
-            <ThemeProvider theme={theme}>
+            {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
                 <Tooltip
@@ -210,7 +211,7 @@ function InfoboxHeader({
                   <BusinessCenterIcon sx={styles.lanIcon} />
                 </Tooltip>
               )}
-            </ThemeProvider>
+            </ThemeProvider> */}
           </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
@@ -226,7 +227,7 @@ function InfoboxHeader({
                 sx={styles.buttonStyle}
                 onClick={() => setModalOpen(!modalOpen)}
               >
-                <AddIcon /> New Contact
+                <AddIcon /> New Employee
               </Button>
             )}
           <ContactModal
@@ -235,30 +236,6 @@ function InfoboxHeader({
             onAddContact={handleAddContact}
             clients={clientsData}
           />
-          {(page === "projects" || page === "companies") && (
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={() => setNoteModal(!noteModal)}
-            >
-              <AddIcon /> New Note
-            </Button>
-          )}
-          <AddNoteModal
-            open={noteModal}
-            handleClose={handleNoteModalClose}
-            comId={comId}
-          />
-          {useHasAccessToFeature("F023", "P000000007") &&
-            page === "contacts" && (
-              <Button
-                variant="contained"
-                sx={styles.buttonStyle}
-              // onClick={() => setNoteModal(!noteModal)}
-              >
-                <AddIcon /> New Activity
-              </Button>
-            )}
           {useHasAccessToFeature("F023", "P000000007") &&
             page === "reconciliations" && (
               <Button

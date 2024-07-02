@@ -6,6 +6,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import CaseContactModal from "./CaseContactModal";
 import { useHasAccessToFeature } from "../../../utils/helper/HasAccessToFeature";
 import MailLogo2 from "../../Cases/ContactTab/img/npc.png";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 function PrimaryContactModal({ comId, fetchCompanyContacts }) {
   const [modalOpen, setModalOpen] = useState(false);
@@ -17,7 +18,7 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
     )}/${comId}/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header());
       return response.data;
     } catch (error) {
       throw error;
@@ -27,18 +28,18 @@ function PrimaryContactModal({ comId, fetchCompanyContacts }) {
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Case Contact...",
+        loading: "Adding New Case Employee...",
         success: (data) =>
-          data?.message || "Primary Case Contact added successfully",
+          data?.message || "Primary Case Employee added successfully",
         error: (error) =>
           error.response?.data?.error?.message ||
-          "Failed to add Primary Case Contact.",
+          "Failed to add Primary Case Employee.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Primary Case Contact addition failed:", error);
+        console.error("Primary Case Employee addition failed:", error);
       });
   };
 

@@ -1,10 +1,7 @@
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
-import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
-import ContactTableCell from "../Common/ContactTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
-import PortfolioTableCell from "../Common/PortfolioTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -13,6 +10,14 @@ const cellStyle = {
   fontSize: "13px",
   py: 1,
 };
+
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  fontSize: "13px",
+  py: 1,
+}
 
 const cellLinkStyle = {
   ...cellStyle,
@@ -32,19 +37,20 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             {/* <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.spocName || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
               {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.TotalExpense
-                ? parseFloat(row?.TotalExpense).toLocaleString('en-US')
+                ? parseFloat(parseFloat(row.TotalExpense).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
               {row?.RnDExpenseCumulative && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.RnDExpenseCumulative
-                ? parseFloat(row?.RnDExpenseCumulative?.toLocaleString('en-US'))?.toFixed(2)
+                ? 
+                parseFloat(parseFloat(row.RnDExpenseCumulative).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
             {/* <TableCell

@@ -3,11 +3,10 @@ import { TableCell, TableHead, TableRow, Checkbox } from "@mui/material";
 
 const headerCellStyle = {
   fontSize: "13px",
-  // fontWeight: 600,
   borderRight: "1px solid #ddd",
   whiteSpace: "nowrap",
-  py:1,
-  textAlign:"center",
+  py: 1,
+  textAlign: "left",
 };
 
 const headerCheckboxStyle = {
@@ -25,8 +24,8 @@ function TableHeader({ tableData, page }) {
       <TableHead>
         <TableRow sx={headerRowStyle}>
           {/* <TableCell sx={{...headerCellStyle, textAlign: page==="activity" ? "left" : "center"}}> */}
-            {/* <Checkbox sx={headerCheckboxStyle} /> */}
-            {/* Sl. No. */}
+          {/* <Checkbox sx={headerCheckboxStyle} /> */}
+          {/* Sl. No. */}
           {/* </TableCell> */}
           {tableData.columns.map((column, index) => (
             <TableCell

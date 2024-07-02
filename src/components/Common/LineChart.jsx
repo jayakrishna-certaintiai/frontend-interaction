@@ -3,7 +3,7 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { Box } from "@mui/material";
 
-const LineChart = ({ totalExpense, totalBudget, rndExpense, date, symbol }) => {
+const LineChart = ({ totalExpense, rndExpense, date, symbol }) => {
   const options = {
     chart: {
       type: "spline", // Smooth lines
@@ -45,7 +45,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date, symbol }) => {
     },
     plotOptions: {
       series: {
-        
+
         showInLegend: true,
       },
     },
@@ -70,20 +70,12 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date, symbol }) => {
 
     series: [
       {
-        name: "Total Budget",
-        data: totalBudget,
-        type: 'spline',
-        color: "#078BFD",
-        lineWidth: 1.5,
-        
-      },
-      {
         name: "Total Expense",
         data: totalExpense,
         type: 'spline',
         color: "#00A398",
         lineWidth: 1.5,
-        
+
       },
       {
         name: "R&D Expense",
@@ -91,7 +83,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date, symbol }) => {
         type: 'spline',
         color: "#FD5707",
         lineWidth: 1.5,
-        
+
       },
     ],
     credits: {
@@ -103,7 +95,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date, symbol }) => {
     <Box
       sx={{ border: "1px solid #E4E4E4", borderRadius: "20px", p: 1, mt: 2 }}
     >
-      <HighchartsReact highcharts={Highcharts} options={options}/>
+      <HighchartsReact highcharts={Highcharts} options={options} />
     </Box>
   );
 };

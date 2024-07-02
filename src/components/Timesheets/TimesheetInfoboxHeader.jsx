@@ -119,18 +119,7 @@ function TimesheetInfoboxHeader({
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
-          {/* <Button
-            variant="contained"
-            sx={{
-              ...styles.buttonStyle,
-              backgroundColor: "#FD5707",
-              "&:hover": {
-                backgroundColor: "#FD5707",
-              },
-            }}
-          >
-            <ConstructionIcon /> Open Reconciliation
-          </Button> */}
+         
           {uploadPermission && (
             <Button
               variant="contained"

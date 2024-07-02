@@ -28,6 +28,7 @@ import { ClientContext } from "../../context/ClientContext";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { FilterListContext } from "../../context/FiltersListContext";
 import ProjectTableCell from "../Common/ProjectTableCell";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   flexBoxItem: {
@@ -247,7 +248,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
 
       toast.promise(
         (async () => {
-          const response = await axios.post(apiUrl, data);
+          const response = await axios.post(apiUrl, data, Authorization_header());
           if (response.data.success) {
             fetchParentData();
             setPortfolioName("");

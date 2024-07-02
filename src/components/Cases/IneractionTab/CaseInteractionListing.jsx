@@ -7,18 +7,19 @@ import axios from 'axios';
 import { CaseContext } from '../../../context/CaseContext';
 import NewInteractionModal from '../../Common/NewInteractionModal';
 import toast from 'react-hot-toast';
+import { Authorization_header } from '../../../utils/helper/Constant';
 
-    const columns = [
-        "Interaction ID",
-        "Interaction History",
-        "Project ID",
-        "Project Name",
-        "Status",
-        "Sent Date",
-        "Response Date",
-        "Sent To",
-        "External Link"
-    ]
+const columns = [
+    "Interaction ID",
+    "Interaction History",
+    "Project ID",
+    "Project Name",
+    "Status",
+    "Sent Date",
+    "Response Date",
+    "Sent To",
+    "External Link"
+]
 
 const styles = {
     inputBase: {
@@ -51,7 +52,7 @@ const styles = {
         textTransform: "capitalize",
         backgroundColor: "#9F9F9F",
         "&:hover": { backgroundColor: "#9F9F9F" },
-    }, iconStyle : { fontSize: "20px", color: "#9F9F9F" },
+    }, iconStyle: { fontSize: "20px", color: "#9F9F9F" },
 }
 
 
@@ -69,7 +70,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
 
     const handleSendMail = async ({ interactionIds, sendInteraction }) => {
         toast.loading(`${interactionPurpose} sending...`);
-        const querryData = {interactionIds: [...interactionIds]};
+        const querryData = { interactionIds: [...interactionIds] };
         if (interactionPurpose === "interactions") {
             querryData.sendInteraction = true;
         } else if (interactionPurpose === "reminder") {
@@ -78,7 +79,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         try {
             const res = await axios.post(`${BaseURL}/api/v1/assessment/${localStorage.getItem(
                 "userid"
-            )}/send-interactions`, querryData);
+            )}/send-interactions`, querryData, Authorization_header());
             toast.dismiss();
             toast.success(`${interactionPurpose} sent successfully...`);
             console.log(res);
@@ -134,12 +135,13 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             url_suffix = `projectIdentifier=${projectId}`;
         }
         try {
-        const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`);     
-        setInteractionData(response?.data?.data || []);
-        setLoader(false);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`, Authorization_header());
+
+            setInteractionData(response.data.data);
+            setLoader(false);
         } catch (error) {
             setLoader(false);
-            console.error("error :",error);
+            console.error("error :", error);
         }
     };
 
@@ -168,9 +170,9 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         <>
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
-                    <InputLabel sx={styles.label}>Case Interaction</InputLabel>
+                    <InputLabel sx={styles.label}>Project Interaction</InputLabel>
                     <Box>
-                    
+
                         <Button
                             variant="contained"
                             sx={{ ...styles.uploadButtonStyle, mx: "10px" }}

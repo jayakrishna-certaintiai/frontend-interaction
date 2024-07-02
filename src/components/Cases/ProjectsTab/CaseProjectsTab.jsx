@@ -25,6 +25,7 @@ import ProjectTableCell from "../../Common/ProjectTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
   flexBoxItem: {
@@ -112,6 +113,13 @@ const styles = {
     fontSize: "13px",
     py: 1,
   },
+  cellCurrencyStyle: {
+    whiteSpace: "nowrap",
+    borderRight: "1px solid #ddd",
+    textAlign: "right",
+    fontSize: "13px",
+    py: 1,
+  },
   headerRowStyle: {
     backgroundColor: "rgba(64, 64, 64, 0.1)",
   },
@@ -123,7 +131,7 @@ const styles = {
   },
 };
 
-const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
+const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   const [search, setSearch] = useState("");
   const [filteredProject, setFilteredProject] = useState([]);
   const [caseProjects, setCaseProjects] = useState(null);
@@ -137,8 +145,8 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
   const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
-  const [currency, setCurrency] = useState('');
-  const [currencySymbol, setCurrencySymbol] = useState('');
+  // const [currency, setCurrency] = useState('');
+  // const [currencySymbol, setCurrencySymbol] = useState('');
 
 
   const handleSubmenuClick = (event, index) => {
@@ -160,8 +168,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
     try {
       if (company) {
         const response = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-          }/projects`
+          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/projects`, Authorization_header()
         );
         setCaseProjects(response.data.data);
         setLoading(false);
@@ -183,7 +190,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
       const response = await axios.put(
         `${BaseURL}/api/v1/case/${localStorage.getItem(
           "userid"
-        )}/projects/${projectId}/remove`
+        )}/projects/${projectId}/remove`, {}, Authorization_header()
       );
       if (response?.data?.success) fetchAddedCaseProjects();
     } catch (error) {
@@ -199,7 +206,7 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
           projectId: projectId,
           caseId: detailedCase?.caseId,
           caseFlag: !caseFlag,
-        }
+        }, Authorization_header()
       );
       fetchAddedCaseProjects();
     } catch (error) {
@@ -212,22 +219,6 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
     fetchAddedCaseProjects();
   }, [detailedCase?.caseId]);
 
-  const fetchCurrency = async () => {
-    try {
-      const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
-      const currency = res?.data?.data?.currency;
-      setCurrency(currency);
-      const symbol = res?.data?.data?.symbol;
-      setCurrencySymbol(symbol);
-    }
-    catch (error) {
-      console.error("Error fetching in currency", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchCurrency();
-  }, [detailedCase?.caseId]);
 
   useEffect(() => {
     if (caseProjects) {
@@ -273,6 +264,8 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
         handleClose={handleModalClose}
         fetchAddedCaseProjects={fetchAddedCaseProjects}
         fetchCompanyProjects={fetchCompanyProjects}
+        currencySymbol={currencySymbol} 
+        currency={currency}
       />
       <Paper
         sx={{ ...styles.paperStyle, ...(!open ? { display: "none" } : {}) }}
@@ -373,12 +366,12 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
-                      textAlign: "left",
+                      textAlign: "right",
                       backgroundColor: "#ECECEC",
                     }}
                   >
                     {`Total Cost (${currencySymbol} ${currency})`}
-                    
+
                   </TableCell>
                   <TableCell
                     sx={{
@@ -443,14 +436,14 @@ const CaseProjectsTab = ({ company, comId, fetchCompanyContacts }) => {
                         <TableCell sx={styles?.cellStyle}>
                           {row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : ""}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
-                        {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}  
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : ""}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
-                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""} 
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon

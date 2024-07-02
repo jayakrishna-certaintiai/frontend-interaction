@@ -10,6 +10,7 @@ import { CaseContext } from "../../../context/CaseContext";
 import toast, { Toaster } from "react-hot-toast";
 import SurveyInfoboxTable from "./SurveyInfoboxTable";
 import SearchIcon from "@mui/icons-material/Search";
+import { Authorization_header} from "../../../utils/helper/Constant";
 
 
 const styles = {
@@ -145,7 +146,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         try {
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-                }/projects`
+                }/projects`,Authorization_header()
             );
             setCaseProjects(response?.data?.data);
         } catch (error) {
@@ -158,7 +159,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setLoading(true);
         try {
             const response = await axios.get(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`,Authorization_header()
             );
             setCaseSurveysList(response?.data?.data.data);
             const count = response?.data?.data?.counts;
@@ -201,9 +202,9 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         try {
             const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects });
+            )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects }, Authorization_header());
             toast.dismiss();
-            toast.success("Survey send successfully...");
+            toast.success("Survey sent successfully...");
             fetchSurveyList();
             setCode(true);
         } catch (error) {

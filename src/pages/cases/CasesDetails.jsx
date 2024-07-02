@@ -12,11 +12,12 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { CaseContext } from "../../context/CaseContext";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
-import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
+// import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
 import CaseSurveysQuestionDetails from "../../components/Cases/CaseSurveysQuestionDetails";
 import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction"
+import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
@@ -38,6 +39,8 @@ function CaseDetails() {
     "All Cases": false,
     "Recently Viewed": false,
   });
+  const [currencySymbol, setCurrencySymbol] = useState();
+  const [currency, setCurrency] = useState();
 
   const arr = [
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
@@ -48,7 +51,7 @@ function CaseDetails() {
 
   useEffect(() => {
     setSelectedTab("Projects");
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const handleShowSurveyDetails = () => {
     setShowSurveysListing(!showSurveysListing);
@@ -57,7 +60,14 @@ function CaseDetails() {
 
   useEffect(() => {
     getCaseOnLanding();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
+
+  useEffect(() => {
+    const codePoint = parseInt(detailedCase?.currencySymbol, 16);
+    const symbol = String.fromCharCode(codePoint);
+    setCurrencySymbol(symbol);
+    setCurrency(detailedCase?.currency);
+  }, [detailedCase]);
 
   const isDownload = useHasAccessToFeature("F018", "P000000006");
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
@@ -146,7 +156,7 @@ function CaseDetails() {
               downloadPermission={isDownload}
               uploadPermission={isReUpload}
             />
-            <CaseInfoboxTable info={data} />
+            <CaseInfoboxTable info={data} currencySymbol={currencySymbol} currency={currency} />
           </Paper>
           {/* <CaseChevron /> */}
           <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
@@ -165,7 +175,8 @@ function CaseDetails() {
               />
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
-                  <CaseProjectsTab company={detailedCase?.companyId} />
+                  <CaseProjectsTab company={detailedCase?.companyId} currencySymbol={currencySymbol} currency={currency} />
+                
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Technical Summary" && (

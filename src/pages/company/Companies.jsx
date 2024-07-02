@@ -11,6 +11,7 @@ import { ClientContext } from "../../context/ClientContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const chartPaperStyle = {
   p: 1,
@@ -27,6 +28,8 @@ const layoutBoxStyle = {
   mt: 2,
   gap: "20px",
 };
+
+
 
 function Companies() {
   const { pinnedObject } = usePinnedData();
@@ -71,13 +74,13 @@ function Companies() {
     } else {
       fetchClientData();
     }
-  }, [currentState]);
+  }, [currentState, Authorization_header]);
 
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
-        }/get-company-kpi`
+        }/get-company-kpi`, Authorization_header()
       );
 
       setCompanyData1(response1.data.data?.kpi1?.companyName);
@@ -96,7 +99,7 @@ function Companies() {
     setCurrentState(
       pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
     );
-  }, []);
+  }, [Authorization_header]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(data, "createdTime");
@@ -132,36 +135,9 @@ function Companies() {
 
   return (
     <div>
-      <Box sx={layoutBoxStyle}>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"R&D Expense Cumulated (% of Total Expense)"}
-            data={percentageRnd}
-            categories={companyData1}
-            customLabel={customLabel1}
-            dataType={"percentage"}
-          />
-        </Paper>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"Uncertain Hours by Company"}
-            data={uncertainHrs}
-            categories={companyData2}
-            customLabel={customLabel3}
-          />
-        </Paper>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"Uncertain Hours by Timesheet"}
-            data={totalUncertainHrs}
-            categories={timesheets}
-            customLabel={customLabel3}
-          />
-        </Paper>
-      </Box>
       {useHasAccessToFeature("F005", "P000000008") && (
         <Paper
-          sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3 }}
+          sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3, height: "100%" }}
         >
           <CompanyTableStack
             loading={loading}

@@ -8,7 +8,7 @@ import TimesheetTableCell from "../Common/TimesheetTableCell";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
-  textAlign: "center",
+  textAlign: "left",
   fontSize: "13px",
   py: 1,
 };
@@ -35,22 +35,27 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>
-              <Link>
-                {row?.status
-                  ? row?.status
-                    .toLowerCase()
-                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
-                    .trim()
-                  : ""}
-              </Link>
+
+              {row?.status
+                ? row?.status
+                  .toLowerCase()
+                  .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                  .trim()
+                : ""}
+
             </TableCell>
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={{ ...cellLinkStyle, color: "#00A398" }}>
               <Link >{row?.uploadedBy || ""}</Link>
+            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
+              <Link>
+                <span style={{ color: "#FD5707", cursor: "pointer" }}>{row?.uploadedBy || ""}</span>
+              </Link>
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
               <Link >{row?.totalhours?.toLocaleString('en-US') || ""}</Link>
             </TableCell>
           </TableRow>

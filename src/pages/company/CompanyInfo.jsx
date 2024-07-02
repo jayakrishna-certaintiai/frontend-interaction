@@ -27,6 +27,7 @@ import {
 import { FilterListContext } from "../../context/FiltersListContext";
 import CompanyUsers from "../../components/CompanyDetails/CompanyUsers";
 import { UserManagementContext } from "../../context/UserManagementContext";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -38,7 +39,7 @@ function CompanyInfo() {
   const arr = [
     { name: "Highlights", isAuth: useHasAccessToFeature("F006", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F007", "P000000003") },
-    { name: "Contacts", isAuth: useHasAccessToFeature("F011", "P000000003") },
+    { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     { name: "Users", isAuth: true },
@@ -130,7 +131,7 @@ function CompanyInfo() {
     setCurrentState(
       pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
@@ -161,7 +162,7 @@ function CompanyInfo() {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${companyId}/get-company-details`
+        )}/${companyId}/get-company-details`, Authorization_header()
       );
       setCompanyDetails(response1.data.data);
     } catch (error) {
@@ -174,7 +175,7 @@ function CompanyInfo() {
       const response2 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${companyId}/get-contacts-by-company`
+        )}/${companyId}/get-contacts-by-company`, Authorization_header()
       );
       setCompanyContacts(response2.data.data);
     } catch (error) {
@@ -187,7 +188,7 @@ function CompanyInfo() {
       const response3 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header()
       );
       setCompanyProjects(response3.data.data);
     } catch (error) {
@@ -197,7 +198,7 @@ function CompanyInfo() {
   const fetchCompanyHighlights = async () => {
     try {
       const response4 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`, Authorization_header()
       );
 
       setCompanyHighlights(response4.data.data);
@@ -222,7 +223,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     fetchCompanyContacts();
-  }, [])
+  }, [localStorage?.getItem("keys")])
 
   useEffect(() => {
     if (companyId) {
@@ -504,7 +505,7 @@ function CompanyInfo() {
                   />
                 )}
               {useHasAccessToFeature("F011", "P000000003") &&
-                selectedTab === "Contacts" && (
+                selectedTab === "Employees" && (
                   <CompanyContacts
                     data={companyContacts}
                     latestUpdateTime={latestContactUpdateTime?.difference}

@@ -22,6 +22,7 @@ import MailPrimaryModal from "./MailPrimaryModal";
 import { CaseContext } from "../../../context/CaseContext";
 import CaseContactDetails from "./CaseContactDetails";
 import TableHeader from "../../Common/TableHeader";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
   paperStyle: {
@@ -132,7 +133,7 @@ const CaseContactModal = ({
     },
   });
   const handleSendMail = async (recieversEmail, description, subject, cc) => {
-   
+
     handleModalClose("abc");
     try {
       toast.loading("Sending an Email...");
@@ -166,7 +167,7 @@ const CaseContactModal = ({
     )}/${comId}/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header);
       return response.data;
     } catch (error) {
       throw error;
@@ -175,18 +176,18 @@ const CaseContactModal = ({
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Case Contact...",
+        loading: "Adding New Case Employee...",
         success: (data) =>
-          data?.message || "Primary Case Contact added successfully",
+          data?.message || "Primary Case Employee added successfully",
         error: (error) =>
           error.response?.data?.error?.message ||
-          "Failed to add Primary Case Contact.",
+          "Failed to add Primary Case Employee.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Primary Case Contact addition failed:", error);
+        console.error("Primary Case Employee addition failed:", error);
       });
   };
 
@@ -201,12 +202,11 @@ const CaseContactModal = ({
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
-          detailedCase?.caseId
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
         }/contacts`
       );
       setClientsData(response1?.data.data);
-      
+
     } catch (error) {
       console.error(error);
     }

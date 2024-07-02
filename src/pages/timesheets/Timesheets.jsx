@@ -14,6 +14,7 @@ import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
@@ -126,7 +127,7 @@ function Timesheets() {
     setCurrentState(
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
     );
-  }, []);
+  }, [Authorization_header]);
 
   useEffect(() => {
     const updatedPinStates = {
@@ -176,7 +177,7 @@ function Timesheets() {
     } else {
       fetchTimesheets();
     }
-  }, [currentState]);
+  }, [currentState, Authorization_header]);
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
@@ -193,6 +194,7 @@ function Timesheets() {
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj.accessToken}`
         },
       });
       setTimesheetData(response.data.data);

@@ -14,6 +14,7 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: ["Name", "Role", "Client", "Phone", "Actions"],
@@ -51,7 +52,7 @@ function Contacts() {
     loading
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
-    "All Contacts": false,
+    "All Employees": false,
     "Recently Viewed": false,
   });
 
@@ -64,13 +65,13 @@ function Contacts() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Contacts": pinnedObject.CONT === "ALL",
+      "All Employees": pinnedObject.CONT === "ALL",
       "Recently Viewed": pinnedObject.CONT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -93,7 +94,7 @@ function Contacts() {
     } else {
       fetchContactData();
     }
-  }, [currentState]);
+  }, [currentState, Authorization_header]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -138,7 +139,7 @@ function Contacts() {
     )}/1/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header());
       return response.data;
     } catch (error) {
       throw error;
@@ -148,16 +149,16 @@ function Contacts() {
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Contact...",
-        success: (data) => data?.message || "Contact added successfully",
+        loading: "Adding New Employee...",
+        success: (data) => data?.message || "Employee added successfully",
         error: (error) =>
-          error.response?.data?.error?.message || "Failed to add contact.",
+          error.response?.data?.error?.message || "Failed to add employee.",
       })
       .then(() => {
         fetchContactData();
       })
       .catch((error) => {
-        console.error("Contact addition failed:", error);
+        console.error("Employee addition failed:", error);
       });
   };
 
@@ -205,9 +206,9 @@ function Contacts() {
       };
 
       const allFalse =
-        !newState["All Contacts"] && !newState["Recently Viewed"];
+        !newState["All Employees"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Contacts"] = true;
+        newState["All Employees"] = true;
       }
 
       return newState;
@@ -229,7 +230,7 @@ function Contacts() {
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
       data: JSON.stringify({ pin: pinString }),
     };
 
@@ -248,7 +249,7 @@ function Contacts() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Contacts" ? "ALL" : "RV";
+      const newStateValue = newState === "All Employees" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -276,9 +277,9 @@ function Contacts() {
         >
           <TableIntro
             heading={
-              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
             }
-            btnName={"New Contact"}
+            btnName={"New Employee"}
             page={"contact"}
             data={contactData}
             totalItems={filteredRows?.length || 0}
@@ -287,7 +288,7 @@ function Contacts() {
             onUploadClick={handleUploadClick}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
-            items={["All Contacts", "Recently Viewed"]}
+            items={["All Employees", "Recently Viewed"]}
             onApplyFilters={applyFiltersAndFetch}
             appliedFilters={appliedFilters}
             createPermission={isCreate}
@@ -333,7 +334,7 @@ function Contacts() {
                   minHeight: "380px",
                 }}
               >
-                No contacts found.
+                No Employees found.
               </div>
             )}
           </TableContainer>

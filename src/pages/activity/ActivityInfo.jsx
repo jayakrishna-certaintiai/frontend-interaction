@@ -88,7 +88,7 @@ function ActivityInfo() {
     setCurrentState(
       pinnedObject?.AI === "Starred" ? "Starred" : "All Activity"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersActivity =
@@ -130,11 +130,12 @@ function ActivityInfo() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
-            authState?.userInfo?.companyId
+          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
           }/get-interactions`
+          // console.log(authState);
         );
 
+        // console.log(authState);
         setActivityData(response.data.data);
       } catch (error) {
         console.error(error);
@@ -142,15 +143,14 @@ function ActivityInfo() {
     };
 
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         if (activityId) {
           const response2 = await axios.get(
-            `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
-              authState?.userInfo?.companyId
+            `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
             }/get-interaction-detail/${activityId}`
           );
 
