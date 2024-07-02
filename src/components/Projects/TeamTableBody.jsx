@@ -19,13 +19,6 @@ const currencyCellStyle = {
   fontSize: "12px",
 };
 
-const currencyCellStyle = {
-  whiteSpace: "nowrap",
-  borderRight: "1px solid #ddd",
-  textAlign: "right",
-  py: 1.5,
-  fontSize: "12px",
-}
 
 const cellLinkStyle = {
   ...cellStyle,
