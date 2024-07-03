@@ -109,8 +109,10 @@ const ModalForm = ({
   //   const [project, setProject] = useState("");
 
   const onFormSubmit = (e) => {
+    console.log("Save the changes", type, file, year, month, company);
     e.preventDefault();
     if (type === "upload" && file && year && month && company) {
+      console.log("Save the changes", type, file, year, month, company);
       handleSubmit({ file, company, month, year });
     } else if (type === "reupload" && file) {
       handleSubmit({
