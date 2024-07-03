@@ -29,6 +29,14 @@ const styles = {
   tableCell: {
     fontSize: "13px",
   },
+  tableCell1: {
+    fontSize: "13px",
+    color: "#00A398",
+  },
+  tableCell2: {
+    fontSize: "13px",
+    color: "#FD5707"
+  },
 };
 
 function CompanyInfoboxTable({ info }) {
@@ -47,11 +55,11 @@ function CompanyInfoboxTable({ info }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>{info?.companyIdentifier}</TableCell>
+                <TableCell sx={styles.tableCell1}>{info?.companyIdentifier}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.primaryContact}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
+                <TableCell sx={styles.tableCell2}>
                   {info?.projectsCount}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>{info?.industry}</TableCell>

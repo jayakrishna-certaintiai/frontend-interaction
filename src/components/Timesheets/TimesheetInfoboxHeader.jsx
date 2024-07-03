@@ -81,6 +81,7 @@ function TimesheetInfoboxHeader({
   };
 
   const handleFormSubmit = async (formData) => {
+    console.log("formData",formData);
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
       "userid"
     )}/1/${data?.timesheetId}/timesheet-reupload`;
@@ -95,8 +96,7 @@ function TimesheetInfoboxHeader({
           "Content-Type": "multipart/form-data",
         },
       });
-
-
+      console.log(response);
       handleModalClose();
     } catch (error) {
       console.error("Error uploading timesheet:", error);

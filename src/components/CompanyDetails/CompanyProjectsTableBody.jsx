@@ -1,5 +1,5 @@
-import { TableBody, TableCell, TableRow } from "@mui/material";
-import React from "react";
+import { TableBody, TableCell, TableRow, useScrollTrigger } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ProjectTableCell from "../Common/ProjectTableCell";
 
@@ -9,6 +9,14 @@ const cellStyle = {
   textAlign: "center",
   py: 0.5,
   fontSize: "12px",
+};
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  py: 0.5,
+  fontSize: "12px",
+  color: "#FD5707"
 };
 
 const cellLinkStyle = {
@@ -23,6 +31,19 @@ function CompanyProjectsTableBody({ filledRows }) {
     filledRows?.length > 10
       ? filledRows
       : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+  const [symbol, setSymbol] = useState("");
+
+  const getSymbol = (sym) => {
+    const codePoint = parseInt(sym, 16);
+    const symb = String.fromCharCode(codePoint);
+    setSymbol(symb);
+  };
+
+  useEffect(() => {
+    const row = rows[0];
+    const sym = row?.symbol;
+    getSymbol(sym);
+  }, [rows])
 
   return (
     <>
@@ -35,11 +56,11 @@ function CompanyProjectsTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.spocName || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
+            <TableCell sx={currencyCellStyle}>
+              {row?.totalCosts ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.totalCosts)}` : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.totalRnDCosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
+            <TableCell sx={currencyCellStyle}>
+              {row?.totalRnDCosts ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.totalRnDCosts)}` : ""}
             </TableCell>
             {/* <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.description || ""}

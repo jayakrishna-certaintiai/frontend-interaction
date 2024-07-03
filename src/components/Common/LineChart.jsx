@@ -12,7 +12,7 @@ const LineChart = ({ totalExpense, rndExpense, date, symbol }) => {
       zooming: { mouseWheel: { enabled: false } },
     },
     title: {
-      text: `Cumulated Expense (in '000s ${symbol})`,
+      text: `Currency in  ${symbol}`,
       align: "left",
       style: {
         fontSize: "13px",

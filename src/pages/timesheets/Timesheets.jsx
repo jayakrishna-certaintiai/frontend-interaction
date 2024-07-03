@@ -191,12 +191,15 @@ function Timesheets() {
     };
     toast.loading("Uploading timesheet...");
     try {
+      const tokens = localStorage.getItem('tokens');
+      const toakenStr = JSON.parse(tokens);
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
-          'Authorization': `Bearer ${token_obj.accessToken}`
+          'Authorization': `Bearer ${toakenStr.accessToken}`
         },
       });
+      console.log("Token :",token_obj.accessToken);
       setTimesheetData(response.data.data);
       fetchTimesheets();
       handleModalClose();
