@@ -17,7 +17,7 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-import { Authorization_header } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
     columns: [
@@ -234,7 +234,7 @@ function ProjectTaskDetails(projectIdentifier) {
             url: `${BaseURL}/api/v1/users/${localStorage.getItem(
                 "userid"
             )}/edit-user`,
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
             data: JSON.stringify({ pin: pinString }),
         };
 

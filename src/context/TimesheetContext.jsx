@@ -68,9 +68,10 @@ export const TimesheetProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setTimesheets(response.data.data);
+      setTimesheets(response?.data?.data);
       setLoading(false);
     } catch (error) {
+      console.log("error", error);
       if (error?.response?.data?.logout === true) {
         logout();
       }
