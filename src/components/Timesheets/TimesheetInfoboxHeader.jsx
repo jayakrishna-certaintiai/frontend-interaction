@@ -5,6 +5,7 @@ import { Typography, Box, Button } from "@mui/material";
 import ModalForm from "./ModalForm";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const styles = {
   flexBox: {
@@ -81,7 +82,6 @@ function TimesheetInfoboxHeader({
   };
 
   const handleFormSubmit = async (formData) => {
-    console.log("formData",formData);
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
       "userid"
     )}/1/${data?.timesheetId}/timesheet-reupload`;
@@ -94,9 +94,11 @@ function TimesheetInfoboxHeader({
       const response = await axios.post(apiUrl, dataToBeSent, {
         headers: {
           "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj.accessToken}`
         },
       });
-      console.log(response);
+
+
       handleModalClose();
     } catch (error) {
       console.error("Error uploading timesheet:", error);
@@ -119,7 +121,7 @@ function TimesheetInfoboxHeader({
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
-         
+
           {uploadPermission && (
             <Button
               variant="contained"

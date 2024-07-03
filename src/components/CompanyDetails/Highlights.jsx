@@ -1,5 +1,5 @@
-import { Box, InputBase, InputLabel, useScrollTrigger } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import { Box, InputBase, InputLabel } from "@mui/material";
+import React from "react";
 import LineChart from "../Common/LineChart";
 
 const styles = {
@@ -18,23 +18,8 @@ const styles = {
 };
 
 function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
-  const [symbol, setSymbol] = useState("");
-  const [totalExpensevalue, setTotalExpenseValue] = useState();
-  const [totalRndExpenseValue, setTotalRndExpenseValue] = useState();
-
-  useEffect(() => {
-    setTotalExpenseValue(data?.highlights?.[0]?.totalExpense?.toLocaleString());
-    setTotalRndExpenseValue(data?.highlights?.[0]?.rndExpenseCumulative?.toLocaleString());
-  }, [data]);
-
-  useEffect(() => {
-    const codePoint = parseInt(currencySymbol, 16);
-    const cursymbol = String.fromCharCode(codePoint);
-    setSymbol(cursymbol);
-  }, [currencySymbol])
   return (
     <>
-    {console.log(symbol)}
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
         <Box
           sx={{
@@ -50,10 +35,18 @@ function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={ totalExpensevalue ? `${symbol} ${totalExpensevalue}` : ""}
+              value={`${currencySymbol} ${data?.highlights?.[0]?.totalExpense?.toLocaleString() || ""}`}
               disabled
             />
-           
+            {/* <InputBase
+              sx={styles.inputBase}
+              value={
+                data?.totalExpense
+                  ? `${String.fromCharCode(parseInt(data?.currencySymbol, 16))} ${parseFloat(data?.highlights?.[0]?.totalExpense).toLocaleString() || ""}}`
+                  : ''
+              }
+              disabled
+            /> */}
 
           </Box>
           <Box>
@@ -61,14 +54,14 @@ function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={ totalRndExpenseValue ? `${symbol}${totalRndExpenseValue}` :""}
+              value={`${currencySymbol} ${data?.highlights?.[0]?.rndExpenseCumulative?.toLocaleString() || ""}`}
               disabled
             />
           </Box>
         </Box>
         <Box sx={{ px: 1 }}>
           <LineChart
-            symbol={symbol}
+            currencySymbol={currencySymbol}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
             date={date}

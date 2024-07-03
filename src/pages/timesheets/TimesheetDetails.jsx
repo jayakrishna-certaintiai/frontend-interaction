@@ -20,7 +20,7 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import TimesheetProject from "../../components/Timesheets/TimesheetProject";
 import TimesheetTask from "../../components/Timesheets/MainPanel/TimesheetTask";
-import { Authorization_header } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -240,7 +240,7 @@ function TimesheetDetails() {
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
       data: JSON.stringify({ pin: pinString }),
     };
 

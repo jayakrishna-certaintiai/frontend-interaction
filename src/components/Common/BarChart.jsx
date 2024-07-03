@@ -140,11 +140,11 @@ function BarChart({
         let formattedValue;
   
         if (value >= 1e9) {
-          formattedValue = (value / 1e9).toFixed(2) + 'B';
+          formattedValue = (value / 1e9).toFixed(1) + 'B';
         } else if (value >= 1e6) {
-          formattedValue = (value / 1e6).toFixed(2) + 'M';
+          formattedValue = (value / 1e6).toFixed(1) + 'M';
         } else if (value >= 1e3) {
-          formattedValue = (value / 1e3).toFixed(2) + 'K';
+          formattedValue = (value / 1e3).toFixed(1) + 'K';
         } else {
           formattedValue = value.toLocaleString('en-US');
         }

@@ -494,7 +494,6 @@ function CompanyInfo() {
                     totalExpense={sortedData?.sortedTotalExpenses?.toLocaleString('en-US')}
                     rndExpense={sortedData?.sortedRndExpenses?.toLocaleString('en-US')}
                     date={sortedData?.sortedDates}
-                    currencySymbol={companyDetails?.currencySymbol}
                   />
                 )}
               {useHasAccessToFeature("F007", "P000000003") &&

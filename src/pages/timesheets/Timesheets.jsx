@@ -192,20 +192,21 @@ function Timesheets() {
     toast.loading("Uploading timesheet...");
     try {
       const tokens = localStorage.getItem('tokens');
-      const toakenStr = JSON.parse(tokens);
+      const token_obj = JSON.parse(tokens);
+
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
-          'Authorization': `Bearer ${toakenStr.accessToken}`
+          'Authorization': `Bearer ${token_obj?.accessToken}`
         },
       });
-      console.log("Token :",token_obj.accessToken);
-      setTimesheetData(response.data.data);
+      setTimesheetData(response?.data?.data);
       fetchTimesheets();
       handleModalClose();
       toast.dismiss();
       toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue.");
     } catch (error) {
+      console.log("er", error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload timesheet.")
     }
