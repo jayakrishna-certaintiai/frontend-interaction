@@ -17,6 +17,8 @@ function BarChart({
   labels,
   redirect = true,
   customLabel,
+  xaxis,
+  yaxis
 }) {
   const [labelObj, setLabelObj] = useState(null);
   const [ascending, setAscending] = useState(true);
@@ -62,15 +64,16 @@ function BarChart({
     xAxis: {
       categories: sortedCategories,
       title: {
-        text: "Total Expenses",
+        text: xaxis,
       },
       labels: {
         rotation: 0,
-        // formatter: function () {
-        //   return this.value.length > 20
-        //     ? this.value.substring(0, 20) + "..."
-        //     : this.value;
-        // },
+        formatter: function () {
+          return this.value.toLocaleString('en-US', {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+          }).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,').replace('k', 'K') + 'K';
+        },
         style: {
           color: "#404040",
           fontSize: "0.6rem",
@@ -81,10 +84,28 @@ function BarChart({
     yAxis: {
       min: 0,
       title: {
-        text: "R&D Expenses",
+        text: yaxis,
         align: "high",
       },
-      labels: customLabel,
+      labels: {
+        formatter: function () {
+          const value = this.value;
+          if (value >= 1e9) {
+            return (value / 1e9).toFixed(1) + 'B';
+          } else if (value >= 1e6) {
+            return (value / 1e6).toFixed(1) + 'M';
+          } else if (value >= 1e3) {
+            return (value / 1e3).toFixed(1) + 'K';
+          } else {
+            return value.toLocaleString('en-US');
+          }
+        },
+        style: {
+          color: "#404040",
+          fontSize: "0.6rem",
+          fontWeight: "600",
+        },
+      },
       opposite: true,
     },
     plotOptions: {
@@ -115,13 +136,20 @@ function BarChart({
         fontWeight: "500",
       },
       formatter: function () {
-        if (dataType === "percentage") {
-          return this.x + ": " + this.y?.toFixed(2) + "%";
-        } else if (dataType === "datetime") {
-          return this.x + ": " + labelObj[this.y];
+        const value = this.y;
+        let formattedValue;
+  
+        if (value >= 1e9) {
+          formattedValue = (value / 1e9).toFixed(1) + 'B';
+        } else if (value >= 1e6) {
+          formattedValue = (value / 1e6).toFixed(1) + 'M';
+        } else if (value >= 1e3) {
+          formattedValue = (value / 1e3).toFixed(1) + 'K';
         } else {
-          return this.x + ": " + this.y;
+          formattedValue = value.toLocaleString('en-US');
         }
+  
+        return this.x + ": " + formattedValue;
       },
     },
   };
@@ -133,7 +161,7 @@ function BarChart({
 
   return (
     <div style={chartContainerStyle}>
-      {console.log(sortedData)}
+   
       <div style={headerStyle}>
         <BarChartTitle
           title={title}

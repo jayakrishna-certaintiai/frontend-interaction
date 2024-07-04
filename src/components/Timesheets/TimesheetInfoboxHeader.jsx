@@ -5,6 +5,7 @@ import { Typography, Box, Button } from "@mui/material";
 import ModalForm from "./ModalForm";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const styles = {
   flexBox: {
@@ -93,6 +94,7 @@ function TimesheetInfoboxHeader({
       const response = await axios.post(apiUrl, dataToBeSent, {
         headers: {
           "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj.accessToken}`
         },
       });
 
@@ -119,7 +121,7 @@ function TimesheetInfoboxHeader({
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
-         
+
           {uploadPermission && (
             <Button
               variant="contained"
