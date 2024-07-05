@@ -26,7 +26,7 @@ const ContactTableCell = ({ id, name, nameLength = 30 }) => {
   const handleClick = (id) => {
 
     (async () => {
-      await postRecentlyViewed(id, "contact");
+      await postRecentlyViewed(id, "employee");
       navigate(`/employees/info?contactId=${id}`);
     })();
   };
