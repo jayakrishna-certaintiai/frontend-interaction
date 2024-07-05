@@ -1,3 +1,47 @@
+# Instructions to run with Docker
+
+## (All Bash Commands below are to be executed from inside the directory as the paths are set according to that.)
+
+## 1. Switch into the directory of this repo
+```bash
+cd certainti.ai-product-fe
+```
+
+## 2. Copy respective .env and nginx.conf based on the environment
+## Example: To prepare for production
+### Copy the prod_nginx.conf and overwrite into the nginx.conf file
+```bash
+cp prod_nginx.conf nginx.conf
+```
+### Edit the .env file and uncomment the respective variables under the comment '# Production'
+```bash
+vim .env
+```
+### Alternately if there is an envs folder above this directory and there is a fe_env_file then use that to overwrite the .env file in the current directory
+```bash
+cp ../envs/fe_env_file .env
+````
+
+## 3. Build the docker image using 'fe' as the repo and for the tag use the branch name here 'release-1.4'
+```bash
+docker build -t fe:release-1.4 .
+```
+
+## 4. Remove any existing containers with same name or same port if running
+### Use below command to check if any running on the port
+```bash
+docker ps -a
+```
+### Command to stop and remove the container (Example to remove a container running with the name FE)
+```bash
+docker stop FE && docker rm FE
+```
+
+## 5. Start a new container using our built image (If there was any old image with same tag it will automatically be over written)
+```bash
+docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:release-1.4
+```
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

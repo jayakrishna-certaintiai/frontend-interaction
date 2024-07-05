@@ -3,3 +3,8 @@
 .env.dev
 .env.pre_prod
 .env.prod
+**dev**
+**qa**
+**preprod**
+**prod**
+**vscode**
