@@ -10,6 +10,7 @@ const styles = {
     borderBottom: "1px solid #E4E4E4",
     px: 2,
     pb: 2,
+    height: 40
   },
   flexBoxItem: {
     display: "flex",
@@ -17,10 +18,12 @@ const styles = {
     justifyContent: "space-between",
     gap: 2,
     mt: 2,
+    height: 80
   },
   textStyle: {
     fontWeight: 600,
     mt: 1,
+    height: 40
   },
 };
 
@@ -28,7 +31,7 @@ const lang = ["English"];
 
 function GeneralDetails({ data, editMode, handleChange, errors }) {
   return (
-    <Box sx={{ px: 2, pb: 1 }}>
+    <Box sx={{ px: 2, pb: 1, height: "100%" }}>
       <Typography sx={styles.textStyle}>General</Typography>
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box sx={styles.flexBoxItem}>
@@ -66,7 +69,7 @@ function GeneralDetails({ data, editMode, handleChange, errors }) {
             required={true}
           />
           <EditableInput
-            label="Employee Title"
+            label="Employee Role"
             value={data?.employeeTitle}
             onChange={(e) => handleChange("employeeTitle", e.target.value)}
             disabled={!editMode}

@@ -213,7 +213,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
       </Box>
 
       {/* Contact */}
-      <Box sx={styles.flexBox}>
+      {/* <Box sx={styles.flexBox}>
         <Typography
           sx={styles.sectionStyle}
           onClick={() => setDetailsVisible(!detailsVisible)}
@@ -235,10 +235,10 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
             />
           </>
         )}
-      </Box>
+      </Box> */}
 
       {/* Additional Details */}
-      <Box sx={{ ...styles.flexBox, border: "none", mb: 2 }}>
+      {/* <Box sx={{ ...styles.flexBox, border: "none", mb: 2 }}>
         <Typography
           sx={styles.sectionStyle}
           onClick={() => setDetailsVisible2(!detailsVisible2)}
@@ -270,7 +270,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
             />
           </Box>
         )}
-      </Box>
+      </Box> */}
 
       <Toaster />
     </Box>

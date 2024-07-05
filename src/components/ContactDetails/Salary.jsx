@@ -37,10 +37,10 @@ const styles = {
 function Salary({ data, modifiedBy }) {
   return (
     <Box sx={{ px: 1, borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails
+      {/* <UpdationDetails
         modifiedBy={modifiedBy}
         isAuth={useHasAccessToFeature("F037", "P000000001")}
-      />
+      /> */}
       <Box sx={styles.flexBox}>
         <Box sx={styles.flexBoxItem}>
           <Box>
