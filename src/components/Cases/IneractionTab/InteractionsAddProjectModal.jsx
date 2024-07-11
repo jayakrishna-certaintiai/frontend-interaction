@@ -345,10 +345,7 @@ const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedIn
                                     return (
                                         <TableRow
                                             hover
-                                            // onClick={(event) => {
-                                            //     handleClick(event, row.interactionId, row);
-                                            //     // handleClick(event, row);
-                                            // }}
+                                            
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
