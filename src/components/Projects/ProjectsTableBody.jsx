@@ -43,25 +43,19 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={currencyCellStyle}>
               {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.TotalExpense
-                ? parseFloat(parseFloat(row.TotalExpense).toFixed(2)).toLocaleString('en-us')
+                ? parseFloat(parseFloat(row?.TotalExpense).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.RnDExpenseCumulative && (String.fromCharCode(parseInt(row?.symbol, 16)))}
-              {row?.RnDExpenseCumulative
-                ? 
-                parseFloat(parseFloat(row.RnDExpenseCumulative).toFixed(2)).toLocaleString('en-us')
+              {row?.rndExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+              {row?.rndExpense
+                ?
+                parseFloat(parseFloat(row?.rndExpense).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
-            {/* <TableCell
-              sx={{
-                ...cellStyle,
-                textTransform: "capitalize",
-                textAlign: "left",
-              }}
-            >
-              {row?.description || ""}
-            </TableCell> */}
+            <TableCell sx={currencyCellStyle}>
+              {row?.rndPotential?.toLocaleString('en-US') || ""}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

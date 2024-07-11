@@ -19,12 +19,11 @@ const tableData = {
     "Project Name",
     "Project ID",
     "Company",
-    // "Portfolio",
     "Accounting Year",
     "SPOC Name",
     "Total Expense",
     "R&D Expense",
-    // "Description",
+    "R&D Potential (%)",
   ],
 };
 
