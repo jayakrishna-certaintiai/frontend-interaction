@@ -43,7 +43,7 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={currencyCellStyle}>
               {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.TotalExpense
-                ? parseFloat(parseFloat(row.TotalExpense).toFixed(2)).toLocaleString('en-us')
+                ? parseFloat(parseFloat(row?.TotalExpense).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
