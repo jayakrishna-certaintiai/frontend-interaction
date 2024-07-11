@@ -5,6 +5,7 @@ import ProjectTableCell from '../../Common/ProjectTableCell';
 import { Link } from "react-router-dom";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NavigationWithId from '../../Common/NavigationWithId';
+import FormatDatetime from '../../../utils/helper/FormatDatetime';
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -50,9 +51,9 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                                     : ""}
                            
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.sentDate || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.sentTo || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{FormatDatetime(row?.sentDate) || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{FormatDatetime(row?.sentTo) || ""}</TableCell>
                         <TableCell sx={cellLinkStyle}>
                             {row?.externalLink && <a href={row?.externalLink} target='blank'>Link</a>}
                         </TableCell>

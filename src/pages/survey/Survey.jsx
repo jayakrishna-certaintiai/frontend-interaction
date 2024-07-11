@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { CompanyLogo } from "../../constants/Baseurl";
 import CertaintiIcon from "../../assets/login-certainti.png";
@@ -153,7 +154,7 @@ const Survey = () => {
             setThankYouPage(true);
         } catch (error) {
             toast.dismiss();
-            toast.error(error?.response?.data.message || 'Failed to save answer!');
+            toast.success(error?.response?.data.message || 'Failed to save answer!');
             console.error(error);
         }
     };
