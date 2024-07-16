@@ -14,6 +14,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
@@ -80,15 +81,15 @@ function Documents() {
   useEffect(() => {
     const shouldFetchWithFilters =
       docFilterState.companyId.length > 0 ||
-      docFilterState.projectId ||
+      docFilterState.projectIdentifier ||
       docFilterState.document;
     if (shouldFetchWithFilters) {
       let options = {
         ...(docFilterState.companyId.length > 0 && {
           companyIds: docFilterState.companyId,
         }),
-        ...(docFilterState.projectId && {
-          relationId: docFilterState.projectId,
+        ...(docFilterState.projectIdentifier && {
+          relationId: docFilterState.projectIdentifier,
         }),
         ...(docFilterState.document && {
           documentType: docFilterState.document,
@@ -177,6 +178,7 @@ function Documents() {
       const response = await axios.post(apiUrl, formDataToSubmit, {
         headers: {
           "Content-Type": "multipart/form-data",
+          Authorization: `Bearer ${token_obj.accessToken}`
         },
       });
       fetchDocuments();
