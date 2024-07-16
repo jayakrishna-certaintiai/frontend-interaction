@@ -36,24 +36,24 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                             handleShowInteractionListing();
                             handleInteractionId(row?.interactionId || "", row?.interactionsIdentifier);
                         }}>{row?.interactionsIdentifier || ""}</TableCell>
-                         {usedfor == 'case' && <TableCell sx={cellStyle}>
-                        <NavigationWithId route={`/projects/info?projectId=${row.projectIdentifier}&tabName=Interactions`}><OpenInNewIcon style={iconStyle}/></NavigationWithId>
+                        {usedfor == 'case' && <TableCell sx={cellStyle}>
+                            <NavigationWithId route={`/projects/info?projectId=${row.projectIdentifier}&tabName=Interactions`}><OpenInNewIcon style={iconStyle} /></NavigationWithId>
                         </TableCell>}
                         <ProjectTableCell id={row.projectIdentifier} name={row?.projectId} tabName={""} />
                         <ProjectTableCell id={row.projectIdentifier} name={row?.projectName || ""} />
                         <TableCell sx={cellStyle}>
-                           
-                                {row?.status
-                                    ? row?.status
-                                        .toLowerCase()
-                                        .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
-                                        .trim()
-                                    : ""}
-                           
+
+                            {row?.status
+                                ? row?.status
+                                    .toLowerCase()
+                                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                                    .trim()
+                                : ""}
+
                         </TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sentDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{FormatDatetime(row?.sentTo) || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.sentTo}</TableCell>
                         <TableCell sx={cellLinkStyle}>
                             {row?.externalLink && <a href={row?.externalLink} target='blank'>Link</a>}
                         </TableCell>
