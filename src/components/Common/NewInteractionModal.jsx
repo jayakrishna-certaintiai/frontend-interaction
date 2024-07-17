@@ -1,3 +1,4 @@
+/*******************************************************NewInteractionModal.jsx*****************************************************/
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import MailIcon from "@mui/icons-material/Mail";
 import {
@@ -227,7 +228,8 @@ function NewInteractionModal({
 
   const getUnsentData = () => {
     const newInteractions = interactionData?.filter((i) => {
-      return (i.status.toLowerCase() === "not sent")})
+      return (i.status.toLowerCase() === "not sent")
+    })
     setFeedInteractions(newInteractions);
   }
 
@@ -242,7 +244,7 @@ function NewInteractionModal({
   useEffect(() => {
     if (interactionPurpose === "interactions") { getUnsentData() }
     else if (interactionPurpose === "reminder") { getSentData() }
-  }, [interactionPurpose]);
+  }, [interactionPurpose, interactionData]);
 
 
   useEffect(() => {
@@ -287,11 +289,12 @@ function NewInteractionModal({
       sx={styles.modalStyle}
       id="interaction-modal"
     >
+    
       <Paper sx={styles.paperStyle}>
         <Box sx={{ ...styles.box1Style, py: 1 }}>
           <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
             <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
-
+          
               <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
                 Send {interactionPurpose?.charAt(0)?.toUpperCase() + interactionPurpose?.slice(1)}  <span style={{ color: "#29B1A8" }}></span>
               </Typography>
@@ -394,5 +397,3 @@ function NewInteractionModal({
 }
 
 export default NewInteractionModal;
-
-

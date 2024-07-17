@@ -226,8 +226,6 @@ function Timesheets() {
           `${task?.month} ${task?.year}`
             ?.toLowerCase()
             ?.includes(search?.toLowerCase())
-        // task?.companyId?.toString()?.includes(search)
-        // Add more conditions as needed
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
