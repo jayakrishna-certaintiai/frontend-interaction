@@ -35,7 +35,6 @@ function Financial({
   info
 }) {
   const totalExpenseSum = totalExpense?.reduce((acc, expense) => acc + expense, 0) || "0";
-  const totalBudgetSum = totalBudget?.reduce((acc, expense) => acc + expense, 0) || "0";
   const rndExpenseSum = rndExpense?.reduce((acc, expense) => acc + expense, 0) || "0";
 
   return (

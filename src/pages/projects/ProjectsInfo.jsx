@@ -210,8 +210,6 @@ function ProjectsInfo() {
         setFinancialData(response2?.data?.data);
         const totalExpenseNumbers = response2?.data?.data?.TotalExpense?.map(expense => parseInt(expense, 10)) || [0];
         setTotalExpense(totalExpenseNumbers);
-        const TotalBudgetNumbers = response2?.data?.data?.TotalBudget?.map(expense => parseInt(expense, 10)) || [0];
-        setTotalBudget(TotalBudgetNumbers);
         const projectRnDExpenseNumbers = response2?.data?.data?.projectRnDExpense?.map(expense => parseInt(expense, 10)) || [0];
         setRndExpense(projectRnDExpenseNumbers);
         setDate(response2?.data?.data?.projectDate);
