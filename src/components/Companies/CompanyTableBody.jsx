@@ -18,6 +18,7 @@ const currencyCellStyle = {
   textAlign: "right",
   fontSize: "13px",
   py: 1,
+  color: "#FD5707"
 }
 
 const cellLinkStyle = {

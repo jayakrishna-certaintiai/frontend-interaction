@@ -59,7 +59,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    flexDirection:"column",
+    flexDirection: "column",
   },
   buttonStyle: {
     mr: 1,
@@ -154,7 +154,7 @@ const ModalForm = ({
   const monthYearOptions = [];
 
   for (let year = 2020; year <= 2026; year++) {
-    months.forEach((month) => {
+    months?.forEach((month) => {
       monthYearOptions.push(`${month.substring(0, 3)} ${year}`);
     });
   }

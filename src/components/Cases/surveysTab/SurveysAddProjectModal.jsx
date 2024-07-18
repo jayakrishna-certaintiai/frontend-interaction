@@ -172,20 +172,20 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
     const fetchCurrency = async () => {
         try {
-          const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`);
-          const currency = res?.data?.data?.currency;
-          setCurrency(currency);
-          const symbol = res?.data?.data?.symbol;
-          setCurrencySymbol(symbol);
+            const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`, Authorization_header());
+            const currency = res?.data?.data?.currency;
+            setCurrency(currency);
+            const symbol = res?.data?.data?.symbol;
+            setCurrencySymbol(symbol);
         }
         catch (error) {
-          console.error("Error fetching in currency", error);
+            console.error("Error fetching in currency", error);
         }
-      };
-    
-      useEffect(() => {
+    };
+
+    useEffect(() => {
         fetchCurrency();
-      }, [detailedCase?.caseId]);
+    }, [detailedCase?.caseId]);
 
 
 
@@ -467,7 +467,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 {(row?.spocEmail || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalefforts ?  `${( new Intl.NumberFormat('en-US').format(row?.totalefforts))}` : ""}
+                                                {row?.totalefforts ? `${(new Intl.NumberFormat('en-US').format(row?.totalefforts))}` : ""}
                                             </TableCell>
                                             <TableCell sx={styles?.currencyCellStyle}>
                                                 {(row?.totalCosts ? `${String.fromCharCode(parseInt(detailedCase?.currencySymbol, 16))}${new Intl.NumberFormat('en-US').format(row?.totalCosts)}` : "")}

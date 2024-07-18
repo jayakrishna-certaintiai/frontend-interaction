@@ -28,6 +28,8 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import CompanyUsers from "../../components/CompanyDetails/CompanyUsers";
 import { UserManagementContext } from "../../context/UserManagementContext";
 import { Authorization_header } from "../../utils/helper/Constant";
+import Financial from "../../components/Projects/Financial";
+import Graph from "../../components/CompanyDetails/Graph";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -37,7 +39,8 @@ const fieldMapping = {
 
 function CompanyInfo() {
   const arr = [
-    { name: "Highlights", isAuth: useHasAccessToFeature("F006", "P000000003") },
+    { name: "Highlights", isAuth: useHasAccessToFeature("F014", "P000000003") },
+    // { name: "Highlights", isAuth: useHasAccessToFeature("F006", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F007", "P000000003") },
     { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
@@ -58,6 +61,7 @@ function CompanyInfo() {
   const [totalExpense, setTotalExpense] = useState(null);
   const [rndExpense, setRndExpense] = useState(null);
   const [date, setDate] = useState(null);
+  const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
@@ -415,6 +419,9 @@ function CompanyInfo() {
     }
   }, [pinStates]);
 
+  const codePoint = parseInt(details?.overview[0]?.currencySymbol, 16);
+  const currencySymbol = String.fromCharCode(codePoint);
+
   return (
     <>
       <Box
@@ -486,7 +493,20 @@ function CompanyInfo() {
                 first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
               />
-              {useHasAccessToFeature("F006", "P000000003") &&
+              {useHasAccessToFeature("F014", "P000000003") &&
+                selectedTab === "Highlights" && (
+                  <Graph
+                    currencySymbol={currencySymbol}
+                    data={details?.overview}
+                    info={details?.overview[0]}
+                    totalExpense={totalExpense}
+                    rndExpense={rndExpense}
+                    date={date}
+                    latestUpdateTime={latestDetailUpdateTime}
+                    modifiedBy={details?.modifiedBy}
+                  />
+                )}
+              {/* {useHasAccessToFeature("F006", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <Highlights
                     data={companyHighlights}
@@ -495,7 +515,7 @@ function CompanyInfo() {
                     rndExpense={sortedData?.sortedRndExpenses?.toLocaleString('en-US')}
                     date={sortedData?.sortedDates}
                   />
-                )}
+                )} */}
               {useHasAccessToFeature("F007", "P000000003") &&
                 selectedTab === "Details" && (
                   <CompanyDetails
