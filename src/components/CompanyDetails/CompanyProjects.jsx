@@ -15,7 +15,7 @@ const tableData = {
     "SPOC Name",
     "Total Expense",
     "R&D Expense",
-    "R&D Potential",
+    "R&D Potential (%)",
   ],
   rows: [
     {

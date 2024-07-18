@@ -18,6 +18,15 @@ const cellStyle = {
   height: "40px",
 };
 
+const cellStyle1 = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "center",
+  fontSize: "13px",
+  py: 0,
+  height: "40px",
+  color: "#FD5707"
+};
 const cellLinkStyle = {
   ...cellStyle,
   color: "#00A398",
@@ -94,7 +103,7 @@ function DocumentsTableBody({ data }) {
             <TableCell sx={cellStyle}>
               {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={cellStyle1}>
               {row?.modifiedBy ? row?.modifiedBy : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
