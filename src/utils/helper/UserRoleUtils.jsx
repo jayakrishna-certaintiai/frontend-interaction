@@ -1,7 +1,7 @@
 export const flattenRolesData = (data) => {
   const flatData = [];
-  data?.roleFeatures.forEach((feature) => {
-    feature?.permissions.forEach((permission) => {
+  data?.roleFeatures?.forEach((feature) => {
+    feature?.permissions?.forEach((permission) => {
       flatData.push({
         roleId: data?.roleId,
         featureId: feature?.featureId,
@@ -41,8 +41,8 @@ export const getFeaturePermissionAddStatus = (
 };
 export const flattenAddRolesData = (data) => {
   const flatData = [];
-  data?.roleFeatures.forEach((feature) => {
-    feature?.permissions.forEach((permission) => {
+  data?.roleFeatures?.forEach((feature) => {
+    feature?.permissions?.forEach((permission) => {
       flatData.push({
         featureId: feature?.featureId,
         permissionId: permission?.permissionId,

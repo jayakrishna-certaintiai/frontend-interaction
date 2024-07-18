@@ -56,15 +56,6 @@ function Financial({
           }}
         >
           <Box>
-            <InputLabel sx={styles.label}>Total Budget</InputLabel>
-            <InputBase
-              type="text"
-              sx={styles.inputBase}
-              value={`${symbol} ${totalBudgetSum?.toLocaleString('en-US') || ""}`}
-              disabled
-            />
-          </Box>
-          <Box>
             <InputLabel sx={styles.label}>Total Expenses Cumulated</InputLabel>
             <InputBase
               type="text"
@@ -91,8 +82,6 @@ function Financial({
             rndExpense={rndExpense}
             date={date}
           />
-          {/* <CustomLineChart totalBudget={totalBudget} totalExpense={totalExpense} rndExpense={rndExpense} date={data} /> */}
-          {/* <CustomLineChart totalBudget={totalBudget} totalExpense={totalExpense} rndExpense={rndExpense} date={data} /> */}
         </Box>
       </Box>
     </>

@@ -62,7 +62,7 @@ function Documents({
     )}/upload-doc`;
 
     const formDataToSubmit = new FormData();
-    formData.files.forEach((file) => {
+    formData?.files?.forEach((file) => {
       formDataToSubmit.append("documents", file);
     });
 
