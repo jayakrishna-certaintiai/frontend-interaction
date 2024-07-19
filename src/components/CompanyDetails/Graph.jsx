@@ -1,13 +1,9 @@
 import { Box, InputBase, InputLabel } from "@mui/material";
 import React, { useState, useEffect } from "react";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import LineChart from "../Common/LineChart";
-import UpdationDetails from "../Common/UpdationDetails";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { Authorization_header } from "../../utils/helper/Constant";
-// import CustomLineChart from "./CustomLineChart";
-// import CustomLineChart from "./CustomLineChart";
 
 const styles = {
     label: {
@@ -27,44 +23,33 @@ const styles = {
 };
 
 function Graph({
-    data,
     totalExpense,
     rndExpenseCumulative,
     date,
-    latestUpdateTime,
-    modifiedBy,
+    symbol,
 }) {
     const totalExpenseSum = totalExpense?.reduce((acc, expense) => acc + expense, 0) || "0";
     const rndExpenseSum = rndExpenseCumulative?.reduce((acc, expense) => acc + expense, 0) || "0";
-    const [currency, setCurrency] = useState('');
-    const [currencySymbol, setCurrencySymbol] = useState('');
-    const [companyDetails, setCompanyDetails] = useState(null);
+    // const fetchCurrency = async () => {
+    //     try {
+    //         const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyDetails?.companyId}/get-currency`, Authorization_header());
+    //         const currency = res?.data?.data?.currency;
+    //         setCurrency(currency);
+    //         const symbol = res?.data?.data?.symbol;
+    //         setCurrencySymbol(symbol);
+    //     }
+    //     catch (error) {
+    //         console.error("Error fetching in currency", error);
+    //     }
+    // }
 
-    const fetchCurrency = async () => {
-        try {
-            const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyDetails?.companyId}/get-currency`, Authorization_header());
-            const currency = res?.data?.data?.currency;
-            setCurrency(currency);
-            const symbol = res?.data?.data?.symbol;
-            setCurrencySymbol(symbol);
-        }
-        catch (error) {
-            console.error("Error fetching in currency", error);
-        }
-    }
-
-    useEffect(() => {
-        fetchCurrency();
-    }, [companyDetails?.companyId]);
+    // useEffect(() => {
+    //     fetchCurrency();
+    // }, [companyDetails?.companyId]);
 
     return (
         <>
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
-                {/* <UpdationDetails
-                    isAuth={useHasAccessToFeature("F014", "P000000001")}
-                    latestUpdateTime={latestUpdateTime}
-                    modifiedBy={modifiedBy}
-                /> */}
                 <Box
                     sx={{
                         display: "flex",
@@ -76,6 +61,7 @@ function Graph({
                 >
                     <Box>
                         <InputLabel sx={styles.label}>Total Expenses</InputLabel>
+
                         <InputBase
                             type="text"
                             sx={styles.inputBase}
@@ -95,7 +81,7 @@ function Graph({
                 </Box>
                 <Box sx={{ px: 1 }}>
                     <LineChart
-                        currencySymbol={currencySymbol}
+                        symbol={symbol}
                         totalExpense={totalExpense}
                         rndExpenseCumulative={rndExpenseCumulative}
                         date={date}
