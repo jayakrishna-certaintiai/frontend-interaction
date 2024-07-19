@@ -72,7 +72,7 @@ function BarChart({
           return this.value.toLocaleString('en-US', {
             minimumFractionDigits: 0,
             maximumFractionDigits: 0
-          }).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,').replace('k', 'K') + 'K';
+          }).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,');
         },
         style: {
           color: "#404040",

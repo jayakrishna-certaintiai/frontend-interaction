@@ -60,11 +60,11 @@ function CompanyProjectsTableBody({ filledRows }) {
               {row?.totalCosts ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.totalCosts)}` : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.totalRnDCosts ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.totalRnDCosts)}` : ""}
+              {row?.rndExpense ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.rndExpense)}` : ""}
             </TableCell>
-            {/* <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {row?.description || ""}
-            </TableCell> */}
+            <TableCell sx={cellStyle}>
+              {row?.rndPotential ? `${new Intl.NumberFormat('en-US').format(row?.rndPotential)}` : ""}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
