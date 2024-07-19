@@ -1,6 +1,6 @@
 import { Box, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useState } from "react";
-import ResetPassword from "../../components/ProfileSettings/ResetPassword";
+// import ResetPassword from "../../components/ProfileSettings/ResetPassword";
 import General from "../../components/ProfileSettings/General/General";
 
 
@@ -73,7 +73,10 @@ function ProfileSettings() {
 
   const tabLabels = [
     "General",
-    "Reset Password",
+
+    //This is required in future so, i am commenting code related to rested password feature in application
+
+    // "Reset Password",
   ];
 
   return (
@@ -101,7 +104,8 @@ function ProfileSettings() {
           </Paper>
           <Paper sx={tabStyles.tabContent}>
             {selectedTab === 0 && <General />}
-            {selectedTab === 1 && <ResetPassword />}
+            {/* This is required in future so, i am commenting code related to rested password feature in application */}
+            {/* {selectedTab === 1 && <ResetPassword />} */}
           </Paper>
         </Box>
       </Box>
