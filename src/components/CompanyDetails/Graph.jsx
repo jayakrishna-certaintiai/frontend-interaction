@@ -23,17 +23,13 @@ const styles = {
 };
 
 function Graph({
-    data,
     totalExpense,
     rndExpenseCumulative,
     date,
-    latestUpdateTime,
-    modifiedBy,
+    symbol,
 }) {
     const totalExpenseSum = totalExpense?.reduce((acc, expense) => acc + expense, 0) || "0";
     const rndExpenseSum = rndExpenseCumulative?.reduce((acc, expense) => acc + expense, 0) || "0";
-    const [currencySymbol, setCurrencySymbol] = useState('');
-
     // const fetchCurrency = async () => {
     //     try {
     //         const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyDetails?.companyId}/get-currency`, Authorization_header());
@@ -85,7 +81,7 @@ function Graph({
                 </Box>
                 <Box sx={{ px: 1 }}>
                     <LineChart
-                        currencySymbol={currencySymbol}
+                        symbol={symbol}
                         totalExpense={totalExpense}
                         rndExpenseCumulative={rndExpenseCumulative}
                         date={date}

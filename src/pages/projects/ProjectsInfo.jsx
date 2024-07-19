@@ -28,12 +28,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
-import ProjectTaskDetails from "../../pages/timesheets/ProjectTaskDetails";
 import { Authorization_header } from "../../utils/helper/Constant";
-// import { Task } from "@mui/icons-material";
-// import PanelTableBody from "../../components/Timesheets/MainPanel/PanelTableBody";
-// import { Task } from "@mui/icons-material";
-// import PanelTableHeader from "../../components/Timesheets/MainPanel/PanelTableHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -92,7 +87,6 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
-  const [isLoading, setLoading] = useState(false)
   const [selectedTab, setSelectedTab] = useState("Financial");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
@@ -100,7 +94,6 @@ function ProjectsInfo() {
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
-  const [totalCount, setTotalCount] = useState(10);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
@@ -114,7 +107,6 @@ function ProjectsInfo() {
   const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] =
     useState("Just now");
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
-  const [latestTaskUpdateTime, setLatestTaskUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setDetailLatestUpdateTime] =
     useState("Just now");
   const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] =
@@ -123,13 +115,11 @@ function ProjectsInfo() {
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [projectId, setProjectId] = useState("");
-  const [projectIdentifier, setProjectIdentifier] = useState("")
   const [companyId, setCompanyId] = useState();
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
-  const [interactionId, setInteractionId] = useState("");
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   // queryParams.get('verifycode');
