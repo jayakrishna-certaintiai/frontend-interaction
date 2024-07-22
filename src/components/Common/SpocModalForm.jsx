@@ -286,13 +286,13 @@ function SpocModalForm({
         axios
             .request(config)
             .then((response) => {
-                toast.success("Update Successfully!");
+                toast.success(response.data.message);
                 fetchProjects();
                 handleClose();
             })
             .catch((error) => {
                 console.error(error);
-                toast.error("Error sending the mail!");
+                toast.error(error.response.data.error.message);
             });
     };
 

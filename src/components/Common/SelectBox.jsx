@@ -42,7 +42,7 @@ export default function SelectBox({
 }) {
   const handleAutocompleteChange = (event, newValue) => {
     formik.setFieldValue(name, newValue ? newValue.id : "");
- 
+    
   };
 
   const styles = {
