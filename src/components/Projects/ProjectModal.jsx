@@ -233,16 +233,16 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
 
   const fetchCompanyContacts = async () => {
     try {
-      console.log("getting the company contacts");
+      
       const response2 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
         )}/${addProjectFormik.values.companyId}/get-contacts-by-company`, Authorization_header()
       );
-      console.log("the response for the comapany projects :",response2);
+     
       setCompanyContacts(response2.data.data);
     } catch (error) {
-      console.log("Failed to get the company contacts ");
+    
       console.error(error);
     }
   };
@@ -251,7 +251,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
     
       fetchCompanyContacts();
 
-    console.log("company contacts :",companyContacts);
+  
   }, [addProjectFormik.values.companyId])
 
   const addMilestoneFormik = useFormik({
@@ -354,7 +354,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 name="projectStatus"
                 formik={addProjectFormik}
               /> */}
-              {console.log(addProjectFormik.values.companyId)}
+             
               <SelectBox
                 label="Status"
                 name="projectStatus"
