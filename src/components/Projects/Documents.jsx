@@ -61,6 +61,7 @@ function Documents({
   };
 
   const handleFormSubmit = async (formData) => {
+
     const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem(
       "userid"
     )}/upload-doc`;
@@ -69,7 +70,6 @@ function Documents({
     formData?.files?.forEach((file) => {
       formDataToSubmit.append("documents", file);
     });
-
     formDataToSubmit.append("companyId", formData.companyId);
     formDataToSubmit.append("relatedTo", formData.relatedTo);
     formDataToSubmit.append("relationId", formData.relationId);
