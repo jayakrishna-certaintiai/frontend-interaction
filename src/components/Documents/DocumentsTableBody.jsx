@@ -56,7 +56,6 @@ async function downloadDocument(documentName) {
 function DocumentsTableBody({ data }) {
   const isDownload = useHasAccessToFeature("F029", "P000000006");
   const handleDocumentDownload = async (documentName) => {
-    // const res = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`);
     await downloadDocument(documentName);
   }
   return (
@@ -71,9 +70,6 @@ function DocumentsTableBody({ data }) {
             {isDownload ? (
               <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
                 <a
-                  // href={row?.documentPath}
-                  // target="_blank"
-                  // rel="noopener noreferrer"
                   onClick={() => handleDocumentDownload(row.documentName)}
                   style={{ color: "#00A398" }}
                 >
@@ -97,10 +93,6 @@ function DocumentsTableBody({ data }) {
                   : ""}
               </Link>
             </TableCell>
-            {/* <TableCell sx={cellStyle}>
-              <span>{row?.relatedTo || ""}</span>
-            </TableCell> */}
-
             <TableCell sx={cellStyle}>
               <Link>
                 {row?.relatedTo
