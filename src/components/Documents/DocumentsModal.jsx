@@ -246,7 +246,7 @@ const DocumentsModal = ({
           "userid"
         )}/${id}/get-projects-by-company`, Authorization_header()
       );
-      setCompanyProjects(response.data.data);
+      setCompanyProjects(response?.data?.data);
     } catch (error) {
       console.error("Error fetching projects:", error);
     }
