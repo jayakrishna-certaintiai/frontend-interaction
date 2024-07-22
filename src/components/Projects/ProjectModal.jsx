@@ -5,8 +5,10 @@ import {
   Box,
   Button,
   InputLabel,
+  MenuItem,
   Modal,
   Paper,
+  Select,
   TextField,
   Typography,
 } from "@mui/material";
@@ -166,6 +168,9 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
   const [Contacts, setContacts] = useState([]);
   const [Portfolios, setPortfolios] = useState([]);
 
+  const [companyContacts, setCompanyContacts] = useState(null);
+
+
   useEffect(() => {
     fetchClientList();
     const fetchData = async () => {
@@ -225,6 +230,30 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
       addProject(values);
     },
   });
+
+  const fetchCompanyContacts = async () => {
+    try {
+      
+      const response2 = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/${addProjectFormik.values.companyId}/get-contacts-by-company`, Authorization_header()
+      );
+     
+      setCompanyContacts(response2.data.data);
+    } catch (error) {
+    
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    
+      fetchCompanyContacts();
+
+  
+  }, [addProjectFormik.values.companyId])
+
   const addMilestoneFormik = useFormik({
     initialValues: {
       milestones: [{ milestoneName: "", startDate: "", endDate: "" }],
@@ -242,6 +271,9 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
     ]);
   };
   const companyId = comId !== "" ? comId : addProjectFormik.values?.companyId;
+
+
+
   const addProject = async (values) => {
     toast.promise(
       (async () => {
@@ -299,7 +331,10 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
             onClick={handleClose}
           />
         </Box>
-        <form onSubmit={addProjectFormik.handleSubmit}>
+
+        <form onSubmit={addProjectFormik?.handleSubmit}>
+
+
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>
               Basic Details
@@ -322,6 +357,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 name="projectStatus"
                 formik={addProjectFormik}
               /> */}
+             
               <SelectBox
                 label="Status"
                 name="projectStatus"
@@ -337,12 +373,35 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 label="Client"
                 name="companyId"
                 formik={addProjectFormik}
+
                 required={true}
+                // onChange={(e) => {
+                //   console.log(e.target.value);
+                // }}
                 selectOptions={clientList?.map((item) => ({
                   id: item.companyId,
                   name: item.companyName,
                 }))}
               />
+              {/* <InputLabel>Client</InputLabel> */}
+              {/* <Select
+                label="Client"
+                name="companyId"
+                formik={addProjectFormik}
+                required={true}
+                onChange={(e) => {
+                  console.log(e.target.value);
+                  setClient(e.target.value);
+                }}
+                sx={{ outline: "none" }}
+                selectOptions={clientList?.map((item) => ({
+                  id: item.companyId,
+                  name: item.companyName,
+                }))} >
+                {clientList.map((client, index) => (<MenuItem value={client.companyName}>{client.companyName}</MenuItem>))}
+
+
+              </Select> */}
               <SelectBox
                 label="Portfolio"
                 name="projectPortfolio"
@@ -357,11 +416,29 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 name="projectManagerId"
                 formik={addProjectFormik}
                 required={true}
-                selectOptions={Contacts?.map((item) => ({
+                selectOptions={companyContacts?.map((item) => ({
                   id: item.contactId,
                   name: item.firstName + " " + item.lastName,
                 }))}
               />
+              {/* <Select
+                label="Project Manager"
+                name="projectManagerId"
+                formik={addProjectFormik}
+                required={true}
+                onChange={(e) => {
+                  console.log(e.target.value);
+                  setContacts(e.target.value);
+                }}
+                sx={{ outline: "none" }}
+                selectOptions={contactList?.map((item) => ({
+                  id: item.contactId,
+                  name: item.firstName + " " + item.lastName,
+                }))} >
+                {contactList.map((Contacts, index) => (<MenuItem value={Contacts.companyName}>{Contacts.companyName}</MenuItem>))}
+
+
+              </Select> */}
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox

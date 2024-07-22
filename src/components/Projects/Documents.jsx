@@ -9,10 +9,12 @@ import MiniTableHeader from "../Common/MiniTableHeader";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import DocumentsModal from "../Documents/DocumentsModal";
 import DocumentTableBody from "./DocumentTableBody";
+import { token_obj } from "../../utils/helper/Constant";
+import { DocumentContext } from "../../context/DocumentContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
-  columns: ["Name", "Category", "Uploaded On", "Uploaded Date", "Uploaded By"],
+  columns: ["Document Name", "Category", "Uploaded On", "Uploaded Date", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",
@@ -39,7 +41,9 @@ function Documents({
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const { clientList } = useContext(FilterListContext);
-
+  const [documentData, setDocumentdata] = useState(null);
+  const { documents, fetchDocuments, docFilterState, setIsFilterApplied } =
+    useContext(DocumentContext);
   const handleModalClose = () => {
     setModalOpen(false);
   };
@@ -57,6 +61,7 @@ function Documents({
   };
 
   const handleFormSubmit = async (formData) => {
+
     const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem(
       "userid"
     )}/upload-doc`;
@@ -65,36 +70,32 @@ function Documents({
     formData?.files?.forEach((file) => {
       formDataToSubmit.append("documents", file);
     });
-
     formDataToSubmit.append("companyId", formData.companyId);
     formDataToSubmit.append("relatedTo", formData.relatedTo);
     formDataToSubmit.append("relationId", formData.relationId);
     formDataToSubmit.append("docType", formData.doc);
 
-    toast.promise(
-      axios
-        .post(apiUrl, formDataToSubmit, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        })
-        .then((response) => {
-          handleDocumentUploadSuccess();
-          handleModalClose();
-          return response;
-        })
-        .catch((error) => {
-          throw error;
-        }),
-      {
-        loading: "Uploading Documents...",
-        success:
-          "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.",
-        error: "Failed to upload document.",
-      }
-    );
-  };
+    toast.loading("Uploading Documents...");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
 
+      const response = await axios.post(apiUrl, formDataToSubmit, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        },
+      });
+      setDocumentdata(response?.data?.data);
+      fetchDocuments();
+      handleModalClose();
+      toast.dismiss();
+      toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.");
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload document.")
+    }
+  };
   return (
     <>
       <Box
