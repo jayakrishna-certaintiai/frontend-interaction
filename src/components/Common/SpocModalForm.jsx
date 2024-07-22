@@ -19,11 +19,11 @@ import * as yup from "yup";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
 import { CaseContext } from "../../context/CaseContext";
-// import { token_obj } from "../../utils/helper/Constant";
 import SpocUpdateModal from "./SpocUpdateModal";
 import SpocAddProjectModal from "./SpocAddProjectModal";
-import { token_obj } from "../../utils/helper/Constant";
 
+const token = localStorage.getItem("tokens");
+const token_obj = JSON.parse(token);
 
 const styles = {
     paperStyle: {
@@ -212,31 +212,7 @@ function SpocModalForm({
         setSpocName(spocName);
     };
 
-    // const addNewUpdateFormik = useFormik({
-    //     initialValues: {
-    //         relatedTo: relatedTo,
-    //         relationId: relationId,
-    //         updateDesc: "We trust this email finds you well.As we progress with the application for R&D Credits for project Auto generation of health records, we require additional information from your end to ensure comprehensive documentation. To facilitate this process, we have prepared a brief survey designed to gather essential data related to the project. Your input will greatly assist us in accurately assessing the project's eligibility for R&D Credits.Please take a moment to complete the survey by clicking theSURVEY LINK. Your responses are invaluable to us and will contribute significantly to our efforts.Upon completion, simply submit the survey, and your responses will be securely forwarded to us for further processing.",
-    //         updateSubject: null,
-    //         updateActivityType: "Updates",
-    //         ccRecipients: [],
-    //         updateTo: [],
-    //         companyId: relatedTo === "Clients" ? relationId : null,
-    //     },
-    //     enableReinitialize: true,
-    //     validationSchema: validationSchema,
-    //     onSubmit: (values) => {
-
-    //         newUpdate(values)
-    //             .then(() => {
-    //                 addNewUpdateFormik.resetForm();
-    //             })
-    //             .catch((error) => {
-    //                 console.error("Error adding user:", error);
-    //             });
-    //     },
-    // });
-
+  
     const handleConfimationModalOpen = () => {
         setConfirmationModalOpen(true);
    
