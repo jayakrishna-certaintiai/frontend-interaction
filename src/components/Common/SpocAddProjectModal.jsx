@@ -254,7 +254,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                             <TableRow sx={styles?.headerRowStyle}>
                                 <TableCell
                                     padding="checkbox"
-                                    sx={{ backgroundColor: "#ECECEC" }}
+                                    sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC",  }}
                                 >
                                     <Checkbox
                                         color="success"
@@ -266,15 +266,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                         }}
                                     />
                                 </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
-                                    Interaction ID
-                                </TableCell>
+                                
                                 <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
@@ -300,7 +292,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Status
+                                    Current SPOC Name
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -309,7 +301,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Sent Date
+                                    Current SPOC Email
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -318,7 +310,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Response Date
+                                    Previous SPOC Name
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -327,7 +319,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Sent To
+                                    Previous SPOC Email
                                 </TableCell>
 
                             </TableRow>
@@ -349,7 +341,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                             sx={{ cursor: "pointer" }}
                                         >
                                             <TableCell padding="checkbox">
-                                                <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
+                                                <div style={{ ...styles?.cellStyle, color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                     <Checkbox
                                                         onClick={(event) => {
                                                             handleClick(event, row.projectId, row);
@@ -363,29 +355,24 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                                     />
                                                 </div>
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>{row.interactionsIdentifier}</TableCell>
+                                           
                                             {/* <ProjectTableCell id={row?.projectId} name={`${row?.interactionsIdentifier}`} /> */}
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.projectId || "")}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
                                                 {(row?.projectName || "")}
                                             </TableCell>
                                             {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.status || "")}
                                             </TableCell> */}
-                                            <TableCell sx={styles?.cellStyle}>
+                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
 
-                                                {row?.status
-                                                    ? row?.status
-                                                        .toLowerCase()
-                                                        .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
-                                                        .trim()
-                                                    : ""}
+                                                {row.spocName || ""}
 
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {(row?.sentDate || "")}
+                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                                {(row?.spocEmail || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.responseDate || "")}

@@ -26,25 +26,69 @@ const style = {
         fontSize: "13px",
         py: 1,
     }
-
 };
 
 const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handleConfimationModalClose, handleClose, handleUpdate, getSpoDetails, handleNewSpocUpdates }) => {
     const [allUpdates, setAllUpdates] = useState([]);
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
+    const [emailError, setEmailError] = useState('');
+    const [nameError, setNameError] = useState('');
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const validateEmail = (email) => {
+        if (!emailPattern.test(email)) {
+            setEmailError("Please enter a valid email address.");
+            return false;
+        }
+        setEmailError('');
+        return true;
+    };
+
+    const validateName = (name) => {
+        if (name.trim() === '') {
+            setNameError("Name cannot be empty.");
+            return false;
+        }
+        setNameError('');
+        return true;
+    };
 
     const updatesToSend = () => {
-        const saveInteractiobs = detailedSelectedUpdates.map((int) => (int.updateId))
-        setAllUpdates(saveInteractiobs);
+        const saveInteractions = detailedSelectedUpdates.map((int) => (int.updateId));
+        setAllUpdates(saveInteractions);
     }
+
     useEffect(() => {
         updatesToSend();
     }, []);
 
     useEffect(() => {
-        getSpoDetails(email, name);
-    }, [name, email]);
+        if (validateEmail(email) && validateName(name)) {
+            getSpoDetails(email, name);
+        }
+    }, [email, name]);
+
+    const handleEmailChange = (e) => {
+        const emailValue = e.target.value;
+        setEmail(emailValue);
+        validateEmail(emailValue);
+    };
+
+    const handleNameChange = (e) => {
+        const nameValue = e.target.value;
+        setName(nameValue);
+        validateName(nameValue);
+    };
+
+    const handleUpdateClick = () => {
+        if (validateEmail(email) && validateName(name)) {
+            handleNewSpocUpdates();
+            handleConfimationModalClose();
+            handleClose();
+        }
+    };
 
     return (
         <Modal open={confirmationModalOpen} onClose={(_, reason) => {
@@ -62,15 +106,19 @@ const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handl
                                             fullWidth
                                             label="SPOC Name"
                                             value={name}
-                                            onChange={(e) => setName(e.target.value)}
+                                            onChange={handleNameChange}
                                             margin="normal"
+                                            error={!!nameError}
+                                            helperText={nameError}
                                         />
                                         <TextField
                                             fullWidth
                                             label="SPOC Email"
                                             value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
+                                            onChange={handleEmailChange}
                                             margin="normal"
+                                            error={!!emailError}
+                                            helperText={emailError}
                                         />
                                     </TableRow>
                                 </TableHead>
@@ -80,21 +128,13 @@ const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handl
                         <Box sx={{ marginTop: "10px" }}><Typography>Would you like to update with SPOC Name & SPOC Mail? </Typography></Box>
                         <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
                             <Button variant="contained" style={{ backgroundColor: "#9F9F9F", marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
-                            <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={() => {
-                                // handleUpdate({
-                                //     updateIds: [...allUpdates],
-                                //     sendUpdate: true
-                                // });
-                                handleNewSpocUpdates();
-                                handleConfimationModalClose();
-                                handleClose();
-                            }}>Update</Button>
+                            <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleUpdateClick}>Update</Button>
                         </Box>
                     </Paper>
                 </Box>
             </Box>
         </Modal>
-    )
+    );
 };
 
 export default SpocUpdateModal;

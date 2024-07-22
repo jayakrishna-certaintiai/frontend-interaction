@@ -165,6 +165,11 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
   const { clientList, fetchClientList } = useContext(FilterListContext);
   const [Contacts, setContacts] = useState([]);
   const [Portfolios, setPortfolios] = useState([]);
+  const [companyContacts, setCompanyContacts] = useState(null);
+  // const [selectedClient, setSelectedClient] = useState("");
+
+
+
 
   useEffect(() => {
     fetchClientList();
@@ -225,6 +230,30 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
       addProject(values);
     },
   });
+
+  const fetchCompanyContacts = async () => {
+    try {
+      console.log("getting the company contacts");
+      const response2 = await axios.get(
+        `${BaseURL}/api/v1/company/${localStorage.getItem(
+          "userid"
+        )}/${addProjectFormik.values.companyId}/get-contacts-by-company`, Authorization_header()
+      );
+      console.log("the response for the comapany projects :",response2);
+      setCompanyContacts(response2.data.data);
+    } catch (error) {
+      console.log("Failed to get the company contacts ");
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    
+      fetchCompanyContacts();
+
+    console.log("company contacts :",companyContacts);
+  }, [addProjectFormik.values.companyId])
+
   const addMilestoneFormik = useFormik({
     initialValues: {
       milestones: [{ milestoneName: "", startDate: "", endDate: "" }],
@@ -242,6 +271,9 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
     ]);
   };
   const companyId = comId !== "" ? comId : addProjectFormik.values?.companyId;
+
+
+
   const addProject = async (values) => {
     toast.promise(
       (async () => {
@@ -299,7 +331,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
             onClick={handleClose}
           />
         </Box>
-        <form onSubmit={addProjectFormik.handleSubmit}>
+        <form onSubmit={addProjectFormik?.handleSubmit}>
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>
               Basic Details
@@ -322,6 +354,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 name="projectStatus"
                 formik={addProjectFormik}
               /> */}
+              {console.log(addProjectFormik.values.companyId)}
               <SelectBox
                 label="Status"
                 name="projectStatus"
@@ -337,6 +370,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 label="Client"
                 name="companyId"
                 formik={addProjectFormik}
+
                 required={true}
                 selectOptions={clientList?.map((item) => ({
                   id: item.companyId,
@@ -357,7 +391,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 name="projectManagerId"
                 formik={addProjectFormik}
                 required={true}
-                selectOptions={Contacts?.map((item) => ({
+                selectOptions={companyContacts?.map((item) => ({
                   id: item.contactId,
                   name: item.firstName + " " + item.lastName,
                 }))}
