@@ -37,8 +37,11 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             {/* <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.spocName || ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+              {row?.spocEmail || ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
@@ -53,9 +56,9 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
                 parseFloat(parseFloat(row?.rndExpense).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row?.rndPotential?.toLocaleString('en-US') || ""}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

@@ -97,7 +97,7 @@ function Home() {
         const response1 = await axios.get(
           `${BaseURL}/api/v1/home/${localStorage.getItem("userid")}/get-kpis`, Authorization_header()
         );
-        console.log(response1.data.data.companyWiseMetrics);
+       
         setCompaniwiseMatrix(response1.data.data.companyWiseMetrics);
         // const newCompanies = companiWiseMatrix.map(c => c.companyName);
         // setCompanies(newCompanies);
@@ -139,7 +139,6 @@ function Home() {
           }/get-interactions`, Authorization_header()
         );
 
-        console.log("authState", authState);
         setData(response.data.data);
       } catch (error) {
         if (error?.response?.data?.logout === true) {

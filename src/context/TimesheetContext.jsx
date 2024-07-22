@@ -71,7 +71,7 @@ export const TimesheetProvider = ({ children }) => {
       setTimesheets(response?.data?.data);
       setLoading(false);
     } catch (error) {
-      console.log("error", error);
+      console.error("error", error);
       if (error?.response?.data?.logout === true) {
         logout();
       }
