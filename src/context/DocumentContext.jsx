@@ -36,12 +36,14 @@ export const DocumentProvider = ({ children }) => {
     if (options.documentType)
       queryParams.append("documentType", options.documentType);
 
+
+
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString} & project=${options.relationId}` : ""
       }`;
     try {
       const response = await axios.get(url, Authorization_header());
-      setDocuments(response.data.data);
+      setDocuments(response?.data?.data);
     } catch (error) {
       if (error?.response?.data?.logout === true) {
         logout();

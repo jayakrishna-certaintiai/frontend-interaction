@@ -19,14 +19,13 @@ import { token_obj } from "../../utils/helper/Constant";
 const tableData = {
   columns: [
     "",
-    "Name",
+    "Document Name",
     "Category",
-    "R&D Scope",
+    "R&D Potential (%)",
     "Status",
     "Related To",
     "Uploaded On",
     "Uploaded By",
-    "",
   ],
   rows: [
     {
@@ -59,6 +58,7 @@ function Documents() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [documentData, setDocumentdata] = useState(null);
 
   const { documents, fetchDocuments, docFilterState, setIsFilterApplied } =
     useContext(DocumentContext);
@@ -175,12 +175,16 @@ function Documents() {
 
     toast.loading("Uploading Documents...");
     try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+
       const response = await axios.post(apiUrl, formDataToSubmit, {
         headers: {
           "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${token_obj.accessToken}`
+          'Authorization': `Bearer ${token_obj?.accessToken}`
         },
       });
+      setDocumentdata(response?.data?.data);
       fetchDocuments();
       handleModalClose();
       toast.dismiss();
