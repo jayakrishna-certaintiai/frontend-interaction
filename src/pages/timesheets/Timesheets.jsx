@@ -206,7 +206,7 @@ function Timesheets() {
       toast.dismiss();
       toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue.");
     } catch (error) {
-      console.log("er", error);
+      console.error("er", error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload timesheet.")
     }

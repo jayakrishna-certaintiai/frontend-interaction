@@ -82,7 +82,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             )}/send-interactions`, querryData, Authorization_header());
             toast.dismiss();
             toast.success(`${interactionPurpose} sent successfully...`);
-            console.log(res);
+           
             getAllInteractions();
         } catch (error) {
             toast.dismiss();
