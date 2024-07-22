@@ -21,7 +21,7 @@ const tableData = {
     "",
     "Document Name",
     "Category",
-    "R&D Score",
+    "R&D Potential (%)",
     "Status",
     "Related To",
     "Uploaded On",
