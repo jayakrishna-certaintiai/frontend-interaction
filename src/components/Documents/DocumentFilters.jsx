@@ -8,6 +8,7 @@ import { Box } from "@mui/material";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { DocumentContext } from "../../context/DocumentContext";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 function DocumentFilters({ documentClientData, documentType }) {
   const { docFilterState, setDocFilterState, clearFilterTrigger } =
@@ -36,9 +37,8 @@ function DocumentFilters({ documentClientData, documentType }) {
     try {
       if (docFilterState?.companyId) {
         const response3 = await axios.get(
-          `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${
-            docFilterState?.companyId
-          }/get-projects-by-company`
+          `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${docFilterState?.companyId
+          }/get-projects-by-company`, Authorization_header()
         );
         setCompanyProjects(response3.data.data);
       } else {

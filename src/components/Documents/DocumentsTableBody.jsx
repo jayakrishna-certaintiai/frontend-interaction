@@ -106,13 +106,6 @@ function DocumentsTableBody({ data }) {
             <TableCell sx={cellStyle1}>
               {row?.modifiedBy ? row?.modifiedBy : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.documentId && (
-                <IconButton>
-                  <MoreVertIcon sx={{ color: "#9F9F9F" }} />
-                </IconButton>
-              )}
-            </TableCell>
           </TableRow>
         ))}
       </TableBody>

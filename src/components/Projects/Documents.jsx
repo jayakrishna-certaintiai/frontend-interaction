@@ -14,7 +14,7 @@ import { DocumentContext } from "../../context/DocumentContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
-  columns: ["Name", "Category", "Uploaded On", "Uploaded Date", "Uploaded By"],
+  columns: ["Document Name", "Category", "Uploaded On", "Uploaded Date", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",
