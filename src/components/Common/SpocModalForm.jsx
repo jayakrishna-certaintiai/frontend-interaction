@@ -19,9 +19,10 @@ import * as yup from "yup";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
 import { CaseContext } from "../../context/CaseContext";
-import { token_obj } from "../../utils/helper/Constant";
+// import { token_obj } from "../../utils/helper/Constant";
 import SpocUpdateModal from "./SpocUpdateModal";
 import SpocAddProjectModal from "./SpocAddProjectModal";
+import { token_obj } from "../../utils/helper/Constant";
 
 
 const styles = {
@@ -161,7 +162,8 @@ function SpocModalForm({
     handleSendMail,
     updateData,
     updatePurpose,
-    projects
+    projects,
+    fetchProjects
 }) {
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const { detailedCase } = React.useContext(CaseContext);
@@ -174,15 +176,18 @@ function SpocModalForm({
     const [feedUpdates, setFeedUpdates] = useState([]);
     const [loading, setLoading] = React.useState(false);
     const [selectedProjectIds, setSelectedProjectIds] = useState([]);
+    const [selectedSpocProjects, setSelectedSpocProjects] = useState([]);
+    const [spocEmail, setSpockEmail] = useState("");
+    const [spocName, setSpocName] = useState("");
 
     const handleSelectedProjects = (projectId, checked) => {
         if (checked) {
             setSelectedProjectIds([...selectedProjectIds, projectId]);
-            console.log(selectedProjectIds);
+           
         } else {
             const updatedProjects = selectedProjectIds.filter(pr => (pr !== projectId));
             setSelectedProjectIds(updatedProjects);
-            console.log(selectedProjectIds);
+            
         }
     }
 
@@ -194,36 +199,47 @@ function SpocModalForm({
             })
         }
         setSelectedProjectIds(allProjectIds);
-        console.log(selectedProjectIds);
+    
     }
 
-    const addNewUpdateFormik = useFormik({
-        initialValues: {
-            relatedTo: relatedTo,
-            relationId: relationId,
-            updateDesc: "We trust this email finds you well.As we progress with the application for R&D Credits for project Auto generation of health records, we require additional information from your end to ensure comprehensive documentation. To facilitate this process, we have prepared a brief survey designed to gather essential data related to the project. Your input will greatly assist us in accurately assessing the project's eligibility for R&D Credits.Please take a moment to complete the survey by clicking theSURVEY LINK. Your responses are invaluable to us and will contribute significantly to our efforts.Upon completion, simply submit the survey, and your responses will be securely forwarded to us for further processing.",
-            updateSubject: null,
-            updateActivityType: "Updates",
-            ccRecipients: [],
-            updateTo: [],
-            companyId: relatedTo === "Clients" ? relationId : null,
-        },
-        enableReinitialize: true,
-        validationSchema: validationSchema,
-        onSubmit: (values) => {
+    const getAllSelectedProject = (selectedProjectIds, selectedSpocProjects) => {
+        setSelectedProjectIds(selectedProjectIds);
+        setSelectedSpocProjects(selectedSpocProjects);
+    }
 
-            newUpdate(values)
-                .then(() => {
-                    addNewUpdateFormik.resetForm();
-                })
-                .catch((error) => {
-                    console.error("Error adding user:", error);
-                });
-        },
-    });
+    const getSpoDetails = (spocEmail, spocName) => {
+        setSpockEmail(spocEmail);
+        setSpocName(spocName);
+    };
+
+    // const addNewUpdateFormik = useFormik({
+    //     initialValues: {
+    //         relatedTo: relatedTo,
+    //         relationId: relationId,
+    //         updateDesc: "We trust this email finds you well.As we progress with the application for R&D Credits for project Auto generation of health records, we require additional information from your end to ensure comprehensive documentation. To facilitate this process, we have prepared a brief survey designed to gather essential data related to the project. Your input will greatly assist us in accurately assessing the project's eligibility for R&D Credits.Please take a moment to complete the survey by clicking theSURVEY LINK. Your responses are invaluable to us and will contribute significantly to our efforts.Upon completion, simply submit the survey, and your responses will be securely forwarded to us for further processing.",
+    //         updateSubject: null,
+    //         updateActivityType: "Updates",
+    //         ccRecipients: [],
+    //         updateTo: [],
+    //         companyId: relatedTo === "Clients" ? relationId : null,
+    //     },
+    //     enableReinitialize: true,
+    //     validationSchema: validationSchema,
+    //     onSubmit: (values) => {
+
+    //         newUpdate(values)
+    //             .then(() => {
+    //                 addNewUpdateFormik.resetForm();
+    //             })
+    //             .catch((error) => {
+    //                 console.error("Error adding user:", error);
+    //             });
+    //     },
+    // });
 
     const handleConfimationModalOpen = () => {
         setConfirmationModalOpen(true);
+   
     }
 
     const handleConfimationModalClose = () => {
@@ -271,16 +287,23 @@ function SpocModalForm({
         setConfirmationUpdates(UpdatesData);
     }, [selectedUpdates])
 
-    const newUpdate = async (values) => {
+    const handleNewSpocUpdates = () => {
+        handleNewUpdates({
+            purpose: "PROJECT",
+            ids: selectedProjectIds,
+            spocName: spocName,
+            spocEmail: spocEmail
+        })
+    }
+
+    const handleNewUpdates = async (values) => {
         let config = {
             method: "post",
             maxBodyLength: Infinity,
-            url: `${BaseURL}/api/v1/updateSaves/${localStorage.getItem(
-                "userid"
-            )}/1/create-activity`,
+            url: `${BaseURL}/api/v1/contacts/update-spoc`,
             headers: {
                 "Content-Type": "application/json",
-                'Authorization': `Bearer ${token_obj.accessToken}`
+                'Authorization': `Bearer ${token_obj?.accessToken}`
             },
             data: values,
         };
@@ -288,6 +311,7 @@ function SpocModalForm({
             .request(config)
             .then((response) => {
                 toast.success("Update Successfully!");
+                fetchProjects();
                 handleClose();
             })
             .catch((error) => {
@@ -335,9 +359,9 @@ function SpocModalForm({
                         />
                     </IconButton>
                 </Box>
-                <form onSubmit={addNewUpdateFormik.handleSubmit}>
+                <form onSubmit={() => {console.success("submitted");}}>
                     <Box sx={{ height: '90%' }}>
-                        <SpocAddProjectModal open={addUpdatesOpen} getSelectedUpdates={getSelectedUpdates} handleClose={handleClose} confirmationUpdates={confirmationUpdates} interactionData={feedUpdates} projects={projects} handleSelectAllProjects={handleSelectAllProjects} handleSelectedProjects={handleSelectedProjects} />
+                        <SpocAddProjectModal open={addUpdatesOpen} getSelectedUpdates={getSelectedUpdates} handleClose={handleClose} confirmationUpdates={confirmationUpdates} interactionData={feedUpdates} projects={projects} handleSelectAllProjects={handleSelectAllProjects} handleSelectedProjects={handleSelectedProjects} getAllSelectedProject={getAllSelectedProject} />
                     </Box>
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
                         <Box><Typography>Selected {selectedProjectIds?.length} projects out of {projects?.length}</Typography></Box>
@@ -362,10 +386,11 @@ function SpocModalForm({
                             >
                                 Proceed
                             </Button>
+                         
                         </Box>
                     </Box>
                 </form>
-                {confirmationModalOpen && <SpocUpdateModal handleSendMail={handleSendMail} selectedUpdates={selectedUpdates} detailedSelectedUpdates={detailedSelectedUpdates} addNewUpdateFormik={addNewUpdateFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} updatePurpose={updatePurpose} />}
+                {confirmationModalOpen && <SpocUpdateModal handleSendMail={handleSendMail} selectedUpdates={selectedUpdates} detailedSelectedUpdates={detailedSelectedUpdates}  confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} updatePurpose={updatePurpose} getSpoDetails={getSpoDetails} handleNewSpocUpdates={handleNewSpocUpdates} />}
                 <Toaster />
             </Paper>
         </Modal >

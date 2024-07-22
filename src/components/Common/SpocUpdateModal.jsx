@@ -29,7 +29,7 @@ const style = {
 
 };
 
-const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handleConfimationModalClose, handleClose, handleUpdate }) => {
+const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handleConfimationModalClose, handleClose, handleUpdate, getSpoDetails, handleNewSpocUpdates }) => {
     const [allUpdates, setAllUpdates] = useState([]);
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -40,7 +40,12 @@ const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handl
     }
     useEffect(() => {
         updatesToSend();
-    }, [])
+    }, []);
+
+    useEffect(() => {
+        getSpoDetails(email, name);
+    }, [name, email]);
+
     return (
         <Modal open={confirmationModalOpen} onClose={(_, reason) => {
             handleConfimationModalClose();
@@ -76,10 +81,11 @@ const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handl
                         <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
                             <Button variant="contained" style={{ backgroundColor: "#9F9F9F", marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
                             <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={() => {
-                                handleUpdate({
-                                    updateIds: [...allUpdates],
-                                    sendUpdate: true
-                                });
+                                // handleUpdate({
+                                //     updateIds: [...allUpdates],
+                                //     sendUpdate: true
+                                // });
+                                handleNewSpocUpdates();
                                 handleConfimationModalClose();
                                 handleClose();
                             }}>Update</Button>
