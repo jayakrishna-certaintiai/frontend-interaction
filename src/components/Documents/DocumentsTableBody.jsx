@@ -86,7 +86,7 @@ function DocumentsTableBody({ data }) {
               </TableCell>
             )}
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.RnDScope || ""}</TableCell>
+            <TableCell sx={cellStyle1}>{row?.rd_score || ""}</TableCell>
             <TableCell sx={cellStyle}>
               <Link>
                 {row?.status
