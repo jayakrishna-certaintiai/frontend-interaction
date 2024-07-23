@@ -14,6 +14,7 @@ const tableData = {
         "Company",
         "Accounting Year",
         "SPOC Name",
+        "SPOC Email",
         "Total Expense",
         "R&D Expense",
         "R&D Potential (%)",
@@ -85,6 +86,7 @@ function TimesheetProject({ timesheetId, search }) {
 
     return (
         <>
+        {console.log("currentData : ",currentData)}
             <TableContainer>
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                     <TableHeader tableData={tableData} />
