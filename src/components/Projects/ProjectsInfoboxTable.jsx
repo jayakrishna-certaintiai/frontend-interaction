@@ -103,7 +103,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                   {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.rndPotential?.toLocaleString('en-US') || ""}
+                  {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {symbol}{`${info?.totalCosts?.toLocaleString('en-US') || ""}`}

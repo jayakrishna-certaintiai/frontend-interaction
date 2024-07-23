@@ -24,7 +24,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import { CaseContext } from "../../../context/CaseContext";
-import { Authorization_header} from "../../../utils/helper/Constant";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -211,7 +211,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         if (event.target.checked) {
             const newSelected = filteredProject
                 .filter(row => row?.already_added == 0)
-                .map((row) => row.projectIdentifier);
+                .map((row) => row?.projectId);
             setSelected(newSelected);
             return;
         }
@@ -423,18 +423,18 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                             {filteredProject
                                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 ?.map((row, index) => {
-                                    const isItemSelected = isSelected(row.projectIdentifier);
+                                    const isItemSelected = isSelected(row?.projectId);
                                     const labelId = `enhanced-table-checkbox-${index}`;
                                     return (
                                         <TableRow
                                             hover
                                             onClick={(event) => {
-                                                handleClick(event, row?.projectIdentifier, row?.already_added);
+                                                handleClick(event, row?.projectId, row?.already_added);
                                             }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
-                                            key={`${row.projectIdentifier}`}
+                                            key={`${row?.projectId}`}
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                         >
@@ -453,7 +453,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 </Tooltip>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
-                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.projectManager || ""}
                                             </TableCell>
@@ -468,7 +468,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             </TableCell>
                                             <TableCell sx={styles?.currencyCellStyle}>
 
-                                                {row?.totalCosts? `${currencySymbol}${row.totalCosts}` : ""}
+                                                {row?.totalCosts ? `${currencySymbol}${row.totalCosts}` : ""}
 
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
@@ -476,7 +476,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             </TableCell>
                                             <TableCell sx={styles?.currencyCellStyle}>
 
-                                                {row?.totalRnDCosts? `${currencySymbol}${row?.totalRnDCosts}` :""}
+                                                {row?.totalRnDCosts ? `${currencySymbol}${row?.totalRnDCosts}` : ""}
 
                                             </TableCell>
                                         </TableRow>

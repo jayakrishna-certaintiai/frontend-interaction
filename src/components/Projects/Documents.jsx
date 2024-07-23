@@ -1,18 +1,22 @@
+
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { GoUpload } from "react-icons/go";
+
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { DocumentContext } from "../../context/DocumentContext";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import DocumentsModal from "../Documents/DocumentsModal";
 import DocumentTableBody from "./DocumentTableBody";
+import { token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
-  columns: ["Name", "Category", "Uploaded On", "Uploaded Date", "Uploaded By"],
+  columns: ["Document Name", "Category", "Uploaded On", "Uploaded Date", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",
@@ -38,7 +42,29 @@ function Documents({
   modifiedBy,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const [documentData, setDocumentData] = useState(null);
+
   const { clientList } = useContext(FilterListContext);
+  const { documents, fetchDocuments } = useContext(DocumentContext);
+
+  useEffect(() => {
+    fetchDocuments(
+      {
+        companyIds: [comId?.toString()],
+        relatedTo: "projects",
+        relationId: projId?.toString(),
+      }
+    );
+  }, [projId]);
+
+  // useEffect(() => {
+  //   fetchDocuments({
+  //     companyIds: [companyId?.toString()],
+  //     relatedTo: "projects",
+  //     relationId: projectId?.toString(),
+  //   });
+  //   setShouldRefetch(false);
+  // }, [projectId, shouldRefetch]);
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -57,54 +83,47 @@ function Documents({
   };
 
   const handleFormSubmit = async (formData) => {
-    const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem(
-      "userid"
-    )}/upload-doc`;
+    const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/upload-doc`;
 
     const formDataToSubmit = new FormData();
     formData?.files?.forEach((file) => {
       formDataToSubmit.append("documents", file);
     });
-
     formDataToSubmit.append("companyId", formData.companyId);
     formDataToSubmit.append("relatedTo", formData.relatedTo);
     formDataToSubmit.append("relationId", formData.relationId);
     formDataToSubmit.append("docType", formData.doc);
 
-    toast.promise(
-      axios
-        .post(apiUrl, formDataToSubmit, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        })
-        .then((response) => {
-          handleDocumentUploadSuccess();
-          handleModalClose();
-          return response;
-        })
-        .catch((error) => {
-          throw error;
-        }),
-      {
-        loading: "Uploading Documents...",
-        success:
-          "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.",
-        error: "Failed to upload document.",
-      }
-    );
+    toast.loading("Uploading Documents...");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+
+      const response = await axios.post(apiUrl, formDataToSubmit, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        },
+      });
+
+      setDocumentData(response?.data?.data);
+      fetchDocuments({
+        companyIds: [comId?.toString()],
+        relatedTo: "projects",
+        relationId: projId?.toString(),
+      });
+      handleModalClose();
+      toast.dismiss();
+      toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.");
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload document.");
+    }
   };
 
   return (
     <>
-      <Box
-        sx={{
-          borderTop: "1px solid #E4E4E4",
-          p: 1,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
+      <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <UpdationDetails2
             items={data?.length}
@@ -130,6 +149,7 @@ function Documents({
             </Button>
           )}
         </Box>
+        {console.log("HJ", projName)}
         <DocumentsModal
           open={modalOpen}
           handleClose={handleModalClose}
@@ -145,9 +165,7 @@ function Documents({
         />
       </Box>
       <Box>
-        <TableContainer
-          sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}
-        >
+        <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <DocumentTableBody filledRows={data} />

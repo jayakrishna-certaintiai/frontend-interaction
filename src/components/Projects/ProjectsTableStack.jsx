@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Button } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -13,6 +13,8 @@ import TableIntro from "../Common/TableIntro";
 import usePinnedData from "../CustomHooks/usePinnedData";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
+import { Authorization_header } from "../../utils/helper/Constant";
+import SpocModalForm from "../Common/SpocModalForm";
 
 const tableData = {
   columns: [
@@ -21,11 +23,39 @@ const tableData = {
     "Company",
     "Accounting Year",
     "SPOC Name",
+    "SPOC Email",
     "Total Expense",
     "R&D Expense",
-    "R&D Potential (%)",
+    "R&D Potential (%)"
   ],
 };
+
+const styles = {
+  uploadButtonStyle: {
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#00A398",
+    "&:hover": { backgroundColor: "#00A398" },
+  },
+  buttonStyle: {
+    mr: 1,
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#9F9F9F",
+    "&:hover": { backgroundColor: "#9F9F9F" },
+  }, iconStyle: { fontSize: "20px", color: "#9F9F9F" },
+  newCompanyButtonStyle: {
+    textTransform: "capitalize",
+    borderRadius: "20px",
+    backgroundColor: "#00A398",
+    mr: 2,
+    mb: "-5%",
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
+  },
+}
+
 
 function ProjectsTableStack({ latestUpdateTime }) {
   const {
@@ -43,16 +73,61 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [filteredRows, setFilteredRows] = useState([]);
   const { pinnedObject } = usePinnedData();
   const { fetchUserDetails } = useContext(FilterListContext);
+  const [updateIds, setUpdateIds] = useState([]);
+  const [updatePurpose, setUpdatePurpose] = useState("updates");
+  const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
+  const [updateData, setUpdateData] = useState([]);
+  const [showSendUpdates, setShowSendupdates] = useState(false);
+  const [spocProjects, setSpocProjects] = useState([]);
+  const [selectedProjectIds, setSelectedProjectIds] = useState([]);
+  const [spockName, setSpockName] = useState("");
+  const [spockEmail, setSpockEmail] = useState("");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
+
+  const handleUpdateSpockData = (spName, spMail) => {
+    setSpockName(spName);
+    setSpockEmail(spMail);
+  }
+
+  const handleSendMail = async ({ updateIds }) => {
+    toast.loading(`${updatePurpose} sending...`);
+    const querryData = { updateIds: [...updateIds], purpose: "PROJECT", spocName: spockName, spocEmail: spockEmail };
+    if (updatePurpose === "updates") {
+      querryData.sendupdate = true;
+    }
+    try {
+      const res = await axios.post(`${BaseURL}/api/v1/contacts/${localStorage.getItem(
+        "userid"
+      )}/update-spoc`, querryData, Authorization_header());
+      toast.dismiss();
+      toast.success(`${updatePurpose} sent successfully...`);
+   
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || `Failed to send ${updatePurpose}. Server error`);
+      console.error(error);
+    }
+  }
 
   const appliedFilters = {
     Clients: projectFilterState.company,
     Projects: projectFilterState.project,
     AccountingYear: projectFilterState.accYear,
   };
+
+  const filterSpocProjects = () => {
+    const sp = projects.filter((p) => {
+      return ((!p.spocName || !p.spocEmail || p.spocEmail === "" || p.spocName === ""))
+    })
+    setSpocProjects(sp);
+  }
+
+  useEffect(() => {
+    filterSpocProjects();
+  }, [projects])
 
   useEffect(() => {
     const updatedPinStates = {
@@ -116,6 +191,17 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const handleUploadClick = () => {
     setModalOpen(true);
   };
+  const handleSendUpdatesClick = (val) => {
+    setUpdateIds([]);
+    if (updatePurpose === 'updates') {
+      setShowSendupdates(true);
+    }
+    setUpdatePurpose("updates");
+  }
+
+  const handleShowSendUpdates = () => {
+    setShowSendupdates(!showSendUpdates);
+  }
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -225,17 +311,22 @@ function ProjectsTableStack({ latestUpdateTime }) {
   }, [pinStates]);
   return (
     <>
+      <Box>
+        <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
+      </Box >
       <TableIntro
         heading={
           pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
         }
         btnName={"New Project"}
+        btnName2={"Update SPOC"}
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
+        onUploadClick2={handleSendUpdatesClick}
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}

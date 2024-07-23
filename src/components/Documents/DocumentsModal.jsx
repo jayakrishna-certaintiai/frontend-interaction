@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Modal, Button, Box, Typography, Paper } from "@mui/material";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { BaseURL } from "../../constants/Baseurl";
@@ -122,6 +122,12 @@ const DocumentsModal = ({
   const [clientError, setClientError] = useState("");
   const [docTypeError, setDocTypeError] = useState("");
   const [uploadError, setUploadError] = useState("");
+  const company_ref = useRef();
+  const project_ref = useRef();
+
+
+  company_ref.current = comName;
+  project_ref.current = projName;
 
   const isValidFileType = (file) => {
     return [".xlsx", ".pdf", ".docx"].some((type) => file.name.endsWith(type));
@@ -246,7 +252,7 @@ const DocumentsModal = ({
           "userid"
         )}/${id}/get-projects-by-company`, Authorization_header()
       );
-      setCompanyProjects(response.data.data);
+      setCompanyProjects(response?.data?.data);
     } catch (error) {
       console.error("Error fetching projects:", error);
     }
@@ -302,20 +308,22 @@ const DocumentsModal = ({
         <Box sx={styles.flexBoxItem}>
           <ClientSelect
             clients={clients}
-            company={company}
+            company={page === "project" ? company_ref.current : company}
             setCompany={setCompany}
             disabled={isClientSelectDisabled}
             error={clientError}
+            purpose="documents"
           />
           {!(page === "company") && (
             <ProjectSelect
               isProjectEnabled={isProjectEnabled}
               handleCheckboxChange={handleCheckboxChange}
               companyProjects={companyProjects}
-              project={project}
+              project={page === "project" ? project_ref.current : project}
               setProject={setProject}
               disabled={isProjectSelectDisabled}
               page={page}
+              purpose="documents"
             />
           )}
           <DocumentTypeSelect
