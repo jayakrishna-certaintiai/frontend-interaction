@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Modal, Button, Box, Typography, Paper } from "@mui/material";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { BaseURL } from "../../constants/Baseurl";
@@ -122,6 +122,12 @@ const DocumentsModal = ({
   const [clientError, setClientError] = useState("");
   const [docTypeError, setDocTypeError] = useState("");
   const [uploadError, setUploadError] = useState("");
+  const company_ref = useRef();
+  const project_ref = useRef();
+
+
+  company_ref.current = comName;
+  project_ref.current = projName;
 
   const isValidFileType = (file) => {
     return [".xlsx", ".pdf", ".docx"].some((type) => file.name.endsWith(type));
