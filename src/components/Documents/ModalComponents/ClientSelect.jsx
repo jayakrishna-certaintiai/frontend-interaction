@@ -11,6 +11,7 @@ const ClientSelect = ({
   fontWeight = "600",
   marBot = "5px",
   placeholder = "Select Client",
+  purpose
 }) => {
   return (
     <Box>
@@ -24,7 +25,7 @@ const ClientSelect = ({
       >
         Client<span style={{ color: "red" }}>*</span>
       </InputLabel>
-      <CustomAutocomplete
+       <CustomAutocomplete
         label=""
         placeholder={placeholder}
         options={clients?.map((client) => client?.companyName) ?? []}

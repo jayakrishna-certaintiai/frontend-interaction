@@ -114,7 +114,7 @@ const DocumentsModal = ({
   const [fileNames, setFileNames] = useState([]);
   const [company, setCompany] = useState(comName);
   const [companyId, setCompanyId] = useState(comId || null);
-  const [project, setProject] = useState(projName);
+  const [project, setProject] = useState("");
   const [projectIdentifier, setProjectId] = useState(null);
   const [doc, setDoc] = useState("");
   const [isProjectEnabled, setIsProjectEnabled] = useState(false);
@@ -122,10 +122,13 @@ const DocumentsModal = ({
   const [clientError, setClientError] = useState("");
   const [docTypeError, setDocTypeError] = useState("");
   const [uploadError, setUploadError] = useState("");
-  const project_ref = useRef()
-  const company_ref = useRef()
-  project_ref.current = projName;
+  const company_ref = useRef();
+  const project_ref = useRef();
+
+
   company_ref.current = comName;
+  project_ref.current = projName;
+
   const isValidFileType = (file) => {
     return [".xlsx", ".pdf", ".docx"].some((type) => file.name.endsWith(type));
   };
@@ -277,7 +280,7 @@ const DocumentsModal = ({
   const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
 
   const isProjectSelectDisabled =
-    !!projName || !!projId || type === "reupload";
+    !!projName || !!projId || !isProjectEnabled || type === "reupload";
 
 
   return (
@@ -305,20 +308,22 @@ const DocumentsModal = ({
         <Box sx={styles.flexBoxItem}>
           <ClientSelect
             clients={clients}
-            company={company_ref.current}
+            company={page === "project" ? company_ref.current : company}
             setCompany={setCompany}
             disabled={isClientSelectDisabled}
             error={clientError}
+            purpose="documents"
           />
           {!(page === "company") && (
             <ProjectSelect
               isProjectEnabled={isProjectEnabled}
               handleCheckboxChange={handleCheckboxChange}
               companyProjects={companyProjects}
-              project={project_ref.current}
+              project={page === "project" ? project_ref.current : project}
               setProject={setProject}
               disabled={isProjectSelectDisabled}
               page={page}
+              purpose="documents"
             />
           )}
           <DocumentTypeSelect

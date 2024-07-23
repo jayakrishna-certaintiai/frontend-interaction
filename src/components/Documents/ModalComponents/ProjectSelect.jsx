@@ -20,7 +20,7 @@ const ProjectSelect = ({
   setProject,
   disabled,
   page,
-  placeholder = "Select Projects",
+  purpose
 }) => {
   return (
     <Box>
@@ -39,7 +39,7 @@ const ProjectSelect = ({
         />
         Project
       </InputLabel>
-      {/* <CustomAutocomplete
+    <CustomAutocomplete
         label=""
         placeholder="Select Project"
         options={companyProjects?.map((project) => project?.projectName) ?? []}
@@ -52,22 +52,7 @@ const ProjectSelect = ({
           if (reason === "input") setProject(newInputValue ?? "");
           if (reason === "clear") setProject("");
         }}
-        disabled={disabled}
-      /> */}
-      {console.log(project)}
-      <CustomAutocomplete
-        label=""
-        placeholder={placeholder}
-        options={companyProjects?.map((project) => project?.projectName) ?? []}
-        value={project}
-        onChange={(event, newValue) => {
-          setProject(newValue ?? "");
-        }}
-        inputValue={project}
-        onInputChange={(event, newInputValue) => {
-          setProject(newInputValue ?? "");
-        }}
-        disabled={disabled}
+        disabled={!isProjectEnabled || disabled}
       />
     </Box>
   );

@@ -56,9 +56,9 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
                 parseFloat(parseFloat(row?.rndExpense).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell>
-            {/* <TableCell sx={cellStyle}>
+            <TableCell sx={cellStyle}>
               {row?.rndPotential?.toLocaleString('en-US') || ""}
-            </TableCell> */}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
