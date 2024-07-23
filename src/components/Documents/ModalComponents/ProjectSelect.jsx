@@ -20,6 +20,7 @@ const ProjectSelect = ({
   setProject,
   disabled,
   page,
+  purpose
 }) => {
   return (
     <Box>
@@ -38,7 +39,7 @@ const ProjectSelect = ({
         />
         Project
       </InputLabel>
-      <CustomAutocomplete
+    && <CustomAutocomplete
         label=""
         placeholder="Select Project"
         options={companyProjects?.map((project) => project?.projectName) ?? []}

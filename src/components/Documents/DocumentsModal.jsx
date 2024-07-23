@@ -302,20 +302,22 @@ const DocumentsModal = ({
         <Box sx={styles.flexBoxItem}>
           <ClientSelect
             clients={clients}
-            company={company}
+            company={page === "project" ? company_ref.current : company}
             setCompany={setCompany}
             disabled={isClientSelectDisabled}
             error={clientError}
+            purpose="documents"
           />
           {!(page === "company") && (
             <ProjectSelect
               isProjectEnabled={isProjectEnabled}
               handleCheckboxChange={handleCheckboxChange}
               companyProjects={companyProjects}
-              project={project}
+              project={page === "project" ? project_ref.current : project}
               setProject={setProject}
               disabled={isProjectSelectDisabled}
               page={page}
+              purpose="documents"
             />
           )}
           <DocumentTypeSelect
