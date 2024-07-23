@@ -307,7 +307,6 @@ const DocumentsModal = ({
             disabled={isClientSelectDisabled}
             error={clientError}
           />
-          {console.log('kkk', projName)}
           {!(page === "company") && (
             <ProjectSelect
               isProjectEnabled={isProjectEnabled}

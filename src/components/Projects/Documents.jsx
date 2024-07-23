@@ -48,8 +48,23 @@ function Documents({
   const { documents, fetchDocuments } = useContext(DocumentContext);
 
   useEffect(() => {
-    fetchDocuments();
+    fetchDocuments(
+      {
+        companyIds: [comId?.toString()],
+        relatedTo: "projects",
+        relationId: projId?.toString(),
+      }
+    );
   }, [projId]);
+
+  // useEffect(() => {
+  //   fetchDocuments({
+  //     companyIds: [companyId?.toString()],
+  //     relatedTo: "projects",
+  //     relationId: projectId?.toString(),
+  //   });
+  //   setShouldRefetch(false);
+  // }, [projectId, shouldRefetch]);
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -92,7 +107,11 @@ function Documents({
       });
 
       setDocumentData(response?.data?.data);
-      fetchDocuments();
+      fetchDocuments({
+        companyIds: [comId?.toString()],
+        relatedTo: "projects",
+        relationId: projId?.toString(),
+      });
       handleModalClose();
       toast.dismiss();
       toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.");
