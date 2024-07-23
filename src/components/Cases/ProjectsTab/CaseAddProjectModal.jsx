@@ -453,7 +453,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 </Tooltip>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
-                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.projectManager || ""}
                                             </TableCell>

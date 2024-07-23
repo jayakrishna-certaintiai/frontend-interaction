@@ -264,7 +264,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
         handleClose={handleModalClose}
         fetchAddedCaseProjects={fetchAddedCaseProjects}
         fetchCompanyProjects={fetchCompanyProjects}
-        currencySymbol={currencySymbol} 
+        currencySymbol={currencySymbol}
         currency={currency}
       />
       <Paper
@@ -422,7 +422,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                         />
                         <ProjectTableCell
                           id={row?.projectId}
-                          name={`${row?.projectId || ""}`}
+                          name={`${row?.projectCode || ""}`}
                         />
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.projectManager || "")}
