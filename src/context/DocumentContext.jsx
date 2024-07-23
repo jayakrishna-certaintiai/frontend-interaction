@@ -1,4 +1,5 @@
-import React, { createContext, useState } from "react";
+
+import React, { createContext, useState, useEffect } from "react";
 import axios from "axios";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
@@ -24,23 +25,18 @@ export const DocumentProvider = ({ children }) => {
   const { logout } = useAuthContext();
 
   const fetchDocuments = async (options = {}) => {
-
     const queryParams = new URLSearchParams();
-    if (options.companyIds)
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.documentId)
-      queryParams.append("documentId", options.documentId);
-    if (options.relatedTo) queryParams.append("relatedTo", options.relatedTo);
-    if (options.relationId)
-      queryParams.append("relationId", options.relationId);
-    if (options.documentType)
-      queryParams.append("documentType", options.documentType);
-
-
+    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    if (options.documentId) queryParams.append("documentId", options.documentId);
+    if (options.relatedTo) queryParams.append("relatedTo", options.projectId);
+    if (options.relationId) queryParams.append("relationId", options.relationId);
+    if (options.documentType) queryParams.append("documentType", options.documentType);
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString} & project=${options.relationId}` : ""
+    console.log('sss', queryString);
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString} &project=${options.relationId}` : ""
       }`;
+
     try {
       const response = await axios.get(url, Authorization_header());
       setDocuments(response?.data?.data);
@@ -51,6 +47,10 @@ export const DocumentProvider = ({ children }) => {
       console.error("Failed to fetch documents:", error);
     }
   };
+
+  useEffect(() => {
+    fetchDocuments();
+  }, []);
 
   return (
     <DocumentContext.Provider
