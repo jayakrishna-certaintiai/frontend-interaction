@@ -26,6 +26,7 @@ const tableData = {
     "SPOC Email",
     "Total Expense",
     "R&D Expense",
+    "R&D Potential (%)"
   ],
 };
 
