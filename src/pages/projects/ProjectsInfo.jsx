@@ -543,11 +543,13 @@ function ProjectsInfo() {
                     page="project"
                     comId={companyId}
                     projId={projectId}
+                    projName={selectedProject?.projectName}
                     comName={selectedProject?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
+
             </Paper>
           </Box>
         </Box>

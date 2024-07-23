@@ -114,7 +114,7 @@ const DocumentsModal = ({
   const [fileNames, setFileNames] = useState([]);
   const [company, setCompany] = useState(comName);
   const [companyId, setCompanyId] = useState(comId || null);
-  const [project, setProject] = useState("");
+  const [project, setProject] = useState(projName);
   const [projectIdentifier, setProjectId] = useState(null);
   const [doc, setDoc] = useState("");
   const [isProjectEnabled, setIsProjectEnabled] = useState(false);
@@ -274,7 +274,7 @@ const DocumentsModal = ({
   const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
 
   const isProjectSelectDisabled =
-    !!projName || !!projId || !isProjectEnabled || type === "reupload";
+    !!projName || !!projId || type === "reupload";
 
 
   return (
@@ -307,6 +307,7 @@ const DocumentsModal = ({
             disabled={isClientSelectDisabled}
             error={clientError}
           />
+          {console.log('kkk', projName)}
           {!(page === "company") && (
             <ProjectSelect
               isProjectEnabled={isProjectEnabled}

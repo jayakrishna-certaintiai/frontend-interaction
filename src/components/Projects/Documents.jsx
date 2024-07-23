@@ -1,16 +1,18 @@
+
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { GoUpload } from "react-icons/go";
+
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { DocumentContext } from "../../context/DocumentContext";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import DocumentsModal from "../Documents/DocumentsModal";
 import DocumentTableBody from "./DocumentTableBody";
 import { token_obj } from "../../utils/helper/Constant";
-import { DocumentContext } from "../../context/DocumentContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
@@ -40,10 +42,15 @@ function Documents({
   modifiedBy,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const [documentData, setDocumentData] = useState(null);
+
   const { clientList } = useContext(FilterListContext);
-  const [documentData, setDocumentdata] = useState(null);
-  const { documents, fetchDocuments, docFilterState, setIsFilterApplied } =
-    useContext(DocumentContext);
+  const { documents, fetchDocuments } = useContext(DocumentContext);
+
+  useEffect(() => {
+    fetchDocuments();
+  }, [projId]);
+
   const handleModalClose = () => {
     setModalOpen(false);
   };
@@ -61,10 +68,7 @@ function Documents({
   };
 
   const handleFormSubmit = async (formData) => {
-
-    const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem(
-      "userid"
-    )}/upload-doc`;
+    const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/upload-doc`;
 
     const formDataToSubmit = new FormData();
     formData?.files?.forEach((file) => {
@@ -86,26 +90,21 @@ function Documents({
           'Authorization': `Bearer ${token_obj?.accessToken}`
         },
       });
-      setDocumentdata(response?.data?.data);
+
+      setDocumentData(response?.data?.data);
       fetchDocuments();
       handleModalClose();
       toast.dismiss();
       toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.");
     } catch (error) {
       toast.dismiss();
-      toast.error(error?.response?.data?.message || "Failed to upload document.")
+      toast.error(error?.response?.data?.message || "Failed to upload document.");
     }
   };
+
   return (
     <>
-      <Box
-        sx={{
-          borderTop: "1px solid #E4E4E4",
-          p: 1,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
+      <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <UpdationDetails2
             items={data?.length}
@@ -131,6 +130,7 @@ function Documents({
             </Button>
           )}
         </Box>
+        {console.log("HJ", projName)}
         <DocumentsModal
           open={modalOpen}
           handleClose={handleModalClose}
@@ -146,9 +146,7 @@ function Documents({
         />
       </Box>
       <Box>
-        <TableContainer
-          sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}
-        >
+        <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <DocumentTableBody filledRows={data} />
