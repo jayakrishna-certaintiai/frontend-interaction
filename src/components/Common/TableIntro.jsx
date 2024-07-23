@@ -44,6 +44,8 @@ function TableIntro({
   searchPermission = true,
   isPinnedState,
   onPinClicked,
+  btnName2,
+  onUploadClick2
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -336,13 +338,16 @@ function TableIntro({
         {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
         <Box
           sx={{
-            flex: 2,
+            flex: 3,
             display: "flex",
             alignItems: "center",
             justifyContent: "flex-end",
           }}
         >
           {!(page === "workbench" || page === "alerts") && createPermission && (
+            <>
+            {(page === "project") && 
+            (<Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>)}
             <Button
               variant="contained"
               sx={styleConstants.newCompanyButtonStyle}
@@ -361,6 +366,7 @@ function TableIntro({
               )}{" "}
               {btnName}
             </Button>
+            </>
           )}
           {searchPermission && (
             <>
