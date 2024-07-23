@@ -43,6 +43,16 @@ const styles = {
     backgroundColor: "#9F9F9F",
     "&:hover": { backgroundColor: "#9F9F9F" },
   }, iconStyle: { fontSize: "20px", color: "#9F9F9F" },
+  newCompanyButtonStyle: {
+    textTransform: "capitalize",
+    borderRadius: "20px",
+    backgroundColor: "#00A398",
+    mr: 2,
+    mb: "-5%",
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
+  },
 }
 
 
@@ -301,13 +311,6 @@ function ProjectsTableStack({ latestUpdateTime }) {
   return (
     <>
       <Box>
-        <Button
-          variant="contained"
-          sx={{ ...styles.uploadButtonStyle, mx: "15%", marginBottom: "-5.5%", marginLeft: "45%" }}
-          onClick={() => handleSendUpdatesClick("updates")}
-        >
-          Update SPOC
-        </Button>
         <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
       </Box >
       <TableIntro
@@ -315,12 +318,14 @@ function ProjectsTableStack({ latestUpdateTime }) {
           pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
         }
         btnName={"New Project"}
+        btnName2={"Update SPOC"}
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
+        onUploadClick2={handleSendUpdatesClick}
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}

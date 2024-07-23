@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Modal, Button, Box, Typography, Paper } from "@mui/material";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { BaseURL } from "../../constants/Baseurl";
@@ -114,7 +114,7 @@ const DocumentsModal = ({
   const [fileNames, setFileNames] = useState([]);
   const [company, setCompany] = useState(comName);
   const [companyId, setCompanyId] = useState(comId || null);
-  const [project, setProject] = useState("");
+  const [project, setProject] = useState(projName);
   const [projectIdentifier, setProjectId] = useState(null);
   const [doc, setDoc] = useState("");
   const [isProjectEnabled, setIsProjectEnabled] = useState(false);
@@ -122,7 +122,10 @@ const DocumentsModal = ({
   const [clientError, setClientError] = useState("");
   const [docTypeError, setDocTypeError] = useState("");
   const [uploadError, setUploadError] = useState("");
-
+  const project_ref = useRef()
+  const company_ref = useRef()
+  project_ref.current = projName;
+  company_ref.current = comName;
   const isValidFileType = (file) => {
     return [".xlsx", ".pdf", ".docx"].some((type) => file.name.endsWith(type));
   };
@@ -274,7 +277,7 @@ const DocumentsModal = ({
   const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
 
   const isProjectSelectDisabled =
-    !!projName || !!projId || !isProjectEnabled || type === "reupload";
+    !!projName || !!projId || type === "reupload";
 
 
   return (
@@ -302,7 +305,7 @@ const DocumentsModal = ({
         <Box sx={styles.flexBoxItem}>
           <ClientSelect
             clients={clients}
-            company={company}
+            company={company_ref.current}
             setCompany={setCompany}
             disabled={isClientSelectDisabled}
             error={clientError}
@@ -312,7 +315,7 @@ const DocumentsModal = ({
               isProjectEnabled={isProjectEnabled}
               handleCheckboxChange={handleCheckboxChange}
               companyProjects={companyProjects}
-              project={project}
+              project={project_ref.current}
               setProject={setProject}
               disabled={isProjectSelectDisabled}
               page={page}

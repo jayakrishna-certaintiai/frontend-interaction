@@ -44,7 +44,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                         </TableCell>}
                         <ProjectTableCell
                             id={row?.projectId}
-                            name={`${row?.ProjectId}`}
+                            name={`${row?.projectCode}`}
                         />
                         <ProjectTableCell
                             id={row?.projectId}
