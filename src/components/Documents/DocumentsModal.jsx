@@ -176,7 +176,7 @@ const DocumentsModal = ({
 
       handleSubmit(submissionData)
         .then(() => {
-          resetForm();
+          // resetForm();
         })
         .catch((error) => {
           console.error("Submission error", error);
@@ -189,10 +189,10 @@ const DocumentsModal = ({
   const resetForm = () => {
     setFiles([]);
     setFileNames([]);
-    setCompany("");
-    setCompanyId(null);
-    setProject("");
-    setProjectId(null);
+    // setCompany("");
+    // setCompanyId(null);
+    // setProject("");
+    // setProjectId(null);
     setDoc("");
     setIsProjectEnabled(false);
   };
@@ -238,10 +238,10 @@ const DocumentsModal = ({
 
   useEffect(() => {
     setCompanyId(
-      clients?.find((client) => client?.companyName === company)?.companyId
+      clients?.find((client) => client?.companyName === company_ref?.current)?.companyId
     );
     setProjectId(
-      companyProjects?.find((proj) => proj?.projectName === project)?.projectIdentifier
+      companyProjects?.find((proj) => proj?.projectName === project_ref?.current)?.projectIdentifier
     );
   }, [company, project]);
 

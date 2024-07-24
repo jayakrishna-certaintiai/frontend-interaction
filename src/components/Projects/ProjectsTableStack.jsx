@@ -218,6 +218,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         (task) =>
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task.firstName?.toLowerCase().includes(search.toLowerCase()) ||
           task.lastName?.toLowerCase().includes(search.toLowerCase()) ||
           task.middleName?.toLowerCase().includes(search.toLowerCase()) ||

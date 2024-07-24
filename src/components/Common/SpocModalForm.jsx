@@ -312,7 +312,6 @@ function SpocModalForm({
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
                     <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
                         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
-
                             <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
                                 Update SPOC Details
                             </Typography>
