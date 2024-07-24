@@ -197,6 +197,12 @@ const DocumentsModal = ({
     setIsProjectEnabled(false);
   };
 
+  const handleSelectClient = (name) => {
+    console.log(name);
+    setCompanyId(clients.filter(c => c.companyName === name).companyId);
+    setCompany(name)
+  }
+
   const handleCheckboxChange = (event) => {
     setIsProjectEnabled(event.target.checked);
   };
@@ -238,12 +244,16 @@ const DocumentsModal = ({
 
   useEffect(() => {
     setCompanyId(
-      clients?.find((client) => client?.companyName === company_ref?.current)?.companyId
+      clients?.find((client) => client?.companyName === company)?.companyId
     );
     setProjectId(
-      companyProjects?.find((proj) => proj?.projectName === project_ref?.current)?.projectIdentifier
+      companyProjects?.find((proj) => proj?.projectName === project)?.projectIdentifier
     );
   }, [company, project]);
+
+  useEffect(() => {
+    console.log(companyId);
+  }, [companyId])
 
   const fetchProjects = async (id) => {
     try {
@@ -269,12 +279,16 @@ const DocumentsModal = ({
 
   useEffect(() => {
     // If comId is provided, use it to fetch projects directly
-    if (comId) {
+    if (comId && comId != undefined) {
+      console.log("comID :",comId);
       fetchProjects(comId);
-    } else if (companyId) {
+    } else if (companyId && companyId != undefined) {
+      console.log("companyId :", companyId);
       fetchProjects(companyId);
+    } else if (company_ref) {
+      fetchProjects(company_ref);
     }
-  }, [comId, companyId]);
+  }, [comId, companyId, company_ref]);
 
   // Disable ClientSelect if comName (or comId) is provided or type is "reupload"
   const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
@@ -309,7 +323,7 @@ const DocumentsModal = ({
           <ClientSelect
             clients={clients}
             company={page === "project" ? company_ref.current : company}
-            setCompany={setCompany}
+            setCompany={handleSelectClient}
             disabled={isClientSelectDisabled}
             error={clientError}
             purpose="documents"
