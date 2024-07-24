@@ -112,16 +112,20 @@ function CompanyTableStack({
 
   useEffect(() => {
     if (data) {
+      
       const filteredData = data?.filter(
-        (task) =>
-          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+        (task) => {
+          const id = task.companyIdentifier;
+          return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContact
             ?.toLowerCase()
             ?.includes(search?.toLowerCase()) ||
           task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
