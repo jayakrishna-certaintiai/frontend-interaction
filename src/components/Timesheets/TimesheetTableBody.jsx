@@ -27,7 +27,7 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TimesheetTableCell
-              name={row?.timesheetIdentifier}
+              name={row?.originalFileName}
               id={row?.timesheetId}
             />
             <TableCell sx={cellStyle}>

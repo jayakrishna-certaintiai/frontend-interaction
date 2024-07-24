@@ -221,6 +221,7 @@ function Timesheets() {
       const filteredData = timesheets?.filter(
         (task) =>
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           `${task?.month} ${task?.year}`
