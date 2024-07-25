@@ -149,7 +149,6 @@ function Documents({
             </Button>
           )}
         </Box>
-        {console.log("HJ", projName)}
         <DocumentsModal
           open={modalOpen}
           handleClose={handleModalClose}

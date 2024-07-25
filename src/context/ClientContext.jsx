@@ -20,7 +20,7 @@ export const ClientProvider = ({ children }) => {
   const [clearClientFilterTrigger, setClearClientFilterTrigger] =
     useState(false);
   const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
-  const [currentState, setCurrentState] = useState(pinnedObject?.CLNT);
+  const [currentState, setCurrentState] = useState(pinnedObject?.CLNT || "All");
   const { logout } = useAuthContext();
 
   const triggerClientClearFilters = () => {
