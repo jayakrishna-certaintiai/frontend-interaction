@@ -16,7 +16,7 @@ import { token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
-  columns: ["Document Name", "Category", "Related To", "Uploaded Date", "Uploaded By"],
+  columns: ["Document Type", "Document Name", "Related To", "Uploaded Date", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",

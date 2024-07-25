@@ -9,6 +9,7 @@ import {
     TableRow,
 } from "@mui/material";
 import React, { useState } from "react";
+import FormatDatetime from "../../../utils/helper/FormatDatetime";
 
 const styles = {
     boxStyle: {
@@ -86,7 +87,7 @@ function SummaryInfoboxTable({ summaryDetails }) {
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
 
-                                    {summaryDetails?.createdTime}
+                                    {FormatDatetime(summaryDetails?.createdTime)}
                                 </TableCell>
                             </TableRow>
                         </TableBody>

@@ -46,18 +46,18 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
     }, [isEditable]);
 
 
-    const handleEditClick = () => {
-        setIsEditable(true);
-    };
+    // const handleEditClick = () => {
+    //     setIsEditable(true);
+    // };
 
     const handleTextChange = (event) => {
         setTextValue(event.target.value);
     };
 
-    const handleSaveClick = () => {
-        setSavedText(textValue);
-        setIsEditable(false);
-    };
+    // const handleSaveClick = () => {
+    //     setSavedText(textValue);
+    //     setIsEditable(false);
+    // };
 
     return (
         <>
