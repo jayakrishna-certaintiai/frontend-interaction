@@ -495,6 +495,7 @@ function CompanyInfo() {
               />
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
+                  <>
                   <Graph
                     currencySymbol={currencySymbol}
                     data={details?.overview}
@@ -505,6 +506,8 @@ function CompanyInfo() {
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
                   />
+                  {/* {console.log(details?.overview)} */}
+                  </>
                 )}
               {/* {useHasAccessToFeature("F006", "P000000003") &&
                 selectedTab === "Highlights" && (

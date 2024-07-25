@@ -20,7 +20,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 const tableData = {
   columns: [
     "Timesheet Name",
-    "Month",
+    "Fiscal Year",
     // "Project",
     "Client",
     "Status",
