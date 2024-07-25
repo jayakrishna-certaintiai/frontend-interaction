@@ -1,5 +1,5 @@
-import { Box, InputBase, InputLabel } from "@mui/material";
-import React from "react";
+import { Box, InputBase, InputLabel, useScrollTrigger } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import LineChart from "../Common/LineChart";
 import UpdationDetails from "../Common/UpdationDetails";
@@ -32,8 +32,36 @@ function Financial({
   modifiedBy,
   symbol,
 }) {
+  const [formattedDays, setFormattedDays] = useState([]);
   const totalExpenseSum = totalExpense?.reduce((acc, expense) => acc + expense, 0) || "0";
   const rndExpenseSum = rndExpense?.reduce((acc, expense) => acc + expense, 0) || "0";
+
+  const changeDatesFormat = (dates) => {
+    const hash = {
+      "01": "Jan",
+      "02": "Feb",
+      "03": "Mar",
+      "04": "Apr",
+      "05": "May",
+      "06": "Jun",
+      "07": "Jul",
+      "08": "Aug",
+      "09": "Sep",
+      "10": "Oct",
+      "11": "Nov",
+      "12": "Dec"
+    }
+    const changedDates = dates?.map(d => {
+      const day = d.slice(-2);
+      const year = d.slice(2,4);
+      return(`${hash[day]}-${year}`);
+    })
+    setFormattedDays(changedDates);
+  }
+
+  useEffect(() => {
+    changeDatesFormat(date);
+  }, [date])
 
   return (
     <>
@@ -77,7 +105,7 @@ function Financial({
             totalBudget={totalBudget}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
-            date={date}
+            date={formattedDays}
           />
         </Box>
       </Box>

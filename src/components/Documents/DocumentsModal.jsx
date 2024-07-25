@@ -198,7 +198,6 @@ const DocumentsModal = ({
   };
 
   const handleSelectClient = (name) => {
-    console.log(name);
     setCompanyId(clients.filter(c => c.companyName === name).companyId);
     setCompany(name)
   }
@@ -252,7 +251,6 @@ const DocumentsModal = ({
   }, [company, project]);
 
   useEffect(() => {
-    console.log(companyId);
   }, [companyId])
 
   const fetchProjects = async (id) => {
@@ -280,10 +278,8 @@ const DocumentsModal = ({
   useEffect(() => {
     // If comId is provided, use it to fetch projects directly
     if (comId && comId != undefined) {
-      console.log("comID :",comId);
       fetchProjects(comId);
     } else if (companyId && companyId != undefined) {
-      console.log("companyId :", companyId);
       fetchProjects(companyId);
     } else if (company_ref) {
       fetchProjects(company_ref);

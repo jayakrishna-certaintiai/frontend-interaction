@@ -1,6 +1,6 @@
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { IconButton, TableBody, TableCell, TableRow } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { iconMapping } from "../../utils/icons/IconMapping";
 import { getType } from "../../utils/helper/GetType";
@@ -53,20 +53,28 @@ async function downloadDocument(documentName) {
   }
 }
 
+
 function DocumentsTableBody({ data }) {
+  const [newData, setNewData] = useState(null)
   const isDownload = useHasAccessToFeature("F029", "P000000006");
   const handleDocumentDownload = async (documentName) => {
     await downloadDocument(documentName);
   }
+
+  useEffect(() => {
+    if (data && data.length) {
+    setNewData([...data, {documentName: "some random and long document name", rd_score: 5.6963, status: "completed", relatedTo: "Company", modifiedTime: "2024-07-25T07:33:40.000Z", modifiedBy: "Ananthakrishnan Velusamy"}]);
+    }
+  }, [data])
   return (
     <>
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {getType(row?.documentName) &&
                 iconMapping[getType(row?.documentName)?.toLowerCase()]}
-            </TableCell>
+            </TableCell> */}
             {isDownload ? (
               <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
                 <a
@@ -106,6 +114,7 @@ function DocumentsTableBody({ data }) {
                   : ""}
               </Link>
             </TableCell>
+
             <TableCell sx={cellStyle}>
               {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
             </TableCell>

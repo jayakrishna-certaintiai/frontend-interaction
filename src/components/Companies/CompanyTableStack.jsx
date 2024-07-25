@@ -138,7 +138,7 @@ function CompanyTableStack({
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Clients": pinnedObject.CLNT === "ALL",
+      "All Clients": ( !pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL"),
       "Recently Viewed": pinnedObject.CLNT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -214,7 +214,7 @@ function CompanyTableStack({
     <>
       <TableIntro
         heading={
-          pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+          (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL") ? "ALL Clients" : "Recently Viewed"
         }
         btnName={"New Client"}
         page={"company"}

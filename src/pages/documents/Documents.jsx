@@ -18,7 +18,7 @@ import { token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
-    "",
+    
     "Document Name",
     "Category",
     "R&D Potential (%)",
