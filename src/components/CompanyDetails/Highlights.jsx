@@ -60,8 +60,9 @@ function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
           </Box>
         </Box>
         <Box sx={{ px: 1 }}>
+          
           <LineChart
-            currencySymbol={currencySymbol}
+            symbol={currencySymbol}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
             date={date}
