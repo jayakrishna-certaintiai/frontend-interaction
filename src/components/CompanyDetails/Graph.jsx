@@ -50,23 +50,21 @@ function Graph({
 
     const changeDatesFormat = (dates) => {
         const hash = {
-            "01": "Jan",
-            "02": "Feb",
-            "03": "Mar",
-            "04": "Apr",
-            "05": "May",
-            "06": "Jun",
-            "07": "Jul",
-            "08": "Aug",
-            "09": "Sep",
+            "1": "Jan",
+            "2": "Feb",
+            "3": "Mar",
+            "4": "Apr",
+            "5": "May",
+            "6": "Jun",
+            "7": "Jul",
+            "8": "Aug",
+            "9": "Sep",
             "10": "Oct",
             "11": "Nov",
             "12": "Dec"
         }
         const changedDates = dates?.map(d => {
-            const day = d.slice(-2);
-            const year = d.slice(2, 4);
-            return (`${hash[day]}-${year}`);
+            return (`${hash[d.month]}-${d.year}`);
         })
         setFormattedDays(changedDates);
     }
@@ -114,7 +112,7 @@ function Graph({
                         symbol={symbol}
                         totalExpense={totalExpense}
                         rndExpenseCumulative={rndExpenseCumulative}
-                        date={date}
+                        date={formattedDays}
                     />
                 </Box>
             </Box>
