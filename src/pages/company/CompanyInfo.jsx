@@ -243,6 +243,8 @@ function CompanyInfo() {
   useEffect(() => {
     fetchDocuments({
       companyIds: [companyId],
+      relationId:companyId,
+      relatedTo:"clients"
     });
     setShouldRefetch(false);
   }, [companyId, shouldRefetch]);
