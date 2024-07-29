@@ -21,7 +21,7 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
         if (usedfor == 'case') {
             url_suffix = `caseId=${caseId}`;
         } else if (usedfor == 'project') {
-            url_suffix = `projectIdentifier=${projectId}`;
+            url_suffix = `projectId=${projectId}`;
         }
         try {
             const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary?${url_suffix}`, Authorization_header());
