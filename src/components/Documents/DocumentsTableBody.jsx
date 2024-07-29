@@ -8,6 +8,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { BaseURL } from "../../constants/Baseurl";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -36,7 +37,7 @@ const cellLinkStyle = {
 
 async function downloadDocument(documentName) {
   try {
-    const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, {
+    const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, Authorization_header(), {
       responseType: 'blob',
     });
     //URL for the blob
@@ -63,7 +64,7 @@ function DocumentsTableBody({ data }) {
 
   useEffect(() => {
     if (data && data.length) {
-    setNewData([...data, {documentName: "some random and long document name", rd_score: 5.6963, status: "completed", relatedTo: "Company", modifiedTime: "2024-07-25T07:33:40.000Z", modifiedBy: "Ananthakrishnan Velusamy"}]);
+      setNewData([...data, { documentName: "some random and long document name", rd_score: 5.6963, status: "completed", relatedTo: "Company", modifiedTime: "2024-07-25T07:33:40.000Z", modifiedBy: "Ananthakrishnan Velusamy" }]);
     }
   }, [data])
   return (
