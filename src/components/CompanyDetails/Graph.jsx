@@ -1,9 +1,6 @@
 import { Box, InputBase, InputLabel } from "@mui/material";
 import React, { useState, useEffect } from "react";
 import LineChart from "../Common/LineChart";
-import axios from "axios";
-import { BaseURL } from "../../constants/Baseurl";
-import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
     label: {
