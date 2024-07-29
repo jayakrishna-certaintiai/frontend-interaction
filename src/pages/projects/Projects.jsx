@@ -98,33 +98,6 @@ function Projects() {
 
   return (
     <>
-      {/* <Box sx={layoutBoxStyle}>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"R&D Percentage out of Total Expense"}
-            categories={projectRnD}
-            data={rndPercentages}
-            dataType={"percentage"}
-            customLabel={customLabel1}
-          />
-        </Paper>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"R&D Expense by Projects(in $)"}
-            categories={projectTtc}
-            data={ttc}
-            customLabel={customLabel2}
-          />
-        </Paper>
-        <Paper sx={chartPaperStyle}>
-          <BarChart
-            title={"Uncertain Hours by Projects"}
-            categories={projectUnc}
-            data={uncertainHours}
-            customLabel={customLabel3}
-          />
-        </Paper>
-      </Box> */}
       {useHasAccessToFeature("F013", "P000000008") && (
         <Paper
           sx={{
