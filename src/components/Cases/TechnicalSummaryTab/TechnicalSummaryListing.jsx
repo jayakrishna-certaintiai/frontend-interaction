@@ -56,7 +56,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
         if (usedfor == 'case') {
             url_suffix = `caseId=${caseId}`;
         } else if (usedfor == 'project') {
-            url_suffix = `projectId=${projectId}`;
+            url_suffix = `projectIdentifier=${projectId}`;
         }
         setLoader(true);
         try {
