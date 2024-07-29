@@ -115,7 +115,7 @@ const DocumentsModal = ({
   const [company, setCompany] = useState(comName);
   const [companyId, setCompanyId] = useState(comId || null);
   const [project, setProject] = useState("");
-  const [projectIdentifier, setProjectId] = useState(null);
+  const [projectId, setProjectId] = useState(null);
   const [doc, setDoc] = useState("");
   const [isProjectEnabled, setIsProjectEnabled] = useState(false);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -155,7 +155,7 @@ const DocumentsModal = ({
       } else if (page === "company") {
         relatedTo = "clients";
       } else {
-        relatedTo = isProjectEnabled && projectIdentifier ? "projects" : "clients";
+        relatedTo = isProjectEnabled && projectId ? "projects" : "clients";
       }
 
       let relationId;
@@ -164,7 +164,7 @@ const DocumentsModal = ({
       } else if (page === "company") {
         relationId = comId;
       } else {
-        relationId = isProjectEnabled && projectIdentifier ? projectIdentifier : companyId;
+        relationId = isProjectEnabled && projectId ? projectId : companyId;
       }
       const submissionData = {
         files,
@@ -246,7 +246,7 @@ const DocumentsModal = ({
       clients?.find((client) => client?.companyName === company)?.companyId
     );
     setProjectId(
-      companyProjects?.find((proj) => proj?.projectName === project)?.projectIdentifier
+      companyProjects?.find((proj) => proj?.projectName === project)?.projectId
     );
   }, [company, project]);
 

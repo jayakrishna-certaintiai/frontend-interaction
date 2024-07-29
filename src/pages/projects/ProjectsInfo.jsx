@@ -440,7 +440,7 @@ function ProjectsInfo() {
           >
             <InfoboxHeader
               head={selectedProject?.projectName}
-              projectId={selectedProject?.projectIdentifier}
+              projectId={selectedProject?.projectId}
               page={"projects"}
               downloadPermission={isDownload}
             />
