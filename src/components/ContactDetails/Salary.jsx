@@ -5,9 +5,7 @@ import {
   InputLabel,
   Box,
 } from "@mui/material";
-import UpdationDetails from "../Common/UpdationDetails";
 import FormatDatetime from "../../utils/helper/FormatDatetime";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const styles = {
   flexBox: {

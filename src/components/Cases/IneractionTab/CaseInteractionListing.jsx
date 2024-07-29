@@ -82,7 +82,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             )}/send-interactions`, querryData, Authorization_header());
             toast.dismiss();
             toast.success(`${interactionPurpose} sent successfully...`);
-           
+
             getAllInteractions();
         } catch (error) {
             toast.dismiss();
@@ -132,7 +132,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         if (usedfor == 'case') {
             url_suffix = `caseId=${caseId}`;
         } else if (usedfor == 'project') {
-            url_suffix = `projectIdentifier=${projectId}`;
+            url_suffix = `projectId=${projectId}`;
         }
         try {
             const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`, Authorization_header());
@@ -172,6 +172,13 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
                     <InputLabel sx={styles.label}>Project Interaction</InputLabel>
                     <Box>
+                        <Button
+                            variant="contained"
+                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            onClick={() => handleSendInteractionsClick("")}
+                        >
+                            Update SPOC
+                        </Button>
 
                         <Button
                             variant="contained"

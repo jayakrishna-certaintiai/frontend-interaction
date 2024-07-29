@@ -38,7 +38,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                         }}>{row?.TechnicalSummaryIdentifier || ""}
                         </TableCell>
                         {usedfor == 'case' && <TableCell sx={cellStyle}>
-                            <NavigationWithId route={`/projects/info?projectId=${row?.ProjectIdentifier}&tabName=Technical Summary`}>
+                            <NavigationWithId route={`/projects/info?projectId=${row?.projectId}&tabName=Technical Summary`}>
                                 <OpenInNewIcon sx={iconStyle} />
                             </NavigationWithId>
                         </TableCell>}

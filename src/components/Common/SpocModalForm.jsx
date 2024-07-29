@@ -156,9 +156,6 @@ const templateMessages = {
 function SpocModalForm({
     open,
     handleClose,
-    relatedTo,
-    relationId,
-    relationName,
     handleSendMail,
     updateData,
     updatePurpose,
@@ -183,11 +180,11 @@ function SpocModalForm({
     const handleSelectedProjects = (projectId, checked) => {
         if (checked) {
             setSelectedProjectIds([...selectedProjectIds, projectId]);
-           
+
         } else {
             const updatedProjects = selectedProjectIds.filter(pr => (pr !== projectId));
             setSelectedProjectIds(updatedProjects);
-            
+
         }
     }
 
@@ -199,7 +196,7 @@ function SpocModalForm({
             })
         }
         setSelectedProjectIds(allProjectIds);
-    
+
     }
 
     const getAllSelectedProject = (selectedProjectIds, selectedSpocProjects) => {
@@ -212,10 +209,10 @@ function SpocModalForm({
         setSpocName(spocName);
     };
 
-  
+
     const handleConfimationModalOpen = () => {
         setConfirmationModalOpen(true);
-   
+
     }
 
     const handleConfimationModalClose = () => {
@@ -334,7 +331,7 @@ function SpocModalForm({
                         />
                     </IconButton>
                 </Box>
-                <form onSubmit={() => {console.success("submitted");}}>
+                <form onSubmit={() => { console.success("submitted"); }}>
                     <Box sx={{ height: '90%' }}>
                         <SpocAddProjectModal open={addUpdatesOpen} getSelectedUpdates={getSelectedUpdates} handleClose={handleClose} confirmationUpdates={confirmationUpdates} interactionData={feedUpdates} projects={projects} handleSelectAllProjects={handleSelectAllProjects} handleSelectedProjects={handleSelectedProjects} getAllSelectedProject={getAllSelectedProject} />
                     </Box>
@@ -361,11 +358,11 @@ function SpocModalForm({
                             >
                                 Proceed
                             </Button>
-                         
+
                         </Box>
                     </Box>
                 </form>
-                {confirmationModalOpen && <SpocUpdateModal handleSendMail={handleSendMail} selectedUpdates={selectedUpdates} detailedSelectedUpdates={detailedSelectedUpdates}  confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} updatePurpose={updatePurpose} getSpoDetails={getSpoDetails} handleNewSpocUpdates={handleNewSpocUpdates} />}
+                {confirmationModalOpen && <SpocUpdateModal handleSendMail={handleSendMail} selectedUpdates={selectedUpdates} detailedSelectedUpdates={detailedSelectedUpdates} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} updatePurpose={updatePurpose} getSpoDetails={getSpoDetails} handleNewSpocUpdates={handleNewSpocUpdates} />}
                 <Toaster />
             </Paper>
         </Modal >

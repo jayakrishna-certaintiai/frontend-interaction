@@ -145,6 +145,10 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
                 page={page}
                 onPageChange={handleChangePage}
                 onRowsPerPageChange={handleChangeRowsPerPage}
+                sx={{
+                    borderRadius: "20px",
+                    boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.1)"
+                }}
             />
         </>
     )
