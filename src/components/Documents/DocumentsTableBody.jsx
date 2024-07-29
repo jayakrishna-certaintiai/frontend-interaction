@@ -1,9 +1,7 @@
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { IconButton, TableBody, TableCell, TableRow } from "@mui/material";
+
+import { TableBody, TableCell, TableRow } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
-import { iconMapping } from "../../utils/icons/IconMapping";
-import { getType } from "../../utils/helper/GetType";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { BaseURL } from "../../constants/Baseurl";
 import { Link } from "react-router-dom";
@@ -53,8 +51,6 @@ async function downloadDocument(documentName) {
     console.error('Error downloading file:', error.message);
   }
 }
-
-
 function DocumentsTableBody({ data }) {
   const [newData, setNewData] = useState(null)
   const isDownload = useHasAccessToFeature("F029", "P000000006");
@@ -72,14 +68,10 @@ function DocumentsTableBody({ data }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>
-              {getType(row?.documentName) &&
-                iconMapping[getType(row?.documentName)?.toLowerCase()]}
-            </TableCell> */}
             {isDownload ? (
               <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
                 <a
-                  onClick={() => handleDocumentDownload(row.documentName)}
+                  onClick={() => handleDocumentDownload(row?.originalDocumentName)}
                   style={{ color: "#00A398" }}
                 >
                   <span>{row?.documentName || ""}</span>
@@ -91,7 +83,6 @@ function DocumentsTableBody({ data }) {
               </TableCell>
             )}
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
-            {/* <TableCell sx={cellStyle1}>{row?.rd_score || ""}</TableCell> */}
             <TableCell sx={cellStyle}>
               {row?.rd_score?.toFixed(2).toLocaleString('en-US') || ""}
             </TableCell>
@@ -115,7 +106,6 @@ function DocumentsTableBody({ data }) {
                   : ""}
               </Link>
             </TableCell>
-
             <TableCell sx={cellStyle}>
               {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
             </TableCell>

@@ -172,6 +172,13 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
                     <InputLabel sx={styles.label}>Project Interaction</InputLabel>
                     <Box>
+                        <Button
+                            variant="contained"
+                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            onClick={() => handleSendInteractionsClick("")}
+                        >
+                            Update SPOC
+                        </Button>
 
                         <Button
                             variant="contained"
