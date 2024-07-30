@@ -63,7 +63,7 @@ function DocumentsTableBody({ data }) {
 
   useEffect(() => {
     if (data && data.length) {
-    setNewData([...data, {documentName: "some random and long document name", rd_score: 5.6963, status: "completed", relatedTo: "Company", modifiedTime: "2024-07-25T07:33:40.000Z", modifiedBy: "Ananthakrishnan Velusamy"}]);
+      setNewData([...data, { documentName: "some random and long document name", rd_score: 5.6963, status: "completed", relatedTo: "Company", modifiedTime: "2024-07-25T07:33:40.000Z", modifiedBy: "Ananthakrishnan Velusamy" }]);
     }
   }, [data])
   return (
@@ -89,8 +89,8 @@ function DocumentsTableBody({ data }) {
                 {row?.documentName || ""}
               </TableCell>
             )}
+            <TableCell sx={cellStyle}>{row?.companyName || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
-            {/* <TableCell sx={cellStyle1}>{row?.rd_score || ""}</TableCell> */}
             <TableCell sx={cellStyle}>
               {row?.rd_score?.toFixed(2).toLocaleString('en-US') || ""}
             </TableCell>
