@@ -53,8 +53,8 @@ function Financial({
     }
     const changedDates = dates?.map(d => {
       const day = d.slice(-2);
-      const year = d.slice(2,4);
-      return(`${hash[day]}-${year}`);
+      const year = d.slice(2, 4);
+      return (`${hash[day]}-${year}`);
     })
     setFormattedDays(changedDates);
   }
@@ -66,11 +66,11 @@ function Financial({
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
-        <UpdationDetails
+        {/* <UpdationDetails
           isAuth={useHasAccessToFeature("F014", "P000000001")}
           latestUpdateTime={latestUpdateTime}
           modifiedBy={modifiedBy}
-        />
+        /> */}
         <Box
           sx={{
             display: "flex",

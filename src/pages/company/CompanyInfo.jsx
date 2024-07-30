@@ -217,7 +217,7 @@ function CompanyInfo() {
           response4.data.data?.kpi?.map((item) => parseFloat(item?.rndExpenseCumulative))
         );
         setDate(
-          response4.data.data.kpi.map((item) => {return ({year: item.year, month: item.month})})
+          response4.data.data.kpi.map((item) => { return ({ year: item.year, month: item.month }) })
         );
       }
     } catch (error) {
@@ -243,8 +243,8 @@ function CompanyInfo() {
   useEffect(() => {
     fetchDocuments({
       companyIds: [companyId],
-      relationId:companyId,
-      relatedTo:"clients"
+      relationId: companyId,
+      relatedTo: "clients"
     });
     setShouldRefetch(false);
   }, [companyId, shouldRefetch]);
@@ -422,7 +422,7 @@ function CompanyInfo() {
   }, [pinStates]);
 
   const codePoint = parseInt(details?.overview[0]?.currencySymbol, 16);
- 
+
 
   const currencySymbol = String.fromCharCode(codePoint);
 
@@ -497,22 +497,22 @@ function CompanyInfo() {
                 first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
               />
-            
+
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-                 
-                  <Graph
-                    symbol={companyDetails?.primaryCurrency}
-                    data={details?.overview}
-                    info={details?.overview[0]}
-                    totalExpense={totalExpense}
-                    rndExpense={rndExpense}
-                    date={date}
-                    latestUpdateTime={latestDetailUpdateTime}
-                    modifiedBy={details?.modifiedBy}
-                  />
-                  {/* {console.log(details?.overview)} */}
+
+                    <Graph
+                      symbol={companyDetails?.primaryCurrency}
+                      data={details?.overview}
+                      info={details?.overview[0]}
+                      totalExpense={totalExpense}
+                      rndExpense={rndExpense}
+                      date={date}
+                      latestUpdateTime={latestDetailUpdateTime}
+                      modifiedBy={details?.modifiedBy}
+                    />
+                    {/* {console.log(details?.overview)} */}
                   </>
                 )}
               {/* {useHasAccessToFeature("F006", "P000000003") &&

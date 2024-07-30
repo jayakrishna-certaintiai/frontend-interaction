@@ -281,18 +281,18 @@ function UserManagement() {
                   }
                   sx={styles.inputStyle}
                 />
-                <HiFilter
+                {/* <HiFilter
                   style={styles.filterDownloadStyle}
                   onClick={handleFilterClick}
-                />
-                {filterPanelOpen && (
+                /> */}
+                {/* {filterPanelOpen && (
                   <FilterPanel
                     handleClose={handleFilterClose}
                     open={filterPanelOpen}
                     page={"user management"}
                     onApplyFilters={applyFiltersAndFetch}
                   />
-                )}
+                )} */}
               </>
             )}
           </Box>
