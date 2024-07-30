@@ -200,7 +200,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects }
                             <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} />
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                            <Box><Typography>Selected {selectedProjects?.length} {updatePurpose} out of {projects?.length}</Typography></Box>
+                            <Box><Typography>Selected {selectedProjects?.length || 0} {updatePurpose} out of {projects?.length || 0}</Typography></Box>
                             <Box sx={styles.buttonBox}>
                                 <Button variant='contained' sx={styles.buttonStyle} onClick={handleClose}>Cancel</Button>
                                 <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => {
