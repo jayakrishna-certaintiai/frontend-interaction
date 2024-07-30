@@ -261,6 +261,15 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 alignItems: "right"
                             }}
                         />
+                        <Box sx={{display: "flex", justifyContent: "space-between", width: "25%"}}>
+                        <Button
+                            variant="contained"
+                            sx={styles.uploadButtonStyle}
+                            onClick={() => handleUploadClick("")}
+                            setSelectedEmail={selectedEmail}
+                        >
+                            Update Spoc
+                        </Button>
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
@@ -269,6 +278,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         >
                             Send Surveys
                         </Button>
+                        </Box>
                     </Box>
 
                     <Box>
