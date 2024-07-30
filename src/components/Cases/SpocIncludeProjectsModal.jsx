@@ -1,8 +1,9 @@
-import { Box, Button, IconButton, Modal, Typography } from '@mui/material';
+import { Box, Button, IconButton, Modal, Paper, Typography } from '@mui/material';
 import React, { useContext, useState } from 'react'
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { CaseContext } from '../../context/CaseContext';
 import SpocSelectProjectModal from './SpocSelectProjectModal';
+import AddSpocDetails from '../Common/AddSpocDetails';
 
 const token = localStorage.getItem("tokens");
 const token_obj = JSON.parse(token);
@@ -127,7 +128,7 @@ const styles = {
 
 const SpocIncludeProjectsModal = ({ open, handleClose, handleSendMail, updateDate, updatePurpose, projects }) => {
     const [selectedProjects, setSelectedProjects] = useState([]);
-    const [spocDetails, setSpocDetails] = useState({ spocName: "", spocName: "" });
+    const [spocDetails, setSpocDetails] = useState({ spocName: "", spocEmail: "" });
     const [conformationModalOpen, setConformationModalOpen] = useState(false);
     const { detailedCase } = useContext(CaseContext);
     const [isVisible, setIsVisible] = useState(false);
@@ -142,7 +143,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, handleSendMail, updateDat
     }
 
     const getSpocDetails = (name, email) => {
-        setSpocDetails({spocName: name, spocDetails: email});
+        setSpocDetails({spocName: name, spocEmail: email});
     }
 
     const handleSelectAllProjects = (checked) => {
@@ -165,6 +166,10 @@ const SpocIncludeProjectsModal = ({ open, handleClose, handleSendMail, updateDat
     const handleExpandIconClick = () => {
         setIsVisible(!isVisible);
     };
+
+    const handleUpdateSpocDetails = () => {
+        console.log(`Updated with following Data \n SPOC Name : ${spocDetails.spocName} \n SPOC Email : ${spocDetails.spocEmail} \n update purpose : ${updatePurpose} \n IDs: ${selectedProjects}`);
+    }
 
     return isVisible ? (
         <Modal open={open} onClose={(event) => {
@@ -203,7 +208,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, handleSendMail, updateDat
                             </Box>
                         </Box>
                     </form>
-                    {conformationModalOpen && "Hello"}
+                    {conformationModalOpen && <AddSpocDetails conformationModalOpen={conformationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleUpdateSpocDetails={handleUpdateSpocDetails} getSpocDetails={getSpocDetails}  />}
                 </Box>
             </Paper>
         </Modal>

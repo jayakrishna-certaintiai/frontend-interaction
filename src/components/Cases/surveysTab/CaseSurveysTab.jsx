@@ -11,6 +11,7 @@ import toast, { Toaster } from "react-hot-toast";
 import SurveyInfoboxTable from "./SurveyInfoboxTable";
 import SearchIcon from "@mui/icons-material/Search";
 import { Authorization_header} from "../../../utils/helper/Constant";
+import SpocIncludeProjectsModal from "../SpocIncludeProjectsModal";
 
 
 const styles = {
@@ -114,6 +115,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [caseSurveyDetails, setCaseSurveyDetails] = useState(null);
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
     const [search, setSearch] = useState("");
+    const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
 
     useEffect(() => {
         if (Array.isArray(caseSurveysList)) {
@@ -140,6 +142,14 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setRowsPerPage(parseInt(event.target.value, 10));
         setPage(0);
     };
+
+    const handleShow = () => {
+        setShowUpdateSpocModal(true);
+    };
+
+    const handleClose = () => {
+        setShowUpdateSpocModal(false);
+    }
 
     const fetchAddedCaseProjects = async () => {
         setCaseProjects([]);
@@ -334,6 +344,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
+            <SpocIncludeProjectsModal open={showUpdateSpocModal}  />
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />

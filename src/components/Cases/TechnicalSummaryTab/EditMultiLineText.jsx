@@ -17,7 +17,7 @@ const EditMultiLineText = ({ value, editable, inputRef }) => {
                 fontFamily: 'Poppins',
                 fontSize: '1rem',
                 lineHeight: '1.5',
-                whiteSpace: 'pre-wrap', // Preserves line breaks
+                // whiteSpace: 'pre-wrap', // Preserves line breaks
                 '& .formatted-text': {
                     width: '100%',
                 },

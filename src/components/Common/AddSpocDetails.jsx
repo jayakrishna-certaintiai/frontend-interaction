@@ -28,7 +28,7 @@ const style = {
     }
 };
 
-const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, handleUpdateSpocDetails, handleClose }) => {
+const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, handleUpdateSpocDetails, handleClose, getSpocDetails }) => {
     const [spocName, setSpocName] = useState("");
     const [spocEmail, setSpocEmail] = useState("");
     const [emailError, setEmailError] = useState("");
@@ -36,8 +36,8 @@ const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, ha
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const validateEmail = (email) => {
-        if (!emailPattern.test(email)) {
+    const validateEmail = (spocEmail) => {
+        if (!emailPattern.test(spocEmail)) {
             setEmailError("Please enter a valid email address");
             return false;
         }
@@ -73,7 +73,7 @@ const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, ha
     }
 
     const handleUpdate = () => {
-        if (validateEmail(email) && validateName(name)) {
+        if (validateEmail(spocEmail) && validateName(spocName)) {
             handleUpdateSpocDetails();
             handleConfimationModalClose();
             handleClose();
@@ -94,7 +94,7 @@ const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, ha
                                     <TextField
                                         fullWidth
                                         label="SPOC Name"
-                                        value={name}
+                                        value={spocName}
                                         onChange={handleNameChange}
                                         margin="normal"
                                         error={!!nameError}
@@ -104,7 +104,7 @@ const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, ha
                                         fullWidth
                                         id="spoc-email"
                                         label="SPOC Email"
-                                        value={email}
+                                        value={spocEmail}
                                         onChange={handleEmailChange}
                                         margin="normal"
                                         error={!!emailError}

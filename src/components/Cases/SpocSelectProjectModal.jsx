@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
-import { Box, Checkbox, CircularProgress, InputAdornment, InputBase, InputLabel, Paper, Table, TableBody, TableCell, TableContainer, TablePagination, TableRow } from '@mui/material';
-import { CheckBox } from '@mui/icons-material';
+import { Box, Checkbox, CircularProgress, InputAdornment, InputBase, InputLabel, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow } from '@mui/material';
 
 const styles = {
     flexBoxItem: {
@@ -120,7 +119,6 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
         }
         handleSelectAllProjects(e.target.checked);
     }
-
     useEffect(() => {
         if (projects) {
             const trimmedSearch = search.trim();
@@ -133,7 +131,6 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
             setFilteredProjects(filteredData)
         }
     }, [search])
-
     const handleClick = (event, id, row) => {
         const selectedIndex = selected.indexOf(id);
         let newSelected = [];
@@ -156,7 +153,6 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
             handleSelectProjects(id, event.target.checked);
         }
     }
-
     const handlePageChange = (event, newPage) => {
         setPage(newPage);
     }
@@ -276,7 +272,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
-                    {filteredInteractions?.length === 0 && (
+                    {filteredProjects?.length === 0 && (
                         <div
                             style={{
                                 display: "flex",

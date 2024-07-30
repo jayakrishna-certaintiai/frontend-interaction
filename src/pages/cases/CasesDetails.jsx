@@ -158,7 +158,7 @@ function CaseDetails() {
             />
             <CaseInfoboxTable info={data} currencySymbol={currencySymbol} currency={currency} />
           </Paper>
-          {/* <CaseChevron /> */}
+        
           <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
             <Paper
               sx={{
