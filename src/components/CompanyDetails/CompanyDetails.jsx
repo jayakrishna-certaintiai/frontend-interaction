@@ -12,6 +12,7 @@ import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesFor
 import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
 import SelectBox from "../Common/SelectBox";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -101,9 +102,8 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
   const EditCompany = async (values) => {
     toast.promise(
       axios.put(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${
-          values?.companyId
-        }/edit-company`,
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${values?.companyId
+        }/edit-company`, {}, Authorization_header(),
         values
       ),
       {
