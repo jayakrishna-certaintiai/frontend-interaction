@@ -167,7 +167,9 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                 (task) =>
                     task?.projectId?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.projectId?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
-                    task?.projectName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase())
+                    task?.projectName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.spocName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.spocEmail?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) 
             );
             setFilteredInteractions(filteredData);
         }

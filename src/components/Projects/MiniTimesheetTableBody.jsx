@@ -42,12 +42,12 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
               sx={{
                 ...cellStyle,
                 color:
-                  row?.reconcileStatus === "Pending" ? "#FD5707" : "#404040",
+                  row?.status === "Pending" ? "#FD5707" : "#404040",
               }}
             >
-              {row?.reconcileStatus || ""}
+              {row?.status || ""}
             </TableCell>
-            <TimesheetTableCell name={row?.timesheetId} id={row?.timesheetId} />
+            <TimesheetTableCell name={row?.originalFileName} id={row?.originalFileName} />
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>

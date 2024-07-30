@@ -52,7 +52,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 setSurveyStatus(surveyDetails?.status);
                 setSurveyResponseDate(surveyDetails?.responseDate);
                 setSurveyCode(surveyDetails?.surveyCode);
-                setProjectId(surveyDetails?.projectIdentifier);
+                setProjectId(surveyDetails?.projectId);
                 setProjectName(surveyDetails?.projectName);
                 setQuestionAnswer(res?.data?.data?.questionAnswer);
                 setAnswers(res?.data?.data?.questionAnswer.map(q => ({ ans: q.answer })));
@@ -90,16 +90,6 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
 
     return (
         loading ? (
-            // <div
-            //     style={{
-            //         display: "flex",
-            //         justifyContent: "center",
-            //         marginTop: "50px",
-            //         minHeight: "380px",
-            //     }}
-            // >
-            //     <CircularProgress sx={{ color: "#00A398" }} />
-            // </div>
             <TypographyDemo />
         ) : (
             <>

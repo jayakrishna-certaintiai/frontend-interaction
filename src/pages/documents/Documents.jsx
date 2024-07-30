@@ -18,7 +18,7 @@ import { token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
-    "",
+
     "Document Name",
     "Category",
     "R&D Potential (%)",
@@ -81,15 +81,15 @@ function Documents() {
   useEffect(() => {
     const shouldFetchWithFilters =
       docFilterState.companyId.length > 0 ||
-      docFilterState.projectIdentifier ||
+      docFilterState.projectId ||
       docFilterState.document;
     if (shouldFetchWithFilters) {
       let options = {
         ...(docFilterState.companyId.length > 0 && {
           companyIds: docFilterState.companyId,
         }),
-        ...(docFilterState.projectIdentifier && {
-          relationId: docFilterState.projectIdentifier,
+        ...(docFilterState.projectId && {
+          relationId: docFilterState.projectId,
         }),
         ...(docFilterState.document && {
           documentType: docFilterState.document,

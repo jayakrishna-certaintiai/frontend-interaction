@@ -1,9 +1,6 @@
 import { Box, InputBase, InputLabel } from "@mui/material";
 import React, { useState, useEffect } from "react";
 import LineChart from "../Common/LineChart";
-import axios from "axios";
-import { BaseURL } from "../../constants/Baseurl";
-import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
     label: {
@@ -22,73 +19,91 @@ const styles = {
     },
 };
 
-function Graph({
-    totalExpense,
-    rndExpenseCumulative,
-    date,
-    symbol,
-}) {
-    const totalExpenseSum = totalExpense?.reduce((acc, expense) => acc + expense, 0) || "0";
-    const rndExpenseSum = rndExpenseCumulative?.reduce((acc, expense) => acc + expense, 0) || "0";
-    // const fetchCurrency = async () => {
-    //     try {
-    //         const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyDetails?.companyId}/get-currency`, Authorization_header());
-    //         const currency = res?.data?.data?.currency;
-    //         setCurrency(currency);
-    //         const symbol = res?.data?.data?.symbol;
-    //         setCurrencySymbol(symbol);
-    //     }
-    //     catch (error) {
-    //         console.error("Error fetching in currency", error);
-    //     }
-    // }
+function Graph({ totalExpense, rndExpenseCumulative, date, symbol }) {
+    const [formattedDays, setFormattedDays] = useState([]);
+    const [totalExpensesSum, setTotalExpensesSum] = useState("0");
+    const [rndExpenseSum, setRndExpenseSum] = useState("0");
+    const [currency, setCurrency] = useState(null);
 
-    // useEffect(() => {
-    //     fetchCurrency();
-    // }, [companyDetails?.companyId]);
+    useEffect(() => {
+        if (symbol) {
+            setCurrency(new Intl.NumberFormat('en-US', { style: "currency", currency: symbol }));
+        }
+    }, [symbol]);
+
+    useEffect(() => {
+        if (currency) {
+            const totalExpenseSums = totalExpense?.reduce((acc, expense) => acc + expense, 0) || 0;
+            const rndExpenseSums = rndExpenseCumulative?.reduce((acc, expense) => acc + expense, 0) || 0;
+
+            setTotalExpensesSum(currency.format(totalExpenseSums));
+            setRndExpenseSum(currency.format(rndExpenseSums));
+        }
+    }, [currency, totalExpense, rndExpenseCumulative]);
+
+    const changeDatesFormat = (dates) => {
+        const hash = {
+            "1": "Jan",
+            "2": "Feb",
+            "3": "Mar",
+            "4": "Apr",
+            "5": "May",
+            "6": "Jun",
+            "7": "Jul",
+            "8": "Aug",
+            "9": "Sep",
+            "10": "Oct",
+            "11": "Nov",
+            "12": "Dec"
+        };
+        const changedDates = dates?.map(d => `${hash[d.month]}-${d.year}`);
+        setFormattedDays(changedDates);
+    };
+
+    useEffect(() => {
+        changeDatesFormat(date);
+    }, [date]);
 
     return (
-        <>
-            <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
-                <Box
-                    sx={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        mt: 1,
-                        gap: 2,
-                        px: 1,
-                    }}
-                >
-                    <Box>
-                        <InputLabel sx={styles.label}>Total Expenses</InputLabel>
-
-                        <InputBase
-                            type="text"
-                            sx={styles.inputBase}
-                            value={`$ ${totalExpenseSum?.toLocaleString('en-US') || ""}`}
-                            disabled
-                        />
-                    </Box>
-                    <Box>
-                        <InputLabel sx={styles.label}>R&D Expenses</InputLabel>
-                        <InputBase
-                            type="text"
-                            sx={styles.inputBase}
-                            value={`$ ${rndExpenseSum?.toLocaleString('en-US') || ""}`}
-                            disabled
-                        />
-                    </Box>
+        <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
+            <Box
+                sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    mt: 1,
+                    gap: 2,
+                    px: 1,
+                }}
+            >
+                <Box>
+                    <InputLabel sx={styles.label}>Total Expenses</InputLabel>
+                    <InputBase
+                        type="text"
+                        sx={styles.inputBase}
+                        value={totalExpensesSum || ""}
+                        disabled
+                    />
                 </Box>
-                <Box sx={{ px: 1 }}>
-                    <LineChart
-                        symbol={symbol}
-                        totalExpense={totalExpense}
-                        rndExpenseCumulative={rndExpenseCumulative}
-                        date={date}
+                <Box>
+                    <InputLabel sx={styles.label}>R&D Expenses</InputLabel>
+                    <InputBase
+                        type="text"
+                        sx={styles.inputBase}
+                        value={rndExpenseSum || ""}
+                        disabled
                     />
                 </Box>
             </Box>
-        </>
+
+            <Box sx={{ px: 1 }}>
+                <LineChart
+                    symbol={symbol}
+                    totalExpense={totalExpense}
+                    rndExpenseCumulative={rndExpenseCumulative}
+                    date={formattedDays}
+                />
+            </Box>
+        </Box>
     );
 }
 

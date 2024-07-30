@@ -27,11 +27,12 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TimesheetTableCell
-              name={row?.timesheetIdentifier}
+              name={row?.originalFileName}
               id={row?.timesheetId}
             />
-            <TableCell sx={cellStyle}>
-              {row?.month && row?.year ? row?.month + " " + row?.year : ""}
+            <TableCell sx={{...cellStyle, textAlign: "center"}}>
+              {row?.year ? `FY ${+(row?.year) - 1}-${row?.year.slice(-2)}` : ""}
+             
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>

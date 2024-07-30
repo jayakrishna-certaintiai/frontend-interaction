@@ -38,7 +38,7 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
                         <TableCell sx={cellStyle}>
                             {row?.projectId ? (
                                 <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
-                                    <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectId}</span>
+                                    <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectCode}</span>
                                 </Tooltip>
                             ) : (
                                 ""

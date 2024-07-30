@@ -38,15 +38,6 @@ function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
               value={`${currencySymbol} ${data?.highlights?.[0]?.totalExpense?.toLocaleString() || ""}`}
               disabled
             />
-            {/* <InputBase
-              sx={styles.inputBase}
-              value={
-                data?.totalExpense
-                  ? `${String.fromCharCode(parseInt(data?.currencySymbol, 16))} ${parseFloat(data?.highlights?.[0]?.totalExpense).toLocaleString() || ""}}`
-                  : ''
-              }
-              disabled
-            /> */}
 
           </Box>
           <Box>
@@ -60,8 +51,9 @@ function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
           </Box>
         </Box>
         <Box sx={{ px: 1 }}>
+
           <LineChart
-            currencySymbol={currencySymbol}
+            symbol={currencySymbol}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
             date={date}
