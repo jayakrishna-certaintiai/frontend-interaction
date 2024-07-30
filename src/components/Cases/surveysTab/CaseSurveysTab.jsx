@@ -129,6 +129,12 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setOpenSurveyMailModal(true);
     }
 
+   
+
+    useEffect(() => {
+        console.log(showUpdateSpocModal);
+    }, [showUpdateSpocModal])
+
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
         if (Array.isArray(caseSurveysList)) {
@@ -275,7 +281,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={() => handleUploadClick("")}
+                            onClick={handleShow}
                             setSelectedEmail={selectedEmail}
                         >
                             Update Spoc
@@ -344,7 +350,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
-            <SpocIncludeProjectsModal open={showUpdateSpocModal}  />
+            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose="Surveys"  />
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />

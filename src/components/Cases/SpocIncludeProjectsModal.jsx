@@ -23,7 +23,7 @@ const styles = {
         transform: "translate(-0%, -0%)",
     },
     titleStyle: {
-        px: 1,
+        mx: -6,
         textAlign: "left",
         fontWeight: 600,
         fontSize: "13px",
@@ -95,6 +95,7 @@ const styles = {
     },
     box1Style: {
         display: "flex",
+        flexDirection: "column",
         justifyContent: "space-between",
         p: 2,
         borderBottom: "1px solid #E4E4E4",
@@ -126,12 +127,12 @@ const styles = {
     },
 };
 
-const SpocIncludeProjectsModal = ({ open, handleClose, handleSendMail, updateDate, updatePurpose, projects }) => {
+const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects }) => {
     const [selectedProjects, setSelectedProjects] = useState([]);
     const [spocDetails, setSpocDetails] = useState({ spocName: "", spocEmail: "" });
     const [conformationModalOpen, setConformationModalOpen] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    const [isVisible, setIsVisible] = useState(false);
+    const [isVisible, setIsVisible] = useState(true);
 
     const handleSelectProjects = (projectId, checked) => {
         if (checked) {
@@ -188,17 +189,18 @@ const SpocIncludeProjectsModal = ({ open, handleClose, handleSendMail, updateDat
                             <Box sx={{ padding: "5px 10px" }}>
                                 <p>{detailedCase?.companyName}</p>
                             </Box>
-                        </Box>
+                        
                         <IconButton sx={{ border: "1px solid #E4E4E4" }} onClick={handleExpandIconClick}>
                             <ExpandMoreIcon sx={{ color: "#404040", cursor: "pointer", transform: !isVisible ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.3s ease", }} />
                         </IconButton>
+                        </Box>
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
-                            <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} />
+                            <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} />
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                            <Box><Typography>Selected {selectedProjects?.length} projects out of {projects?.length}</Typography></Box>
+                            <Box><Typography>Selected {selectedProjects?.length} {updatePurpose} out of {projects?.length}</Typography></Box>
                             <Box sx={styles.buttonBox}>
                                 <Button variant='contained' sx={styles.buttonStyle} onClick={handleClose}>Cancel</Button>
                                 <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => {

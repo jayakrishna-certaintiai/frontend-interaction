@@ -99,7 +99,7 @@ const styles = {
     },
 };
 
-const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAllProjects }) => {
+const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAllProjects, updatePurpose }) => {
     const [search, setSearch] = useState("");
     const [filteredProjects, setFilteredProjects] = useState([]);
     const [selected, setSelected] = useState([]);
@@ -168,7 +168,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
-                    Chose Projects</InputLabel>
+                    Chose {updatePurpose}</InputLabel>
                 <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} />
             </Box>
             <Box sx={{ px: 2 }}>
@@ -186,7 +186,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Id
+                                    {updatePurpose.slice(0,-1)} Id
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -195,7 +195,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Name
+                                    {updatePurpose.slice(0,-1)} Name
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -280,7 +280,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                 marginTop: "50px",
                             }}
                         >
-                            No projects found.
+                            No {updatePurpose} found.
                         </div>)}
                 </TableContainer>
                 <TablePagination
