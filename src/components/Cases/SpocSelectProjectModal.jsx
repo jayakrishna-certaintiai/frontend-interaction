@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
+import { Box, Checkbox, CircularProgress, InputAdornment, InputBase, InputLabel, Paper, Table, TableBody, TableCell, TableContainer, TablePagination, TableRow } from '@mui/material';
+import { CheckBox } from '@mui/icons-material';
 
 const styles = {
     flexBoxItem: {
@@ -99,8 +101,8 @@ const styles = {
 };
 
 const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAllProjects }) => {
-    const [ search, setSearch ] = useState("");
-    const [ filteredProjects, setFilteredProjects ] = useState([]);
+    const [search, setSearch] = useState("");
+    const [filteredProjects, setFilteredProjects] = useState([]);
     const [selected, setSelected] = useState([]);
     const [selectedSpocProjectes, setSelectedSpocProjects] = useState([]);
     const [page, setPage] = useState(0);
@@ -122,14 +124,14 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
     useEffect(() => {
         if (projects) {
             const trimmedSearch = search.trim();
-            const filteredData = projects.filter((task) => 
+            const filteredData = projects.filter((task) =>
                 task.projectId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task?.projectName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.spocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
                 task.spocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
             setFilteredProjects(filteredData)
-        } 
+        }
     }, [search])
 
     const handleClick = (event, id, row) => {
@@ -147,13 +149,156 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
         setSelected(newSelected);
 
         if (event.target.checked) {
-            
+            setSelected([...selected, id]);
+            handleSelectProjects(id, event.target.checked);
+        } else {
+            setSelected(selected.filter(p => p !== id));
+            handleSelectProjects(id, event.target.checked);
         }
     }
-    
-  return (
-    <div>SpocSelectProjectModal</div>
-  )
+
+    const handlePageChange = (event, newPage) => {
+        setPage(newPage);
+    }
+
+    const handleRowsPerPageChange = (event) => {
+        setRowsPerPage(parseInt(event.target.value, 10));
+        setPage(0);
+    }
+
+    const isSelected = (id) => selected.indexOf(id) !== -1;
+
+    return (
+        <Paper sx={styles.paperStyle}>
+            <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
+                <InputLabel sx={styles.label}>
+                    Chose Projects</InputLabel>
+                <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} />
+            </Box>
+            <Box sx={{ px: 2 }}>
+                <TableContainer sx={{ height: 300 }} >
+                    <Table stickyHeader aria-label="simple table">
+                        <TableHead>
+                            <TableRow sx={styles.headerRowStyle}>
+                                <TableCell padding='checkbox' sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC" }}>
+                                    <Checkbox color='success' onChange={e => handleProjectsSelectAllClick(e)} inputProps={{ "aria-label": "select all desserts" }} />
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Project Id
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Project Name
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Current SPOC Name
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Current SPOC Email
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Previous SPOC Name
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Previous SPOC Email
+                                </TableCell>
+
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {filteredProjects?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
+                                const isItemSelected = isSelected(row.projectId);
+                                const labelId = `enhanced-table-checkbox-${index}`;
+                                return (
+                                    <TableRow hover role="checkbox" aria-checked={isItemSelected} tabIndex={-1} key={row.projectId} selected={isItemSelected} sx={{ cursor: "pointer" }}>
+                                        <TableCell padding='checkbox'>
+                                            <div style={{ ...styles?.cellStyle, color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
+                                                <Checkbox onClick={event => handleClick(event, row.projectId, row)} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
+                                            </div>
+                                        </TableCell>
+                                        <TableCell sx={styles?.cellStyle}>
+                                            {(row?.projectId || "")}
+                                        </TableCell>
+                                        <TableCell sx={{ ...styles.cellStyle, textAlign: "left" }}>{(row?.projectName || "")}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{row.spocName}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{row.spocEmail}</TableCell>
+                                        <TableCell sx={styles?.cellStyle}>{(row?.responseDate || "")}</TableCell>
+                                        <TableCell sx={styles?.cellStyle}>{(row?.sentTo || "")}</TableCell>
+                                    </TableRow>
+                                )
+                            })}
+                        </TableBody>
+                    </Table>
+                    {loading && (
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                marginTop: "50px",
+
+                            }}
+                        >
+                            <CircularProgress sx={{ color: "#00A398" }} />
+                        </div>
+                    )}
+                    {filteredInteractions?.length === 0 && (
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                marginTop: "50px",
+                            }}
+                        >
+                            No projects found.
+                        </div>)}
+                </TableContainer>
+                <TablePagination
+                    rowsPerPageOptions={[5, 10, 25]}
+                    component="div"
+                    count={filteredProjects?.length}
+                    rowsPerPage={ rowsPerPage }
+                    page={page} 
+                    onPageChange={handlePageChange}
+                    onRowsPerPageChange={handleRowsPerPageChange}
+                />
+            </Box>
+        </Paper>
+    )
 }
 
-export default SpocSelectProjectModal
+export default SpocSelectProjectModal;

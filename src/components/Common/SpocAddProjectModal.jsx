@@ -396,7 +396,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                 display: "flex",
                                 justifyContent: "center",
                                 marginTop: "50px",
-                                // minHeight: "380px",
+                               
                             }}
                         >
                             <CircularProgress sx={{ color: "#00A398" }} />

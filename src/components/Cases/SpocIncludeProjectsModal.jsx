@@ -1,7 +1,8 @@
-import { IconButton, Modal, Typography } from '@mui/material';
+import { Box, Button, IconButton, Modal, Typography } from '@mui/material';
 import React, { useContext, useState } from 'react'
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { CaseContext } from '../../context/CaseContext';
+import SpocSelectProjectModal from './SpocSelectProjectModal';
 
 const token = localStorage.getItem("tokens");
 const token_obj = JSON.parse(token);
@@ -140,6 +141,10 @@ const SpocIncludeProjectsModal = ({ open, handleClose, handleSendMail, updateDat
         }
     }
 
+    const getSpocDetails = (name, email) => {
+        setSpocDetails({spocName: name, spocDetails: email});
+    }
+
     const handleSelectAllProjects = (checked) => {
         if (checked) {
             const allProjects = projects.map(pr => pr.projectId)
@@ -185,13 +190,40 @@ const SpocIncludeProjectsModal = ({ open, handleClose, handleSendMail, updateDat
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
-                            
+                            <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} />
+                        </Box>
+                        <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
+                            <Box><Typography>Selected {selectedProjects?.length} projects out of {projects?.length}</Typography></Box>
+                            <Box sx={styles.buttonBox}>
+                                <Button variant='contained' sx={styles.buttonStyle} onClick={handleClose}>Cancel</Button>
+                                <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => {
+                                    e.preventDefault();
+                                    handleConfirmationModalOpen();
+                                }}>Proceed</Button>
+                            </Box>
                         </Box>
                     </form>
+                    {conformationModalOpen && "Hello"}
                 </Box>
             </Paper>
         </Modal>
-    ) : ()
+    ) : (
+        <>
+            {open && (
+                <Paper
+                    sx={{
+                        width: 700,
+                        borderRadius: "20px 20px 0px 0px",
+                        position: "fixed",
+                        bottom: isVisible ? 0 : 25,
+                        right: 25,
+                        transition: "bottom 0.3s ease",
+                    }}
+                >
+                </Paper>
+            )}
+        </>
+    );
 }
 
 export default SpocIncludeProjectsModal
