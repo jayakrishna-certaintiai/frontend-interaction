@@ -8,7 +8,6 @@ import ModalForm from "../../components/Timesheets/ModalForm";
 import TimesheetTableBody from "../../components/Timesheets/TimesheetTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-// import { AuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { FilterListContext } from "../../context/FiltersListContext";
@@ -20,7 +19,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 const tableData = {
   columns: [
     "Timesheet Name",
-    "Month",
+    "Fiscal Year",
     // "Project",
     "Client",
     "Status",
@@ -221,6 +220,7 @@ function Timesheets() {
       const filteredData = timesheets?.filter(
         (task) =>
           task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           `${task?.month} ${task?.year}`

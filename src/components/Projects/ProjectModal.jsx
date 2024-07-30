@@ -415,7 +415,6 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 label="Project Manager"
                 name="projectManagerId"
                 formik={addProjectFormik}
-                required={true}
                 selectOptions={companyContacts?.map((item) => ({
                   id: item.contactId,
                   name: item.firstName + " " + item.lastName,

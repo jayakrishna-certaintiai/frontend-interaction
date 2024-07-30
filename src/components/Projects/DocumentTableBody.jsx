@@ -33,19 +33,19 @@ function DocumentTableBody({ filledRows }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {getType(row?.documentName) &&
                 iconMapping[getType(row?.documentName)?.toLowerCase()]}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <a
+              {/* <a
                 href={row?.documentPath}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: "#00A398" }}
-              >
+              > */}
                 {row?.documentName || ""}
-              </a>
+              {/* </a> */}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
             <TableCell sx={cellStyle}>

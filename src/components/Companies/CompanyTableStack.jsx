@@ -112,16 +112,20 @@ function CompanyTableStack({
 
   useEffect(() => {
     if (data) {
+      
       const filteredData = data?.filter(
-        (task) =>
-          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+        (task) => {
+          const id = task.companyIdentifier;
+          return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContact
             ?.toLowerCase()
             ?.includes(search?.toLowerCase()) ||
           task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
@@ -134,7 +138,7 @@ function CompanyTableStack({
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Clients": pinnedObject.CLNT === "ALL",
+      "All Clients": ( !pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL"),
       "Recently Viewed": pinnedObject.CLNT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -210,7 +214,7 @@ function CompanyTableStack({
     <>
       <TableIntro
         heading={
-          pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+          (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL") ? "ALL Clients" : "Recently Viewed"
         }
         btnName={"New Client"}
         page={"company"}

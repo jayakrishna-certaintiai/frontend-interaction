@@ -37,10 +37,10 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                             handleInteractionId(row?.interactionId || "", row?.interactionsIdentifier);
                         }}>{row?.interactionsIdentifier || ""}</TableCell>
                         {usedfor == 'case' && <TableCell sx={cellStyle}>
-                            <NavigationWithId route={`/projects/info?projectId=${row.projectIdentifier}&tabName=Interactions`}><OpenInNewIcon style={iconStyle} /></NavigationWithId>
+                            <NavigationWithId route={`/projects/info?projectId=${row.projectId}&tabName=Interactions`}><OpenInNewIcon style={iconStyle} /></NavigationWithId>
                         </TableCell>}
-                        <ProjectTableCell id={row.projectIdentifier} name={row?.projectCode} tabName={""} />
-                        <ProjectTableCell id={row.projectIdentifier} name={row?.projectName || ""} />
+                        <ProjectTableCell id={row.projectId} name={row?.projectCode} tabName={""} />
+                        <ProjectTableCell id={row.projectId} name={row?.projectName || ""} />
                         <TableCell sx={cellStyle}>
 
                             {row?.status

@@ -86,49 +86,50 @@ function TimesheetProject({ timesheetId, search }) {
 
     return (
         <>
-        {console.log("currentData : ",currentData)}
-            <TableContainer>
-                <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                    <TableHeader tableData={tableData} />
-                    {!loading && <ProjectsTableBody
-                        data={currentData}
-                        currentPage={currentPage}
-                        itemsPerPage={itemsPerPage}
-                    />
-                    }
-                </Table>
-                {loading && (
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            marginTop: "50px",
-                            minHeight: "380px",
-                        }}
-                    >
-                        <CircularProgress sx={{ color: "#00A398" }} />
-                    </div>
-                )}
-                {currentData.length === 0 && (
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            marginTop: "50px",
-                            minHeight: "380px",
-                        }}
-                    >
-                        No projects found.
-                    </div>
-                )}
-            </TableContainer>
-            <CustomPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                changePage={handleChangePage}
-                changeItemsPerPage={handleChangeItemsPerPage}
-            />
-            <Toaster />
+            <div style={{ borderRadius: "20px", overflow: "hidden", padding: "20px", boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.1)" }}>
+                <TableContainer>
+                    <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                        <TableHeader tableData={tableData} />
+                        {!loading && <ProjectsTableBody
+                            data={currentData}
+                            currentPage={currentPage}
+                            itemsPerPage={itemsPerPage}
+                        />
+                        }
+                    </Table>
+                    {loading && (
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                marginTop: "50px",
+                                minHeight: "380px",
+                            }}
+                        >
+                            <CircularProgress sx={{ color: "#00A398" }} />
+                        </div>
+                    )}
+                    {currentData.length === 0 && (
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                marginTop: "50px",
+                                minHeight: "380px",
+                            }}
+                        >
+                            No projects found.
+                        </div>
+                    )}
+                </TableContainer>
+                <CustomPagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    changePage={handleChangePage}
+                    changeItemsPerPage={handleChangeItemsPerPage}
+                />
+                <Toaster />
+            </div>
         </>
     );
 }

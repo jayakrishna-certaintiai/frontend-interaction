@@ -216,17 +216,20 @@ function ProjectsTableStack({ latestUpdateTime }) {
     if (projects) {
       const filteredData = projects?.filter(
         (task) =>
-          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task.firstName?.toLowerCase().includes(search.toLowerCase()) ||
-          task.lastName?.toLowerCase().includes(search.toLowerCase()) ||
-          task.middleName?.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyName?.toLowerCase().includes(search.toLowerCase()) ||
-          task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toString()?.includes(search) ||
-          task?.accountingYear?.toString()?.includes(search) ||
-          task?.TotalExpense?.toString()?.includes(search) ||
-          task?.RnDExpenseCumulative?.toString()?.includes(search)
+          task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

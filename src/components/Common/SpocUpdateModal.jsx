@@ -112,13 +112,14 @@ const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handl
                                             helperText={nameError}
                                         />
                                         <TextField
-                                            fullWidth
-                                            label="SPOC Email"
-                                            value={email}
-                                            onChange={handleEmailChange}
-                                            margin="normal"
-                                            error={!!emailError}
-                                            helperText={emailError}
+                                             fullWidth
+                                             id="spoc-email"
+                                             label="SPOC Email"
+                                             value={email}
+                                             onChange={handleEmailChange}
+                                             margin="normal"
+                                             error={!!emailError}
+                                             helperText={emailError}
                                         />
                                     </TableRow>
                                 </TableHead>

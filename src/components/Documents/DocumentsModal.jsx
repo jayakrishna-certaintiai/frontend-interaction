@@ -115,7 +115,7 @@ const DocumentsModal = ({
   const [company, setCompany] = useState(comName);
   const [companyId, setCompanyId] = useState(comId || null);
   const [project, setProject] = useState("");
-  const [projectIdentifier, setProjectId] = useState(null);
+  const [projectId, setProjectId] = useState(null);
   const [doc, setDoc] = useState("");
   const [isProjectEnabled, setIsProjectEnabled] = useState(false);
   const [companyProjects, setCompanyProjects] = useState(null);
@@ -155,7 +155,7 @@ const DocumentsModal = ({
       } else if (page === "company") {
         relatedTo = "clients";
       } else {
-        relatedTo = isProjectEnabled && projectIdentifier ? "projects" : "clients";
+        relatedTo = isProjectEnabled && projectId ? "projects" : "clients";
       }
 
       let relationId;
@@ -164,7 +164,7 @@ const DocumentsModal = ({
       } else if (page === "company") {
         relationId = comId;
       } else {
-        relationId = isProjectEnabled && projectIdentifier ? projectIdentifier : companyId;
+        relationId = isProjectEnabled && projectId ? projectId : companyId;
       }
       const submissionData = {
         files,
@@ -176,7 +176,7 @@ const DocumentsModal = ({
 
       handleSubmit(submissionData)
         .then(() => {
-          resetForm();
+          // resetForm();
         })
         .catch((error) => {
           console.error("Submission error", error);
@@ -189,13 +189,18 @@ const DocumentsModal = ({
   const resetForm = () => {
     setFiles([]);
     setFileNames([]);
-    setCompany("");
-    setCompanyId(null);
-    setProject("");
-    setProjectId(null);
+    // setCompany("");
+    // setCompanyId(null);
+    // setProject("");
+    // setProjectId(null);
     setDoc("");
     setIsProjectEnabled(false);
   };
+
+  const handleSelectClient = (name) => {
+    setCompanyId(clients.filter(c => c.companyName === name).companyId);
+    setCompany(name)
+  }
 
   const handleCheckboxChange = (event) => {
     setIsProjectEnabled(event.target.checked);
@@ -241,9 +246,12 @@ const DocumentsModal = ({
       clients?.find((client) => client?.companyName === company)?.companyId
     );
     setProjectId(
-      companyProjects?.find((proj) => proj?.projectName === project)?.projectIdentifier
+      companyProjects?.find((proj) => proj?.projectName === project)?.projectId
     );
   }, [company, project]);
+
+  useEffect(() => {
+  }, [companyId])
 
   const fetchProjects = async (id) => {
     try {
@@ -269,12 +277,14 @@ const DocumentsModal = ({
 
   useEffect(() => {
     // If comId is provided, use it to fetch projects directly
-    if (comId) {
+    if (comId && comId != undefined) {
       fetchProjects(comId);
-    } else if (companyId) {
+    } else if (companyId && companyId != undefined) {
       fetchProjects(companyId);
+    } else if (company_ref) {
+      fetchProjects(company_ref);
     }
-  }, [comId, companyId]);
+  }, [comId, companyId, company_ref]);
 
   // Disable ClientSelect if comName (or comId) is provided or type is "reupload"
   const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
@@ -309,7 +319,7 @@ const DocumentsModal = ({
           <ClientSelect
             clients={clients}
             company={page === "project" ? company_ref.current : company}
-            setCompany={setCompany}
+            setCompany={handleSelectClient}
             disabled={isClientSelectDisabled}
             error={clientError}
             purpose="documents"

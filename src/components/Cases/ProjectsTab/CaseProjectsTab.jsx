@@ -226,7 +226,8 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
       const filteredData = caseProjects?.filter(
         (task) =>
           task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
