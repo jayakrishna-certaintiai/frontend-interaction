@@ -153,9 +153,9 @@ const DocumentsModal = ({
       if (page === "project") {
         relatedTo = "projects";
       } else if (page === "company") {
-        relatedTo = "clients";
+        relatedTo = "accounts";
       } else {
-        relatedTo = isProjectEnabled && projectId ? "projects" : "clients";
+        relatedTo = isProjectEnabled && projectId ? "projects" : "accounts";
       }
 
       let relationId;
