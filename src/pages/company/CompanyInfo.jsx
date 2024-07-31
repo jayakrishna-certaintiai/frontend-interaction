@@ -506,7 +506,7 @@ function CompanyInfo() {
                       data={details?.overview}
                       info={details?.overview[0]}
                       totalExpense={totalExpense}
-                      rndExpense={rndExpense}
+                      rndExpenseCumulative={rndExpenseCumulative}
                       date={date}
                       latestUpdateTime={latestDetailUpdateTime}
                       modifiedBy={details?.modifiedBy}
