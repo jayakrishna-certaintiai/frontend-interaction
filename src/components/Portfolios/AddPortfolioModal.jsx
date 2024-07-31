@@ -356,7 +356,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
           </Box>
           <Box>
             <InputLabel sx={styles.label}>
-              Client<span style={{ color: "#FD5707" }}>*</span>
+              Account<span style={{ color: "#FD5707" }}>*</span>
             </InputLabel>
             <Select
               required

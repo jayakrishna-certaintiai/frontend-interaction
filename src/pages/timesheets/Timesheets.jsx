@@ -21,7 +21,7 @@ const tableData = {
     "Timesheet Name",
     "Fiscal Year",
     // "Project",
-    "Client",
+    "Account",
     "Status",
     "Uploaded On",
     "Uploaded By",

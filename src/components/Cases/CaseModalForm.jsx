@@ -121,8 +121,8 @@ const validationSchema = yup.object({
     .string("Select Case Type")
     .required("Case Type is required"),
   companyId: yup
-    .string("Select Client Name")
-    .required("Client Name is required"),
+    .string("Select Account Name")
+    .required("Account Name is required"),
   accountingYear: yup
     .string("Select your Accounting Year")
     .required("Accounting Year is required"),
@@ -194,7 +194,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
       const response = await axios.post(
         `${BaseURL}/api/v1/case/${localStorage.getItem(
           "userid"
-        )}/${companyId}/create`, 
+        )}/${companyId}/create`,
         {
           caseDetails: values,
           forceCaseCreate: isForceAdd,
@@ -324,7 +324,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             )}
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Client"
+                label="Account"
                 name="companyId"
                 width="515px"
                 formik={addProjectFormik}
