@@ -59,7 +59,7 @@ function CompanyInfo() {
   const [companyHighlights, setCompanyHighlights] = useState(null);
   const [totalBudget, setTotalBudget] = useState(null);
   const [totalExpense, setTotalExpense] = useState(null);
-  const [rndExpense, setRndExpense] = useState(null);
+  const [rndExpenseCumulative, setRndExpenseCumulative] = useState(null);
   const [date, setDate] = useState(null);
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
@@ -213,7 +213,7 @@ function CompanyInfo() {
         setTotalExpense(
           response4.data.data?.kpi?.map((item) => parseFloat(item?.totalExpense))
         );
-        setRndExpense(
+        setRndExpenseCumulative(
           response4.data.data?.kpi?.map((item) => parseFloat(item?.rndExpenseCumulative))
         );
         setDate(
@@ -249,13 +249,13 @@ function CompanyInfo() {
     setShouldRefetch(false);
   }, [companyId, shouldRefetch]);
 
-  const processData = (dates, totalBudgets, totalExpenses, rndExpenses) => {
+  const processData = (dates, totalBudgets, totalExpenses, rndExpenseCumulative) => {
     // Step 1: Combine the arrays into a single arr ay of objects
     const combinedArray = dates?.map((date, index) => ({
       date: date,
       totalBudget: totalBudgets[index],
       totalExpense: totalExpenses[index],
-      rndExpense: rndExpenses[index],
+      rndExpenseCumulative: rndExpenseCumulative[index],
     }));
 
     // Step 2: Convert the date strings into Date objects for sorting
@@ -277,18 +277,18 @@ function CompanyInfo() {
     const sortedTotalExpenses = combinedArray?.map(
       (item) => item?.totalExpense
     );
-    const sortedRndExpenses = combinedArray?.map((item) => item?.rndExpense);
+    const sortedRndExpenseCumulative = combinedArray?.map((item) => item?.rndExpenseCumulative);
 
     return {
       sortedDates,
       sortedTotalBudgets,
       sortedTotalExpenses,
-      sortedRndExpenses,
+      sortedRndExpenseCumulative,
     };
   };
 
   // Call the function with the arrays
-  const sortedData = processData(date, totalBudget, totalExpense, rndExpense);
+  const sortedData = processData(date, totalBudget, totalExpense, rndExpenseCumulative);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -501,13 +501,12 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}
                       info={details?.overview[0]}
                       totalExpense={totalExpense}
-                      rndExpense={rndExpense}
+                      rndExpenseCumulative={rndExpenseCumulative}
                       date={date}
                       latestUpdateTime={latestDetailUpdateTime}
                       modifiedBy={details?.modifiedBy}
