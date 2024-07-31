@@ -20,6 +20,9 @@ const styles = {
     mt: 2,
     height: 80
   },
+  inputField: {
+    width: "220px",
+  },
   textStyle: {
     fontWeight: 600,
     mt: 1,
@@ -31,26 +34,27 @@ const lang = ["English"];
 
 function GeneralDetails({ data, editMode, handleChange, errors }) {
   return (
-    <Box sx={{ px: 2, pb: 1, height: "100%" }}>
+    <Box sx={{ px: 4, pb: 1, height: "100%" }}>
       <Typography sx={styles.textStyle}>General</Typography>
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
-            label="First Name"
+            label="Employee Name"
             value={data?.firstName || ""}
             onChange={(e) => handleChange("firstName", e.target.value)}
             disabled={!editMode}
             errors={errors?.firstName}
             required={true}
+            sx={{ width: "120%" }}
           />
-          <EditableInput
+          {/* <EditableInput
             label="Last Name"
             value={data?.lastName || ""}
             onChange={(e) => handleChange("lastName", e.target.value)}
             disabled={!editMode}
             errors={errors?.lastName}
             required={true}
-          />
+          /> */}
           <EditableInput
             label="Email Address"
             value={data?.email || ""}
@@ -79,7 +83,7 @@ function GeneralDetails({ data, editMode, handleChange, errors }) {
               name: item,
             }))}
           />
-          <EditableInput
+          {/* <EditableInput
             label="Language"
             value={data?.Language}
             onChange={(e) => handleChange("Language", e.target.value)}
@@ -89,7 +93,7 @@ function GeneralDetails({ data, editMode, handleChange, errors }) {
               id: item,
               name: item,
             }))}
-          />
+          /> */}
         </Box>
       </Box>
     </Box>

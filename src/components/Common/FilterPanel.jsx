@@ -535,9 +535,9 @@ function FilterPanel({
     if (page === "project") {
       onApplyFilters(projectsOptions);
     }
-    if (page === "company") {
-      onApplyFilters(clientOptions);
-    }
+    // if (page === "company") {
+    //   onApplyFilters(clientOptions);
+    // }
     if (page === "timesheet") {
       onApplyFilters(timesheetOptions);
     }
@@ -609,7 +609,7 @@ function FilterPanel({
               documentType={documentType}
             />
           )}
-          {page === "company" && <CompanyFilters />}
+          {/* {page === "company" && <CompanyFilters />} */}
           {page === "workbench" && <WorkbenchFilters />}
           {page === "timesheet" && <TimesheetFilters clientData={clientList} />}
           {page === "contact" && <ContactFilters />}

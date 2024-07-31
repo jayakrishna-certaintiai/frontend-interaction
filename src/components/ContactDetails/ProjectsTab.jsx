@@ -43,7 +43,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
-          {useHasAccessToFeature("F035", "P000000007") && (
+          {/* {useHasAccessToFeature("F035", "P000000007") && (
             <Button
               sx={{
                 textTransform: "capitalize",
@@ -59,7 +59,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
               <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
               Assign
             </Button>
-          )}
+          )} */}
         </Box>
       </Box>
       <Box>
