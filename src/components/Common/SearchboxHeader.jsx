@@ -170,8 +170,8 @@ function SearchboxHeader({
             }
             sx={styles.inputBase}
           />
-          <HiFilter style={styles.filterIcon} onClick={handleFilterClick} />
-          {filterPanelOpen && (
+          {/* <HiFilter style={styles.filterIcon} onClick={handleFilterClick} /> */}
+          {/* {filterPanelOpen && (
             <FilterPanel
               handleClose={handleFilterClose}
               open={filterPanelOpen}
@@ -180,7 +180,7 @@ function SearchboxHeader({
               // documentType={documentType}
               onApplyFilters={onApplyFilters}
             />
-          )}
+          )} */}
         </Box>
       )}
     </>

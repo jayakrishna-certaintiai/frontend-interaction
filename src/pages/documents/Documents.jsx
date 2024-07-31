@@ -20,6 +20,7 @@ const tableData = {
   columns: [
 
     "Document Name",
+    "Client",
     "Category",
     "R&D Potential (%)",
     "Status",

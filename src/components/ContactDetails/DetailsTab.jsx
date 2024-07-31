@@ -64,6 +64,7 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     borderBottom: "1px solid #E4E4E4",
+    width: "80%"
   },
   flexBoxItem: {
     display: "flex",
@@ -95,8 +96,6 @@ const styles = {
 };
 
 function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
-  const [detailsVisible, setDetailsVisible] = useState(false);
-  const [detailsVisible2, setDetailsVisible2] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [errors, setErrors] = useState({});
 
@@ -196,13 +195,13 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
   };
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails
+      {/* <UpdationDetails
         edit={editMode}
         handleEditClick={handleEditClick}
         latestUpdateTime={latestUpdateTime}
         modifiedBy={modifiedBy}
         isAuth={useHasAccessToFeature("F034", "P000000001")}
-      />
+      /> */}
       <Box sx={styles.flexBox}>
         <GeneralDetails
           data={editedValues}
@@ -211,67 +210,6 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
           errors={errors}
         />
       </Box>
-
-      {/* Contact */}
-      {/* <Box sx={styles.flexBox}>
-        <Typography
-          sx={styles.sectionStyle}
-          onClick={() => setDetailsVisible(!detailsVisible)}
-        >
-          <ExpandMoreIcon
-            sx={{
-              ...styles.expandMoreIcon,
-              transform: detailsVisible ? "rotate(180deg)" : "rotate(0deg)",
-            }}
-          />
-          Employees
-        </Typography>
-        {detailsVisible && (
-          <>
-            <ContactSection
-              data={editedValues}
-              editMode={editMode}
-              handleChange={handleChange}
-            />
-          </>
-        )}
-      </Box> */}
-
-      {/* Additional Details */}
-      {/* <Box sx={{ ...styles.flexBox, border: "none", mb: 2 }}>
-        <Typography
-          sx={styles.sectionStyle}
-          onClick={() => setDetailsVisible2(!detailsVisible2)}
-        >
-          <ExpandMoreIcon
-            sx={{
-              ...styles.expandMoreIcon,
-              transform: detailsVisible2 ? "rotate(180deg)" : "rotate(0deg)",
-            }}
-          />
-          Additional Details
-        </Typography>
-        {detailsVisible2 && (
-          <Box sx={{ px: 2, mt: 1 }}>
-            <InputLabel sx={styles.label}>Description</InputLabel>
-            <TextField
-              multiline
-              rows={1}
-              sx={{ width: "100%" }}
-              InputProps={{
-                style: {
-                  borderRadius: "20px",
-                },
-              }}
-              name="description"
-              value={data?.description || ""}
-              disabled={!editMode}
-              onChange={(e) => handleChange("description", e.target.value)}
-            />
-          </Box>
-        )}
-      </Box> */}
-
       <Toaster />
     </Box>
   );
