@@ -44,13 +44,19 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
             <TableCell sx={currencyCellStyle}>
               {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
               {row?.totalProjectCost
-                ? parseFloat(row?.totalProjectCost).toLocaleString('en-US')
+                ? parseFloat(row?.totalProjectCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            {/* <TableCell sx={currencyCellStyle}>
               {row?.totalRnDCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
               {row?.totalRnDCost
                 ? parseFloat(row?.totalRnDCost).toLocaleString('en-US')
+                : ""}
+            </TableCell> */}
+            <TableCell sx={currencyCellStyle}>
+              {row?.totalRnDCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
+              {row?.totalRnDCost
+                ? parseFloat(row?.totalRnDCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
             <TableCell sx={cellStyle}>

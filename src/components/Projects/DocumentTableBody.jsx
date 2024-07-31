@@ -44,10 +44,20 @@ function DocumentTableBody({ filledRows }) {
                 rel="noopener noreferrer"
                 style={{ color: "#00A398" }}
               > */}
-                {row?.documentName || ""}
+              {row?.documentName || ""}
               {/* </a> */}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell> */}
+            <TableCell sx={cellStyle}>
+              <Link>
+                {row?.relatedTo
+                  ? row?.relatedTo
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
