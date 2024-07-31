@@ -144,7 +144,7 @@ function Details({
     if (!editedValues.projectName.trim())
       newErrors.projectName = "Project Name is required";
     if (!editedValues.companyId.trim())
-      newErrors.companyId = "Client is required";
+      newErrors.companyId = "Account is required";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);

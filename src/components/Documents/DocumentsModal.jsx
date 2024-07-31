@@ -140,7 +140,7 @@ const DocumentsModal = ({
 
     let isValid = true;
     if (!company) {
-      setClientError("Client is required");
+      setClientError("Account is required");
       isValid = false;
     }
     if (!doc) {
