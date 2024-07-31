@@ -59,7 +59,6 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
                 ? parseFloat(row?.totalRnDCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>
