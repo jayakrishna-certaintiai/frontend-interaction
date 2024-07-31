@@ -1,9 +1,14 @@
 import { Box, Button, IconButton, Modal, Paper, Typography } from '@mui/material';
-import React, { useContext, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { CaseContext } from '../../context/CaseContext';
 import SpocSelectProjectModal from './SpocSelectProjectModal';
 import AddSpocDetails from '../Common/AddSpocDetails';
+import { BaseURL } from '../../constants/Baseurl';
+import toast from 'react-hot-toast';
+import axios from 'axios';
+import { Authorization_header } from '../../utils/helper/Constant';
+
 
 const token = localStorage.getItem("tokens");
 const token_obj = JSON.parse(token);
@@ -16,7 +21,7 @@ const styles = {
         gap: 2,
         borderRadius: "20px",
         margin: "auto",
-        maxWidth: "80%",
+        maxWidth: "90%",
         width: 1200,
         height: "800",
         position: "absolute",
@@ -127,12 +132,16 @@ const styles = {
     },
 };
 
-const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects }) => {
+const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, postUpdate }) => {
     const [selectedProjects, setSelectedProjects] = useState([]);
     const [spocDetails, setSpocDetails] = useState({ spocName: "", spocEmail: "" });
     const [conformationModalOpen, setConformationModalOpen] = useState(false);
     const { detailedCase } = useContext(CaseContext);
     const [isVisible, setIsVisible] = useState(true);
+
+    useEffect(() => {
+        setSelectedProjects([]);
+    }, [open])
 
     const handleSelectProjects = (projectId, checked) => {
         if (checked) {
@@ -144,12 +153,12 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects }
     }
 
     const getSpocDetails = (name, email) => {
-        setSpocDetails({spocName: name, spocEmail: email});
+        setSpocDetails({ spocName: name, spocEmail: email });
     }
 
     const handleSelectAllProjects = (checked) => {
         if (checked) {
-            const allProjects = projects.map(pr => pr.projectId)
+            const allProjects = projects.map(pr => (updatePurpose === "Surveys" ? pr.surveyId : updatePurpose === "Interactions" ? pr.interactionId : ""))
             setSelectedProjects(allProjects);
         } else {
             setSelectedProjects([]);
@@ -168,8 +177,32 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects }
         setIsVisible(!isVisible);
     };
 
-    const handleUpdateSpocDetails = () => {
-        console.log(`Updated with following Data \n SPOC Name : ${spocDetails.spocName} \n SPOC Email : ${spocDetails.spocEmail} \n update purpose : ${updatePurpose} \n IDs: ${selectedProjects}`);
+    const handleUpdateSpocDetails = async () => {
+        const apiUrl = `${BaseURL}/api/v1/contacts/update-spoc`;
+        const data = {
+            purpose: updatePurpose.slice(0, -1).toUpperCase(),
+            ids: selectedProjects,
+            spocName: spocDetails.spocName,
+            spocEmail: spocDetails.spocEmail,
+        };
+
+        toast.promise((async () => {
+            const response = await axios.post(apiUrl, data, Authorization_header());
+            if (response) {
+                console.log(response);
+                postUpdate();
+            }
+            return response;
+        })(),
+        {
+            loading: "Updating the SPOC details...",
+            success: respose => respose.data.message || "Spoc details updated successfully",
+            error: response => response.data.error.message || "Failed to update SPOC details",
+        }
+    )
+
+        console.log(`Updated with following Data \n SPOC Name : ${spocDetails.spocName} \n SPOC Email : ${spocDetails.spocEmail} \n update purpose : ${updatePurpose.slice(0, -1).toUpperCase()} \n IDs: ${selectedProjects}`);
+        setSelectedProjects([]);
     }
 
     return isVisible ? (
@@ -180,6 +213,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects }
             id="update-modal"
         >
             <Paper sx={styles.paperStyle}>
+
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
                     <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
                         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
@@ -189,10 +223,11 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects }
                             <Box sx={{ padding: "5px 10px" }}>
                                 <p>{detailedCase?.companyName}</p>
                             </Box>
-                        
-                        <IconButton sx={{ border: "1px solid #E4E4E4" }} onClick={handleExpandIconClick}>
-                            <ExpandMoreIcon sx={{ color: "#404040", cursor: "pointer", transform: !isVisible ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.3s ease", }} />
-                        </IconButton>
+
+                            <IconButton sx={{ border: "1px solid #E4E4E4" }} onClick={handleExpandIconClick}>
+                                <ExpandMoreIcon sx={{ color: "#404040", cursor: "pointer", transform: !isVisible ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.3s ease", }} />
+                            </IconButton>
+
                         </Box>
                     </Box>
                     <form>
@@ -210,7 +245,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects }
                             </Box>
                         </Box>
                     </form>
-                    {conformationModalOpen && <AddSpocDetails conformationModalOpen={conformationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleUpdateSpocDetails={handleUpdateSpocDetails} getSpocDetails={getSpocDetails}  />}
+                    {conformationModalOpen && <AddSpocDetails conformationModalOpen={conformationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleUpdateSpocDetails={handleUpdateSpocDetails} getSpocDetails={getSpocDetails} handleClose={handleClose} />}
                 </Box>
             </Paper>
         </Modal>

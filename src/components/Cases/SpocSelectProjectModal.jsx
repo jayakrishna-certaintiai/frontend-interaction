@@ -24,9 +24,10 @@ const styles = {
     paperStyle: {
         display: "flex",
         flexDirection: "column",
-        // gap: "0 2rem",
+        gap: "0 2rem",
         margin: "auto",
-        maxWidth: "100%",
+        width: "100%",
+        maxWidth: "1150px"
     },
     titleStyle: {
         textAlign: "left",
@@ -110,7 +111,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
 
     const handleProjectsSelectAllClick = (e) => {
         if (e.target.checked) {
-            const allSelectedProjects = filteredProjects.filter(f => f.projectId);
+            const allSelectedProjects = filteredProjects.map(f => updatePurpose === "Surveys" ? f.surveyId : f.interactionId);
             setSelectedSpocProjects(allSelectedProjects);
             setSelected(allSelectedProjects);
         } else {
@@ -123,7 +124,8 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
         if (projects) {
             const trimmedSearch = search.trim();
             const filteredData = projects.filter((task) =>
-                task.projectId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.surveyCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task?.projectName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.spocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
                 task.spocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
@@ -131,8 +133,11 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
             setFilteredProjects(filteredData)
         }
     }, [search])
-    const handleClick = (event, id, row) => {
+
+    const handleClick = (event, id) => {
         const selectedIndex = selected.indexOf(id);
+        console.log("interaction or spoc id on select", id);
+        console.log(selectedIndex);
         let newSelected = [];
         if (selectedIndex === -1) {
             newSelected = newSelected.concat(selected, id);
@@ -153,6 +158,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
             handleSelectProjects(id, event.target.checked);
         }
     }
+
     const handlePageChange = (event, newPage) => {
         setPage(newPage);
     }
@@ -162,11 +168,15 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
         setPage(0);
     }
 
-    const isSelected = (id) => selected.indexOf(id) !== -1;
+    const isSelected = (id) => {
+        console.log("selected ids :", id);
+        return selected.indexOf(id) !== -1
+    };
 
     return (
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
+
                 <InputLabel sx={styles.label}>
                     Chose {updatePurpose}</InputLabel>
                 <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} />
@@ -186,7 +196,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    {updatePurpose.slice(0,-1)} Id
+                                    {updatePurpose.slice(0, -1)} Id
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -195,7 +205,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    {updatePurpose.slice(0,-1)} Name
+                                    {updatePurpose.slice(0, -1)} Name
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -238,23 +248,51 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                         </TableHead>
                         <TableBody>
                             {filteredProjects?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
-                                const isItemSelected = isSelected(row.projectId);
+
+                                const newRow = {};
+                                if (updatePurpose === "Surveys") {
+                                    newRow.id = row?.surveyId;
+                                    newRow.Code = row?.surveyCode;
+                                    newRow.projectId = row?.projectId;
+                                    newRow.caseCode = row?.caseCode;
+                                    newRow.projectName = row?.projectName;
+                                    newRow.spocName = row?.spocName;
+                                    newRow.spocEmail = row?.sendTo;
+                                    newRow.previousSpocName = row?.previousSpocName;
+                                    newRow.previousSpocEmail = row?.previousSpocEmail;
+                                } else if (updatePurpose === "Interactions") {
+                                    newRow.id = row?.interactionId;
+                                    newRow.Code = row?.interactionsIdentifier;
+                                    newRow.projectId = row?.projectId;
+                                    newRow.caseCode = row?.caseCode;
+                                    newRow.projectName = row?.projectName;
+                                    newRow.spocName = row?.spocName;
+                                    newRow.spocEmail = row?.sentTo;
+                                    newRow.previousSpocName = row?.previousSpocName;
+                                    newRow.previousSpocEmail = row?.previousSpocEmail;
+                                }
+                                const isItemSelected = isSelected(newRow.id);
                                 const labelId = `enhanced-table-checkbox-${index}`;
                                 return (
-                                    <TableRow hover role="checkbox" aria-checked={isItemSelected} tabIndex={-1} key={row.projectId} selected={isItemSelected} sx={{ cursor: "pointer" }}>
+
+                                    <TableRow hover role="checkbox" aria-checked={isItemSelected} tabIndex={-1} key={newRow?.id} selected={isItemSelected} sx={{ cursor: "pointer" }}>
+
                                         <TableCell padding='checkbox'>
-                                            <div style={{ ...styles?.cellStyle, color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
-                                                <Checkbox onClick={event => handleClick(event, row.projectId, row)} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
+                                            <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
+                                                <Checkbox onClick={event => {
+
+                                                    handleClick(event, newRow.id)
+                                                }} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
                                             </div>
                                         </TableCell>
                                         <TableCell sx={styles?.cellStyle}>
-                                            {(row?.projectId || "")}
+                                            {(newRow?.Code || "")}
                                         </TableCell>
-                                        <TableCell sx={{ ...styles.cellStyle, textAlign: "left" }}>{(row?.projectName || "")}</TableCell>
-                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{row.spocName}</TableCell>
-                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{row.spocEmail}</TableCell>
-                                        <TableCell sx={styles?.cellStyle}>{(row?.responseDate || "")}</TableCell>
-                                        <TableCell sx={styles?.cellStyle}>{(row?.sentTo || "")}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{(newRow?.projectName || "")}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{newRow?.spocName}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{newRow?.spocEmail}</TableCell>
+                                        <TableCell sx={styles?.cellStyle}>{(newRow?.previousSpocName || "")}</TableCell>
+                                        <TableCell sx={styles?.cellStyle}>{(newRow?.previousSpocEmail || "")}</TableCell>
                                     </TableRow>
                                 )
                             })}
@@ -287,8 +325,8 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                     rowsPerPageOptions={[5, 10, 25]}
                     component="div"
                     count={filteredProjects?.length}
-                    rowsPerPage={ rowsPerPage }
-                    page={page} 
+                    rowsPerPage={rowsPerPage}
+                    page={page}
                     onPageChange={handlePageChange}
                     onRowsPerPageChange={handleRowsPerPageChange}
                 />

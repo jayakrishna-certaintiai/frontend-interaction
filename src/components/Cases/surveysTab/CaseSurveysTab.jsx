@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
 import CaseSurveyListing from "./CaseSurveyListing";
@@ -116,6 +116,9 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
     const [search, setSearch] = useState("");
     const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
+    const UpdatePurposeRef = useRef();
+
+    UpdatePurposeRef.current = "Surveys"
 
     useEffect(() => {
         if (Array.isArray(caseSurveysList)) {
@@ -149,11 +152,11 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setPage(0);
     };
 
-    const handleShow = () => {
+    const handleSpocShow = () => {
         setShowUpdateSpocModal(true);
     };
 
-    const handleClose = () => {
+    const handleSpocClose = () => {
         setShowUpdateSpocModal(false);
     }
 
@@ -247,7 +250,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     return (
         <>
-
+        {console.log("case survey list :", caseSurveysList)}
             <Box>
                 <Box
                     sx={{
@@ -281,7 +284,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
-                            onClick={handleShow}
+                            onClick={handleSpocShow}
                             setSelectedEmail={selectedEmail}
                         >
                             Update Spoc
@@ -350,7 +353,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
-            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose="Surveys"  />
+            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleSpocClose} updatePurpose={UpdatePurposeRef.current} projects={caseSurveysList} postUpdate={fetchSurveyList} />
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />
