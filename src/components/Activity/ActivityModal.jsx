@@ -122,7 +122,7 @@ const relTo = [
 function ActivityModal({ open, handleClose }) {
   const { interactionModalOpen, setInteractionModalOpen, activityData } =
     useContext(ActivityContext);
-  const [ data, setData ] = useState([]);
+  const [data, setData] = useState([]);
   const {
     clientList,
     timesheetList,
@@ -130,7 +130,7 @@ function ActivityModal({ open, handleClose }) {
     documentList,
     projectList,
   } = useContext(FilterListContext);
-  const [ selectOptions, setSelectOptions ] = useState([]);
+  const [selectOptions, setSelectOptions] = useState([]);
 
   const addNewActivityFormik = useFormik({
     initialValues: {
@@ -227,10 +227,10 @@ function ActivityModal({ open, handleClose }) {
       addNewActivityFormik.values.relatedTo
     );
     setSelectOptions(transformedData);
-    
-  }, [ data, addNewActivityFormik.values.relatedTo ]);
 
-  useEffect(() => { }, [ addNewActivityFormik.values.relationId ]);
+  }, [data, addNewActivityFormik.values.relatedTo]);
+
+  useEffect(() => { }, [addNewActivityFormik.values.relationId]);
 
   const handleUploadClick = () => {
     setInteractionModalOpen(true);
@@ -249,7 +249,7 @@ function ActivityModal({ open, handleClose }) {
     addNewActivityFormik.setFieldValue("relationId", null);
     addNewActivityFormik.setFieldValue("relationName", null);
     handleModalClose();
-  }, [ addNewActivityFormik.values.relatedTo ]);
+  }, [addNewActivityFormik.values.relatedTo]);
 
   return (
     <Modal

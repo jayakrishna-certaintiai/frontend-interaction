@@ -4,15 +4,11 @@ import {
     Box,
     Button,
     IconButton,
-    MenuItem,
     Modal,
     Paper,
-    Select,
-    TextField,
     Typography,
 } from "@mui/material";
 import axios from "axios";
-import { useFormik } from "formik";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
@@ -156,9 +152,6 @@ const templateMessages = {
 function SpocModalForm({
     open,
     handleClose,
-    relatedTo,
-    relationId,
-    relationName,
     handleSendMail,
     updateData,
     updatePurpose,
@@ -183,11 +176,11 @@ function SpocModalForm({
     const handleSelectedProjects = (projectId, checked) => {
         if (checked) {
             setSelectedProjectIds([...selectedProjectIds, projectId]);
-           
+
         } else {
             const updatedProjects = selectedProjectIds.filter(pr => (pr !== projectId));
             setSelectedProjectIds(updatedProjects);
-            
+
         }
     }
 
@@ -199,7 +192,7 @@ function SpocModalForm({
             })
         }
         setSelectedProjectIds(allProjectIds);
-    
+
     }
 
     const getAllSelectedProject = (selectedProjectIds, selectedSpocProjects) => {
@@ -212,10 +205,10 @@ function SpocModalForm({
         setSpocName(spocName);
     };
 
-  
+
     const handleConfimationModalOpen = () => {
         setConfirmationModalOpen(true);
-   
+
     }
 
     const handleConfimationModalClose = () => {
@@ -273,6 +266,8 @@ function SpocModalForm({
     }
 
     const handleNewUpdates = async (values) => {
+        const tokens = localStorage.getItem('tokens');
+        const token_obj = JSON.parse(tokens);
         let config = {
             method: "post",
             maxBodyLength: Infinity,
@@ -334,7 +329,7 @@ function SpocModalForm({
                         />
                     </IconButton>
                 </Box>
-                <form onSubmit={() => {console.success("submitted");}}>
+                <form onSubmit={() => { console.success("submitted"); }}>
                     <Box sx={{ height: '90%' }}>
                         <SpocAddProjectModal open={addUpdatesOpen} getSelectedUpdates={getSelectedUpdates} handleClose={handleClose} confirmationUpdates={confirmationUpdates} interactionData={feedUpdates} projects={projects} handleSelectAllProjects={handleSelectAllProjects} handleSelectedProjects={handleSelectedProjects} getAllSelectedProject={getAllSelectedProject} />
                     </Box>
@@ -361,11 +356,11 @@ function SpocModalForm({
                             >
                                 Proceed
                             </Button>
-                         
+
                         </Box>
                     </Box>
                 </form>
-                {confirmationModalOpen && <SpocUpdateModal handleSendMail={handleSendMail} selectedUpdates={selectedUpdates} detailedSelectedUpdates={detailedSelectedUpdates}  confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} updatePurpose={updatePurpose} getSpoDetails={getSpoDetails} handleNewSpocUpdates={handleNewSpocUpdates} />}
+                {confirmationModalOpen && <SpocUpdateModal handleSendMail={handleSendMail} selectedUpdates={selectedUpdates} detailedSelectedUpdates={detailedSelectedUpdates} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} updatePurpose={updatePurpose} getSpoDetails={getSpoDetails} handleNewSpocUpdates={handleNewSpocUpdates} />}
                 <Toaster />
             </Paper>
         </Modal >

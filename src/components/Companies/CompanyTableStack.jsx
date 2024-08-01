@@ -112,19 +112,19 @@ function CompanyTableStack({
 
   useEffect(() => {
     if (data) {
-      
+
       const filteredData = data?.filter(
         (task) => {
           const id = task.companyIdentifier;
           return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.primaryContact
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase()) ||
-          task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
+            task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.primaryContact
+              ?.toLowerCase()
+              ?.includes(search?.toLowerCase()) ||
+            task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
         }
       );
       setFilteredRows(filteredData);
@@ -138,7 +138,7 @@ function CompanyTableStack({
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Clients": ( !pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL"),
+      "All Clients": (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL"),
       "Recently Viewed": pinnedObject.CLNT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -269,7 +269,7 @@ function CompanyTableStack({
               minHeight: "380px",
             }}
           >
-            No client found.
+            No Client found.
           </div>
         )}
         {/* <TablePagination

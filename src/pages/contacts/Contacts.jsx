@@ -178,7 +178,7 @@ function Contacts() {
           task?.companyId?.toString()?.includes(search) ||
           task?.companyName?.toString()?.includes(search) ||
           task?.phone?.toString()?.includes(search) ||
-          task?.employeeTitle?.toString()?.includes(search) 
+          task?.employeeTitle?.toString()?.includes(search)
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

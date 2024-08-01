@@ -97,7 +97,7 @@ function Home() {
         const response1 = await axios.get(
           `${BaseURL}/api/v1/home/${localStorage.getItem("userid")}/get-kpis`, Authorization_header()
         );
-       
+
         setCompaniwiseMatrix(response1.data.data.companyWiseMetrics);
         // const newCompanies = companiWiseMatrix.map(c => c.companyName);
         // setCompanies(newCompanies);
@@ -118,7 +118,7 @@ function Home() {
     };
 
     fetchData();
-  },[localStorage?.getItem("keys")])
+  }, [localStorage?.getItem("keys")])
 
   useEffect(() => {
     const newCompanies = companiWiseMatrix.map(c => c.companyName);
@@ -191,7 +191,7 @@ function Home() {
               dataType={"percentage"}
               labels={companies}
               xaxis={"Companies"}
-              yaxis={"Total RnD Expenses"}
+              yaxis={"Total R&D Expenses"}
             />
           </Paper>
           <Paper sx={chartPaperStyle}>

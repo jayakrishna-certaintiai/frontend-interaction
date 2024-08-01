@@ -1,6 +1,7 @@
 import { Box, InputBase, InputLabel } from "@mui/material";
 import React, { useState, useEffect } from "react";
 import LineChart from "../Common/LineChart";
+import ClientLineChart from "../Common/ClientLineChart";
 
 const styles = {
     label: {
@@ -94,9 +95,8 @@ function Graph({ totalExpense, rndExpenseCumulative, date, symbol }) {
                     />
                 </Box>
             </Box>
-
             <Box sx={{ px: 1 }}>
-                <LineChart
+                <ClientLineChart
                     symbol={symbol}
                     totalExpense={totalExpense}
                     rndExpenseCumulative={rndExpenseCumulative}

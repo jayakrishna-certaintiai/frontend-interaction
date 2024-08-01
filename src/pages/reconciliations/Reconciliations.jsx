@@ -21,8 +21,7 @@ const tableData = {
     "Timesheet",
     "Month",
     "Project",
-    "Client",
-    // "Project Manager",
+    "Clients",
     "Non R&D Hours",
     "R&D Hours",
     "Uncertain Hours",
@@ -109,8 +108,8 @@ function Reconciliations() {
       pinnedObject?.WB === "ALL"
         ? "All Workbench"
         : pinnedObject?.WB === "OPEN"
-        ? "Open Workbench"
-        : "Close Workbench"
+          ? "Open Workbench"
+          : "Close Workbench"
     );
   }, []);
 
@@ -239,8 +238,8 @@ function Reconciliations() {
         newState === "All Workbench"
           ? "ALL"
           : newState === "Open Workbench"
-          ? "OPEN"
-          : "CLOSE";
+            ? "OPEN"
+            : "CLOSE";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -272,8 +271,8 @@ function Reconciliations() {
               pinnedObject?.WB === "ALL"
                 ? "All Workbench"
                 : pinnedObject?.WB === "OPEN"
-                ? "Open Workbench"
-                : "Close Workbench"
+                  ? "Open Workbench"
+                  : "Close Workbench"
             }
             page={"workbench"}
             totalItems={filteredRows?.length || 0}
