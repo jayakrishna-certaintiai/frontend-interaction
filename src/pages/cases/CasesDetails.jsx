@@ -160,7 +160,6 @@ function CaseDetails() {
           </Paper>
           </Box>
         </Box>
-      </Box>
     </>
   );
 }
