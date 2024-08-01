@@ -376,11 +376,11 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                             <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
                                                 {(row?.spocEmail || "")}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {(row?.responseDate || "")}
+                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                                {(row?.oldSpocName || "")}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {(row?.sentTo || "")}
+                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                                {(row?.oldSpocEmail || "")}
                                             </TableCell>
 
                                         </TableRow>
@@ -396,7 +396,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                 display: "flex",
                                 justifyContent: "center",
                                 marginTop: "50px",
-                                // minHeight: "380px",
+                               
                             }}
                         >
                             <CircularProgress sx={{ color: "#00A398" }} />
