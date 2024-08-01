@@ -15,8 +15,8 @@ import { token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
-    "Account Name",
-    "Account ID",
+    "Client Name",
+    "Client ID",
     "Total Projects",
     "Billing Country",
     "Total Expense",
@@ -67,7 +67,7 @@ function CompanyTableStack({
   const { currentState, setCurrentState } = useContext(ClientContext);
   const { pinnedObject } = usePinnedData();
   const [pinStates, setPinStates] = useState({
-    "All Accounts": false,
+    "All Clients": false,
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -138,7 +138,7 @@ function CompanyTableStack({
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Accounts": (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL"),
+      "All Clients": (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL"),
       "Recently Viewed": pinnedObject.CLNT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -156,9 +156,9 @@ function CompanyTableStack({
         [selectedHeading]: !prevStates[selectedHeading],
       };
 
-      const allFalse = !newState["All Accounts"] && !newState["Recently Viewed"];
+      const allFalse = !newState["All Clients"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Accounts"] = true;
+        newState["All Clients"] = true;
       }
 
       return newState;
@@ -199,7 +199,7 @@ function CompanyTableStack({
     );
 
     if (newState) {
-      const newStateValue = newState === "All Accounts" ? "ALL" : "RV";
+      const newStateValue = newState === "All Clients" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -214,9 +214,9 @@ function CompanyTableStack({
     <>
       <TableIntro
         heading={
-          (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL") ? "ALL Accounts" : "Recently Viewed"
+          (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL") ? "ALL Clients" : "Recently Viewed"
         }
-        btnName={"New Account"}
+        btnName={"New Client"}
         page={"company"}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
@@ -224,7 +224,7 @@ function CompanyTableStack({
         onUploadClick={handleUploadClick}
         onSearch={handleSearch}
         latestUpdateTime={latestUpdateTime}
-        items={["All Accounts", "Recently Viewed"]}
+        items={["All Clients", "Recently Viewed"]}
         onApplyFilters={onApplyFilters}
         appliedFilters={appliedFilters}
         createPermission={useHasAccessToFeature("F005", "P000000007")}
@@ -269,7 +269,7 @@ function CompanyTableStack({
               minHeight: "380px",
             }}
           >
-            No Account found.
+            No Client found.
           </div>
         )}
         {/* <TablePagination

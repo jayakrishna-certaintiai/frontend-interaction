@@ -20,7 +20,7 @@ const tableData = {
   columns: [
     "Project Name",
     "Project ID",
-    "Account",
+    "Client",
     "Fiscal Year",
     "SPOC Name",
     "SPOC Email",

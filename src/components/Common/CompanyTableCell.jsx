@@ -28,7 +28,7 @@ const CompanyTableCell = ({ id, name }) => {
 
     (async () => {
       await postRecentlyViewed(id, "company");
-      navigate(`/accounts/info?clientId=${encodeURIComponent(id)}`);
+      navigate(`/clients/info?clientId=${encodeURIComponent(id)}`);
     })();
   };
 

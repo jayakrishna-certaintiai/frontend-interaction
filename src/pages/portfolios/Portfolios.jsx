@@ -19,7 +19,7 @@ const tableData = {
   columns: [
     "Name",
     "Projects",
-    "Account",
+    "Client",
     "Created On",
     "Created By",
     "R&D Expense",

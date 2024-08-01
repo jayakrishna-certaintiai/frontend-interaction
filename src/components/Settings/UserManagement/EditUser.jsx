@@ -94,7 +94,7 @@ const countries = ["United States", "Canada"];
 
 const languages = ["English"];
 
-const userTypes = ["Consultant", "Account"];
+const userTypes = ["Consultant", "Client"];
 
 const validationSchema = yup.object({
   firstName: yup
