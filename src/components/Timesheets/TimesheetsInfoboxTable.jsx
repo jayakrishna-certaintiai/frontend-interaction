@@ -44,7 +44,7 @@ function TimesheetInfoboxTable({ info }) {
             <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Month</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Account</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Client</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Uploaded On</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Uploaded By</TableCell>
               </TableRow>

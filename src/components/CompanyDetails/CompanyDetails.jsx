@@ -244,7 +244,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
         <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
         <Box sx={styles.flexBoxItem}>
           <InputBox
-            label="Account Name"
+            label="Client Name"
             name="companyName"
             formik={addCompanyFormik}
             disabled={!editMode}
@@ -258,7 +258,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             type="number"
           />
           <SelectBox
-            label="Parent Account"
+            label="Parent Client"
             name="parentCompanyId"
             formik={addCompanyFormik}
             selectOptions={clientList?.map((item) => ({

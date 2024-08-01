@@ -111,7 +111,7 @@ const validationSchema = yup.object({
 });
 
 const relTo = [
-  "Accounts",
+  "Clients",
   "Projects",
   "Activity",
   "Timesheets",
@@ -153,7 +153,7 @@ function ActivityModal({ open, handleClose }) {
 
   useEffect(() => {
     switch (addNewActivityFormik.values.relatedTo) {
-      case "Accounts":
+      case "Clients":
         setData(clientList);
         break;
       case "Projects":
@@ -186,7 +186,7 @@ function ActivityModal({ open, handleClose }) {
 
   function transformDataForSelect(data, relatedTo) {
     switch (relatedTo) {
-      case "Accounts":
+      case "Clients":
         return data?.map((item) => ({
           id: item?.companyId,
           name: item?.companyName,

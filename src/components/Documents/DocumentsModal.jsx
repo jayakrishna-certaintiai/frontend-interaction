@@ -140,7 +140,7 @@ const DocumentsModal = ({
 
     let isValid = true;
     if (!company) {
-      setClientError("Account is required");
+      setClientError("Client is required");
       isValid = false;
     }
     if (!doc) {
@@ -153,9 +153,9 @@ const DocumentsModal = ({
       if (page === "project") {
         relatedTo = "projects";
       } else if (page === "company") {
-        relatedTo = "accounts";
+        relatedTo = "clients";
       } else {
-        relatedTo = isProjectEnabled && projectId ? "projects" : "accounts";
+        relatedTo = isProjectEnabled && projectId ? "projects" : "clients";
       }
 
       let relationId;

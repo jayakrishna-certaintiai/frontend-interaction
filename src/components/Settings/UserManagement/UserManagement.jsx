@@ -66,7 +66,7 @@ const styles = {
 const tableData = {
   columns: [
     "Name",
-    "Account",
+    "Client",
     "Title",
     "User Role",
     "Status",

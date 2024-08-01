@@ -14,8 +14,8 @@ import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   companyName: yup
-    .string("Enter your Account Name")
-    .required("Account Name is required"),
+    .string("Enter your Client Name")
+    .required("Client Name is required"),
 });
 
 const styles = {
@@ -136,7 +136,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     validationSchema: validationSchema,
     onSubmit: (values) => {
       if (values.parentCompanyId === "") {
-        toast.error("Parent Account is required");
+        toast.error("Parent Client is required");
         return;
       }
       addCompany(values)
@@ -171,13 +171,13 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         }
       })(),
       {
-        loading: "Adding New Account...",
+        loading: "Adding New Client...",
         success: (response) => {
-          return response.data.message || "Account added successfully";
+          return response.data.message || "Client added successfully";
         },
         error: (error) => {
           console.error("first error: ", error);
-          return error?.data?.error?.message || "Failed to add new Account.";
+          return error?.data?.error?.message || "Failed to add new Client.";
         },
       }
     );
@@ -264,14 +264,14 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Typography variant="h6" sx={styles.titleStyle}>
-          Add New Account
+          Add New Client
         </Typography>
         <form onSubmit={addCompanyFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
             <Box sx={styles.flexBoxItem}>
               <InputBox
-                label="Account Name"
+                label="Client Name"
                 name="companyName"
                 formik={addCompanyFormik}
                 required={true}
@@ -283,7 +283,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 type="number"
               />
               <SelectBox
-                label="Parent Account"
+                label="Parent Client"
                 name="parentCompanyId"
                 formik={addCompanyFormik}
                 selectOptions={clientList?.map((item) => ({
@@ -458,7 +458,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
               type="submit"
               sx={styles.uploadButtonStyle}
             >
-              Add Account
+              Add Client
             </Button>
           </Box>
         </form>

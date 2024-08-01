@@ -184,7 +184,7 @@ function NewSurveysInteractionModal({
             interactionActivityType: "Interactions",
             ccRecipients: [],
             interactionTo: [],
-            companyId: relatedTo === "Accounts" ? relationId : null,
+            companyId: relatedTo === "Clients" ? relationId : null,
         },
         enableReinitialize: true,
         validationSchema: validationSchema,

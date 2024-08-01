@@ -38,7 +38,7 @@ export const TimesheetProvider = ({ children }) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
     if (options.client)
-      queryParams.append("account", JSON.stringify(options.client));
+      queryParams.append("client", JSON.stringify(options.client));
     if (options.month)
       queryParams.append("month", JSON.stringify(options.month));
     if (options.nonRnDHoursMin)

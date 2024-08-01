@@ -65,7 +65,7 @@ function GeneralDetails({ data, editMode, handleChange, errors }) {
         </Box>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
-            label="Account Name"
+            label="Client Name"
             value={data?.companyName || ""}
             onChange={(e) => handleChange("companyName", e.target.value)}
             disabled={!editMode}

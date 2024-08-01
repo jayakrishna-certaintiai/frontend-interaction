@@ -10,7 +10,7 @@ const ClientSelect = ({
   error,
   fontWeight = "600",
   marBot = "5px",
-  placeholder = "Select Account",
+  placeholder = "Select Client",
   purpose
 }) => {
   return (
@@ -23,7 +23,7 @@ const ClientSelect = ({
           mb: marBot,
         }}
       >
-        Account<span style={{ color: "red" }}>*</span>
+        Client<span style={{ color: "red" }}>*</span>
       </InputLabel>
       <CustomAutocomplete
         label=""
