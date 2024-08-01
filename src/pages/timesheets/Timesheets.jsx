@@ -20,15 +20,10 @@ const tableData = {
   columns: [
     "Timesheet Name",
     "Fiscal Year",
-    // "Project",
     "Client",
     "Status",
     "Uploaded On",
     "Uploaded By",
-    // "Non R&D Hours",
-    // "R&D Hours",
-    // "Uncertain Hours",
-    // "Reconciled Hours",
     "Total Hours",
   ],
   rows: [

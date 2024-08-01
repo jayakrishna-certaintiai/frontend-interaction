@@ -35,8 +35,8 @@ const validationSchema = yup.object({
     .string("Enter your Project Manager")
     .required("Project Manager is required"),
   accountingYear: yup
-    .string("Enter your Accounting Year")
-    .required("Accounting Year is required"),
+    .string("Enter your Fiscal Year")
+    .required("Fiscal Year is required"),
 });
 
 const styles = {
@@ -233,25 +233,25 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
 
   const fetchCompanyContacts = async () => {
     try {
-      
+
       const response2 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
         )}/${addProjectFormik.values.companyId}/get-contacts-by-company`, Authorization_header()
       );
-     
+
       setCompanyContacts(response2.data.data);
     } catch (error) {
-    
+
       console.error(error);
     }
   };
 
   useEffect(() => {
-    
-      fetchCompanyContacts();
 
-  
+    fetchCompanyContacts();
+
+
   }, [addProjectFormik.values.companyId])
 
   const addMilestoneFormik = useFormik({
@@ -357,7 +357,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 name="projectStatus"
                 formik={addProjectFormik}
               /> */}
-             
+
               <SelectBox
                 label="Status"
                 name="projectStatus"
@@ -463,7 +463,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
               />
               <SelectBox
                 type="number"
-                label="Accounting Year"
+                label="Fiscal Year"
                 name="accountingYear"
                 formik={addProjectFormik}
                 required={true}

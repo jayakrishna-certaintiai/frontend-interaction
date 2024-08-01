@@ -31,13 +31,13 @@ function Cases() {
     loading
   } = useContext(CaseContext);
   const { clientList, } = useContext(FilterListContext);
-  const [ modalOpen, setModalOpen ] = useState(false);
-  const [ currentPage, setCurrentPage ] = useState(1);
-  const [ itemsPerPage, setItemsPerPage ] = useState(20);
-  const [ search, setSearch ] = useState("");
-  const [ filteredRows, setFilteredRows ] = useState([]);
-  const [ latestUpdateTime, setLatestUpdateTime ] = useState("Just now");
-  const [ pinStates, setPinStates ] = useState({
+  const [modalOpen, setModalOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [pinStates, setPinStates] = useState({
     "All Cases": false,
     "Recently Viewed": false,
   });
@@ -83,7 +83,7 @@ function Cases() {
       "Recently Viewed": pinnedObject.CASES === "RV",
     };
     setPinStates(updatedPinStates);
-  }, [ pinnedObject.CASES ]);
+  }, [pinnedObject.CASES]);
 
 
   const handleSearch = (input) => {
@@ -103,26 +103,26 @@ function Cases() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [ caseData, search ]);
+  }, [caseData, search]);
 
   const isSearch = useHasAccessToFeature("F018", "P000000009");
 
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {
       const resetStates = Object.keys(prevStates).reduce((acc, key) => {
-        acc[ key ] = false;
+        acc[key] = false;
         return acc;
       }, {});
 
       const newState = {
         ...resetStates,
-        [ selectedHeading ]: !prevStates[ selectedHeading ],
+        [selectedHeading]: !prevStates[selectedHeading],
       };
 
       const allFalse =
-        !newState[ "All Cases" ] && !newState[ "Recently Viewed" ];
+        !newState["All Cases"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState[ "All Cases" ] = true;
+        newState["All Cases"] = true;
       }
 
       return newState;
@@ -131,13 +131,13 @@ function Cases() {
 
   useEffect(() => {
     const newState = Object.keys(pinStates).find(
-      (key) => pinStates[ key ] === true
+      (key) => pinStates[key] === true
     );
 
     if (newState) {
       const newStateValue = newState === "All Cases" ? "ALL" : "RV";
     }
-  }, [ pinStates ]);
+  }, [pinStates]);
 
   return (
     <>
@@ -167,7 +167,7 @@ function Cases() {
             onUploadClick={handleUploadClick}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
-            items={[ "All Cases", "Recently Viewed" ]}
+            items={["All Cases", "Recently Viewed"]}
             searchPermission={isSearch}
           />
           <CaseModalForm
@@ -176,7 +176,7 @@ function Cases() {
             clients={clientList}
             handleFetchAllCases={getAllCases}
           />
-          <TableContainer sx={{height: "650px"}}>
+          <TableContainer sx={{ height: "650px" }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               <CasesTableBody

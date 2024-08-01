@@ -25,7 +25,7 @@ const ClientSelect = ({
       >
         Client<span style={{ color: "red" }}>*</span>
       </InputLabel>
-       <CustomAutocomplete
+      <CustomAutocomplete
         label=""
         placeholder={placeholder}
         options={clients?.map((client) => client?.companyName) ?? []}
