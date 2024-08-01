@@ -289,16 +289,16 @@ function NewInteractionModal({
       sx={styles.modalStyle}
       id="interaction-modal"
     >
-    
+
       <Paper sx={styles.paperStyle}>
         <Box sx={{ ...styles.box1Style, py: 1 }}>
           <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
             <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
-          
+
               <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
                 Send {interactionPurpose?.charAt(0)?.toUpperCase() + interactionPurpose?.slice(1)}  <span style={{ color: "#29B1A8" }}></span>
               </Typography>
-              {/* <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography> */}
+              {/* <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Fiscal Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography> */}
             </Box>
             <Box sx={{ padding: "5px 10px" }}>
               <p>{detailedCase?.companyName}</p>

@@ -193,7 +193,7 @@ function BasicDetails({
             }))}
           />
           <EditableInput
-            label="Accounting Year"
+            label="Fiscal Year"
             value={editedValues.accountingYear}
             onChange={(e) => handleEditChange("accountingYear", e.target.value)}
             disabled={!editMode}

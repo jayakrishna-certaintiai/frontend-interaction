@@ -136,7 +136,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     validationSchema: validationSchema,
     onSubmit: (values) => {
       if (values.parentCompanyId === "") {
-        toast.error("Parent client is required");
+        toast.error("Parent Client is required");
         return;
       }
       addCompany(values)

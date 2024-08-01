@@ -513,6 +513,7 @@ function CompanyInfo() {
                     />
                     {/* {console.log(details?.overview)} */}
                   </>
+
                 )}
               {/* {useHasAccessToFeature("F006", "P000000003") &&
                 selectedTab === "Highlights" && (

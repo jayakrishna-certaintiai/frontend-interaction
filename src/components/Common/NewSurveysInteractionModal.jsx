@@ -313,7 +313,7 @@ function NewSurveysInteractionModal({
                             <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
                                 Send Survey - <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
                             </Typography>
-                            <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
+                            <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Fiscal Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
                         </Box>
                         <Box sx={{ padding: "5px 10px" }}>
                             <p>{detailedCase?.companyName}</p>
