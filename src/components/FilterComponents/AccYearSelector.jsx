@@ -11,7 +11,7 @@ function AccYearSelector({
     <>
       <FilterCustomAutocomplete
         label=""
-        placeholder="Select Accounting Year"
+        placeholder="Select Fiscal Year"
         options={[
           "2010",
           "2011",
@@ -53,7 +53,7 @@ function AccYearSelector({
         onInputChange={(event, newInputValue) => {
           setAccountingYear(newInputValue ?? "");
         }}
-        heading={"Accounting Year"}
+        heading={"Fiscal Year"}
       />
     </>
   );

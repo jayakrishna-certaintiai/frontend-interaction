@@ -94,7 +94,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 )} */}
                 <TableCell sx={styles.tableHeadCell}>Account</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Accounting Year</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>

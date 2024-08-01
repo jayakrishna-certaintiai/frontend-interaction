@@ -12,7 +12,7 @@ const tableData = {
         "Project Name",
         "Project ID",
         "Account",
-        "Accounting Year",
+        "Fiscal Year",
         "SPOC Name",
         "SPOC Email",
         "Total Expense",
