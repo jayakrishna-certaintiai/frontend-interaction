@@ -196,8 +196,8 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
         })(),
         {
             loading: "Updating the SPOC details...",
-            success: respose => respose.data.message || "Spoc details updated successfully",
-            error: response => response.data.error.message || "Failed to update SPOC details",
+            success: respose => respose?.data?.message || "Spoc details updated successfully",
+            error: response => response?.error?.message || "Failed to update SPOC details",
         }
     )
 
