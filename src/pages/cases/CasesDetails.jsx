@@ -158,9 +158,45 @@ function CaseDetails() {
             />
             <CaseInfoboxTable info={data} currencySymbol={currencySymbol} currency={currency} />
           </Paper>
+          <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
+            <Paper
+              sx={{
+                borderRadius: "20px",
+                width: "100%",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
+            >
+              <MainPanelHeader
+                arr={arr}
+                first={arr[0]?.name}
+                onSelectedChange={handleSelectedTab}
+                page={"survey-details"}
+              />
+              {useHasAccessToFeature("F035", "P000000003") &&
+                selectedTab === "Projects" && (
+                  <CaseProjectsTab company={detailedCase?.companyId} currencySymbol={currencySymbol} currency={currency} />
+
+                )}
+              {useHasAccessToFeature("F035", "P000000003") &&
+                selectedTab === "Technical Summary" && (
+                  <TechnicalSummary usedfor={'case'} caseId={detailedCase?.caseId} />
+                )}
+              {useHasAccessToFeature("F035", "P000000003") &&
+                selectedTab === "Project Interactions" && (
+                  <Interaction usedfor={'case'} caseId={detailedCase?.caseId} />
+                )}
+              {selectedTab === "Surveys" && (
+                showSurveysListing ?
+                  <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
+                  <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
+              )}
+
+            </Paper>
           </Box>
         </Box>
       </Box>
+         
+     
     </>
   );
 }
