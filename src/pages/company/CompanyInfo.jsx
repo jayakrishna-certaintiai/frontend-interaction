@@ -85,7 +85,7 @@ function CompanyInfo() {
     currentState,
   } = useContext(ClientContext);
   const [pinStates, setPinStates] = useState({
-    "All Clients": false,
+    "All Accounts": false,
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -133,7 +133,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
+      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Accounts"
     );
   }, [localStorage?.getItem("keys")]);
 
@@ -349,7 +349,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Clients": pinnedObject.CLNT === "ALL",
+      "All Accounts": pinnedObject.CLNT === "ALL",
       "Recently Viewed": pinnedObject.CLNT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -367,9 +367,9 @@ function CompanyInfo() {
         [selectedHeading]: !prevStates[selectedHeading],
       };
 
-      const allFalse = !newState["All Clients"] && !newState["Recently Viewed"];
+      const allFalse = !newState["All Accounts"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Clients"] = true;
+        newState["All Accounts"] = true;
       }
 
       return newState;
@@ -410,7 +410,7 @@ function CompanyInfo() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Clients" ? "ALL" : "RV";
+      const newStateValue = newState === "All Accounts" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -445,12 +445,12 @@ function CompanyInfo() {
         >
           <SearchboxHeader
             type={
-              pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+              pinnedObject?.CLNT === "ALL" ? "All Accounts" : "Recently Viewed"
             }
             onSearch={handleSearch}
             data={filteredRows}
             latestUpdateTime={latestUpdateTime}
-            items={["All Clients", "Recently Viewed"]}
+            items={["All Accounts", "Recently Viewed"]}
             page="company"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F005", "P000000009")}
@@ -502,7 +502,7 @@ function CompanyInfo() {
                 selectedTab === "Highlights" && (
                   <>
                     <Graph
-                      symbol={companyDetails?.primaryCurrency}
+                      currencySymbol={currencySymbol}
                       data={details?.overview}
                       info={details?.overview[0]}
                       totalExpense={totalExpense}

@@ -36,7 +36,14 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             {/* <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
-            <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell> */}
+            {/* <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
+              {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${row?.accountingYear.slice(-2)}` : ""}
+            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
+              {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
+            </TableCell>
+
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.spocName || ""}
             </TableCell>

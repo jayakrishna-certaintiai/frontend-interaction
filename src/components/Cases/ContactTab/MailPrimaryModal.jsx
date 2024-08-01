@@ -211,7 +211,7 @@ function MailPrimaryModal({
       interactionActivityType: "Interactions",
       ccRecipients: [],
       interactionTo: [],
-      companyId: relatedTo === "Clients" ? relationId : null,
+      companyId: relatedTo === "Accounts" ? relationId : null,
     },
     enableReinitialize: true,
     validationSchema: validationSchema,
@@ -283,7 +283,7 @@ function MailPrimaryModal({
               <p>{detailedCase?.companyName}</p>
             </Typography>
             <Typography sx={styles.labelStyle}>
-              Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span>
+              Fiscal Year - <span style={{ color: "#29B1A8" }}>2023</span>
             </Typography>
           </Box>
 

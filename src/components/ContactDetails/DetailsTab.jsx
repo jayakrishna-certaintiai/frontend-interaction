@@ -148,7 +148,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
     if (!editedValues.lastName.trim())
       newErrors.lastName = "Last Name is required.";
     if (!editedValues?.companyName.trim())
-      newErrors.companyName = "Client Name is required.";
+      newErrors.companyName = "Account Name is required.";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);

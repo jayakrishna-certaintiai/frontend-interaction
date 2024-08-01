@@ -20,8 +20,8 @@ const tableData = {
   columns: [
     "Project Name",
     "Project ID",
-    "Company",
-    "Accounting Year",
+    "Account",
+    "Fiscal Year",
     "SPOC Name",
     "SPOC Email",
     "Total Expense",
@@ -104,7 +104,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
       )}/update-spoc`, querryData, Authorization_header());
       toast.dismiss();
       toast.success(`${updatePurpose} sent successfully...`);
-   
+
     } catch (error) {
       toast.dismiss();
       toast.error(error?.response?.data?.message || `Failed to send ${updatePurpose}. Server error`);

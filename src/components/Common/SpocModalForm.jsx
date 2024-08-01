@@ -266,6 +266,8 @@ function SpocModalForm({
     }
 
     const handleNewUpdates = async (values) => {
+        const tokens = localStorage.getItem('tokens');
+        const token_obj = JSON.parse(tokens);
         let config = {
             method: "post",
             maxBodyLength: Infinity,

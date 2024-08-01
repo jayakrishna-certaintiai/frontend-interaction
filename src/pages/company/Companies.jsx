@@ -97,12 +97,12 @@ function Companies() {
   useEffect(() => {
     fetchData();
     setCurrentState(
-      // (pinnedObject && pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients")
+      // (pinnedObject && pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Accounts")
       (pinnedObject) => {
         if (pinnedObject && pinnedObject?.CLNT && pinnedObject?.CLNT === "RV") {
           return "Recently Viewed";
         } else {
-          return "All Clients";
+          return "All Accounts";
         }
       }
     );

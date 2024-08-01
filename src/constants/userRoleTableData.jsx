@@ -217,7 +217,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client",
+      feature: "Account",
       featureId: "F005",
       permissions: [
         {

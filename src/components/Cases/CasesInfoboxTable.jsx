@@ -61,7 +61,7 @@ const styles = {
   },
 };
 
-function CaseInfoboxTable({currencySymbol, currency}) {
+function CaseInfoboxTable({ currencySymbol, currency }) {
   const { detailedCase, setDetailedCase } = React.useContext(CaseContext);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -79,7 +79,7 @@ function CaseInfoboxTable({currencySymbol, currency}) {
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Case Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Case Owner</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Accounting Year </TableCell>
+                <TableCell sx={styles.tableHeadCell}>Fiscal Year </TableCell>
                 <TableCell sx={styles.tableHeadCell}>Created on</TableCell>
               </TableRow>
             </TableHead>

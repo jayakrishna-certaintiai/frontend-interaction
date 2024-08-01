@@ -169,7 +169,7 @@ const ContactModal = ({ open, handleClose, onAddContact, clients }) => {
     if (!contactData.lastName.trim())
       newErrors.lastName = "Last Name is required";
     if (!contactData.companyId.trim())
-      newErrors.companyId = "Client is required";
+      newErrors.companyId = "Account is required";
     if (!contactData.email.trim()) newErrors.email = "Email is required";
 
     if (Object.keys(newErrors).length > 0) {

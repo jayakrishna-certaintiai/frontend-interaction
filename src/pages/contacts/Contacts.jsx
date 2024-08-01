@@ -17,7 +17,7 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
-  columns: ["Name", "Role", "Client", "Phone", "Actions"],
+  columns: ["Name", "Role", "Account", "Phone", "Actions"],
   rows: [
     {
       id: 1,
@@ -178,7 +178,7 @@ function Contacts() {
           task?.companyId?.toString()?.includes(search) ||
           task?.companyName?.toString()?.includes(search) ||
           task?.phone?.toString()?.includes(search) ||
-          task?.employeeTitle?.toString()?.includes(search) 
+          task?.employeeTitle?.toString()?.includes(search)
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

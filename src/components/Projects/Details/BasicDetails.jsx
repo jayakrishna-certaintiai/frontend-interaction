@@ -126,7 +126,7 @@ function BasicDetails({
         </Box>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
-            label="Client"
+            label="Account"
             value={editedValues.companyId}
             onChange={(e) => handleEditChange("companyId", e.target.value)}
             disabled={!editMode}
@@ -193,7 +193,7 @@ function BasicDetails({
             }))}
           />
           <EditableInput
-            label="Accounting Year"
+            label="Fiscal Year"
             value={editedValues.accountingYear}
             onChange={(e) => handleEditChange("accountingYear", e.target.value)}
             disabled={!editMode}

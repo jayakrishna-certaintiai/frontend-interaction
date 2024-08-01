@@ -45,7 +45,7 @@ const DoubleBarChart = ({
       {
         data: series1Data,
         type: "bar",
-        name: "RnD Expense",
+        name: "R&D Expense",
         color: "#00A398",
         tooltip: {
           valuePrefix: "$ ",
@@ -54,7 +54,7 @@ const DoubleBarChart = ({
       {
         data: series2Data,
         type: "bar",
-        name: "Non RnD Expense",
+        name: "Non R&D Expense",
         color: "#FD5707",
         tooltip: {
           valuePrefix: "$ ",

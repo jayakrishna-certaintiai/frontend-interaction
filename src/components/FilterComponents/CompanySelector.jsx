@@ -6,7 +6,7 @@ function CompanySelector({ clients, company, setCompany, disabled, error }) {
     <>
       <FilterCustomAutocomplete
         label=""
-        placeholder="Select Client"
+        placeholder="Select Account"
         options={clients?.map((client) => client?.companyName) ?? []}
         value={company}
         onChange={(event, newValue) => {
@@ -16,7 +16,7 @@ function CompanySelector({ clients, company, setCompany, disabled, error }) {
         onInputChange={(event, newInputValue) => {
           setCompany(newInputValue ?? "");
         }}
-        heading= {"Client"}
+        heading={"Account"}
       />
     </>
   );
