@@ -104,13 +104,10 @@ function ProjectsInfo() {
   const [financialData, setFinancialData] = useState(null);
   const [date, setDate] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] =
-    useState("Just now");
+  const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] = useState("Just now");
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
-  const [latestDetailUpdateTime, setDetailLatestUpdateTime] =
-    useState("Just now");
-  const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] =
-    useState("Just now");
+  const [latestDetailUpdateTime, setDetailLatestUpdateTime] = useState("Just now");
+  const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] = useState("Just now");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);

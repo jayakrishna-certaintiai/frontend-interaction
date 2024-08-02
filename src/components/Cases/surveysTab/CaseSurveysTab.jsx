@@ -250,7 +250,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     return (
         <>
-        {console.log("case survey list :", caseSurveysList)}
+       
             <Box>
                 <Box
                     sx={{
@@ -287,7 +287,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                             onClick={handleSpocShow}
                             setSelectedEmail={selectedEmail}
                         >
-                            Update Spoc
+                            Update SPOC
                         </Button>
                         <Button
                             variant="contained"

@@ -131,6 +131,14 @@ function InfoboxHeader({
     setInteractionModal(false);
   };
 
+  const handleTriggerAi = () => {
+    if (page === "projects") {
+      console.log("Triggered AI for projects page");
+    } else if (page === "companies") {
+      console.log("Triggered AI for companies page");
+    }
+  }
+
   const fetchCompanyData = async () => {
     try {
       const response1 = await axios.get(
@@ -228,6 +236,20 @@ function InfoboxHeader({
                 onClick={() => setModalOpen(!modalOpen)}
               >
                 <AddIcon /> New Employee
+              </Button>
+            )}
+          {useHasAccessToFeature("F033", "P000000007") &&
+            (page === "companies" || page === "projects") && (
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                onClick={() => {
+                  console.log("Ai triggered");
+                  // setModalOpen(!modalOpen)
+                  handleTriggerAi();
+                }}
+              >
+                 Trigger AI
               </Button>
             )}
           <ContactModal
