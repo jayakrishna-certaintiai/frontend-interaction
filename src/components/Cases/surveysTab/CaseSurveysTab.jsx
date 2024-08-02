@@ -250,7 +250,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     return (
         <>
-        {console.log("case survey list :", caseSurveysList)}
+       
             <Box>
                 <Box
                     sx={{
