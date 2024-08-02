@@ -136,8 +136,8 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
 
     const handleClick = (event, id) => {
         const selectedIndex = selected.indexOf(id);
-        console.log("interaction or spoc id on select", id);
-        console.log(selectedIndex);
+       
+        
         let newSelected = [];
         if (selectedIndex === -1) {
             newSelected = newSelected.concat(selected, id);
@@ -169,7 +169,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
     }
 
     const isSelected = (id) => {
-        console.log("selected ids :", id);
+       
         return selected.indexOf(id) !== -1
     };
 

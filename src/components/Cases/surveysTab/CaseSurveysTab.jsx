@@ -135,7 +135,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
    
 
     useEffect(() => {
-        console.log(showUpdateSpocModal);
+        
     }, [showUpdateSpocModal])
 
     const handleChangePage = (event, newPage) => {
