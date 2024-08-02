@@ -40,12 +40,11 @@ const fieldMapping = {
 function CompanyInfo() {
   const arr = [
     { name: "Highlights", isAuth: useHasAccessToFeature("F014", "P000000003") },
-    // { name: "Highlights", isAuth: useHasAccessToFeature("F006", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F007", "P000000003") },
     { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    { name: "Users", isAuth: true },
+    // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
@@ -511,20 +510,8 @@ function CompanyInfo() {
                       latestUpdateTime={latestDetailUpdateTime}
                       modifiedBy={details?.modifiedBy}
                     />
-                    {/* {console.log(details?.overview)} */}
                   </>
-
                 )}
-              {/* {useHasAccessToFeature("F006", "P000000003") &&
-                selectedTab === "Highlights" && (
-                  <Highlights
-                    data={companyHighlights}
-                    totalBudget={sortedData?.sortedTotalBudgets?.toLocaleString('en-US')}
-                    totalExpense={sortedData?.sortedTotalExpenses?.toLocaleString('en-US')}
-                    rndExpense={sortedData?.sortedRndExpenses?.toLocaleString('en-US')}
-                    date={sortedData?.sortedDates}
-                  />
-                )} */}
               {useHasAccessToFeature("F007", "P000000003") &&
                 selectedTab === "Details" && (
                   <CompanyDetails
@@ -565,7 +552,7 @@ function CompanyInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {selectedTab === "Users" && (
+              {/* {selectedTab === "Users" && (
                 <CompanyUsers
                   userList={userList}
                   latestUpdateTime={latestUserUpdateTime?.difference}
@@ -573,7 +560,7 @@ function CompanyInfo() {
                   fetchUsers={fetchUsers}
                   companyId={companyId}
                 />
-              )}
+              )} */}
             </Paper>
           </Box>
         </Box>
