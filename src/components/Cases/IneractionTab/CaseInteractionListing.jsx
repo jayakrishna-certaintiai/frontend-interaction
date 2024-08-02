@@ -195,7 +195,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                             sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
                             onClick={handleOpen}
                         >
-                            Update Spoc
+                            Update SPOC
                         </Button>
                         <Button
                             variant="contained"
