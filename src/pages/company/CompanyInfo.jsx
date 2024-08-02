@@ -45,7 +45,7 @@ function CompanyInfo() {
     { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    { name: "Users", isAuth: true },
+    // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
@@ -565,7 +565,7 @@ function CompanyInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {selectedTab === "Users" && (
+              {/* {selectedTab === "Users" && (
                 <CompanyUsers
                   userList={userList}
                   latestUpdateTime={latestUserUpdateTime?.difference}
@@ -573,7 +573,7 @@ function CompanyInfo() {
                   fetchUsers={fetchUsers}
                   companyId={companyId}
                 />
-              )}
+              )} */}
             </Paper>
           </Box>
         </Box>
