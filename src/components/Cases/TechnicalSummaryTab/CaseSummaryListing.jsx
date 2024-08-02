@@ -58,6 +58,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                                     .trim()
                                 : ""}
                         </TableCell>
+                        {/* {console.log(FormatDatetime(row?.GeneratedOn))} */}
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.GeneratedOn) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedBy}</TableCell>
                     </TableRow>
