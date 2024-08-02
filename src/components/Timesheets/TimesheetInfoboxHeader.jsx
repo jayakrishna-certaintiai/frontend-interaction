@@ -123,13 +123,24 @@ function TimesheetInfoboxHeader({
         <Box sx={styles.buttonGroup}>
 
           {uploadPermission && (
-            <Button
-              variant="contained"
-              sx={styles.buttonStyle}
-              onClick={openModal}
-            >
-              <GoUpload style={{ fontSize: "20px" }} /> Reupload
-            </Button>
+            <>
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                onClick={openModal}
+              >
+                <GoUpload style={{ fontSize: "20px" }} /> Reupload
+              </Button>
+              <Button
+                variant="contained"
+                sx={styles.buttonStyle}
+                onClick={() => {
+                  console.log("Ai triggered for time sheets");
+                }}
+              >
+                Trigger AI
+              </Button>
+            </>
           )}
           <ModalForm
             open={isModalOpen}
