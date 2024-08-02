@@ -158,7 +158,6 @@ function CaseDetails() {
             />
             <CaseInfoboxTable info={data} currencySymbol={currencySymbol} currency={currency} />
           </Paper>
-         
           <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
             <Paper
               sx={{
@@ -176,7 +175,7 @@ function CaseDetails() {
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
                   <CaseProjectsTab company={detailedCase?.companyId} currencySymbol={currencySymbol} currency={currency} />
-                
+
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Technical Summary" && (
@@ -196,6 +195,8 @@ function CaseDetails() {
           </Box>
         </Box>
       </Box>
+         
+     
     </>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
 import CaseSurveyListing from "./CaseSurveyListing";
@@ -11,6 +11,7 @@ import toast, { Toaster } from "react-hot-toast";
 import SurveyInfoboxTable from "./SurveyInfoboxTable";
 import SearchIcon from "@mui/icons-material/Search";
 import { Authorization_header} from "../../../utils/helper/Constant";
+import SpocIncludeProjectsModal from "../SpocIncludeProjectsModal";
 
 
 const styles = {
@@ -114,6 +115,10 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [caseSurveyDetails, setCaseSurveyDetails] = useState(null);
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
     const [search, setSearch] = useState("");
+    const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
+    const UpdatePurposeRef = useRef();
+
+    UpdatePurposeRef.current = "Surveys"
 
     useEffect(() => {
         if (Array.isArray(caseSurveysList)) {
@@ -126,6 +131,12 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
     }
+
+   
+
+    useEffect(() => {
+        console.log(showUpdateSpocModal);
+    }, [showUpdateSpocModal])
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -140,6 +151,14 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setRowsPerPage(parseInt(event.target.value, 10));
         setPage(0);
     };
+
+    const handleSpocShow = () => {
+        setShowUpdateSpocModal(true);
+    };
+
+    const handleSpocClose = () => {
+        setShowUpdateSpocModal(false);
+    }
 
     const fetchAddedCaseProjects = async () => {
         setCaseProjects([]);
@@ -231,7 +250,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     return (
         <>
-
+        {console.log("case survey list :", caseSurveysList)}
             <Box>
                 <Box
                     sx={{
@@ -261,6 +280,15 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 alignItems: "right"
                             }}
                         />
+                        <Box sx={{display: "flex", justifyContent: "space-between", width: "25%"}}>
+                        <Button
+                            variant="contained"
+                            sx={styles.uploadButtonStyle}
+                            onClick={handleSpocShow}
+                            setSelectedEmail={selectedEmail}
+                        >
+                            Update Spoc
+                        </Button>
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
@@ -269,6 +297,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         >
                             Send Surveys
                         </Button>
+                        </Box>
                     </Box>
 
                     <Box>
@@ -324,6 +353,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
+            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleSpocClose} updatePurpose={UpdatePurposeRef.current} projects={caseSurveysList} postUpdate={fetchSurveyList} />
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />
