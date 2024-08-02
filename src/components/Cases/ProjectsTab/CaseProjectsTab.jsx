@@ -160,7 +160,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   };
 
   const fetchAddedCaseProjects = async () => {
-    getCaseById(detailedCase?.caseId);
+    detailedCase?.caseId && getCaseById(detailedCase?.caseId);
     setAnchorEl(null);
     setSelectedIndex(null);
     setLoading(true);
