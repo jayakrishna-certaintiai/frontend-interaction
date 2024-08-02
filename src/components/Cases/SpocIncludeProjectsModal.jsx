@@ -189,7 +189,6 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
         toast.promise((async () => {
             const response = await axios.post(apiUrl, data, Authorization_header());
             if (response) {
-                console.log(response);
                 postUpdate();
             }
             return response;
@@ -201,7 +200,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
         }
     )
 
-        console.log(`Updated with following Data \n SPOC Name : ${spocDetails.spocName} \n SPOC Email : ${spocDetails.spocEmail} \n update purpose : ${updatePurpose.slice(0, -1).toUpperCase()} \n IDs: ${selectedProjects}`);
+        // console.log(`Updated with following Data \n SPOC Name : ${spocDetails.spocName} \n SPOC Email : ${spocDetails.spocEmail} \n update purpose : ${updatePurpose.slice(0, -1).toUpperCase()} \n IDs: ${selectedProjects}`);
         setSelectedProjects([]);
     }
 
