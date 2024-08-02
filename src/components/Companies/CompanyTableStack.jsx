@@ -214,7 +214,7 @@ function CompanyTableStack({
     <>
       <TableIntro
         heading={
-          (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL") ? "ALL Clients" : "Recently Viewed"
+          (!pinnedObject || !pinnedObject?.CLNT || pinnedObject?.CLNT?.toUpperCase() === "ALL") ? "All Clients" : "Recently Viewed"
         }
         btnName={"New Client"}
         page={"company"}

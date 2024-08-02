@@ -1,6 +1,5 @@
-import { TableBody, TableCell, TableRow, useScrollTrigger } from "@mui/material";
+import { TableBody, TableCell, TableRow } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import ProjectTableCell from "../Common/ProjectTableCell";
 
 const cellStyle = {
@@ -17,13 +16,6 @@ const currencyCellStyle = {
   py: 0.5,
   fontSize: "12px",
   color: "#FD5707"
-};
-
-const cellLinkStyle = {
-  ...cellStyle,
-  color: "#00A398",
-  textDecoration: "underline",
-  cursor: "pointer",
 };
 
 function CompanyProjectsTableBody({ filledRows }) {
@@ -57,7 +49,7 @@ function CompanyProjectsTableBody({ filledRows }) {
               {row?.spocName || ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.totalCosts ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.totalCosts)}` : ""}
+              {row?.totalCosts ? `${symbol}${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts)}` : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.rndExpense ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.rndExpense)}` : ""}
@@ -65,7 +57,6 @@ function CompanyProjectsTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.rndPotential !== undefined ? `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row.rndPotential)}` : ""}
             </TableCell>
-
           </TableRow>
         ))}
       </TableBody>

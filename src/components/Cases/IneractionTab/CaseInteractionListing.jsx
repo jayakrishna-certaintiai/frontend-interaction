@@ -1,5 +1,5 @@
 import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from '@mui/material'
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 import MiniTableHeader from '../../Common/MiniTableHeader';
 import CaseInteractionListingData from './CaseInteractionListingData';
 import { BaseURL } from '../../../constants/Baseurl';
@@ -8,6 +8,7 @@ import { CaseContext } from '../../../context/CaseContext';
 import NewInteractionModal from '../../Common/NewInteractionModal';
 import toast from 'react-hot-toast';
 import { Authorization_header } from '../../../utils/helper/Constant';
+import SpocIncludeProjectsModal from '../SpocIncludeProjectsModal';
 
 const columns = [
     "Interaction ID",
@@ -66,7 +67,9 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     const [interactionIds, setInteractionIds] = useState([]);
     const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
     const [interactionPurpose, setInteractionPurpose] = useState(null);
-
+    const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
+    const UpdatePurposeRef = useRef();
+    UpdatePurposeRef.current = "Interactions"
 
     const handleSendMail = async ({ interactionIds, sendInteraction }) => {
         toast.loading(`${interactionPurpose} sending...`);
@@ -91,11 +94,18 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         }
     }
 
+    const handleOpen = () => {
+        setShowUpdateSpocModal(true);
+    };
+
+    const handleClose = () => {
+        setShowUpdateSpocModal(false);
+    };
+
     const filteredColumns = (usedfor === 'project') ? columns.filter(column => column != "Interaction History") : columns;
     const tableData = {
         columns: filteredColumns
     }
-
 
     const handleSendInteractionsClick = (val) => {
         setInteractionIds([]);
@@ -183,6 +193,13 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                         <Button
                             variant="contained"
                             sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            onClick={handleOpen}
+                        >
+                            Update SPOC
+                        </Button>
+                        <Button
+                            variant="contained"
+                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
                             onClick={() => handleSendInteractionsClick("")}
                         >
                             Send Interactions
@@ -237,6 +254,8 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     />
                 </Box>
             </Box>
+            
+            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
             <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} interactionPurpose={interactionPurpose} />
         </>
     )

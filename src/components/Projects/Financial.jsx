@@ -81,7 +81,7 @@ function Financial({
           }}
         >
           <Box>
-            <InputLabel sx={styles.label}>Total Expenses Cumulated</InputLabel>
+            <InputLabel sx={styles.label}>Total Expenses</InputLabel>
             <InputBase
               type="text"
               sx={styles.inputBase}
@@ -90,7 +90,7 @@ function Financial({
             />
           </Box>
           <Box>
-            <InputLabel sx={styles.label}>R&D Expenses Cumulated</InputLabel>
+            <InputLabel sx={styles.label}>R&D Expenses</InputLabel>
             <InputBase
               type="text"
               sx={styles.inputBase}
