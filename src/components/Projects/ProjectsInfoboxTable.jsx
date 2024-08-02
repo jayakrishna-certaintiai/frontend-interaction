@@ -106,10 +106,10 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {symbol}{`${info?.totalCosts?.toLocaleString('en-US') || ""}`}
+                  {symbol}{`${info?.totalCosts?.toFixed(2).toLocaleString('en-US') || ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {symbol}{`${info?.rndExpense?.toLocaleString('en-US') || ""}`}
+                  {symbol}{`${info?.rndExpense?.toFixed(2).toLocaleString('en-US') || ""}`}
                 </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
                   {info?.RnDExpenseCumulative
