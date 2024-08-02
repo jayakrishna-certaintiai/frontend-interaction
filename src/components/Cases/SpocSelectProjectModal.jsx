@@ -247,7 +247,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {filteredProjects?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
+                            {filteredProjects?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.filter(row => row?.status?.toLocaleLowerCase() != "response received")?.map((row, index) => {
 
                                 const newRow = {};
                                 if (updatePurpose === "Surveys") {
@@ -258,8 +258,8 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                     newRow.projectName = row?.projectName;
                                     newRow.spocName = row?.spocName;
                                     newRow.spocEmail = row?.sendTo;
-                                    newRow.previousSpocName = row?.previousSpocName;
-                                    newRow.previousSpocEmail = row?.previousSpocEmail;
+                                    newRow.previousSpocName = row?.oldSpocName;
+                                    newRow.previousSpocEmail = row?.oldSpocEmail;
                                 } else if (updatePurpose === "Interactions") {
                                     newRow.id = row?.interactionId;
                                     newRow.Code = row?.interactionsIdentifier;
