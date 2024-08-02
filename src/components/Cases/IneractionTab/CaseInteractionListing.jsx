@@ -254,7 +254,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     />
                 </Box>
             </Box>
-            {console.log("Interactions data :", interactionData)}
+            
             <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
             <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} interactionPurpose={interactionPurpose} />
         </>

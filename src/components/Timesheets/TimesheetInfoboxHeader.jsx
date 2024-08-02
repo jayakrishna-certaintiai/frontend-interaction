@@ -131,7 +131,7 @@ function TimesheetInfoboxHeader({
               >
                 <GoUpload style={{ fontSize: "20px" }} /> Reupload
               </Button>
-              <Button
+              {/* <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={() => {
@@ -139,7 +139,7 @@ function TimesheetInfoboxHeader({
                 }}
               >
                 Trigger AI
-              </Button>
+              </Button> */}
             </>
           )}
           <ModalForm
