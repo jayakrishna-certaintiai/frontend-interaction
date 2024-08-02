@@ -277,7 +277,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
 
                                     <TableRow hover role="checkbox" aria-checked={isItemSelected} tabIndex={-1} key={newRow?.id} selected={isItemSelected} sx={{ cursor: "pointer" }}>
 
-                                        <TableCell padding='checkbox'>
+                                        <TableCell padding='checkbox'>                                          
                                             <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                 <Checkbox onClick={event => {
 

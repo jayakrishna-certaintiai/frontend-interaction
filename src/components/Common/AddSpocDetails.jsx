@@ -115,7 +115,7 @@ const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, ha
                         </Table>
                     </TableContainer>
                     <Box sx={{ mt: "10px" }}><Typography>Would you like to update with SPOC Name & SPOC Mail? </Typography></Box>
-                    <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
+                    <Box sx={{ mt: 2, display: 'flex', justifyContent: "space-evenly", maxWidth: "50%", margin: "auto", paddingTop: "2%"}}>
                         <Button variant='contained' style={{ background: "#9F9F9F", mr: "10px", borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
                         <Button variant='contained' style={{ background: "#9F9F9F", mr: "10px", borderRadius: "20px" }} onClick={handleUpdate}>Update</Button>
                     </Box>
