@@ -1,5 +1,6 @@
-import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination } from '@mui/material'
+import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination, Snackbar, Alert, Tooltip } from '@mui/material'
 import React, { useContext, useEffect, useRef, useState } from 'react'
+// import { Switch } from '@mui/material';
 import MiniTableHeader from '../../Common/MiniTableHeader';
 import CaseInteractionListingData from './CaseInteractionListingData';
 import { BaseURL } from '../../../constants/Baseurl';
@@ -93,6 +94,16 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             console.error(error);
         }
     }
+    // const [toggleState, setToggleState] = useState(false);
+    // const [showTooltip, setShowTooltip] = useState(false);
+
+    // const handleToggleChange = (event) => {
+    //     setToggleState(event.target.checked);
+    //     if (event.target.checked) {
+    //         setShowTooltip(true);
+    //         setTimeout(() => setShowTooltip(false), 3000);
+    //     }
+    // };
 
     const handleOpen = () => {
         setShowUpdateSpocModal(true);
@@ -190,6 +201,13 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                             Update SPOC
                         </Button> */}
 
+                        {/* <Tooltip title="Automatic Send Interactions On" open={showTooltip} placement="top">
+                            <Switch
+                                checked={toggleState}
+                                onChange={handleToggleChange}
+                                color="warning"
+                            />
+                        </Tooltip> */}
                         <Button
                             variant="contained"
                             sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
@@ -254,6 +272,15 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     />
                 </Box>
             </Box>
+            {/* <Snackbar
+                open={openSnackbar}
+                autoHideDuration={3000}
+                onClose={() => setOpenSnackbar(false)}
+            >
+                <Alert onClose={() => setOpenSnackbar(false)} severity="success">
+                    Automatic Send Interaction On
+                </Alert>
+            </Snackbar> */}
             {console.log("Interactions data :", interactionData)}
             <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
             <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} interactionPurpose={interactionPurpose} />

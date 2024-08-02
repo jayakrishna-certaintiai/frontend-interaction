@@ -1,15 +1,15 @@
-import { TableBody, TableCell, TableRow } from "@mui/material";
-import React from "react";
+import { TableBody, TableCell, TableRow, Tooltip } from "@mui/material";
+import React, { useState } from 'react'
+import { Switch } from '@mui/material';
 import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
-import PortfolioTableCell from "../Common/PortfolioTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "left",
   fontSize: "13px",
-  py: 1,
+  py: 0,
 };
 
 const currencyCellStyle = {
@@ -17,7 +17,7 @@ const currencyCellStyle = {
   borderRight: "1px solid #ddd",
   textAlign: "right",
   fontSize: "13px",
-  py: 1,
+  py: 0,
   color: "#FD5707"
 }
 
@@ -27,7 +27,15 @@ const cellLinkStyle = {
   color: "#00A398"
 };
 
-function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
+function CompanyTableBody({ filledRows }) {
+  const [toggleStates, setToggleStates] = useState({});
+
+  const handleToggleChange = (companyId) => (event) => {
+    setToggleStates(prevStates => ({
+      ...prevStates,
+      [companyId]: event.target.checked
+    }));
+  };
   return (
     <>
       <TableBody>
@@ -58,6 +66,17 @@ function CompanyTableBody({ filledRows, currentPage, itemsPerPage }) {
               {row?.totalRnDCost
                 ? parseFloat(row?.totalRnDCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
+            </TableCell>
+            <TableCell sx={cellStyle}>
+              {row?.companyId && (
+                <Tooltip title="Automatic Send Interactions" placement="top">
+                  <Switch
+                    checked={toggleStates[row?.companyId] || false}
+                    onChange={handleToggleChange(row?.companyId)}
+                    color="warning"
+                  />
+                </Tooltip>
+              )}
             </TableCell>
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
