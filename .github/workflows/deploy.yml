@@ -9,8 +9,9 @@ on:
 
   workflow_dispatch: # Allows manual triggering of the workflow
 
-jobs:
+jobs:   
   deploy:
+    runs-on: ubuntu-latest
     if: github.event_name == 'push'
 
     strategy:
@@ -52,12 +53,12 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
 
-    - name: Prepare environment variables
+    - name: Set up SSH
       run: |
-        echo "REACT_APP_COMPANY_LOGO=${{ matrix.logo }}" > .env
-        echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
-        echo "HTTPS=true" >> .env
-        echo "PORT=8080" >> .env
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        ssh-keyscan -H ${{ matrix.server }} >> ~/.ssh/known_hosts
 
     - name: Modify nginx.conf for SSL
       run: |
@@ -85,22 +86,33 @@ jobs:
         elif [[ "${{ matrix.environment }}" == "c10002" ]]; then
           SERVER=${{ secrets.C10002_SERVER }}
         fi
-        REPO_NAME=$(basename `git rev-parse --show-toplevel`)
+
+        # Get the repo name and branch
+        REPO_NAME=$(basename $(pwd))
         BRANCH_NAME=$(echo ${{ github.ref }} | sed 's/refs\/heads\///')
+
+        # SSH into the server and perform deployment
         ssh -o StrictHostKeyChecking=no root@$SERVER << EOF
           if [ ! -d "/app/$REPO_NAME" ]; then
             cd /app
             git clone https://github.com/${{ github.repository }}.git
           fi
           cd /app/$REPO_NAME
-          git fetch origin
-          git checkout $BRANCH_NAME
+          git checkout -f
+          git pull origin
+          git switch $BRANCH_NAME
           git pull
-          echo "REACT_APP_COMPANY_LOGO=${REACT_APP_COMPANY_LOGO}" > .env
-          echo "REACT_APP_Base_URL=${REACT_APP_Base_URL}" >> .env
+          
+          # Prepare environment file
+          echo "REACT_APP_COMPANY_LOGO=${{ matrix.logo }}" > .env
+          echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
           echo "HTTPS=true" >> .env
           echo "PORT=8080" >> .env
+
+          # Modify nginx configuration
           sed -i 's/{{DOMAIN}}/${{ matrix.domain }}/g' nginx.conf
+
+          # Build and deploy Docker container
           docker build -t fe:${{ matrix.environment }} .
           docker stop FE || true
           docker rm FE || true
