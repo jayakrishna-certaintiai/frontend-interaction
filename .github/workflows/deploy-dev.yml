@@ -23,14 +23,19 @@ jobs:
 
     - name: SSH into server and deploy
       run: |
-        ssh -o StrictHostKeyChecking=no root@platform-dev.certainti.ai << EOF
-          if [ ! -d "/app/${{ github.repository }}" ]; then
+        DOMAIN="platform-dev.certainti.ai"
+        REPO_NAME=$(basename ${{ github.repository }})
+        echo "Deploying to development environment with DOMAIN=$DOMAIN and REPO=${{ github.repository }}"
+
+        ssh -o StrictHostKeyChecking=no root@$DOMAIN << EOF
+          sudo -s
+          if [ ! -d "/app/$REPO_NAME" ]; then
             cd /app
             git clone https://github.com/${{ github.repository }}.git
           fi
-          cd /app/${{ github.repository }}
+          cd /app/$REPO_NAME
           git checkout -f
-          git pull origin
+          git pull origin dev
           git switch dev
           git pull
 
@@ -39,7 +44,8 @@ jobs:
           echo "HTTPS=true" >> .env
           echo "PORT=8080" >> .env
 
-          sed -i 's/{{DOMAIN}}/https:\/\/platform-dev.certainti.ai/g' nginx.conf
+          # Modify nginx configuration
+          sed -i 's/{{DOMAIN}}/$DOMAIN/g' nginx.conf
 
           docker build -t fe:dev .
           docker stop FE || true
