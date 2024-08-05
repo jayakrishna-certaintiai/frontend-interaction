@@ -3,7 +3,7 @@ name: Deploy to Test
 on:
   push:
     branches:
-      - test
+      - QA
   workflow_dispatch: # Allows manual triggering of the workflow
 
 jobs:
