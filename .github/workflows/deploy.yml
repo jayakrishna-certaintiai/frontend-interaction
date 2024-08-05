@@ -6,6 +6,7 @@ on:
       - dev
       - qa
       - release-*
+      - main
 
   workflow_dispatch: # Allows manual triggering of the workflow
 
@@ -21,22 +22,22 @@ jobs:
           - branch: dev
             environment: dev
             domain: platform-dev.certainti.ai
-            logo: ""
+            logo: 
             base_url: https://platform-dev.certainti.ai
           - branch: qa
             environment: test
             domain: platform-test.certainti.ai
-            logo: "" 
+            logo: 
             base_url: https://platform-test.certainti.ai
           - branch: release-*
             environment: demo
             domain: platform-demo.certainti.ai
-            logo: "" 
+            logo: 
             base_url: https://platform-demo.certainti.ai
           - branch: release-*
             environment: c10000
             domain: platform-resdev-c10000.certainti.ai
-            logo: "" 
+            logo: 
             base_url: https://platform-resdev-c10000.certainti.ai
           - branch: release-*
             environment: c10001
@@ -46,7 +47,7 @@ jobs:
           - branch: release-*
             environment: c10002
             domain: platform-resdev-c10002.certainti.ai
-            logo: "" 
+            logo: 
             base_url: https://platform-resdev-c10002.certainti.ai
 
     steps:
@@ -58,63 +59,109 @@ jobs:
         mkdir -p ~/.ssh
         echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
         chmod 600 ~/.ssh/id_rsa
-        ssh-keyscan -H ${{ matrix.server }} >> ~/.ssh/known_hosts
 
-    - name: Modify nginx.conf for SSL
-      run: |
-        sed -i 's/{{DOMAIN}}/${{ matrix.domain }}/g' nginx.conf
+        # Determine server(s) based on branch
+        if [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
+          SERVER="platform-dev.certainti.ai"
+        elif [[ "${{ github.ref }}" == "refs/heads/qa" ]]; then
+          SERVER="platform-test.certainti.ai"
+        elif [[ "${{ github.ref }}" == "refs/heads/release-"* ]]; then
+          SERVER="platform-demo.certainti.ai"
+        elif [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          SERVERS=(
+            "platform-resdev-c10000.certainti.ai"
+            "platform-resdev-c10001.certainti.ai"
+            "platform-resdev-c10002.certainti.ai"
+          )
+        fi
+
+        # Add server to known hosts
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          for SERVER in "${SERVERS[@]}"; do
+            ssh-keyscan -H $SERVER >> ~/.ssh/known_hosts
+          done
+        else
+          ssh-keyscan -H $SERVER >> ~/.ssh/known_hosts
+        fi
 
     - name: SSH into server and deploy
-      env:
-        DEV_SERVER: ${{ secrets.DEV_SERVER }}
-        TEST_SERVER: ${{ secrets.TEST_SERVER }}
-        DEMO_SERVER: ${{ secrets.DEMO_SERVER }}
-        C10000_SERVER: ${{ secrets.C10000_SERVER }}
-        C10001_SERVER: ${{ secrets.C10001_SERVER }}
-        C10002_SERVER: ${{ secrets.C10002_SERVER }}
       run: |
-        if [[ "${{ matrix.environment }}" == "dev" ]]; then
-          SERVER=${{ secrets.DEV_SERVER }}
-        elif [[ "${{ matrix.environment }}" == "test" ]]; then
-          SERVER=${{ secrets.TEST_SERVER }}
-        elif [[ "${{ matrix.environment }}" == "demo" ]]; then
-          SERVER=${{ secrets.DEMO_SERVER }}
-        elif [[ "${{ matrix.environment }}" == "c10000" ]]; then
-          SERVER=${{ secrets.C10000_SERVER }}
-        elif [[ "${{ matrix.environment }}" == "c10001" ]]; then
-          SERVER=${{ secrets.C10001_SERVER }}
-        elif [[ "${{ matrix.environment }}" == "c10002" ]]; then
-          SERVER=${{ secrets.C10002_SERVER }}
+        # Determine which server(s) to use based on the branch
+        if [[ "${{ github.ref }}" == "refs/heads/dev" ]]; then
+          SERVER="platform-dev.certainti.ai"
+        elif [[ "${{ github.ref }}" == "refs/heads/qa" ]]; then
+          SERVER="platform-test.certainti.ai"
+        elif [[ "${{ github.ref }}" == "refs/heads/release-"* ]]; then
+          SERVER="platform-demo.certainti.ai"
+        elif [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          SERVERS=(
+            "platform-resdev-c10000.certainti.ai"
+            "platform-resdev-c10001.certainti.ai"
+            "platform-resdev-c10002.certainti.ai"
+          )
         fi
 
         # Get the repo name and branch
-        REPO_NAME=$(basename $(pwd))
+        REPO_NAME=$(basename ${{ github.repository }})
         BRANCH_NAME=$(echo ${{ github.ref }} | sed 's/refs\/heads\///')
 
-        # SSH into the server and perform deployment
-        ssh -o StrictHostKeyChecking=no root@$SERVER << EOF
-          if [ ! -d "/app/$REPO_NAME" ]; then
-            cd /app
-            git clone https://github.com/${{ github.repository }}.git
-          fi
-          cd /app/$REPO_NAME
-          git checkout -f
-          git pull origin
-          git switch $BRANCH_NAME
-          git pull
-          
-          # Prepare environment file
-          echo "REACT_APP_COMPANY_LOGO=${{ matrix.logo }}" > .env
-          echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
-          echo "HTTPS=true" >> .env
-          echo "PORT=8080" >> .env
+        # Deployment loop for multiple servers (for main branch)
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          for SERVER in "${SERVERS[@]}"; do
+            # SSH into each server and perform deployment
+            ssh -o StrictHostKeyChecking=no root@$SERVER << EOF
+              if [ ! -d "/app/$REPO_NAME" ]; then
+                cd /app
+                git clone https://github.com/${{ github.repository }}.git
+              fi
+              cd /app/$REPO_NAME
+              git checkout -f
+              git pull origin
+              git switch $BRANCH_NAME
+              git pull
 
-          # Modify nginx configuration
-          sed -i 's/{{DOMAIN}}/${{ matrix.domain }}/g' nginx.conf
+              # Prepare environment file
+              echo "REACT_APP_COMPANY_LOGO=${{ matrix.logo }}" > .env
+              echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
+              echo "HTTPS=true" >> .env
+              echo "PORT=8080" >> .env
 
-          # Build and deploy Docker container
-          docker build -t fe:${{ matrix.environment }} .
-          docker stop FE || true
-          docker rm FE || true
-          docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:${{ matrix.environment }}
-        EOF
+              # Modify nginx configuration
+              sed -i 's/{{DOMAIN}}/${{ matrix.base_url }}/g' nginx.conf
+
+              # Build and deploy Docker container
+              docker build -t fe:${{ matrix.environment }} .
+              docker stop FE || true
+              docker rm FE || true
+              docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:${{ matrix.environment }}
+            EOF
+          done
+        else
+          # SSH into the single server (for other branches)
+          ssh -o StrictHostKeyChecking=no root@$SERVER << EOF
+            if [ ! -d "/app/$REPO_NAME" ]; then
+              cd /app
+              git clone https://github.com/${{ github.repository }}.git
+            fi
+            cd /app/$REPO_NAME
+            git checkout -f
+            git pull origin
+            git switch $BRANCH_NAME
+            git pull
+
+            # Prepare environment file
+            echo "REACT_APP_COMPANY_LOGO=${{ matrix.logo }}" > .env
+            echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
+            echo "HTTPS=true" >> .env
+            echo "PORT=8080" >> .env
+
+            # Modify nginx configuration
+            sed -i 's/{{DOMAIN}}/${{ matrix.base_url }}/g' nginx.conf
+
+            # Build and deploy Docker container
+            docker build -t fe:${{ matrix.environment }} .
+            docker stop FE || true
+            docker rm FE || true
+            docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:${{ matrix.environment }}
+          EOF
+        fi
