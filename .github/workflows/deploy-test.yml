@@ -1,0 +1,48 @@
+name: Deploy to Test
+
+on:
+  push:
+    branches:
+      - qa
+  workflow_dispatch: # Allows manual triggering of the workflow
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up SSH
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        ssh-keyscan -H platform-test.certainti.ai >> ~/.ssh/known_hosts
+
+    - name: SSH into server and deploy
+      run: |
+        ssh -o StrictHostKeyChecking=no root@platform-test.certainti.ai << EOF
+          if [ ! -d "/app/${{ github.repository }}" ]; then
+            cd /app
+            git clone https://github.com/${{ github.repository }}.git
+          fi
+          cd /app/${{ github.repository }}
+          git checkout -f
+          git pull origin
+          git switch qa
+          git pull
+
+          echo "REACT_APP_COMPANY_LOGO=" > .env
+          echo "REACT_APP_Base_URL=https://platform-test.certainti.ai" >> .env
+          echo "HTTPS=true" >> .env
+          echo "PORT=8080" >> .env
+
+          sed -i 's/{{DOMAIN}}/https:\/\/platform-test.certainti.ai/g' nginx.conf
+
+          docker build -t fe:test .
+          docker stop FE || true
+          docker rm FE || true
+          docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:test
+        EOF
