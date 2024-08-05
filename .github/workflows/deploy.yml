@@ -1,0 +1,108 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - dev
+      - qa
+      - release-*
+
+  workflow_dispatch: # Allows manual triggering of the workflow
+
+jobs:
+  deploy:
+    if: github.event_name == 'push'
+
+    strategy:
+      matrix:
+        environment: [dev, test, demo, c10000, c10001, c10002]
+        include:
+          - branch: dev
+            environment: dev
+            domain: platform-dev.certainti.ai
+            logo: 
+            base_url: https://platform-dev.certainti.ai
+          - branch: qa
+            environment: test
+            domain: platform-test.certainti.ai
+            logo: 
+            base_url: https://platform-test.certainti.ai
+          - branch: release-*
+            environment: demo
+            domain: platform-demo.certainti.ai
+            logo: 
+            base_url: https://platform-demo.certainti.ai
+          - branch: release-*
+            environment: c10000
+            domain: platform-resdev-c10000.certainti.ai
+            logo: 
+            base_url: https://platform-resdev-c10000.certainti.ai
+          - branch: release-*
+            environment: c10001
+            domain: platform-resdev-c10001.certainti.ai
+            logo: https://files.techmahindra.com/static/img/brandkit/logo/Logo-True-Colors.png
+            base_url: platform-resdev-c10001.certainti.ai
+          - branch: release-*
+            environment: c10002
+            domain: platform-resdev-c10002.certainti.ai
+            logo: 
+            base_url: https://platform-resdev-c10002.certainti.ai
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Prepare environment variables
+      run: |
+        echo "REACT_APP_COMPANY_LOGO=${{ matrix.logo }}" > .env
+        echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
+        echo "HTTPS=true" >> .env
+        echo "PORT=8080" >> .env
+
+    - name: Modify nginx.conf for SSL
+      run: |
+        sed -i 's/{{DOMAIN}}/${{ matrix.domain }}/g' nginx.conf
+
+    - name: SSH into server and deploy
+      env:
+        DEV_SERVER: ${{ secrets.DEV_SERVER }}
+        TEST_SERVER: ${{ secrets.TEST_SERVER }}
+        DEMO_SERVER: ${{ secrets.DEMO_SERVER }}
+        C10000_SERVER: ${{ secrets.C10000_SERVER }}
+        C10001_SERVER: ${{ secrets.C10001_SERVER }}
+        C10002_SERVER: ${{ secrets.C10002_SERVER }}
+      run: |
+        if [[ "${{ matrix.environment }}" == "dev" ]]; then
+          SERVER=${{ secrets.DEV_SERVER }}
+        elif [[ "${{ matrix.environment }}" == "test" ]]; then
+          SERVER=${{ secrets.TEST_SERVER }}
+        elif [[ "${{ matrix.environment }}" == "demo" ]]; then
+          SERVER=${{ secrets.DEMO_SERVER }}
+        elif [[ "${{ matrix.environment }}" == "c10000" ]]; then
+          SERVER=${{ secrets.C10000_SERVER }}
+        elif [[ "${{ matrix.environment }}" == "c10001" ]]; then
+          SERVER=${{ secrets.C10001_SERVER }}
+        elif [[ "${{ matrix.environment }}" == "c10002" ]]; then
+          SERVER=${{ secrets.C10002_SERVER }}
+        fi
+        REPO_NAME=$(basename `git rev-parse --show-toplevel`)
+        BRANCH_NAME=$(echo ${{ github.ref }} | sed 's/refs\/heads\///')
+        ssh user@$SERVER << EOF
+          if [ ! -d "/app/$REPO_NAME" ]; then
+            cd /app
+            git clone https://github.com/${{ github.repository }}.git
+          fi
+          cd /app/$REPO_NAME
+          git fetch origin
+          git checkout $BRANCH_NAME
+          git pull
+          echo "REACT_APP_COMPANY_LOGO=${REACT_APP_COMPANY_LOGO}" > .env
+          echo "REACT_APP_Base_URL=${REACT_APP_Base_URL}" >> .env
+          echo "HTTPS=true" >> .env
+          echo "PORT=8080" >> .env
+          sed -i 's/{{DOMAIN}}/${{ matrix.domain }}/g' nginx.conf
+          docker build -t fe:${{ matrix.environment }} .
+          docker stop FE || true
+          docker rm FE || true
+          docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:${{ matrix.environment }}
+        EOF
