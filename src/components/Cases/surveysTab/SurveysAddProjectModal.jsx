@@ -132,7 +132,7 @@ const styles = {
         py: 1,
     },
 };
-const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, getSelectedProjects }) => {
+const SurveysAddProjectModal = ({ getSelectedProjects }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);

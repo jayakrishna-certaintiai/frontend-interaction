@@ -17,7 +17,7 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
-  columns: ["Name", "Role", "Client", "Phone", "Actions"],
+  columns: ["Name", "Role", "Account", "Phone", "Actions"],
   rows: [
     {
       id: 1,

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import "./login.css";
 import SignIn from "../../components/Common/SignIn";
 import { CompanyLogo } from "../../constants/Baseurl";
@@ -35,7 +35,7 @@ const Login = (page) => {
               src={CompanyLogo || defaultCompanyLogo}
               alt="logo"
               width={"300rem"}
-              // height={"100px"}
+            // height={"100px"}
             />
           </div>
           <div
@@ -47,7 +47,7 @@ const Login = (page) => {
               marginBottom: "10px",
             }}
           >
-            <img src={R_and_D_logo} alt="header" height="15rem"/>           
+            <img src={R_and_D_logo} alt="header" height="15rem" />
             <p
               style={{
                 marginRight: "0.3rem",

@@ -7,14 +7,9 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import UpdationDetails from "../Common/UpdationDetails";
 import GeneralDetails from "./DetailsTab/GeneralDetails";
-import ContactSection from "./DetailsTab/ContactSection";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
-import { ClientContext } from "../../context/ClientContext";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
@@ -148,7 +143,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
     if (!editedValues.lastName.trim())
       newErrors.lastName = "Last Name is required.";
     if (!editedValues?.companyName.trim())
-      newErrors.companyName = "Client Name is required.";
+      newErrors.companyName = "Account Name is required.";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);

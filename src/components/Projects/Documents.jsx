@@ -75,7 +75,7 @@ function Documents({
   };
 
   const handleDocumentUploadSuccess = () => {
-    if (page === "company") {
+    if (page === "account") {
       onClientDocumentUploadSuccess();
     } else {
       onProjectDocumentUploadSuccess();
@@ -89,7 +89,7 @@ function Documents({
     formData?.files?.forEach((file) => {
       formDataToSubmit.append("documents", file);
     });
-    formDataToSubmit.append("companyId", formData.companyId);
+    formDataToSubmit.append("accountId", formData.companyId);
     formDataToSubmit.append("relatedTo", formData.relatedTo);
     formDataToSubmit.append("relationId", formData.relationId);
     formDataToSubmit.append("docType", formData.doc);

@@ -2,7 +2,6 @@ import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
 import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
-import PortfolioTableCell from "../Common/PortfolioTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",

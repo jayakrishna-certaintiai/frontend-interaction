@@ -184,7 +184,7 @@ function NewSurveysInteractionModal({
             interactionActivityType: "Interactions",
             ccRecipients: [],
             interactionTo: [],
-            companyId: relatedTo === "Clients" ? relationId : null,
+            companyId: relatedTo === "Accounts" ? relationId : null,
         },
         enableReinitialize: true,
         validationSchema: validationSchema,
@@ -254,7 +254,7 @@ function NewSurveysInteractionModal({
         setIsVisible(!isVisible);
     };
 
-    const getSelectedProjects = (selectedProjects, detailedSelectedProject, companyProjects) => {
+    const getSelectedProjects = (selectedProjects, detailedSelectedProject) => {
         setSelectedProjects(selectedProjects);
         setDetailedSelectedProjects(detailedSelectedProject);
         // setAllProjects(companyProjects);

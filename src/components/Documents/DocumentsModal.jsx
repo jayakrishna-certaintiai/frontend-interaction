@@ -140,7 +140,7 @@ const DocumentsModal = ({
 
     let isValid = true;
     if (!company) {
-      setClientError("Client is required");
+      setClientError("Account is required");
       isValid = false;
     }
     if (!doc) {
@@ -152,23 +152,23 @@ const DocumentsModal = ({
       let relatedTo;
       if (page === "project") {
         relatedTo = "projects";
-      } else if (page === "company") {
-        relatedTo = "clients";
+      } else if (page === "account") {
+        relatedTo = "accounts";
       } else {
-        relatedTo = isProjectEnabled && projectId ? "projects" : "clients";
+        relatedTo = isProjectEnabled && projectId ? "projects" : "accounts";
       }
 
       let relationId;
       if (page === "project") {
         relationId = projId;
-      } else if (page === "company") {
+      } else if (page === "account") {
         relationId = comId;
       } else {
         relationId = isProjectEnabled && projectId ? projectId : companyId;
       }
       const submissionData = {
         files,
-        companyId: page === "company" || page === "project" ? comId : companyId,
+        companyId: page === "account" || page === "project" ? comId : companyId,
         doc,
         relatedTo,
         relationId,
@@ -324,7 +324,7 @@ const DocumentsModal = ({
             error={clientError}
             purpose="documents"
           />
-          {!(page === "company") && (
+          {!(page === "account") && (
             <ProjectSelect
               isProjectEnabled={isProjectEnabled}
               handleCheckboxChange={handleCheckboxChange}

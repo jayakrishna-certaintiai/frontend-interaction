@@ -125,7 +125,7 @@ const styles = {
         py: 1,
     },
 };
-const InteractionsAddProjectModal = ({ open, company, handleClose, getSelectedInteractions, interactionData }) => {
+const InteractionsAddProjectModal = ({ getSelectedInteractions, interactionData }) => {
     const [search, setSearch] = useState("");
     const [filteredInteractions, setFilteredInteractions] = useState([]);
     const [selected, setSelected] = React.useState([]);
