@@ -85,7 +85,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`${symbol} ${totalExpenseSum?.toLocaleString('en-US') || ""}`}
+              value={`${symbol} ${totalExpenseSum?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || ""}`}
               disabled
             />
           </Box>
@@ -94,7 +94,7 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`${symbol} ${rndExpenseSum?.toLocaleString('en-US') || ""}`}
+              value={`${symbol} ${rndExpenseSum?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || ""}`}
               disabled
             />
           </Box>
