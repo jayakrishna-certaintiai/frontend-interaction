@@ -20,22 +20,22 @@ jobs:
           - branch: dev
             environment: dev
             domain: platform-dev.certainti.ai
-            logo: 
+            logo: ""
             base_url: https://platform-dev.certainti.ai
           - branch: qa
             environment: test
             domain: platform-test.certainti.ai
-            logo: 
+            logo: "" 
             base_url: https://platform-test.certainti.ai
           - branch: release-*
             environment: demo
             domain: platform-demo.certainti.ai
-            logo: 
+            logo: "" 
             base_url: https://platform-demo.certainti.ai
           - branch: release-*
             environment: c10000
             domain: platform-resdev-c10000.certainti.ai
-            logo: 
+            logo: "" 
             base_url: https://platform-resdev-c10000.certainti.ai
           - branch: release-*
             environment: c10001
@@ -45,7 +45,7 @@ jobs:
           - branch: release-*
             environment: c10002
             domain: platform-resdev-c10002.certainti.ai
-            logo: 
+            logo: "" 
             base_url: https://platform-resdev-c10002.certainti.ai
 
     steps:
