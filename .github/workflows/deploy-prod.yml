@@ -1,0 +1,72 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allows manual triggering of the workflow
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        environment: [c10000, c10001, c10002]
+        include:
+          - environment: c10000
+            domain: platform-resdev-c10000.certainti.ai
+            logo: ""
+            base_url: https://platform-resdev-c10000.certainti.ai
+          - environment: c10001
+            domain: platform-resdev-c10001.certainti.ai
+            logo: https://files.techmahindra.com/static/img/brandkit/logo/Logo-True-Colors.png
+            base_url: https://platform-resdev-c10001.certainti.ai
+          - environment: c10002
+            domain: platform-resdev-c10002.certainti.ai
+            logo: ""
+            base_url: https://platform-resdev-c10002.certainti.ai
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up SSH
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        for SERVER in platform-resdev-c10000.certainti.ai platform-resdev-c10001.certainti.ai platform-resdev-c10002.certainti.ai; do
+          ssh-keyscan -H $SERVER >> ~/.ssh/known_hosts
+        done
+
+    - name: SSH into server and deploy
+      run: |
+        # Loop over the matrix environments
+        for SERVER in platform-resdev-c10000.certainti.ai platform-resdev-c10001.certainti.ai platform-resdev-c10002.certainti.ai; do
+          ssh -o StrictHostKeyChecking=no root@$SERVER << EOF
+            if [ ! -d "/app/${{ github.repository }}" ]; then
+              cd /app
+              git clone https://github.com/${{ github.repository }}.git
+            fi
+            cd /app/${{ github.repository }}
+            git checkout -f
+            git pull origin
+            git switch main
+            git pull
+
+            # Prepare environment file
+            echo "REACT_APP_COMPANY_LOGO=${{ matrix.logo }}" > .env
+            echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
+            echo "HTTPS=true" >> .env
+            echo "PORT=8080" >> .env
+
+            # Modify nginx configuration
+            sed -i 's/{{DOMAIN}}/${{ matrix.base_url }}/g' nginx.conf
+
+            # Build and deploy Docker container
+            docker build -t fe:${{ matrix.environment }} .
+            docker stop FE || true
+            docker rm FE || true
+            docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:${{ matrix.environment }}
+          EOF
+        done
