@@ -123,7 +123,7 @@ const styles = {
         py: 1,
     },
 };
-const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelectedProjects, getAllSelectedProject }) => {
+const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelectedProjects, getAllSelectedProject }) => {
     const [search, setSearch] = useState("");
     const [filteredInteractions, setFilteredInteractions] = useState([]);
     const [selected, setSelected] = React.useState([]);
@@ -134,7 +134,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
     const { detailedCase } = useContext(CaseContext);
     const [spocProjects, setSpockProjects] = useState([]);
     const [selectedSpockProjects, setSelectedSpockProjects] = useState([]);
-    
+
 
 
     React.useEffect(() => {
@@ -169,7 +169,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                     task?.projectId?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.projectName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
-                    task?.spocEmail?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) 
+                    task?.spocEmail?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase())
             );
             setFilteredInteractions(filteredData);
         }
@@ -256,7 +256,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                             <TableRow sx={styles?.headerRowStyle}>
                                 <TableCell
                                     padding="checkbox"
-                                    sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC",  }}
+                                    sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC", }}
                                 >
                                     <Checkbox
                                         color="success"
@@ -268,7 +268,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                         }}
                                     />
                                 </TableCell>
-                                
+
                                 <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
@@ -357,29 +357,29 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                                     />
                                                 </div>
                                             </TableCell>
-                                           
+
                                             {/* <ProjectTableCell id={row?.projectId} name={`${row?.interactionsIdentifier}`} /> */}
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.projectId || "")}
                                             </TableCell>
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.projectName || "")}
                                             </TableCell>
                                             {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.status || "")}
                                             </TableCell> */}
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
 
                                                 {row.spocName || ""}
 
                                             </TableCell>
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.spocEmail || "")}
                                             </TableCell>
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.oldSpocName || "")}
                                             </TableCell>
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.oldSpocEmail || "")}
                                             </TableCell>
 
@@ -396,7 +396,7 @@ const SpocAddProjectModal = ({  projects, handleSelectAllProjects, handleSelecte
                                 display: "flex",
                                 justifyContent: "center",
                                 marginTop: "50px",
-                               
+
                             }}
                         >
                             <CircularProgress sx={{ color: "#00A398" }} />
@@ -735,7 +735,7 @@ export default SpocAddProjectModal;
 //                                         backgroundColor: "#ECECEC",
 //                                     }}
 //                                 >
-//                                     Client
+//                                     Account
 //                                 </TableCell>
 //                                 <TableCell
 //                                     sx={{

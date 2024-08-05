@@ -16,10 +16,10 @@ const validationSchema = yup.object({
   company: mixed()
     .test(
       "is-non-empty-array",
-      "Client(s) is/are required",
+      "Account(s) is/are required",
       (value) => Array.isArray(value) && value.length > 0
     )
-    .required("Client(s) is/are required"),
+    .required("Account(s) is/are required"),
 });
 
 const styles = {
@@ -51,7 +51,7 @@ const styles = {
   },
 };
 
-const userTypes = ["Consultant", "Client"];
+const userTypes = ["Consultant", "Account"];
 
 function ExistingContact({
   // contactList,
@@ -146,7 +146,7 @@ function ExistingContact({
     <form onSubmit={addExistingContactFormik.handleSubmit}>
       <Box sx={{ mx: "auto", mb: 1, px: 2 }}>
         <MultiSelectBox
-          label="Client(s)"
+          label="Account(s)"
           name="company"
           formik={addExistingContactFormik}
           selectOptions={clientList?.map((item) => ({
