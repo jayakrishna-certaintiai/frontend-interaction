@@ -92,7 +92,7 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
   const addNoteFormik = useFormik({
     initialValues: {
       companyId: comId,
-      relatedTo: "company",
+      relatedTo: "account",
       relationId: comId,
       notes: "",
     },

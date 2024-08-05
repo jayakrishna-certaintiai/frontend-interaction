@@ -105,8 +105,6 @@ function InfoboxHeader({
   projectId,
   comId,
   fetchCompanyContacts,
-  downloadPermission = true,
-  data,
   relatedTo,
   relationName,
   relationId,

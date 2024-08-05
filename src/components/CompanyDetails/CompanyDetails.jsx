@@ -16,8 +16,8 @@ import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   companyName: yup
-    .string("Enter your Company Name")
-    .required("Company Name is required"),
+    .string("Enter your Account Name")
+    .required("Account Name is required"),
 });
 
 const styles = {
