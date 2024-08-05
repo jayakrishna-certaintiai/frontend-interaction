@@ -9,6 +9,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     strategy:
       matrix:
         environment: [c10000, c10001, c10002]
@@ -20,7 +21,7 @@ jobs:
           - environment: c10001
             domain: platform-resdev-c10001.certainti.ai
             logo: https://files.techmahindra.com/static/img/brandkit/logo/Logo-True-Colors.png
-            base_url: https://platform-resdev-c10001.certainti.ai
+            base_url: platform-resdev-c10001.certainti.ai
           - environment: c10002
             domain: platform-resdev-c10002.certainti.ai
             logo: ""
@@ -35,38 +36,42 @@ jobs:
         mkdir -p ~/.ssh
         echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
         chmod 600 ~/.ssh/id_rsa
-        for SERVER in platform-resdev-c10000.certainti.ai platform-resdev-c10001.certainti.ai platform-resdev-c10002.certainti.ai; do
-          ssh-keyscan -H $SERVER >> ~/.ssh/known_hosts
-        done
+        ssh-keyscan -H ${{ matrix.domain }} >> ~/.ssh/known_hosts
 
     - name: SSH into server and deploy
       run: |
-        # Loop over the matrix environments
-        for SERVER in platform-resdev-c10000.certainti.ai platform-resdev-c10001.certainti.ai platform-resdev-c10002.certainti.ai; do
-          ssh -o StrictHostKeyChecking=no root@$SERVER << EOF
-            if [ ! -d "/app/${{ github.repository }}" ]; then
-              cd /app
-              git clone https://github.com/${{ github.repository }}.git
-            fi
-            cd /app/${{ github.repository }}
-            git checkout -f
-            git pull origin
-            git switch main
-            git pull
+        DOMAIN="${{ matrix.domain }}"
+        REPO_NAME=$(basename ${{ github.repository }})
+        echo "Deploying to production environment with DOMAIN=$DOMAIN and REPO=${{ github.repository }}"
 
-            # Prepare environment file
+        ssh -o StrictHostKeyChecking=no root@$DOMAIN << EOF
+          sudo -s
+          if [ ! -d "/app/$REPO_NAME" ]; then
+            cd /app
+            git clone git@github.com:certainti-ai/certainti.ai-product-fe.git
+          fi
+          cd /app/$REPO_NAME
+          git checkout -f
+          git pull origin main
+          git switch main
+          git pull
+
+          # Prepare environment file
+          echo "HTTPS=true" >> .env
+          echo "PORT=8080" >> .env
+          if [ -z "${{ matrix.logo }}" ]; then
+            echo "REACT_APP_COMPANY_LOGO=" > .env
+          else
             echo "REACT_APP_COMPANY_LOGO=${{ matrix.logo }}" > .env
-            echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
-            echo "HTTPS=true" >> .env
-            echo "PORT=8080" >> .env
+          fi
+          echo "REACT_APP_Base_URL=${{ matrix.base_url }}" >> .env
 
-            # Modify nginx configuration
-            sed -i 's/{{DOMAIN}}/${{ matrix.base_url }}/g' nginx.conf
+          # Modify nginx configuration
+          sed -i 's/{{DOMAIN}}/$DOMAIN/g' nginx.conf
 
-            # Build and deploy Docker container
-            docker build -t fe:${{ matrix.environment }} .
-            docker stop FE || true
-            docker rm FE || true
-            docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:${{ matrix.environment }}
-          EOF
-        done
+          # Build and deploy Docker container
+          docker build -q -t fe:${{ matrix.environment }} .
+          docker stop FE || true
+          docker rm FE || true
+          docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:${{ matrix.environment }}
+        EOF
