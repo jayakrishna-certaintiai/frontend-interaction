@@ -138,6 +138,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
     const [conformationModalOpen, setConformationModalOpen] = useState(false);
     const { detailedCase } = useContext(CaseContext);
     const [isVisible, setIsVisible] = useState(true);
+    const [filteredProjects, setFilteredProjects] = useState([]);
 
     useEffect(() => {
         setSelectedProjects([]);
@@ -154,6 +155,10 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
 
     const getSpocDetails = (name, email) => {
         setSpocDetails({ spocName: name, spocEmail: email });
+    }
+
+    const getFilteredProjects = (filteredProjects) => {
+        console.log(filteredProjects);
     }
 
     const handleSelectAllProjects = (checked) => {
@@ -212,7 +217,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
             id="update-modal"
         >
             <Paper sx={styles.paperStyle}>
-
+                {console.log("projects :", projects)}
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
                     <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
                         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
@@ -231,7 +236,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
-                            <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} />
+                            <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} getFilteredProjects={getFilteredProjects} />
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
                             <Box><Typography>Selected {selectedProjects?.length || 0} {updatePurpose} out of {projects?.length || 0}</Typography></Box>
