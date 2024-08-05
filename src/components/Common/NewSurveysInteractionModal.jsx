@@ -254,7 +254,7 @@ function NewSurveysInteractionModal({
         setIsVisible(!isVisible);
     };
 
-    const getSelectedProjects = (selectedProjects, detailedSelectedProject, companyProjects) => {
+    const getSelectedProjects = (selectedProjects, detailedSelectedProject) => {
         setSelectedProjects(selectedProjects);
         setDetailedSelectedProjects(detailedSelectedProject);
         // setAllProjects(companyProjects);

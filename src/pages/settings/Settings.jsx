@@ -1,9 +1,6 @@
 import { Box, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useState } from "react";
-import ToolSettings from "../../components/Settings/ToolSettings";
 import UserManagement from "../../components/Settings/UserManagement/UserManagement";
-import AlertManagement from "../../components/Settings/AlertManagement";
-import CompanyProfileManagement from "../../components/Settings/CompanyProfileManagement";
 import UserRoleManagement from "../../components/Settings/UserRoleManagement/UserRoleManagement";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 

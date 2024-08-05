@@ -1,7 +1,7 @@
 import React from "react";
 import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-function CompanySelector({ clients, company, setCompany, disabled, error }) {
+function CompanySelector({ clients, company, setCompany }) {
   return (
     <>
       <FilterCustomAutocomplete
@@ -9,11 +9,11 @@ function CompanySelector({ clients, company, setCompany, disabled, error }) {
         placeholder="Select Account"
         options={clients?.map((client) => client?.companyName) ?? []}
         value={company}
-        onChange={(event, newValue) => {
+        onChange={(newValue) => {
           setCompany(newValue ?? "");
         }}
         inputValue={company}
-        onInputChange={(event, newInputValue) => {
+        onInputChange={(newInputValue) => {
           setCompany(newInputValue ?? "");
         }}
         heading={"Account"}

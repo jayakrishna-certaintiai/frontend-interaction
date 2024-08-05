@@ -162,7 +162,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 setLoading(false);
                 setPage(0);
             } else {
-                console.error("companyId not available in data object");
+                console.error("accountId not available in data object");
                 setLoading(false);
                 setCompanyProjects([]);
                 setPage(0);
@@ -193,8 +193,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             const filteredData = companyProjects?.filter(
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||

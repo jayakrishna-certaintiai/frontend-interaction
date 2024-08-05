@@ -28,8 +28,8 @@ const validationSchema = yup.object({
     .string("Enter your Project Name")
     .required("Project Name is required"),
   companyId: yup
-    .string("Enter your Company Id")
-    .required("Company Id is required"),
+    .string("Enter your Account Id")
+    .required("Account Id is required"),
   projectManagerId: yup
     .string("Enter your Project Manager")
     .required("Project Manager is required"),
