@@ -6,9 +6,11 @@
 .pnp.js
 
 # testing
+.github
 /coverage
 
 # dotenv environment variables file
+.env
 .env.local
 .env.qa
 .env.pre*
