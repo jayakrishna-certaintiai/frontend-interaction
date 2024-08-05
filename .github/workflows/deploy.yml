@@ -87,7 +87,7 @@ jobs:
         fi
         REPO_NAME=$(basename `git rev-parse --show-toplevel`)
         BRANCH_NAME=$(echo ${{ github.ref }} | sed 's/refs\/heads\///')
-        ssh user@$SERVER << EOF
+        ssh -o StrictHostKeyChecking=no root@$SERVER << EOF
           if [ ! -d "/app/$REPO_NAME" ]; then
             cd /app
             git clone https://github.com/${{ github.repository }}.git
