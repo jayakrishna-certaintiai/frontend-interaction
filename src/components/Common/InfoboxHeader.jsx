@@ -257,7 +257,7 @@ function InfoboxHeader({
                 onClick={() => {
                   console.log("Ai triggered");
 
-                  // handleTriggerAi();
+                  handleTriggerAi();
                 }}
               >
                 Trigger AI
