@@ -42,7 +42,7 @@ function DocumentFilters({ documentClientData, documentType }) {
         );
         setCompanyProjects(response3.data.data);
       } else {
-        console.error("accountId not available in data object");
+        console.error("companyId not available in data object");
       }
     } catch (error) {
       console.error(error);

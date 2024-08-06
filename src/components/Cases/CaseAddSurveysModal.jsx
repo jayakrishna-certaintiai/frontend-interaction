@@ -150,7 +150,7 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
                 setCompanyVal(false);
                 setPage(0);
             } else {
-                console.error("accountId not available in data object");
+                console.error("companyId not available in data object");
                 setLoading(false);
                 setCompanySurveys([]);
                 setPage(0);

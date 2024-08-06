@@ -162,7 +162,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 setLoading(false);
                 setPage(0);
             } else {
-                console.error("accountId not available in data object");
+                console.error("companyId not available in data object");
                 setLoading(false);
                 setCompanyProjects([]);
                 setPage(0);
