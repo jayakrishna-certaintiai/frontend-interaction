@@ -194,9 +194,9 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
             spocName: spocDetails.spocName,
             spocEmail: spocDetails.spocEmail,
         };
-        console.log('====================================');
-        console.log("data to be requested :", data);
-        console.log('====================================');
+        // console.log('====================================');
+        // console.log("data to be requested :", data);
+        // console.log('====================================');
 
         toast.promise((async () => {
             const response = await axios.post(apiUrl, data, Authorization_header());

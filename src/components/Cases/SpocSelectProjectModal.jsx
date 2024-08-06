@@ -124,7 +124,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
     const handleProjectsSelectAllClick = (e) => {
         if (e.target.checked) {
             const allSelectedProjects = newFilteredProjects.map(f => updatePurpose === "Surveys" ? f?.caseProjectId  : f?.interactionId);
-            console.log("all selected projects :", allSelectedProjects);
+            
             setSelectedSpocProjects(allSelectedProjects);
             setSelected(allSelectedProjects);
         } else {
@@ -291,7 +291,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                         <TableCell padding='checkbox'>                                          
                                             <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                 <Checkbox onClick={event => {
-                                                    console.log(newRow?.id);
+                                                    
                                                     handleClick(event, newRow?.id)
                                                 }} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
                                             </div>
