@@ -3,6 +3,9 @@ import React, { useState } from 'react'
 import { Switch } from '@mui/material';
 import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
+import { Authorization_header } from "../../utils/helper/Constant";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -29,12 +32,42 @@ const cellLinkStyle = {
 
 function CompanyTableBody({ filledRows }) {
   const [toggleStates, setToggleStates] = useState({});
+  const [interactionIds, setInteractionIds] = useState([]);
+  const [interactionPurpose, setInteractionPurpose] = useState(null);
 
-  const handleToggleChange = (companyId) => (event) => {
-    setToggleStates(prevStates => ({
+  const handleSendInteractionsClick = (val) => {
+    setInteractionIds([]);
+    if (interactionPurpose === 'interactions') {
+      setInteractionIds(true);
+    }
+    setInteractionPurpose("interactions");
+  };
+
+  const handleToggleChange = (companyId) => async (event) => {
+    const newState = event.target.checked;
+
+    setToggleStates((prevStates) => ({
       ...prevStates,
-      [companyId]: event.target.checked
+      [companyId]: newState,
     }));
+
+    const querryData = { interactionIds: [...interactionIds] };
+    if (newState) {
+      querryData.autoSendInteraction = true;
+    } else {
+      querryData.manualInteraction = true;
+    }
+
+    try {
+      const res = await axios.post(
+        `${BaseURL}/api/v1/assessment/${localStorage.getItem("userid")}/send-interactions`,
+        querryData,
+        Authorization_header()
+      );
+      console.log(res.data);
+    } catch (error) {
+      console.error("Error sending interactions:", error);
+    }
   };
   return (
     <>
