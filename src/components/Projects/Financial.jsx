@@ -1,10 +1,6 @@
-import { Box, InputBase, InputLabel, useScrollTrigger } from "@mui/material";
+import { Box, InputBase, InputLabel } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import LineChart from "../Common/LineChart";
-import UpdationDetails from "../Common/UpdationDetails";
-// import CustomLineChart from "./CustomLineChart";
-// import CustomLineChart from "./CustomLineChart";
 
 const styles = {
   label: {
@@ -28,8 +24,6 @@ function Financial({
   totalBudget,
   rndExpense,
   date,
-  latestUpdateTime,
-  modifiedBy,
   symbol,
 }) {
   const [formattedDays, setFormattedDays] = useState([]);
