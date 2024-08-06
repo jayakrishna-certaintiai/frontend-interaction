@@ -138,6 +138,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
     const [conformationModalOpen, setConformationModalOpen] = useState(false);
     const { detailedCase } = useContext(CaseContext);
     const [isVisible, setIsVisible] = useState(true);
+    const [filteredProjects, setFilteredProjects] = useState([]);
 
     useEffect(() => {
         setSelectedProjects([]);
@@ -156,9 +157,14 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
         setSpocDetails({ spocName: name, spocEmail: email });
     }
 
+    const getFilteredProjects = (filteredProjects) => {
+        // console.log(filteredProjects);
+        setFilteredProjects(filteredProjects);
+    }
+
     const handleSelectAllProjects = (checked) => {
         if (checked) {
-            const allProjects = projects.map(pr => (updatePurpose === "Surveys" ? pr.surveyId : updatePurpose === "Interactions" ? pr.interactionId : ""))
+            const allProjects = projects.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Interactions" ? pr.interactionId : ""))
             setSelectedProjects(allProjects);
         } else {
             setSelectedProjects([]);
@@ -179,12 +185,18 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
 
     const handleUpdateSpocDetails = async () => {
         const apiUrl = `${BaseURL}/api/v1/contacts/update-spoc`;
+        // console.log('====================================');
+        // console.log("Selected Projects :", selectedProjects);
+        // console.log('====================================');
         const data = {
             purpose: updatePurpose.slice(0, -1).toUpperCase(),
             ids: selectedProjects,
             spocName: spocDetails.spocName,
             spocEmail: spocDetails.spocEmail,
         };
+        // console.log('====================================');
+        // console.log("data to be requested :", data);
+        // console.log('====================================');
 
         toast.promise((async () => {
             const response = await axios.post(apiUrl, data, Authorization_header());
@@ -212,7 +224,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
             id="update-modal"
         >
             <Paper sx={styles.paperStyle}>
-
+                {/* {console.log("projects :", projects)} */}
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
                     <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
                         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
@@ -231,10 +243,10 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
-                            <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} />
+                            <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} getFilteredProjects={getFilteredProjects} />
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                            <Box><Typography>Selected {selectedProjects?.length || 0} {updatePurpose} out of {projects?.length || 0}</Typography></Box>
+                            <Box><Typography>Selected {selectedProjects?.length || 0} {updatePurpose} out of {filteredProjects?.length || 0}</Typography></Box>
                             <Box sx={styles.buttonBox}>
                                 <Button variant='contained' sx={styles.buttonStyle} onClick={handleClose}>Cancel</Button>
                                 <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => {
