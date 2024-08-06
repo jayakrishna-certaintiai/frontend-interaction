@@ -140,6 +140,8 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
     const [isVisible, setIsVisible] = useState(true);
     const [filteredProjects, setFilteredProjects] = useState([]);
 
+
+
     useEffect(() => {
         setSelectedProjects([]);
     }, [open])
@@ -164,7 +166,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
 
     const handleSelectAllProjects = (checked) => {
         if (checked) {
-            const allProjects = projects.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Interactions" ? pr.interactionId : ""))
+            const allProjects = filteredProjects.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Interactions" ? pr.interactionId : ""))
             setSelectedProjects(allProjects);
         } else {
             setSelectedProjects([]);
@@ -224,7 +226,6 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
             id="update-modal"
         >
             <Paper sx={styles.paperStyle}>
-                {/* {console.log("projects :", projects)} */}
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
                     <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
                         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
