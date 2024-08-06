@@ -110,16 +110,21 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
     const [loading, setLoading] = useState(false);
     const [newFilteredProjects, setNewFilteredProjects] = useState([]);
 
-    // useEffect(() => {
-    //     // getFilteredProjects(filteredProjects);
-    //     setNewFilteredProjects(() => {
-    //         filteredProjects.
-    //     })
-    // }, [filteredProjects])
+    useEffect(() => {
+        getFilteredProjects(newFilteredProjects);
+    }, [newFilteredProjects])
+
+    useEffect(() => {
+        if (filteredProjects && filteredProjects.length) {
+            const newProjects = filteredProjects.filter(p => p?.status?.toLocaleLowerCase() != "response received");
+            setNewFilteredProjects(newProjects);
+        }
+    }, [filteredProjects])
 
     const handleProjectsSelectAllClick = (e) => {
         if (e.target.checked) {
-            const allSelectedProjects = filteredProjects.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f.interactionId);
+            const allSelectedProjects = newFilteredProjects.map(f => updatePurpose === "Surveys" ? f?.caseProjectId  : f?.interactionId);
+            console.log("all selected projects :", allSelectedProjects);
             setSelectedSpocProjects(allSelectedProjects);
             setSelected(allSelectedProjects);
         } else {
@@ -135,9 +140,8 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                 task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.surveyCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task?.projectName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
-                task?.spocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
-                task?.spocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) 
-                // task?.status?.toLocaleLowerCase() != "response received"
+                task.spocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.spocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
             setFilteredProjects(filteredData)
         }
@@ -145,8 +149,6 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
 
     const handleClick = (event, id) => {
         const selectedIndex = selected.indexOf(id);
-       
-        
         let newSelected = [];
         if (selectedIndex === -1) {
             newSelected = newSelected.concat(selected, id);
@@ -256,12 +258,12 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {filteredProjects?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
+                            {newFilteredProjects?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
 
                                 const newRow = {};
                                 if (updatePurpose === "Surveys") {
                                     newRow.id = row?.caseProjectId;
-                                    newRow.Code = row?.surveyCode || row?.projectCode;
+                                    newRow.Code = row?.surveyCode || "";
                                     newRow.projectId = row?.projectId;
                                     newRow.caseCode = row?.caseCode;
                                     newRow.projectName = row?.projectName;
@@ -289,7 +291,8 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                         <TableCell padding='checkbox'>                                          
                                             <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                 <Checkbox onClick={event => {
-                                                    handleClick(event, newRow.id)
+                                                    console.log(newRow?.id);
+                                                    handleClick(event, newRow?.id)
                                                 }} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
                                             </div>
                                         </TableCell>
@@ -318,7 +321,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
-                    {filteredProjects?.length === 0 && (
+                    {newFilteredProjects?.length === 0 && (
                         <div
                             style={{
                                 display: "flex",
@@ -332,7 +335,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                 <TablePagination
                     rowsPerPageOptions={[5, 10, 25]}
                     component="div"
-                    count={filteredProjects?.length}
+                    count={newFilteredProjects?.length}
                     rowsPerPage={rowsPerPage}
                     page={page}
                     onPageChange={handlePageChange}
