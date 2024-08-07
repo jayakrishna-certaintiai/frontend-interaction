@@ -34,7 +34,7 @@ export const UserManagementProvider = ({ children }) => {
   //   const queryParams = new URLSearchParams();
 
   //   if (options.clients)
-  //     queryParams.append("clients", JSON.stringify(options.clients));
+  //     queryParams.append("accounts", JSON.stringify(options.clients));
   //   if (options.title)
   //     queryParams.append("title", JSON.stringify(options.title));
   //   if (options.role) queryParams.append("role", JSON.stringify(options.role));

@@ -33,7 +33,7 @@ export const DocumentProvider = ({ children }) => {
     if (options.documentType) queryParams.append("documentType", options.documentType);
 
     const queryString = queryParams.toString();
-    const company = options.relatedTo == 'clients' ? options.relationId : null;
+    const company = options.relatedTo == 'accounts' ? options.relationId : null;
     const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString} &project=${options.relationId} &company = ${company}` : ""
       }`;
 
