@@ -40,7 +40,7 @@ const tableContainerStyle = {
 };
 
 function TaskHoursClassification({ columns, data }) {
-  console.log("data:", data);
+
   return (
     <Box sx={tableContainerStyle}>
       <Table>

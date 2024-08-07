@@ -73,17 +73,17 @@ function Activity() {
     currentState,
     setCurrentState,
   } = useContext(ActivityContext);
-  const [ selectedTab, setSelectedTab ] = useState("Interactions");
-  const [ search, setSearch ] = useState("");
-  const [ filteredRows, setFilteredRows ] = useState([]);
-  const [ currentPinState, setCurrentPinState ] = useState(false);
-  const [ currentPage, setCurrentPage ] = useState(1);
-  const [ itemsPerPage, setItemsPerPage ] = useState(20);
-  const [ modalOpen, setModalOpen ] = useState(false);
-  const [ latestUpdateTime, setLatestUpdateTime ] = useState("Just now");
+  const [selectedTab, setSelectedTab] = useState("Interactions");
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [currentPinState, setCurrentPinState] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const { fetchUserDetails, setPinString, pinString } =
     useContext(FilterListContext);
-  const [ pinStates, setPinStates ] = useState({
+  const [pinStates, setPinStates] = useState({
     "All Activity": false,
     Starred: false,
   });
@@ -121,7 +121,7 @@ function Activity() {
     setCurrentState(
       pinnedObject?.AI === "Starred" ? "Starred" : "All Activity"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const updatedPinStates = {
@@ -129,7 +129,7 @@ function Activity() {
       Starred: pinnedObject.AI === "Starred",
     };
     setPinStates(updatedPinStates);
-  }, [ pinnedObject.AI ]);
+  }, [pinnedObject.AI]);
 
   useEffect(() => {
     const shouldFetchWithFiltersActivity =
@@ -151,7 +151,7 @@ function Activity() {
           modifiedTime: activityFilterState.modifiedTime,
         }),
         ...(activityFilterState.status !== "" && {
-          status: [ activityFilterState.status ],
+          status: [activityFilterState.status],
         }),
         ...(activityFilterState.from !== "" && {
           from: activityFilterState.from,
@@ -164,7 +164,7 @@ function Activity() {
     } else {
       fetchActivityData();
     }
-  }, [ currentState ]);
+  }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -218,12 +218,12 @@ function Activity() {
       );
       setFilteredRows(filteredData);
     }
-  }, [ activityData, search ]);
+  }, [activityData, search]);
 
   useEffect(() => {
     const timeDifference = getTimeDifference(activityData, "modifiedTime");
     setLatestUpdateTime(timeDifference);
-  }, [ activityData ]);
+  }, [activityData]);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
@@ -239,18 +239,18 @@ function Activity() {
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {
       const resetStates = Object.keys(prevStates).reduce((acc, key) => {
-        acc[ key ] = false;
+        acc[key] = false;
         return acc;
       }, {});
 
       const newState = {
         ...resetStates,
-        [ selectedHeading ]: !prevStates[ selectedHeading ],
+        [selectedHeading]: !prevStates[selectedHeading],
       };
 
-      const allFalse = !newState[ "All Activity" ] && !newState[ "Starred" ];
+      const allFalse = !newState["All Activity"] && !newState["Starred"];
       if (allFalse) {
-        newState[ "All Activity" ] = true;
+        newState["All Activity"] = true;
       }
 
       return newState;
@@ -276,8 +276,7 @@ function Activity() {
     try {
       const response = await axios.request(config);
       setPinString(pinnedString);
-      console.log("string:", pinnedString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -286,7 +285,7 @@ function Activity() {
 
   useEffect(() => {
     const newState = Object.keys(pinStates).find(
-      (key) => pinStates[ key ] === true
+      (key) => pinStates[key] === true
     );
 
     if (newState) {
@@ -294,17 +293,16 @@ function Activity() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
         });
     }
-  }, [ pinStates ]);
+  }, [pinStates]);
 
   useEffect(() => {
     setPinString(pinString)
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   return (
     <>
@@ -329,7 +327,7 @@ function Activity() {
             }
             btnName={"New Activity"}
             page={"activity"}
-            items={[ "All Activity", "Starred" ]}
+            items={["All Activity", "Starred"]}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
             totalItems={filteredRows?.length || 0}
@@ -342,7 +340,7 @@ function Activity() {
             appliedFilters={appliedFilters}
             createPermission={isCreate}
             searchPermission={isSearch}
-            isPinnedState={pinStates[ currentState ]}
+            isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
           />
           <ActivityModal open={modalOpen} handleClose={handleModalClose} />

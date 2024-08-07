@@ -21,8 +21,7 @@ const tableData = {
     "Timesheet",
     "Month",
     "Project",
-    "Client",
-    // "Project Manager",
+    "Accounts",
     "Non R&D Hours",
     "R&D Hours",
     "Uncertain Hours",
@@ -109,8 +108,8 @@ function Reconciliations() {
       pinnedObject?.WB === "ALL"
         ? "All Workbench"
         : pinnedObject?.WB === "OPEN"
-        ? "Open Workbench"
-        : "Close Workbench"
+          ? "Open Workbench"
+          : "Close Workbench"
     );
   }, []);
 
@@ -152,7 +151,7 @@ function Reconciliations() {
 
   const handleSearch = (input) => {
     setSearch(input);
-    // console.log(search)
+
   };
 
   useEffect(() => {
@@ -222,8 +221,7 @@ function Reconciliations() {
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -240,12 +238,11 @@ function Reconciliations() {
         newState === "All Workbench"
           ? "ALL"
           : newState === "Open Workbench"
-          ? "OPEN"
-          : "CLOSE";
+            ? "OPEN"
+            : "CLOSE";
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -274,8 +271,8 @@ function Reconciliations() {
               pinnedObject?.WB === "ALL"
                 ? "All Workbench"
                 : pinnedObject?.WB === "OPEN"
-                ? "Open Workbench"
-                : "Close Workbench"
+                  ? "Open Workbench"
+                  : "Close Workbench"
             }
             page={"workbench"}
             totalItems={filteredRows?.length || 0}

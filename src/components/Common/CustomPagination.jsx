@@ -53,9 +53,9 @@ function CustomPagination({
   changeItemsPerPage,
   minRows,
 }) {
-  const [items, setItems] = useState(minRows || 10);
+  const [items, setItems] = useState(minRows || 20);
 
-  const itemsOnPage = [minRows || 10, 25, 50, 100];
+  const itemsOnPage = [minRows || 20, 30, 50, 100];
 
   const handlePrevClick = () => {
     if (currentPage > 1) changePage(currentPage - 1);

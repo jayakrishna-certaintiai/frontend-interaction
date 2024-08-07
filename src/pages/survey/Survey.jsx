@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { CompanyLogo } from "../../constants/Baseurl";
 import CertaintiIcon from "../../assets/login-certainti.png";
@@ -33,6 +34,8 @@ const Survey = () => {
     const [questinsAswer, setQuestionAnswer] = useState([]);
     const [cipher, setCipher] = useState();
     const [lastSaved, SetLastSaved] = useState();
+    const [thankYouPage, setThankYouPage] = useState(false);
+    const [isOtpSend, setIsOtpSend] = useState(false);
 
     const verifyUrl = async () => {
         try {
@@ -41,7 +44,6 @@ const Survey = () => {
             );
             setUrlValid(true);
             setPageDetails(response?.data?.data);
-            setCipher(response?.data?.data?.cipher);
         } catch (error) {
             setUrlValid(false);
             setVerifyMessage(error?.response?.data?.message || 'Server error!');
@@ -50,8 +52,25 @@ const Survey = () => {
 
     useEffect(() => {
         verifyUrl();
-        // console.log("verifycode", verifycode);
     }, []);
+
+    const handleGenarateOtp = async () => {
+        toast.loading("Sending Otp...");
+        try {
+            const response = await axios.get(
+                `${BaseURL}/api/v1/survey/${verifycode}/authenticate?genarateotp=true`,
+            );
+            setCipher(response?.data?.data?.cipher);
+            setIsOtpSend(true);
+            toast.dismiss();
+            toast.success(`OTP sent successfully.`);
+        } catch (error) {
+            setIsOtpSend(false);
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to sent otp!');
+            console.error(error);
+        }
+    }
 
     const verifyOtp = async (otp) => {
         toast.loading('Verifying otp...');
@@ -90,7 +109,7 @@ const Survey = () => {
             setCipher(response?.data?.data?.cipher);
             SetLastSaved(response?.data?.data?.lastSaved)
             toast.dismiss();
-            toast.success(`Verify successfully`);
+            toast.success(`OTP verified successfully.`);
         } catch (error) {
             setIsValidate(false);
             setAuthOtpError("Otp invalid");
@@ -103,14 +122,55 @@ const Survey = () => {
         verifyOtp(otp);
     };
 
+    const handleSaveAnswer = async (questionsResponse) => {
+        try {
+            const response = await axios.post(
+                `${BaseURL}/api/v1/survey/${verifycode}/save`,
+                {
+                    cipher: cipher,
+                    answers: questionsResponse
+                }
+            );
+            SetLastSaved(response?.data?.data?.lastSaved);
+            toast.dismiss();
+            toast.success(`Answer Saved`);
+        } catch (error) {
+            toast.dismiss();
+            toast.error(error?.response?.data.message || 'Failed to save answer!');
+            console.error(error);
+        }
+    };
+
+    const handleFinalSubmit = async (questionsResponse, cipher) => {
+        try {
+            const response = await axios.post(
+                `${BaseURL}/api/v1/survey/${verifycode}/save`,
+                {
+                    submit: true,
+                    cipher: cipher,
+                    answers: questionsResponse
+                }
+            );
+            setThankYouPage(true);
+        } catch (error) {
+            toast.dismiss();
+            toast.success(error?.response?.data.message || 'Failed to save answer!');
+            console.error(error);
+        }
+    };
+
     return (<>
         {!urlValid ?
-            <div style={{
+             <div style={{
                 justifyContent: 'center',
                 fontSize: 26,
-                color: '#29B1A8', 
-                padding: '10px', 
-                backgroundColor: '#f8f9fa'
+                color: '#29B1A8',
+                padding: '10px',
+                backgroundColor: '#f8f9fa',
+                display: 'flex',
+                height: '100vh',
+                textAlign: 'center',
+                paddingTop:'10%',
             }}>
                 {verifyMessage}
             </div>
@@ -142,12 +202,24 @@ const Survey = () => {
                 </header>
 
                 {isValidate ?
-                    <SurveyQuestions questinsAswer={questinsAswer} cipher={cipher} verifycode={verifycode} lastSaved={lastSaved}/>
+                    <SurveyQuestions
+                        questinsAswer={questinsAswer}
+                        cipher={cipher}
+                        verifycode={verifycode}
+                        lastSaved={lastSaved}
+                        handleSaveAnswer={handleSaveAnswer}
+                        handleFinalSubmit={handleFinalSubmit}
+                        thankYouPage={thankYouPage}
+                        pageName={"survey"}
+                    />
                     :
                     <SurveyOtpPage
                         pageDetails={pageDetails}
                         handleSubmit={handleOtpSubmit}
                         authError={authOtpError}
+                        pageName={"survey"}
+                        handleGenarateOtp={handleGenarateOtp}
+                        isOtpSend={isOtpSend}
                     />
                 }
 
@@ -155,7 +227,7 @@ const Survey = () => {
                 <footer style={{ zIndex: 100, bottom: 0, left: 0, right: 0, padding: '1em', width: '100%' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center' }}>
-                            <span style={{ paddingRight: '4px', fontSize:'10px' }}> Powered by </span>
+                            <span style={{ paddingRight: '4px', fontSize: '10px' }}> Powered by </span>
                             <img src={CertaintiIcon} alt="Certaintini Logo" style={{ width: '150px' }} />
                         </div>
                         <div>

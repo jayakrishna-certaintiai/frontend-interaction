@@ -166,7 +166,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Platform Company account Info",
+      feature: "Platform Company Accounts Info",
       featureId: "F004",
       permissions: [
         {
@@ -217,7 +217,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client",
+      feature: "Account",
       featureId: "F005",
       permissions: [
         {
@@ -268,7 +268,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client Highlights",
+      feature: "Account Highlights",
       featureId: "F006",
       permissions: [
         {
@@ -319,7 +319,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client Details",
+      feature: "Account Details",
       featureId: "F007",
       permissions: [
         {
@@ -370,7 +370,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client Projects",
+      feature: "Account Projects",
       featureId: "F008",
       permissions: [
         {
@@ -421,7 +421,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client Workflows",
+      feature: "Account Workflows",
       featureId: "F009",
       permissions: [
         {
@@ -472,7 +472,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client Documents",
+      feature: "Account Documents",
       featureId: "F010",
       permissions: [
         {
@@ -523,7 +523,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client Contacts",
+      feature: "Account Contacts",
       featureId: "F011",
       permissions: [
         {
@@ -574,7 +574,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Client Contact Finance",
+      feature: "Account Contact Finance",
       featureId: "F012",
       permissions: [
         {

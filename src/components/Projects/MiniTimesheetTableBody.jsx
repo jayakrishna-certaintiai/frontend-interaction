@@ -32,38 +32,26 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>
-              {/* <Link to="/projects/info"> */}
               {row?.timesheetMonth && row?.timesheetYear
                 ? row?.timesheetMonth?.substring(0, 3) +
-                  " " +
-                  row?.timesheetYear
+                " " +
+                row?.timesheetYear
                 : ""}
-              {/* </Link> */}
             </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
                 color:
-                  row?.reconcileStatus === "Pending" ? "#FD5707" : "#404040",
+                  row?.status === "Pending" ? "#FD5707" : "#404040",
               }}
             >
-              {row?.reconcileStatus || ""}
+              {row?.status || ""}
             </TableCell>
-            <TimesheetTableCell name={row?.timesheetId} id={row?.timesheetId} />
+            <TimesheetTableCell name={row?.originalFileName} id={row?.originalFileName} />
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            {/* <TableCell sx={cellStyle}>
-              {row?.reconciliationIdentifier || ""}
-            </TableCell> */}
-            <TableCell sx={cellStyle}>{row?.rndHours || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.rndExpense || ""}</TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.uncertainHours !== undefined ? row.uncertainHours : ""}
-            </TableCell>
-            {/* <TableCell sx={cellStyle}>
-              {row?.reconciledHours !== undefined ? row.reconciledHours : ""}
-            </TableCell> */}
+            <TableCell sx={cellStyle}>{row?.totalHours.toLocaleString('en-US') || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

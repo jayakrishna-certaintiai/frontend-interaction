@@ -10,6 +10,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const paperContainerStyle = {
   width: "98%",
@@ -37,7 +38,7 @@ const chartPaperStyle = {
   p: 1,
   flex: 1,
   borderRadius: "20px",
-  height: "300px",
+  height: "450px",
   boxShadow: "0px 3px 6px #0000001F",
 };
 
@@ -69,11 +70,14 @@ function Home() {
   const { authState } = useAuthContext();
   const [data, setData] = useState(null);
   const [companies, setCompanies] = useState(null);
-  const [rndExpenses, setRndExpenses] = useState(null);
+  const [rndExpenses, setRndExpenses] = useState([]);
   const [projects, setProjects] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
   const [timesheets, setTimesheets] = useState(null);
   const [totalUncertainHrs, setTotalUncertainHrs] = useState(null);
+  const [companiWiseMatrix, setCompaniwiseMatrix] = useState([]);
+  const [totalExpense, setTotalExpense] = useState([]);
+  const { logout } = useAuthContext();
   // const [noteModal, setNoteModal] = useState(
   //   // authState?.userInfo?.isPassResetRequired
   //   // false
@@ -91,41 +95,63 @@ function Home() {
     const fetchData = async () => {
       try {
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/home/${localStorage.getItem("userid")}/get-kpis`
+          `${BaseURL}/api/v1/home/${localStorage.getItem("userid")}/get-kpis`, Authorization_header()
         );
-        setCompanies(response1.data.data?.rndPercent?.companyName);
-        setRndExpenses(response1.data.data?.rndPercent?.percentageRnD);
-        setProjects(response1.data.data?.hoursPercent?.projectName);
-        setUncertainHrs(response1.data.data?.hoursPercent?.percentageRnDHour);
-        setTimesheets(response1.data.data?.projectsClaim?.timesheets);
-        setTotalUncertainHrs(
-          response1.data.data?.projectsClaim?.totalUncertainHours
-        );
+
+        setCompaniwiseMatrix(response1.data.data.companyWiseMetrics);
+        // const newCompanies = companiWiseMatrix.map(c => c.companyName);
+        // setCompanies(newCompanies);
+        // setCompanies(response1.data.data?.rndPercent?.companyName);
+        // setRndExpenses(response1.data.data?.rndPercent?.percentageRnD);
+        // setProjects(response1.data.data?.hoursPercent?.projectName);
+        // setUncertainHrs(response1.data.data?.hoursPercent?.percentageRnDHour);
+        // setTimesheets(response1.data.data?.projectsClaim?.timesheets);
+        // setTotalUncertainHrs(
+        //   response1.data.data?.projectsClaim?.totalUncertainHours
+        // );
       } catch (error) {
+        if (error?.response?.data?.logout === true) {
+          logout();
+        }
         console.error(error);
       }
     };
 
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")])
+
+  useEffect(() => {
+    const newCompanies = companiWiseMatrix.map(c => c.companyName);
+    setCompanies(newCompanies);
+    const rndExpenseCumulativeSum = companiWiseMatrix.map(c => c.rndExpenseCumulativeSum);
+    setRndExpenses(rndExpenseCumulativeSum);
+    const totalExpenseSum = companiWiseMatrix.map(c => c.totalExpenseSum);
+    setTotalExpense(totalExpenseSum);
+
+  }, [localStorage?.getItem("keys"), companiWiseMatrix]);
+
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
-            authState?.userInfo?.companyId
-          }/get-interactions`
+          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
+          }/get-interactions`, Authorization_header()
         );
-        // console.log(response.data.data);
+
         setData(response.data.data);
       } catch (error) {
+        if (error?.response?.data?.logout === true) {
+          logout();
+        }
         console.error(error);
       }
     };
 
     fetchData();
-  }, []);
+
+  }, [localStorage?.getItem("keys")]);
+
 
   const customLabel = {
     rotation: 0,
@@ -157,24 +183,29 @@ function Home() {
         <Box sx={layoutBoxStyle}>
           <Paper sx={chartPaperStyle}>
             <BarChart
-              title={"R&D Expense By Company (% of Total Expense)"}
+              title={"R&D Expense By Account (% of Total Expense)"}
               data={rndExpenses}
               categories={companies}
               redirect={false}
               customLabel={customLabel1}
               dataType={"percentage"}
+              labels={companies}
+              xaxis={"Accounts"}
+              yaxis={"Total R&D Expenses"}
             />
           </Paper>
           <Paper sx={chartPaperStyle}>
             <BarChart
-              title={"Total Uncertain Hours By Project"}
-              data={uncertainHrs}
-              categories={projects}
+              title={"Total Expenses By Account"}
+              data={totalExpense}
+              categories={companies}
               redirect={false}
               customLabel={customLabel}
+              xaxis={"Accounts"}
+              yaxis={"Total Expenses"}
             />
           </Paper>
-          <Paper sx={chartPaperStyle}>
+          {/* <Paper sx={chartPaperStyle}>
             <BarChart
               title={"Total Uncertain Hours By Timesheet (in hrs)"}
               data={totalUncertainHrs}
@@ -182,10 +213,10 @@ function Home() {
               redirect={false}
               customLabel={customLabel3}
             />
-          </Paper>
+          </Paper> */}
         </Box>
       )}
-      <Box sx={{ ...layoutBoxStyle, mb: 2 }}>
+      {/* <Box sx={{ ...layoutBoxStyle, mb: 2 }}>
         {useHasAccessToFeature("F023", "P000000008") && (
           <Paper sx={newsPaperStyle}>
             <ActivitySection data={data} />
@@ -196,7 +227,7 @@ function Home() {
             <Alerts data={alerts} />
           </Paper>
         )}
-      </Box>
+      </Box> */}
       {/* <Box sx={{ ...layoutBoxStyle, mb: 5 }}>
         <Paper sx={newsPaperStyle}>
           <News />

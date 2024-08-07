@@ -94,7 +94,7 @@ function UserRoleManagement() {
 
   useEffect(() => {
     fetchUserRolesInfo();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const handleSaveChangesClick = async () => {
     toast.promise(
@@ -146,7 +146,7 @@ function UserRoleManagement() {
     enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+
     },
   });
 
@@ -160,7 +160,6 @@ function UserRoleManagement() {
         (item) => item?.roleId === selectRoleFormik.values.userRole
       );
       setSelectedRole(selectedRoleInfo ? selectedRoleInfo?.roleFeatures : []);
-      console.log("selectedRoleInfo", selectedRoleInfo);
       setselectedEditRoleState(flattenRolesData(selectedRoleInfo));
       setChangedPermission([]);
     }
@@ -173,7 +172,7 @@ function UserRoleManagement() {
       );
       setselectedAddRoleState(flattenAddRolesData(selectedRoleInfo));
     }
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     if (selectedRole) {

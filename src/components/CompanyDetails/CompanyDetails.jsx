@@ -12,11 +12,12 @@ import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesFor
 import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
 import SelectBox from "../Common/SelectBox";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   companyName: yup
-    .string("Enter your Company Name")
-    .required("Company Name is required"),
+    .string("Enter your Account Name")
+    .required("Account Name is required"),
 });
 
 const styles = {
@@ -101,9 +102,8 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
   const EditCompany = async (values) => {
     toast.promise(
       axios.put(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${
-          values?.companyId
-        }/edit-company`,
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${values?.companyId
+        }/edit-company`, {}, Authorization_header(),
         values
       ),
       {
@@ -244,7 +244,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
         <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
         <Box sx={styles.flexBoxItem}>
           <InputBox
-            label="Client Name"
+            label="Account Name"
             name="companyName"
             formik={addCompanyFormik}
             disabled={!editMode}
@@ -258,7 +258,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             type="number"
           />
           <SelectBox
-            label="Parent Client"
+            label="Parent Account"
             name="parentCompanyId"
             formik={addCompanyFormik}
             selectOptions={clientList?.map((item) => ({

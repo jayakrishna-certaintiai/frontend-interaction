@@ -9,10 +9,7 @@ import {
 } from "@mui/material";
 import React, { useEffect, useContext, useState } from "react";
 // import SelectBox from "../Common/SelectBox";
-import SelectBox from "../../Common/SelectBox";
 import { useFormik } from "formik";
-import InputBox from "../../Common/InputBox";
-import { ClientContext } from "../../../context/ClientContext";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import Mail from "../../Cases/ContactTab/img/mail.png";
@@ -20,8 +17,7 @@ import AddDataModal from "./AddDataModal";
 import toast, { Toaster } from "react-hot-toast";
 import MailPrimaryModal from "./MailPrimaryModal";
 import { CaseContext } from "../../../context/CaseContext";
-import CaseContactDetails from "./CaseContactDetails";
-import TableHeader from "../../Common/TableHeader";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
   paperStyle: {
@@ -109,18 +105,13 @@ const CaseContactModal = ({
   fetchCompanyContacts,
   primaryContact
 }) => {
-  const [errors, setErrors] = useState({});
-  const { clientData, fetchClientData } = useContext(ClientContext);
   const [contactData, setContactData] = useState({
     email: "",
   });
-  const [Contacts, setContacts] = useState([]);
-  const [caseRoles, setCaseRoles] = useState([]);
   const [interactionOpen, setinteractionOpen] = React.useState(false);
   const [selectedEmail, setSelectedEmail] = React.useState("");
   const [clientsData, setClientsData] = useState(null);
   const { detailedCase } = useContext(CaseContext);
-  const { itemsPerPage, setItemsPerPage } = useState([20]);
 
   const addProjectFormik = useFormik({
     initialValues: {
@@ -132,16 +123,7 @@ const CaseContactModal = ({
     },
   });
   const handleSendMail = async (recieversEmail, description, subject, cc) => {
-    console.log(
-      "reciever's email :",
-      recieversEmail,
-      "/n Description :",
-      description,
-      "/n Subject :",
-      subject,
-      "/n CC :",
-      cc
-    );
+
     handleModalClose("abc");
     try {
       toast.loading("Sending an Email...");
@@ -175,7 +157,7 @@ const CaseContactModal = ({
     )}/${comId}/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header);
       return response.data;
     } catch (error) {
       throw error;
@@ -184,18 +166,18 @@ const CaseContactModal = ({
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Case Contact...",
+        loading: "Adding New Case Employee...",
         success: (data) =>
-          data?.message || "Primary Case Contact added successfully",
+          data?.message || "Primary Case Employee added successfully",
         error: (error) =>
           error.response?.data?.error?.message ||
-          "Failed to add Primary Case Contact.",
+          "Failed to add Primary Case Employee.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Primary Case Contact addition failed:", error);
+        console.error("Primary Case Employee addition failed:", error);
       });
   };
 
@@ -210,19 +192,16 @@ const CaseContactModal = ({
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
-        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${
-          detailedCase?.caseId
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
         }/contacts`
       );
       setClientsData(response1?.data.data);
-      console.log("response1:", response1?.data.data);
+
     } catch (error) {
       console.error(error);
     }
   };
-  useEffect(() => {
-    console.log("clientdata", clientsData);
-  }, [clientsData]);
+
 
   const { caseData } = useContext(CaseContext);
   const [currentPage, setCurrentPage] = useState(1);

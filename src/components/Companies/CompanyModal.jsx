@@ -10,11 +10,12 @@ import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesFor
 import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   companyName: yup
-    .string("Enter your Client Name")
-    .required("Client Name is required"),
+    .string("Enter your Account Name")
+    .required("Account Name is required"),
 });
 
 const styles = {
@@ -135,7 +136,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     validationSchema: validationSchema,
     onSubmit: (values) => {
       if (values.parentCompanyId === "") {
-        toast.error("Parent client is required");
+        toast.error("Parent Account is required");
         return;
       }
       addCompany(values)
@@ -156,7 +157,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
             `${BaseURL}/api/v1/company/${localStorage.getItem(
               "userid"
             )}/create-company`,
-            values
+            values, Authorization_header()
           );
           if (response.data.success) {
             handleClose();
@@ -170,13 +171,13 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         }
       })(),
       {
-        loading: "Adding New Client...",
+        loading: "Adding New Account...",
         success: (response) => {
-          return response.data.message || "Client added successfully";
+          return response.data.message || "Account added successfully";
         },
         error: (error) => {
-          console.log("first error: ", error);
-          return error?.data?.error?.message || "Failed to add new Client.";
+          console.error("first error: ", error);
+          return error?.data?.error?.message || "Failed to add new Account.";
         },
       }
     );
@@ -263,14 +264,14 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Typography variant="h6" sx={styles.titleStyle}>
-          Add New Client
+          Add New Account
         </Typography>
         <form onSubmit={addCompanyFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
             <Box sx={styles.flexBoxItem}>
               <InputBox
-                label="Client Name"
+                label="Account Name"
                 name="companyName"
                 formik={addCompanyFormik}
                 required={true}
@@ -282,7 +283,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 type="number"
               />
               <SelectBox
-                label="Parent Client"
+                label="Parent Account"
                 name="parentCompanyId"
                 formik={addCompanyFormik}
                 selectOptions={clientList?.map((item) => ({
@@ -457,7 +458,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
               type="submit"
               sx={styles.uploadButtonStyle}
             >
-              Add Client
+              Add Account
             </Button>
           </Box>
         </form>

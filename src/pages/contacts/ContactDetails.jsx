@@ -24,6 +24,7 @@ import {
   updateTimeDiff,
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -40,7 +41,7 @@ function ContactDetails() {
       name: "R&D Expense",
       isAuth: useHasAccessToFeature("F036", "P000000003"),
     },
-    { name: "Salary", isAuth: useHasAccessToFeature("F037", "P000000003") },
+    { name: "Wages", isAuth: useHasAccessToFeature("F037", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const [selectedTab, setSelectedTab] = useState("Details");
@@ -68,13 +69,12 @@ function ContactDetails() {
   } = useContext(ContactContext);
   const [latestRnDUpdateTime, setLatestRnDUpdateTime] = useState("Just now");
   const [pinStates, setPinStates] = useState({
-    "All Contacts": false,
+    "All Employees": false,
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
 
@@ -91,9 +91,9 @@ function ContactDetails() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =
@@ -126,27 +126,23 @@ function ContactDetails() {
     try {
       if (contactId) {
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`, Authorization_header()
         );
-        // console.log(response1.data.data)
         setContactDetails(response1.data.data);
 
         const response2 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, Authorization_header()
         );
-        // console.log(response2.data.data)
         setContactProjects(response2.data.data);
 
         const response3 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`, Authorization_header()
         );
-        // console.log(response3.data.data)
         setContactSalary(response3.data.data);
 
         const response4 = await axios.get(
-          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`
+          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`, Authorization_header()
         );
-        // console.log(response4.data.data)
         setContactRnd(response4.data.data);
       } else {
         console.error("contactId not available in data object");
@@ -159,8 +155,6 @@ function ContactDetails() {
   useEffect(() => {
     fetchData();
   }, [contactId]);
-  // console.log(contactId)
-  // console.log(contactDetails, contactProjects, contactSalary)
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -228,7 +222,7 @@ function ContactDetails() {
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Contacts": pinnedObject.CONT === "ALL",
+      "All Employees": pinnedObject.CONT === "ALL",
       "Recently Viewed": pinnedObject.CONT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -247,9 +241,9 @@ function ContactDetails() {
       };
 
       const allFalse =
-        !newState["All Contacts"] && !newState["Recently Viewed"];
+        !newState["All Employees"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Contacts"] = true;
+        newState["All Employees"] = true;
       }
 
       return newState;
@@ -277,7 +271,7 @@ function ContactDetails() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -290,11 +284,10 @@ function ContactDetails() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Contacts" ? "ALL" : "RV";
+      const newStateValue = newState === "All Employees" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -321,12 +314,12 @@ function ContactDetails() {
         >
           <SearchboxHeader
             type={
-              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
             }
             data={filteredRows}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
-            items={["All Contacts", "Recently Viewed"]}
+            items={["All Employees", "Recently Viewed"]}
             page="contact"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F033", "P000000009")}
@@ -357,7 +350,7 @@ function ContactDetails() {
                   ? data?.firstName + " " + data?.lastName
                   : ""
               }
-              page={"contacts"}
+              page={"Employees"}
               downloadPermission={isDownload}
             />
             <ContactInfoboxTable data={data} />
@@ -366,7 +359,7 @@ function ContactDetails() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "66%",
+                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -402,23 +395,13 @@ function ContactDetails() {
                   />
                 )}
               {useHasAccessToFeature("F037", "P000000003") &&
-                selectedTab === "Salary" && (
+                selectedTab === "Wages" && (
                   <Salary
                     data={contactSalary}
                     modifiedBy={contactSalary?.modifiedBy}
                     latestUpdateTime={latestSalaryUpdateTime}
                   />
                 )}
-            </Paper>
-            <Paper
-              sx={{
-                borderRadius: "20px",
-                width: "34%",
-                height: "70vh",
-                boxShadow: "0px 3px 6px #0000001F",
-              }}
-            >
-              <SidePanelHeader type="contacts" id={contactId} />
             </Paper>
           </Box>
         </Box>

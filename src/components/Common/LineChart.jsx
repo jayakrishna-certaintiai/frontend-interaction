@@ -3,16 +3,16 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { Box } from "@mui/material";
 
-const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
+const LineChart = ({ totalExpense, rndExpense, date, symbol }) => {
   const options = {
     chart: {
-      type: "line",
+      type: "spline", // Smooth lines
       zoomType: "x",
       height: "350px",
       zooming: { mouseWheel: { enabled: false } },
     },
     title: {
-      text: "Cumulated Expense (in '000s $)",
+      text: `Currency in  ${symbol}`,
       align: "left",
       style: {
         fontSize: "13px",
@@ -45,10 +45,7 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
     },
     plotOptions: {
       series: {
-        marker: {
-          enabled: false,
-          symbol: "square",
-        },
+
         showInLegend: true,
       },
     },
@@ -73,31 +70,20 @@ const LineChart = ({ totalExpense, totalBudget, rndExpense, date }) => {
 
     series: [
       {
-        name: "Total Budget",
-        data: totalBudget,
-        color: "#078BFD",
-        lineWidth: 2,
-        marker: {
-          enabled: true,
-        },
-      },
-      {
         name: "Total Expense",
         data: totalExpense,
+        type: 'spline',
         color: "#00A398",
-        lineWidth: 2,
-        marker: {
-          enabled: true,
-        },
+        lineWidth: 1.5,
+
       },
       {
         name: "R&D Expense",
         data: rndExpense,
+        type: 'spline',
         color: "#FD5707",
-        lineWidth: 2,
-        marker: {
-          enabled: true,
-        },
+        lineWidth: 1.5,
+
       },
     ],
     credits: {

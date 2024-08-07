@@ -5,6 +5,7 @@ import { useFormik } from "formik";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import toast, { Toaster } from "react-hot-toast";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   notes: yup.string("Enter your Note here").required("Note is required"),
@@ -91,14 +92,14 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
   const addNoteFormik = useFormik({
     initialValues: {
       companyId: comId,
-      relatedTo: "company",
+      relatedTo: "account",
       relationId: comId,
       notes: "",
     },
     enableReinitialize: true,
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log("note:", values);
+
       addNote(values);
     },
   });
@@ -111,9 +112,9 @@ const AddNoteModal = ({ open, handleClose, comId }) => {
             `${BaseURL}/api/v1/notes/${localStorage.getItem(
               "userid"
             )}/${comId}/add-new-note`,
-            values
+            values, Authorization_header()
           );
-          console.log(response.data.data);
+
           if (response.data.success) {
             handleClose();
           }

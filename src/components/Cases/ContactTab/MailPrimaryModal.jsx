@@ -29,6 +29,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import { Add, Padding } from "@mui/icons-material";
 import { CaseContext } from "../../../context/CaseContext";
 // import { ActivityContext } from "../../context/ActivityContext";
+import { token_obj } from "../../../constants";
 
 const styles = {
   paperStyle: {
@@ -210,7 +211,7 @@ function MailPrimaryModal({
       interactionActivityType: "Interactions",
       ccRecipients: [],
       interactionTo: [],
-      companyId: relatedTo === "Clients" ? relationId : null,
+      companyId: relatedTo === "Accounts" ? relationId : null,
     },
     enableReinitialize: true,
     validationSchema: validationSchema,
@@ -238,6 +239,7 @@ function MailPrimaryModal({
       )}/1/create-activity`,
       headers: {
         "Content-Type": "application/json",
+        'Authorization': `Bearer ${token_obj.accessToken}`
       },
       data: values,
     };
@@ -249,7 +251,7 @@ function MailPrimaryModal({
         handleClose();
       })
       .catch((error) => {
-        console.log(error);
+        console.e(error);
         toast.error("Error sending the mail!");
       });
   };
@@ -277,12 +279,11 @@ function MailPrimaryModal({
             }}
           >
             <Typography variant="h6" sx={styles.titleStyle}>
-              {console.log(detailedCase)}
               <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
               <p>{detailedCase?.companyName}</p>
             </Typography>
             <Typography sx={styles.labelStyle}>
-              Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span>
+              Fiscal Year - <span style={{ color: "#29B1A8" }}>2023</span>
             </Typography>
           </Box>
 
@@ -395,7 +396,7 @@ function MailPrimaryModal({
               paddingLeft: "1rem",
             }}
           >
-            <p>date : {}</p>
+            <p>date : { }</p>
             <Box sx={styles.buttonBox}>
               <Button
                 variant="contained"
@@ -417,7 +418,7 @@ function MailPrimaryModal({
                   );
                   handleSurveysMailOpen();
                 }}
-                // onClick={handleAddContact}
+              // onClick={handleAddContact}
               >
                 Send
               </Button>

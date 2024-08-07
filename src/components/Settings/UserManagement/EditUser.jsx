@@ -94,7 +94,7 @@ const countries = ["United States", "Canada"];
 
 const languages = ["English"];
 
-const userTypes = ["Consultant", "Client"];
+const userTypes = ["Consultant", "Account"];
 
 const validationSchema = yup.object({
   firstName: yup
@@ -107,9 +107,7 @@ const validationSchema = yup.object({
 
 function EditUser({
   handleClose,
-  userRolesList,
   fetchUsersList,
-  clientList,
   data,
   userToBeEdited,
 }) {
@@ -185,13 +183,12 @@ function EditUser({
     axios
       .request(config)
       .then((response) => {
-        console.log(JSON.stringify(response.data));
         fetchUsersList();
         handleClose();
         toast.success("User Edited Successfully!");
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
         toast.error("Error Editing the User");
       });
   };

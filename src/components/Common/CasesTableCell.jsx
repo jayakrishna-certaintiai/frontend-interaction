@@ -26,7 +26,7 @@ const CasesTableCell = ({ id, name, sCase }) => {
   const { handleSelectedCase, getCaseById } = React.useContext(CaseContext);
 
   const handleClick = (e, id) => {
-    console.log("complete Case :", sCase);
+
     e.stopPropagation();
     handleSelectedCase(sCase);
     getCaseById(sCase.caseId);

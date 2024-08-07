@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -14,9 +14,10 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
-  columns: ["Name", "Title", "Client", "Phone", "Email Address", ""],
+  columns: ["Name", "Role", "Account", "Phone", "Actions"],
   rows: [
     {
       id: 1,
@@ -40,7 +41,6 @@ function Contacts() {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  // const [dummy, setDummy] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const {
     contactData,
@@ -49,9 +49,10 @@ function Contacts() {
     setIsContactFilterApplied,
     setCurrentState,
     currentState,
+    loading
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
-    "All Contacts": false,
+    "All Employees": false,
     "Recently Viewed": false,
   });
 
@@ -64,13 +65,13 @@ function Contacts() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+      pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Contacts": pinnedObject.CONT === "ALL",
+      "All Employees": pinnedObject.CONT === "ALL",
       "Recently Viewed": pinnedObject.CONT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -93,7 +94,7 @@ function Contacts() {
     } else {
       fetchContactData();
     }
-  }, [currentState]);
+  }, [currentState, Authorization_header]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -138,7 +139,7 @@ function Contacts() {
     )}/1/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header());
       return response.data;
     } catch (error) {
       throw error;
@@ -148,22 +149,22 @@ function Contacts() {
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Contact...",
-        success: (data) => data?.message || "Contact added successfully",
+        loading: "Adding New Employee...",
+        success: (data) => data?.message || "Employee added successfully",
         error: (error) =>
-          error.response?.data?.error?.message || "Failed to add contact.",
+          error.response?.data?.error?.message || "Failed to add employee.",
       })
       .then(() => {
         fetchContactData();
       })
       .catch((error) => {
-        console.error("Contact addition failed:", error);
+        console.error("Employee addition failed:", error);
       });
   };
 
   const handleSearch = (input) => {
     setSearch(input);
-    // console.log(search)
+
   };
 
   useEffect(() => {
@@ -174,7 +175,10 @@ function Contacts() {
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
           task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toString()?.includes(search)
+          task?.companyId?.toString()?.includes(search) ||
+          task?.companyName?.toString()?.includes(search) ||
+          task?.phone?.toString()?.includes(search) ||
+          task?.employeeTitle?.toString()?.includes(search)
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
@@ -205,9 +209,9 @@ function Contacts() {
       };
 
       const allFalse =
-        !newState["All Contacts"] && !newState["Recently Viewed"];
+        !newState["All Employees"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Contacts"] = true;
+        newState["All Employees"] = true;
       }
 
       return newState;
@@ -229,14 +233,13 @@ function Contacts() {
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
       data: JSON.stringify({ pin: pinString }),
     };
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -249,11 +252,10 @@ function Contacts() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Contacts" ? "ALL" : "RV";
+      const newStateValue = newState === "All Employees" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -278,9 +280,9 @@ function Contacts() {
         >
           <TableIntro
             heading={
-              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Contacts"
+              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
             }
-            btnName={"New Contact"}
+            btnName={"New Employee"}
             page={"contact"}
             data={contactData}
             totalItems={filteredRows?.length || 0}
@@ -289,7 +291,7 @@ function Contacts() {
             onUploadClick={handleUploadClick}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
-            items={["All Contacts", "Recently Viewed"]}
+            items={["All Employees", "Recently Viewed"]}
             onApplyFilters={applyFiltersAndFetch}
             appliedFilters={appliedFilters}
             createPermission={isCreate}
@@ -307,12 +309,37 @@ function Contacts() {
           <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
-              <ContactsTableBody
+              {!loading && <ContactsTableBody
                 data={currentData}
                 currentPage={currentPage}
                 itemsPerPage={itemsPerPage}
               />
+              }
             </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {currentData.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No Employees found.
+              </div>
+            )}
           </TableContainer>
           <CustomPagination
             currentPage={currentPage}

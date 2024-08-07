@@ -19,7 +19,7 @@ const tableData = {
   columns: [
     "Name",
     "Projects",
-    "Client",
+    "Account",
     "Created On",
     "Created By",
     "R&D Expense",
@@ -120,7 +120,7 @@ function Portfolios() {
     setCurrentState(
       pinnedObject?.PORT === "RV" ? "Recently Viewed" : "All Portfolios"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const updatedPinStates = {
@@ -220,8 +220,7 @@ function Portfolios() {
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -238,7 +237,6 @@ function Portfolios() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);

@@ -23,8 +23,8 @@ import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
-import ContactTableCell from "../../Common/ContactTableCell";
 import { CaseContext } from "../../../context/CaseContext";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -108,7 +108,14 @@ const styles = {
     cellStyle: {
         whiteSpace: "nowrap",
         borderRight: "1px solid #ddd",
-        textAlign: "center",
+        textAlign: "left",
+        fontSize: "13px",
+        py: 1,
+    },
+    currencyCellStyle: {
+        whiteSpace: "nowrap",
+        borderRight: "1px solid #ddd",
+        textAlign: "right",
         fontSize: "13px",
         py: 1,
     },
@@ -122,7 +129,7 @@ const styles = {
         py: 1,
     },
 };
-const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, fetchCompanyProjects }) => {
+const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, fetchCompanyProjects, currencySymbol, currency }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -132,6 +139,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     const [loading, setLoading] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
+    // const [currency, setCurrency] = useState('');
+    // const [currencySymbol, setCurrencySymbol] = useState('');
 
     const fetchData = async () => {
         setLoading(true);
@@ -146,9 +155,9 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 const response3 = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem(
                         "userid"
-                    )}/projects${queryString ? `?${queryString}` : ""}`
+                    )}/projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
                 );
-                setCompanyProjects(response3.data.data);
+                setCompanyProjects(response3?.data?.data);
                 setSelected([]);
                 setLoading(false);
                 setPage(0);
@@ -168,7 +177,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
     useEffect(() => {
         fetchData();
-    }, [ fetchCompanyProjects ]);
+    }, [fetchCompanyProjects]);
 
     useEffect(() => {
         fetchData();
@@ -184,26 +193,34 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             const filteredData = companyProjects?.filter(
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.projectIdentifier?.toString()?.includes(search)
-                // Add more conditions as needed
+                    (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+                    task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
             );
             setFilteredProject(filteredData);
+            setPage(0);
         }
-    }, [ companyProjects, search ]);
+    }, [companyProjects, search]);
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
             const newSelected = filteredProject
                 .filter(row => row?.already_added == 0)
-                .map((row) => row.projectId);
+                .map((row) => row?.projectId);
             setSelected(newSelected);
             return;
         }
         setSelected([]);
     };
 
-    const handleClick = (event, id, disabled) => { 
-        if(disabled == 0){
+    const handleClick = (event, id, disabled) => {
+        if (disabled == 0) {
             const selectedIndex = selected.indexOf(id);
             let newSelected = [];
             if (selectedIndex === -1) {
@@ -218,7 +235,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     selected.slice(selectedIndex + 1)
                 );
             }
-            setSelected(newSelected);   
+            setSelected(newSelected);
         }
     };
 
@@ -245,7 +262,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
 
             toast.promise(
                 (async () => {
-                    const response = await axios.post(apiUrl, data);
+                    const response = await axios.post(apiUrl, data, Authorization_header());
                     if (response?.data?.success) {
                         // fetchParentData();
                         // setPortfolioName("");
@@ -265,9 +282,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 }
             );
         }
-        // else {
-        //     CheckValidation();
-        // }
     };
 
     useEffect(() => {
@@ -277,10 +291,10 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         if (selected.length !== 0) {
             setProjectVal(false);
         }
-    }, [ selected ]);
+    }, [selected]);
+
 
     return (
-        // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
         <Paper sx={{ ...styles.paperStyle, ...(open ? { display: "none" } : {}) }}>
             <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
@@ -383,7 +397,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total Cost
+                                    {`Total Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -401,15 +415,16 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total R&D Cost
+                                    {`Total R&D Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
+
                             </TableRow>
                         </TableHead>
                         <TableBody>
                             {filteredProject
                                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 ?.map((row, index) => {
-                                    const isItemSelected = isSelected(row.projectId);
+                                    const isItemSelected = isSelected(row?.projectId);
                                     const labelId = `enhanced-table-checkbox-${index}`;
                                     return (
                                         <TableRow
@@ -420,7 +435,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
-                                            key={row.projectId}
+                                            key={`${row?.projectId}`}
                                             selected={isItemSelected}
                                             sx={{ cursor: "pointer" }}
                                         >
@@ -439,9 +454,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 </Tooltip>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.projectId}
-                                            </TableCell>
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.projectManager || ""}
                                             </TableCell>
@@ -454,14 +467,18 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalEfforts || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalCosts || ""}
+                                            <TableCell sx={styles?.currencyCellStyle}>
+
+                                                {row?.totalCosts ? `${currencySymbol}${row.totalCosts}` : ""}
+
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.totalRnDCosts || ""}
+                                            <TableCell sx={styles?.currencyCellStyle}>
+
+                                                {row?.totalRnDCosts ? `${currencySymbol}${row?.totalRnDCosts}` : ""}
+
                                             </TableCell>
                                         </TableRow>
                                     );
@@ -495,7 +512,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[ 5, 10, 25 ]}
+                    rowsPerPageOptions={[5, 10, 25]}
                     component="div"
                     count={filteredProject.length}
                     rowsPerPage={rowsPerPage}
@@ -523,7 +540,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
             </Box>
             <Toaster />
         </Paper>
-        // </Modal>
     );
 };
 

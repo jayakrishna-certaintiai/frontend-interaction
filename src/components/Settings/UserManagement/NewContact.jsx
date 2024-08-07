@@ -98,7 +98,7 @@ const countries = ["United States", "Canada"];
 
 const languages = ["English"];
 
-const userTypes = ["Consultant", "Client"];
+const userTypes = ["Consultant", "Account"];
 
 const validationSchema = yup.object({
   firstName: yup
@@ -114,10 +114,10 @@ const validationSchema = yup.object({
   company: mixed()
     .test(
       "is-non-empty-array",
-      "Client(s) is/are required",
+      "Account(s) is/are required",
       (value) => Array.isArray(value) && value.length > 0
     )
-    .required("Client(s) is/are required"),
+    .required("Account(s) is/are required"),
 });
 
 function NewContact({
@@ -159,7 +159,7 @@ function NewContact({
         ...values,
         company: JSON.stringify(values.company),
       };
-      console.log("values:", submitValues);
+
       addNewContact(submitValues)
         .then(() => {
           addNewContactFormik.resetForm();
@@ -257,7 +257,7 @@ function NewContact({
         >
           <Box sx={{ mx: "auto", mb: 1, px: 2 }}>
             <MultiSelectBox
-              label="Client(s)"
+              label="Account(s)"
               name="company"
               formik={addNewContactFormik}
               selectOptions={clientList?.map((item) => ({

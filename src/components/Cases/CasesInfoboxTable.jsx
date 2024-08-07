@@ -8,16 +8,12 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
-import ContactTableCell from "../Common/ContactTableCell";
 import { CaseContext } from "../../context/CaseContext";
-import MailLogo from "../../components/Cases/ContactTab/img/pc.png";
-import PrimaryContactModal from "./ContactTab/PrimaryContactModal";
-import AddDataModal from "./ContactTab/AddDataModal";
-import CaseContactModal from "./ContactTab/CaseContactModal";
-import MailLogo3 from "../../../src/components/Cases/ContactTab/img/nnn.png";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   boxStyle: {
@@ -65,13 +61,14 @@ const styles = {
   },
 };
 
-function CaseInfoboxTable({ info, row }) {
-  const { detailedCase } = React.useContext(CaseContext);
-  const [ modalOpen, setModalOpen ] = useState(false);
+function CaseInfoboxTable({ currencySymbol, currency }) {
+  const { detailedCase, setDetailedCase } = React.useContext(CaseContext);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const handleModalClose = () => {
     setModalOpen(false);
   };
+
 
   return (
     <>
@@ -82,7 +79,7 @@ function CaseInfoboxTable({ info, row }) {
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Case Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Case Owner</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Accounting Year </TableCell>
+                <TableCell sx={styles.tableHeadCell}>Fiscal Year </TableCell>
                 <TableCell sx={styles.tableHeadCell}>Created on</TableCell>
               </TableRow>
             </TableHead>
@@ -98,7 +95,7 @@ function CaseInfoboxTable({ info, row }) {
                   {detailedCase?.accountingYear ? detailedCase?.accountingYear : "2024"}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {formattedDate(detailedCase?.createdOn).split(" ")[ 0 ]}
+                  {formattedDate(detailedCase?.createdOn).split(" ")[0]}
                 </TableCell>
 
               </TableRow>
@@ -107,26 +104,25 @@ function CaseInfoboxTable({ info, row }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Total Efforts</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total R&D Efforts</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total R&D Cost</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total Efforts (${(("hrs")[0]).toUpperCase() + ("hrs").slice(1)})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total R&D Efforts (${(("hrs")[0]).toUpperCase() + ("hrs").slice(1)})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total R&D Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-
                 <TableCell sx={styles.tableCell}>
                   {(detailedCase?.totalEfforts !== null && detailedCase?.totalEfforts !== undefined && detailedCase?.totalEfforts !== NaN) ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalCosts !== null && detailedCase?.totalCosts !== undefined && detailedCase?.totalCosts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
+                  {detailedCase?.totalCosts !== null && currencySymbol}{" "}{detailedCase?.totalCosts !== null && detailedCase?.totalCosts !== undefined && detailedCase?.totalCosts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.totalRnDEfforts !== null && detailedCase?.totalRnDEfforts !== undefined && detailedCase?.totalRnDEfforts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : ``}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDCosts !== null && detailedCase?.totalRnDCosts !== undefined && detailedCase?.totalRnDCosts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDCosts) : ``}
+                  {detailedCase?.totalRnDCosts !== null && currencySymbol}{" "}{detailedCase?.totalRnDCosts !== null && detailedCase?.totalRnDCosts !== undefined && detailedCase?.totalRnDCosts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDCosts) : ``}
                 </TableCell>
               </TableRow>
             </TableBody>

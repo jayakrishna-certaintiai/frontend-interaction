@@ -7,10 +7,7 @@ import {
     InputAdornment,
     InputBase,
     InputLabel,
-    MenuItem,
-    Modal,
     Paper,
-    Select,
     Table,
     TableBody,
     TableCell,
@@ -18,16 +15,14 @@ import {
     TableHead,
     TablePagination,
     TableRow,
-    Tooltip,
-    Typography,
 } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
-import { FilterListContext } from "../../context/FiltersListContext";
 import ProjectTableCell from "../Common/ProjectTableCell";
 import ContactTableCell from "../Common/ContactTableCell";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -126,21 +121,18 @@ const styles = {
     },
 };
 const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
-    const [ search, setSearch ] = useState("");
-    const [ filteredSurvey, setFilteredSurvey ] = useState([]);
-    const [ portfolioName, setPortfolioName ] = useState("");
-    const [ companySurveys, setCompanySurveys ] = useState(null);
-    const [ selected, setSelected ] = React.useState([]);
-    const [ page, setPage ] = React.useState(0);
-    const [ rowsPerPage, setRowsPerPage ] = React.useState(5);
-    const [ loading, setLoading ] = useState(false);
-    const [ nameVal, setNameVal ] = useState(false);
-    const [ companyVal, setCompanyVal ] = useState(false);
-    const [ surveyVal, setSurveyVal ] = useState(false);
+    const [search, setSearch] = useState("");
+    const [filteredSurvey, setFilteredSurvey] = useState([]);
+    const [portfolioName, setPortfolioName] = useState("");
+    const [companySurveys, setCompanySurveys] = useState(null);
+    const [selected, setSelected] = React.useState([]);
+    const [page, setPage] = React.useState(0);
+    const [rowsPerPage, setRowsPerPage] = React.useState(5);
+    const [loading, setLoading] = useState(false);
+    const [nameVal, setNameVal] = useState(false);
+    const [companyVal, setCompanyVal] = useState(false);
+    const [surveyVal, setSurveyVal] = useState(false);
 
-    useEffect(() => {
-        console.log("selected", selected);
-    }, [ selected ]);
 
     const fetchData = async () => {
         setLoading(true);
@@ -175,7 +167,7 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
 
     useEffect(() => {
         fetchData();
-    }, [ company ]);
+    }, [company]);
 
     useEffect(() => {
         if (companySurveys) {
@@ -187,7 +179,7 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
             );
             setFilteredSurvey(filteredData);
         }
-    }, [ companySurveys, search ]);
+    }, [companySurveys, search]);
 
     const handleSelectAllClick = (event) => {
         if (event.target.checked) {
@@ -216,7 +208,7 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
         }
         setSelected(newSelected);
     };
-    const handleChangePage = (event, newPage) => {
+    const handleChangePage = (newPage) => {
         setPage(newPage);
     };
 
@@ -238,11 +230,9 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
 
             toast.promise(
                 (async () => {
-                    const response = await axios.post(apiUrl, data);
+                    const response = await axios.post(apiUrl, data, Authorization_header());
                     if (response.data.success) {
-                        // fetchParentData();
                         setPortfolioName("");
-                        // setCompany("");
                         handleClose();
                     }
                     return response;
@@ -286,7 +276,7 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
         if (selected.length !== 0) {
             setSurveyVal(false);
         }
-    }, [ selected ]);
+    }, [selected]);
 
     return (
         // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -397,7 +387,6 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {console.log("data :", data)}
                             {data
                                 ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 ?.map((row, index) => {
@@ -478,7 +467,7 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
                     )}
                 </TableContainer>
                 <TablePagination
-                    rowsPerPageOptions={[ 5, 10, 25 ]}
+                    rowsPerPageOptions={[5, 10, 25]}
                     component="div"
                     count={filteredSurvey.length}
                     rowsPerPage={rowsPerPage}

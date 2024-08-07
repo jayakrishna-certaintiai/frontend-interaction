@@ -12,6 +12,13 @@ const cellStyle = {
   px: 0.5,
   fontSize: "12px",
 };
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  px: 0.5,
+  fontSize: "12px",
+};
 
 const cellLinkStyle = {
   ...cellStyle,
@@ -21,15 +28,11 @@ const cellLinkStyle = {
 };
 
 function PanelTableBody({ filledRows }) {
-  const rows =
-    filledRows?.length > 10
-      ? filledRows
-      : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
 
   return (
     <>
       <TableBody>
-        {rows?.map((row, rowIndex) => (
+        {filledRows?.map((row, rowIndex) => (
           <TableRow
             key={rowIndex}
             sx={{
@@ -77,18 +80,21 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.taskClassification || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
+              {row?.taskHourlyRate && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.taskHourlyRate
                 ? parseFloat(row?.taskHourlyRate)?.toFixed(2)
                 : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.taskEffort || ""}</TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
+              {row?.taskTotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.taskTotalExpense
                 ? parseFloat(row?.taskTotalExpense)?.toFixed(2)
                 : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={currencyCellStyle}>
+              {row?.RnDExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.RnDExpense ? parseFloat(row?.RnDExpense)?.toFixed(2) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>

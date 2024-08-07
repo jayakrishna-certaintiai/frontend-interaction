@@ -1,3 +1,4 @@
+/******************************************************Company_Employees***************************************************************************/
 import AddIcon from "@mui/icons-material/Add";
 import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
@@ -9,9 +10,10 @@ import UpdationDetails2 from "../Common/UpdationDetails2";
 import ContactModal from "../Contacts/ContactModal";
 import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const tableData = {
-  columns: ["Name", "Title", "Phone", "Email Address", ""],
+  columns: ["Name", "Role", "Phone", "Email Address"],
   rows: [
     {
       id: 1,
@@ -33,22 +35,22 @@ function CompanyContacts({
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
 
-  const fetchCompanyData = async () => {
-    try {
-      const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/get-company-list`
-      );
-      setClientsData(response1.data.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  // const fetchCompanyData = async () => {
+  //   try {
+  //     const response1 = await axios.get(
+  //       `${BaseURL}/api/v1/company/${localStorage.getItem(
+  //         "userid"
+  //       )}/get-company-list`
+  //     );
+  //     setClientsData(response1.data.data);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
-  useEffect(() => {
-    fetchCompanyData();
-  }, []);
+  // useEffect(() => {
+  //   fetchCompanyData();
+  // }, []);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
@@ -56,7 +58,7 @@ function CompanyContacts({
     )}/${comId}/create-contact`;
 
     try {
-      const response = await axios.post(apiUrl, contactInfo);
+      const response = await axios.post(apiUrl, contactInfo, Authorization_header());
       return response.data;
     } catch (error) {
       throw error;
@@ -66,16 +68,16 @@ function CompanyContacts({
   const handleAddContact = async (contactInfo) => {
     toast
       .promise(addContact(contactInfo), {
-        loading: "Adding New Contact...",
-        success: (data) => data?.message || "Contact added successfully",
+        loading: "Adding New Employee...",
+        success: (data) => data?.message || "Employee added successfully",
         error: (error) =>
-          error.response?.data?.error?.message || "Failed to add contact.",
+          error.response?.data?.error?.message || "Failed to add Employee.",
       })
       .then(() => {
         fetchCompanyContacts();
       })
       .catch((error) => {
-        console.error("Contact addition failed:", error);
+        console.error("Employee addition failed:", error);
       });
   };
 
@@ -113,7 +115,7 @@ function CompanyContacts({
               onClick={() => setModalOpen(!modalOpen)}
             >
               <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-              New Contact
+              New Employee
             </Button>
           )}
           <ContactModal

@@ -1,4 +1,4 @@
-import { Table, TableContainer } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Button } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -13,20 +13,49 @@ import TableIntro from "../Common/TableIntro";
 import usePinnedData from "../CustomHooks/usePinnedData";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
+import { Authorization_header } from "../../utils/helper/Constant";
+import SpocModalForm from "../Common/SpocModalForm";
 
 const tableData = {
   columns: [
     "Project Name",
     "Project ID",
-    "Company",
-    "Portfolio",
-    "Accounting Year",
-    "Project Manager",
+    "Account",
+    "Fiscal Year",
+    "SPOC Name",
+    "SPOC Email",
     "Total Expense",
     "R&D Expense",
-    "Description",
+    "R&D Potential (%)"
   ],
 };
+
+const styles = {
+  uploadButtonStyle: {
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#00A398",
+    "&:hover": { backgroundColor: "#00A398" },
+  },
+  buttonStyle: {
+    mr: 1,
+    borderRadius: "20px",
+    textTransform: "capitalize",
+    backgroundColor: "#9F9F9F",
+    "&:hover": { backgroundColor: "#9F9F9F" },
+  }, iconStyle: { fontSize: "20px", color: "#9F9F9F" },
+  newCompanyButtonStyle: {
+    textTransform: "capitalize",
+    borderRadius: "20px",
+    backgroundColor: "#00A398",
+    mr: 2,
+    mb: "-5%",
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
+  },
+}
+
 
 function ProjectsTableStack({ latestUpdateTime }) {
   const {
@@ -35,24 +64,70 @@ function ProjectsTableStack({ latestUpdateTime }) {
     projectFilterState,
     setCurrentState,
     currentState,
+    loading
   } = useContext(ProjectContext);
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const { pinnedObject } = usePinnedData();
   const { fetchUserDetails } = useContext(FilterListContext);
+  const [updateIds, setUpdateIds] = useState([]);
+  const [updatePurpose, setUpdatePurpose] = useState("updates");
+  const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
+  const [updateData, setUpdateData] = useState([]);
+  const [showSendUpdates, setShowSendupdates] = useState(false);
+  const [spocProjects, setSpocProjects] = useState([]);
+  const [selectedProjectIds, setSelectedProjectIds] = useState([]);
+  const [spockName, setSpockName] = useState("");
+  const [spockEmail, setSpockEmail] = useState("");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
+
+  const handleUpdateSpockData = (spName, spMail) => {
+    setSpockName(spName);
+    setSpockEmail(spMail);
+  }
+
+  const handleSendMail = async ({ updateIds }) => {
+    toast.loading(`${updatePurpose} sending...`);
+    const querryData = { updateIds: [...updateIds], purpose: "PROJECT", spocName: spockName, spocEmail: spockEmail };
+    if (updatePurpose === "updates") {
+      querryData.sendupdate = true;
+    }
+    try {
+      const res = await axios.post(`${BaseURL}/api/v1/contacts/${localStorage.getItem(
+        "userid"
+      )}/update-spoc`, querryData, Authorization_header());
+      toast.dismiss();
+      toast.success(`${updatePurpose} sent successfully...`);
+
+    } catch (error) {
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || `Failed to send ${updatePurpose}. Server error`);
+      console.error(error);
+    }
+  }
 
   const appliedFilters = {
     Clients: projectFilterState.company,
     Projects: projectFilterState.project,
     AccountingYear: projectFilterState.accYear,
   };
+
+  const filterSpocProjects = () => {
+    const sp = projects.filter((p) => {
+      return ((!p.spocName || !p.spocEmail || p.spocEmail === "" || p.spocName === ""))
+    })
+    setSpocProjects(sp);
+  }
+
+  useEffect(() => {
+    filterSpocProjects();
+  }, [projects])
 
   useEffect(() => {
     const updatedPinStates = {
@@ -116,6 +191,17 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const handleUploadClick = () => {
     setModalOpen(true);
   };
+  const handleSendUpdatesClick = (val) => {
+    setUpdateIds([]);
+    if (updatePurpose === 'updates') {
+      setShowSendupdates(true);
+    }
+    setUpdatePurpose("updates");
+  }
+
+  const handleShowSendUpdates = () => {
+    setShowSendupdates(!showSendUpdates);
+  }
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -123,24 +209,27 @@ function ProjectsTableStack({ latestUpdateTime }) {
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(search);
+
   };
 
   useEffect(() => {
     if (projects) {
       const filteredData = projects?.filter(
         (task) =>
-          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task.firstName?.toLowerCase().includes(search.toLowerCase()) ||
-          task.lastName?.toLowerCase().includes(search.toLowerCase()) ||
-          task.middleName?.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyName?.toLowerCase().includes(search.toLowerCase()) ||
-          task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toString()?.includes(search) ||
-          task?.accountingYear?.toString()?.includes(search) ||
-          task?.TotalExpense?.toString()?.includes(search) ||
-          task?.RnDExpenseCumulative?.toString()?.includes(search)
+          task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+          task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
@@ -155,7 +244,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
     setCurrentState(
       pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {
@@ -200,8 +289,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -218,27 +306,30 @@ function ProjectsTableStack({ latestUpdateTime }) {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
         });
     }
   }, [pinStates]);
-  console.log("pin states:", pinStates);
   return (
     <>
+      <Box>
+        <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
+      </Box >
       <TableIntro
         heading={
           pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
         }
         btnName={"New Project"}
+        btnName2={"Update SPOC"}
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
+        onUploadClick2={handleSendUpdatesClick}
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}
@@ -258,12 +349,37 @@ function ProjectsTableStack({ latestUpdateTime }) {
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
-          <ProjectsTableBody
+          {!loading && <ProjectsTableBody
             data={currentData}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
           />
+          }
         </Table>
+        {loading && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "50px",
+              minHeight: "380px",
+            }}
+          >
+            <CircularProgress sx={{ color: "#00A398" }} />
+          </div>
+        )}
+        {currentData.length === 0 && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "50px",
+              minHeight: "380px",
+            }}
+          >
+            No projects found.
+          </div>
+        )}
       </TableContainer>
       <CustomPagination
         currentPage={currentPage}

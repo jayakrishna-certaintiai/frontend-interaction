@@ -14,6 +14,7 @@ import { BaseURL } from "../../constants/Baseurl.jsx";
 import { getDateWithTime } from "../../utils/helper/UpdateTimeDifference.jsx";
 import NavigationWithId from "../Common/NavigationWithId.jsx";
 import OpenIconButton from "../button/OpenIconButton.jsx";
+import { Link } from "react-router-dom";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -151,7 +152,16 @@ function ActivityTabTableBody({ data, tab }) {
             <TableCell sx={cellStyle}>
               {row?.interactionActivityType || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
+            <TableCell sx={cellStyle}>
+              <Link>
+                {row?.status
+                  ? row?.status
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
             <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
             {/* <TableCell sx={cellLinkStyle}>{row?.relationId || ""}</TableCell> */}
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>

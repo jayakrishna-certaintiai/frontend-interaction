@@ -2,6 +2,8 @@ import axios from "axios";
 import React, { createContext, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
+import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const TimesheetContext = createContext();
 
@@ -25,12 +27,15 @@ export const TimesheetProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
   );
+  const [loading, setLoading] = useState(false);
+  const { logout } = useAuthContext();
 
   const triggerTimesheetClearFilters = () => {
     setClearTimesheetFilterTrigger((prev) => !prev);
   };
 
   const fetchTimesheets = async (options = {}) => {
+    setLoading(true);
     const queryParams = new URLSearchParams();
     if (options.client)
       queryParams.append("client", JSON.stringify(options.client));
@@ -60,11 +65,17 @@ export const TimesheetProvider = ({ children }) => {
       "userid"
     )}/1/timesheet-logs${queryString ? `?${queryString}` : ""}`;
     setIsTimesheetFilterApplied(queryString);
-    console.log(queryString);
+
     try {
-      const response = await axios.get(url);
-      setTimesheets(response.data.data);
+      const response = await axios.get(url, Authorization_header());
+      setTimesheets(response?.data?.data);
+      setLoading(false);
     } catch (error) {
+      console.error("error", error);
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
+      setLoading(false);
       console.error(error);
     }
   };
@@ -82,6 +93,7 @@ export const TimesheetProvider = ({ children }) => {
         setIsTimesheetFilterApplied,
         currentState,
         setCurrentState,
+        loading
       }}
     >
       {children}

@@ -7,14 +7,9 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import UpdationDetails from "../Common/UpdationDetails";
 import GeneralDetails from "./DetailsTab/GeneralDetails";
-import ContactSection from "./DetailsTab/ContactSection";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
-import { ClientContext } from "../../context/ClientContext";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
@@ -64,6 +59,7 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     borderBottom: "1px solid #E4E4E4",
+    width: "80%"
   },
   flexBoxItem: {
     display: "flex",
@@ -95,12 +91,10 @@ const styles = {
 };
 
 function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
-  const [ detailsVisible, setDetailsVisible ] = useState(false);
-  const [ detailsVisible2, setDetailsVisible2 ] = useState(false);
-  const [ editMode, setEditMode ] = useState(false);
-  const [ errors, setErrors ] = useState({});
+  const [editMode, setEditMode] = useState(false);
+  const [errors, setErrors] = useState({});
 
-  const [ editedValues, setEditedValues ] = useState({
+  const [editedValues, setEditedValues] = useState({
     firstName: "",
     lastName: "",
     email: "",
@@ -132,12 +126,12 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
       zipcode: data?.zipcode,
       description: data?.overview,
     });
-  }, [ data ]);
+  }, [data]);
 
   const handleChange = (field, value) => {
     setEditedValues((prevValues) => ({
       ...prevValues,
-      [ field ]: value,
+      [field]: value,
     }));
   };
 
@@ -149,7 +143,7 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
     if (!editedValues.lastName.trim())
       newErrors.lastName = "Last Name is required.";
     if (!editedValues?.companyName.trim())
-      newErrors.companyName = "Client Name is required.";
+      newErrors.companyName = "Account Name is required.";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -196,13 +190,13 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
   };
   return (
     <Box sx={{ borderTop: "1px solid #E4E4E4" }}>
-      <UpdationDetails
+      {/* <UpdationDetails
         edit={editMode}
         handleEditClick={handleEditClick}
         latestUpdateTime={latestUpdateTime}
         modifiedBy={modifiedBy}
         isAuth={useHasAccessToFeature("F034", "P000000001")}
-      />
+      /> */}
       <Box sx={styles.flexBox}>
         <GeneralDetails
           data={editedValues}
@@ -211,83 +205,6 @@ function DetailsTab({ data, latestUpdateTime, modifiedBy, getAllData }) {
           errors={errors}
         />
       </Box>
-
-      {/* Contact */}
-      <Box sx={styles.flexBox}>
-        <Typography
-          sx={styles.sectionStyle}
-          onClick={() => setDetailsVisible(!detailsVisible)}
-        >
-          <ExpandMoreIcon
-            sx={{
-              ...styles.expandMoreIcon,
-              transform: detailsVisible ? "rotate(180deg)" : "rotate(0deg)",
-            }}
-          />
-          Contact
-        </Typography>
-        {detailsVisible && (
-          <>
-            <ContactSection
-              data={editedValues}
-              editMode={editMode}
-              handleChange={handleChange}
-            />
-          </>
-        )}
-      </Box>
-
-      {/* Additional Details */}
-      <Box sx={{ ...styles.flexBox, border: "none", mb: 2 }}>
-        <Typography
-          sx={styles.sectionStyle}
-          onClick={() => setDetailsVisible2(!detailsVisible2)}
-        >
-          <ExpandMoreIcon
-            sx={{
-              ...styles.expandMoreIcon,
-              transform: detailsVisible2 ? "rotate(180deg)" : "rotate(0deg)",
-            }}
-          />
-          Additional Details
-        </Typography>
-        {detailsVisible2 && (
-          <Box sx={{ px: 2, mt: 1 }}>
-            <InputLabel sx={styles.label}>Description</InputLabel>
-            <TextField
-              multiline
-              rows={1}
-              sx={{ width: "100%" }}
-              InputProps={{
-                style: {
-                  borderRadius: "20px",
-                },
-              }}
-              name="description"
-              value={data?.description || ""}
-              disabled={!editMode}
-              onChange={(e) => handleChange("description", e.target.value)}
-            />
-          </Box>
-        )}
-      </Box>
-
-      {/* <Box sx={styles.buttonBox}>
-          <Button
-            variant="contained"
-            sx={styles.buttonStyle}
-            // onClick={handleClose}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            sx={styles.uploadButtonStyle}
-            // onClick={handleAddContact}
-          >
-            Add Contact
-          </Button>
-        </Box> */}
       <Toaster />
     </Box>
   );

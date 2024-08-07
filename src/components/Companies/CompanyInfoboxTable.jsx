@@ -29,6 +29,14 @@ const styles = {
   tableCell: {
     fontSize: "13px",
   },
+  tableCell1: {
+    fontSize: "13px",
+    color: "#00A398",
+  },
+  tableCell2: {
+    fontSize: "13px",
+    color: "#FD5707"
+  },
 };
 
 function CompanyInfoboxTable({ info }) {
@@ -39,28 +47,22 @@ function CompanyInfoboxTable({ info }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Client ID</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Accounts ID</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Projects</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Industry</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Contacts</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>{info?.companyIdentifier}</TableCell>
+                <TableCell sx={styles.tableCell1}>{info?.companyIdentifier}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.primaryContact}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
+                <TableCell sx={styles.tableCell2}>
                   {info?.projectsCount}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{info?.companyType}</TableCell>
                 <TableCell sx={styles.tableCell}>{info?.industry}</TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.employeesCount}
-                </TableCell>
               </TableRow>
             </TableBody>
           </Table>

@@ -1,6 +1,9 @@
-import React, { createContext, useState } from "react";
+
+import React, { createContext, useState, useEffect } from "react";
 import axios from "axios";
 import { BaseURL } from "../constants/Baseurl";
+import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const DocumentContext = createContext();
 
@@ -19,31 +22,35 @@ export const DocumentProvider = ({ children }) => {
   const triggerClearFilters = () => {
     setClearFilterTrigger((prev) => !prev);
   };
+  const { logout } = useAuthContext();
 
   const fetchDocuments = async (options = {}) => {
-    
     const queryParams = new URLSearchParams();
-    if (options.companyIds)
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.documentId)
-      queryParams.append("documentId", options.documentId);
+    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    if (options.documentId) queryParams.append("documentId", options.documentId);
     if (options.relatedTo) queryParams.append("relatedTo", options.relatedTo);
-    if (options.relationId)
-      queryParams.append("relationId", options.relationId);
-    if (options.documentType)
-      queryParams.append("documentType", options.documentType);
+    if (options.relationId) queryParams.append("relationId", options.relationId);
+    if (options.documentType) queryParams.append("documentType", options.documentType);
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${
-      queryString ? `?${queryString}` : ""
-    }`;
+    const company = options.relatedTo == 'accounts' ? options.relationId : null;
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString} &project=${options.relationId} &company = ${company}` : ""
+      }`;
+
     try {
-      const response = await axios.get(url);
-      setDocuments(response.data.data);
+      const response = await axios.get(url, Authorization_header());
+      setDocuments(response?.data?.data);
     } catch (error) {
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       console.error("Failed to fetch documents:", error);
     }
   };
+
+  useEffect(() => {
+    fetchDocuments();
+  }, []);
 
   return (
     <DocumentContext.Provider

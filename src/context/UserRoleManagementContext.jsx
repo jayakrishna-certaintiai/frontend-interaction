@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { BaseURL } from "../constants/Baseurl";
+import { Authorization_header } from "../utils/helper/Constant";
 
 const UserRoleManagementContext = createContext();
 
@@ -14,7 +15,7 @@ export const UserRoleManagementProvider = ({ children }) => {
     if (localStorage.getItem("userid")) {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/users/settings/get-roles-info`
+          `${BaseURL}/api/v1/users/settings/get-roles-info`, Authorization_header()
         );
         setUserRolesInfo(response.data.data);
       } catch (error) {
@@ -22,9 +23,9 @@ export const UserRoleManagementProvider = ({ children }) => {
       }
     }
   };
-  useEffect(() => {
-    fetchUserRolesInfo();
-  }, []);
+  // useEffect(() => {
+  //   fetchUserRolesInfo();
+  // }, []);
 
   return (
     <UserRoleManagementContext.Provider

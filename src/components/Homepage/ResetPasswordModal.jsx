@@ -14,6 +14,7 @@ import { useAuthContext } from "../../context/AuthProvider";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const validationSchema = yup.object({
   password: yup
@@ -134,7 +135,7 @@ const ResetPasswordModal = ({ open, handleClose }) => {
 
     validationSchema: validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+
       handleResetFormSubmit(values);
     },
   });
@@ -185,7 +186,7 @@ const ResetPasswordModal = ({ open, handleClose }) => {
       tokens: data?.tokens,
       rolesInfo: data?.rolesInfo,
     };
-    console.log(updatedJson);
+
     setAuthState(updatedJson);
     localStorage.setItem("role", JSON.stringify(updatedJson));
   };

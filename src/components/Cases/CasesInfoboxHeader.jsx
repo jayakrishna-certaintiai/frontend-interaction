@@ -1,9 +1,10 @@
-import React, { useContext, useState } from "react";
-import { Typography, Box, Button } from "@mui/material";
+import React, { useContext } from "react";
+import { Typography, Box } from "@mui/material";
 // import ConstructionIcon from "@mui/icons-material/Construction";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { CaseContext } from "../../context/CaseContext";
+import { token_obj } from "../../utils/helper/Constant";
 
 const styles = {
   flexBox: {
@@ -29,15 +30,7 @@ const styles = {
 };
 
 function CaseInfoboxHeader({ head }) {
-  // const [isModalOpen, setIsModalOpen] = useState(false);
   const { caseData, detailedCase } = useContext(CaseContext);
-  // const openModal = () => {
-  //   setIsModalOpen(true);
-  // };
-
-  // const handleModalClose = () => {
-  //   setIsModalOpen(false);
-  // };
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/001/1/${head}/timesheet-reupload`;
@@ -50,11 +43,9 @@ function CaseInfoboxHeader({ head }) {
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj.accessToken}`
         },
       });
-      console.log(response);
-
-      // handleModalClose();
     } catch (error) {
       console.error("Error uploading timesheet:", error);
     }
@@ -64,7 +55,6 @@ function CaseInfoboxHeader({ head }) {
     <>
       <Box sx={styles.flexBox}>
         <Typography sx={styles.companyTypography}>
-          {/* Cases &gt; */}
           {detailedCase?.caseCode}
         </Typography>
         <Typography sx={{ textDecoration: "underline" }}>

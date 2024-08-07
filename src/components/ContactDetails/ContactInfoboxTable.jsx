@@ -41,8 +41,8 @@ function ContactInfoboxTable({ data }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Title</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Client</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Role</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Account</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Phone</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Email Address</TableCell>
               </TableRow>

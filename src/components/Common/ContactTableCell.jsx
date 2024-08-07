@@ -20,14 +20,14 @@ const cellLinkStyle = {
   textAlign: "left",
 };
 
-const ContactTableCell = ({ id, name }) => {
+const ContactTableCell = ({ id, name, nameLength = 30 }) => {
   const navigate = useNavigate();
 
   const handleClick = (id) => {
-    console.log(id);
+
     (async () => {
-      await postRecentlyViewed(id, "contact");
-      navigate(`/contacts/info?contactId=${id}`);
+      await postRecentlyViewed(id, "employee");
+      navigate(`/employees/info?contactId=${id}`);
     })();
   };
 
@@ -38,10 +38,10 @@ const ContactTableCell = ({ id, name }) => {
       {hasAccess ? (
         <Tooltip
           style={{ all: "unset", cursor: "pointer" }}
-          title={name?.length > 15 ? name : ''}
+          title={name?.length > nameLength ? name : ''}
           onClick={() => handleClick(id)}
         >
-          {name?.length > 15 ? `${name?.substring(0, 15)}...` : name}
+          {name?.length > nameLength ? `${name?.substring(0, nameLength)}...` : name}
         </Tooltip>
       ) : (
         name || ""

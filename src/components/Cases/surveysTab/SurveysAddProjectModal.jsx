@@ -1,3 +1,4 @@
+
 import SearchIcon from "@mui/icons-material/Search";
 import {
     Box,
@@ -26,6 +27,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
 import { CaseContext } from "../../../context/CaseContext";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
     flexBoxItem: {
@@ -113,6 +115,13 @@ const styles = {
         fontSize: "13px",
         py: 1,
     },
+    currencyCellStyle: {
+        whiteSpace: "nowrap",
+        borderRight: "1px solid #ddd",
+        textAlign: "right",
+        fontSize: "13px",
+        py: 1,
+    },
     headerRowStyle: {
         backgroundColor: "rgba(64, 64, 64, 0.1)",
     },
@@ -123,7 +132,7 @@ const styles = {
         py: 1,
     },
 };
-const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProjects, getSelectedProjects }) => {
+const SurveysAddProjectModal = ({ getSelectedProjects }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -133,12 +142,14 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
     const [loading, setLoading] = useState(false);
     const [projectVal, setProjectVal] = useState(false);
     const { detailedCase } = useContext(CaseContext);
-    const [ surveyProjects, setSurveyProjects ] = useState([]);
-    const [ selectedProjects, setSelectedProjects ] = useState([]);
+    const [surveyProjects, setSurveyProjects] = useState([]);
+    const [selectedProjects, setSelectedProjects] = useState([]);
+    const [currency, setCurrency] = useState('');
+    const [currencySymbol, setCurrencySymbol] = useState('');
 
     React.useEffect(() => {
         if (surveyProjects) {
-            getSelectedProjects(surveyProjects, selectedProjects);
+            getSelectedProjects(surveyProjects, selectedProjects, companyProjects);
         }
     }, [surveyProjects])
 
@@ -148,7 +159,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                 .map((n) => n.caseProjectId);
             setSelected(newSelected);
             const allProjects = filteredProject.filter(f => {
-                return (f.projectId,f.projectName);
+                return (f.projectId, f.projectName);
             })
             setSurveyProjects(newSelected);
             setSelectedProjects(allProjects);
@@ -158,6 +169,23 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             setSelectedProjects([]);
         }
     }
+
+    const fetchCurrency = async () => {
+        try {
+            const res = await axios.get(`${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${detailedCase?.companyId}/get-currency`, Authorization_header());
+            const currency = res?.data?.data?.currency;
+            setCurrency(currency);
+            const symbol = res?.data?.data?.symbol;
+            setCurrencySymbol(symbol);
+        }
+        catch (error) {
+            console.error("Error fetching in currency", error);
+        }
+    };
+
+    useEffect(() => {
+        fetchCurrency();
+    }, [detailedCase?.caseId]);
 
 
 
@@ -171,7 +199,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
 
                 const response = await axios.get(
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-                    }/projects`
+                    }/projects`, Authorization_header()
                 );
 
                 const filterCaseProject = await response?.data?.data?.filter((task) => {
@@ -212,7 +240,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
             );
             setFilteredProject(filteredData);
         }
-    }, [ search]);
+    }, [search]);
 
 
 
@@ -234,12 +262,13 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
         }
         setSelected(newSelected);
         if (event.target.checked) {
-            setSurveyProjects([ ...surveyProjects, row.caseProjectId ]);
-            setSelectedProjects([ ...selectedProjects, row ]);
+            setSurveyProjects([...surveyProjects, row.caseProjectId]);
+            setSelectedProjects([...selectedProjects, row]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
+            const newSelectedProjects = selectedProjects.filter((survey) => { return survey.caseProjectId !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
-            setSelectedProjects(newSurveyProject);
+            setSelectedProjects(newSelectedProjects);
         }
     };
 
@@ -400,10 +429,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                     return (
                                         <TableRow
                                             hover
-                                            onClick={(event) => {
-                                                handleClick(event, row.caseProjectId, row);
-                                                // handleClick(event, row);
-                                            }}
+                                            // onClick={(event) => {
+                                            //     handleClick(event, row.caseProjectId, row);
+                                            //     // handleClick(event, row);
+                                            // }}
                                             role="checkbox"
                                             aria-checked={isItemSelected}
                                             tabIndex={-1}
@@ -416,6 +445,10 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                     <Checkbox
                                                         color="success"
                                                         checked={isItemSelected}
+                                                        onClick={(event) => {
+                                                            handleClick(event, row.caseProjectId, row);
+                                                            // handleClick(event, row);
+                                                        }}
                                                         inputProps={{
                                                             "aria-labelledby": labelId,
                                                         }}
@@ -423,9 +456,7 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 </div>
                                             </TableCell>
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {(row?.projectId || "")}
-                                            </TableCell>
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.projectManager || "")}
                                             </TableCell>
@@ -436,16 +467,16 @@ const SurveysAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProj
                                                 {(row?.spocEmail || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : "")}
+                                                {row?.totalefforts ? `${(new Intl.NumberFormat('en-US').format(row?.totalefforts))}` : ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalCosts ? new Intl.NumberFormat('en-US').format(row?.totalCosts) : "")}
+                                            <TableCell sx={styles?.currencyCellStyle}>
+                                                {(row?.totalCosts ? `${String.fromCharCode(parseInt(detailedCase?.currencySymbol, 16))}${new Intl.NumberFormat('en-US').format(row?.totalCosts)}` : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.totalRnDcosts ? new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : "")}
+                                                {(row?.totalRnDcosts ? `${String.fromCharCode(parseInt(detailedCase?.currencySymbol, 16))}${new Intl.NumberFormat('en-US').format(row?.totalRnDcosts)}` : "")}
                                             </TableCell>
                                         </TableRow>
                                     );

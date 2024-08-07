@@ -21,6 +21,8 @@ import { BaseURL } from "../../constants/Baseurl";
 import { CaseContext } from "../../context/CaseContext";
 import SurveysAddProjectModal from "../Cases/surveysTab/SurveysAddProjectModal";
 import SurveysMailSendModal from "../Cases/CaseModalComponets/SurveysMailSendModal";
+import { Authorization_header } from "../../utils/helper/Constant";
+import { token_obj } from "../../utils/helper/Constant";
 
 
 const styles = {
@@ -165,11 +167,14 @@ function NewSurveysInteractionModal({
 }) {
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const { detailedCase } = React.useContext(CaseContext);
-    const [ selectedProjects, setSelectedProjects ] = React.useState([]);
-    const [ addProjectsOpen, setAddProjectsOPen ] = useState(open);
-    const [ confirmationModalOpen, setConfirmationModalOpen ] = React.useState(false);
-    const [ confirmationProjects, setConfirmationProjects ] = React.useState([]);
-    const [ detailedSelectedProjects, setDetailedSelectedProjects ] = React.useState([]);
+    const [selectedProjects, setSelectedProjects] = React.useState([]);
+    const [addProjectsOpen, setAddProjectsOPen] = useState(open);
+    const [confirmationModalOpen, setConfirmationModalOpen] = React.useState(false);
+    const [confirmationProjects, setConfirmationProjects] = React.useState([]);
+    const [detailedSelectedProjects, setDetailedSelectedProjects] = React.useState([]);
+    const [allProjects, setAllProjects] = React.useState([]);
+    const [loading, setLoading] = React.useState(false);
+
     const addNewInteractionFormik = useFormik({
         initialValues: {
             relatedTo: relatedTo,
@@ -179,7 +184,7 @@ function NewSurveysInteractionModal({
             interactionActivityType: "Interactions",
             ccRecipients: [],
             interactionTo: [],
-            companyId: relatedTo === "Clients" ? relationId : null,
+            companyId: relatedTo === "Accounts" ? relationId : null,
         },
         enableReinitialize: true,
         validationSchema: validationSchema,
@@ -194,6 +199,43 @@ function NewSurveysInteractionModal({
                 });
         },
     });
+
+    const fetchData = async () => {
+        setLoading(true);
+        setAllProjects([]);
+        try {
+            if (detailedCase?.caseId) {
+
+                const response = await axios.get(
+                    `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
+                    }/projects`, Authorization_header()
+                );
+
+                const filterCaseProject = await response?.data?.data?.filter((task) => {
+                    return task?.already_added === 0;
+                });
+                setAllProjects(filterCaseProject);
+                // setFilteredProject(filterCaseProject);
+                setSelectedProjects([]);
+                setLoading(false);
+                // setPage(0);
+            } else {
+                setLoading(false);
+                setAllProjects([]);
+                // setPage(0);
+            }
+        } catch (error) {
+            console.error(error);
+            setLoading(false);
+            setAllProjects([]);
+            // setPage(0);
+        }
+    };
+
+    useEffect(() => {
+        fetchData();
+    }, [detailedCase?.caseId]);
+
 
     const handleConfimationModalOpen = () => {
         setConfirmationModalOpen(true);
@@ -215,12 +257,13 @@ function NewSurveysInteractionModal({
     const getSelectedProjects = (selectedProjects, detailedSelectedProject) => {
         setSelectedProjects(selectedProjects);
         setDetailedSelectedProjects(detailedSelectedProject);
+        // setAllProjects(companyProjects);
     }
 
     useEffect(() => {
         const ProjectsData = selectedProjects.map((project) => ({ projectName: project.projectName, projectId: project.projectId }));
         setConfirmationProjects(ProjectsData);
-    }, [ selectedProjects ])
+    }, [selectedProjects])
 
     const newInteraction = async (values) => {
         let config = {
@@ -231,8 +274,10 @@ function NewSurveysInteractionModal({
             )}/1/create-activity`,
             headers: {
                 "Content-Type": "application/json",
+                'Authorization': `Bearer ${token_obj.accessToken}`
             },
             data: values,
+            // Authorization_header()
         };
 
         axios
@@ -243,7 +288,7 @@ function NewSurveysInteractionModal({
                 handleClose();
             })
             .catch((error) => {
-                console.log(error);
+                console.error(error);
                 toast.error("Error sending the mail!");
             });
     };
@@ -268,7 +313,7 @@ function NewSurveysInteractionModal({
                             <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
                                 Send Survey - <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
                             </Typography>
-                            <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Accounting Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
+                            <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Fiscal Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
                         </Box>
                         <Box sx={{ padding: "5px 10px" }}>
                             <p>{detailedCase?.companyName}</p>
@@ -290,34 +335,35 @@ function NewSurveysInteractionModal({
                     </IconButton>
                 </Box>
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
-                        <Box sx={{height:'90%'}}>
-                            <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} />
-                        </Box>
+                    <Box sx={{ height: '90%' }}>
+                        <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} />
+                    </Box>
 
-                        <Box style={{ display: "flex", justifyContent: "end", alignItems: "center", paddingLeft: "1rem" }}>
-                            <Box sx={styles.buttonBox}>
-                                <Button
-                                    variant="contained"
-                                    sx={styles.buttonStyle}
-                                    onClick={handleClose}
-                                >
-                                    Cancel
-                                </Button>
-                                <Button
-                                    variant="contained"
-                                    sx={styles.uploadButtonStyle}
-                                    type="submit"
-                                    onClick={(e) => {
-                                        console.log("Loging to Submit");
-                                        e.preventDefault();
-                                        handleConfimationModalOpen()
-                                    }
-                                    }
-                                >
-                                    Proceed
-                                </Button>
-                            </Box>
+                    <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
+                        <Box><Typography>Selected {selectedProjects.length} projects out of {allProjects.length}</Typography></Box>
+                        <Box sx={styles.buttonBox}>
+                            <Button
+                                variant="contained"
+                                sx={styles.buttonStyle}
+                                onClick={handleClose}
+                            >
+                                Cancel
+                            </Button>
+                            <Button
+                                variant="contained"
+                                sx={styles.uploadButtonStyle}
+                                type="submit"
+                                onClick={(e) => {
+
+                                    e.preventDefault();
+                                    handleConfimationModalOpen()
+                                }
+                                }
+                            >
+                                Proceed
+                            </Button>
                         </Box>
+                    </Box>
                     {/* </form> */}
                 </form>
 

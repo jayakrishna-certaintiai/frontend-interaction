@@ -1,10 +1,7 @@
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
-import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
-import ContactTableCell from "../Common/ContactTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
-import PortfolioTableCell from "../Common/PortfolioTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -14,6 +11,14 @@ const cellStyle = {
   py: 1,
 };
 
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  fontSize: "13px",
+  py: 1,
+}
+
 const cellLinkStyle = {
   ...cellStyle,
   color: "#00A398",
@@ -21,46 +26,55 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
+function ProjectsTableBody({ data }) {
   return (
     <>
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>
-              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell> */}
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-            <TableCell sx={cellStyle}>{row.projectIdentifier || ""}</TableCell>
+            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
-            <PortfolioTableCell name={row?.PortfolioName || ""} />
-            <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
-            <ContactTableCell
-              id={row?.contactId}
-              name={
-                row?.firstName && row?.lastName
-                  ? row?.firstName + " " + row?.lastName
-                  : ""
-              }
-            />
-            <TableCell sx={cellStyle}>
+            <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
+              {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
+            </TableCell>
+
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+              {row?.spocName || ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+              {row?.spocEmail || ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.TotalExpense
-                ? parseFloat(row?.TotalExpense)?.toFixed(2)
+                ? parseFloat(row?.TotalExpense).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.RnDExpenseCumulative
-                ? parseFloat(row?.RnDExpenseCumulative)?.toFixed(2)
+            <TableCell sx={currencyCellStyle}>
+              {row?.rndExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+              {row?.rndExpense
+                ? parseFloat(row?.rndExpense).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            <TableCell
-              sx={{
-                ...cellStyle,
-                textTransform: "capitalize",
-                textAlign: "left",
-              }}
-            >
-              {row?.description || ""}
+            {/* <TableCell sx={currencyCellStyle}>
+              {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+              {row?.TotalExpense
+                ? parseFloat(parseFloat(row?.TotalExpense).toFixed(2)).toLocaleString('en-us')
+                : ""}
+            </TableCell> */}
+            {/* <TableCell sx={currencyCellStyle}>
+              {row?.rndExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+              {row?.rndExpense
+                ?
+                parseFloat(parseFloat(row?.rndExpense).toFixed(2)).toLocaleString('en-us')
+                : ""}
+            </TableCell> */}
+            <TableCell sx={currencyCellStyle}>
+              {row?.rndPotential && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+              {row?.rndPotential
+                ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                : ""}
             </TableCell>
           </TableRow>
         ))}

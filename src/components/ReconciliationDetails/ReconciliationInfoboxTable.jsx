@@ -67,7 +67,7 @@ function ReconciliationInfoboxTable({ data }) {
                 <TableCell sx={styles.tableHeadCell}>Timesheet</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Month</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Client</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Account</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project Manager</TableCell>
               </TableRow>
             </TableHead>
@@ -94,8 +94,8 @@ function ReconciliationInfoboxTable({ data }) {
                 <TableCell sx={styles.tableCell}>
                   {data?.timesheetMonth && data?.timesheetYear
                     ? data?.timesheetMonth?.substring(0, 3) +
-                      "/" +
-                      data?.timesheetYear
+                    "/" +
+                    data?.timesheetYear
                     : ""}
                 </TableCell>
                 <ProjectTableCell id={data?.projectId} name={data?.projectId} />

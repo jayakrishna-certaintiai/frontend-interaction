@@ -17,7 +17,7 @@ const styles = {
   },
 };
 
-function Highlights({ data, totalExpense, totalBudget, rndExpense, date }) {
+function Highlights({ data, totalExpense, rndExpense, date, currencySymbol }) {
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
@@ -31,36 +31,29 @@ function Highlights({ data, totalExpense, totalBudget, rndExpense, date }) {
           }}
         >
           <Box>
-            <InputLabel sx={styles.label}>Total Budget</InputLabel>
+            <InputLabel sx={styles.label}>Total Expenses</InputLabel>
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.highlights?.[0]?.totalBudget?.toLocaleString() || ""}`}
+              value={`${currencySymbol} ${data?.highlights?.[0]?.totalExpense?.toLocaleString() || ""}`}
               disabled
             />
+
           </Box>
           <Box>
-            <InputLabel sx={styles.label}>Total Expenses Cumulated</InputLabel>
+            <InputLabel sx={styles.label}>R&D Expenses</InputLabel>
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`$ ${data?.highlights?.[0]?.totalExpense?.toLocaleString() || ""}`}
-              disabled
-            />
-          </Box>
-          <Box>
-            <InputLabel sx={styles.label}>R&D Expenses Cumulated</InputLabel>
-            <InputBase
-              type="text"
-              sx={styles.inputBase}
-              value={`$ ${data?.highlights?.[0]?.rndExpenseCumulative?.toLocaleString() || ""}`}
+              value={`${currencySymbol} ${data?.highlights?.[0]?.rndExpenseCumulative?.toLocaleString() || ""}`}
               disabled
             />
           </Box>
         </Box>
         <Box sx={{ px: 1 }}>
+
           <LineChart
-            totalBudget={totalBudget}
+            symbol={currencySymbol}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
             date={date}

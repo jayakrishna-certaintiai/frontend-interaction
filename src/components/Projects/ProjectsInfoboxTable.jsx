@@ -50,11 +50,11 @@ const styles = {
   },
 };
 
-function ProjectsInfoboxTable({ info, onSelectedChange }) {
+function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
   const handleClick = (tab) => {
-    console.log(tab);
     onSelectedChange(tab);
   };
+
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -63,12 +63,18 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
             <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>
-                  R&D Hours Cumulated
+                  Total hours
                 </TableCell>
                 <TableCell sx={styles.tableHeadCell}>
-                  R&D Expenses Cumulated
+                  R&D Potential(%)
                 </TableCell>
-                {useHasAccessToFeature("F018", "P000000003") ? (
+                <TableCell sx={styles.tableHeadCell}>
+                  Total Cost
+                </TableCell>
+                <TableCell sx={styles.tableHeadCell}>
+                  R&D Expense
+                </TableCell>
+                {/* {useHasAccessToFeature("F018", "P000000003") ? (
                   <TableCell
                     sx={{
                       ...styles.tableHeadCell,
@@ -85,18 +91,27 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   <TableCell sx={styles.tableHeadCell}>
                     Uncertain Hours
                   </TableCell>
-                )}
-                <TableCell sx={styles.tableHeadCell}>Client</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Project Manager</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Accounting Year</TableCell>
+                )} */}
+                <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
+                <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {info?.RnDHoursCumulative}
+                  {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
+                  {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {symbol}{`${info?.totalCosts?.toFixed(2).toLocaleString('en-US') || ""}`}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {symbol}{`${info?.rndExpense?.toFixed(2).toLocaleString('en-US') || ""}`}
+                </TableCell>
+                {/* <TableCell sx={styles.tableCell}>
                   {info?.RnDExpenseCumulative
                     ? `$` + Number(info?.RnDExpenseCumulative)?.toLocaleString()
                     : ""}
@@ -116,16 +131,11 @@ function ProjectsInfoboxTable({ info, onSelectedChange }) {
                   <TableCell sx={styles.tableCell}>
                     {info?.uncertainHoursCumulative}
                   </TableCell>
-                )}
+                )} */}
                 <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
-                <ContactTableCell
-                  id={info?.contactId}
-                  name={
-                    info?.firstName && info?.lastName
-                      ? info?.firstName + " " + info?.lastName
-                      : ""
-                  }
-                />
+                <TableCell sx={styles.tableCell}>
+                  {info?.spocName || ""}
+                </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.accountingYear}
                 </TableCell>

@@ -8,7 +8,7 @@ import TimesheetTableCell from "../Common/TimesheetTableCell";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
-  textAlign: "center",
+  textAlign: "left",
   fontSize: "13px",
   py: 1,
 };
@@ -26,32 +26,38 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>
-              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell> */}
             <TimesheetTableCell
-              name={row?.timesheetIdentifier}
+              name={row?.originalFileName}
               id={row?.timesheetId}
             />
-            <TableCell sx={cellStyle}>
-              {row?.month && row?.year ? row?.month + " " + row?.year : ""}
+            <TableCell sx={{...cellStyle, textAlign: "center"}}>
+              {row?.year ? `FY ${+(row?.year) - 1}-${row?.year.slice(-2)}` : ""}
+             
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>
+
+              {row?.status
+                ? row?.status
+                  .toLowerCase()
+                  .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                  .trim()
+                : ""}
+
+            </TableCell>
+            <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={{ ...cellLinkStyle, color: "#00A398" }}>
               <Link >{row?.uploadedBy || ""}</Link>
+            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
+              <Link>
+                <span style={{ color: "#FD5707", cursor: "pointer" }}>{row?.uploadedBy || ""}</span>
+              </Link>
             </TableCell>
-            <TableCell sx={cellStyle}>
-              {row.timesheetNonRnDHours || ""}
-            </TableCell>
-            <TableCell sx={cellStyle}>{row.timesheetRnDHours || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
-              {row.timesheetUncertainHours || ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398" }}>
-              {row.timesheetReconciledHours || ""}
+            <TableCell sx={{ ...cellStyle, textAlign: "right" }}>
+              <Link >{row?.totalhours?.toLocaleString('en-US') || ""}</Link>
             </TableCell>
           </TableRow>
         ))}

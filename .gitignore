@@ -6,12 +6,20 @@
 .pnp.js
 
 # testing
+.github*
 /coverage
 
 # dotenv environment variables file
 .env
+.env.local
+.env.qa
+.env.pre*
+.env.prod
 .env.test
 .env.production
+
+# vscode
+*vscode*
 
 # production
 /build

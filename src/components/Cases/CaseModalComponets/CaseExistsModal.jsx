@@ -1,28 +1,27 @@
 import { Box, Button, Modal, Typography } from "@mui/material";
-import { useEffect, useState } from "react";
 
 const style = {
     modalStyle: {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    width: 550,
-    bgcolor: 'background.paper',
-    boxShadow: 24,
-    pt: 2,
-    px: 4,
-    pb: 3,
-    borderRadius: '12px',
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: 550,
+        bgcolor: 'background.paper',
+        boxShadow: 24,
+        pt: 2,
+        px: 4,
+        pb: 3,
+        borderRadius: '12px',
     },
     caseIds: {
-        backgroundColor: '#808080', 
+        backgroundColor: '#808080',
         color: '#ffffff'
     }
-    
+
 };
 
-const CaseExitsModal = ({forceCaseAdd, isCaseExist, existCases, handleCaseExistModal}) => {
+const CaseExitsModal = ({ forceCaseAdd, isCaseExist, existCases, handleCaseExistModal }) => {
     const handleClose = () => {
         handleCaseExistModal(false);
     }

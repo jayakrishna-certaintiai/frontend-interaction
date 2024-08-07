@@ -1,4 +1,4 @@
-import { Table, TableContainer } from "@mui/material";
+import { CircularProgress, Table, TableContainer, TablePagination } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -11,15 +11,17 @@ import CompanyTableBody from "./CompanyTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { token_obj } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
-    "Client Name",
-    "Client ID",
-    "Projects",
-    "Portfolios",
+    "Account Name",
+    "Account ID",
+    "Total Projects",
     "Billing Country",
-    "Type",
+    "Total Expense",
+    "Total R&D Expense",
+    // "Send Interaction",
     "Primary Contact",
     "Phone",
     "Email Address",
@@ -47,7 +49,6 @@ const tableData = {
       phone: "(632) 782-2619",
       mail: "col.trisha@btca.com",
     },
-    // ...add more rows as needed
   ],
 };
 
@@ -57,16 +58,17 @@ function CompanyTableStack({
   getData,
   onApplyFilters,
   appliedFilters,
+  loading
 }) {
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const { currentState, setCurrentState } = useContext(ClientContext);
   const { pinnedObject } = usePinnedData();
   const [pinStates, setPinStates] = useState({
-    "All Clients": false,
+    "All Accounts": false,
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -77,18 +79,23 @@ function CompanyTableStack({
     setCurrentPage(newPage);
   };
 
+
+
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
     // setCurrentPage(1);
   };
-
+  const handleChangeRowsPerPage = (event) => {
+    setItemsPerPage(parseInt(event.target.value, 10));
+    setCurrentPage(0);
+  };
   const currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
 
   while (currentData?.length < itemsPerPage) {
-    currentData?.push({}); // Push an empty object or a placeholder object
+    currentData?.push({});
   }
 
   const handleUploadClick = () => {
@@ -101,23 +108,25 @@ function CompanyTableStack({
 
   const handleSearch = (input) => {
     setSearch(input);
-    // console.log(search)
+
   };
 
   useEffect(() => {
     if (data) {
+
       const filteredData = data?.filter(
-        (task) =>
-          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.primaryContact
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase()) ||
-          task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
-        // task?.reconcileRevision?.toString()?.includes(search)
-        // Add more conditions as needed
+        (task) => {
+          const id = task.companyIdentifier;
+          return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.primaryContact
+              ?.toLowerCase()
+              ?.includes(search?.toLowerCase()) ||
+            task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
@@ -130,7 +139,7 @@ function CompanyTableStack({
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Clients": pinnedObject.CLNT === "ALL",
+      "All Accounts": (!pinnedObject || !pinnedObject.CLNT || pinnedObject.CLNT === "ALL"),
       "Recently Viewed": pinnedObject.CLNT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -148,9 +157,9 @@ function CompanyTableStack({
         [selectedHeading]: !prevStates[selectedHeading],
       };
 
-      const allFalse = !newState["All Clients"] && !newState["Recently Viewed"];
+      const allFalse = !newState["All Accounts"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Clients"] = true;
+        newState["All Accounts"] = true;
       }
 
       return newState;
@@ -172,14 +181,13 @@ function CompanyTableStack({
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
       data: JSON.stringify({ pin: pinString }),
     };
 
     try {
       const response = await axios.request(config);
-      console.log("string:", pinString);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -192,11 +200,10 @@ function CompanyTableStack({
     );
 
     if (newState) {
-      const newStateValue = newState === "All Clients" ? "ALL" : "RV";
+      const newStateValue = newState === "All Accounts" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -208,9 +215,9 @@ function CompanyTableStack({
     <>
       <TableIntro
         heading={
-          pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+          (!pinnedObject || !pinnedObject?.CLNT || pinnedObject?.CLNT?.toUpperCase() === "ALL") ? "All Accounts" : "Recently Viewed"
         }
-        btnName={"New Client"}
+        btnName={"New Account"}
         page={"company"}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}
@@ -218,7 +225,7 @@ function CompanyTableStack({
         onUploadClick={handleUploadClick}
         onSearch={handleSearch}
         latestUpdateTime={latestUpdateTime}
-        items={["All Clients", "Recently Viewed"]}
+        items={["All Accounts", "Recently Viewed"]}
         onApplyFilters={onApplyFilters}
         appliedFilters={appliedFilters}
         createPermission={useHasAccessToFeature("F005", "P000000007")}
@@ -235,12 +242,46 @@ function CompanyTableStack({
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
-          <CompanyTableBody
+          {!loading && <CompanyTableBody
             filledRows={currentData}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
           />
+          }
         </Table>
+        {loading && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "50px",
+              minHeight: "380px",
+            }}
+          >
+            <CircularProgress sx={{ color: "#00A398" }} />
+          </div>
+        )}
+        {currentData.length === 0 && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "50px",
+              minHeight: "380px",
+            }}
+          >
+            No Account found.
+          </div>
+        )}
+        {/* <TablePagination
+          rowsPerPageOptions={[10, 25, 50, 100]}
+          component="div"
+          count={data?.length}
+          rowsPerPage={itemsPerPage}
+          page={currentPage}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+        /> */}
       </TableContainer>
       <CustomPagination
         currentPage={currentPage}

@@ -2,6 +2,8 @@ import axios from "axios";
 import React, { createContext, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
+import { Authorization_header } from "../utils/helper/Constant";
+import { useAuthContext } from "./AuthProvider";
 
 export const ClientContext = createContext();
 
@@ -9,7 +11,7 @@ export const ClientProvider = ({ children }) => {
   const { pinnedObject } = usePinnedData();
   const [clientData, setClientData] = useState([]);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [clientFilters, setClientFilters] = useState({
     location: "",
     NoOfProjects: [1, 500],
@@ -18,13 +20,15 @@ export const ClientProvider = ({ children }) => {
   const [clearClientFilterTrigger, setClearClientFilterTrigger] =
     useState(false);
   const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
-  const [currentState, setCurrentState] = useState(pinnedObject?.CLNT);
+  const [currentState, setCurrentState] = useState(pinnedObject?.CLNT || "All");
+  const { logout } = useAuthContext();
 
   const triggerClientClearFilters = () => {
     setClearClientFilterTrigger((prev) => !prev);
   };
 
   const fetchClientData = async (options = {}) => {
+    setLoading(true);
     const queryParams = new URLSearchParams();
     if (options.companyType)
       queryParams.append("companyType", options.companyType);
@@ -40,12 +44,15 @@ export const ClientProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
       "userid"
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
-    setLoading(true);
     try {
-      const response = await axios.get(url);
-      setClientData(response.data.data);
+      const response = await axios.get(url, Authorization_header());
+      setClientData(response?.data?.data);
+      setLoading(false);
     } catch (error) {
       console.error(error);
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
       setError(error.toString());
     } finally {
       setLoading(false);

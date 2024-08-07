@@ -3,6 +3,7 @@ import { Box, Typography } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const AccYears = [
   "2010",
@@ -72,15 +73,15 @@ function BasicDetails({
 
   useEffect(() => {
     const fetchData = async () => {
-      
+
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`
+          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`, Authorization_header()
         );
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`
+          `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`, Authorization_header()
         );
-        // console.log(response.data.data);
+
         setContacts(response.data.data);
         setPortfolios(response1.data.data);
       } catch (error) {
@@ -88,7 +89,7 @@ function BasicDetails({
       }
     };
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
   return (
     <Box sx={styles.flexBox}>
       <Typography sx={styles.textStyle}>Basic Details</Typography>
@@ -125,7 +126,7 @@ function BasicDetails({
         </Box>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
-            label="Client"
+            label="Account"
             value={editedValues.companyId}
             onChange={(e) => handleEditChange("companyId", e.target.value)}
             disabled={!editMode}
@@ -151,8 +152,8 @@ function BasicDetails({
             }))}
           />
           <EditableInput
-            label="Project Manager"
-            value={editedValues.projectManager}
+            label="SPOC Name"
+            value={editedValues.spocName}
             onChange={(e) =>
               handleEditChange("projectManagerId", e.target.value)
             }
@@ -192,7 +193,7 @@ function BasicDetails({
             }))}
           />
           <EditableInput
-            label="Accounting Year"
+            label="Fiscal Year"
             value={editedValues.accountingYear}
             onChange={(e) => handleEditChange("accountingYear", e.target.value)}
             disabled={!editMode}

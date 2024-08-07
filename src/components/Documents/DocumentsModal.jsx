@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Modal, Button, Box, Typography, Paper } from "@mui/material";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { BaseURL } from "../../constants/Baseurl";
@@ -7,6 +7,7 @@ import ClientSelect from "./ModalComponents/ClientSelect";
 import ProjectSelect from "./ModalComponents/ProjectSelect";
 import DocumentTypeSelect from "./ModalComponents/DocumentSelect";
 import FileUploadBox from "./ModalComponents/FileUploadBox ";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   flexBoxItem: {
@@ -121,6 +122,12 @@ const DocumentsModal = ({
   const [clientError, setClientError] = useState("");
   const [docTypeError, setDocTypeError] = useState("");
   const [uploadError, setUploadError] = useState("");
+  const company_ref = useRef();
+  const project_ref = useRef();
+
+
+  company_ref.current = comName;
+  project_ref.current = projName;
 
   const isValidFileType = (file) => {
     return [".xlsx", ".pdf", ".docx"].some((type) => file.name.endsWith(type));
@@ -133,7 +140,7 @@ const DocumentsModal = ({
 
     let isValid = true;
     if (!company) {
-      setClientError("Client is required");
+      setClientError("Account is required");
       isValid = false;
     }
     if (!doc) {
@@ -145,23 +152,23 @@ const DocumentsModal = ({
       let relatedTo;
       if (page === "project") {
         relatedTo = "projects";
-      } else if (page === "company") {
-        relatedTo = "clients";
+      } else if (page === "account") {
+        relatedTo = "accounts";
       } else {
-        relatedTo = isProjectEnabled && projectId ? "projects" : "clients";
+        relatedTo = isProjectEnabled && projectId ? "projects" : "accounts";
       }
 
       let relationId;
       if (page === "project") {
         relationId = projId;
-      } else if (page === "company") {
+      } else if (page === "account") {
         relationId = comId;
       } else {
         relationId = isProjectEnabled && projectId ? projectId : companyId;
       }
       const submissionData = {
         files,
-        companyId: page === "company" || page === "project" ? comId : companyId,
+        companyId: page === "account" || page === "project" ? comId : companyId,
         doc,
         relatedTo,
         relationId,
@@ -169,26 +176,31 @@ const DocumentsModal = ({
 
       handleSubmit(submissionData)
         .then(() => {
-          resetForm();
+          // resetForm();
         })
         .catch((error) => {
           console.error("Submission error", error);
         });
     } else {
-      console.log("Error: Missing required submission data.");
+
     }
   };
 
   const resetForm = () => {
     setFiles([]);
     setFileNames([]);
-    setCompany("");
-    setCompanyId(null);
-    setProject("");
-    setProjectId(null);
+    // setCompany("");
+    // setCompanyId(null);
+    // setProject("");
+    // setProjectId(null);
     setDoc("");
     setIsProjectEnabled(false);
   };
+
+  const handleSelectClient = (name) => {
+    setCompanyId(clients.filter(c => c.companyName === name).companyId);
+    setCompany(name)
+  }
 
   const handleCheckboxChange = (event) => {
     setIsProjectEnabled(event.target.checked);
@@ -238,14 +250,17 @@ const DocumentsModal = ({
     );
   }, [company, project]);
 
+  useEffect(() => {
+  }, [companyId])
+
   const fetchProjects = async (id) => {
     try {
       const response = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${id}/get-projects-by-company`
+        )}/${id}/get-projects-by-company`, Authorization_header()
       );
-      setCompanyProjects(response.data.data);
+      setCompanyProjects(response?.data?.data);
     } catch (error) {
       console.error("Error fetching projects:", error);
     }
@@ -262,12 +277,14 @@ const DocumentsModal = ({
 
   useEffect(() => {
     // If comId is provided, use it to fetch projects directly
-    if (comId) {
+    if (comId && comId != undefined) {
       fetchProjects(comId);
-    } else if (companyId) {
+    } else if (companyId && companyId != undefined) {
       fetchProjects(companyId);
+    } else if (company_ref) {
+      fetchProjects(company_ref);
     }
-  }, [comId, companyId]);
+  }, [comId, companyId, company_ref]);
 
   // Disable ClientSelect if comName (or comId) is provided or type is "reupload"
   const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
@@ -275,7 +292,7 @@ const DocumentsModal = ({
   const isProjectSelectDisabled =
     !!projName || !!projId || !isProjectEnabled || type === "reupload";
 
-  console.log("props:", company);
+
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
@@ -301,20 +318,22 @@ const DocumentsModal = ({
         <Box sx={styles.flexBoxItem}>
           <ClientSelect
             clients={clients}
-            company={company}
-            setCompany={setCompany}
+            company={page === "project" ? company_ref.current : company}
+            setCompany={handleSelectClient}
             disabled={isClientSelectDisabled}
             error={clientError}
+            purpose="documents"
           />
-          {!(page === "company") && (
+          {!(page === "account") && (
             <ProjectSelect
               isProjectEnabled={isProjectEnabled}
               handleCheckboxChange={handleCheckboxChange}
               companyProjects={companyProjects}
-              project={project}
+              project={page === "project" ? project_ref.current : project}
               setProject={setProject}
               disabled={isProjectSelectDisabled}
               page={page}
+              purpose="documents"
             />
           )}
           <DocumentTypeSelect

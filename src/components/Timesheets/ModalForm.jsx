@@ -59,7 +59,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    flexDirection:"column",
+    flexDirection: "column",
   },
   buttonStyle: {
     mr: 1,
@@ -120,7 +120,7 @@ const ModalForm = ({
         year: data?.year,
       });
     } else {
-      console.log("error");
+
     }
   };
 
@@ -154,14 +154,12 @@ const ModalForm = ({
   const monthYearOptions = [];
 
   for (let year = 2020; year <= 2026; year++) {
-    months.forEach((month) => {
+    months?.forEach((month) => {
       monthYearOptions.push(`${month.substring(0, 3)} ${year}`);
     });
   }
 
-  useEffect(() => {
-    console.log("file:", file);
-  }, [file]);
+
 
   const handleFileDrop = (event) => {
     event.preventDefault();
@@ -194,7 +192,7 @@ const ModalForm = ({
         </Typography>
         <Box sx={styles.flexBoxItem}>
           <Box>
-            <InputLabel sx={styles.label}>Client</InputLabel>
+            <InputLabel sx={styles.label}>Account</InputLabel>
             <Select
               value={type === "reupload" ? data?.companyId : company}
               onChange={(e) => setCompany(e.target.value)}

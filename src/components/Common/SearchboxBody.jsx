@@ -39,10 +39,10 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
       page === "workbench"
         ? "reconcileId"
         : page === "activity"
-        ? "interactionID"
-        : page === "cases"
-        ? "caseId"
-        : `${page}Id`;
+          ? "interactionID"
+          : page === "cases"
+            ? "caseId"
+            : `${page}Id`;
     const selectedId = data?.[index]?.[idKey];
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.set(page + "Id", selectedId);
@@ -52,8 +52,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
       return i === index;
     });
     handleSelectedCase(sCase[0]);
-    console.log("selected Index :", index);
-    console.log(sCase[0]);
+
   };
 
   const initialIndex = useMemo(() => {
@@ -62,10 +61,10 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
       page === "workbench"
         ? "reconcileId"
         : page === "activity"
-        ? "interactionID"
-        : page === "cases"
-        ? "caseId"
-        : `${page}Id`;
+          ? "interactionID"
+          : page === "cases"
+            ? "caseId"
+            : `${page}Id`;
     if (specificId) {
       return data?.findIndex((item) => item?.[idKey] === specificId);
     }
@@ -85,10 +84,10 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
           page === "workbench"
             ? "reconcileId"
             : page === "activity"
-            ? "interactionID"
-            : page === "cases"
-            ? "caseId"
-            : `${page}Id`;
+              ? "interactionID"
+              : page === "cases"
+                ? "caseId"
+                : `${page}Id`;
         const newIndex = data?.findIndex((item) => item[idKey] === specificId);
         setSelectedIndex(newIndex >= 0 ? newIndex : 0);
       } else {
@@ -116,9 +115,9 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
               <span style={styles.projectTypography}>
                 {typeof item?.[fieldMapping?.Field1] === "string"
                   ? item?.[fieldMapping?.Field1]?.substring(0, 15) +
-                    (page === "workbench" || page === "cases"
-                      ? ""
-                      : item?.lastName && page !== "timesheet"
+                  (page === "workbench" || page === "cases"
+                    ? ""
+                    : item?.lastName && page !== "timesheet"
                       ? " " + item?.lastName
                       : "")
                   : ""}
@@ -128,7 +127,7 @@ function SearchboxBody({ data, fieldMapping, onItemSelected, page }) {
               <span style={styles.detailText}>
                 {typeof item?.[fieldMapping?.Field2] === "string"
                   ? item?.[fieldMapping?.Field2] +
-                    (page === "workbench" ? " hours" : "")
+                  (page === "workbench" ? " hours" : "")
                   : ""}
               </span>
             )}

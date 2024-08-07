@@ -296,13 +296,7 @@ function FilterPanel({
     }
   }, [timesheetFilterState]);
 
-  useEffect(() => {
-    console.log("timesheetFilterState", timesheetFilterState);
-  }, [timesheetFilterState]);
 
-  useEffect(() => {
-    console.log("timesheetOptions", timesheetOptions);
-  }, [timesheetOptions]);
 
   let workbenchOptions;
   useEffect(() => {
@@ -541,9 +535,9 @@ function FilterPanel({
     if (page === "project") {
       onApplyFilters(projectsOptions);
     }
-    if (page === "company") {
-      onApplyFilters(clientOptions);
-    }
+    // if (page === "company") {
+    //   onApplyFilters(clientOptions);
+    // }
     if (page === "timesheet") {
       onApplyFilters(timesheetOptions);
     }
@@ -555,7 +549,7 @@ function FilterPanel({
     }
     if (page === "activity") {
       onApplyFilters(activityOptions);
-      console.log("options:", activityOptions);
+
     }
     if (page === "user management") {
       onApplyFilters(userOptions);
@@ -579,7 +573,7 @@ function FilterPanel({
         }}
       >
         <Typography sx={styles.title}>
-          {page === "company" ? "Client" : page} Filters
+          {page === "company" ? "Account" : page} Filters
         </Typography>
         <CancelIcon
           sx={{
@@ -615,7 +609,7 @@ function FilterPanel({
               documentType={documentType}
             />
           )}
-          {page === "company" && <CompanyFilters />}
+          {/* {page === "company" && <CompanyFilters />} */}
           {page === "workbench" && <WorkbenchFilters />}
           {page === "timesheet" && <TimesheetFilters clientData={clientList} />}
           {page === "contact" && <ContactFilters />}

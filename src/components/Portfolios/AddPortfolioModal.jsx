@@ -24,9 +24,10 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
-import { ClientContext } from "../../context/ClientContext";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { FilterListContext } from "../../context/FiltersListContext";
+import ProjectTableCell from "../Common/ProjectTableCell";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   flexBoxItem: {
@@ -148,9 +149,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
   const [companyVal, setCompanyVal] = useState(false);
   const [projectVal, setProjectVal] = useState(false);
 
-  useEffect(() => {
-    console.log("selected", selected);
-  }, [selected]);
+
 
   const fetchData = async () => {
     setLoading(true);
@@ -248,7 +247,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
 
       toast.promise(
         (async () => {
-          const response = await axios.post(apiUrl, data);
+          const response = await axios.post(apiUrl, data, Authorization_header());
           if (response.data.success) {
             fetchParentData();
             setPortfolioName("");
@@ -356,7 +355,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
           </Box>
           <Box>
             <InputLabel sx={styles.label}>
-              Client<span style={{ color: "#FD5707" }}>*</span>
+              Account<span style={{ color: "#FD5707" }}>*</span>
             </InputLabel>
             <Select
               required
@@ -489,9 +488,7 @@ const AddPortfolioModal = ({ open, handleClose, fetchParentData }) => {
                         >
                           {row?.projectName || ""}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
-                          {row?.projectId || ""}
-                        </TableCell>
+                        <ProjectTableCell id={row?.projectId} name={row?.projectId || ""} />
                       </TableRow>
                     );
                   })}

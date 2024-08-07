@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
 import CaseSurveyListing from "./CaseSurveyListing";
@@ -10,6 +10,8 @@ import { CaseContext } from "../../../context/CaseContext";
 import toast, { Toaster } from "react-hot-toast";
 import SurveyInfoboxTable from "./SurveyInfoboxTable";
 import SearchIcon from "@mui/icons-material/Search";
+import { Authorization_header} from "../../../utils/helper/Constant";
+import SpocIncludeProjectsModal from "../SpocIncludeProjectsModal";
 
 
 const styles = {
@@ -112,7 +114,13 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [loading, setLoading] = useState(false);
     const [caseSurveyDetails, setCaseSurveyDetails] = useState(null);
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
-    const [search, setSearch] = useState();
+    const [search, setSearch] = useState("");
+    const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
+    const [unsentSurveyList, setUnsentSurveyList] = useState([]);
+    const [spocUpdateList, setSpocUpdateList] = useState([]);
+    const UpdatePurposeRef = useRef();
+
+    UpdatePurposeRef.current = "Surveys"
 
     useEffect(() => {
         if (Array.isArray(caseSurveysList)) {
@@ -125,6 +133,12 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
     }
+
+   
+
+    useEffect(() => {
+        
+    }, [showUpdateSpocModal])
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -140,12 +154,20 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setPage(0);
     };
 
+    const handleSpocShow = () => {
+        setShowUpdateSpocModal(true);
+    };
+
+    const handleSpocClose = () => {
+        setShowUpdateSpocModal(false);
+    }
+
     const fetchAddedCaseProjects = async () => {
         setCaseProjects([]);
         try {
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-                }/projects`
+                }/projects`,Authorization_header()
             );
             setCaseProjects(response?.data?.data);
         } catch (error) {
@@ -158,9 +180,11 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         setLoading(true);
         try {
             const response = await axios.get(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`,Authorization_header()
             );
+            // console.log("response :", response);
             setCaseSurveysList(response?.data?.data.data);
+            setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
             const count = response?.data?.data?.counts;
             setCaseSurveyDetails({ totalSurveysSent: count?.totalSurveysSent, totalSurveysNotSent: count?.totalSurveysNotSent, totalResponsesReceived: count?.totalResponsesReceived, totalRemindersSent: count?.totalRemindersSent });
             setLoading(false);
@@ -175,6 +199,14 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         fetchSurveyList();
         fetchAddedCaseProjects();
     }, [detailedCase?.caseId]);
+
+    useEffect(() => {
+        setSpocUpdateList([...unsentSurveyList, ...caseSurveysList]);
+    }, [unsentSurveyList, caseSurveysList])
+    
+    useEffect(() => {
+        console.log("Spoc Upadte list in CaseSurveysTab :", spocUpdateList);
+    }, [spocUpdateList])
 
     const handleUploadClick = (val) => {
         setSelectedEmail(val);
@@ -201,9 +233,9 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         try {
             const res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
                 "userid"
-            )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects });
+            )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects }, Authorization_header());
             toast.dismiss();
-            toast.success("Survey send successfully...");
+            toast.success("Survey sent successfully...");
             fetchSurveyList();
             setCode(true);
         } catch (error) {
@@ -217,21 +249,20 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     useEffect(() => {
         if (caseSurveysList) {
             const searchText = search?.trim();
-            const filteredData = caseSurveysList?.filter(
-                (task) =>
-                    task?.surveyCode?.toLowerCase()?.includes(searchText?.toLowerCase()) ||
-                    task?.projectId?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.projectName?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.sendTo?.toLowerCase().toString()?.includes(searchText?.toLowerCase()) ||
-                    task?.status?.toLowerCase().toString()?.includes(searchText?.toLowerCase())
-            );
+            const filteredData = caseSurveysList?.filter((task) => {
+                const values = Object.values(task);
+                const bools = values?.filter((value) => {
+                    return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()));
+                });
+                return bools.length;
+            })
             setFilteredSurvey(filteredData);
         }
-    }, [search]);
+    }, [search])
 
     return (
         <>
-
+       
             <Box>
                 <Box
                     sx={{
@@ -261,6 +292,15 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 alignItems: "right"
                             }}
                         />
+                        <Box sx={{display: "flex", justifyContent: "space-between", width: "25%"}}>
+                        <Button
+                            variant="contained"
+                            sx={styles.uploadButtonStyle}
+                            onClick={handleSpocShow}
+                            setSelectedEmail={selectedEmail}
+                        >
+                            Update SPOC
+                        </Button>
                         <Button
                             variant="contained"
                             sx={styles.uploadButtonStyle}
@@ -269,6 +309,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                         >
                             Send Surveys
                         </Button>
+                        </Box>
                     </Box>
 
                     <Box>
@@ -324,6 +365,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
+            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleSpocClose} updatePurpose={UpdatePurposeRef.current} projects={spocUpdateList} postUpdate={fetchSurveyList} />
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />

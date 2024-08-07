@@ -8,9 +8,17 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
-  py: 0.5,
+  py: 1.5,
   fontSize: "12px",
 };
+const currencyCellStyle = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  textAlign: "right",
+  py: 1.5,
+  fontSize: "12px",
+};
+
 
 const cellLinkStyle = {
   ...cellStyle,
@@ -19,36 +27,25 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function TeamTableBody({ filledRows, rowsPerPage }) {
-  const rows = Array.from(
-    { length: rowsPerPage || 10 },
-    (_, index) => filledRows?.[index] || null
-  );
+function TeamTableBody({ filledRows, rowsPerPage, symbol }) {
+  // const rows = Array.from(
+  //   { length: rowsPerPage || 10 },
+  //   (_, index) => filledRows?.[index] || null
+  // );
 
   return (
     <>
       <TableBody>
-        {rows?.map((row, rowIndex) => (
+        {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>{rowIndex + 1 || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {/* <Link to="/projects/info"> */}
-                {row?.contactFirstName && row?.contactLastName
-                  ? row.contactFirstName + " " + row.contactLastName
-                  : ""}
-              {/* </Link> */}
+              {row?.contactFirstName && row?.contactFirstName + " " + row?.contactLastName}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.companyName || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textTransform:"capitalize"}}>{row?.status || ""}</TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.startDate) || ""}</TableCell>
-            <TableCell sx={cellStyle}>{FormatDatetime(row?.EndDate) || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.contactEmail || ""}</TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.contactFirstName && <MoreVertIcon sx={{ color: "#9F9F9F" }} />}
-            </TableCell>
+            <TableCell sx={currencyCellStyle}>{`${symbol}${row?.hourlyRate?.toLocaleString('en-US') || ""} `}</TableCell>
+            <TableCell sx={cellStyle}>{row?.totalHours?.toLocaleString('en-US') || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.rndHours?.toLocaleString('en-US') || ""}</TableCell>
+            <TableCell sx={currencyCellStyle}>{`${symbol}${row?.rndCost?.toLocaleString('en-US') || ""}`}</TableCell>
           </TableRow>
         ))}
       </TableBody>

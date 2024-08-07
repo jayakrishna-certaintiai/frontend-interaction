@@ -6,13 +6,13 @@ export const fetchCitiesForStateAndCountry = async (country, state) => {
       "https://countriesnow.space/api/v0.1/countries/state/cities",
       {
         country: country,
-        state: state,
+        state: state
       }
     );
     if (response?.data && response?.data?.data) {
       return response?.data?.data;
     } else {
-      console.log("No cities data received");
+
       return [];
     }
   } catch (error) {

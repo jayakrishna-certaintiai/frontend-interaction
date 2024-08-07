@@ -66,7 +66,7 @@ const styles = {
 const tableData = {
   columns: [
     "Name",
-    "Client",
+    "Account",
     "Title",
     "User Role",
     "Status",
@@ -176,7 +176,7 @@ function UserManagement() {
 
   useEffect(() => {
     fetchUsers();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   let currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
@@ -245,12 +245,7 @@ function UserManagement() {
     setIsUserFilterApplied(false);
   };
 
-  console.log(
-    "applied filters:",
-    appliedFilterState,
-    "user filters:",
-    userFilterState
-  );
+
   return (
     <>
       <Box sx={{ display: "flex", flexDirection: "column", mb: 1 }}>
@@ -286,18 +281,18 @@ function UserManagement() {
                   }
                   sx={styles.inputStyle}
                 />
-                <HiFilter
+                {/* <HiFilter
                   style={styles.filterDownloadStyle}
                   onClick={handleFilterClick}
-                />
-                {filterPanelOpen && (
+                /> */}
+                {/* {filterPanelOpen && (
                   <FilterPanel
                     handleClose={handleFilterClose}
                     open={filterPanelOpen}
                     page={"user management"}
                     onApplyFilters={applyFiltersAndFetch}
                   />
-                )}
+                )} */}
               </>
             )}
           </Box>

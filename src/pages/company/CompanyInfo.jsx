@@ -1,11 +1,10 @@
+
 import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import CompanyInfoboxTable from "../../components/Companies/CompanyInfoboxTable";
 import CompanySearchboxBody from "../../components/Companies/CompanySearchboxBody";
 import CompanyContacts from "../../components/CompanyDetails/CompanyContacts";
@@ -28,6 +27,9 @@ import {
 import { FilterListContext } from "../../context/FiltersListContext";
 import CompanyUsers from "../../components/CompanyDetails/CompanyUsers";
 import { UserManagementContext } from "../../context/UserManagementContext";
+import { Authorization_header } from "../../utils/helper/Constant";
+import Financial from "../../components/Projects/Financial";
+import Graph from "../../components/CompanyDetails/Graph";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -37,14 +39,12 @@ const fieldMapping = {
 
 function CompanyInfo() {
   const arr = [
-    { name: "Highlights", isAuth: useHasAccessToFeature("F006", "P000000003") },
+    { name: "Highlights", isAuth: useHasAccessToFeature("F014", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F007", "P000000003") },
-    { name: "Contacts", isAuth: useHasAccessToFeature("F011", "P000000003") },
+    { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    { name: "Users", isAuth: true },
-    { name: "Workflows", isAuth: useHasAccessToFeature("F009", "P000000003") },
-    { name: "Configuration", isAuth: true },
+    // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
@@ -58,8 +58,9 @@ function CompanyInfo() {
   const [companyHighlights, setCompanyHighlights] = useState(null);
   const [totalBudget, setTotalBudget] = useState(null);
   const [totalExpense, setTotalExpense] = useState(null);
-  const [rndExpense, setRndExpense] = useState(null);
+  const [rndExpenseCumulative, setRndExpenseCumulative] = useState(null);
   const [date, setDate] = useState(null);
+  const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
@@ -83,7 +84,7 @@ function CompanyInfo() {
     currentState,
   } = useContext(ClientContext);
   const [pinStates, setPinStates] = useState({
-    "All Clients": false,
+    "All Accounts": false,
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -93,7 +94,6 @@ function CompanyInfo() {
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
     setData(selectedItemData);
   };
   const companyId = data?.companyId;
@@ -104,8 +104,7 @@ function CompanyInfo() {
         clients: [companyId],
       };
       fetchUsers(options);
-      console.log("options:", options);
-      console.log("user data:", fetchUsers(options));
+
     } else {
       fetchUsers();
     }
@@ -133,9 +132,9 @@ function CompanyInfo() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
+      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Accounts"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
@@ -166,7 +165,7 @@ function CompanyInfo() {
       const response1 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${companyId}/get-company-details`
+        )}/${companyId}/get-company-details`, Authorization_header()
       );
       setCompanyDetails(response1.data.data);
     } catch (error) {
@@ -179,7 +178,7 @@ function CompanyInfo() {
       const response2 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem(
           "userid"
-        )}/${companyId}/get-contacts-by-company`
+        )}/${companyId}/get-contacts-by-company`, Authorization_header()
       );
       setCompanyContacts(response2.data.data);
     } catch (error) {
@@ -192,7 +191,7 @@ function CompanyInfo() {
       const response3 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header()
       );
       setCompanyProjects(response3.data.data);
     } catch (error) {
@@ -202,9 +201,9 @@ function CompanyInfo() {
   const fetchCompanyHighlights = async () => {
     try {
       const response4 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-highlights`, Authorization_header()
       );
-      console.log(response4.data.data);
+
       setCompanyHighlights(response4.data.data);
       if (response4.data.data && response4.data.data.kpi) {
         setTotalBudget(
@@ -213,22 +212,26 @@ function CompanyInfo() {
         setTotalExpense(
           response4.data.data?.kpi?.map((item) => parseFloat(item?.totalExpense))
         );
-        setRndExpense(
+        setRndExpenseCumulative(
           response4.data.data?.kpi?.map((item) => parseFloat(item?.rndExpenseCumulative))
         );
         setDate(
-          response4.data.data.kpi.map((item) => `${item.month}/${item.year}`)
+          response4.data.data.kpi.map((item) => { return ({ year: item.year, month: item.month }) })
         );
       }
     } catch (error) {
       console.error(error);
     }
-  };  
+  };
+
+  useEffect(() => {
+    fetchCompanyContacts();
+  }, [localStorage?.getItem("keys")])
 
   useEffect(() => {
     if (companyId) {
-      fetchCompanyDetails();
       fetchCompanyContacts();
+      fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
     } else {
@@ -239,22 +242,24 @@ function CompanyInfo() {
   useEffect(() => {
     fetchDocuments({
       companyIds: [companyId],
+      relationId: companyId,
+      relatedTo: "accounts"
     });
     setShouldRefetch(false);
   }, [companyId, shouldRefetch]);
 
-  const processData = (dates, totalBudgets, totalExpenses, rndExpenses) => {
+  const processData = (dates, totalBudgets, totalExpenses, rndExpenseCumulative) => {
     // Step 1: Combine the arrays into a single arr ay of objects
     const combinedArray = dates?.map((date, index) => ({
       date: date,
       totalBudget: totalBudgets[index],
       totalExpense: totalExpenses[index],
-      rndExpense: rndExpenses[index],
+      rndExpenseCumulative: rndExpenseCumulative[index],
     }));
 
     // Step 2: Convert the date strings into Date objects for sorting
     combinedArray?.forEach((item) => {
-      const [month, year] = item?.date?.split("/");
+      const [month, year] = [item?.date?.month, item?.date?.month];
       item.sortableDate = new Date(year, month - 1);
     });
 
@@ -264,30 +269,29 @@ function CompanyInfo() {
     // Step 4: Separate the combined array back into individual arrays
     const sortedDates = combinedArray?.map(
       (item) =>
-        `${
-          item?.sortableDate?.getMonth() + 1
+        `${item?.sortableDate?.getMonth() + 1
         }/${item?.sortableDate?.getFullYear()}`
     );
     const sortedTotalBudgets = combinedArray?.map((item) => item?.totalBudget);
     const sortedTotalExpenses = combinedArray?.map(
       (item) => item?.totalExpense
     );
-    const sortedRndExpenses = combinedArray?.map((item) => item?.rndExpense);
+    const sortedRndExpenseCumulative = combinedArray?.map((item) => item?.rndExpenseCumulative);
 
     return {
       sortedDates,
       sortedTotalBudgets,
       sortedTotalExpenses,
-      sortedRndExpenses,
+      sortedRndExpenseCumulative,
     };
   };
 
   // Call the function with the arrays
-  const sortedData = processData(date, totalBudget, totalExpense, rndExpense);
+  const sortedData = processData(date, totalBudget, totalExpense, rndExpenseCumulative);
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(search);
+
   };
 
   useEffect(() => {
@@ -344,7 +348,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Clients": pinnedObject.CLNT === "ALL",
+      "All Accounts": pinnedObject.CLNT === "ALL",
       "Recently Viewed": pinnedObject.CLNT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -362,9 +366,9 @@ function CompanyInfo() {
         [selectedHeading]: !prevStates[selectedHeading],
       };
 
-      const allFalse = !newState["All Clients"] && !newState["Recently Viewed"];
+      const allFalse = !newState["All Accounts"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Clients"] = true;
+        newState["All Accounts"] = true;
       }
 
       return newState;
@@ -392,7 +396,7 @@ function CompanyInfo() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -405,17 +409,21 @@ function CompanyInfo() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Clients" ? "ALL" : "RV";
+      const newStateValue = newState === "All Accounts" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
         });
     }
   }, [pinStates]);
+
+  const codePoint = parseInt(details?.overview[0]?.currencySymbol, 16);
+
+
+  const currencySymbol = String.fromCharCode(codePoint);
 
   return (
     <>
@@ -436,12 +444,12 @@ function CompanyInfo() {
         >
           <SearchboxHeader
             type={
-              pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+              pinnedObject?.CLNT === "ALL" ? "All Accounts" : "Recently Viewed"
             }
             onSearch={handleSearch}
             data={filteredRows}
             latestUpdateTime={latestUpdateTime}
-            items={["All Clients", "Recently Viewed"]}
+            items={["All Accounts", "Recently Viewed"]}
             page="company"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F005", "P000000009")}
@@ -479,7 +487,7 @@ function CompanyInfo() {
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "66%",
+                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -488,15 +496,21 @@ function CompanyInfo() {
                 first={arr[0]?.name}
                 onSelectedChange={handleSelectedTab}
               />
-              {useHasAccessToFeature("F006", "P000000003") &&
+
+              {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
-                  <Highlights
-                    data={companyHighlights}
-                    totalBudget={sortedData?.sortedTotalBudgets}
-                    totalExpense={sortedData?.sortedTotalExpenses}
-                    rndExpense={sortedData?.sortedRndExpenses}
-                    date={sortedData?.sortedDates}
-                  />
+                  <>
+                    <Graph
+                      symbol={companyDetails?.primaryCurrency}
+                      data={details?.overview}
+                      info={details?.overview[0]}
+                      totalExpense={totalExpense}
+                      rndExpenseCumulative={rndExpenseCumulative}
+                      date={date}
+                      latestUpdateTime={latestDetailUpdateTime}
+                      modifiedBy={details?.modifiedBy}
+                    />
+                  </>
                 )}
               {useHasAccessToFeature("F007", "P000000003") &&
                 selectedTab === "Details" && (
@@ -507,7 +521,7 @@ function CompanyInfo() {
                   />
                 )}
               {useHasAccessToFeature("F011", "P000000003") &&
-                selectedTab === "Contacts" && (
+                selectedTab === "Employees" && (
                   <CompanyContacts
                     data={companyContacts}
                     latestUpdateTime={latestContactUpdateTime?.difference}
@@ -526,11 +540,6 @@ function CompanyInfo() {
                     fetchCompanyProjects={fetchCompanyProjects}
                   />
                 )}
-              {useHasAccessToFeature("F009", "P000000003") &&
-                selectedTab === "Workflows" && <ComingSoonTab />}
-              {/* {selectedTab === "Users" && <ComingSoonTab />} */}
-              {selectedTab === "Configuration" && <ComingSoonTab />}
-              {/* {useHasAccessToFeature("F006", "P000000003") && selectedTab === "Workflows" && <CompanyWorkflows />} */}
               {useHasAccessToFeature("F010", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
@@ -543,7 +552,7 @@ function CompanyInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {selectedTab === "Users" && (
+              {/* {selectedTab === "Users" && (
                 <CompanyUsers
                   userList={userList}
                   latestUpdateTime={latestUserUpdateTime?.difference}
@@ -551,18 +560,7 @@ function CompanyInfo() {
                   fetchUsers={fetchUsers}
                   companyId={companyId}
                 />
-              )}
-              {/* {selectedTab === "Configuration" && <Configuration />} */}
-            </Paper>
-            <Paper
-              sx={{
-                borderRadius: "20px",
-                width: "34%",
-                height: "70vh",
-                boxShadow: "0px 3px 6px #0000001F",
-              }}
-            >
-              <SidePanelHeader  type="clients" id={companyId} />
+              )} */}
             </Paper>
           </Box>
         </Box>

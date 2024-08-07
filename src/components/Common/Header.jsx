@@ -199,10 +199,7 @@ function Header() {
         >
           <Box sx={{ ...flexBoxStyle, display: "inline" }}>
             <Typography sx={greetingTextStyle}>
-              {localStorage
-                .getItem("userName")
-                .split(" ")
-                .map((el) => " " + el.charAt(0).toUpperCase() + el.slice(1))}
+              {localStorage?.getItem("userName")?.split(" ")?.map((el) => " " + el.charAt(0)?.toUpperCase() + el?.slice(1))}
             </Typography>
           </Box>
           <Link

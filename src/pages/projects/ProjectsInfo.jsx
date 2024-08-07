@@ -1,16 +1,15 @@
-import { Box, Paper } from "@mui/material";
+import { Box, Paper, TableContainer, Table, CircularProgress, TablePagination } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import ComingSoonTab from "../../components/Common/ComingSoonTab";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import SearchboxBody from "../../components/Common/SearchboxBody";
 import SearchboxHeader from "../../components/Common/SearchboxHeader";
-import SidePanelHeader from "../../components/Common/SidePanelHeader";
 import Details from "../../components/Projects/Details";
 import Financial from "../../components/Projects/Financial";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
 import Team from "../../components/Projects/Team";
+import Task from "../../components/Projects/Task"
 import Timesheet from "../../components/Projects/Timesheet";
 import { BaseURL } from "../../constants/Baseurl";
 import { NotificationContext } from "../../context/NotificationContext";
@@ -18,7 +17,6 @@ import {
   getTimeDifference,
   updateTimeDiff,
 } from "../../utils/helper/UpdateTimeDifference";
-import RnDHistory from "../../components/Projects/RnDHistory";
 import toast, { Toaster } from "react-hot-toast";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Documents from "../../components/Projects/Documents";
@@ -27,29 +25,59 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
+import Interaction from "../../components/Cases/IneractionTab/Interaction";
+import { useLocation } from "react-router-dom";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const fieldMapping = {
   Field0: "companyName",
-  // Field1: "projectId",
   Field2: "projectManager",
   Field3: "projectName",
 };
 
+const tableData = {
+  columns: [
+    "Task Date",
+    "Project ID",
+    "Task Description",
+    "Employee",
+    "R&D Classification",
+    "Hourly Rate",
+    "Task Effort(Hrs)",
+    "Total Expense",
+    "R&D Expense",
+    "Created By",
+    "Created Time",
+    "Modified By",
+    "Modified Time",
+    "Task ID",
+  ],
+  rows: [
+    {
+      id: 1,
+      taskDate: "12/10/2023",
+      taskID: "43568",
+      taskDesc: "Task Description",
+      employee: "Ezra Romero",
+      rndClassification: "R&D",
+      hourlyRate: "$ 70.00",
+      taskEffort: "8.00",
+      totalExpense: "$ 560.00",
+      rndExpense: "$ 560.00",
+    },
+  ],
+};
 function ProjectsInfo() {
   const arr = [
     { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
+    { name: "Task", isAuth: useHasAccessToFeature("F024", "P000000003") },
+    { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
+    { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
-    {
-      name: "R&D History",
-      isAuth: useHasAccessToFeature("F022", "P000000003"),
-    },
-    {
-      name: "R&D Override",
-      isAuth: useHasAccessToFeature("F019", "P000000003"),
-    },
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -60,10 +88,14 @@ function ProjectsInfo() {
     currentState,
   } = useContext(ProjectContext);
   const [selectedTab, setSelectedTab] = useState("Financial");
-  const [data, setData] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
+
   const [timesheetData, setTimesheetData] = useState(null);
+  // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [totalBudget, setTotalBudget] = useState([0]);
@@ -72,35 +104,52 @@ function ProjectsInfo() {
   const [financialData, setFinancialData] = useState(null);
   const [date, setDate] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] =
-    useState("Just now");
+  const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] = useState("Just now");
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
-  const [latestDetailUpdateTime, setDetailLatestUpdateTime] =
-    useState("Just now");
-  const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] =
-    useState("Just now");
+  const [latestDetailUpdateTime, setDetailLatestUpdateTime] = useState("Just now");
+  const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] = useState("Just now");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
+  const [projectId, setProjectId] = useState("");
+  const [companyId, setCompanyId] = useState();
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  // queryParams.get('verifycode');
+  const ProjectId = queryParams.get('projectId');
+  const SelectedTab = queryParams.get('tabName');
+  useEffect(() => {
+    setProjectId(ProjectId);
+    setSelectedTab(SelectedTab || "Financial");
+  }, [localStorage?.getItem("keys")])
+
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
 
   const handleSelectedItem = (selectedItemData) => {
-    // console.log("Selected Item Data:", selectedItemData);
-    setData(selectedItemData);
+    setSelectedProject(selectedItemData);
+    setProjectId(selectedItemData?.projectId);
+    setCompanyId(selectedItemData?.companyId);
   };
-
-  const projectId = data?.projectId;
-  const companyId = data?.companyId;
 
   const handleDocumentUploadSuccess = () => {
     setShouldRefetch(true);
+  };
+
+
+  const handleChangePage = (newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setItemsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
   };
 
   useEffect(() => {
@@ -114,40 +163,40 @@ function ProjectsInfo() {
 
   const fetchData = async () => {
     try {
+
+
       if (projectId && companyId) {
         const results = await Promise.allSettled([
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-team-members`
+            )}/${companyId}/${projectId}/get-team-members`, Authorization_header()
           ),
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-project-financials`
+            )}/${companyId}/${projectId}/get-project-financials`, Authorization_header()
           ),
 
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/project-details`
+            )}/${companyId}/${projectId}/project-details`, Authorization_header()
           ),
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-timesheets-by-project`
+            )}/${companyId}/${projectId}/get-timesheets-by-project`, Authorization_header()
           ),
         ]);
 
-        const [response1, response2, response3, response4] = results?.map(
+        const [response1, response2, response3, response4, response5] = results?.map(
           (result) => (result?.status === "fulfilled" ? result?.value : null)
         );
         setTeamData(response1?.data?.data);
         setFinancialData(response2?.data?.data);
         const totalExpenseNumbers = response2?.data?.data?.TotalExpense?.map(expense => parseInt(expense, 10)) || [0];
         setTotalExpense(totalExpenseNumbers);
-        const TotalBudgetNumbers = response2?.data?.data?.TotalBudget?.map(expense => parseInt(expense, 10)) || [0];
-        setTotalBudget(TotalBudgetNumbers);
         const projectRnDExpenseNumbers = response2?.data?.data?.projectRnDExpense?.map(expense => parseInt(expense, 10)) || [0];
         setRndExpense(projectRnDExpenseNumbers);
         setDate(response2?.data?.data?.projectDate);
@@ -166,8 +215,10 @@ function ProjectsInfo() {
 
   const handleSearch = (input) => {
     setSearch(input);
-    console.log(search);
+
   };
+
+
 
   useEffect(() => {
     if (projects) {
@@ -186,13 +237,11 @@ function ProjectsInfo() {
     setLatestUpdateTime(timeDifference);
     // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
     // setLatestFinancialUpdateTime(timeDifference1);
-
     const timeDifference2 = updateTimeDiff(details);
     setDetailLatestUpdateTime(timeDifference2);
 
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
-
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     const timeDifference5 = getTimeDifference(documents, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
@@ -227,7 +276,7 @@ function ProjectsInfo() {
     setCurrentState(
       pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
@@ -309,7 +358,7 @@ function ProjectsInfo() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -326,13 +375,15 @@ function ProjectsInfo() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
         });
     }
   }, [pinStates]);
+
+  const codePoint = parseInt(details?.overview[0]?.currencySymbol, 16);
+  const symbol = String.fromCharCode(codePoint);
 
   return (
     <>
@@ -385,21 +436,22 @@ function ProjectsInfo() {
             }}
           >
             <InfoboxHeader
-              head={data?.projectName}
-              projectId={data?.projectIdentifier}
+              head={selectedProject?.projectName}
+              projectId={selectedProject?.projectId}
               page={"projects"}
               downloadPermission={isDownload}
             />
             <ProjectsInfoboxTable
-              info={data}
+              info={details?.overview[0]}
               onSelectedChange={handleSelectedTab}
+              symbol={symbol}
             />
           </Paper>
           <Box sx={{ display: "flex", gap: "20px" }}>
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "66%",
+                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
@@ -412,7 +464,9 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial
+                    symbol={symbol}
                     data={details?.overview}
+                    info={details?.overview[0]}
                     totalBudget={totalBudget}
                     totalExpense={totalExpense}
                     rndExpense={rndExpense}
@@ -434,6 +488,7 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F017", "P000000003") &&
                 selectedTab === "Team" && (
                   <Team
+                    symbol={symbol}
                     data={teamData}
                     latestUpdateTime={latestTeamUpdateTime?.difference}
                     modifiedBy={latestTeamUpdateTime?.modifiedBy}
@@ -449,35 +504,49 @@ function ProjectsInfo() {
                     modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
                   />
                 )}
+              {useHasAccessToFeature("F017", "P000000003") &&
+                selectedTab === "Task" && (
+                  <Task
+                    details={details?.overview[0]}
+                    symbol={symbol}
+                  />
+                )}
+              {useHasAccessToFeature("F018", "P000000003") &&
+                selectedTab === "Technical Summary" && (
+                  <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id} />
+                )}
               {useHasAccessToFeature("F022", "P000000003") &&
-                selectedTab === "R&D History" && <RnDHistory />}
+                selectedTab === "Interactions" && (
+                  <Interaction usedfor={'project'} projectId={details?.overview[0]?.id} />
+
+                )}
+
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
+                  // <Documents
+                  //   data={documents}
+                  //   page="project"
+                  //   onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
+                  //   comId={companyId}
+                  //   comName={selectedProject?.companyName}
+                  //   projId={projectId}
+                  //   projName={selectedProject?.projectName}
+                  //   latestUpdateTime={latestDocumentUpdateTime?.difference}
+                  //   modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                  // />
                   <Documents
                     data={documents}
-                    page="project"
                     onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
+                    page="project"
                     comId={companyId}
-                    comName={data?.companyName}
                     projId={projectId}
-                    projName={data?.projectName}
+                    projName={selectedProject?.projectName}
+                    comName={selectedProject?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {useHasAccessToFeature("F019", "P000000003") &&
-                selectedTab === "R&D Override" && <ComingSoonTab />}
-              {/* {selectedTab === "R&D History" && <RnDHistory />}*/}
-            </Paper>
-            <Paper
-              sx={{
-                borderRadius: "20px",
-                width: "34%",
-                height: "70vh",
-                boxShadow: "0px 3px 6px #0000001F",
-              }}
-            >
-              <SidePanelHeader type="projects" id={projectId} />
+
             </Paper>
           </Box>
         </Box>

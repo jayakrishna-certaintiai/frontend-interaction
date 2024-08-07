@@ -44,6 +44,8 @@ function TableIntro({
   searchPermission = true,
   isPinnedState,
   onPinClicked,
+  btnName2,
+  onUploadClick2
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -97,9 +99,9 @@ function TableIntro({
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
 
-  const [ anchorEl, setAnchorEl ] = useState(null);
-  const [ selectedItem, setSelectedItem ] = useState(heading);
-  const [ filterPanelOpen, setFilterPanelOpen ] = useState(false);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [selectedItem, setSelectedItem] = useState(heading);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
 
   const styleConstants = {
     pinStyle: {
@@ -210,7 +212,7 @@ function TableIntro({
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [ 1, 500 ],
+        NoOfProjects: [1, 500],
         company: "",
       });
       onApplyFilters({});
@@ -233,7 +235,7 @@ function TableIntro({
     if (page === "company") {
       setClientFilters({
         type: "",
-        NoOfProjects: [ 1, 500 ],
+        NoOfProjects: [1, 500],
         location: "",
       });
       onApplyFilters({});
@@ -291,10 +293,10 @@ function TableIntro({
         company: "",
         monthName: "",
         month: [],
-        nonRnDHours: [ 0, 5000 ],
-        rnDHours: [ 0, 5000 ],
-        uncertainHours: [ 0, 5000 ],
-        reconciledHours: [ 0, 5000 ],
+        nonRnDHours: [0, 5000],
+        rnDHours: [0, 5000],
+        uncertainHours: [0, 5000],
+        reconciledHours: [0, 5000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -302,8 +304,7 @@ function TableIntro({
     }
   };
 
-  console.log("applied filters:", appliedFilters);
-  console.log("pinned state:", isPinnedState);
+
   return (
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
@@ -337,31 +338,35 @@ function TableIntro({
         {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
         <Box
           sx={{
-            flex: 2,
+            flex: 3,
             display: "flex",
             alignItems: "center",
             justifyContent: "flex-end",
           }}
         >
           {!(page === "workbench" || page === "alerts") && createPermission && (
-            <Button
-              variant="contained"
-              sx={styleConstants.newCompanyButtonStyle}
-              onClick={onUploadClick}
-            >
-              {(page === "company" ||
-                page === "project" ||
-                page === "contact" ||
-                page === "activity" ||
-                page === "portfolio" ||
-                page === "case") && (
-                  <AddIcon style={styleConstants.iconStyle} />
+            <>
+              {(page === "project") &&
+                (<Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>)}
+              <Button
+                variant="contained"
+                sx={styleConstants.newCompanyButtonStyle}
+                onClick={onUploadClick}
+              >
+                {(page === "company" ||
+                  page === "project" ||
+                  page === "contact" ||
+                  page === "activity" ||
+                  page === "portfolio" ||
+                  page === "case") && (
+                    <AddIcon style={styleConstants.iconStyle} />
+                  )}{" "}
+                {(page === "timesheet" || page === "document") && (
+                  <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}
-              {(page === "timesheet" || page === "document") && (
-                <GoUpload style={styleConstants.iconStyle} />
-              )}{" "}
-              {btnName}
-            </Button>
+                {btnName}
+              </Button>
+            </>
           )}
           {searchPermission && (
             <>
@@ -376,7 +381,7 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              {!(page === "alerts") && (
+              {/* {!(page === "alerts") && (
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,
@@ -384,12 +389,12 @@ function TableIntro({
                   }}
                   onClick={handleFilterClick}
                 />
-              )}
+              )} */}
             </>
           )}
 
         </Box>
-        {filterPanelOpen && (
+        {/* {filterPanelOpen && (
           <FilterPanel
             handleClose={handleFilterClose}
             open={filterPanelOpen}
@@ -397,7 +402,7 @@ function TableIntro({
             documentType={documentType}
             onApplyFilters={onApplyFilters}
           />
-        )}
+        )} */}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
         {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}

@@ -88,7 +88,7 @@ function ActivityInfo() {
     setCurrentState(
       pinnedObject?.AI === "Starred" ? "Starred" : "All Activity"
     );
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const shouldFetchWithFiltersActivity =
@@ -130,11 +130,12 @@ function ActivityInfo() {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
-            authState?.userInfo?.companyId
+          `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
           }/get-interactions`
+         
         );
-        // console.log(response.data.data);
+
+     
         setActivityData(response.data.data);
       } catch (error) {
         console.error(error);
@@ -142,18 +143,17 @@ function ActivityInfo() {
     };
 
     fetchData();
-  }, []);
+  }, [localStorage?.getItem("keys")]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         if (activityId) {
           const response2 = await axios.get(
-            `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${
-              authState?.userInfo?.companyId
+            `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
             }/get-interaction-detail/${activityId}`
           );
-          console.log(response2.data.data);
+
           setInteractionData(response2.data.data);
         } else {
           console.error("interactionID not available in data object");
@@ -260,7 +260,7 @@ function ActivityInfo() {
 
     try {
       const response = await axios.request(config);
-      console.log(response.data);
+
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -277,7 +277,6 @@ function ActivityInfo() {
 
       updatePinState(newStateValue)
         .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
         })
         .catch((error) => {
           console.error("Failed to update pin state:", error);
@@ -446,7 +445,7 @@ function ActivityInfo() {
                           />
                           {/* <FilledButton
                             btnname="Forward"
-                            onClick={() => console.log("first")}
+                            onClick={() => }
                             Icon={<TiArrowForward />}
                           /> */}
                         </div>

@@ -11,18 +11,17 @@ const tableData = {
   columns: [
     "Project Name",
     "Project ID",
-    "Portfolio",
-    "Accounting Year",
-    "Project Manager",
+    "Fiscal Year",
+    "SPOC Name",
     "Total Expense",
     "R&D Expense",
-    "Description",
+    "R&D Potential (%)",
   ],
   rows: [
     {
       id: 1,
       projectName: "Project 1",
-      projectId: "PR-000000049",
+      projectId: "000000000011258",
       portfolio: "Rogers",
       accYear: "2022",
       description: "CDU",

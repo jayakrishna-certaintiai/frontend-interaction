@@ -11,7 +11,7 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
-  py: 0,
+  py: 2,
   fontSize: "12px",
 };
 
@@ -33,28 +33,38 @@ function DocumentTableBody({ filledRows }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {getType(row?.documentName) &&
                 iconMapping[getType(row?.documentName)?.toLowerCase()]}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
-              <a
+              {/* <a
                 href={row?.documentPath}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: "#00A398" }}
-              >
-                {row?.documentName || ""}
-              </a>
+              > */}
+              {row?.documentName || ""}
+              {/* </a> */}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell> */}
+            <TableCell sx={cellStyle}>
+              <Link>
+                {row?.relatedTo
+                  ? row?.relatedTo
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.modifiedBy || ""}</TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {<MoreVertIcon sx={{ color: "#9F9F9F" }} />}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

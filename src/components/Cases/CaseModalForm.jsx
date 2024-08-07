@@ -1,5 +1,4 @@
 import CancelIcon from "@mui/icons-material/Cancel";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
   Box,
   Button,
@@ -16,9 +15,9 @@ import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
-import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
 import CaseExitsModal from "./CaseModalComponets/CaseExistsModal";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   paperStyle: {
@@ -92,8 +91,8 @@ const styles = {
   textFiled: {
     width: "535px",
     ml: "19px",
-    borderRadius:"20px"
-    
+    borderRadius: "20px"
+
   },
   caseExitsModal: {
     position: 'absolute',
@@ -122,11 +121,11 @@ const validationSchema = yup.object({
     .string("Select Case Type")
     .required("Case Type is required"),
   companyId: yup
-    .string("Select Client Name")
-    .required("Client Name is required"),
+    .string("Select Account Name")
+    .required("Account Name is required"),
   accountingYear: yup
-    .string("Select your Accounting Year")
-    .required("Accounting Year is required"),
+    .string("Select your Fiscal Year")
+    .required("Fiscal Year is required"),
   assessmentYear: yup
     .string("Select your Assessment Year")
     .required("Assessment Year is required"),
@@ -134,13 +133,13 @@ const validationSchema = yup.object({
 
 
 const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) => {
-  const [ visibility, setVisibility ] = useState({});
+  const [visibility, setVisibility] = useState({});
   const { clientData, fetchClientData } = useContext(ClientContext);
-  const [ caseType, setCaseType ] = useState([]);
-  const [ accounting_year, setAccounting_year ] = useState("");
-  const [ assessment_year, setAssessment_year ] = useState("");
-  const [ existingCases, setExistingCases ] = useState([]);
-  const [ isCaseExist, setIsCaseExist ] = useState(false);
+  const [caseType, setCaseType] = useState([]);
+  const [accounting_year, setAccounting_year] = useState("");
+  const [assessment_year, setAssessment_year] = useState("");
+  const [existingCases, setExistingCases] = useState([]);
+  const [isCaseExist, setIsCaseExist] = useState(false);
 
   const currentYear = new Date().getFullYear().toString();
 
@@ -170,7 +169,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         const response3 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
-          )}/casetypes`
+          )}/casetypes`, Authorization_header()
         );
         setCaseType(response3?.data.data);
       } catch (error) {
@@ -183,7 +182,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   const toggleVisibility = (key) => {
     setVisibility((prevState) => ({
       ...prevState,
-      [ key ]: !prevState[ key ],
+      [key]: !prevState[key],
     }));
   };
 
@@ -199,7 +198,8 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         {
           caseDetails: values,
           forceCaseCreate: isForceAdd,
-        }
+        },
+        Authorization_header()
       );
       const { caseCompositionExists, casesWithSameComposition, caseData } = response?.data?.data;
       if (caseCompositionExists && !isForceAdd) {
@@ -224,15 +224,15 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   useEffect(() => {
     const { accountingYear } = addProjectFormik.values;
     setAccounting_year(accountingYear);
-  }, [addProjectFormik.values.accountingYear ]);
+  }, [addProjectFormik.values.accountingYear]);
 
   useEffect(() => {
     const { assessmentYear } = addProjectFormik.values;
     setAssessment_year(assessmentYear);
-  }, [ addProjectFormik.values.assessmentYear ])
+  }, [addProjectFormik.values.assessmentYear])
 
   useEffect(() => {
-  }, [ addProjectFormik?.values?.companyId ]);
+  }, [addProjectFormik?.values?.companyId]);
 
   const forceCaseAdd = () => {
     setIsCaseExist(false);
@@ -271,8 +271,8 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         </Box>
         <form onSubmit={addProjectFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
-            <InputLabel sx={{ ...styles.label, marginLeft: "15px",fontWeight:520 }}>Case Owner:
-              <Box sx={{color:"#00A398",mt:"-20px",ml:"95px"}}>{localStorage.getItem("userName")}</Box></InputLabel>
+            <InputLabel sx={{ ...styles.label, marginLeft: "15px", fontWeight: 520 }}>Case Owner:
+              <Box sx={{ color: "#00A398", mt: "-20px", ml: "95px" }}>{localStorage.getItem("userName")}</Box></InputLabel>
             <Box sx={styles.flexBoxItem}>
               <SelectBox
                 label="Case Type"
@@ -289,7 +289,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 type="number"
-                label="Accounting Year"
+                label="Fiscal Year"
                 name="accountingYear"
                 width="250px"
                 formik={addProjectFormik}
@@ -319,12 +319,12 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             )}
             {accounting_year?.length > 0 && assessment_year?.length > 0 && parseInt(assessment_year) <= parseInt(accounting_year) && (
               <Typography variant="caption" color="#ff6700" sx={{ marginLeft: "20px" }}>
-                !Warning: The chosen assessment year should be greater than the accounting year.
+                !Warning: The chosen assessment year should be greater than the fiscal year.
               </Typography>
             )}
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Client"
+                label="Account"
                 name="companyId"
                 width="515px"
                 formik={addProjectFormik}
@@ -337,23 +337,23 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             </Box>
           </Box>
           <Box sx={{ ...styles.flexBox }}>
-              <Box sx={{ px: 2, mt: 1 }}>
-                <InputLabel sx={styles.label}>Description</InputLabel>
-                <TextField
-                  multiline
-                  rows={1}
-                  sx={{ width: "100%", mb: 1 }}
-                  InputProps={{
-                    style: {
-                      borderRadius: "20px",
-                    },
-                  }}
-                  name="caseDescription"
-                  type="text"
-                  value={addProjectFormik.values.caseDescription}
-                  onChange={addProjectFormik.handleChange}
-                />
-              </Box> 
+            <Box sx={{ px: 2, mt: 1 }}>
+              <InputLabel sx={styles.label}>Description</InputLabel>
+              <TextField
+                multiline
+                rows={1}
+                sx={{ width: "100%", mb: 1 }}
+                InputProps={{
+                  style: {
+                    borderRadius: "20px",
+                  },
+                }}
+                name="caseDescription"
+                type="text"
+                value={addProjectFormik.values.caseDescription}
+                onChange={addProjectFormik.handleChange}
+              />
+            </Box>
           </Box>
           <CaseExitsModal
             forceCaseAdd={forceCaseAdd}

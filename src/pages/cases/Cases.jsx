@@ -1,28 +1,22 @@
 import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
-import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader from "../../components/Common/TableHeader";
 import TableIntro from "../../components/Common/TableIntro";
 import CasesTableBody from "../../components/Cases/CasesTableBody";
-import { BaseURL } from "../../constants/Baseurl";
-import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
-// import { AuthContext } from "../../context/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { TimesheetContext } from "../../context/TimesheetContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CaseModalForm from "../../components/Cases/CaseModalForm";
-import FormatDatetime from "../../utils/helper/FormatDatetime";
 import { CaseContext } from "../../context/CaseContext";
+import { Authorization_header } from "../../utils/helper/Constant";
 
 const tableData = {
   columns: [
     "Case Code",
     "Case type",
-    "Client",
+    "Account",
     "Location",
     "Case Owner",
     "Created On",
@@ -32,26 +26,18 @@ const tableData = {
 function Cases() {
   const { pinnedObject } = usePinnedData();
   const {
-    timesheets,
-    fetchTimesheets,
-    timesheetFilterState,
-    currentState,
-    setCurrentState,
-  } = useContext(TimesheetContext);
-  const {
     getAllCases,
     caseData,
-    handleSelectedCase,
     loading
   } = useContext(CaseContext);
-  const { clientList, fetchUserDetails } = useContext(FilterListContext);
-  const [ modalOpen, setModalOpen ] = useState(false);
-  const [ currentPage, setCurrentPage ] = useState(1);
-  const [ itemsPerPage, setItemsPerPage ] = useState(20);
-  const [ search, setSearch ] = useState("");
-  const [ filteredRows, setFilteredRows ] = useState([]);
-  const [ latestUpdateTime, setLatestUpdateTime ] = useState("Just now");
-  const [ pinStates, setPinStates ] = useState({
+  const { clientList, } = useContext(FilterListContext);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [pinStates, setPinStates] = useState({
     "All Cases": false,
     "Recently Viewed": false,
   });
@@ -85,30 +71,9 @@ function Cases() {
     setModalOpen(false);
   };
 
-  const appliedFilters = {
-    Clients: timesheetFilterState.company,
-    Month: timesheetFilterState.month,
-    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[ 0 ],
-    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[ 1 ],
-    MinimumRnDHours: timesheetFilterState.rnDHours[ 0 ],
-    MaximumRnDHours: timesheetFilterState.rnDHours[ 1 ],
-    MinimumUncertainHours: timesheetFilterState.uncertainHours[ 0 ],
-    MaximumUncertainHours: timesheetFilterState.uncertainHours[ 1 ],
-    MinimumReconciledHours: timesheetFilterState.reconciledHours[ 0 ],
-    MaximumReconciledHours: timesheetFilterState.reconciledHours[ 1 ],
-  };
-  const applyFiltersAndFetch = (filters) => {
-    if (areFiltersApplied(appliedFilters)) {
-      fetchTimesheets(filters);
-    } else {
-      toast.error("Please select at least one filter.");
-    }
-  };
-
-
   useEffect(() => {
     getAllCases();
-  }, []);
+  }, [Authorization_header]);
 
 
 
@@ -118,49 +83,8 @@ function Cases() {
       "Recently Viewed": pinnedObject.CASES === "RV",
     };
     setPinStates(updatedPinStates);
-  }, [ pinnedObject.CASES ]);
+  }, [pinnedObject.CASES]);
 
-  useEffect(() => {
-    const shouldFetchWithFiltersTimesheet =
-      timesheetFilterState.companyId.length > 0;
-    if (shouldFetchWithFiltersTimesheet) {
-      let timesheetOptions = {
-        ...(timesheetFilterState.companyId.length > 0 && {
-          client: timesheetFilterState.companyId,
-        }),
-        ...(timesheetFilterState.month.length > 0 && {
-          month: timesheetFilterState.month,
-        }),
-        ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMin: timesheetFilterState.nonRnDHours[ 0 ],
-        }),
-        ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMax: timesheetFilterState.nonRnDHours[ 1 ],
-        }),
-        ...(timesheetFilterState.rnDHours && {
-          rnDHoursMin: timesheetFilterState.rnDHours[ 0 ],
-        }),
-        ...(timesheetFilterState.rnDHours && {
-          rnDHoursMax: timesheetFilterState.rnDHours[ 1 ],
-        }),
-        ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMin: timesheetFilterState.uncertainHours[ 0 ],
-        }),
-        ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMax: timesheetFilterState.uncertainHours[ 1 ],
-        }),
-        ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMin: timesheetFilterState.reconciledHours[ 0 ],
-        }),
-        ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMax: timesheetFilterState.reconciledHours[ 1 ],
-        }),
-      };
-      fetchTimesheets(timesheetOptions);
-    } else {
-      fetchTimesheets();
-    }
-  }, [ currentState ]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -179,87 +103,41 @@ function Cases() {
       setFilteredRows(filteredData);
       setCurrentPage(1);
     }
-  }, [ caseData, search ]);
+  }, [caseData, search]);
 
-  useEffect(() => {
-    const timeDifference = updateTimeDifference(timesheets, "uploadedOn");
-    setLatestUpdateTime(timeDifference);
-  }, [ timesheets ]);
-
-  const handleSelectedHeaderItem = (item) => {
-    setCurrentState(item);
-  };
-
-  const isUpload = useHasAccessToFeature("F018", "P000000002");
   const isSearch = useHasAccessToFeature("F018", "P000000009");
 
   const togglePinState = (selectedHeading) => {
     setPinStates((prevStates) => {
       const resetStates = Object.keys(prevStates).reduce((acc, key) => {
-        acc[ key ] = false;
+        acc[key] = false;
         return acc;
       }, {});
 
       const newState = {
         ...resetStates,
-        [ selectedHeading ]: !prevStates[ selectedHeading ],
+        [selectedHeading]: !prevStates[selectedHeading],
       };
 
       const allFalse =
-        !newState[ "All Cases" ] && !newState[ "Recently Viewed" ];
+        !newState["All Cases"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState[ "All Cases" ] = true;
+        newState["All Cases"] = true;
       }
 
       return newState;
     });
   };
 
-  const updatePinState = async (newState) => {
-    const newPinnedObject = {
-      ...pinnedObject,
-      CASES: newState,
-    };
-
-    const pinString = Object.entries(newPinnedObject)
-      .map(([ key, value ]) => `${key}:${value}`)
-      .join("|");
-
-    const config = {
-      method: "put",
-      url: `${BaseURL}/api/v1/users/${localStorage.getItem(
-        "userid"
-      )}/edit-user`,
-      headers: { "Content-Type": "application/json" },
-      data: JSON.stringify({ pin: pinString }),
-    };
-
-    try {
-      const response = await axios.request(config);
-      console.log(response.data);
-      fetchUserDetails();
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
     const newState = Object.keys(pinStates).find(
-      (key) => pinStates[ key ] === true
+      (key) => pinStates[key] === true
     );
 
     if (newState) {
       const newStateValue = newState === "All Cases" ? "ALL" : "RV";
-
-      updatePinState(newStateValue)
-        .then(() => {
-          console.log(`Pin state updated to ${newStateValue}`);
-        })
-        .catch((error) => {
-          console.error("Failed to update pin state:", error);
-        });
     }
-  }, [ pinStates ]);
+  }, [pinStates]);
 
   return (
     <>
@@ -289,14 +167,8 @@ function Cases() {
             onUploadClick={handleUploadClick}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
-            items={[ "All Cases", "Recently Viewed" ]}
-            onApplyFilters={applyFiltersAndFetch}
-            appliedFilters={appliedFilters}
-            createPermission={isUpload}
+            items={["All Cases", "Recently Viewed"]}
             searchPermission={isSearch}
-            onSelectedItem={handleSelectedHeaderItem}
-            isPinnedState={pinStates[ currentState ]}
-            onPinClicked={() => togglePinState(currentState)}
           />
           <CaseModalForm
             open={modalOpen}
@@ -304,7 +176,7 @@ function Cases() {
             clients={clientList}
             handleFetchAllCases={getAllCases}
           />
-          <TableContainer sx={{height: "650px"}}>
+          <TableContainer sx={{ height: "650px" }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               <CasesTableBody
