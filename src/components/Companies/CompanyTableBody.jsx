@@ -1,5 +1,5 @@
 import { TableBody, TableCell, TableRow, Tooltip } from "@mui/material";
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Switch } from '@mui/material';
 import { Link } from "react-router-dom";
 import CompanyTableCell from "../Common/CompanyTableCell";
@@ -32,18 +32,26 @@ const cellLinkStyle = {
 
 function CompanyTableBody({ filledRows }) {
   const [toggleStates, setToggleStates] = useState({});
-  const [interactionIds, setInteractionIds] = useState([]);
-  const [interactionPurpose, setInteractionPurpose] = useState(null);
+  // const [interactionIds, setInteractionIds] = useState([]);
+  // const [interactionPurpose, setInteractionPurpose] = useState(null);
 
-  const handleSendInteractionsClick = (val) => {
-    setInteractionIds([]);
-    if (interactionPurpose === 'interactions') {
-      setInteractionIds(true);
-    }
-    setInteractionPurpose("interactions");
-  };
+  // const handleSendInteractionsClick = (val) => {
+  //   setInteractionIds([]);
+  //   if (interactionPurpose === 'interactions') {
+  //     setInteractionIds(true);
+  //   }
+  //   setInteractionPurpose("interactions");
+  // };
 
-  const handleToggleChange = (companyId) => async (event) => {
+  useEffect(() => {
+    const initialToggleStates = {};
+    filledRows.forEach(row => {
+      initialToggleStates[row?.companyId] = row?.autoSendInteractions === 1;
+    });
+    setToggleStates(initialToggleStates);
+  }, [filledRows]);
+
+  const handleToggleChange = (companyId, toggle) => async (event) => {
     const newState = event.target.checked;
 
     setToggleStates((prevStates) => ({
@@ -51,16 +59,13 @@ function CompanyTableBody({ filledRows }) {
       [companyId]: newState,
     }));
 
-    const querryData = { interactionIds: [...interactionIds] };
-    if (newState) {
-      querryData.autoSendInteraction = true;
-    } else {
-      querryData.manualInteraction = true;
-    }
+    const querryData = {
+      toggle: newState ? "1" : "0",
+    };
 
     try {
       const res = await axios.post(
-        `${BaseURL}/api/v1/assessment/${localStorage.getItem("userid")}/send-interactions`,
+        `${BaseURL}/api/v1/company/${companyId}/${newState ? "1" : "0"}/toggle-auto-interactions`,
         querryData,
         Authorization_header()
       );
@@ -100,7 +105,7 @@ function CompanyTableBody({ filledRows }) {
                 ? parseFloat(row?.totalRnDCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            {/* <TableCell sx={cellStyle}>
+            <TableCell sx={cellStyle}>
               {row?.companyId && (
                 <Tooltip title="Automatic Send Interactions" placement="top">
                   <Switch
@@ -110,7 +115,7 @@ function CompanyTableBody({ filledRows }) {
                   />
                 </Tooltip>
               )}
-            </TableCell> */}
+            </TableCell>
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>
