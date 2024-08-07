@@ -294,6 +294,33 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
+                                    Client Name
+                                </TableCell>
+                                {/* <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Accounting Year
+                                </TableCell> */}
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Fiscal Year
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
                                     Current SPOC Name
                                 </TableCell>
                                 <TableCell
@@ -365,8 +392,19 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.projectName || "")}
                                             </TableCell>
+                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                                {(row?.companyName || "")}
+                                            </TableCell>
+                                            {/* <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                                {(row?.accountingYear || "")}
+                                            </TableCell> */}
+                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                                {/* {(+row?.accountingYear + 1 || "")} */}
+                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
+                                            </TableCell>
                                             {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.status || "")}
+                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
                                             </TableCell> */}
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
 
