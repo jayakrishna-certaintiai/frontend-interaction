@@ -1,5 +1,5 @@
 import React from "react";
-import { Typography } from "@mui/material";
+import { Typography, Button } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import NorthIcon from "@mui/icons-material/North";
 import { Link } from "react-router-dom";
@@ -44,8 +44,10 @@ const chevronRightIconStyle = {
 function BarChartTitle({
   title,
   onSortClick,
+  onSortByNameClick,
   ascending,
   redirect,
+  sortBy,
   icon = true,
 }) {
   const northIconStyle = {
@@ -58,20 +60,31 @@ function BarChartTitle({
     color: "#9F9F9F",
   };
 
+  const capitalizeText = (text) => {
+    return text
+      .toLowerCase()
+      .split(" ")
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  };
+
   return (
     <>
       <Typography sx={titleStyle}>
         {title}
         {icon && <NorthIcon sx={northIconStyle} onClick={onSortClick} />}
       </Typography>
-      {/* {redirect && (
+      <Button onClick={onSortByNameClick} style={{ fontSize: "10px", color: "#404040", fontWeight: 600, textTransform: "none" }}>
+        Sort By {capitalizeText(sortBy === "value" ? "name" : "value")}
+      </Button>
+      {redirect && (
         <Link to="/reports">
           <Typography sx={detailsTextStyle}>
             View More Details
             <ChevronRightIcon sx={chevronRightIconStyle} />
           </Typography>
         </Link>
-      )} */}
+      )}
     </>
   );
 }
