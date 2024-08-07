@@ -267,7 +267,7 @@ const DocumentsModal = ({
   };
 
   useEffect(() => {
-    if (page === "company" || page === "project") {
+    if (page === "account" || page === "project") {
       setCompany(comName);
     }
     if (page === "project") {
