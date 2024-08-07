@@ -26,7 +26,7 @@ export const DocumentProvider = ({ children }) => {
 
   const fetchDocuments = async (options = {}) => {
     const queryParams = new URLSearchParams();
-    if (options.companyIds) queryParams.append("companyIds", (options.companyIds));
+    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
     if (options.documentId) queryParams.append("documentId", options.documentId);
     if (options.relatedTo) queryParams.append("relatedTo", options.relatedTo);
     if (options.relationId) queryParams.append("relationId", options.relationId);
@@ -34,7 +34,7 @@ export const DocumentProvider = ({ children }) => {
 
     const queryString = queryParams.toString();
     const company = options.relatedTo == 'clients' ? options.relationId : null;
-    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString} &project=${options.relationId} &company = ${company}` : ""
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString} &project=${options.relationId} &company = ${company} ` : ""
       }`;
 
     try {

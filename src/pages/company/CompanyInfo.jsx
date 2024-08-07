@@ -234,7 +234,7 @@ function CompanyInfo() {
       fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
-      fetchDocuments();
+      // fetchDocuments();
     } else {
       console.error("companyId not available in data object");
     }
