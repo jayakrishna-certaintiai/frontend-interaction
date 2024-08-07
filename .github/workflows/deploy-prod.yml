@@ -70,8 +70,8 @@ jobs:
           sed -i 's/{{DOMAIN}}/$DOMAIN/g' nginx.conf
 
           # Build and deploy Docker container
-          docker build -q -t fe:${{ matrix.environment }} .
+          docker build -q -t fe:main .
           docker stop FE || true
           docker rm FE || true
-          docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:${{ matrix.environment }}
+          docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:main
         EOF
