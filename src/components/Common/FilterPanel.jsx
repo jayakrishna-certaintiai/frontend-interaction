@@ -573,7 +573,7 @@ function FilterPanel({
         }}
       >
         <Typography sx={styles.title}>
-          {page === "company" ? "Client" : page} Filters
+          {page === "company" ? "Account" : page} Filters
         </Typography>
         <CancelIcon
           sx={{

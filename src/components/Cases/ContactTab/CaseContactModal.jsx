@@ -9,10 +9,7 @@ import {
 } from "@mui/material";
 import React, { useEffect, useContext, useState } from "react";
 // import SelectBox from "../Common/SelectBox";
-import SelectBox from "../../Common/SelectBox";
 import { useFormik } from "formik";
-import InputBox from "../../Common/InputBox";
-import { ClientContext } from "../../../context/ClientContext";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import Mail from "../../Cases/ContactTab/img/mail.png";
@@ -20,8 +17,6 @@ import AddDataModal from "./AddDataModal";
 import toast, { Toaster } from "react-hot-toast";
 import MailPrimaryModal from "./MailPrimaryModal";
 import { CaseContext } from "../../../context/CaseContext";
-import CaseContactDetails from "./CaseContactDetails";
-import TableHeader from "../../Common/TableHeader";
 import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
@@ -110,18 +105,13 @@ const CaseContactModal = ({
   fetchCompanyContacts,
   primaryContact
 }) => {
-  const [errors, setErrors] = useState({});
-  const { clientData, fetchClientData } = useContext(ClientContext);
   const [contactData, setContactData] = useState({
     email: "",
   });
-  const [Contacts, setContacts] = useState([]);
-  const [caseRoles, setCaseRoles] = useState([]);
   const [interactionOpen, setinteractionOpen] = React.useState(false);
   const [selectedEmail, setSelectedEmail] = React.useState("");
   const [clientsData, setClientsData] = useState(null);
   const { detailedCase } = useContext(CaseContext);
-  const { itemsPerPage, setItemsPerPage } = useState([20]);
 
   const addProjectFormik = useFormik({
     initialValues: {

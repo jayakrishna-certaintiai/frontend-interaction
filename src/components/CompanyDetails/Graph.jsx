@@ -1,6 +1,5 @@
 import { Box, InputBase, InputLabel } from "@mui/material";
 import React, { useState, useEffect } from "react";
-import LineChart from "../Common/LineChart";
 import ClientLineChart from "../Common/ClientLineChart";
 
 const styles = {

@@ -53,7 +53,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         </TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sentDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.sentTo}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.spocEmail}</TableCell>
                         <TableCell sx={cellLinkStyle}>
                             {row?.externalLink && <a href={row?.externalLink} target='blank'>Link</a>}
                         </TableCell>

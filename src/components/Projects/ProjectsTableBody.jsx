@@ -26,7 +26,7 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
+function ProjectsTableBody({ data }) {
   return (
     <>
       <TableBody>
@@ -34,7 +34,6 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
           <TableRow key={rowIndex}>
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
-            {/* <TableCell sx={cellStyle}>{row.projectCode || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
               {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
@@ -71,8 +70,11 @@ function ProjectsTableBody({ data, currentPage, itemsPerPage }) {
                 parseFloat(parseFloat(row?.rndExpense).toFixed(2)).toLocaleString('en-us')
                 : ""}
             </TableCell> */}
-            <TableCell sx={cellStyle}>
-              {row?.rndPotential?.toLocaleString('en-US') || ""}
+            <TableCell sx={currencyCellStyle}>
+              {row?.rndPotential && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+              {row?.rndPotential
+                ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                : ""}
             </TableCell>
           </TableRow>
         ))}
