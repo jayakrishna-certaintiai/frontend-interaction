@@ -35,8 +35,8 @@ jobs:
           fi
           cd /app/$REPO_NAME
           git checkout -f
-          git pull origin test
-          git switch test
+          git pull origin QA
+          git switch QA
           git pull
 
           echo "REACT_APP_COMPANY_LOGO=" > .env
@@ -47,8 +47,8 @@ jobs:
           # Modify nginx configuration
           sed -i 's/{{DOMAIN}}/$DOMAIN/g' nginx.conf
 
-          docker build -q -t fe:test .
+          docker build -q -t fe:QA .
           docker stop FE || true
           docker rm FE || true
-          docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:test
+          docker run -d --name FE --env-file .env -p 8080:80 -v /etc/letsencrypt:/etc/letsencrypt:ro --restart unless-stopped fe:QA
         EOF
