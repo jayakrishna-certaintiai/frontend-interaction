@@ -20,7 +20,7 @@ jobs:
             base_url: https://platform-resdev-c10000.certainti.ai
           - environment: c10001
             domain: platform-resdev-c10001.certainti.ai
-            logo: https://files.techmahindra.com/static/img/brandkit/logo/Logo-True-Colors.png
+            logo: ""
             base_url: platform-resdev-c10001.certainti.ai
           - environment: c10002
             domain: platform-resdev-c10002.certainti.ai
