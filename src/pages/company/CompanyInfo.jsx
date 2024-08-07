@@ -234,6 +234,7 @@ function CompanyInfo() {
       fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
+      fetchDocuments();
     } else {
       console.error("companyId not available in data object");
     }
@@ -243,7 +244,7 @@ function CompanyInfo() {
     fetchDocuments({
       companyIds: [companyId],
       relationId: companyId,
-      relatedTo: "accounts"
+      relatedTo: "clients"
     });
     setShouldRefetch(false);
   }, [companyId, shouldRefetch]);
