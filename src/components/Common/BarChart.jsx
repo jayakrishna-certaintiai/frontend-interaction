@@ -21,10 +21,11 @@ function BarChart({
   yaxis
 }) {
   const [labelObj, setLabelObj] = useState(null);
+  const [sortBy, setSortBy] = useState("value"); // New state for sorting by value or name
   const [ascending, setAscending] = useState(true);
+  
   useEffect(() => {
     setLabelObj(createObjectFromArray(data, labels));
-
   }, [data, labels]);
 
   const categoryToDataMap = {};
@@ -39,9 +40,15 @@ function BarChart({
     })
   );
 
-  categoryDataPairs.sort((a, b) =>
-    ascending ? a.value - b.value : b.value - a.value
-  );
+  if (sortBy === "value") {
+    categoryDataPairs.sort((a, b) =>
+      ascending ? a.value - b.value : b.value - a.value
+    );
+  } else {
+    categoryDataPairs.sort((a, b) =>
+      ascending ? a.category.localeCompare(b.category) : b.category.localeCompare(a.category)
+    );
+  }
 
   const sortedCategories = categoryDataPairs.map((pair) => pair.category);
   const sortedData = categoryDataPairs.map((pair) => pair.value);
@@ -50,7 +57,6 @@ function BarChart({
     chart: {
       type: "bar",
       height: "70%",
-      // width: 416,
       plotBackgroundColor: null,
       plotBorderWidth: 1,
       plotBorderColor: "#E4E4E4",
@@ -138,7 +144,7 @@ function BarChart({
       formatter: function () {
         const value = this.y;
         let formattedValue;
-  
+
         if (value >= 1e9) {
           formattedValue = (value / 1e9).toFixed(1) + 'B';
         } else if (value >= 1e6) {
@@ -148,7 +154,7 @@ function BarChart({
         } else {
           formattedValue = value.toLocaleString('en-US');
         }
-  
+
         return this.x + ": " + formattedValue;
       },
     },
@@ -161,13 +167,14 @@ function BarChart({
 
   return (
     <div style={chartContainerStyle}>
-   
       <div style={headerStyle}>
         <BarChartTitle
           title={title}
           onSortClick={() => setAscending(!ascending)}
+          onSortByNameClick={() => setSortBy(sortBy === "value" ? "name" : "value")}
           ascending={ascending}
           redirect={redirect}
+          sortBy={sortBy}
         />
       </div>
       <HighchartsReact highcharts={Highcharts} options={options} />
