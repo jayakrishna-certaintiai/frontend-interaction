@@ -48,14 +48,13 @@ function Documents({
   const { documents, fetchDocuments } = useContext(DocumentContext);
 
   useEffect(() => {
-    fetchDocuments(
-      {
-        companyIds: [comId?.toString()],
-        relatedTo: "projects",
-        relationId: projId?.toString(),
-      }
-    );
-  }, [projId]);
+    // Ensure comId and projId are not null or undefined
+    if (comId && projId) {
+      const companyIds = [comId.toString()];
+      const relationId = projId.toString();
+      fetchDocuments({ companyIds, relatedTo: "projects", relationId });
+    }
+  }, [comId, projId, fetchDocuments]);
 
   // useEffect(() => {
   //   fetchDocuments({
@@ -107,14 +106,11 @@ function Documents({
       });
 
       setDocumentData(response?.data?.data);
-      fetchDocuments({
-        companyIds: [comId?.toString()],
-        relatedTo: "projects",
-        relationId: projId?.toString(),
-      });
+      // Refetch documents with updated companyIds and relationId
+      fetchDocuments({ companyIds: [formData.companyId], relatedTo: "projects", relationId: formData.relationId });
       handleModalClose();
       toast.dismiss();
-      toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.");
+      toast.success(response?.data?.message || "The file has been uploaded successfully.");
     } catch (error) {
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload document.");

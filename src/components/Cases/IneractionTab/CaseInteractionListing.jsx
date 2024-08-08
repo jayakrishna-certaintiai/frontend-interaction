@@ -72,6 +72,12 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     const UpdatePurposeRef = useRef();
     UpdatePurposeRef.current = "Interactions"
 
+    function capitalizeFirstLetter(str) {
+        if (!str) return str; // Check if the string is empty or not
+        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+    }
+    
+
     const handleSendMail = async ({ interactionIds, sendInteraction }) => {
         toast.loading(`${interactionPurpose} sending...`);
         const querryData = { interactionIds: [...interactionIds] };
@@ -85,12 +91,12 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                 "userid"
             )}/send-interactions`, querryData, Authorization_header());
             toast.dismiss();
-            toast.success(`${interactionPurpose} sent successfully...`);
+            toast.success(`${capitalizeFirstLetter(interactionPurpose)} sent successfully...`);
 
             getAllInteractions();
         } catch (error) {
             toast.dismiss();
-            toast.error(error?.response?.data?.message || `Failed to send ${interactionPurpose}. Server error`);
+            toast.error(error?.response?.data?.message || `Failed to send ${capitalizeFirstLetter(interactionPurpose)}. Server error`);
             console.error(error);
         }
     }
