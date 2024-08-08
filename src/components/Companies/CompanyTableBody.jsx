@@ -47,6 +47,7 @@ function CompanyTableBody({ filledRows }) {
     const initialToggleStates = {};
     filledRows.forEach(row => {
       initialToggleStates[row?.companyId] = row?.autoSendInteractions === 1;
+      // initialToggleStates[row?.companyId] = row?.autoSendInteractions === 0;
     });
     setToggleStates(initialToggleStates);
   }, [filledRows]);
@@ -105,7 +106,7 @@ function CompanyTableBody({ filledRows }) {
                 ? parseFloat(row?.totalRnDCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row?.companyId && (
                 <Tooltip title="Automatic Send Interactions" placement="top">
                   <Switch
@@ -115,7 +116,7 @@ function CompanyTableBody({ filledRows }) {
                   />
                 </Tooltip>
               )}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>
