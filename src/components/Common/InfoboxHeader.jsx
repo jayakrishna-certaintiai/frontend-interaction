@@ -133,16 +133,14 @@ function InfoboxHeader({
     try {
       let api;
       if (page === "projects") {
-        console.log("Triggered AI for projects page, projectId :", projectId);
         api = `${BaseURL}/api/v1/projects/${projectId}/trigger-ai`;
         
       } else if (page === "companies") {
-        console.log("Triggered AI for companies page companyId :", comId);
+     
         api = `${BaseURL}/api/v1/company/${comId}/trigger-ai`;
         
       }
       const response = await axios.post(api,{}, Authorization_header());
-      console.log(response);
       toast.success("API triggered successfully");
     } catch (err) {
       console.error(JSON.stringify(err));
