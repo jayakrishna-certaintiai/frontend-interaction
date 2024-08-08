@@ -6,7 +6,7 @@
 .pnp.js
 
 # testing
-.github*
+**github**
 /coverage
 
 # dotenv environment variables file

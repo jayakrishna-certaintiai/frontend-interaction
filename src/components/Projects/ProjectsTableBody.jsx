@@ -71,7 +71,7 @@ function ProjectsTableBody({ data }) {
                 : ""}
             </TableCell> */}
             <TableCell sx={currencyCellStyle}>
-              {row?.rndPotential && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+              {/* {row?.rndPotential && (String.fromCharCode(parseInt(row?.symbol, 16)))} */}
               {row?.rndPotential
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}

@@ -25,7 +25,13 @@ const style = {
         textAlign: "left",
         fontSize: "13px",
         py: 1,
-    }
+    },
+    uploadButtonStyle: {
+        borderRadius: "20px",
+        textTransform: "capitalize",
+        backgroundColor: "#00A398",
+        "&:hover": { backgroundColor: "#00A398" },
+    },
 };
 
 const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handleConfimationModalClose, handleClose, handleUpdate, getSpoDetails, handleNewSpocUpdates }) => {
@@ -129,7 +135,7 @@ const SpocUpdateModal = ({ detailedSelectedUpdates, confirmationModalOpen, handl
                         <Box sx={{ marginTop: "10px" }}><Typography>Would you like to update with SPOC Name & SPOC Mail? </Typography></Box>
                         <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
                             <Button variant="contained" style={{ backgroundColor: "#9F9F9F", marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
-                            <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleUpdateClick}>Update</Button>
+                            <Button variant="contained" style={{ ...style.uploadButtonStyle, backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleUpdateClick}>Update</Button>
                         </Box>
                     </Paper>
                 </Box>
