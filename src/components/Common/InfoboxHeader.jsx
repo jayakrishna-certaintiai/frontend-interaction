@@ -249,7 +249,7 @@ function InfoboxHeader({
                 <AddIcon /> New Employee
               </Button>
             )}
-          {useHasAccessToFeature("F033", "P000000007") &&
+          {/* {useHasAccessToFeature("F033", "P000000007") &&
             (page === "companies" || page === "projects") && (
               <Button
                 variant="contained"
@@ -257,12 +257,12 @@ function InfoboxHeader({
                 onClick={() => {
                   console.log("Ai triggered");
 
-                  handleTriggerAi();
+                  // handleTriggerAi();
                 }}
               >
                 Trigger AI
               </Button>
-            )}
+            )} */}
           <ContactModal
             open={modalOpen}
             handleClose={handleModalClose}
