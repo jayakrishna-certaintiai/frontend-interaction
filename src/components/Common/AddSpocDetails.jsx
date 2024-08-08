@@ -38,7 +38,8 @@ const style = {
         textAlign: "left",
         fontSize: "13px",
         py: 1,
-    }
+    },
+    
 };
 
 const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, handleUpdateSpocDetails, handleClose, getSpocDetails }) => {
