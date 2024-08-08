@@ -105,8 +105,6 @@ function InfoboxHeader({
   projectId,
   comId,
   fetchCompanyContacts,
-  downloadPermission = true,
-  data,
   relatedTo,
   relationName,
   relationId,
@@ -213,7 +211,7 @@ function InfoboxHeader({
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
-            {page === "companies" ? "Clients" : page}{" "}
+            {page === "companies" ? "Accounts" : page}{" "}
             <ChevronRightIcon sx={{ fontSize: "17px" }} />
             <span style={styles.appleSpan}>{head}</span>
           </Typography>

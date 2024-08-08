@@ -183,25 +183,25 @@ function Home() {
         <Box sx={layoutBoxStyle}>
           <Paper sx={chartPaperStyle}>
             <BarChart
-              title={"R&D Expense By Company (% of Total Expense)"}
+              title={"R&D Expense By Account (% of Total Expense)"}
               data={rndExpenses}
               categories={companies}
               redirect={false}
               customLabel={customLabel1}
               dataType={"percentage"}
               labels={companies}
-              xaxis={"Companies"}
+              xaxis={"Accounts"}
               yaxis={"Total R&D Expenses"}
             />
           </Paper>
           <Paper sx={chartPaperStyle}>
             <BarChart
-              title={"Total Expenses By Company"}
+              title={"Total Expenses By Account"}
               data={totalExpense}
               categories={companies}
               redirect={false}
               customLabel={customLabel}
-              xaxis={"Companies"}
+              xaxis={"Accounts"}
               yaxis={"Total Expenses"}
             />
           </Paper>

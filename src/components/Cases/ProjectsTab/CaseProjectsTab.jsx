@@ -143,10 +143,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
-  const [clientsData, setClientsData] = useState(null);
   const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
-  // const [currency, setCurrency] = useState('');
-  // const [currencySymbol, setCurrencySymbol] = useState('');
 
 
   const handleSubmenuClick = (event, index) => {
@@ -160,7 +157,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   };
 
   const fetchAddedCaseProjects = async () => {
-    getCaseById(detailedCase?.caseId);
+    detailedCase?.caseId && getCaseById(detailedCase?.caseId);
     setAnchorEl(null);
     setSelectedIndex(null);
     setLoading(true);

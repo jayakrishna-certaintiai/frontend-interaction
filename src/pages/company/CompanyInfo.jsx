@@ -40,12 +40,11 @@ const fieldMapping = {
 function CompanyInfo() {
   const arr = [
     { name: "Highlights", isAuth: useHasAccessToFeature("F014", "P000000003") },
-    // { name: "Highlights", isAuth: useHasAccessToFeature("F006", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F007", "P000000003") },
     { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    { name: "Users", isAuth: true },
+    // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
   const [data, setData] = useState(null);
@@ -85,7 +84,7 @@ function CompanyInfo() {
     currentState,
   } = useContext(ClientContext);
   const [pinStates, setPinStates] = useState({
-    "All Clients": false,
+    "All Accounts": false,
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -133,7 +132,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     setCurrentState(
-      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Clients"
+      pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Accounts"
     );
   }, [localStorage?.getItem("keys")]);
 
@@ -235,19 +234,23 @@ function CompanyInfo() {
       fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
+      // fetchDocuments();
     } else {
       console.error("companyId not available in data object");
     }
   }, [companyId]);
 
   useEffect(() => {
-    fetchDocuments({
-      companyIds: [companyId],
-      relationId: companyId,
-      relatedTo: "clients"
-    });
+    if (companyId) { // Check if companyId is not null or undefined
+      fetchDocuments({
+        companyIds: [companyId],
+        relationId: companyId,
+        relatedTo: "clients"
+      });
+    }
     setShouldRefetch(false);
   }, [companyId, shouldRefetch]);
+
 
   const processData = (dates, totalBudgets, totalExpenses, rndExpenseCumulative) => {
     // Step 1: Combine the arrays into a single arr ay of objects
@@ -349,7 +352,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     const updatedPinStates = {
-      "All Clients": pinnedObject.CLNT === "ALL",
+      "All Accounts": pinnedObject.CLNT === "ALL",
       "Recently Viewed": pinnedObject.CLNT === "RV",
     };
     setPinStates(updatedPinStates);
@@ -367,9 +370,9 @@ function CompanyInfo() {
         [selectedHeading]: !prevStates[selectedHeading],
       };
 
-      const allFalse = !newState["All Clients"] && !newState["Recently Viewed"];
+      const allFalse = !newState["All Accounts"] && !newState["Recently Viewed"];
       if (allFalse) {
-        newState["All Clients"] = true;
+        newState["All Accounts"] = true;
       }
 
       return newState;
@@ -410,7 +413,7 @@ function CompanyInfo() {
     );
 
     if (newState) {
-      const newStateValue = newState === "All Clients" ? "ALL" : "RV";
+      const newStateValue = newState === "All Accounts" ? "ALL" : "RV";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -445,12 +448,12 @@ function CompanyInfo() {
         >
           <SearchboxHeader
             type={
-              pinnedObject?.CLNT === "ALL" ? "All Clients" : "Recently Viewed"
+              pinnedObject?.CLNT === "ALL" ? "All Accounts" : "Recently Viewed"
             }
             onSearch={handleSearch}
             data={filteredRows}
             latestUpdateTime={latestUpdateTime}
-            items={["All Clients", "Recently Viewed"]}
+            items={["All Accounts", "Recently Viewed"]}
             page="company"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F005", "P000000009")}
@@ -511,20 +514,8 @@ function CompanyInfo() {
                       latestUpdateTime={latestDetailUpdateTime}
                       modifiedBy={details?.modifiedBy}
                     />
-                    {/* {console.log(details?.overview)} */}
                   </>
-
                 )}
-              {/* {useHasAccessToFeature("F006", "P000000003") &&
-                selectedTab === "Highlights" && (
-                  <Highlights
-                    data={companyHighlights}
-                    totalBudget={sortedData?.sortedTotalBudgets?.toLocaleString('en-US')}
-                    totalExpense={sortedData?.sortedTotalExpenses?.toLocaleString('en-US')}
-                    rndExpense={sortedData?.sortedRndExpenses?.toLocaleString('en-US')}
-                    date={sortedData?.sortedDates}
-                  />
-                )} */}
               {useHasAccessToFeature("F007", "P000000003") &&
                 selectedTab === "Details" && (
                   <CompanyDetails
@@ -565,7 +556,7 @@ function CompanyInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {selectedTab === "Users" && (
+              {/* {selectedTab === "Users" && (
                 <CompanyUsers
                   userList={userList}
                   latestUpdateTime={latestUserUpdateTime?.difference}
@@ -573,7 +564,7 @@ function CompanyInfo() {
                   fetchUsers={fetchUsers}
                   companyId={companyId}
                 />
-              )}
+              )} */}
             </Paper>
           </Box>
         </Box>

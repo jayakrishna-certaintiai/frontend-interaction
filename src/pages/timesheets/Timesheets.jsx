@@ -20,7 +20,7 @@ const tableData = {
   columns: [
     "Timesheet Name",
     "Fiscal Year",
-    "Client",
+    "Account",
     "Status",
     "Uploaded On",
     "Uploaded By",

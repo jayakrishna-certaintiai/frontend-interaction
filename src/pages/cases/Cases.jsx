@@ -16,7 +16,7 @@ const tableData = {
   columns: [
     "Case Code",
     "Case type",
-    "Client",
+    "Account",
     "Location",
     "Case Owner",
     "Created On",
