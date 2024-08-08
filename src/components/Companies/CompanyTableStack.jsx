@@ -21,7 +21,7 @@ const tableData = {
     "Billing Country",
     "Total Expense",
     "Total R&D Expense",
-    " Auto Send Interaction",
+    // " Auto Send Interaction",
     "Primary Contact",
     "Phone",
     "Email Address",
