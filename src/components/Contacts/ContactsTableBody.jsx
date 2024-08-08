@@ -68,7 +68,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
                   : ""
               }
             />
-            <TableCell sx={{ ...cellStyle, textAlign: "center", color: "#FD5707" }}>
+            <TableCell sx={{ ...cellStyle, textAlign: "left", color: "#FD5707" }}>
               {row?.employeeId || ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
