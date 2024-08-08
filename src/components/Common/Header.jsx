@@ -154,7 +154,7 @@ function Header() {
             src={CompanyLogo || defaultCompanyLogo}
             alt="header"
             width="90px"
-            height="45px"
+          
           />
           <p
             style={{
@@ -171,8 +171,8 @@ function Header() {
           <img
             src={CertaintiIcon}
             alt="header"
-            style={{ marginLeft: "5px", marginBottom: "7px" }}
-            height="25px"
+            style={{ marginLeft: "5px", marginBottom: "8px" }}
+            // height="25px"
             width="95px"
           />
         </div>
