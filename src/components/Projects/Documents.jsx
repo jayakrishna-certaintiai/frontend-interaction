@@ -75,7 +75,7 @@ function Documents({
   };
 
   const handleDocumentUploadSuccess = () => {
-    if (page === "company") {
+    if (page === "account") {
       onClientDocumentUploadSuccess();
     } else {
       onProjectDocumentUploadSuccess();

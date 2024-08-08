@@ -9,7 +9,7 @@ import { useAuthContext } from "../../context/AuthProvider";
 const Navbar = () => {
   const NavbarButtons = [
     { name: "Home", isAuth: true },
-    { name: "Clients", isAuth: useHasAccessToFeature("F005", "P000000003") },
+    { name: "Accounts", isAuth: useHasAccessToFeature("F005", "P000000003") },
     { name: "Employees", isAuth: useHasAccessToFeature("F033", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F013", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
@@ -85,7 +85,7 @@ const Navbar = () => {
                   >
                     {name}
                     {[
-                      // "Clients",
+                      // "Accounts",
                       // "Projects",
                       // "Employees",
                       // "Portfolios",

@@ -18,7 +18,6 @@ import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
-import { ClientContext } from "../../context/ClientContext";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
 import { FilterListContext } from "../../context/FiltersListContext";
@@ -29,8 +28,8 @@ const validationSchema = yup.object({
     .string("Enter your Project Name")
     .required("Project Name is required"),
   companyId: yup
-    .string("Enter your Company Id")
-    .required("Company Id is required"),
+    .string("Enter your Account Id")
+    .required("Account Id is required"),
   projectManagerId: yup
     .string("Enter your Project Manager")
     .required("Project Manager is required"),
@@ -370,7 +369,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
-                label="Client"
+                label="Account"
                 name="companyId"
                 formik={addProjectFormik}
 
@@ -383,9 +382,9 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                   name: item.companyName,
                 }))}
               />
-              {/* <InputLabel>Client</InputLabel> */}
+              {/* <InputLabel>Accounts</InputLabel> */}
               {/* <Select
-                label="Client"
+                label="Account"
                 name="companyId"
                 formik={addProjectFormik}
                 required={true}

@@ -6,6 +6,7 @@ import ModalForm from "./ModalForm";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import toast from "react-hot-toast";
 
 const styles = {
   flexBox: {
@@ -110,6 +111,24 @@ function TimesheetInfoboxHeader({
     }
   };
 
+  const handleTriggerAi = async () => {
+    try {
+      let api;
+      if (true) {
+        console.log("Triggered AI for projects page, timeSheetId :", data?.timesheetId);
+        api = `${BaseURL}/api/v1/timesheets/${data?.timesheetId}/trigger-ai`;
+        
+      }
+      const response = await axios.post(api,{}, Authorization_header());
+      console.log(response);
+      toast.success("API triggered successfully");
+    } catch (err) {
+      console.error(JSON.stringify(err));
+      toast.error("Error in Triggering AI");
+    }
+  }
+
+
   return (
     <>
       <Box sx={styles.flexBox}>
@@ -131,15 +150,16 @@ function TimesheetInfoboxHeader({
               >
                 <GoUpload style={{ fontSize: "20px" }} /> Reupload
               </Button>
-              {/* <Button
+              <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={() => {
                   console.log("Ai triggered for time sheets");
+                  handleTriggerAi();
                 }}
               >
                 Trigger AI
-              </Button> */}
+              </Button>
             </>
           )}
           <ModalForm

@@ -21,7 +21,7 @@ const tableData = {
     "Timesheet",
     "Month",
     "Project",
-    "Clients",
+    "Accounts",
     "Non R&D Hours",
     "R&D Hours",
     "Uncertain Hours",

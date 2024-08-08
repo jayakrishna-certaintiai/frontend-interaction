@@ -105,8 +105,6 @@ function InfoboxHeader({
   projectId,
   comId,
   fetchCompanyContacts,
-  downloadPermission = true,
-  data,
   relatedTo,
   relationName,
   relationId,
@@ -131,11 +129,24 @@ function InfoboxHeader({
     setInteractionModal(false);
   };
 
-  const handleTriggerAi = () => {
-    if (page === "projects") {
-      console.log("Triggered AI for projects page");
-    } else if (page === "companies") {
-      console.log("Triggered AI for companies page");
+  const handleTriggerAi = async () => {
+    try {
+      let api;
+      if (page === "projects") {
+        console.log("Triggered AI for projects page, projectId :", projectId);
+        api = `${BaseURL}/api/v1/projects/${projectId}/trigger-ai`;
+        
+      } else if (page === "companies") {
+        console.log("Triggered AI for companies page companyId :", comId);
+        api = `${BaseURL}/api/v1/company/${comId}/trigger-ai`;
+        
+      }
+      const response = await axios.post(api,{}, Authorization_header());
+      console.log(response);
+      toast.success("API triggered successfully");
+    } catch (err) {
+      console.error(JSON.stringify(err));
+      toast.error("Error in Triggering AI");
     }
   }
 
@@ -200,7 +211,7 @@ function InfoboxHeader({
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
-            {page === "companies" ? "Clients" : page}{" "}
+            {page === "companies" ? "Accounts" : page}{" "}
             <ChevronRightIcon sx={{ fontSize: "17px" }} />
             <span style={styles.appleSpan}>{head}</span>
           </Typography>
@@ -238,20 +249,20 @@ function InfoboxHeader({
                 <AddIcon /> New Employee
               </Button>
             )}
-          {/* {useHasAccessToFeature("F033", "P000000007") &&
+          {useHasAccessToFeature("F033", "P000000007") &&
             (page === "companies" || page === "projects") && (
               <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={() => {
                   console.log("Ai triggered");
-                 
+
                   handleTriggerAi();
                 }}
               >
-                 Trigger AI
+                Trigger AI
               </Button>
-            )} */}
+            )}
           <ContactModal
             open={modalOpen}
             handleClose={handleModalClose}

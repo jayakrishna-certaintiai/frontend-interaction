@@ -187,7 +187,7 @@ function NewInteractionModal({
       interactionActivityType: "Interactions",
       ccRecipients: [],
       interactionTo: [],
-      companyId: relatedTo === "Clients" ? relationId : null,
+      companyId: relatedTo === "Accounts" ? relationId : null,
     },
     enableReinitialize: true,
     validationSchema: validationSchema,

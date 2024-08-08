@@ -116,6 +116,8 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
     const [search, setSearch] = useState("");
     const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
+    const [unsentSurveyList, setUnsentSurveyList] = useState([]);
+    const [spocUpdateList, setSpocUpdateList] = useState([]);
     const UpdatePurposeRef = useRef();
 
     UpdatePurposeRef.current = "Surveys"
@@ -180,7 +182,9 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`,Authorization_header()
             );
+            // console.log("response :", response);
             setCaseSurveysList(response?.data?.data.data);
+            setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
             const count = response?.data?.data?.counts;
             setCaseSurveyDetails({ totalSurveysSent: count?.totalSurveysSent, totalSurveysNotSent: count?.totalSurveysNotSent, totalResponsesReceived: count?.totalResponsesReceived, totalRemindersSent: count?.totalRemindersSent });
             setLoading(false);
@@ -195,6 +199,14 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         fetchSurveyList();
         fetchAddedCaseProjects();
     }, [detailedCase?.caseId]);
+
+    useEffect(() => {
+        setSpocUpdateList([...unsentSurveyList, ...caseSurveysList]);
+    }, [unsentSurveyList, caseSurveysList])
+    
+    useEffect(() => {
+        console.log("Spoc Upadte list in CaseSurveysTab :", spocUpdateList);
+    }, [spocUpdateList])
 
     const handleUploadClick = (val) => {
         setSelectedEmail(val);
@@ -353,7 +365,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
-            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleSpocClose} updatePurpose={UpdatePurposeRef.current} projects={caseSurveysList} postUpdate={fetchSurveyList} />
+            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleSpocClose} updatePurpose={UpdatePurposeRef.current} projects={spocUpdateList} postUpdate={fetchSurveyList} />
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />
