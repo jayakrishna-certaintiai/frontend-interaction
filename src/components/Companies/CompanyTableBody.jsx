@@ -43,6 +43,15 @@ function CompanyTableBody({ filledRows }) {
   //   setInteractionPurpose("interactions");
   // };
 
+  const formatCurrency = (amount, locale, currency) => {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(amount);
+  }
+
   useEffect(() => {
     const initialToggleStates = {};
     filledRows.forEach(row => {
@@ -81,7 +90,7 @@ function CompanyTableBody({ filledRows }) {
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
-            <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.companyIdentifier || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
               <Link to="/projects">
                 <span style={{ color: "#00A398", textDecoration: "underline", cursor: "pointer" }}>{row?.projectsCount || ""}</span>
@@ -89,34 +98,12 @@ function CompanyTableBody({ filledRows }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
-              {row?.totalProjectCost
-                ? parseFloat(row?.totalProjectCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""}
+                { row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, 'en-US', row?.currency || "USD" ) : ""}
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.totalRnDCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
-              {row?.totalRnDCost
-                ? parseFloat(row?.totalRnDCost).toLocaleString('en-US')
-                : ""}
-            </TableCell> */}
             <TableCell sx={currencyCellStyle}>
-              {row?.totalRnDCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
-              {row?.totalRnDCost
-                ? parseFloat(row?.totalRnDCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""}
+              { row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, 'en-US', row?.currency || "USD") : ""}
             </TableCell>
-            {/* <TableCell sx={cellStyle}>
-              {row?.companyId && (
-                <Tooltip title="Automatic Send Interactions" placement="top">
-                  <Switch
-                    checked={toggleStates[row?.companyId] || false}
-                    onChange={handleToggleChange(row?.companyId)}
-                    color="warning"
-                  />
-                </Tooltip>
-              )}
-            </TableCell> */}
+           
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>

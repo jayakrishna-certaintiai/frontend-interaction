@@ -54,7 +54,7 @@ function Documents({
       const relationId = projId.toString();
       fetchDocuments({ companyIds, relatedTo: "projects", relationId });
     }
-  }, [comId, projId, fetchDocuments]);
+  }, [comId, projId]);
 
   // useEffect(() => {
   //   fetchDocuments({
