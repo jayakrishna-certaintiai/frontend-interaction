@@ -241,13 +241,16 @@ function CompanyInfo() {
   }, [companyId]);
 
   useEffect(() => {
-    fetchDocuments({
-      companyIds: [companyId],
-      relationId: companyId,
-      relatedTo: "clients"
-    });
+    if (companyId) { // Check if companyId is not null or undefined
+      fetchDocuments({
+        companyIds: [companyId],
+        relationId: companyId,
+        relatedTo: "clients"
+      });
+    }
     setShouldRefetch(false);
   }, [companyId, shouldRefetch]);
+
 
   const processData = (dates, totalBudgets, totalExpenses, rndExpenseCumulative) => {
     // Step 1: Combine the arrays into a single arr ay of objects
