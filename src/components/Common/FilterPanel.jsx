@@ -600,7 +600,7 @@ function FilterPanel({
             p: 2,
           }}
         >
-          {page === "project" && <ProjectFilters clientData={clientList} />}
+          {(page === "project" || page=== "company") && <ProjectFilters clientData={clientList} />}
 
           {page === "portfolio" && <PortfolioFilters clientData={clientList} />}
           {page === "document" && (

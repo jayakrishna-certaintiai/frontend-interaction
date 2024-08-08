@@ -381,7 +381,7 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              {/* {!(page === "alerts") && (
+              {!(page === "alerts") && (
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,
@@ -389,20 +389,25 @@ function TableIntro({
                   }}
                   onClick={handleFilterClick}
                 />
-              )} */}
+              )}
             </>
           )}
 
         </Box>
-        {/* {filterPanelOpen && (
+        {console.log("filter page :",page)
+        }
+        {filterPanelOpen && (page==="project" || page === "company") && (
           <FilterPanel
             handleClose={handleFilterClose}
             open={filterPanelOpen}
             page={page}
             documentType={documentType}
             onApplyFilters={onApplyFilters}
+            onClick={() => {
+              setFilterPanelOpen(true)
+            }}
           />
-        )} */}
+        )}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
         {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}

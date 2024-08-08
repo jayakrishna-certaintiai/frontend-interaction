@@ -42,7 +42,7 @@ function ProjectsTableBody({ data }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {console.log("Projects table logs :", row)}
+          
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />

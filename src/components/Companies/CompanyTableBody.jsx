@@ -79,7 +79,6 @@ function CompanyTableBody({ filledRows }) {
         querryData,
         Authorization_header()
       );
-      console.log(res.data);
     } catch (error) {
       console.error("Error sending interactions:", error);
     }
