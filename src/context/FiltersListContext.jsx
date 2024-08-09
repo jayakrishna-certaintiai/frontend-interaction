@@ -91,19 +91,19 @@ export const FilterListProvider = ({ children }) => {
     }
   };
 
-  const fetchUserRolesList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/users/settings/get-roles-list`, Authorization_header()
-      );
-      setUserRolesList(response.data.data);
-    } catch (error) {
-      if (error?.response?.data?.logout === true) {
-        logout();
-      }
-      console.error(error);
-    }
-  };
+  // const fetchUserRolesList = async () => {
+  //   try {
+  //     const response = await axios.get(
+  //       `${BaseURL}/api/v1/users/settings/get-roles-list`, Authorization_header()
+  //     );
+  //     setUserRolesList(response.data.data);
+  //   } catch (error) {
+  //     if (error?.response?.data?.logout === true) {
+  //       logout();
+  //     }
+  //     console.error(error);
+  //   }
+  // };
 
   const fetchWorkbenchList = async () => {
     try {
@@ -156,7 +156,7 @@ export const FilterListProvider = ({ children }) => {
     fetchClientList();
     fetchContactList();
     fetchUserDetails();
-    fetchUserRolesList();
+    // fetchUserRolesList();
     fetchWorkbenchList();
     fetchDocumentList();
     fetchProjectList();
@@ -174,7 +174,7 @@ export const FilterListProvider = ({ children }) => {
         fetchUserDetails,
         userDetails,
         userRolesList,
-        fetchUserRolesList,
+        // fetchUserRolesList,
         setWorkbenchList,
         workbenchList,
         fetchWorkbenchList,

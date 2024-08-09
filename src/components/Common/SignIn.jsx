@@ -16,7 +16,7 @@ import OtpInput from "react-otp-input";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import SetUp2faStep from "../../pages/login/SetUp2faStep";
 import toast, { Toaster } from 'react-hot-toast';
-import { NotificationContext } from "../../context/NotificationContext";
+// import { NotificationContext } from "../../context/NotificationContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 
 const validationSchema = yup.object({
@@ -118,12 +118,12 @@ const styles = {
   },
 };
 
-function SignIn({setIsLoginView}) {
+function SignIn({ setIsLoginView }) {
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);
   const { login, setAuthState } = useAuthContext();
-  const { fetchAlertData } = useContext(NotificationContext);
+  // const { fetchAlertData } = useContext(NotificationContext);
   const { parentFunction } = useContext(FilterListContext);
   const navigate = useNavigate();
   const [loginValues, setLoginValues] = useState("");
@@ -195,7 +195,7 @@ function SignIn({setIsLoginView}) {
         });
         navigate("/");
         parentFunction();
-        fetchAlertData();
+        // fetchAlertData();
         toast.dismiss();
       } else {
         toast.dismiss();
@@ -246,7 +246,7 @@ function SignIn({setIsLoginView}) {
         });
         navigate("/");
         parentFunction();
-        fetchAlertData();
+        // fetchAlertData();
         toast.dismiss();
       } else {
         if (!TwofaEnable) {
