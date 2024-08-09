@@ -97,7 +97,7 @@ function CompanyTableBody({ filledRows }) {
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
-            <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.companyIdentifier || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
               <Link to="/projects">
                 <span style={{ color: "#00A398", textDecoration: "underline", cursor: "pointer" }}>{row?.projectsCount || ""}</span>
