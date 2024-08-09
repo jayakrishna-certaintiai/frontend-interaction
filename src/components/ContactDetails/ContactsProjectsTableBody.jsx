@@ -31,7 +31,7 @@ function ContactsProjectsTableBody({ filledRows }) {
           <TableRow key={rowIndex}>
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             {/* <TableCell sx={cellStyle}>{row?.projectCode || ""}</TableCell> */}
-            <ProjectTableCell id={row?.projectId} name={row?.projectId} />
+            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
           </TableRow>
