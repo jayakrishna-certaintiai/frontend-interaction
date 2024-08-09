@@ -82,9 +82,9 @@ function DocumentsTableBody({ data }) {
                 {row?.documentName || ""}
               </TableCell>
             )}
-            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.companyName || ""}</TableCell>
+            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>{row?.companyName || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.rd_score?.toFixed(2).toLocaleString('en-US') || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
