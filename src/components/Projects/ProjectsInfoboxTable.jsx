@@ -139,7 +139,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                   {info?.spocName || ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.accountingYear}
+                  {`FY ${info?.accountingYear - 1}-${info?.accountingYear.toString().slice(info?.accountingYear.toString().length - 2)}`}
                 </TableCell>
               </TableRow>
             </TableBody>
