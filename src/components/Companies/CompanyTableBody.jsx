@@ -32,16 +32,6 @@ const cellLinkStyle = {
 
 function CompanyTableBody({ filledRows }) {
   const [toggleStates, setToggleStates] = useState({});
-  // const [interactionIds, setInteractionIds] = useState([]);
-  // const [interactionPurpose, setInteractionPurpose] = useState(null);
-
-  // const handleSendInteractionsClick = (val) => {
-  //   setInteractionIds([]);
-  //   if (interactionPurpose === 'interactions') {
-  //     setInteractionIds(true);
-  //   }
-  //   setInteractionPurpose("interactions");
-  // };
 
   function formatCurrency(amount, locale, currency) {
     // Create a new Intl.NumberFormat instance
@@ -64,7 +54,6 @@ function CompanyTableBody({ filledRows }) {
     const initialToggleStates = {};
     filledRows.forEach(row => {
       initialToggleStates[row?.companyId] = row?.autoSendInteractions === 1;
-      // initialToggleStates[row?.companyId] = row?.autoSendInteractions === 0;
     });
     setToggleStates(initialToggleStates);
   }, [filledRows]);
