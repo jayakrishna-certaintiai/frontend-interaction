@@ -15,6 +15,19 @@ const style = {
         pb: 3,
         borderRadius: '12px',
     },
+    buttonBox: {
+        mt: 1,
+        display: "flex",
+        justifyContent: "flex-end",
+        px: 2,
+        mb: 2,
+    },
+    uploadButtonStyle: {
+        borderRadius: "20px",
+        textTransform: "capitalize",
+        backgroundColor: "#00A398",
+        "&:hover": { backgroundColor: "#00A398" },
+    },
     caseIds: {
         backgroundColor: '#808080',
         color: '#ffffff'
@@ -25,7 +38,8 @@ const style = {
         textAlign: "left",
         fontSize: "13px",
         py: 1,
-    }
+    },
+    
 };
 
 const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, handleUpdateSpocDetails, handleClose, getSpocDetails }) => {
@@ -85,7 +99,7 @@ const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, ha
             handleConfimationModalClose();
         }}>
             <Box sx={style.modalStyle}>
-                <Box sx={{ borderRadius: "10px", overflow: "hidden" }}>
+                <Box sx={{ borderRadius: "10px", overflow: "hidden",  }}>
                     <Typography sx={{ marginLeft: "2%", fontWeight: 800, color: "#00A398" }}>Provide SPOC Name & SPOC Email</Typography>
                     <TableContainer sx={{ borderRadius: "5px", maxHeight: 440 }}>
                         <Table sx={{ minWidth: 450, maxHeight: 400, width: 450, margin: "auto" }} aria-label="simple table">
@@ -117,7 +131,7 @@ const AddSpocDetails = ({ conformationModalOpen, handleConfimationModalClose, ha
                     <Box sx={{ mt: "10px" }}><Typography>Would you like to update with SPOC Name & SPOC Mail? </Typography></Box>
                     <Box sx={{ mt: 2, display: 'flex', justifyContent: "space-evenly", maxWidth: "50%", margin: "auto", paddingTop: "2%"}}>
                         <Button variant='contained' style={{ background: "#9F9F9F", mr: "10px", borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
-                        <Button variant='contained' style={{ background: "#9F9F9F", mr: "10px", borderRadius: "20px" }} onClick={handleUpdate}>Update</Button>
+                        <Button variant='contained' style={{...style.uploadButtonStyle, background: "#00A398", mr: "10px", borderRadius: "20px" }} onClick={handleUpdate}>Update</Button>
                     </Box>
                 </Box>
             </Box>

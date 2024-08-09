@@ -115,12 +115,12 @@ function TimesheetInfoboxHeader({
     try {
       let api;
       if (true) {
-        console.log("Triggered AI for projects page, timeSheetId :", data?.timesheetId);
+       
         api = `${BaseURL}/api/v1/timesheets/${data?.timesheetId}/trigger-ai`;
         
       }
       const response = await axios.post(api,{}, Authorization_header());
-      console.log(response);
+
       toast.success("API triggered successfully");
     } catch (err) {
       console.error(JSON.stringify(err));
@@ -150,7 +150,7 @@ function TimesheetInfoboxHeader({
               >
                 <GoUpload style={{ fontSize: "20px" }} /> Reupload
               </Button>
-              <Button
+              {/* <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={() => {
@@ -159,7 +159,7 @@ function TimesheetInfoboxHeader({
                 }}
               >
                 Trigger AI
-              </Button>
+              </Button> */}
             </>
           )}
           <ModalForm
