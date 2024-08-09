@@ -43,13 +43,21 @@ function CompanyTableBody({ filledRows }) {
   //   setInteractionPurpose("interactions");
   // };
 
-  const formatCurrency = (amount, locale, currency) => {
-    return new Intl.NumberFormat(locale, {
+  function formatCurrency(amount, locale, currency) {
+    // Create a new Intl.NumberFormat instance
+    const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    }).format(amount);
+      minimumFractionDigits: 2
+    });
+
+    // Format the amount
+    let formattedAmount = formatter.format(amount);
+
+    // Remove only alphabetic characters from the formatted string
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+
+    return formattedAmount;
   }
 
   useEffect(() => {
@@ -97,12 +105,12 @@ function CompanyTableBody({ filledRows }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={currencyCellStyle}>
-                { row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, 'en-US', row?.currency || "USD" ) : ""}
+              {row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, 'en-US', row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              { row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, 'en-US', row?.currency || "USD") : ""}
+              {row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, 'en-US', row?.currency || "USD") : ""}
             </TableCell>
-           
+
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>
