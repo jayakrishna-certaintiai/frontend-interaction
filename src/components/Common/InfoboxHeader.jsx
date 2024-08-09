@@ -213,9 +213,9 @@ function InfoboxHeader({
             <ChevronRightIcon sx={{ fontSize: "17px" }} />
             <span style={styles.appleSpan}>{head}</span>
           </Typography>
-          <Typography sx={styles.appleIncTypography}>
+          <Typography sx={{...styles.appleIncTypography, color: "#00A398"}}>
             {projectId && (
-              <span style={styles.optionalIdentifierStyle}>{projectId} - </span>
+              <span style={{...styles.optionalIdentifierStyle, }}>{projectId} - </span>
             )}
             {head}
             {/* <ThemeProvider theme={theme}>
