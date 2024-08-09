@@ -17,6 +17,7 @@ const currencyCellStyle = {
   textAlign: "right",
   fontSize: "13px",
   py: 1,
+  color: "#FD5707",
 }
 
 const cellLinkStyle = {
@@ -66,18 +67,11 @@ const ProjectsTableBody = ({ data }) => {
               {row?.spocEmail || ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {/* {row?.TotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
-              {row?.TotalExpense
-                ? parseFloat(row?.TotalExpense).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""} */}
-              {/* {row?.TotalExpense ? formatCurrency(row?.TotalExpense, "en-US", "USD") : ""} */}
+              
               {row?.TotalExpense ? formatCurrency(row?.TotalExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {/* {row?.rndExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
-              {row?.rndExpense
-                ? parseFloat(row?.rndExpense).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""} */}
+             
               {row?.rndExpense ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>

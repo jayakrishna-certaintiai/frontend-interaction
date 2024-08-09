@@ -38,7 +38,7 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
                         <TableCell sx={cellStyle}>
                             {row?.projectId ? (
                                 <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
-                                    <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectCode}</span>
+                                    <span style={{ color: "#00A398"}}>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectCode}</span>
                                 </Tooltip>
                             ) : (
                                 ""
@@ -78,7 +78,7 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
                         <TableCell sx={cellStyle}>
                             {FormatDatetime(row?.createdTime) || ""}
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.taskId || ""}</TableCell>
+                        <TableCell sx={{...cellStyle,  color: "#00A398"}}>{row?.taskId || ""}</TableCell>
                     </TableRow>
                 ))}
             </TableBody>
