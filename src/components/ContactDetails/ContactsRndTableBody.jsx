@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { TableBody, TableRow, TableCell, Menu, MenuItem } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import ProjectTableCell from "../Common/ProjectTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -61,15 +62,15 @@ const ContactsRndTableBody = ({ filledRows = [] }) => {
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
 
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
+            {/* <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
               {row?.surveyId}
-            </TableCell>
-            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.sendDate || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.respondedBy || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.responseDate || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.version || ""}</TableCell>
+            </TableCell> */}
+            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlignLast: "left" }}>{row?.projectName || ""}</TableCell> */}
+            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
+            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
+            <TableCell sx={cellStyle}>{row?.totalRndHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.hourlyRate || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.rndExpense || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>
