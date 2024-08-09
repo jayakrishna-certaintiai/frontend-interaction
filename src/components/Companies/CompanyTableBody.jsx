@@ -32,31 +32,28 @@ const cellLinkStyle = {
 
 function CompanyTableBody({ filledRows }) {
   const [toggleStates, setToggleStates] = useState({});
-  // const [interactionIds, setInteractionIds] = useState([]);
-  // const [interactionPurpose, setInteractionPurpose] = useState(null);
 
-  // const handleSendInteractionsClick = (val) => {
-  //   setInteractionIds([]);
-  //   if (interactionPurpose === 'interactions') {
-  //     setInteractionIds(true);
-  //   }
-  //   setInteractionPurpose("interactions");
-  // };
-
-  const formatCurrency = (amount, locale, currency) => {
-    return new Intl.NumberFormat(locale, {
+  function formatCurrency(amount, locale, currency) {
+    // Create a new Intl.NumberFormat instance
+    const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    }).format(amount);
+      minimumFractionDigits: 2
+    });
+
+    // Format the amount
+    let formattedAmount = formatter.format(amount);
+
+    // Remove only alphabetic characters from the formatted string
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+
+    return formattedAmount;
   }
 
   useEffect(() => {
     const initialToggleStates = {};
     filledRows.forEach(row => {
       initialToggleStates[row?.companyId] = row?.autoSendInteractions === 1;
-      // initialToggleStates[row?.companyId] = row?.autoSendInteractions === 0;
     });
     setToggleStates(initialToggleStates);
   }, [filledRows]);
@@ -79,7 +76,6 @@ function CompanyTableBody({ filledRows }) {
         querryData,
         Authorization_header()
       );
-      console.log(res.data);
     } catch (error) {
       console.error("Error sending interactions:", error);
     }
@@ -98,12 +94,12 @@ function CompanyTableBody({ filledRows }) {
             </TableCell>
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={currencyCellStyle}>
-                { row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, 'en-US', row?.currency || "USD" ) : ""}
+              {row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, 'en-US', row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              { row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, 'en-US', row?.currency || "USD") : ""}
+              {row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, 'en-US', row?.currency || "USD") : ""}
             </TableCell>
-           
+
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>

@@ -205,7 +205,6 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     }, [unsentSurveyList, caseSurveysList])
     
     useEffect(() => {
-        console.log("Spoc Upadte list in CaseSurveysTab :", spocUpdateList);
     }, [spocUpdateList])
 
     const handleUploadClick = (val) => {
