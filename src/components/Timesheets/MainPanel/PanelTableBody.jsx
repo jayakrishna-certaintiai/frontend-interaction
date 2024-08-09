@@ -45,7 +45,7 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", }}>
               {row?.projectId ? (
                 <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
                   <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectId}</span>
@@ -80,20 +80,20 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.taskClassification || ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            <TableCell sx={{ ...currencyCellStyle, color: "#FD5707" }}>
               {row?.taskHourlyRate && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.taskHourlyRate
                 ? parseFloat(row?.taskHourlyRate)?.toFixed(2)
                 : ""}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.taskEffort || ""}</TableCell>
-            <TableCell sx={currencyCellStyle}>
+            <TableCell sx={{ ...currencyCellStyle, color: "#FD5707" }}>
               {row?.taskTotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.taskTotalExpense
                 ? parseFloat(row?.taskTotalExpense)?.toFixed(2)
                 : ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            <TableCell sx={{ ...currencyCellStyle, color: "#FD5707" }}>
               {row?.RnDExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.RnDExpense ? parseFloat(row?.RnDExpense)?.toFixed(2) : ""}
             </TableCell>
@@ -105,7 +105,7 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.modifiedTime) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.taskId || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398" }}>{row?.taskId || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

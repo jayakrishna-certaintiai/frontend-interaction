@@ -106,10 +106,12 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {symbol}{`${info?.totalCosts?.toFixed(2).toLocaleString('en-US') || ""}`}
+                 { info?.totalCosts ? (`${symbol}${`${info?.totalCosts?.toFixed(2).toLocaleString('en-US') || ""}`}`) : ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {symbol}{`${info?.rndExpense?.toFixed(2).toLocaleString('en-US') || ""}`}
+                  {console.log("rnd expense in Projects' details page :",info?.rndExpense)
+                  }
+                  {info?.rndExpense ?  `${symbol}${`${info?.rndExpense?.toFixed(2).toLocaleString('en-US') || ""}`}` : ""}
                 </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
                   {info?.RnDExpenseCumulative
@@ -132,7 +134,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                     {info?.uncertainHoursCumulative}
                   </TableCell>
                 )} */}
-                <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
+                <TableCell sx={{...styles.tableCell,  color: "#FD5707"}}>{info?.companyName}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
                 </TableCell>

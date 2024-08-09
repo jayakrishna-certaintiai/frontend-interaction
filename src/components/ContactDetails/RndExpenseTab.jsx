@@ -8,9 +8,8 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
   columns: [
-    "Project ID",
-    "Timesheet",
-    "Month",
+    "Project Name",
+    "Project ID ",
     "Total R&D Hours",
     "Hourly Rate",
     "R&D Expense",

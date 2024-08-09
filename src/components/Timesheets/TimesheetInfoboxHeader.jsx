@@ -115,12 +115,12 @@ function TimesheetInfoboxHeader({
     try {
       let api;
       if (true) {
-        console.log("Triggered AI for projects page, timeSheetId :", data?.timesheetId);
+       
         api = `${BaseURL}/api/v1/timesheets/${data?.timesheetId}/trigger-ai`;
         
       }
       const response = await axios.post(api,{}, Authorization_header());
-      console.log(response);
+
       toast.success("API triggered successfully");
     } catch (err) {
       console.error(JSON.stringify(err));
