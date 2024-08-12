@@ -7,6 +7,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -82,7 +83,7 @@ function DocumentsTableBody({ data }) {
                 {row?.documentName || ""}
               </TableCell>
             )}
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>{row?.companyName || ""}</TableCell>
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.rd_score?.toFixed(2).toLocaleString('en-US') || ""}

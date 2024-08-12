@@ -111,27 +111,6 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 <TableCell sx={styles.tableCell}>
                   {symbol}{`${info?.rndExpense?.toFixed(2).toLocaleString('en-US') || ""}`}
                 </TableCell>
-                {/* <TableCell sx={styles.tableCell}>
-                  {info?.RnDExpenseCumulative
-                    ? `$` + Number(info?.RnDExpenseCumulative)?.toLocaleString()
-                    : ""}
-                </TableCell>
-                {useHasAccessToFeature("F018", "P000000003") ? (
-                  <TableCell
-                    sx={{
-                      ...styles.tableCell,
-                      color: "#FD5707",
-                      textDecoration: "underline",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {info?.uncertainHoursCumulative}
-                  </TableCell>
-                ) : (
-                  <TableCell sx={styles.tableCell}>
-                    {info?.uncertainHoursCumulative}
-                  </TableCell>
-                )} */}
                 <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
