@@ -55,6 +55,15 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
     onSelectedChange(tab);
   };
 
+  const formatCurrency = (amount, locale = 'en-US', currencySymbol = 'USD') => {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currencySymbol,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  };
+
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -106,40 +115,17 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                 { info?.totalCosts ? (`${symbol}${`${info?.totalCosts?.toFixed(2).toLocaleString('en-US') || ""}`}`) : ""}
+                  {info?.totalCosts ? formatCurrency(info?.totalCosts, 'en-US') : ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {console.log("rnd expense in Projects' details page :",info?.rndExpense)
-                  }
-                  {info?.rndExpense ?  `${symbol}${`${info?.rndExpense?.toFixed(2).toLocaleString('en-US') || ""}`}` : ""}
+                  {info?.rndExpense ? formatCurrency(info?.rndExpense, 'en-US') : ""}
                 </TableCell>
-                {/* <TableCell sx={styles.tableCell}>
-                  {info?.RnDExpenseCumulative
-                    ? `$` + Number(info?.RnDExpenseCumulative)?.toLocaleString()
-                    : ""}
-                </TableCell>
-                {useHasAccessToFeature("F018", "P000000003") ? (
-                  <TableCell
-                    sx={{
-                      ...styles.tableCell,
-                      color: "#FD5707",
-                      textDecoration: "underline",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {info?.uncertainHoursCumulative}
-                  </TableCell>
-                ) : (
-                  <TableCell sx={styles.tableCell}>
-                    {info?.uncertainHoursCumulative}
-                  </TableCell>
-                )} */}
-                <TableCell sx={{...styles.tableCell,  color: "#FD5707"}}>{info?.companyName}</TableCell>
+                <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {`FY ${info?.accountingYear - 1}-${info?.accountingYear.toString().slice(info?.accountingYear.toString().length - 2)}`}
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.accountingYear ? `FY ${+(info?.accountingYear - 1)}-${(+(info?.accountingYear)).toString().slice(-2)}` : ""}
                 </TableCell>
               </TableRow>
             </TableBody>
