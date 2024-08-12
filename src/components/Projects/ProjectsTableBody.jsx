@@ -74,7 +74,7 @@ const ProjectsTableBody = ({ data }) => {
               {row?.rndExpense !== null & row?.rndExpense !== undefined ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.rndPotential
+              {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
