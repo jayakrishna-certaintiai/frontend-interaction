@@ -211,7 +211,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         handleFetchAllCases();
         addProjectFormik.resetForm();
         toast.dismiss();
-        toast.success(`Your Case is successfully Created. Case iD- ${caseData?.caseCode}`);
+        toast.success(`Your Case is successfully Created. Case ID- ${caseData?.caseid}`);
       }
       return response;
     } catch (error) {
