@@ -61,7 +61,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
     const getSurveyStatusIds = async () => {
         const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
             "userid"
-        )}/surveytypes`,Authorization_header())
+        )}/surveytypes`, Authorization_header())
 
         setAllStatus(res.data.data)
     }
@@ -167,7 +167,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                         </TableCell>
                         <ProjectTableCell
                             id={row?.projectId}
-                            name={`${row?.projectId}`}
+                            name={`${row?.projectCode}`}
                         />
                         <ProjectTableCell
                             id={row?.projectId}
