@@ -110,8 +110,12 @@ function Home() {
         //   response1.data.data?.projectsClaim?.totalUncertainHours
         // );
       } catch (error) {
-        if (error?.response?.data?.logout === true) {
+        console.log("error message :",error?.response?.data?.message);
+        if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
           logout();
+        }
+        if (error) {
+
         }
         console.error(error);
       }
