@@ -44,7 +44,10 @@ function CompanyProjectsTableBody({ filledRows }) {
           <TableRow key={rowIndex}>
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
-            <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell> */}
+            <TableCell sx={cellStyle}>
+              {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${(row?.accountingYear).toString().slice(-2)}` : ""}
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.spocName || ""}
             </TableCell>
