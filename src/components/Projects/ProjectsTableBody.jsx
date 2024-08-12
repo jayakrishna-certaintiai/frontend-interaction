@@ -32,9 +32,9 @@ const ProjectsTableBody = ({ data }) => {
   function formatCurrency(amount, locale, currency) {
     // Create a new Intl.NumberFormat instance
     const formatter = new Intl.NumberFormat(locale, {
-        style: 'currency',
-        currency: currency,
-        minimumFractionDigits: 2
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
     });
 
     // Format the amount
@@ -44,7 +44,7 @@ const ProjectsTableBody = ({ data }) => {
     formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
 
     return formattedAmount;
-}
+  }
 
 
   return (
@@ -67,15 +67,14 @@ const ProjectsTableBody = ({ data }) => {
               {row?.spocEmail || ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              
+
               {row?.TotalExpense ? formatCurrency(row?.TotalExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-             
-              {row?.rndExpense ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
+              {row?.rndExpense !== null & row?.rndExpense !== undefined ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.rndPotential
+              {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
