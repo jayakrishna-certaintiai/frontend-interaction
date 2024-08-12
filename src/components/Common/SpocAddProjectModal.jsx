@@ -229,7 +229,7 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
-                    Choose Interactions
+                    Choose Projects
                 </InputLabel>
                 <InputBase
                     type="text"
@@ -392,15 +392,15 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.projectName || "")}
                                             </TableCell>
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.companyName || "")}
                                             </TableCell>
                                             {/* <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
                                                 {(row?.accountingYear || "")}
                                             </TableCell> */}
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {/* {(+row?.accountingYear + 1 || "")} */}
-                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
+                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${(row?.accountingYear).toString().slice(-2)}` : ""}
                                             </TableCell>
                                             {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.status || "")}
