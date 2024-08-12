@@ -114,16 +114,13 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 <TableCell sx={styles.tableCell}>
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
-                {/* <TableCell sx={styles.tableCell}>
-                  {info?.totalCosts ? (`${symbol}${`${info?.totalCosts?.toFixed(2).toLocaleString('en-US') || ""}`}`) : ""}
-                </TableCell> */}
                 <TableCell sx={styles.tableCell}>
                   {info?.totalCosts ? formatCurrency(info?.totalCosts, 'en-US') : ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.rndExpense ? formatCurrency(info?.rndExpense, 'en-US') : ""}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", }}>{info?.companyName}</TableCell>
+                <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
                 </TableCell>
