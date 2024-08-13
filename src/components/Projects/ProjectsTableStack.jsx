@@ -86,6 +86,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
     "All Projects": false,
     "Recently Viewed": false,
   });
+  const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
 
   const handleUpdateSpockData = (spName, spMail) => {
     setSpockName(spName);
@@ -191,6 +192,16 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const handleUploadClick = () => {
     setModalOpen(true);
   };
+
+
+  const handleProjectsUploadClick = () => {
+    setShowAddProjectsModal(true);
+  }
+
+  const handleProjectsUploadClose = () => {
+    setShowAddProjectsModal(false);
+  }
+
   const handleSendUpdatesClick = (val) => {
     setUpdateIds([]);
     if (updatePurpose === 'updates') {
@@ -323,6 +334,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         }
         btnName={"New Project"}
         btnName2={"Update SPOC"}
+        // btnName3={"Upload Projects"}
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}
@@ -330,6 +342,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
         onUploadClick2={handleSendUpdatesClick}
+        // onUploadClick3={handleProjectsUploadClick}
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}
@@ -346,6 +359,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         handleClose={handleModalClose}
         fetchProjectData={fetchProjects}
       />
+      {/** Add the projects upload modal Open here **/}
       <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
