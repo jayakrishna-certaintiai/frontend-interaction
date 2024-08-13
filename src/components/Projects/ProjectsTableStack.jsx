@@ -334,7 +334,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         }
         btnName={"New Project"}
         btnName2={"Update SPOC"}
-        btnName3={"Upload Projects"}
+        // btnName3={"Upload Projects"}
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}
@@ -342,7 +342,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
         onUploadClick2={handleSendUpdatesClick}
-        onUploadClick3={handleProjectsUploadClick}
+        // onUploadClick3={handleProjectsUploadClick}
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}
