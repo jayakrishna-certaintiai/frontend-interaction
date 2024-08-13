@@ -143,14 +143,14 @@ function ProjectsInfo() {
   };
 
 
-  const handleChangePage = (newPage) => {
-    setPage(newPage);
-  };
+  // const handleChangePage = (newPage) => {
+  //   setPage(newPage);
+  // };
 
-  const handleChangeRowsPerPage = (event) => {
-    setItemsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
+  // const handleChangeRowsPerPage = (event) => {
+  //   setItemsPerPage(parseInt(event.target.value, 10));
+  //   setPage(0);
+  // };
 
   useEffect(() => {
     fetchDocuments({
@@ -177,7 +177,6 @@ function ProjectsInfo() {
               "userid"
             )}/${companyId}/${projectId}/get-project-financials`, Authorization_header()
           ),
-
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
