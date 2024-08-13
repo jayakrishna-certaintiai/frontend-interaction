@@ -349,8 +349,10 @@ function TableIntro({
           {!(page === "workbench" || page === "alerts") && createPermission && (
             <>
               {(page === "project") &&
+
                 // (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick3}>{btnName3}</Button> </>)}
                 (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button></>)}
+
                 
               <Button
                 variant="contained"
