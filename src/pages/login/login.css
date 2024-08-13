@@ -18,7 +18,8 @@
       font-size: 13px;
       font-weight: 600;
       line-height: 30px;
-      font-family: Montserrat;
+      /* font-family: Montserrat; */
+      font-family: "Poppins", sans-serif !important;
     }
 
     .input-border {

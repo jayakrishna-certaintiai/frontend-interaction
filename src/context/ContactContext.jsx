@@ -58,7 +58,7 @@ export const ContactProvider = ({ children }) => {
       setLoading(false);
     } catch (error) {
       setError(error);
-      if (error?.response?.data?.logout === true) {
+      if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "") {
         logout();
       }
       setLoading(false);
