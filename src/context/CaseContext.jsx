@@ -59,7 +59,7 @@ export const CaseContextProvider = ({ children }) => {
             setLoading(false);
             return caseList;
         } catch (error) {
-            if (error?.response?.data?.logout === true) {
+            if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
                 logout();
             }
             setLoading(false);

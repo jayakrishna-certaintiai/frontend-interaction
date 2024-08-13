@@ -1,5 +1,6 @@
 import { CircularProgress, Grid } from "@mui/material";
 import React, { createContext, useContext, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 const AuthContext = createContext(null);
@@ -46,6 +47,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    toast.error("Session expired, you need to login again");
     navigate("/login");
     localStorage.removeItem("tokens");
     localStorage.removeItem("role");

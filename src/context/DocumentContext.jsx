@@ -41,7 +41,7 @@ export const DocumentProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       setDocuments(response?.data?.data);
     } catch (error) {
-      if (error?.response?.data?.logout === true) {
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
         logout();
       }
       console.error("Failed to fetch documents:", error);
