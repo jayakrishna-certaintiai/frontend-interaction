@@ -45,7 +45,9 @@ function TableIntro({
   isPinnedState,
   onPinClicked,
   btnName2,
-  onUploadClick2
+  btnName3,
+  onUploadClick2,
+  onUploadClick3
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -347,7 +349,8 @@ function TableIntro({
           {!(page === "workbench" || page === "alerts") && createPermission && (
             <>
               {(page === "project") &&
-                (<Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>)}
+                (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> </>)}
+                
               <Button
                 variant="contained"
                 sx={styleConstants.newCompanyButtonStyle}

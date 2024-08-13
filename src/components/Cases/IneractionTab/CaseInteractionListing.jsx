@@ -76,7 +76,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         if (!str) return str; // Check if the string is empty or not
         return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     }
-    
+
 
     const handleSendMail = async ({ interactionIds, sendInteraction }) => {
         toast.loading(`${interactionPurpose} sending...`);

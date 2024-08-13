@@ -467,18 +467,24 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalEfforts || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.currencyCellStyle}>
+                                            {/* <TableCell sx={styles?.currencyCellStyle}>
 
                                                 {row?.totalCosts ? `${currencySymbol}${row.totalCosts}` : ""}
 
+                                            </TableCell> */}
+                                            <TableCell sx={styles?.currencyCellStyle}>
+                                                {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
                                             </TableCell>
+                                            {/* <TableCell sx={styles?.currencyCellStyle}>
+
+                                                {row?.totalRnDCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
+
+                                            </TableCell> */}
                                             <TableCell sx={styles?.currencyCellStyle}>
-
-                                                {row?.totalRnDCosts ? `${currencySymbol}${row?.totalRnDCosts}` : ""}
-
+                                                {row?.totalRnDCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
                                             </TableCell>
                                         </TableRow>
                                     );
