@@ -49,8 +49,8 @@ export const ClientProvider = ({ children }) => {
       setClientData(response?.data?.data);
       setLoading(false);
     } catch (error) {
-      console.error(error);
-      if (error?.response?.data?.logout === true) {
+      console.error("error :",error);
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
         logout();
       }
       setError(error.toString());
