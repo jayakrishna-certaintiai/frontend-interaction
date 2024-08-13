@@ -107,6 +107,17 @@ function CompanyTableBody({ filledRows }) {
               </Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
+            <TableCell sx={cellStyle1}>
+              {row?.companyId && (
+                <Tooltip>
+                  <Switch
+                    checked={toggleStates[row?.companyId] || false}
+                    onChange={handleToggleChange(row?.companyId)}
+                    color="warning"
+                  />
+                </Tooltip>
+              )}
+            </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
               {row?.totalProjectCost
@@ -118,17 +129,6 @@ function CompanyTableBody({ filledRows }) {
               {row?.totalRnDCost
                 ? parseFloat(row?.totalRnDCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
-            </TableCell>
-            <TableCell sx={cellStyle1}>
-              {row?.companyId && (
-                <Tooltip>
-                  <Switch
-                    checked={toggleStates[row?.companyId] || false}
-                    onChange={handleToggleChange(row?.companyId)}
-                    color="warning"
-                  />
-                </Tooltip>
-              )}
             </TableCell>
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
