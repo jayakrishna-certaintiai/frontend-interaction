@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, TextField, InputLabel } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
@@ -58,6 +58,11 @@ const styles = {
     fontWeight: 600,
     mt: 1,
   },
+  label: {
+    mb: 1,
+    color: "#404040",
+    fontSize: "14px",
+  },
 };
 
 function BasicDetails({
@@ -92,7 +97,7 @@ function BasicDetails({
   }, [localStorage?.getItem("keys")]);
   return (
     <Box sx={styles.flexBox}>
-      <Typography sx={styles.textStyle}>Basic Details</Typography>
+      <Typography sx={styles.textStyle}>Details</Typography>
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
