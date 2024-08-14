@@ -15,6 +15,7 @@ import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SpocModalForm from "../Common/SpocModalForm";
+import ProjectsAddModal from "./ProjectsAddModal";
 
 const tableData = {
   columns: [
@@ -87,6 +88,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
     "Recently Viewed": false,
   });
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
+  // const [company, setCompany] = useState("");
 
   const handleUpdateSpockData = (spName, spMail) => {
     setSpockName(spName);
@@ -323,6 +325,34 @@ function ProjectsTableStack({ latestUpdateTime }) {
         });
     }
   }, [pinStates]);
+
+  const handleUploadProject = async (values) => {
+    const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${values.companyId}/projects-upload`;
+    // console.log("data :", values);
+    
+    const data = {
+      companyId: values.companyId,
+      projects: values.file,
+    };
+    toast.loading("Uploading projects sheet....");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+      console.log("data values :", data);
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        }});
+      handleProjectsUploadClose();
+      toast.dismiss();
+      toast.success(response?.data?.message || "Projects uploaded successfully");
+    } catch (error) {
+      console.error(error);
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload projects sheet.");
+    }
+  };
   return (
     <>
       <Box>
@@ -334,7 +364,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         }
         btnName={"New Project"}
         btnName2={"Update SPOC"}
-        // btnName3={"Upload Projects"}
+        btnName3={"Upload Projects"}
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}
@@ -342,7 +372,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
         onUploadClick2={handleSendUpdatesClick}
-        // onUploadClick3={handleProjectsUploadClick}
+        onUploadClick3={handleProjectsUploadClick}
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}
@@ -353,6 +383,12 @@ function ProjectsTableStack({ latestUpdateTime }) {
         onSelectedItem={handleSelectedHeaderItem}
         isPinnedState={pinStates[currentState]}
         onPinClicked={() => togglePinState(currentState)}
+      />
+      <ProjectsAddModal 
+        open={showAddProjectsModal}
+        handleClose={handleProjectsUploadClose}
+        handleSubmit={handleUploadProject}
+        type={"upload"}
       />
       <ProjectModal
         open={modalOpen}
