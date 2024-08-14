@@ -157,7 +157,7 @@ function Header() {
             width="90px"
           
           />
-          <p
+          {/* <p
             style={{
               color: "#9F9F9F",
               fontSize: "13px",
@@ -167,7 +167,7 @@ function Header() {
             }}
           >
             &
-          </p>
+          </p> */}
           <img
             src={BeaconRdText || defaultCompanyLogo}
             alt="header"

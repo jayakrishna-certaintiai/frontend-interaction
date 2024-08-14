@@ -54,6 +54,13 @@ const styles = {
     gap: 2,
     mt: 2,
   },
+  flexBoxItem2: {
+    display: "flex",
+    flexDirection: "column",
+    // justifyContent: "space-between",
+    // gap: 2,
+    mt: 2,
+  },
   textStyle: {
     fontWeight: 600,
     mt: 1,
@@ -62,6 +69,13 @@ const styles = {
     mb: 1,
     color: "#404040",
     fontSize: "14px",
+  },
+  inputStyle: {
+    mb: 2,
+    "& .MuiInputBase-root": {
+      borderRadius: "20px",
+    },
+    width: "100%"
   },
 };
 
@@ -207,6 +221,20 @@ function BasicDetails({
               id: item,
               name: item,
             }))}
+          />
+        </Box>
+        <Box sx={styles.flexBoxItem2}>
+          <div>
+        <InputLabel sx={styles.label}>Description</InputLabel>
+        </div>
+          <TextField
+            multiline
+            rows={1}
+            variant="outlined"
+            sx={styles.inputStyle}
+            value={editedValues.description}
+            onChange={(e) => handleEditChange("description", e.target.value)}
+            disabled={!editMode}
           />
         </Box>
       </Box>
