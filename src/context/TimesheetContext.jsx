@@ -72,7 +72,7 @@ export const TimesheetProvider = ({ children }) => {
       setLoading(false);
     } catch (error) {
       console.error("error", error);
-      if (error?.response?.data?.logout === true) {
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
         logout();
       }
       setLoading(false);
