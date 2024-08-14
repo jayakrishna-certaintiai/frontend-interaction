@@ -274,8 +274,6 @@ function Contacts() {
 
   const handleUploadEmployee = async (values) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/employees-upload`;
-    // console.log("data :", values);
-
     const data = {
       companyId: values.companyId,
       employees: values.file,
@@ -298,6 +296,41 @@ function Contacts() {
       console.error(error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload employees sheet.");
+    }
+  };
+
+  const handleUploadwages = async (values) => {
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/wages-upload`;
+    const data = {
+      companyId: values.companyId,
+      wages: values.file,
+    };
+    toast.loading("Uploading wages sheet....");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+      console.log("data values :", data);
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        }
+      });
+      handleEmployeeUploadClose();
+      toast.dismiss();
+      toast.success(response?.data?.message || "wages uploaded successfully");
+    } catch (error) {
+      console.error(error);
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload wages sheet.");
+    }
+  };
+
+  const handleSubmit = (values) => {
+    if (values.uploadFor === 'Employee') {
+      handleUploadEmployee(values);
+    } else if (values.uploadFor === 'Wages') {
+      handleUploadwages(values);
     }
   };
 
@@ -340,10 +373,17 @@ function Contacts() {
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
           />
+          {/* <ContactAddModal
+            open={showAddEmployeeModal}
+            handleClose={handleEmployeeUploadClose}
+            // handleSubmit={handleUploadEmployee}
+            handleSubmit={handleUploadwages}
+            type={"upload"}
+          /> */}
           <ContactAddModal
             open={showAddEmployeeModal}
             handleClose={handleEmployeeUploadClose}
-            handleSubmit={handleUploadEmployee}
+            handleSubmit={handleSubmit}
             type={"upload"}
           />
           <ContactModal

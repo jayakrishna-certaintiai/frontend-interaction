@@ -161,6 +161,13 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
             setClientError('');
         }
 
+        if (!uploadFor) {
+            setUploadForError('Please select one.');
+            isValid = false;
+        } else {
+            setUploadForError('');
+        }
+
         if (!file) {
             setFileError('Please select a file to upload.');
             isValid = false;
@@ -172,7 +179,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
         }
 
         if (isValid) {
-            const payload = { file, companyId: (type === "upload" ? client : data?.companyId) };
+            const payload = { file, uploadFor, companyId: (type === "upload" ? client : data?.companyId) };
             handleSubmit(payload);
         }
     };
@@ -181,7 +188,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
         <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
             <Paper sx={styles.paperStyle}>
                 <Typography variant='h6' sx={styles.titleStyle}>
-                    Upload Projects
+                    Upload Employees
                 </Typography>
                 <Box sx={styles.flexBoxItem}>
                     <Box>
@@ -232,7 +239,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                         )}
                     </Box>
                 </Box>
-                <Typography sx={{ px: 2, mb: "-2", fontWeight: 600 }}>Upload Projects sheet</Typography>
+                <Typography sx={{ px: 2, mb: "-2", fontWeight: 600 }}>Upload Employees sheet</Typography>
                 <Box
                     sx={styles.uploadBoxStyle}
                     onDragOver={e => e.preventDefault()}
