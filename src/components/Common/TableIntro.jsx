@@ -354,7 +354,9 @@ function TableIntro({
                 (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)}
 
               {(page === "contact") &&
-                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnNameX}</Button> </>)}
+                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{(page === "contact") && (
+                  <GoUpload style={styleConstants.iconStyle} />
+                )}{" "}{btnNameX}</Button> </>)}
               <Button
                 variant="contained"
                 sx={styleConstants.newCompanyButtonStyle}
