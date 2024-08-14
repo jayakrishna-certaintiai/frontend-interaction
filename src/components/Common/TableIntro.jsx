@@ -45,9 +45,11 @@ function TableIntro({
   isPinnedState,
   onPinClicked,
   btnName2,
-  // btnName3,
+  btnName3,
+  btnNameX,
+  onUploadClickX,
   onUploadClick2,
-  // onUploadClick3
+  onUploadClick3
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -340,7 +342,7 @@ function TableIntro({
         {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
         <Box
           sx={{
-            flex: 3,
+            flex: 5,
             display: "flex",
             alignItems: "center",
             justifyContent: "flex-end",
@@ -349,11 +351,10 @@ function TableIntro({
           {!(page === "workbench" || page === "alerts") && createPermission && (
             <>
               {(page === "project") &&
+                (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)}
 
-                // (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick3}>{btnName3}</Button> </>)}
-                (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button></>)}
-
-                
+              {(page === "contact") &&
+                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnNameX}</Button> </>)}
               <Button
                 variant="contained"
                 sx={styleConstants.newCompanyButtonStyle}

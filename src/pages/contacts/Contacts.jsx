@@ -15,6 +15,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import ContactAddModal from "../../components/Contacts/ContactAddModal";
 
 const tableData = {
   columns: ["Name", "Employee ID", "Employee Role", "Account", "Phone", "Actions"],
@@ -41,6 +42,7 @@ function Contacts() {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const {
     contactData,
@@ -128,6 +130,13 @@ function Contacts() {
   const handleUploadClick = () => {
     setModalOpen(true);
   };
+  const handleEmployeeUploadClick = () => {
+    setShowAddEmployeeModal(true);
+  }
+  const handleEmployeeUploadClose = () => {
+    setShowAddEmployeeModal(false);
+  }
+
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -263,6 +272,35 @@ function Contacts() {
     }
   }, [pinStates]);
 
+  const handleUploadEmployee = async (values) => {
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/employees-upload`;
+    // console.log("data :", values);
+
+    const data = {
+      companyId: values.companyId,
+      employees: values.file,
+    };
+    toast.loading("Uploading employees sheet....");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+      console.log("data values :", data);
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        }
+      });
+      handleEmployeeUploadClose();
+      toast.dismiss();
+      toast.success(response?.data?.message || "employees uploaded successfully");
+    } catch (error) {
+      console.error(error);
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload employees sheet.");
+    }
+  };
+
   return (
     <>
       {useHasAccessToFeature("F033", "P000000008") && (
@@ -283,12 +321,14 @@ function Contacts() {
               pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
             }
             btnName={"New Employee"}
+            btnNameX={"Upload"}
             page={"contact"}
             data={contactData}
             totalItems={filteredRows?.length || 0}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
             onUploadClick={handleUploadClick}
+            onUploadClick3={handleEmployeeUploadClick}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Employees", "Recently Viewed"]}
@@ -299,6 +339,12 @@ function Contacts() {
             onSelectedItem={handleSelectedHeaderItem}
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
+          />
+          <ContactAddModal
+            open={showAddEmployeeModal}
+            handleClose={handleEmployeeUploadClose}
+            handleSubmit={handleUploadEmployee}
+            type={"upload"}
           />
           <ContactModal
             open={modalOpen}
