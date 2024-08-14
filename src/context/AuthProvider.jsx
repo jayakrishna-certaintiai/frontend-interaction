@@ -47,7 +47,6 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    toast.error("Session expired, you need to login again");
     navigate("/login");
     localStorage.removeItem("tokens");
     localStorage.removeItem("role");
