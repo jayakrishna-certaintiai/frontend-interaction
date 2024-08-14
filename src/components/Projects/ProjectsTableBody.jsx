@@ -63,7 +63,7 @@ const ProjectsTableBody = ({ data }) => {
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.spocName || ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
               {row?.spocEmail || ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
