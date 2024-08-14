@@ -326,9 +326,11 @@ function TableIntro({
               </>
             )}
           </Typography>
-          {!(page === "alerts" || page === "document") && (
-            <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
-          )}
+          {/*// git pin has been removed here*/}
+          {/* {!(page === "alerts" || page === "document") && (
+            // <GiPin style={styleConstants.pinStyle} onClick={(handlePinClick)} />
+            <GiPin style={styleConstants.pinStyle} onClick={(() => {})} />
+          )} */}
           <TableHeaderDropdown
             open={Boolean(anchorEl)}
             onClose={handleClose}
