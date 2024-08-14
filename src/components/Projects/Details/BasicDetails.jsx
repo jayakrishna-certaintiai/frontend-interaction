@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, TextField, InputLabel } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
@@ -54,9 +54,28 @@ const styles = {
     gap: 2,
     mt: 2,
   },
+  flexBoxItem2: {
+    display: "flex",
+    flexDirection: "column",
+    // justifyContent: "space-between",
+    // gap: 2,
+    mt: 2,
+  },
   textStyle: {
     fontWeight: 600,
     mt: 1,
+  },
+  label: {
+    mb: 1,
+    color: "#404040",
+    fontSize: "14px",
+  },
+  inputStyle: {
+    mb: 2,
+    "& .MuiInputBase-root": {
+      borderRadius: "20px",
+    },
+    width: "100%"
   },
 };
 
@@ -92,7 +111,7 @@ function BasicDetails({
   }, [localStorage?.getItem("keys")]);
   return (
     <Box sx={styles.flexBox}>
-      <Typography sx={styles.textStyle}>Basic Details</Typography>
+      <Typography sx={styles.textStyle}>Details</Typography>
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box sx={styles.flexBoxItem}>
           <EditableInput
@@ -202,6 +221,20 @@ function BasicDetails({
               id: item,
               name: item,
             }))}
+          />
+        </Box>
+        <Box sx={styles.flexBoxItem2}>
+          <div>
+        <InputLabel sx={styles.label}>Description</InputLabel>
+        </div>
+          <TextField
+            multiline
+            rows={1}
+            variant="outlined"
+            sx={styles.inputStyle}
+            value={editedValues.description}
+            onChange={(e) => handleEditChange("description", e.target.value)}
+            disabled={!editMode}
           />
         </Box>
       </Box>

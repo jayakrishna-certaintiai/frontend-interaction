@@ -4,6 +4,7 @@ import { BaseURL } from "../constants/Baseurl";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
+import toast from "react-hot-toast";
 
 export const ProjectContext = createContext();
 
@@ -63,7 +64,8 @@ export const ProjectProvider = ({ children }) => {
       setLoading(false)
     } catch (error) {
       setLoading(false);
-      if (error?.response?.data?.logout === true) {
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
         logout();
       }
       console.error("Failed to fetch Projects:", error);
