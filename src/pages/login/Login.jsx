@@ -6,6 +6,8 @@ import NameLogo from "../../assets/login-certainti.png";
 import ForgotPassword from "./ForgotPassword";
 import R_and_D_logo from "../../assets/r&d-credits.png";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
+import BeaconRD from "../../assets/BeaconRD-removebg.png"
+import { Box } from "@mui/material";
 const Login = (page) => {
 
   return (
@@ -24,19 +26,26 @@ const Login = (page) => {
         <div style={{ flex: 2, display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              flex: 9,
+              flex: 5,
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
               alignItems: "center",
             }}
           >
-            <img
-              src={CompanyLogo || defaultCompanyLogo}
-              alt="logo"
-              width={"300rem"}
-            // height={"100px"}
-            />
+            
+            <Box sx={{ml: "-10rem"}}>
+              <img
+                src={CompanyLogo || defaultCompanyLogo}
+                alt="logo"
+                width={"200rem"}
+              // height={"100px"}
+              />
+            </Box>
+            <Box sx={{ ml: "10rem" }}>
+              <img src={BeaconRD} alt="logo" width={"200rem"} />
+            </Box>
+
           </div>
           <div
             style={{

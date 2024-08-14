@@ -4,6 +4,7 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
+import toast from "react-hot-toast";
 
 export const ContactContext = createContext();
 
@@ -58,7 +59,8 @@ export const ContactProvider = ({ children }) => {
       setLoading(false);
     } catch (error) {
       setError(error);
-      if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "") {
+      if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
         logout();
       }
       setLoading(false);
