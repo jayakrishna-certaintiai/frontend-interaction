@@ -17,8 +17,17 @@ function InputBox({
     inputBase: {
       borderRadius: "20px",
       height: "32px",
-      border: "1px solid #E4E4E4",
+      border: "0.1px solid #E4E4E4",
       pl: 1,
+      mb: 0.5,
+      width: width,
+    },
+    inputBase2: {
+      // borderRadius: "20px",
+      borderStyle: "hidden",
+      height: "32px",
+      // border: "0.1px solid #E4E4E4",
+      // pl: 1,
       mb: 0.5,
       width: width,
     },
@@ -40,17 +49,20 @@ function InputBox({
           <span style={{ ...styles.label, color: "#FD5707" }}>*</span>
         )}
       </InputLabel>
+      {console.log("formik values", formik.values[name])
+      }
       <InputBase
         type={type}
-        sx={styles.inputBase}
+        sx={formik.values[name] ? styles.inputBase2 : styles.inputBase}
         disabled={disabled}
         value={formik.values[name]}
         onChange={formik.handleChange}
         inputProps={inputProps}
         placeholder={
-          label.length > 13
-            ? `Enter ${label.slice(0, 13)}...`
-            : `Enter ${label}`
+          // label.length > 13
+          //   ? `Enter ${label.slice(0, 13)}...`
+          //   : `Enter ${label}`
+          ""
         }
         name={name}
       />
