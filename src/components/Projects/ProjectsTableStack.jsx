@@ -16,6 +16,7 @@ import ProjectsTableBody from "./ProjectsTableBody";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SpocModalForm from "../Common/SpocModalForm";
 import ProjectsAddModal from "./ProjectsAddModal";
+import SheetsListing from "../Common/SheetsListing";
 
 const tableData = {
   columns: [
@@ -83,6 +84,11 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [selectedProjectIds, setSelectedProjectIds] = useState([]);
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
+  const projectNavs = [
+    { name: "All Projects", isAuth: true },
+    { name: "Uploaded Sheets", isAuth: true }
+  ];
+  const [selectedTab, setSelectedTab] = useState("All Projects");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
@@ -90,9 +96,18 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
 
+  useEffect(() => {
+    console.log("Selected Tab :", selectedTab);
+  }, [selectedTab])
+
   const handleUpdateSpockData = (spName, spMail) => {
     setSpockName(spName);
     setSpockEmail(spMail);
+  }
+
+  const handleSelectedTab = (name) => {
+    console.log(name);
+    setSelectedTab(name)
   }
 
   const handleSendMail = async ({ updateIds }) => {
@@ -383,6 +398,10 @@ function ProjectsTableStack({ latestUpdateTime }) {
         onSelectedItem={handleSelectedHeaderItem}
         isPinnedState={pinStates[currentState]}
         onPinClicked={() => togglePinState(currentState)}
+        projectNavs={projectNavs}
+        handleSelectedTab={handleSelectedTab}
+        selectedTab={selectedTab}
+  
       />
       <ProjectsAddModal 
         open={showAddProjectsModal}
@@ -396,7 +415,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         fetchProjectData={fetchProjects}
       />
       {/** Add the projects upload modal Open here **/}
-      <TableContainer>
+      { selectedTab === "All Projects" && <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           {!loading && <ProjectsTableBody
@@ -430,7 +449,8 @@ function ProjectsTableStack({ latestUpdateTime }) {
             No projects found.
           </div>
         )}
-      </TableContainer>
+      </TableContainer>}
+      {selectedTab === "Uploaded Sheets" && <SheetsListing/>}
       <CustomPagination
         currentPage={currentPage}
         totalPages={totalPages}
