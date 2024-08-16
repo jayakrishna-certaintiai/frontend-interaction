@@ -11,8 +11,8 @@ const styles = {
   inputBase: {
     borderRadius: "20px",
     height: "40px",
-    border: "1px solid #E4E4E4",
-    pl: 1,
+    // border: "1px solid #E4E4E4",
+    // pl: 1,
     mb: 1,
     textAlign: "right",
     alignItems: "right",
@@ -20,6 +20,7 @@ const styles = {
 };
 
 function Financial({
+  currency,
   totalExpense,
   totalBudget,
   rndExpense,
@@ -96,6 +97,7 @@ function Financial({
         <Box sx={{ px: 1 }}>
           <LineChart
             symbol={symbol}
+            currency={currency}
             totalBudget={totalBudget}
             totalExpense={totalExpense}
             rndExpense={rndExpense}
