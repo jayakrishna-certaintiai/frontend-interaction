@@ -44,46 +44,46 @@ const InteractionMailSendModal = ({ handleSendMail, selectedInteractions, detail
             handleConfimationModalClose();
         }}>
             <Box sx={style.modalStyle}>
-            <Box sx={{borderRadius: "10px"}}>
-                <Paper sx={{ padding: "10px", overflow: "hidden", }}>
-                <Typography sx={{ marginLeft: "2%", fontWeight: 800, color:"#00A398" }}>Total Projects : {selectedInteractions.length}</Typography>
-                <TableContainer sx={{borderRadius: "5px", maxHeight: 440}}>
-                <Table sx={{ minWidth: 450, maxHeight: 400, width: 450, margin: "auto" }} aria-label="simple table">
-                    <TableHead sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
-                        <TableRow>
-                        <TableCell align="center">Project Name</TableCell>
-                        <TableCell align="center">Project Id</TableCell>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody sx={{ marginLeft: "10%" }}>
+                <Box sx={{ borderRadius: "10px" }}>
+                    <Paper sx={{ padding: "10px", overflow: "hidden", }}>
+                        <Typography sx={{ marginLeft: "2%", fontWeight: 800, color: "#00A398" }}>Total Projects : {selectedInteractions.length}</Typography>
+                        <TableContainer sx={{ borderRadius: "5px", maxHeight: 440 }}>
+                            <Table sx={{ minWidth: 450, maxHeight: 400, width: 450, margin: "auto" }} aria-label="simple table">
+                                <TableHead sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
+                                    <TableRow>
+                                        <TableCell align="center">Project Name</TableCell>
+                                        <TableCell align="center">Project Id</TableCell>
+                                    </TableRow>
+                                </TableHead>
+                                <TableBody sx={{ marginLeft: "10%" }}>
                                     {detailedSelectedInteractions?.map((row, index) => (
                                         <TableRow
                                             key={row?.interactionId}
                                         >
-                                            <TableCell align="left" sx={{...style.cellStyle, borderLeft: "1px solid #ddd"}}>
+                                            <TableCell align="left" sx={{ ...style.cellStyle, borderLeft: "1px solid #ddd" }}>
                                                 {row?.projectName || ""}
                                             </TableCell>
-                                            <TableCell align="right" sx={{...style.cellStyle}}>{row?.projectId || 0}</TableCell>
+                                            <TableCell align="right" sx={{ ...style.cellStyle }}>{row?.projectCode || 0}</TableCell>
                                         </TableRow>
                                     ))}
                                 </TableBody>
-                </Table>
-                </TableContainer>
-               
-                <Box sx={{ marginTop: "10px" }}><Typography>Would you like to proceed with sending the {interactionPurpose} ? </Typography></Box>
-                <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
-                    <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
-                    <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={() => {
-                        handleSendMail({
-                            interactionIds: [...allInteractions],
-                            sendInteraction: true
-                        });
-                        handleConfimationModalClose();
-                        handleClose();
-                    }}>Send</Button>
+                            </Table>
+                        </TableContainer>
+
+                        <Box sx={{ marginTop: "10px" }}><Typography>Would you like to proceed with sending the {interactionPurpose} ? </Typography></Box>
+                        <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
+                            <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
+                            <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={() => {
+                                handleSendMail({
+                                    interactionIds: [...allInteractions],
+                                    sendInteraction: true
+                                });
+                                handleConfimationModalClose();
+                                handleClose();
+                            }}>Send</Button>
+                        </Box>
+                    </Paper>
                 </Box>
-                </Paper>
-            </Box>
             </Box>
         </Modal>
     )

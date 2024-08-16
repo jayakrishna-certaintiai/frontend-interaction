@@ -25,6 +25,7 @@ import { useAuthContext } from "../../context/AuthProvider";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { CompanyLogo } from "../../constants/Baseurl";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
+import BeaconRdText from "../../assets/BeaconRd-text.png"; 
 
 const containerStyle = {
   display: "flex",
@@ -144,7 +145,7 @@ function Header() {
         <div
           style={{
             ...divStyle,
-            flex: 1.5,
+            flex: 2,
             display: "flex",
             justifyContent: "flex-start",
             alignItems: "flex-end",
@@ -155,6 +156,23 @@ function Header() {
             alt="header"
             width="90px"
           
+          />
+          {/* <p
+            style={{
+              color: "#9F9F9F",
+              fontSize: "13px",
+              fontWeight: 500,
+              height: "20px",
+              marginBottom: "6px",
+            }}
+          >
+            &
+          </p> */}
+          <img
+            src={BeaconRdText || defaultCompanyLogo}
+            alt="header"
+            width="90px"
+            style={{marginLeft: "0.15rem", marginBottom : "0.65rem"}}
           />
           <p
             style={{
