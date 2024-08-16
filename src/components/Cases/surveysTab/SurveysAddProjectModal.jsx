@@ -297,7 +297,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects }) => {
     return (
 
         <Paper sx={styles.paperStyle}>
-            <Typography sx={{ marginLeft: "2%", fontWeight: 600, color: "#00A398" }}>Total Projects : {selectedProjects.length}</Typography>
+            {/* <Typography sx={{ marginLeft: "2%", fontWeight: 600, color: "#00A398" }}>Total Projects : {selectedProjects.length}</Typography> */}
             <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
                     Choose Projects
