@@ -371,7 +371,7 @@ const InteractionsAddProjectModal = ({ getSelectedInteractions, interactionData 
                                             <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>{row.interactionsIdentifier}</TableCell>
                                             {/* <ProjectTableCell id={row?.interactionId} name={`${row?.interactionsIdentifier}`} /> */}
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.projectId || "")}
+                                                {(row?.projectCode || "")}
                                             </TableCell>
                                             <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>
                                                 {(row?.projectName || "")}
