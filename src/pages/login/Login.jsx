@@ -40,7 +40,7 @@ const Login = (page) => {
             }}
           >
             <Box sx={{display: "flex", alignItems: "center"}}>
-            <Box >
+            {/* <Box >
               <img
                 src={CompanyLogo || defaultCompanyLogo}
                 alt="logo"
@@ -51,7 +51,7 @@ const Login = (page) => {
             </Box>
             <Box >
               <img src={BeaconRD} alt="logo" width={"200rem"} style={{marginRight: "-20px"}} />
-            </Box>
+            </Box> */}
             </Box>
 
           </div>
@@ -64,7 +64,7 @@ const Login = (page) => {
               marginBottom: "10px",
             }}
           >
-            <img src={R_and_D_logo} alt="header" height="15rem" />
+            {/* <img src={R_and_D_logo} alt="header" height="15rem" />
             <p
               style={{
                 marginRight: "0.3rem",
@@ -78,7 +78,7 @@ const Login = (page) => {
             >
               powered by
             </p>
-            <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} />
+            <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} /> */}
           </div>
         </div>
         <div
