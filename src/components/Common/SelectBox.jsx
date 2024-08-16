@@ -54,6 +54,8 @@ export default function SelectBox({
     boxStyle: { display: "flex", flexDirection: "column" },
     inputBase: {
       "& .MuiInputBase-root": {
+        // border: "0rem solid black",
+        outline: "0rem solid",
         height: "32px",
         width: width,
         borderRadius: "20px",
@@ -86,6 +88,7 @@ export default function SelectBox({
         )}
       </InputLabel>
       <Autocomplete
+      
         value={
           selectOptions.find((option) => option.id === formik.values[name]) ||
           null

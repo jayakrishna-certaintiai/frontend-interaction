@@ -23,7 +23,7 @@ const Login = (page) => {
           borderRadius: "10px",
         }}
       >
-        <div style={{ flex: 2, display: "flex", flexDirection: "column", height: "100%", position: "relative", bottom: "-420px" }}>
+        <div style={{ flex: 2, display: "flex", flexDirection: "column", height: "100%", position: "relative", bottom: "-50%" }}>
           <div
             style={{
               // flex: 5,

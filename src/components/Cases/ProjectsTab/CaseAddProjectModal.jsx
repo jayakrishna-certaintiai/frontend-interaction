@@ -300,6 +300,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 <InputLabel sx={styles.label}>
                     Choosing Projects
                 </InputLabel>
+                <Typography sx={{ marginLeft: "2%", fontWeight: 600, color: "#00A398" }}>Total Projects : {selected.length}</Typography>
                 <InputBase
                     type="text"
                     value={search}
