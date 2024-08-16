@@ -18,7 +18,7 @@ import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import ContactAddModal from "../../components/Contacts/ContactAddModal";
 
 const tableData = {
-  columns: ["Name", "Employee ID", "Employee Role", "Account", "Phone", "Actions"],
+  columns: ["Name", "Employee ID", "Employee Role", "Employee Wages", "Account", "Phone", "Actions"],
   rows: [
     {
       id: 1,
