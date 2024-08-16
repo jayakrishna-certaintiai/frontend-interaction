@@ -16,6 +16,15 @@ const styles = {
     border: "1px solid #E4E4E4",
     pl: 1,
     mb: 0.5,
+    width: "200px"
+  },
+  inputBase2: {
+    borderRadius: "20px",
+    height: "32px",
+    // border: "1px solid #E4E4E4",
+    // pl: 1,
+    mb: 0.5,
+    width: "200px"
   },
   label: {
     color: "#404040",
@@ -40,6 +49,7 @@ function EditableInput({
   required = false,
   selectOptions = [], // Add this for dropdown options
 }) {
+  // const style = (value ? styles.inputBase : styles.inputBase2)
   // Conditionally render the Select component for dropdowns
   const renderInput = () => {
     if (type === "select") {
@@ -48,7 +58,7 @@ function EditableInput({
           value={value}
           onChange={onChange}
           disabled={disabled}
-          sx={{ ...styles.inputBase, width: "200px", border: "none" }}
+          sx={value ? styles.inputBase : styles.inputBase2}
           displayEmpty
           MenuProps={{
             PaperProps: {
@@ -70,7 +80,7 @@ function EditableInput({
       return (
         <InputBase
           type={type}
-          sx={styles.inputBase}
+          sx={value ? styles.inputBase2 : styles.inputBase}
           value={value}
           disabled={disabled}
           onChange={onChange}
