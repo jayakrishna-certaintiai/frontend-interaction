@@ -270,16 +270,16 @@ function Details({
       />
 
       {/* Additional Details */}
-      <AdditionalDetails
+      {/* <AdditionalDetails
         data={data}
         editMode={editMode}
         editedValues={editedValues}
         handleEditChange={handleEditChange}
-      />
-      <Milestones
+      /> */}
+      {/* <Milestones
         milestones={milestones}
         onSaveMilestones={handleSaveMilestones}
-      />
+      /> */}
       <Toaster />
     </>
   );

@@ -130,7 +130,8 @@ const DocumentsModal = ({
   project_ref.current = projName;
 
   const isValidFileType = (file) => {
-    return [".xlsx", ".pdf", ".docx"].some((type) => file.name.endsWith(type));
+    const lowerCaseFileName = file.name.toLowerCase();
+    return [".xlsx", ".pdf", ".docx"].some((type) => lowerCaseFileName.endsWith(type));
   };
 
   const onFormSubmit = (e) => {

@@ -247,7 +247,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             label="Account Name"
             name="companyName"
             formik={addCompanyFormik}
-            disabled={!editMode}
+            disabled={true}
             required={true}
           />
           <InputBox
@@ -313,7 +313,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             disabled={!editMode}
           />
         </Box>
-        <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
+        {/* <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
           <InputBox
             label="SLA"
             name="SLA"
@@ -334,7 +334,7 @@ function CompanyDetails({ data, latestUpdateTime, modifiedBy }) {
             disabled={!editMode}
             type="date"
           />
-        </Box>
+        </Box> */}
       </Box>
       {/* Contact */}
       <Box sx={styles.flexBox}>

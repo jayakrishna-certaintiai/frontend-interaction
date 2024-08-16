@@ -11,6 +11,7 @@ import {
 import React from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactTableCell from "../Common/ContactTableCell";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const styles = {
   boxStyle: {
@@ -111,16 +112,16 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 <TableCell sx={styles.tableCell}>
                   {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.totalCosts ? formatCurrency(info?.totalCosts, 'en-US') : ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.rndExpense ? formatCurrency(info?.rndExpense, 'en-US') : ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{info?.companyName}</TableCell>
+                <CompanyTableCell id={info?.companyId} name={info?.companyName} />
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
                 </TableCell>

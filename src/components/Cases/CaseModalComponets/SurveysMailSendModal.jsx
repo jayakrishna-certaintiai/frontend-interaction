@@ -33,7 +33,7 @@ const style = {
 
 
 
-const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelectedProjects, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose }) => {
+const SurveysMailSendModal = ({ handleSendMail, selectedProjects, detailedSelectedProjects, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose }) => {
 
     return (
         <Modal
@@ -47,7 +47,7 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelecte
 
                 <Box sx={{ marginTop: "10px" }}>
                     <Paper sx={{ padding: "10px", overflow: "hidden" }}>
-                        <Typography sx={{ marginLeft: "2%", fontWeight: 800, color:"#00A398" }}>Total Projects : {selectedProjects.length}</Typography>
+                        <Typography sx={{ marginLeft: "2%", fontWeight: 800, color: "#00A398" }}>Total Projects : {selectedProjects.length}</Typography>
                         <TableContainer sx={{ borderRadius: "5px", maxHeight: 440 }}>
                             <Table sx={{ minWidth: 450, width: 450, margin: "auto" }} aria-label="simple table">
                                 <TableHead sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
@@ -61,10 +61,10 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelecte
                                         <TableRow
                                             key={row?.projectId}
                                         >
-                                            <TableCell align="left" sx={{...style.cellStyle, borderLeft: "1px solid #ddd"}}>
+                                            <TableCell align="left" sx={{ ...style.cellStyle, borderLeft: "1px solid #ddd" }}>
                                                 {row?.projectName || ""}
                                             </TableCell>
-                                            <TableCell align="right" sx={{...style.cellStyle}}>{row?.projectId || 0}</TableCell>
+                                            <TableCell align="right" sx={{ ...style.cellStyle }}>{row?.projectCode || 0}</TableCell>
                                         </TableRow>
                                     ))}
                                 </TableBody>

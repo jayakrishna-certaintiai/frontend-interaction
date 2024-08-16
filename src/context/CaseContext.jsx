@@ -4,6 +4,7 @@ import axios from 'axios';
 import FormatDatetime from '../utils/helper/FormatDatetime';
 import { Authorization_header } from '../utils/helper/Constant';
 import { useAuthContext } from './AuthProvider';
+import toast from 'react-hot-toast';
 
 
 export const CaseContext = React.createContext();
@@ -59,7 +60,8 @@ export const CaseContextProvider = ({ children }) => {
             setLoading(false);
             return caseList;
         } catch (error) {
-            if (error?.response?.data?.logout === true) {
+            if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+                toast.error("Session expired, you need to login again");
                 logout();
             }
             setLoading(false);

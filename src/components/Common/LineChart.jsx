@@ -3,7 +3,7 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { Box } from "@mui/material";
 
-const LineChart = ({ totalExpense, rndExpense, date, symbol }) => {
+const LineChart = ({ totalExpense, rndExpense, date, symbol, currency }) => {
   const options = {
     chart: {
       type: "spline", // Smooth lines
@@ -12,7 +12,7 @@ const LineChart = ({ totalExpense, rndExpense, date, symbol }) => {
       zooming: { mouseWheel: { enabled: false } },
     },
     title: {
-      text: `Currency in  ${symbol}`,
+      text: `Currency in  ${currency}`,
       align: "left",
       style: {
         fontSize: "13px",
