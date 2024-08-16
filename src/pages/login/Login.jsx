@@ -23,27 +23,35 @@ const Login = (page) => {
           borderRadius: "10px",
         }}
       >
-        <div style={{ flex: 2, display: "flex", flexDirection: "column" }}>
+        <div style={{ flex: 2, display: "flex", flexDirection: "column", height: "100%", position: "relative", bottom: "-420px" }}>
           <div
             style={{
-              flex: 5,
+              // flex: 5,
+              // display: "flex",
+              // justifyContent: "flex-end",
+              // justifyContent: "center",
+              // alignItems: "center",
               display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
+              justifyContent: "flex-end",
               alignItems: "center",
+              marginRight: "20px",
+              marginBottom: "10px",
+              
             }}
           >
-            
-            <Box sx={{ml: "-10rem"}}>
+            <Box sx={{display: "flex", alignItems: "center"}}>
+            <Box >
               <img
                 src={CompanyLogo || defaultCompanyLogo}
                 alt="logo"
                 width={"200rem"}
               // height={"100px"}
+              style={{marginTop: "2.5rem"}}
               />
             </Box>
-            <Box sx={{ ml: "10rem" }}>
-              <img src={BeaconRD} alt="logo" width={"200rem"} />
+            <Box >
+              <img src={BeaconRD} alt="logo" width={"200rem"} style={{marginRight: "-20px"}} />
+            </Box>
             </Box>
 
           </div>
