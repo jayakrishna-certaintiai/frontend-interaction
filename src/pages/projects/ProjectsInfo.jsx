@@ -526,17 +526,6 @@ function ProjectsInfo() {
 
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
-                  // <Documents
-                  //   data={documents}
-                  //   page="project"
-                  //   onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
-                  //   comId={companyId}
-                  //   comName={selectedProject?.companyName}
-                  //   projId={projectId}
-                  //   projName={selectedProject?.projectName}
-                  //   latestUpdateTime={latestDocumentUpdateTime?.difference}
-                  //   modifiedBy={latestDocumentUpdateTime?.modifiedBy}
-                  // />
                   <Documents
                     data={documents}
                     onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}

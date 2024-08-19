@@ -48,7 +48,6 @@ const SheetsListing = ( {page, projectsSheets} ) => {
 
     return (
         <>
-            <Paper sx={styles.paper}>
                 <TableContainer>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         <TableHeader tableData={tableData} />
@@ -57,7 +56,6 @@ const SheetsListing = ( {page, projectsSheets} ) => {
                     </Table>
                 </TableContainer>
                 {/* <CustomPagination currentPage={currentPage} totalPages={totalPages} changePage={handleChangePage} changeItemsPerPage={handleChangeItemsPerPage} minRows={20} /> */}
-            </Paper>
         </>
     )
 }
