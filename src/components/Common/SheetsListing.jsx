@@ -32,7 +32,7 @@ const styles = {
     }
 }
 
-const SheetsListing = () => {
+const SheetsListing = ( {page, projectsSheets} ) => {
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [totalPages, setTotalPages] = useState(1);
@@ -52,7 +52,8 @@ const SheetsListing = () => {
                 <TableContainer>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         <TableHeader tableData={tableData} />
-                        <CommonTableBody data={tableData?.rows} currentPage={currentPage} itemsPerPage={itemsPerPage} />
+                 
+                        <CommonTableBody data={projectsSheets} currentPage={currentPage} itemsPerPage={itemsPerPage} page={page} />
                     </Table>
                 </TableContainer>
                 {/* <CustomPagination currentPage={currentPage} totalPages={totalPages} changePage={handleChangePage} changeItemsPerPage={handleChangeItemsPerPage} minRows={20} /> */}

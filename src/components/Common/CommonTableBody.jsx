@@ -1,5 +1,6 @@
 import { TableBody, TableCell, TableRow } from '@mui/material'
-import React from 'react'
+import React, { useEffect } from 'react'
+import FormatDatetime from '../../utils/helper/FormatDatetime'
 // import TimesheetTableCell from './TimesheetTableCell'
 
 const styles = {
@@ -12,22 +13,22 @@ const styles = {
   }
 }
 
-const CommonTableBody = ({ data, currentPage, itemsPerPage }) => {
+const CommonTableBody = ({ data, currentPage, itemsPerPage, page }) => {
   return (
     <>
       <TableBody>
-        {console.log("data :",data)
-        }
+     
+        <></>
         {data?.map(( row, rowIndex ) => (
           <TableRow key={rowIndex}>
-            {console.log("row data",row)}
-            {/* <TimesheetTableCell name={row?.sheetID} id={row?.sheetID} /> */}
-            <TableCell sx={{ ...styles.cellStyle }}>{row.sheetID}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{row.sheetName}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{row.UploadedBy}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{row.UploadedOn}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{row.Status}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{row.Note}</TableCell>
+         
+
+            <TableCell sx={{ ...styles.cellStyle }}>{row?.sheetId}</TableCell>
+            <TableCell sx={{ ...styles.cellStyle,color: "#00A398", }}>{row?.sheetName}</TableCell>
+            <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedBy}</TableCell>
+            <TableCell sx={{ ...styles.cellStyle }}>{ FormatDatetime(row?.uploadedOn)}</TableCell>
+            <TableCell sx={{ ...styles.cellStyle }}>{row?.status}</TableCell>
+            <TableCell sx={{ ...styles.cellStyle }}>{row?.Note}</TableCell>
           </TableRow>
         ))}
       </TableBody>

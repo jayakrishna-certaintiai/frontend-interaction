@@ -96,8 +96,7 @@ function Graph({ totalExpense, rndExpenseCumulative, date, symbol }) {
                 </Box>
             </Box>
             <Box sx={{ px: 1 }}>
-                {/* {console.log("symbol",symbol)
-                } */}
+           
                 <ClientLineChart
                     symbol={symbol}
                     totalExpense={totalExpense}

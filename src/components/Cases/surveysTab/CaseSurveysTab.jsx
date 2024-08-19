@@ -182,7 +182,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
             const response = await axios.get(
                 `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`,Authorization_header()
             );
-            // console.log("response :", response);
+         
             setCaseSurveysList(response?.data?.data.data);
             setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
             const count = response?.data?.data?.counts;

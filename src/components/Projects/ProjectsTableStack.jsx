@@ -17,6 +17,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import SpocModalForm from "../Common/SpocModalForm";
 import ProjectsAddModal from "./ProjectsAddModal";
 import SheetsListing from "../Common/SheetsListing";
+import { SheetsContext } from "../../context/SheetsContext";
 
 const tableData = {
   columns: [
@@ -59,14 +60,15 @@ const styles = {
 }
 
 
-function ProjectsTableStack({ latestUpdateTime }) {
+function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }) {
   const {
     projects,
     fetchProjects,
     projectFilterState,
     setCurrentState,
     currentState,
-    loading
+    loading,
+    
   } = useContext(ProjectContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -82,6 +84,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [showSendUpdates, setShowSendupdates] = useState(false);
   const [spocProjects, setSpocProjects] = useState([]);
   const [selectedProjectIds, setSelectedProjectIds] = useState([]);
+  const {fetchProjectsSheets} = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
   const projectNavs = [
@@ -96,18 +99,13 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
 
-  useEffect(() => {
-    console.log("Selected Tab :", selectedTab);
-  }, [selectedTab])
-
   const handleUpdateSpockData = (spName, spMail) => {
     setSpockName(spName);
     setSpockEmail(spMail);
   }
 
   const handleSelectedTab = (name) => {
-    console.log(name);
-    setSelectedTab(name)
+    setSelectedTab(name);
   }
 
   const handleSendMail = async ({ updateIds }) => {
@@ -341,9 +339,12 @@ function ProjectsTableStack({ latestUpdateTime }) {
     }
   }, [pinStates]);
 
+  useEffect(() => {
+    getSelectedTab(selectedTab);
+  }, [selectedTab])
+
   const handleUploadProject = async (values) => {
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${values.companyId}/projects-upload`;
-    // console.log("data :", values);
     
     const data = {
       companyId: values.companyId,
@@ -353,13 +354,13 @@ function ProjectsTableStack({ latestUpdateTime }) {
     try {
       const tokens = localStorage.getItem('tokens');
       const token_obj = JSON.parse(tokens);
-      console.log("data values :", data);
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
           'Authorization': `Bearer ${token_obj?.accessToken}`
         }});
       handleProjectsUploadClose();
+      fetchProjectsSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "Projects uploaded successfully");
     } catch (error) {
@@ -450,7 +451,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
           </div>
         )}
       </TableContainer>}
-      {selectedTab === "Uploaded Sheets" && <SheetsListing/>}
+      {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} />}
       <CustomPagination
         currentPage={currentPage}
         totalPages={totalPages}

@@ -49,8 +49,8 @@ function InputBox({
           <span style={{ ...styles.label, color: "#FD5707" }}>*</span>
         )}
       </InputLabel>
-      {console.log("formik values", formik.values[name])
-      }
+     
+      
       <InputBase
         type={type}
         sx={formik.values[name] ? styles.inputBase2 : styles.inputBase}

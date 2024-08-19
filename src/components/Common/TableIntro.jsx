@@ -108,11 +108,8 @@ function TableIntro({
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  // const [selectedTab, setSelectedTab] = useState("All Projects");
 
-  useEffect(() => {
-    console.log("selected tab :", selectedTab);
-  }, [selectedTab])
+
 
   const styleConstants = {
     pinStyle: {
