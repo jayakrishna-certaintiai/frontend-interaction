@@ -53,6 +53,7 @@ function DocumentTableBody({ filledRows }) {
                   : ""}
               </Link>
             </TableCell>
+            <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
