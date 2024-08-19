@@ -730,7 +730,7 @@ export default SpocAddProjectModal;
 //                                         onChange={(e) => {
 //                                             // handleSurveySelectAllClick(e);
 //                                             handleSelectAllProjects(e?.target?.checked);
-//                                             console.log("header :",e.target.checked);
+//                                         
 //                                             if (e?.target?.checked) {
 //                                                 projects.forEach(pr => {
 //                                                     const el = document.getElementById(pr.projectId);
@@ -826,8 +826,7 @@ export default SpocAddProjectModal;
 //                                                         id={row.projectId}
 //                                                         onChange={(event) => {
 //                                                             // handleClick(event, row.projectId, row);
-//                                                             console.log("Row: ", event?.target?.checked);
-//                                                             // console.log("Row2: ", event?.target?.value);
+//                                                          
 //                                                             handleSelectedProjects(row.projectId, event?.target?.checked)
 //                                                             // handleClick(event, row);
 //                                                         }}

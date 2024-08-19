@@ -44,6 +44,7 @@ function CompanyInfo() {
     { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
+    { name: "Mappers", isAuth: useHasAccessToFeature("F010", "P000000003") },
     // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
@@ -504,8 +505,8 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-                  {/* {console.log(companyDetails)
-                  } */}
+        
+               
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}

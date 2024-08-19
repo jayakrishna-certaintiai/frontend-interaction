@@ -374,9 +374,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 formik={addProjectFormik}
 
                 required={true}
-                // onChange={(e) => {
-                //   console.log(e.target.value);
-                // }}
+              
                 selectOptions={clientList?.map((item) => ({
                   id: item.companyId,
                   name: item.companyName,
@@ -389,7 +387,6 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 formik={addProjectFormik}
                 required={true}
                 onChange={(e) => {
-                  console.log(e.target.value);
                   setClient(e.target.value);
                 }}
                 sx={{ outline: "none" }}
@@ -425,7 +422,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 formik={addProjectFormik}
                 required={true}
                 onChange={(e) => {
-                  console.log(e.target.value);
+            
                   setContacts(e.target.value);
                 }}
                 sx={{ outline: "none" }}
