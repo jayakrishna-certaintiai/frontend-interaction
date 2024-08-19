@@ -61,6 +61,8 @@ export const ClientProvider = ({ children }) => {
     }
   };
 
+  console.log("The client data in client data :",clientData)
+
   const contextValue = {
     clientData,
     loading,

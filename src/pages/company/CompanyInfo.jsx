@@ -505,8 +505,6 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-        
-               
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}
