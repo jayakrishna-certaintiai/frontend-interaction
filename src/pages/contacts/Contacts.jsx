@@ -16,6 +16,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import ContactAddModal from "../../components/Contacts/ContactAddModal";
+import EmployeeListing from "../../components/Common/EmployeeListing";
 
 const tableData = {
   columns: ["Name", "Employee ID", "Employee Role", "Employee Wages", "Account", "Phone", "Actions"],
@@ -44,6 +45,11 @@ function Contacts() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const employeeNavs = [
+    { name: "All Employees", isAuth: true },
+    { name: "Uploaded Sheets", isAuth: true }
+  ];
+  const [selectedTab, setSelectedTab] = useState("All Employees");
   const {
     contactData,
     fetchContactData,
@@ -64,6 +70,13 @@ function Contacts() {
     Clients: contactFilterState.company,
     Title: contactFilterState.titleName,
   };
+  useEffect(() => {
+    console.log("Selected Tab :", selectedTab);
+  }, [selectedTab])
+
+  useEffect(() => {
+    console.log("Selected Tab :", selectedTab);
+  }, [selectedTab])
 
   useEffect(() => {
     setCurrentState(
@@ -272,6 +285,11 @@ function Contacts() {
     }
   }, [pinStates]);
 
+  const handleSelectedTab = (name) => {
+    console.log(name);
+    setSelectedTab(name)
+  }
+
   const handleUploadEmployee = async (values) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/employees-upload`;
     const data = {
@@ -361,7 +379,7 @@ function Contacts() {
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
             onUploadClick={handleUploadClick}
-            onUploadClick3={handleEmployeeUploadClick}
+            onUploadClickX={handleEmployeeUploadClick}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Employees", "Recently Viewed"]}
@@ -372,6 +390,9 @@ function Contacts() {
             onSelectedItem={handleSelectedHeaderItem}
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
+            employeeNavs={employeeNavs}
+            handleSelectedTab={handleSelectedTab}
+            selectedTab={selectedTab}
           />
           {/* <ContactAddModal
             open={showAddEmployeeModal}
@@ -392,7 +413,8 @@ function Contacts() {
             onAddContact={handleAddContact}
             clients={clientList}
           />
-          <TableContainer>
+          {/* <TableContainer> */}
+          {selectedTab === "All Employees" && <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               {!loading && <ContactsTableBody
@@ -426,7 +448,9 @@ function Contacts() {
                 No Employees found.
               </div>
             )}
-          </TableContainer>
+            {/* </TableContainer> */}
+          </TableContainer>}
+          {selectedTab === "Uploaded Sheets" && <EmployeeListing />}
           <CustomPagination
             currentPage={currentPage}
             totalPages={totalPages}

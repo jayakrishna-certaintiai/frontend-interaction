@@ -219,7 +219,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                         )}
                     </Box>
                     <Box>
-                        <InputLabel sx={styles.label}>Upload For</InputLabel>
+                        <InputLabel sx={styles.label}>Related To</InputLabel>
                         <Select
                             value={uploadFor}
                             onChange={(e) => {

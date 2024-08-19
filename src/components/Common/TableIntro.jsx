@@ -8,7 +8,7 @@ import {
   InputBase,
   Typography,
 } from "@mui/material";
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { GiPin } from "react-icons/gi";
 import { GoUpload } from "react-icons/go";
 import { HiFilter } from "react-icons/hi";
@@ -24,6 +24,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
+import { Link } from "react-router-dom";
 
 function TableIntro({
   heading,
@@ -49,7 +50,10 @@ function TableIntro({
   btnNameX,
   onUploadClickX,
   onUploadClick2,
-  onUploadClick3
+  onUploadClick3,
+  handleSelectedTab,
+  selectedTab,
+  employeeNavs
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -102,6 +106,10 @@ function TableIntro({
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
+
+  useEffect(() => {
+    console.log("selected tab :", selectedTab);
+  }, [selectedTab])
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
@@ -167,6 +175,24 @@ function TableIntro({
     },
     iconStyle: { fontSize: "17px", marginRight: "3px" },
   };
+  const buttonStyle = (buttonName) => ({
+    textTransform: "capitalize",
+    color: "#404040",
+    fontSize: "0.82rem",
+    fontWeight: "500",
+    px: 1.5,
+    mr: "0",
+    minHeight: "60px",
+    minWidth: "140px",
+    borderBottom: selectedTab === buttonName ? "3px solid #00A398" : "none",
+    backgroundColor:
+      selectedTab === buttonName ? "#00A3981A" : "transparent",
+    borderRadius: "0px",
+    "&:hover": {
+      backgroundColor: "#03A69B1A",
+      borderBottom: "3px solid #00A398",
+    },
+  });
 
   const handlePinClick = () => {
     if (onPinClicked) {
@@ -338,6 +364,15 @@ function TableIntro({
             items={items}
             handleMenuItemClick={handleMenuItemClick}
           />
+          <Box sx={{ display: "flex" }}>
+            {page === "contact" && employeeNavs?.map(({ name, isAuth }) => {
+              if (isAuth) {
+                return (
+                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
+                )
+              }
+            })}
+          </Box>
         </Box>
         {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
         <Box
@@ -353,10 +388,14 @@ function TableIntro({
               {(page === "project") &&
                 (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)}
 
-              {(page === "contact") &&
-                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{(page === "contact") && (
+              {/* {(page === "contact") &&
+                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "contact") && (
                   <GoUpload style={styleConstants.iconStyle} />
-                )}{" "}{btnNameX}</Button> </>)}
+                )}{" "}{btnNameX}</Button> </>)} */}
+              {(page === "contact") &&
+                (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "contact") && (
+                  <GoUpload style={styleConstants.iconStyle} />
+                )}{" "}{btnNameX}</Button>} </>)}
               <Button
                 variant="contained"
                 sx={styleConstants.newCompanyButtonStyle}
