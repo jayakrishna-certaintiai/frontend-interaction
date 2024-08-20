@@ -74,13 +74,20 @@ function DocumentsTableBody({ data }) {
                 <a
                   onClick={() => handleDocumentDownload(row?.originalDocumentName)}
                   style={{ color: "#00A398" }}
+                  title={row?.documentName}
                 >
-                  <span>{row?.documentName || ""}</span>
+                  <span>
+                    {row?.documentName?.length > 30
+                      ? `${row?.documentName.substring(0, 30)}...`
+                      : row?.documentName}
+                  </span>
                 </a>
               </TableCell>
             ) : (
               <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-                {row?.documentName || ""}
+                {row?.documentName.length > 30
+                  ? `${row?.documentName.substring(0, 30)}...`
+                  : row?.documentName}
               </TableCell>
             )}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />

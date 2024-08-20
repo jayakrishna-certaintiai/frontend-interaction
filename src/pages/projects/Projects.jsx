@@ -43,7 +43,7 @@ function Projects() {
   const [uncertainHours, setUncertainHours] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [labelObj, setLabelObj] = useState(null);
-  const {fetchProjectsSheets, projectsSheets} = useContext(SheetsContext);
+  const { fetchProjectsSheets, projectsSheets } = useContext(SheetsContext);
   const [selectedTab, setSelectedTab] = useState("");
   // const [sheets, setSheets] = useState("");
 

@@ -47,11 +47,14 @@ function TableIntro({
   onPinClicked,
   btnName2,
   btnName3,
+  btnNameX,
+  onUploadClickX,
   onUploadClick2,
   onUploadClick3,
   handleSelectedTab,
   selectedTab,
-  projectNavs
+  projectNavs,
+  employeeNavs
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -104,6 +107,10 @@ function TableIntro({
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
+
+  useEffect(() => {
+    console.log("selected tab :", selectedTab);
+  }, [selectedTab])
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
@@ -171,7 +178,6 @@ function TableIntro({
     },
     iconStyle: { fontSize: "17px", marginRight: "3px" },
   };
-
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
     color: "#404040",
@@ -183,7 +189,26 @@ function TableIntro({
     minWidth: "140px",
     borderBottom: selectedTab === buttonName ? "3px solid #00A398" : "none",
     backgroundColor:
-    selectedTab === buttonName ? "#00A3981A" : "transparent",
+      selectedTab === buttonName ? "#00A3981A" : "transparent",
+    borderRadius: "0px",
+    "&:hover": {
+      backgroundColor: "#03A69B1A",
+      borderBottom: "3px solid #00A398",
+    },
+  });
+
+  const buttonStyle1 = (buttonName) => ({
+    textTransform: "capitalize",
+    color: "#404040",
+    fontSize: "0.82rem",
+    fontWeight: "500",
+    px: 1.5,
+    mr: "0",
+    minHeight: "60px",
+    minWidth: "140px",
+    borderBottom: selectedTab === buttonName ? "3px solid #00A398" : "none",
+    backgroundColor:
+      selectedTab === buttonName ? "#00A3981A" : "transparent",
     borderRadius: "0px",
     "&:hover": {
       backgroundColor: "#03A69B1A",
@@ -339,7 +364,7 @@ function TableIntro({
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
+      <Box sx={{ display: "flex", pt: 2, pb: page === "activity" ? 1 : 0 }}>
         <Box sx={{ flex: 1, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
@@ -368,11 +393,20 @@ function TableIntro({
             items={items}
             handleMenuItemClick={handleMenuItemClick}
           />
-          <Box sx={{display: "flex"}}>
-            { page==="project" && projectNavs.map(({name, isAuth}) => {
+          <Box sx={{ display: "flex" }}>
+            {page === "project" && projectNavs.map(({ name, isAuth }) => {
               if (isAuth) {
                 return (
-                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => {handleSelectedTab(name)}}>{name}</Button>
+                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
+                )
+              }
+            })}
+          </Box>
+          <Box sx={{ display: "flex" }}>
+            {page === "contact" && employeeNavs?.map(({ name, isAuth }) => {
+              if (isAuth) {
+                return (
+                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
                 )
               }
             })}
@@ -389,10 +423,21 @@ function TableIntro({
         >
           {!(page === "workbench" || page === "alerts") && createPermission && (
             <>
-            
-              {(page === "project" ) &&
-                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} { selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{...styleConstants.newCompanyButtonStyle, color: "white"}} onClick={onUploadClick3}>{btnName3}</Button>} </>)}
-                
+
+              {(page === "project") &&
+                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button>} </>)}
+
+              {/* {(page === "project") &&
+                  (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)} */}
+
+              {/* {(page === "contact") &&
+                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "contact") && (
+                  <GoUpload style={styleConstants.iconStyle} />
+                )}{" "}{btnNameX}</Button> </>)} */}
+              {(page === "contact") &&
+                (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "contact") && (
+                  <GoUpload style={styleConstants.iconStyle} />
+                )}{" "}{btnNameX}</Button>} </>)}
               <Button
                 variant="contained"
                 sx={styleConstants.newCompanyButtonStyle}
@@ -615,6 +660,23 @@ function TableIntro({
       </Typography>
     </>
   );
+
 }
 
 export default TableIntro;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
