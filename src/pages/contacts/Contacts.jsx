@@ -17,6 +17,8 @@ import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import ContactAddModal from "../../components/Contacts/ContactAddModal";
 import EmployeeListing from "../../components/Common/EmployeeListing";
+import EmployeeTableBody from "../../components/Common/EmployeeTablebody";
+import { EmployeeContext } from "../../context/EmployeeContext";
 
 const tableData = {
   columns: ["Name", "Employee ID", "Employee Role", "Employee Wages", "Account", "Phone", "Actions"],
@@ -34,6 +36,29 @@ const tableData = {
     // ...add more rows as needed
   ],
 };
+// const tableData2 = {
+//   columns: ["Sheet ID", "Sheet Name", "Related To", "Uploaded By", "Uploaded On", "Status", "Note"],
+//   rows: [
+//     {
+//       sheetID: "SH_0001",
+//       sheetName: "Employees Sheet",
+//       relatedTo: "Employees",
+//       UploadedBy: "Manisha",
+//       UploadedOn: "19/08/2024 1:06:04",
+//       Status: "Uploaded",
+//       Note: "Uploaded successfully"
+//     },
+//     {
+//       sheetID: "SH_0002",
+//       sheetName: "infotech_Sheet",
+//       relatedTo: "Wages",
+//       UploadedBy: "Manisha",
+//       UploadedOn: "12/08/2024 1:06:04",
+//       Status: "Uploaded",
+//       Note: "Uploaded successfully"
+//     },
+//   ],
+// };
 
 function Contacts() {
   const { pinnedObject } = usePinnedData();
@@ -45,10 +70,12 @@ function Contacts() {
   const [filteredRows, setFilteredRows] = useState([]);
   const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const employeeNavs = [
-    { name: "All Employees", isAuth: true },
-    { name: "Uploaded Sheets", isAuth: true }
-  ];
+  const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
+  //000000000000000000000000
+  // const employeeNavs = [
+  //   { name: "All Employees", isAuth: true },
+  //   { name: "Uploaded Sheets", isAuth: true }
+  // ];
   const [selectedTab, setSelectedTab] = useState("All Employees");
   const {
     contactData,
@@ -57,7 +84,7 @@ function Contacts() {
     setIsContactFilterApplied,
     setCurrentState,
     currentState,
-    loading
+    loading,
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Employees": false,
@@ -70,13 +97,13 @@ function Contacts() {
     Clients: contactFilterState.company,
     Title: contactFilterState.titleName,
   };
-  useEffect(() => {
-    console.log("Selected Tab :", selectedTab);
-  }, [selectedTab])
+  // useEffect(() => {
+  //   console.log("Selected Tab :", selectedTab);
+  // }, [selectedTab])
 
-  useEffect(() => {
-    console.log("Selected Tab :", selectedTab);
-  }, [selectedTab])
+  // useEffect(() => {
+  //   console.log("Selected Tab :", selectedTab);
+  // }, [selectedTab])
 
   useEffect(() => {
     setCurrentState(
@@ -94,11 +121,11 @@ function Contacts() {
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =
-      contactFilterState.companyId.length > 0 ||
+      contactFilterState.companyId?.length > 0 ||
       contactFilterState.titleName !== "";
     if (shouldFetchWithFiltersContact) {
       let contactOptions = {
-        ...(contactFilterState.companyId.length > 0 && {
+        ...(contactFilterState.companyId?.length > 0 && {
           companyIds: contactFilterState.companyId,
         }),
         ...(contactFilterState.titleName !== "" && {
@@ -106,14 +133,17 @@ function Contacts() {
         }),
       };
       fetchContactData(contactOptions);
+      // fetchEmployeesSheets(contactOptions);
     } else {
       fetchContactData();
+      // fetchEmployeesSheets();
     }
   }, [currentState, Authorization_header]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchContactData(filters);
+      fetchEmployeesSheets(filters);
       setIsContactFilterApplied(true);
     } else {
       toast.error("Please select at least one filter.");
@@ -286,9 +316,29 @@ function Contacts() {
   }, [pinStates]);
 
   const handleSelectedTab = (name) => {
-    console.log(name);
-    setSelectedTab(name)
+    setSelectedTab(name);
   }
+  useEffect(() => {
+    setSelectedTab(selectedTab);
+  }, [selectedTab])
+
+  useEffect(() => {
+
+  }, [selectedTab])
+
+  const getSelectedTab = (tabName) => {
+    setSelectedTab(tabName);
+  }
+
+  useEffect(() => {
+    if (selectedTab === 'All Employees') {
+      fetchContactData();
+    } else if (selectedTab === 'Uploaded Sheets') {
+      fetchEmployeesSheets();
+    }
+  }, [Authorization_header, selectedTab]);
+
+
 
   const handleUploadEmployee = async (values) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/employees-upload`;
@@ -300,7 +350,6 @@ function Contacts() {
     try {
       const tokens = localStorage.getItem('tokens');
       const token_obj = JSON.parse(tokens);
-      console.log("data values :", data);
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
@@ -308,6 +357,7 @@ function Contacts() {
         }
       });
       handleEmployeeUploadClose();
+      fetchEmployeesSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "employees uploaded successfully");
     } catch (error) {
@@ -335,6 +385,7 @@ function Contacts() {
         }
       });
       handleEmployeeUploadClose();
+      fetchEmployeesSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "wages uploaded successfully");
     } catch (error) {
@@ -390,7 +441,8 @@ function Contacts() {
             onSelectedItem={handleSelectedHeaderItem}
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
-            employeeNavs={employeeNavs}
+            //000000000000000000000
+            // employeeNavs={employeeNavs}
             handleSelectedTab={handleSelectedTab}
             selectedTab={selectedTab}
           />
@@ -436,7 +488,7 @@ function Contacts() {
                 <CircularProgress sx={{ color: "#00A398" }} />
               </div>
             )}
-            {currentData.length === 0 && (
+            {currentData?.length === 0 && (
               <div
                 style={{
                   display: "flex",
@@ -449,8 +501,9 @@ function Contacts() {
               </div>
             )}
             {/* </TableContainer> */}
+
           </TableContainer>}
-          {selectedTab === "Uploaded Sheets" && <EmployeeListing />}
+          {selectedTab === "Uploaded Sheets" && <EmployeeListing page={"contacts"} employeesSheets={employeesSheets} />}
           <CustomPagination
             currentPage={currentPage}
             totalPages={totalPages}

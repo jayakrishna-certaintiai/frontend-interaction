@@ -40,9 +40,18 @@ const styles = {
     }
 }
 
-const EmployeeListing = () => {
+const EmployeeListing = ({ page, employeesSheets }) => {
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
+    const [filteredRows, setFilteredRows] = useState([]);
+    let currentData = filteredRows?.slice(
+        (currentPage - 1) * itemsPerPage,
+        currentPage * itemsPerPage
+    );
+    const placeholderRow = {};
+    while (currentData?.length < itemsPerPage) {
+        currentData.push(placeholderRow);
+    }
 
     return (
         <>
@@ -50,7 +59,7 @@ const EmployeeListing = () => {
                 <TableContainer>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         <TableHeader tableData={tableData} />
-                        <EmployeeTableBody data={tableData?.rows} currentPage={currentPage} itemsPerPage={itemsPerPage} />
+                        <EmployeeTableBody data={employeesSheets} currentPage={currentPage} itemsPerPage={itemsPerPage} page={page} />
                     </Table>
                 </TableContainer>
             </Paper>
