@@ -18,6 +18,7 @@ import "./index.css";
 import { UserRoleManagementProvider } from "./context/UserRoleManagementContext";
 import { CaseContextProvider } from "./context/CaseContext";
 import { SheetsProvider } from "./context/SheetsContext";
+import { MapperProvider } from "./context/MapperContext";
 import { EmployeesProvider } from "./context/EmployeeContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -39,7 +40,9 @@ root.render(
                             <ActivityProvider>
                               <DocumentProvider>
                                 <NotificationProvider>
+                                  <MapperProvider>
                                   <App />
+                                  </MapperProvider>
                                 </NotificationProvider>
                               </DocumentProvider>
                             </ActivityProvider>
