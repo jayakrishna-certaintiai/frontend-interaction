@@ -1,7 +1,7 @@
 .login {
   width: 100%;
   height: 100vh;
-  background-image: url("../../assets/logo-bg-latest.gif");
+  background-image: url("../../assets/Certainti.ai-Platform\ Login\ Page\ Design.png");
 
   background-repeat: no-repeat;
   background-size: cover;
@@ -31,9 +31,11 @@
       padding-left: 10px;
     }
   }
+
   .form-btn {
     display: flex;
     justify-content: flex-end;
+
     .btn {
       margin: 1.5rem 0.5rem;
       border-radius: 20px;

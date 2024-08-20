@@ -84,7 +84,7 @@ const styles = {
     margin: "auto",
   },
   formBtn: {
-    display: "flex",
+    // display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     marginTop: "1rem",
@@ -98,11 +98,11 @@ const styles = {
     cursor: "pointer",
   },
   signInButton: {
-    color: "white",
-    backgroundColor: "#00A398",
+    color: "black",
+    backgroundColor: "#FBCEB1",
     borderRadius: "20px",
     height: "30px",
-    width: "70px",
+    width: "35%",
     border: "none",
     cursor: "pointer",
   },
@@ -111,7 +111,7 @@ const styles = {
     backgroundColor: "#00A398",
     borderRadius: "20px",
     height: "30px",
-    width: "70px",
+    width: "",
     border: "none",
     cursor: "pointer",
     margin: "2% 75%",
@@ -484,7 +484,7 @@ function SignIn({ setIsLoginView }) {
         </>
       ) : (
         <>
-          <div style={styles.title}>Sign In</div>
+          <div style={styles.title}>Sign in to your account</div>
           <form onSubmit={formik.handleSubmit}>
             <div className="form-group">
               <div className="label">Email Address</div>
