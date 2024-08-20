@@ -155,7 +155,6 @@ function TimesheetInfoboxHeader({
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={() => {
-                  console.log("Ai triggered for time sheets");
                   handleTriggerAi();
                 }}
               >

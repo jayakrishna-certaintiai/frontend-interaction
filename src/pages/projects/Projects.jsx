@@ -15,6 +15,7 @@ import {
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { SheetsContext, projectsSheets } from "../../context/SheetsContext";
 
 const chartPaperStyle = {
   p: 1,
@@ -42,6 +43,9 @@ function Projects() {
   const [uncertainHours, setUncertainHours] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [labelObj, setLabelObj] = useState(null);
+  const { fetchProjectsSheets, projectsSheets } = useContext(SheetsContext);
+  const [selectedTab, setSelectedTab] = useState("");
+  // const [sheets, setSheets] = useState("");
 
   const fetchProjectKPIData = async () => {
     try {
@@ -60,6 +64,18 @@ function Projects() {
       console.error(error);
     }
   };
+
+  useEffect(() => {
+
+  }, [selectedTab])
+
+  const getSelectedTab = (tabName) => {
+    setSelectedTab(tabName);
+  }
+
+  useEffect(() => {
+    fetchProjectsSheets();
+  }, [Authorization_header, selectedTab])
 
   useEffect(() => {
     fetchProjectKPIData();
@@ -111,6 +127,8 @@ function Projects() {
         >
           <ProjectsTableStack
             latestUpdateTime={latestUpdateTime?.difference}
+            getSelectedTab={getSelectedTab}
+            projectsSheets={projectsSheets}
           />
         </Paper>
       )}

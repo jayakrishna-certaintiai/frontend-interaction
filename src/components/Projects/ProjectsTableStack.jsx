@@ -16,6 +16,8 @@ import ProjectsTableBody from "./ProjectsTableBody";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SpocModalForm from "../Common/SpocModalForm";
 import ProjectsAddModal from "./ProjectsAddModal";
+import SheetsListing from "../Common/SheetsListing";
+import { SheetsContext } from "../../context/SheetsContext";
 
 const tableData = {
   columns: [
@@ -58,14 +60,15 @@ const styles = {
 }
 
 
-function ProjectsTableStack({ latestUpdateTime }) {
+function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }) {
   const {
     projects,
     fetchProjects,
     projectFilterState,
     setCurrentState,
     currentState,
-    loading
+    loading,
+    
   } = useContext(ProjectContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -81,8 +84,14 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [showSendUpdates, setShowSendupdates] = useState(false);
   const [spocProjects, setSpocProjects] = useState([]);
   const [selectedProjectIds, setSelectedProjectIds] = useState([]);
+  const {fetchProjectsSheets} = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
+  const projectNavs = [
+    { name: "All Projects", isAuth: true },
+    { name: "Uploaded Sheets", isAuth: true }
+  ];
+  const [selectedTab, setSelectedTab] = useState("All Projects");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
@@ -93,6 +102,10 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const handleUpdateSpockData = (spName, spMail) => {
     setSpockName(spName);
     setSpockEmail(spMail);
+  }
+
+  const handleSelectedTab = (name) => {
+    setSelectedTab(name);
   }
 
   const handleSendMail = async ({ updateIds }) => {
@@ -326,9 +339,12 @@ function ProjectsTableStack({ latestUpdateTime }) {
     }
   }, [pinStates]);
 
+  useEffect(() => {
+    getSelectedTab(selectedTab);
+  }, [selectedTab])
+
   const handleUploadProject = async (values) => {
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${values.companyId}/projects-upload`;
-    // console.log("data :", values);
     
     const data = {
       companyId: values.companyId,
@@ -338,13 +354,13 @@ function ProjectsTableStack({ latestUpdateTime }) {
     try {
       const tokens = localStorage.getItem('tokens');
       const token_obj = JSON.parse(tokens);
-      console.log("data values :", data);
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",
           'Authorization': `Bearer ${token_obj?.accessToken}`
         }});
       handleProjectsUploadClose();
+      fetchProjectsSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "Projects uploaded successfully");
     } catch (error) {
@@ -383,6 +399,10 @@ function ProjectsTableStack({ latestUpdateTime }) {
         onSelectedItem={handleSelectedHeaderItem}
         isPinnedState={pinStates[currentState]}
         onPinClicked={() => togglePinState(currentState)}
+        projectNavs={projectNavs}
+        handleSelectedTab={handleSelectedTab}
+        selectedTab={selectedTab}
+  
       />
       <ProjectsAddModal 
         open={showAddProjectsModal}
@@ -396,7 +416,7 @@ function ProjectsTableStack({ latestUpdateTime }) {
         fetchProjectData={fetchProjects}
       />
       {/** Add the projects upload modal Open here **/}
-      <TableContainer>
+      { selectedTab === "All Projects" && <TableContainer>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           {!loading && <ProjectsTableBody
@@ -430,7 +450,8 @@ function ProjectsTableStack({ latestUpdateTime }) {
             No projects found.
           </div>
         )}
-      </TableContainer>
+      </TableContainer>}
+      {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} />}
       <CustomPagination
         currentPage={currentPage}
         totalPages={totalPages}
