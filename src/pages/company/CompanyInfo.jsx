@@ -30,6 +30,7 @@ import { UserManagementContext } from "../../context/UserManagementContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import Financial from "../../components/Projects/Financial";
 import Graph from "../../components/CompanyDetails/Graph";
+import Mapper from "../../components/CompanyDetails/Mapper";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -552,6 +553,18 @@ function CompanyInfo() {
                     onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
                     page="company"
                     comId={companyId}
+                    comName={data?.companyName}
+                    latestUpdateTime={latestDocumentUpdateTime?.difference}
+                    modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                  />
+                )}
+              {useHasAccessToFeature("F010", "P000000003") &&
+                selectedTab === "Mappers" && (
+                  <Mapper
+                    data={documents}
+                    onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
+                    page="company"
+                    companyId={companyId}
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}

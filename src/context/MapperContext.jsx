@@ -5,7 +5,7 @@ import { Authorization_header } from '../utils/helper/Constant';
 
 export const MapperContext = createContext();
 
-export const MapperProver = ( {children} ) => {
+export const MapperProvider = ( {children} ) => {
     const [projectsMapperData, setProjectsMapperData] = useState({projectname: "project name",
         projectcode: "project code",
         projectmanagerid: "project manager id",
@@ -34,20 +34,25 @@ export const MapperProver = ( {children} ) => {
 
     // Fetch Projects Mapper Attribues API 
     const fetchProjectsMapperAttributes = async (companyId) => {
+        try {
         const api = `${BaseURL}/api/v1/projects/${companyId}/get-project-mapper`
-
-        const response = await axios.get(api, Authorization_header);
+        const response = await axios.get(api, Authorization_header());
         console.warn("get warning of response", response);
+        setProjectsMapperData(response?.data?.data)
+        } catch (error) {
+            console.error(error);
+        }
     } 
 
     // Post Projects MApper Attributes API
-    const postProjectsMapperAttributes = async (companyId) => {
+    const postProjectsMapperAttributes = async (companyId, values) => {
         const api = `${BaseURL}/api/v1/projects/${companyId}/project-mapper`
         try {
-            const response = await axios.post(api, Authorization_header);
+            const response = await axios.post(api,values, Authorization_header());
             console.warn("post warning of response :",response);
-            
-        } catch (error) {}
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     const setNewProjectsMapperAttribues = (values) => {
@@ -59,10 +64,10 @@ export const MapperProver = ( {children} ) => {
         setProjectsMapperData(newProjectMapper);
     }
 
-    const contextValues = {fetchProjectsMapperAttributes, postProjectsMapperAttributes, setNewProjectsMapperAttribues};
+    const contextValues = {fetchProjectsMapperAttributes, postProjectsMapperAttributes, setNewProjectsMapperAttribues, projectsMapperData: projectsMapperData};
 
     return (
-        <MapperContext.Provider values={contextValues}> { children } </MapperContext.Provider>
+        <MapperContext.Provider value={contextValues}> { children } </MapperContext.Provider>
     )
 }
 
