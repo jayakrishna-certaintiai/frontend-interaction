@@ -17,18 +17,18 @@ const CommonTableBody = ({ data, currentPage, itemsPerPage, page }) => {
   return (
     <>
       <TableBody>
-     
+
         <></>
-        {data?.map(( row, rowIndex ) => (
+        {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-         
+
 
             <TableCell sx={{ ...styles.cellStyle }}>{row?.sheetId}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle,color: "#00A398", }}>{row?.sheetName}</TableCell>
+            <TableCell sx={{ ...styles.cellStyle, color: "#00A398", }}>{row?.sheetName}</TableCell>
             <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedBy}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{ FormatDatetime(row?.uploadedOn)}</TableCell>
+            <TableCell sx={{ ...styles.cellStyle }}>{FormatDatetime(row?.uploadedOn)}</TableCell>
             <TableCell sx={{ ...styles.cellStyle }}>{row?.status}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{row?.Note}</TableCell>
+            <TableCell sx={{ ...styles.cellStyle }}>{row?.note}</TableCell>
           </TableRow>
         ))}
       </TableBody>
