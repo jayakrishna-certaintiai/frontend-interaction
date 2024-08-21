@@ -6,7 +6,7 @@ import NameLogo from "../../assets/login-certainti.png";
 import ForgotPassword from "./ForgotPassword";
 import R_and_D_logo from "../../assets/r&d-credits.png";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
-import BeaconRD from "../../assets/BeaconRD-removebg.png"
+import BeaconRD from "../../assets/MicrosoftTeams-image.png"
 import { Box } from "@mui/material";
 
 const Login = (page) => {
@@ -40,11 +40,25 @@ const Login = (page) => {
             alignItems: "center",
             marginTop: "45%",
             marginLeft: "-60%",
-            marginRight: "-10%",
+            marginRight: "-25%",
             marginBottom: "-8%",
           }}
         >
-          <img src={R_and_D_logo} alt="header" height="17rem" />
+          {/* <img src={R_and_D_logo} alt="header" height="17rem" /> */}
+          <p
+            style={{
+              // fontFamily: "alderypro",
+              fontFamily: "monospace",
+              marginRight: "0.4rem",
+              color: "#00004B",
+              fontSize: "1.6rem",
+              fontWeight: 700,
+              marginTop: "0.3rem",
+              marginBottom: "0.3rem",
+            }}
+          >
+            R&D Credits
+          </p>
           <p
             style={{
               // fontFamily: "alderypro",
@@ -54,7 +68,7 @@ const Login = (page) => {
               fontSize: "1rem",
               fontWeight: 500,
               marginTop: "0.3rem",
-              marginLeft: "0.4rem",
+              marginLeft: "0.1rem",
               marginBottom: "0.3rem",
             }}
           >
@@ -67,13 +81,13 @@ const Login = (page) => {
             <img
               src={CompanyLogo || defaultCompanyLogo}
               alt="logo"
-              width={"190rem"}
+              width={"263rem"}
               // height={"100px"}
-              style={{ marginTop: "-20.8rem", marginBottom: "70%", marginLeft: "80%" }}
+              style={{ marginTop: "-20.8rem", marginBottom: "35%", marginLeft: "105%" }}
             />
           </Box>
           <Box >
-            <img src={BeaconRD} alt="logo" width={"110rem"} style={{ marginTop: "-25.5rem", marginBottom: "120%", marginLeft: "130%" }} />
+            <img src={BeaconRD} alt="logo" width={"243rem"} style={{ marginTop: "-25.5rem", marginBottom: "10%", marginLeft: "80%" }} />
           </Box>
         </Box>
       </div>
