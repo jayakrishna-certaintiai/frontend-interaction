@@ -96,6 +96,17 @@ const styles = {
         marginLeft: "-0.5%",
         marginTop: "-2%"
     },
+    submitButton1: {
+        color: "black",
+        backgroundColor: "#ffdcbf",
+        borderRadius: "20px",
+        height: "35px",
+        width: "90%",
+        border: "none",
+        cursor: "pointer",
+        marginLeft: "-0.5%",
+        marginTop: "-2%"
+    },
 };
 
 const validationSchemaemail = yup.object({
@@ -310,7 +321,7 @@ const ForgotPasswords = () => {
                             {/* <Link to="/login">
                                 <ArrowBackIcon />
                             </Link> */}
-                            <div style={styles.instance}>Instance : C1000</div>
+                            {/* <div style={styles.instance}>I n s t a n c e : C 1 0 0 0 0</div> */}
                             <div style={styles.title}>
                                 <Link to="/login">
                                     <ArrowBackIcon style={{ color: "#FD5707" }} />
@@ -458,7 +469,7 @@ const ForgotPasswords = () => {
 
                         <div className="form-btn" style={styles.formBtn}>
                             {!isOtpSend ?
-                                <button style={styles.submitButton}>{otpValid ? "Submit" : "Continue"}</button>
+                                <button style={styles.submitButton1}>{otpValid ? "Submit" : "Continue"}</button>
                                 :
                                 <button style={styles.submitButton} onClick={() => { handleVerify() }}> Submit </button>
                             }
