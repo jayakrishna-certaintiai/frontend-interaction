@@ -18,6 +18,7 @@ import SetUp2faStep from "../../pages/login/SetUp2faStep";
 import toast, { Toaster } from 'react-hot-toast';
 // import { NotificationContext } from "../../context/NotificationContext";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { companyInstance } from "../../constants/Baseurl";
 
 const validationSchema = yup.object({
   Email: yup
@@ -484,6 +485,7 @@ function SignIn({ setIsLoginView }) {
         </>
       ) : (
         <>
+          {/* <div style={styles.title}>Instance: {companyInstance} </div> */}
           <div style={styles.title}>Sign In</div>
           <form onSubmit={formik.handleSubmit}>
             <div className="form-group">
