@@ -40,7 +40,7 @@ const Login = (page) => {
             alignItems: "center",
             marginTop: "45%",
             marginLeft: "-60%",
-            marginRight: "-25%",
+            marginRight: "-30%",
             marginBottom: "-8%",
           }}
         >
