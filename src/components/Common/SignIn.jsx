@@ -18,6 +18,7 @@ import SetUp2faStep from "../../pages/login/SetUp2faStep";
 import toast, { Toaster } from 'react-hot-toast';
 // import { NotificationContext } from "../../context/NotificationContext";
 import { FilterListContext } from "../../context/FiltersListContext";
+import { color } from "highcharts";
 
 const validationSchema = yup.object({
   Email: yup
@@ -98,8 +99,10 @@ const styles = {
     cursor: "pointer",
   },
   signInButton: {
-    color: "black",
-    backgroundColor: "#FBCEB1",
+    color: "white",
+    // color: "black",
+    // backgroundColor: "#FBCEB1",
+    backgroundColor: "#00A398",
     borderRadius: "20px",
     height: "30px",
     width: "35%",
