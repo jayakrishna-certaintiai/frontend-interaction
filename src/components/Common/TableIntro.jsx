@@ -54,7 +54,8 @@ function TableIntro({
   handleSelectedTab,
   selectedTab,
   projectNavs,
-  employeeNavs
+  employeeNavs,
+  totalSheetsNumber
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -495,8 +496,10 @@ function TableIntro({
         )} */}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
-        {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}
-        {latestUpdateTime}{" "}
+
+        {(selectedTab === "Uploaded Sheets" && page === "project") ? (`${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated${" "}
+        ${latestUpdateTime}${" "}`) : (`${startItem} - ${endItem} of ${totalItems} items; Updated${" "}
+        ${latestUpdateTime}${" "}`)}
         {page === "document" &&
           areFiltersApplied(appliedFilters) &&
           isFilterApplied && (
