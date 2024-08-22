@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - release-*
+    paths:
+      - '**'          # Match all files
+    paths-ignore:
+      - '.github/**'  # Ignore changes in the .github folder
   workflow_dispatch: # Allows manual triggering of the workflow
 
 jobs:
