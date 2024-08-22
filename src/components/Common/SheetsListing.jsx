@@ -1,5 +1,5 @@
 import { Paper, Table, TableContainer, useScrollTrigger } from '@mui/material'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import TableHeader from './TableHeader'
 import TimesheetTableBody from '../Timesheets/TimesheetTableBody';
 import CommonTableBody from './CommonTableBody';
@@ -32,17 +32,34 @@ const styles = {
     }
 }
 
-const SheetsListing = ( {page, projectsSheets} ) => {
+const SheetsListing = ( {page, projectsSheets, itemsPerPage} ) => {
     const [currentPage, setCurrentPage] = useState(1);
-    const [itemsPerPage, setItemsPerPage] = useState(20);
+    // const [itemsPerPage, setItemsPerPage] = useState(20);
+    const [sheetsToShow, setSheetsToShow] = useState([]);
     const [totalPages, setTotalPages] = useState(1);
+
+    useEffect(() => {
+        let newSheetsList = [];
+        let i = 0;
+        for ( ; i < projectsSheets.length; i++) {
+            newSheetsList.push(projectsSheets[i]);
+        } 
+        for ( ; i < itemsPerPage; i++) {
+            let obj = {};
+            for (let key in projectsSheets[0]) {
+                obj[key] = "";
+            }
+            newSheetsList.push(obj);
+        }
+        setSheetsToShow(newSheetsList);
+    }, [itemsPerPage, projectsSheets])
 
     const handleChangePage = (newPage) => {
         setCurrentPage(newPage);
       };
 
       const handleChangeItemsPerPage = (items) => {
-        setItemsPerPage(items);
+        // setItemsPerPage(items);
         setCurrentPage(1);
       };
 
@@ -52,7 +69,7 @@ const SheetsListing = ( {page, projectsSheets} ) => {
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         <TableHeader tableData={tableData} />
                  
-                        <CommonTableBody data={projectsSheets} currentPage={currentPage} itemsPerPage={itemsPerPage} page={page} />
+                        <CommonTableBody data={sheetsToShow} currentPage={currentPage} itemsPerPage={itemsPerPage} page={page} />
                     </Table>
                 </TableContainer>
                 {/* <CustomPagination currentPage={currentPage} totalPages={totalPages} changePage={handleChangePage} changeItemsPerPage={handleChangeItemsPerPage} minRows={20} /> */}

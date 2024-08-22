@@ -70,7 +70,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
     loading,
     
   } = useContext(ProjectContext);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -201,21 +201,23 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
     }
   };
 
-  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
+  const totalPagesProjects = Math.ceil(filteredRows?.length / itemsPerPage);
+  const totalPagesSheets = Math.ceil(projectsSheets?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
-    setCurrentPage(newPage);
+    setCurrentPageProjects(newPage);
+
   };
 
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
     // setMinRows(items)
-    setCurrentPage(1); // Reset to first page when items per page changes
+    setCurrentPageProjects(1); // Reset to first page when items per page changes
   };
 
   const currentData = filteredRows?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
+    (currentPageProjects - 1) * itemsPerPage,
+    currentPageProjects * itemsPerPage
   );
 
   while (currentData?.length < itemsPerPage) {
@@ -276,7 +278,8 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
           task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
-      setCurrentPage(1);
+      setCurrentPageProjects(1);
+
     }
   }, [projects, search]);
 
@@ -359,6 +362,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
 
   useEffect(() => {
     getSelectedTab(selectedTab);
+    setCurrentPageProjects(1)
   }, [selectedTab])
 
   const handleUploadProject = async (values) => {
@@ -402,7 +406,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}
-        currentPage={currentPage}
+        currentPage={currentPageProjects}
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
         onUploadClick2={handleSendUpdatesClick}
@@ -420,7 +424,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         projectNavs={projectNavs}
         handleSelectedTab={handleSelectedTab}
         selectedTab={selectedTab}
-  
+        totalSheetsNumber={projectsSheets?.length}
       />
       <ProjectsAddModal 
         open={showAddProjectsModal}
@@ -439,7 +443,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
           <TableHeader tableData={tableData} />
           {!loading && <ProjectsTableBody
             data={currentData}
-            currentPage={currentPage}
+            currentPage={currentPageProjects}
             itemsPerPage={itemsPerPage}
           />
           }
@@ -469,10 +473,10 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
           </div>
         )}
       </TableContainer>}
-      {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={sheetsToBeShown} />}
+      {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
       <CustomPagination
-        currentPage={currentPage}
-        totalPages={totalPages}
+        currentPage={currentPageProjects}
+        totalPages={ selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets} 
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
         minRows={20}

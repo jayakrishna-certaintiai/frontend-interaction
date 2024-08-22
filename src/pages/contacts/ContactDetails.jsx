@@ -25,6 +25,7 @@ import {
   updateTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header } from "../../utils/helper/Constant";
+import SalaryTab from "../../components/ContactDetails/SalaryTab";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -396,7 +397,7 @@ function ContactDetails() {
                 )}
               {useHasAccessToFeature("F037", "P000000003") &&
                 selectedTab === "Wages" && (
-                  <Salary
+                  <SalaryTab
                     data={contactSalary}
                     modifiedBy={contactSalary?.modifiedBy}
                     latestUpdateTime={latestSalaryUpdateTime}
