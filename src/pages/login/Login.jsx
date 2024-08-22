@@ -9,7 +9,7 @@ import R_and_D_logo from "../../assets/r&d-credits.png";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 import BeaconRD from "../../assets/MicrosoftTeams-image.png"
 import { Box } from "@mui/material";
-import "../../assets/fonts/adlery-pro.swash.ttf";
+// import "../../assets/fonts/adlery-pro.swash.ttf";
 
 const Login = (page) => {
 
@@ -84,16 +84,16 @@ const Login = (page) => {
             style={{
               // fontFamily: "alderypro",
               // fontFamily: "monospace",
-              fontFamily: "Matemasie, sans-serif", 
+              fontFamily: `"Qwitcher Grypen", cursive !important`, 
               marginRight: "0.4rem",
               color: "#9F9F9F",
               fontSize: "1rem",
-              fontWeight: 500,
+              fontWeight: 1500,
               marginTop: "0.3rem",
               marginLeft: "0.1rem",
-              marginBottom: "0.3rem",
+              marginBottom: "0.8rem",
             }}
-            className="matemasie-regular"
+            className="qwitcher-grypen-important"
           >
             powered by
           </p>

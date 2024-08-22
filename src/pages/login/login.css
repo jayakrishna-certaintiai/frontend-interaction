@@ -13,6 +13,21 @@
   font-style: normal;
 }
 
+.qwitcher-grypen-important {
+  font-family: "Qwitcher Grypen", cursive !important;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 2.5rem !important;
+  color: #FFA500 !important;
+}
+
+.qwitcher-grypen-bold {
+  font-family: "Qwitcher Grypen", cursive;
+  font-weight: 700;
+  font-style: normal;
+}
+
+
 
 .login {
   width: 99.8%;
