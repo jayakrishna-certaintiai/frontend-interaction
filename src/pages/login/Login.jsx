@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect } from "react";
+// import "./login.css";
 import "./login.css";
 import SignIn from "../../components/Common/SignIn";
 import { CompanyLogo } from "../../constants/Baseurl";
@@ -8,8 +9,28 @@ import R_and_D_logo from "../../assets/r&d-credits.png";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 import BeaconRD from "../../assets/MicrosoftTeams-image.png"
 import { Box } from "@mui/material";
+// import "../../assets/fonts/adlery-pro.swash.ttf";
 
 const Login = (page) => {
+
+  // const fontFace = `
+  // @font-face {
+  //   font-family: 'AlderyproSwash';
+  //   src: url('../../assets/fonts/AlderyproSwash.ttf') format('truetype');
+  //   font-weight: normal;
+  //   font-style: normal;
+  // }`;
+
+  // const injectFontFace = () => {
+  //   const style = document.createElement('style');
+  //   style.type = 'text/css';
+  //   style.appendChild(document.createTextNode(fontFace));
+  //   document.head.appendChild(style);
+  // };
+
+  // useEffect(() => {
+  //   injectFontFace();
+  // }, [])
 
   return (
     <div className="login">
@@ -18,6 +39,7 @@ const Login = (page) => {
           width: "70%",
           height: "30%",
           display: "flex",
+          marginTop: "-3%"
         }}
       >
         <div
@@ -39,9 +61,9 @@ const Login = (page) => {
             // justifyContent: "flex-end",
             alignItems: "center",
             marginTop: "45%",
-            marginLeft: "-60%",
-            marginRight: "-30%",
-            marginBottom: "-8%",
+            marginLeft: "-70%",
+            marginRight: "-10%",
+            marginBottom: "8%",
           }}
         >
           {/* <img src={R_and_D_logo} alt="header" height="17rem" /> */}
@@ -53,8 +75,8 @@ const Login = (page) => {
               color: "#00004B",
               fontSize: "1.6rem",
               fontWeight: 700,
-              marginTop: "0.3rem",
-              marginBottom: "0.3rem",
+              // marginTop: "0.3rem",
+              marginBottom: "1.2rem",
             }}
           >
             R&D Credits
@@ -62,19 +84,21 @@ const Login = (page) => {
           <p
             style={{
               // fontFamily: "alderypro",
-              fontFamily: "monospace",
+              // fontFamily: "monospace",
+              fontFamily: `"Qwitcher Grypen", cursive !important`, 
               marginRight: "0.4rem",
               color: "#9F9F9F",
               fontSize: "1rem",
-              fontWeight: 500,
+              fontWeight: 1500,
               marginTop: "0.3rem",
               marginLeft: "0.1rem",
-              marginBottom: "0.3rem",
+              marginBottom: "2rem",
             }}
+            className="qwitcher-grypen-important"
           >
             powered by
           </p>
-          <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} />
+          <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} style={{marginBottom: "1.5rem"}} />
         </div>
         <Box sx={{ display: "flex", alignItems: "right" }}>
           <Box >
