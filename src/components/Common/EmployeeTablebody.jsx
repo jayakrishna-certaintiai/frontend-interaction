@@ -1,6 +1,7 @@
 import { TableBody, TableCell, TableRow } from '@mui/material'
 import React, { useEffect } from 'react'
 import FormatDatetime from '../../utils/helper/FormatDatetime'
+import CompanyTableCell from './CompanyTableCell'
 
 const styles = {
     cellStyle: {
@@ -18,13 +19,14 @@ const EmployeeTableBody = ({ data, page }) => {
             <TableBody>
                 {data?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-                        <TableCell sx={{ ...styles.cellStyle }}>{row?.sheetId}</TableCell>
-                        <TableCell sx={{ ...styles.cellStyle }}>{row?.sheetName}</TableCell>
+                        <TableCell sx={{ ...styles.cellStyle, color: "#00A398" }}>{row?.sheetId}</TableCell>
+                        <TableCell sx={{ ...styles.cellStyle, color: "#00A398" }}>{row?.sheetName}</TableCell>
+                        <CompanyTableCell id={row?.companyId} name={row?.companyName} />
                         <TableCell sx={{ ...styles.cellStyle }}>{row?.sheetType}</TableCell>
-                        <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedBy}</TableCell>
+                        <TableCell sx={{ ...styles.cellStyle, color: "#FD5707" }}>{row?.uploadedBy}</TableCell>
                         <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedOn}</TableCell>
-                        <TableCell sx={{ ...styles.cellStyle }}>{row?.status}</TableCell>
-                        <TableCell sx={{ ...styles.cellStyle }}>{row?.Note}</TableCell>
+                        <TableCell sx={{ ...styles.cellStyle, color: "#FD5707" }}>{row?.status}</TableCell>
+                        <TableCell sx={{ ...styles.cellStyle }}>{row?.notes}</TableCell>
                     </TableRow>
                 ))}
             </TableBody>
