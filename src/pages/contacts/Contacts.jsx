@@ -434,7 +434,7 @@ function Contacts() {
               pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
             }
             btnName={"New Employee"}
-            btnNameX={"Upload Employee"}
+            btnNameX={"Upload"}
             page={"contact"}
             data={contactData}
             totalItems={filteredRows?.length || 0}
