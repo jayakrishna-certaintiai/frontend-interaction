@@ -10,7 +10,7 @@ import { useFormik } from "formik";
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import * as yup from "yup";
-import { BaseURL } from "../../constants/Baseurl";
+import { BaseURL, NewInstance } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
 import OtpInput from "react-otp-input";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -141,6 +141,10 @@ const styles = {
 };
 
 function SignIn({ setIsLoginView }) {
+
+  // const showSpecialMessage = process.env.REACT_APP_SHOW_C100000 === 'true';
+  // console.log("ssssssssss", showSpecialMessage);
+
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);
@@ -506,8 +510,8 @@ function SignIn({ setIsLoginView }) {
         </>
       ) : (
         <>
-          {/* <div style={styles.instance}>I n s t a n c e : C 1 0 0 0 0</div> */}
-          <div style={styles.title}>Sign in to your account</div>
+          <div style={styles.instance}>Instance:{NewInstance}</div>
+          <div style={styles.title}>Sign in to your account </div>
           <form onSubmit={formik.handleSubmit}>
             <div className="form-group">
               {/* <div className="label">Email Address</div> */}

@@ -11,7 +11,7 @@ import {
 import { useFormik } from "formik";
 import { Link, useNavigate } from "react-router-dom";
 import * as yup from "yup";
-import { BaseURL } from "../../constants/Baseurl";
+import { BaseURL, NewInstance } from "../../constants/Baseurl";
 import OtpInput from "react-otp-input";
 import axios from "axios";
 import { act } from "react-dom/test-utils";
@@ -35,6 +35,20 @@ const styles = {
         color: "#404040",
         // marginLeft: "-32px",
         marginTop: "-7.1%"
+    },
+    instance: {
+        fontSize: "1.2rem",
+        fontWeight: 100,
+        color: "#A0A0A0",
+        paddingBottom: "8px",
+        marginBottom: "-9px"
+    },
+    newTitle: {
+        fontSize: "1.7rem",
+        fontWeight: 500,
+        color: "#404040",
+        // marginLeft: "-26px",
+        marginBottom: "8%"
     },
     instance: {
         fontSize: "1.2rem",
@@ -84,6 +98,13 @@ const styles = {
         fontWeight: 500,
         color: "#00A398",
         cursor: "pointer",
+    },
+    instance: {
+        fontSize: "1.2rem",
+        fontWeight: 100,
+        color: "#A0A0A0",
+        paddingBottom: "8px",
+        marginTop: "-40px"
     },
     submitButton: {
         color: "black",
@@ -316,12 +337,13 @@ const ForgotPasswords = () => {
                 </>
                 :
                 <>
+                    {/* <div style={styles.instance}>{NewInstance}</div> */}
                     {!otpValid ?
                         <>
                             {/* <Link to="/login">
                                 <ArrowBackIcon />
                             </Link> */}
-                            {/* <div style={styles.instance}>I n s t a n c e : C 1 0 0 0 0</div> */}
+                            <div style={styles.instance}>Instance:{NewInstance}</div>
                             <div style={styles.title}>
                                 <Link to="/login">
                                     <ArrowBackIcon style={{ color: "#FD5707" }} />
@@ -331,7 +353,7 @@ const ForgotPasswords = () => {
 
                         </>
                         :
-                        <div style={styles.title}>Reset Password</div>
+                        <div style={styles.newTitle}>Reset Password</div>
                     }
                     <div style={styles.title1}>Enter your register email address.</div>
                     <form onSubmit={formik.handleSubmit}>
@@ -406,6 +428,7 @@ const ForgotPasswords = () => {
                                     <FormControl fullWidth>
                                         <InputBase
                                             fullWidth
+                                            style={{ width: '90%' }}
                                             type={showPassword ? "text" : "password"}
                                             placeholder="enter password"
                                             name="Password"
@@ -438,6 +461,7 @@ const ForgotPasswords = () => {
                                     <FormControl fullWidth>
                                         <InputBase
                                             fullWidth
+                                            style={{ width: '90%' }}
                                             type={showConfirmPassword ? 'text' : 'password'}
                                             placeholder="Confirm password"
                                             name="confirmPassword"
