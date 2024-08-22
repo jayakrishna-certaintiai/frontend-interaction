@@ -2,6 +2,7 @@ import { useState } from "react";
 import { TableBody, TableRow, TableCell, Menu, MenuItem } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import ProjectTableCell from "../Common/ProjectTableCell";
+import FormatDatetime from "../../../src/utils/helper/FormatDatetime";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -63,8 +64,8 @@ const ContactsSalaryTableBody = ({ filledRows = [] }) => {
                     <TableRow key={rowIndex}>
                         <TableCell sx={{ ...cellStyle, color: "#00A398" }}>{row?.annualRate || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.hourlyRate || ""}</TableCell>
-                        <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.startDate || ""}</TableCell>
-                        <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.endDate || ""}</TableCell>
+                        <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{FormatDatetime(row?.startDate) || ""}</TableCell>
+                        <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{FormatDatetime(row?.endDate) || ""}</TableCell>
                     </TableRow>
                 ))}
             </TableBody>

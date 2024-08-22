@@ -60,7 +60,7 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime }) => {
                 <TableContainer
                     sx={{
                         width: "100%",
-                        maxHeight: "60vh",
+                        maxHeight: "50vh",
                         overflowX: "auto",
                     }}
                 >
