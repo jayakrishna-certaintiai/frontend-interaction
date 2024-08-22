@@ -184,7 +184,7 @@ function TableIntro({
     fontSize: "0.82rem",
     fontWeight: "500",
     px: 1.5,
-    mr: "0",
+    mx: "1",
     minHeight: "60px",
     minWidth: "140px",
     borderBottom: selectedTab === buttonName ? "3px solid #00A398" : "none",
