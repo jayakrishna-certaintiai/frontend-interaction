@@ -10,7 +10,7 @@ import { useFormik } from "formik";
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import * as yup from "yup";
-import { BaseURL } from "../../constants/Baseurl";
+import { BaseURL, NewInstance } from "../../constants/Baseurl";
 import { useAuthContext } from "../../context/AuthProvider";
 import OtpInput from "react-otp-input";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -19,6 +19,7 @@ import toast, { Toaster } from 'react-hot-toast';
 // import { NotificationContext } from "../../context/NotificationContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { companyInstance } from "../../constants/Baseurl";
+import { color } from "highcharts";
 
 const validationSchema = yup.object({
   Email: yup
@@ -43,6 +44,14 @@ const styles = {
     fontSize: "1.5rem",
     fontWeight: 500,
     color: "#404040",
+    paddingBottom: "15px",
+  },
+  instance: {
+    fontSize: "1.2rem",
+    fontWeight: 100,
+    color: "#A0A0A0",
+    paddingBottom: "8px",
+    marginTop: "-40px"
   },
   txt: {
     marginBottom: "2%",
@@ -85,7 +94,7 @@ const styles = {
     margin: "auto",
   },
   formBtn: {
-    display: "flex",
+    // display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     marginTop: "1rem",
@@ -95,15 +104,28 @@ const styles = {
     textDecoration: "underline",
     fontSize: "13px",
     fontWeight: 500,
+    color: "#FD5707",
+    cursor: "pointer",
+    marginTop: "-7%",
+    marginLeft: "-55%"
+  },
+  contactSupport: {
+    textDecoration: "underline",
+    fontSize: "13px",
+    fontWeight: 500,
     color: "#00A398",
     cursor: "pointer",
+    marginTop: "-7%",
+    marginLeft: "58%"
   },
   signInButton: {
-    color: "white",
-    backgroundColor: "#00A398",
+    // color: "white",
+    color: "black",
+    backgroundColor: "#ffdcbf",
+    // backgroundColor: "#00A398",
     borderRadius: "20px",
-    height: "30px",
-    width: "70px",
+    height: "35px",
+    width: "100%",
     border: "none",
     cursor: "pointer",
   },
@@ -112,7 +134,7 @@ const styles = {
     backgroundColor: "#00A398",
     borderRadius: "20px",
     height: "30px",
-    width: "70px",
+    width: "",
     border: "none",
     cursor: "pointer",
     margin: "2% 75%",
@@ -120,6 +142,10 @@ const styles = {
 };
 
 function SignIn({ setIsLoginView }) {
+
+  // const showSpecialMessage = process.env.REACT_APP_SHOW_C100000 === 'true';
+  // console.log("ssssssssss", showSpecialMessage);
+
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);
@@ -485,11 +511,11 @@ function SignIn({ setIsLoginView }) {
         </>
       ) : (
         <>
-          {/* <div style={styles.title}>Instance: {companyInstance} </div> */}
-          <div style={styles.title}>Sign In</div>
+          <div style={styles.instance}>Instance:{NewInstance}</div>
+          <div style={styles.title}>Sign in to your account </div>
           <form onSubmit={formik.handleSubmit}>
             <div className="form-group">
-              <div className="label">Email Address</div>
+              {/* <div className="label">Email Address</div> */}
               <FormControl fullWidth>
                 <InputBase
                   fullWidth
@@ -510,7 +536,7 @@ function SignIn({ setIsLoginView }) {
               </FormControl>
             </div>
             <div className="form-group">
-              <div className="label">Password</div>
+              {/* <div className="label">Password</div> */}
               <FormControl fullWidth>
                 <InputBase
                   fullWidth
@@ -542,9 +568,16 @@ function SignIn({ setIsLoginView }) {
               </FormControl>
             </div>
 
-            <div className="form-btn" style={styles.formBtn}>
-              <Link to="/login/forgot-password" style={styles.forgotPassword}>Forgot Password</Link>
+            <div className="form-btn" style={{ ...styles.formBtn, display: 'flex', flexDirection: 'column' }}>
               <button style={styles.signInButton}>Sign In</button>
+            </div>
+            <div className="form-btn" style={{ ...styles.formBtn, display: 'flex', flexDirection: 'column' }}>
+              <Link to="/login/forgot-password" style={styles.forgotPassword}>
+                Forgot Password ?
+              </Link>
+              <Link to="/login/contact-support" style={styles.contactSupport}>
+                Contact Support
+              </Link>
             </div>
             {loginError && <p style={styles.error}>{loginError}</p>}
           </form>
@@ -556,3 +589,6 @@ function SignIn({ setIsLoginView }) {
 }
 
 export default SignIn;
+
+
+
