@@ -1,8 +1,37 @@
-.login {
-  width: 100%;
-  height: 100vh;
-  background-image: url("../../assets/logo-bg-latest.gif");
+/* @font-face {
+  font-family: 'AlderyproSwash';
+  src: url('../../assets/fonts/adlery-pro.swash.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+} */
 
+.matemasie-regular {
+  font-family: "Matemasie", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.qwitcher-grypen-important {
+  font-family: "Qwitcher Grypen", cursive !important;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 2.5rem !important;
+  color: #FFA500 !important;
+}
+
+.qwitcher-grypen-bold {
+  font-family: "Qwitcher Grypen", cursive;
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+
+.login {
+  width: 99.8%;
+  height: 100vh;
+  margin-top: -1%;
+  background-image: url("../../assets/Certainti.ai-Platform\ Login\ Page\ Design.png");
   background-repeat: no-repeat;
   background-size: cover;
   display: flex;
@@ -31,9 +60,11 @@
       padding-left: 10px;
     }
   }
+
   .form-btn {
     display: flex;
     justify-content: flex-end;
+
     .btn {
       margin: 1.5rem 0.5rem;
       border-radius: 20px;

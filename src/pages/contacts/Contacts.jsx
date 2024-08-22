@@ -21,7 +21,7 @@ import EmployeeTableBody from "../../components/Common/EmployeeTablebody";
 import { EmployeeContext } from "../../context/EmployeeContext";
 
 const tableData = {
-  columns: ["Name", "Employee ID", "Employee Role", "Employee Wages", "Account", "Phone", "Actions"],
+  columns: ["Name", "Employee ID", "Employee Role", "Account", "Phone", "Actions"],
   rows: [
     {
       id: 1,
@@ -71,11 +71,12 @@ function Contacts() {
   const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
+
   //000000000000000000000000
-  // const employeeNavs = [
-  //   { name: "All Employees", isAuth: true },
-  //   { name: "Uploaded Sheets", isAuth: true }
-  // ];
+  const employeeNavs = [
+    { name: "All Employees", isAuth: true },
+    { name: "Uploaded Sheets", isAuth: true }
+  ];
   const [selectedTab, setSelectedTab] = useState("All Employees");
   const {
     contactData,
@@ -92,6 +93,7 @@ function Contacts() {
   });
 
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
+  const totalPagesForSheets = Math.ceil(employeesSheets?.length / itemsPerPage);
 
   const appliedFilters = {
     Clients: contactFilterState.company,
@@ -164,10 +166,19 @@ function Contacts() {
     currentPage * itemsPerPage
   );
 
+  let currentSheetData = employeesSheets?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   // Ensuring currentData always has 20 items
   const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow);
+  }
+  const currentPlaceholderRow = {};
+  while (currentSheetData?.length < itemsPerPage) {
+    currentSheetData.push(placeholderRow);
   }
 
   const handleUploadClick = () => {
@@ -442,7 +453,7 @@ function Contacts() {
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
             //000000000000000000000
-            // employeeNavs={employeeNavs}
+            employeeNavs={employeeNavs}
             handleSelectedTab={handleSelectedTab}
             selectedTab={selectedTab}
           />
@@ -503,10 +514,21 @@ function Contacts() {
             {/* </TableContainer> */}
 
           </TableContainer>}
-          {selectedTab === "Uploaded Sheets" && <EmployeeListing page={"contacts"} employeesSheets={employeesSheets} />}
+          {selectedTab === "Uploaded Sheets" && (
+            <>
+              <EmployeeListing page={"contacts"} employeesSheets={currentSheetData} />
+              {/* <CustomPagination
+                currentPage={currentPage}
+                totalPages={totalPagesForSheets}
+                changePage={handleChangePage}
+                changeItemsPerPage={handleChangeItemsPerPage}
+                minRows={20}
+              /> */}
+            </>
+          )}
           <CustomPagination
             currentPage={currentPage}
-            totalPages={totalPages}
+            totalPages={totalPagesForSheets}
             changePage={handleChangePage}
             changeItemsPerPage={handleChangeItemsPerPage}
             minRows={20}
