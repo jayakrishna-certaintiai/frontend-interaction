@@ -39,6 +39,7 @@ const Login = (page) => {
           width: "70%",
           height: "30%",
           display: "flex",
+          marginTop: "-3%"
         }}
       >
         <div
@@ -60,9 +61,9 @@ const Login = (page) => {
             // justifyContent: "flex-end",
             alignItems: "center",
             marginTop: "45%",
-            marginLeft: "-60%",
-            marginRight: "-30%",
-            marginBottom: "-8%",
+            marginLeft: "-70%",
+            marginRight: "-10%",
+            marginBottom: "8%",
           }}
         >
           {/* <img src={R_and_D_logo} alt="header" height="17rem" /> */}
@@ -74,8 +75,8 @@ const Login = (page) => {
               color: "#00004B",
               fontSize: "1.6rem",
               fontWeight: 700,
-              marginTop: "0.3rem",
-              marginBottom: "0.3rem",
+              // marginTop: "0.3rem",
+              marginBottom: "1.2rem",
             }}
           >
             R&D Credits
@@ -91,13 +92,13 @@ const Login = (page) => {
               fontWeight: 1500,
               marginTop: "0.3rem",
               marginLeft: "0.1rem",
-              marginBottom: "0.8rem",
+              marginBottom: "2rem",
             }}
             className="qwitcher-grypen-important"
           >
             powered by
           </p>
-          <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} />
+          <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} style={{marginBottom: "1.5rem"}} />
         </div>
         <Box sx={{ display: "flex", alignItems: "right" }}>
           <Box >
