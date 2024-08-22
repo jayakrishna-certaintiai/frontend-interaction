@@ -6,7 +6,7 @@ import CommonTableBody from './CommonTableBody';
 import CustomPagination from './CustomPagination';
 
 const tableData = {
-    columns: ["Sheet ID", "Sheet Name", "Uploaded By", "Uploaded On", "Status", "Note"],
+    columns: ["Sheet ID", "Sheet Name","Account Name", "Uploaded By", "Uploaded On", "Status", "Note"],
     rows: [
         {
             sheetID: "SH_0001",
