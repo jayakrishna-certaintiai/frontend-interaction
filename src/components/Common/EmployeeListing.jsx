@@ -4,7 +4,7 @@ import TableHeader from './TableHeader'
 import EmployeeTableBody from './EmployeeTablebody';
 
 const tableData = {
-    columns: ["Sheet ID", "Sheet Name", "Related To", "Uploaded By", "Uploaded On", "Status", "Note"],
+    columns: ["Sheet ID", "Sheet Name", "Account", "Related To", "Uploaded By", "Uploaded On", "Status", "Note"],
     rows: [
         {
             sheetID: "SH_0001",
