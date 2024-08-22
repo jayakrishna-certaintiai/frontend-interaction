@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect } from "react";
+// import "./login.css";
 import "./login.css";
 import SignIn from "../../components/Common/SignIn";
 import { CompanyLogo } from "../../constants/Baseurl";
@@ -8,8 +9,28 @@ import R_and_D_logo from "../../assets/r&d-credits.png";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 import BeaconRD from "../../assets/MicrosoftTeams-image.png"
 import { Box } from "@mui/material";
+import "../../assets/fonts/adlery-pro.swash.ttf";
 
 const Login = (page) => {
+
+  // const fontFace = `
+  // @font-face {
+  //   font-family: 'AlderyproSwash';
+  //   src: url('../../assets/fonts/AlderyproSwash.ttf') format('truetype');
+  //   font-weight: normal;
+  //   font-style: normal;
+  // }`;
+
+  // const injectFontFace = () => {
+  //   const style = document.createElement('style');
+  //   style.type = 'text/css';
+  //   style.appendChild(document.createTextNode(fontFace));
+  //   document.head.appendChild(style);
+  // };
+
+  // useEffect(() => {
+  //   injectFontFace();
+  // }, [])
 
   return (
     <div className="login">
@@ -62,7 +83,8 @@ const Login = (page) => {
           <p
             style={{
               // fontFamily: "alderypro",
-              fontFamily: "monospace",
+              // fontFamily: "monospace",
+              fontFamily: "Matemasie, sans-serif", 
               marginRight: "0.4rem",
               color: "#9F9F9F",
               fontSize: "1rem",
@@ -71,6 +93,7 @@ const Login = (page) => {
               marginLeft: "0.1rem",
               marginBottom: "0.3rem",
             }}
+            className="matemasie-regular"
           >
             powered by
           </p>
