@@ -11,7 +11,7 @@ import {
 import { useFormik } from "formik";
 import { Link, useNavigate } from "react-router-dom";
 import * as yup from "yup";
-import { BaseURL } from "../../constants/Baseurl";
+import { BaseURL, NewInstance } from "../../constants/Baseurl";
 import OtpInput from "react-otp-input";
 import axios from "axios";
 import { act } from "react-dom/test-utils";
@@ -23,9 +23,39 @@ const styles = {
         flexDirection: "column",
     },
     title: {
-        fontSize: "1.5rem",
+        fontSize: "1.7rem",
         fontWeight: 500,
         color: "#404040",
+        marginLeft: "-26px",
+        marginBottom: "8%"
+    },
+    title1: {
+        fontSize: "1.3rem",
+        fontWeight: 500,
+        color: "#404040",
+        // marginLeft: "-32px",
+        marginTop: "-7.1%"
+    },
+    instance: {
+        fontSize: "1.2rem",
+        fontWeight: 100,
+        color: "#A0A0A0",
+        paddingBottom: "8px",
+        marginBottom: "-9px"
+    },
+    newTitle: {
+        fontSize: "1.7rem",
+        fontWeight: 500,
+        color: "#404040",
+        // marginLeft: "-26px",
+        marginBottom: "8%"
+    },
+    instance: {
+        fontSize: "1.2rem",
+        fontWeight: 100,
+        color: "#A0A0A0",
+        paddingBottom: "8px",
+        marginTop: "-40px"
     },
     txt: {
         marginBottom: "2%",
@@ -69,15 +99,34 @@ const styles = {
         color: "#00A398",
         cursor: "pointer",
     },
+    instance: {
+        fontSize: "1.2rem",
+        fontWeight: 100,
+        color: "#A0A0A0",
+        paddingBottom: "8px",
+        marginTop: "-40px"
+    },
     submitButton: {
-        color: "white",
-        backgroundColor: "#00A398",
+        color: "black",
+        backgroundColor: "#ffdcbf",
         borderRadius: "20px",
-        height: "30px",
-        width: "70px",
+        height: "35px",
+        width: "50%",
         border: "none",
         cursor: "pointer",
-        marginLeft: "70%"
+        marginLeft: "-0.5%",
+        marginTop: "-2%"
+    },
+    submitButton1: {
+        color: "black",
+        backgroundColor: "#ffdcbf",
+        borderRadius: "20px",
+        height: "35px",
+        width: "90%",
+        border: "none",
+        cursor: "pointer",
+        marginLeft: "-0.5%",
+        marginTop: "-2%"
     },
 };
 
@@ -288,24 +337,34 @@ const ForgotPasswords = () => {
                 </>
                 :
                 <>
+                    {/* <div style={styles.instance}>{NewInstance}</div> */}
                     {!otpValid ?
                         <>
-                            <Link to="/login">
+                            {/* <Link to="/login">
                                 <ArrowBackIcon />
-                            </Link>
-                            <div style={styles.title}>Forgot Password</div>
+                            </Link> */}
+                            <div style={styles.instance}>Instance:{NewInstance}</div>
+                            <div style={styles.title}>
+                                <Link to="/login">
+                                    <ArrowBackIcon style={{ color: "#FD5707" }} />
+                                </Link>
+                                Forgot Password
+                            </div>
+
                         </>
                         :
-                        <div style={styles.title}>Reset Password</div>
+                        <div style={styles.newTitle}>Reset Password</div>
                     }
+                    <div style={styles.title1}>Enter your register email address.</div>
                     <form onSubmit={formik.handleSubmit}>
                         {!otpValid ?
                             <div className="form-group">
-                                <a>Enter the email address associated with your Certainti account.</a>
-                                <div className="label">Email Address</div>
-                                <FormControl fullWidth>
+                                {/* <a>Enter your register email address.</a> */}
+                                {/* <div className="label">Email Address</div> */}
+                                <FormControl>
                                     <InputBase
                                         fullWidth
+                                        style={{ width: '300px' }}
                                         type="text"
                                         className="input-border"
                                         placeholder="Enter email address"
@@ -337,15 +396,17 @@ const ForgotPasswords = () => {
                                                     padding: "10px",
                                                     // backgroundClip: "cian",
                                                     backgroundColor: "#FAF9F6",
-                                                    padding: "4%",
+                                                    padding: "2%",
                                                     margin: "0.5rem 0.5rem 1rem 0",
-                                                    width: "35%",
+                                                    width: "7.2%",
                                                     height: "100%",
                                                     fontSize: "1rem",
                                                     color: "#000",
                                                     fontWeight: "400",
                                                     caretColor: "blue",
+                                                    textAlign: "left"
                                                 }}
+
                                                 focusStyle={{
                                                     border: "1px solid #CFD3DB",
                                                     outline: "none",
@@ -367,6 +428,7 @@ const ForgotPasswords = () => {
                                     <FormControl fullWidth>
                                         <InputBase
                                             fullWidth
+                                            style={{ width: '90%' }}
                                             type={showPassword ? "text" : "password"}
                                             placeholder="enter password"
                                             name="Password"
@@ -399,6 +461,7 @@ const ForgotPasswords = () => {
                                     <FormControl fullWidth>
                                         <InputBase
                                             fullWidth
+                                            style={{ width: '90%' }}
                                             type={showConfirmPassword ? 'text' : 'password'}
                                             placeholder="Confirm password"
                                             name="confirmPassword"
@@ -430,7 +493,7 @@ const ForgotPasswords = () => {
 
                         <div className="form-btn" style={styles.formBtn}>
                             {!isOtpSend ?
-                                <button style={styles.submitButton}>{otpValid ? "Submit" : "Continue"}</button>
+                                <button style={styles.submitButton1}>{otpValid ? "Submit" : "Continue"}</button>
                                 :
                                 <button style={styles.submitButton} onClick={() => { handleVerify() }}> Submit </button>
                             }
