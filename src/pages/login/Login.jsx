@@ -39,7 +39,7 @@ const Login = (page) => {
           width: "70%",
           height: "30%",
           display: "flex",
-          marginTop: "-3%"
+          marginTop: "-1%"
         }}
       >
         <div
