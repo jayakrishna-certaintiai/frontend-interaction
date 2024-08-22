@@ -1,7 +1,7 @@
-import { TableBody, TableCell, TableRow } from '@mui/material'
-import React from 'react'
-import FormatDatetime from '../../utils/helper/FormatDatetime'
-import CompanyTableCell from './CompanyTableCell'
+import { TableBody, TableCell, TableRow } from '@mui/material';
+import React from 'react';
+import FormatDatetime from '../../utils/helper/FormatDatetime';
+import CompanyTableCell from './CompanyTableCell';
 
 const styles = {
   cellStyle: {
@@ -11,36 +11,38 @@ const styles = {
     fontSize: "13px",
     py: 1,
   }
-}
+};
 
-const CommonTableBody = ({ data }) => {
+const CommonTableBody = ({ data, currentPage, itemsPerPage }) => {
+  // Calculate empty rows needed
+  const emptyRows = itemsPerPage - (data?.length || 0);
+
   return (
-    <>
-      <TableBody>
-        {data?.map((row, rowIndex) => (
-          <TableRow key={rowIndex}>
-            <TableCell sx={{ ...styles.cellStyle }}>{row?.sheetId || ""}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle, color: "#00A398" }}>
-              {row?.sheetName ? (
-                <a 
-                  href={row?.sheetUrl || "#"} // URL to the file
-                  // download={row?.sheetName} // Name of the file to be downloaded
-                  style={{ textDecoration: 'underline', color: "#00A398" }}
-                >
-                  {row?.sheetName}
-                </a>
-              ) : ""}
-            </TableCell>
-            <CompanyTableCell id={row?.companyId} name={row?.companyName || ""} />
-            <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedBy || ""}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{row?.status || ""}</TableCell>
-            <TableCell sx={{ ...styles.cellStyle }}>{row?.note || ""}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </>
-  )
-}
+    <TableBody>
+      {data?.map((row, rowIndex) => (
+        <TableRow key={rowIndex}>
+          <TableCell sx={{ ...styles.cellStyle }}>{row?.sheetId || ""}</TableCell>
+          <TableCell sx={{ ...styles.cellStyle, color: "#00A398" }}>
+            {row?.sheetName ? (
+              <a 
+                href={row?.sheetUrl || "#"} // URL to the file
+                style={{ textDecoration: 'underline', color: "#00A398" }}
+              >
+                {row?.sheetName}
+              </a>
+            ) : ""}
+          </TableCell>
+          <CompanyTableCell id={row?.companyId} name={row?.companyName || ""} />
+          <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedBy || ""}</TableCell>
+          <TableCell sx={{ ...styles.cellStyle }}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
+          <TableCell sx={{ ...styles.cellStyle }}>{row?.status || ""}</TableCell>
+          <TableCell sx={{ ...styles.cellStyle }}>{row?.note || ""}</TableCell>
+        </TableRow>
+      ))}
 
-export default CommonTableBody
+     
+    </TableBody>
+  );
+};
+
+export default CommonTableBody;
