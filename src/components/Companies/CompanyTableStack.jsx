@@ -79,11 +79,8 @@ function CompanyTableStack({
     setCurrentPage(newPage);
   };
 
-
-
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
-    // setCurrentPage(1);
   };
   const handleChangeRowsPerPage = (event) => {
     setItemsPerPage(parseInt(event.target.value, 10));
@@ -108,7 +105,6 @@ function CompanyTableStack({
 
   const handleSearch = (input) => {
     setSearch(input);
-
   };
 
   useEffect(() => {

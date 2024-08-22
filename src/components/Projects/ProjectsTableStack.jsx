@@ -87,6 +87,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   const {fetchProjectsSheets} = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
+  const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -98,6 +99,22 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   });
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
+
+  useEffect(() => {
+    let i = 0;
+    let newSheets = [];
+    for ( ; i < projectsSheets.length; i++) {
+      newSheets.push(projectsSheets[i]);
+    }
+    for (; i < itemsPerPage; i++) {
+      let obj = {};
+      for (let key in projectsSheets[0]) {
+        obj[key] = "";
+      }
+      newSheets.push(obj);
+    }
+    setSheetsToBeShown(newSheets);
+  }, [itemsPerPage])
 
   const handleUpdateSpockData = (spName, spMail) => {
     setSpockName(spName);
@@ -192,6 +209,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
 
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
+    // setMinRows(items)
     setCurrentPage(1); // Reset to first page when items per page changes
   };
 
@@ -451,12 +469,13 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
           </div>
         )}
       </TableContainer>}
-      {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} />}
+      {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={sheetsToBeShown} />}
       <CustomPagination
         currentPage={currentPage}
         totalPages={totalPages}
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
+        minRows={20}
       />
       <Toaster />
     </>
