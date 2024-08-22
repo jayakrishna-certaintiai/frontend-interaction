@@ -71,7 +71,7 @@ const Login = (page) => {
             style={{
               // fontFamily: "alderypro",
               fontFamily: "monospace",
-              marginRight: "0.4rem",
+              marginRight: "0.1rem",
               color: "#00004B",
               fontSize: "1.6rem",
               fontWeight: 700,
@@ -85,7 +85,7 @@ const Login = (page) => {
             style={{
               // fontFamily: "alderypro",
               // fontFamily: "monospace",
-              fontFamily: `"Qwitcher Grypen", cursive !important`, 
+              fontFamily: `"Qwitcher Grypen", cursive !important`,
               marginRight: "0.4rem",
               color: "#9F9F9F",
               fontSize: "1rem",
@@ -98,7 +98,7 @@ const Login = (page) => {
           >
             powered by
           </p>
-          <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} style={{marginBottom: "1.5rem"}} />
+          <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} style={{ marginBottom: "1.5rem" }} />
         </div>
         <Box sx={{ display: "flex", alignItems: "right" }}>
           <Box >
