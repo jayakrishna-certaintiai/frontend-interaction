@@ -57,6 +57,7 @@ const styles = {
     paddingBottom: "8px",
     marginTop: "-40px",
     fontFamily: 'Poppins, sans-serif',
+    letterSpacing: "4px"
   },
   txt: {
     marginBottom: "2%",

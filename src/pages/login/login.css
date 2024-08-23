@@ -46,10 +46,11 @@
       color: #404040;
       font-size: 13px;
       font-weight: 600;
-      line-height: 30px;
+      line-height: 10px;
       /* font-family: Montserrat; */
       font-family: "Poppins", sans-serif !important;
       background-color: #fff;
+      width: "20px";
     }
 
     .input-border {

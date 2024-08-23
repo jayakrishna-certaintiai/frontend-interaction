@@ -27,7 +27,7 @@ const styles = {
         fontWeight: 500,
         color: "#404040",
         marginLeft: "-26px",
-        marginBottom: "8%"
+        marginBottom: "10%"
     },
     title1: {
         fontSize: "1.3rem",
@@ -36,13 +36,6 @@ const styles = {
         // marginLeft: "-32px",
         marginTop: "-7.1%"
     },
-    instance: {
-        fontSize: "1.2rem",
-        fontWeight: 100,
-        color: "#A0A0A0",
-        paddingBottom: "8px",
-        marginBottom: "-9px"
-    },
     newTitle: {
         fontSize: "1.7rem",
         fontWeight: 500,
@@ -50,12 +43,17 @@ const styles = {
         // marginLeft: "-26px",
         marginBottom: "8%"
     },
+    newTitle1: {
+        fontWeight: 600,
+        marginTop: "10px"
+    },
     instance: {
         fontSize: "1.2rem",
         fontWeight: 100,
         color: "#A0A0A0",
         paddingBottom: "8px",
-        marginTop: "-40px"
+        marginTop: "-40px",
+        letterSpacing: "4px",
     },
     txt: {
         marginBottom: "2%",
@@ -98,13 +96,6 @@ const styles = {
         fontWeight: 500,
         color: "#00A398",
         cursor: "pointer",
-    },
-    instance: {
-        fontSize: "1.2rem",
-        fontWeight: 100,
-        color: "#A0A0A0",
-        paddingBottom: "8px",
-        marginTop: "-40px"
     },
     submitButton: {
         color: "black",
@@ -381,7 +372,7 @@ const ForgotPasswords = () => {
                                     ) : null}
                                     {isOtpSend &&
                                         <>
-                                            <div className="label">OTP</div>
+                                            <div style={styles.newTitle1}>OTP</div>
                                             <OtpInput
                                                 style={{ border: "1px solid black" }}
                                                 value={otp}
@@ -424,7 +415,7 @@ const ForgotPasswords = () => {
                             :
                             <>
                                 <div className="form-group">
-                                    <div className="label">Password</div>
+                                    {/* <div className="label">Password</div> */}
                                     <FormControl fullWidth>
                                         <InputBase
                                             fullWidth
@@ -457,7 +448,7 @@ const ForgotPasswords = () => {
                                     </FormControl>
                                 </div>
                                 <div className="form-group">
-                                    <div className="label">Confirm Password</div>
+                                    {/* <div className="label">Confirm Password</div> */}
                                     <FormControl fullWidth>
                                         <InputBase
                                             fullWidth

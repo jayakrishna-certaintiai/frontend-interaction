@@ -42,7 +42,7 @@ const Login = (page) => {
             alignItems: "center",
             marginTop: "46%",
             marginLeft: "-95%",
-            marginRight: "-45%",
+            marginRight: "-20%",
             marginBottom: "8%",
           }}
         >
@@ -80,7 +80,7 @@ const Login = (page) => {
           </p>
           <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} style={{ marginBottom: "1.5rem" }} />
         </div>
-        <Box >
+        {/* <Box >
           <img src={Image} alt="logo" style={{ marginTop: "-35.5rem", width: "100%", height: "60%", marginBottom: "40%", marginLeft: "280%", position: "relative" }} />
         </Box>
         <Box sx={{ display: "flex", alignItems: "right" }}>
@@ -95,21 +95,21 @@ const Login = (page) => {
           <Box >
             <img src={BeaconRD} alt="logo" width={"270rem"} style={{ marginTop: "-9.5rem", marginBottom: "90%", marginLeft: "80%" }} />
           </Box>
-        </Box>
-        {/* <Box sx={{ display: "flex", alignItems: "right" }}>
+        </Box> */}
+        <Box sx={{ display: "flex", alignItems: "right" }}>
           <Box >
             <img
               src={CompanyLogo || defaultCompanyLogo}
               alt="logo"
-              width={"263rem"}
+              width={"300rem"}
               // height={"100px"}
-              style={{ marginTop: "-20.8rem", marginBottom: "35%", marginLeft: "105%" }}
+              style={{ marginTop: "-20.8rem", marginBottom: "11%", marginLeft: "92%" }}
             />
           </Box>
           <Box >
-            <img src={BeaconRD} alt="logo" width={"243rem"} style={{ marginTop: "-25.5rem", marginBottom: "10%", marginLeft: "80%" }} />
+            <img src={BeaconRD} alt="logo" width={"270rem"} style={{ marginTop: "-13.5rem", marginBottom: "2%", marginLeft: "70%" }} />
           </Box>
-        </Box> */}
+        </Box>
       </div>
     </div>
   );
