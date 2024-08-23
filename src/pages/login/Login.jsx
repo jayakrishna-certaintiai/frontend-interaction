@@ -8,30 +8,10 @@ import ForgotPassword from "./ForgotPassword";
 import R_and_D_logo from "../../assets/r&d-credits.png";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 import BeaconRD from "../../assets/MicrosoftTeams-image.png"
+import Image from "../../assets/n.png"
 import { Box } from "@mui/material";
-// import "../../assets/fonts/adlery-pro.swash.ttf";
 
 const Login = (page) => {
-
-  // const fontFace = `
-  // @font-face {
-  //   font-family: 'AlderyproSwash';
-  //   src: url('../../assets/fonts/AlderyproSwash.ttf') format('truetype');
-  //   font-weight: normal;
-  //   font-style: normal;
-  // }`;
-
-  // const injectFontFace = () => {
-  //   const style = document.createElement('style');
-  //   style.type = 'text/css';
-  //   style.appendChild(document.createTextNode(fontFace));
-  //   document.head.appendChild(style);
-  // };
-
-  // useEffect(() => {
-  //   injectFontFace();
-  // }, [])
-
   return (
     <div className="login">
       <div
@@ -60,9 +40,9 @@ const Login = (page) => {
             display: "flex",
             // justifyContent: "flex-end",
             alignItems: "center",
-            marginTop: "45%",
-            marginLeft: "-70%",
-            marginRight: "-10%",
+            marginTop: "46%",
+            marginLeft: "-95%",
+            marginRight: "-20%",
             marginBottom: "8%",
           }}
         >
@@ -100,18 +80,34 @@ const Login = (page) => {
           </p>
           <img src={NameLogo} alt="logo" width={"150px"} height={"35px"} style={{ marginBottom: "1.5rem" }} />
         </div>
+        {/* <Box >
+          <img src={Image} alt="logo" style={{ marginTop: "-35.5rem", width: "100%", height: "60%", marginBottom: "40%", marginLeft: "280%", position: "relative" }} />
+        </Box>
         <Box sx={{ display: "flex", alignItems: "right" }}>
           <Box >
             <img
               src={CompanyLogo || defaultCompanyLogo}
               alt="logo"
-              width={"263rem"}
-              // height={"100px"}
-              style={{ marginTop: "-20.8rem", marginBottom: "35%", marginLeft: "105%" }}
+              width="320rem"
+              style={{ marginTop: "-20.8rem", marginBottom: "-10%", marginLeft: "90%" }}
             />
           </Box>
           <Box >
-            <img src={BeaconRD} alt="logo" width={"243rem"} style={{ marginTop: "-25.5rem", marginBottom: "10%", marginLeft: "80%" }} />
+            <img src={BeaconRD} alt="logo" width={"270rem"} style={{ marginTop: "-9.5rem", marginBottom: "90%", marginLeft: "80%" }} />
+          </Box>
+        </Box> */}
+        <Box sx={{ display: "flex", alignItems: "right" }}>
+          <Box >
+            <img
+              src={CompanyLogo || defaultCompanyLogo}
+              alt="logo"
+              width={"300rem"}
+              // height={"100px"}
+              style={{ marginTop: "-20.8rem", marginBottom: "11%", marginLeft: "92%" }}
+            />
+          </Box>
+          <Box >
+            <img src={BeaconRD} alt="logo" width={"270rem"} style={{ marginTop: "-13.5rem", marginBottom: "2%", marginLeft: "70%" }} />
           </Box>
         </Box>
       </div>
