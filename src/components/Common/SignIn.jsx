@@ -511,7 +511,7 @@ function SignIn({ setIsLoginView }) {
         </>
       ) : (
         <>
-          <div style={styles.instance}>Instance:{NewInstance}</div>
+          <div style={styles.instance}>{ NewInstance ? `Instance: ${NewInstance || "Development"}` : ""}</div>
           <div style={styles.title}>Sign in to your account </div>
           <form onSubmit={formik.handleSubmit}>
             <div className="form-group">

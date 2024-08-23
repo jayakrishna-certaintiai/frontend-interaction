@@ -6,39 +6,15 @@ import { Authorization_header } from '../utils/helper/Constant';
 export const MapperContext = createContext();
 
 export const MapperProvider = ( {children} ) => {
-    const [projectsMapperData, setProjectsMapperData] = useState({projectname: "project name",
-        projectcode: "project code",
-        projectmanagerid: "project manager id",
-        projecttype: "project type",
-        projectportfolio: "project portfolio",
-        description: "description",
-        notes: "notes",
-        accountingyear: "accounting year",
-        startdate: "start date",
-        enddate: "end date",
-        plannedduration: "planned duration",
-        actualstartdate: "actual start date",
-        actualenddate: "actual end date",
-        actualduration: "actual duration",
-        projectsindustry: "projects industry",
-        natureofproject: "nature of project",
-        successcriteria: "success criteria",
-        techstack: "tech stack",
-        projectstatus: "project status",
-        projectmanager: "project manager",
-        spocname: "spoc name",
-        spocemail: "spoc email",
-        technicalcontact: "technical contact",}
-        
-    )
+    const [projectsMapperData, setProjectsMapperData] = useState([])
 
     // Fetch Projects Mapper Attribues API 
     const fetchProjectsMapperAttributes = async (companyId) => {
         try {
         const api = `${BaseURL}/api/v1/projects/${companyId}/get-project-mapper`
         const response = await axios.get(api, Authorization_header());
-        console.warn("get warning of response", response);
-        setProjectsMapperData(response?.data?.data)
+        console.warn("get warning of response", response?.data?.data?.projectMapperValues);
+        setProjectsMapperData(response?.data?.data?.projectMapperValues)
         } catch (error) {
             console.error(error);
         }
