@@ -49,12 +49,13 @@
       line-height: 30px;
       /* font-family: Montserrat; */
       font-family: "Poppins", sans-serif !important;
+      background-color: #fff;
     }
 
     .input-border {
       height: 36px;
       background-color: #fff;
-      border: 1px solid #e4e4e4;
+      border: 1.2px solid #87CEEB;
       border-radius: 20px;
       padding-right: 15px;
       padding-left: 10px;

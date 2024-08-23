@@ -1,9 +1,12 @@
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { AccountCircle } from "@mui/icons-material";
+import LockIcon from '@mui/icons-material/Lock';
 import {
   FormControl,
   IconButton,
   InputAdornment,
   InputBase,
+  Box,
 } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
@@ -38,19 +41,22 @@ const styles = {
   container: {
     display: "flex",
     flexDirection: "column",
+    fontFamily: 'Poppins, sans-serif',
   },
   title: {
     fontSize: "1.5rem",
     fontWeight: 500,
     color: "#404040",
     paddingBottom: "15px",
+    fontFamily: 'Poppins, sans-serif',
   },
   instance: {
     fontSize: "1.2rem",
     fontWeight: 100,
     color: "#A0A0A0",
     paddingBottom: "8px",
-    marginTop: "-40px"
+    marginTop: "-40px",
+    fontFamily: 'Poppins, sans-serif',
   },
   txt: {
     marginBottom: "2%",
@@ -58,35 +64,42 @@ const styles = {
   bluetxt: {
     color: "blue",
     marginBottom: "2%",
-    fontWeight: 500
+    fontWeight: 500,
+    fontFamily: 'Poppins, sans-serif',
   },
   otpInput: {
     height: "1%",
     width: "120%",
+    fontFamily: 'Poppins, sans-serif',
   },
   header: {
     margin: "0.5% 0 2% 0",
     fontSize: "1.5rem",
     color: "#404040",
+    fontFamily: 'Poppins, sans-serif',
   },
   anchor: {
     fontWeight: 400, // Initial font weight
     "&:hover": {
       fontWeight: 300,
       textDecoration: "underline",
+      fontFamily: 'Poppins, sans-serif',
     },
     "&:hover > *": {
       // Increasing specificity
       fontWeight: "300 !important",
       textDecoration: "underline !important",
+      fontFamily: 'Poppins, sans-serif',
     },
   },
   anchor_hover: {
     color: "#fd5707",
     // textDecoration: "underline",
+    fontFamily: 'Poppins, sans-serif',
   },
   error: {
     color: "red",
+    fontFamily: 'Poppins, sans-serif',
   },
   img: {
     display: "block",
@@ -98,6 +111,8 @@ const styles = {
     justifyContent: "space-between",
     marginTop: "1rem",
     marginBottom: "2rem",
+    fontFamily: 'Poppins, sans-serif',
+    width: "97%",
   },
   forgotPassword: {
     textDecoration: "underline",
@@ -106,7 +121,8 @@ const styles = {
     color: "#FD5707",
     cursor: "pointer",
     marginTop: "-7%",
-    marginLeft: "-55%"
+    marginLeft: "-55%",
+    fontFamily: 'Poppins, sans-serif',
   },
   contactSupport: {
     textDecoration: "underline",
@@ -115,7 +131,8 @@ const styles = {
     color: "#00A398",
     cursor: "pointer",
     marginTop: "-7%",
-    marginLeft: "58%"
+    marginLeft: "58%",
+    fontFamily: 'Poppins, sans-serif',
   },
   signInButton: {
     // color: "white",
@@ -124,9 +141,10 @@ const styles = {
     // backgroundColor: "#00A398",
     borderRadius: "20px",
     height: "35px",
-    width: "100%",
+    width: "95%",
     border: "none",
     cursor: "pointer",
+    fontFamily: 'Poppins, sans-serif',
   },
   submitButton: {
     color: "white",
@@ -137,6 +155,7 @@ const styles = {
     border: "none",
     cursor: "pointer",
     margin: "2% 75%",
+    fontFamily: 'Poppins, sans-serif',
   },
 };
 
@@ -511,7 +530,7 @@ function SignIn({ setIsLoginView }) {
       ) : (
         <>
           <div style={styles.instance}>Instance:{NewInstance}</div>
-          <div style={styles.title}>Sign in to your account </div>
+          <div style={{ ...styles.title, fontFamily: "Poppins" }}>Sign in to your account </div>
           <form onSubmit={formik.handleSubmit}>
             <div className="form-group">
               {/* <div className="label">Email Address</div> */}
@@ -525,7 +544,45 @@ function SignIn({ setIsLoginView }) {
                   value={formik.values.Email}
                   onChange={formik.handleChange}
                   variant="standard"
-                  sx={{ backgroundColor: "white" }}
+                  startAdornment={
+                    <InputAdornment position="start">
+                      <AccountCircle
+                        sx={{
+                          color: '#ffffff',
+                          fontSize: '30px',
+                          borderRadius: '80%',
+                          backgroundColor: "#87CEEB",
+                          padding: '5px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          height: '35px',
+                          width: "35px",
+                          marginLeft: "-10px"
+                        }}
+                      />
+                    </InputAdornment>
+                  }
+                  sx={{
+                    backgroundColor: "#ffffff",
+                    fontFamily: "Poppins",
+                    height: '3px',
+                    borderRadius: '4px',
+                    padding: '0 0px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    width: "91%",
+                    '& .MuiInputBase-input': {
+                      height: '65%',
+                      width: "100%",
+                      padding: "4px 8px 5px",
+                      // Ensure autofilled inputs have white background
+                      ':-webkit-autofill': {
+                        WebkitBoxShadow: '0 0 0 100px #ffffff inset',
+                        WebkitTextFillColor: '#000000',
+                      },
+                    },
+                  }}
                 />
                 {formik.touched.Email && Boolean(formik.errors.Email) ? (
                   <p style={{ color: "red" }}>
@@ -546,6 +603,40 @@ function SignIn({ setIsLoginView }) {
                   value={password}
                   onChange={handlePasswordChange}
                   variant="standard"
+                  startAdornment={
+                    <InputAdornment position="start">
+                      <LockIcon
+                        sx={{
+                          color: '#ffffff',
+                          fontSize: '30px',
+                          borderRadius: '80%',
+                          backgroundColor: "#87CEEB",
+                          padding: '5px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          height: '34.5px',
+                          width: "35px",
+                          marginLeft: "-10px"
+                        }}
+                      />
+                    </InputAdornment>
+                  }
+                  sx={{
+                    fontFamily: "Poppins",
+                    height: '3px',
+                    width: "91%",
+                    '& .MuiInputBase-input': {
+                      height: '65%',
+                      width: "160%",
+                      padding: "5px 8px 5px",
+                      // Ensure autofilled inputs have white background
+                      ':-webkit-autofill': {
+                        WebkitBoxShadow: '0 0 0 100px #ffffff inset',
+                        WebkitTextFillColor: '#000000',
+                      },
+                    },
+                  }}
                   endAdornment={
                     <InputAdornment position="end">
                       <IconButton
@@ -567,7 +658,7 @@ function SignIn({ setIsLoginView }) {
               </FormControl>
             </div>
 
-            <div className="form-btn" style={{ ...styles.formBtn, display: 'flex', flexDirection: 'column' }}>
+            <div className="form-btn" style={{ ...styles.formBtn, display: 'flex', flexDirection: 'column', marginLeft: "-10px" }}>
               <button style={styles.signInButton}>Sign In</button>
             </div>
             <div className="form-btn" style={{ ...styles.formBtn, display: 'flex', flexDirection: 'column' }}>
