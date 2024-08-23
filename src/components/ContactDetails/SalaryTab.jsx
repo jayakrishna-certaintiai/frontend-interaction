@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Box, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
@@ -37,7 +37,7 @@ const filterIcon = {
     marginRight: "16px",
 };
 
-const SalaryTab = ({ data, modifiedBy, latestUpdateTime }) => {
+const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbol }) => {
     return (
         <>
             <Box
@@ -66,7 +66,10 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime }) => {
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} />
-                        <ContactsSalaryTableBody filledRows={data} />
+                        <ContactsSalaryTableBody filledRows={data}
+                            currency={currency}
+                            currencySymbol={currencySymbol}
+                        />
                     </Table>
                 </TableContainer>
             </Box>

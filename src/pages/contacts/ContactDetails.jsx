@@ -74,6 +74,8 @@ function ContactDetails() {
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
+  const [currencySymbol, setCurrencySymbol] = useState();
+  const [currency, setCurrency] = useState();
 
   const handleSelectedItem = (selectedItemData) => {
     setData(selectedItemData);
@@ -95,6 +97,12 @@ function ContactDetails() {
       pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
     );
   }, [localStorage?.getItem("keys")]);
+  useEffect(() => {
+    const codePoint = parseInt(contactDetails?.currencySymbol, 16);
+    const symbol = String.fromCharCode(codePoint);
+    setCurrencySymbol(symbol);
+    setCurrency(contactDetails?.currency);
+  }, [contactDetails]);
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =
@@ -398,6 +406,8 @@ function ContactDetails() {
               {useHasAccessToFeature("F037", "P000000003") &&
                 selectedTab === "Wages" && (
                   <SalaryTab
+                    currencySymbol={currencySymbol}
+                    currency={currency}
                     data={contactSalary}
                     modifiedBy={contactSalary?.modifiedBy}
                     latestUpdateTime={latestSalaryUpdateTime}
