@@ -34,7 +34,7 @@ const layoutBoxStyle = {
 };
 
 function Projects() {
-  const { projects } = useContext(ProjectContext);
+  const { projects, fetchProjects } = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
   const [projectTtc, setProjectTtc] = useState(null);
   const [projectUnc, setProjectUnc] = useState(null);
@@ -74,7 +74,13 @@ function Projects() {
   }
 
   useEffect(() => {
+    console.log(selectedTab);
+    
+    if (selectedTab === "Uploaded Sheets") {
     fetchProjectsSheets();
+    } else if (selectedTab === "All Projects") {
+      fetchProjects();
+    }
   }, [Authorization_header, selectedTab])
 
   useEffect(() => {

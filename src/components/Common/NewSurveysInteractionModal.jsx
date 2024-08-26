@@ -163,7 +163,10 @@ function NewSurveysInteractionModal({
     handleSendMail,
     handleSurveysMailOpen,
     caseProjects,
-    company
+    company,
+    purpose,
+    fetchSurveyList,
+    caseSurveysList
 }) {
     const { isVisible, setIsVisible } = useContext(ActivityContext);
     const { detailedCase } = React.useContext(CaseContext);
@@ -174,6 +177,7 @@ function NewSurveysInteractionModal({
     const [detailedSelectedProjects, setDetailedSelectedProjects] = React.useState([]);
     const [allProjects, setAllProjects] = React.useState([]);
     const [loading, setLoading] = React.useState(false);
+    const [detailedSelectedSurveyIds, setDetailedSelectedSurveyIds] = useState([]);
 
     const addNewInteractionFormik = useFormik({
         initialValues: {
@@ -254,9 +258,12 @@ function NewSurveysInteractionModal({
         setIsVisible(!isVisible);
     };
 
-    const getSelectedProjects = (selectedProjects, detailedSelectedProject) => {
+    const getSelectedProjects = (selectedProjects, detailedSelectedProject, detailedSelectedSurveyIds = []) => {
         setSelectedProjects(selectedProjects);
         setDetailedSelectedProjects(detailedSelectedProject);
+        if (purpose === "Reminder") {
+            setDetailedSelectedSurveyIds(detailedSelectedSurveyIds);
+        }
         // setAllProjects(companyProjects);
     }
 
@@ -311,7 +318,7 @@ function NewSurveysInteractionModal({
                         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
 
                             <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
-                                Send Survey - <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
+                                Send {purpose} - <span style={{ color: "#29B1A8" }}>{detailedCase?.caseCode}</span>
                             </Typography>
                             <Typography sx={{ ...styles.labelStyle, fontSize: "20px" }}>Fiscal Year - <span style={{ color: "#29B1A8" }}>2023</span></Typography>
                         </Box>
@@ -336,7 +343,7 @@ function NewSurveysInteractionModal({
                 </Box>
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
                     <Box sx={{ height: '90%' }}>
-                        <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} />
+                        <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} purpose={purpose} fetchSurveyList={fetchSurveyList} caseSurveysList={caseSurveysList} />
                     </Box>
 
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
@@ -354,7 +361,6 @@ function NewSurveysInteractionModal({
                                 sx={styles.uploadButtonStyle}
                                 type="submit"
                                 onClick={(e) => {
-
                                     e.preventDefault();
                                     handleConfimationModalOpen()
                                 }
@@ -367,7 +373,7 @@ function NewSurveysInteractionModal({
                     {/* </form> */}
                 </form>
 
-                {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedProjects={selectedProjects} detailedSelectedProjects={detailedSelectedProjects} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} />}
+                {confirmationModalOpen && <SurveysMailSendModal handleSendMail={handleSendMail} selectedProjects={selectedProjects} detailedSelectedProjects={detailedSelectedProjects} addNewInteractionFormik={addNewInteractionFormik} confirmationModalOpen={confirmationModalOpen} handleConfimationModalClose={handleConfimationModalClose} handleClose={handleClose} detailedSelectedSurveyIds={detailedSelectedSurveyIds} purpose={purpose} />}
                 <Toaster />
             </Paper>
         </Modal >
