@@ -232,7 +232,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                                 Please select one
                             </MenuItem>
                             <MenuItem value="Employee">Employee</MenuItem>
-                            {/* <MenuItem value="Wages">Wages</MenuItem> */}
+                            <MenuItem value="Wages">Wages</MenuItem>
                         </Select>
                         {uploadForError && (
                             <FormHelperText error>{uploadForError}</FormHelperText>
