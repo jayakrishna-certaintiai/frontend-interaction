@@ -183,7 +183,6 @@ function Timesheets() {
       month: formData.month,
       year: formData.year,
     };
-    console.log("timesheet file format :",formData?.file);
     toast.loading("Uploading timesheet...");
     try {
       const tokens = localStorage.getItem('tokens');

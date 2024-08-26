@@ -98,7 +98,7 @@ function CompanyTableBody({ filledRows }) {
           ...prevStates,
           [companyId]: currentToggleState,
         }));
-        console.log(res.data);
+      
       } catch (error) {
         console.error("Error sending interactions:", error);
         setSnackbarMessage("Error sending interactions. Please try again.");
