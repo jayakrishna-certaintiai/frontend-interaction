@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 // import "./forgotPassword.css";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Visibility, VisibilityOff } from "@mui/icons-material";
@@ -14,8 +14,7 @@ import * as yup from "yup";
 import { BaseURL, NewInstance } from "../../constants/Baseurl";
 import OtpInput from "react-otp-input";
 import axios from "axios";
-import { act } from "react-dom/test-utils";
-import { browserHistory } from 'react-router'
+
 
 const styles = {
     container: {
@@ -334,7 +333,7 @@ const ForgotPasswords = () => {
                             {/* <Link to="/login">
                                 <ArrowBackIcon />
                             </Link> */}
-                            <div style={styles.instance}>Instance:{NewInstance}</div>
+                            {NewInstance && <div style={styles.instance}>Instance: {NewInstance}</div>}
                             <div style={styles.title}>
                                 <Link to="/login">
                                     <ArrowBackIcon style={{ color: "#FD5707" }} />
@@ -497,3 +496,4 @@ const ForgotPasswords = () => {
 };
 
 export default ForgotPasswords;
+
