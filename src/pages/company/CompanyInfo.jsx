@@ -471,7 +471,7 @@ function CompanyInfo() {
             />
           </Box>
         </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width: "77%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
           <Paper
             sx={{
               borderRadius: "20px",

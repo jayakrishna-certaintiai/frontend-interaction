@@ -21,7 +21,7 @@ const Mapper = ({ companyId }) => {
             <MainPanelHeader arr={arr} first={arr[0]?.name} onSelectedChange={handleSelectedTab} />
             {selectedTab === "Projects" && (
                 <>
-                    <ProjectsMapper companyId={companyId} />
+                    <ProjectsMapper companyId={companyId} selectedTab={selectedTab} />
                 </>
             )}
             {selectedTab === "Employees" && (
