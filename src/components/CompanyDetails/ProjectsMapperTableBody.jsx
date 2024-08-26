@@ -1,5 +1,5 @@
 import { TableBody, TableCell, TableRow } from '@mui/material';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import InputBox from '../Common/InputBox';
 
 const cellStyle = {
@@ -10,24 +10,29 @@ const cellStyle = {
   fontSize: "12px",
 };
 
-const ProjectsMapperTableBody = ({ filledRows = [], editMode, addProjectsFormik, projectsMapperData = [] }) => {
+const ProjectsMapperTableBody = ({ editMode, addProjectsFormik, projectsMapperData = [] }) => {
 
   // Ensure `filledRows` has at least as many rows as `projectsMapperData`
-  let rows = [];
+  let [rows, setRows] = useState([]);
 
   useEffect(() => {
     if (projectsMapperData) {
-      rows = [...projectsMapperData]
+      // rows = [...projectsMapperData]
+      setRows([...projectsMapperData]);
     }
   }, [projectsMapperData])
+
+  // useEffect(() => {
+  //   console.log("rows",rows);
+  // }, [rows])
   
   return (
     <TableBody>
       {/* {console.log("project Mapper data in ProjectsMapperTableBody", projectsMapperData, rows)} */}
 
-      {projectsMapperData.map((row, rowIndex) => {
+      {rows?.map((row, rowIndex) => {
         // Ensure `rows[rowIndex]` is defined
-        const currentRow = rows[rowIndex] || {};
+        const currentRow = rows && rows[rowIndex] || {};
         
         return (
           <TableRow key={rowIndex}>
@@ -37,6 +42,8 @@ const ProjectsMapperTableBody = ({ filledRows = [], editMode, addProjectsFormik,
             <TableCell sx={cellStyle}>
               {row.column || ""}
             </TableCell>
+            {/* {console.log("currentRow :", currentRow, rowIndex) */}
+            
             <TableCell sx={{ ...cellStyle, px: "0" }}>
              
               {editMode ? (
@@ -45,8 +52,9 @@ const ProjectsMapperTableBody = ({ filledRows = [], editMode, addProjectsFormik,
                   formik={addProjectsFormik}
                   name={row?.sheetColumnName}
                   label=""
-                  value={currentRow.sheetColumn || ""}
+                  value={row.sheetColumn || ""}
                   onChange={(e) => {
+                    console.log("e.target.value :", e.target.value);
                     const updatedRows = [...rows];
                     updatedRows[rowIndex] = { ...updatedRows[rowIndex], sheetColumn: e.target.value };
                     addProjectsFormik.setFieldValue('rows', updatedRows);
@@ -58,13 +66,17 @@ const ProjectsMapperTableBody = ({ filledRows = [], editMode, addProjectsFormik,
               )}
             </TableCell>
             <TableCell sx={cellStyle}>
+              {/* {console.log()} */}
               {editMode ? (
                 <input
                   type="checkbox"
                   checked={currentRow.active || false}
                   onChange={(e) => {
+                    console.log("e.target.checked :", e.target.checked);
+                    console.log("currentRow.active", currentRow?.active);
                     const updatedRows = [...rows];
                     updatedRows[rowIndex] = { ...updatedRows[rowIndex], active: e.target.checked };
+                    setRows(updatedRows);
                     addProjectsFormik.setFieldValue('rows', updatedRows);
                   }}
                 />
