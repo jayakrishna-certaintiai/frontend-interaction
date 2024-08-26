@@ -265,8 +265,6 @@ function InfoboxHeader({
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={() => {
-                  console.log("Ai triggered");
-
                   handleTriggerAi();
                 }}
               >

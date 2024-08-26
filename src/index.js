@@ -17,6 +17,10 @@ import { WorkbenchProvider } from "./context/WorkbenchContext";
 import "./index.css";
 import { UserRoleManagementProvider } from "./context/UserRoleManagementContext";
 import { CaseContextProvider } from "./context/CaseContext";
+import { SheetsProvider } from "./context/SheetsContext";
+import { MapperProvider } from "./context/MapperContext";
+import { WagesProvider } from "./context/WagesContext";
+import { EmployeesProvider } from "./context/EmployeeContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -30,17 +34,25 @@ root.render(
                 <TimesheetProvider>
                   <PortfolioProvider>
                     <ProjectProvider>
-                      <WorkbenchProvider>
-                        <CaseContextProvider>
-                          <ActivityProvider>
-                            <DocumentProvider>
-                              <NotificationProvider>
-                                <App />
-                              </NotificationProvider>
-                            </DocumentProvider>
-                          </ActivityProvider>
-                        </CaseContextProvider>
-                      </WorkbenchProvider>
+                      <SheetsProvider>
+                        <EmployeesProvider>
+                        <WorkbenchProvider>
+                          <CaseContextProvider>
+                            <ActivityProvider>
+                              <DocumentProvider>
+                                <NotificationProvider>
+                                    <MapperProvider>
+                                      <WagesProvider>
+                                        <App />
+                                      </WagesProvider>
+                                  </MapperProvider>
+                                </NotificationProvider>
+                              </DocumentProvider>
+                            </ActivityProvider>
+                          </CaseContextProvider>
+                          </WorkbenchProvider>
+                          </EmployeesProvider>
+                      </SheetsProvider>
                     </ProjectProvider>
                   </PortfolioProvider>
                 </TimesheetProvider>

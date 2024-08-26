@@ -15,6 +15,10 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import ContactAddModal from "../../components/Contacts/ContactAddModal";
+import EmployeeListing from "../../components/Common/EmployeeListing";
+import EmployeeTableBody from "../../components/Common/EmployeeTablebody";
+import { EmployeeContext } from "../../context/EmployeeContext";
 
 const tableData = {
   columns: ["Name", "Employee ID", "Employee Role", "Account", "Phone", "Actions"],
@@ -32,6 +36,29 @@ const tableData = {
     // ...add more rows as needed
   ],
 };
+// const tableData2 = {
+//   columns: ["Sheet ID", "Sheet Name", "Related To", "Uploaded By", "Uploaded On", "Status", "Note"],
+//   rows: [
+//     {
+//       sheetID: "SH_0001",
+//       sheetName: "Employees Sheet",
+//       relatedTo: "Employees",
+//       UploadedBy: "Manisha",
+//       UploadedOn: "19/08/2024 1:06:04",
+//       Status: "Uploaded",
+//       Note: "Uploaded successfully"
+//     },
+//     {
+//       sheetID: "SH_0002",
+//       sheetName: "infotech_Sheet",
+//       relatedTo: "Wages",
+//       UploadedBy: "Manisha",
+//       UploadedOn: "12/08/2024 1:06:04",
+//       Status: "Uploaded",
+//       Note: "Uploaded successfully"
+//     },
+//   ],
+// };
 
 function Contacts() {
   const { pinnedObject } = usePinnedData();
@@ -41,7 +68,16 @@ function Contacts() {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
+
+  //000000000000000000000000
+  const employeeNavs = [
+    { name: "All Employees", isAuth: true },
+    { name: "Uploaded Sheets", isAuth: true }
+  ];
+  const [selectedTab, setSelectedTab] = useState("All Employees");
   const {
     contactData,
     fetchContactData,
@@ -49,7 +85,7 @@ function Contacts() {
     setIsContactFilterApplied,
     setCurrentState,
     currentState,
-    loading
+    loading,
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Employees": false,
@@ -57,11 +93,19 @@ function Contacts() {
   });
 
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
+  const totalPagesForSheets = Math.ceil(employeesSheets?.length / itemsPerPage);
 
   const appliedFilters = {
     Clients: contactFilterState.company,
     Title: contactFilterState.titleName,
   };
+  // useEffect(() => {
+  //   console.log("Selected Tab :", selectedTab);
+  // }, [selectedTab])
+
+  // useEffect(() => {
+  //   console.log("Selected Tab :", selectedTab);
+  // }, [selectedTab])
 
   useEffect(() => {
     setCurrentState(
@@ -79,11 +123,11 @@ function Contacts() {
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =
-      contactFilterState.companyId.length > 0 ||
+      contactFilterState.companyId?.length > 0 ||
       contactFilterState.titleName !== "";
     if (shouldFetchWithFiltersContact) {
       let contactOptions = {
-        ...(contactFilterState.companyId.length > 0 && {
+        ...(contactFilterState.companyId?.length > 0 && {
           companyIds: contactFilterState.companyId,
         }),
         ...(contactFilterState.titleName !== "" && {
@@ -91,14 +135,17 @@ function Contacts() {
         }),
       };
       fetchContactData(contactOptions);
+      // fetchEmployeesSheets(contactOptions);
     } else {
       fetchContactData();
+      // fetchEmployeesSheets();
     }
   }, [currentState, Authorization_header]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchContactData(filters);
+      fetchEmployeesSheets(filters);
       setIsContactFilterApplied(true);
     } else {
       toast.error("Please select at least one filter.");
@@ -119,15 +166,31 @@ function Contacts() {
     currentPage * itemsPerPage
   );
 
+  let currentSheetData = employeesSheets?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   // Ensuring currentData always has 20 items
   const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow);
   }
+  const currentPlaceholderRow = {};
+  while (currentSheetData?.length < itemsPerPage) {
+    currentSheetData.push(placeholderRow);
+  }
 
   const handleUploadClick = () => {
     setModalOpen(true);
   };
+  const handleEmployeeUploadClick = () => {
+    setShowAddEmployeeModal(true);
+  }
+  const handleEmployeeUploadClose = () => {
+    setShowAddEmployeeModal(false);
+  }
+
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -263,6 +326,94 @@ function Contacts() {
     }
   }, [pinStates]);
 
+  const handleSelectedTab = (name) => {
+    setSelectedTab(name);
+  }
+  useEffect(() => {
+    setSelectedTab(selectedTab);
+  }, [selectedTab])
+
+  useEffect(() => {
+
+  }, [selectedTab])
+
+  const getSelectedTab = (tabName) => {
+    setSelectedTab(tabName);
+  }
+
+  useEffect(() => {
+    if (selectedTab === 'All Employees') {
+      fetchContactData();
+    } else if (selectedTab === 'Uploaded Sheets') {
+      fetchEmployeesSheets();
+    }
+  }, [Authorization_header, selectedTab]);
+
+
+
+  const handleUploadEmployee = async (values) => {
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/employees-upload`;
+    const data = {
+      companyId: values.companyId,
+      employees: values.file,
+    };
+    toast.loading("Uploading employees sheet....");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        }
+      });
+      handleEmployeeUploadClose();
+      fetchEmployeesSheets();
+      toast.dismiss();
+      toast.success(response?.data?.message || "employees uploaded successfully");
+    } catch (error) {
+      console.error(error);
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload employees sheet.");
+    }
+  };
+
+  const handleUploadwages = async (values) => {
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/wages-upload`;
+    const data = {
+      companyId: values.companyId,
+      wages: values.file,
+    };
+    toast.loading("Uploading wages sheet....");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+      console.log("data values :", data);
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        }
+      });
+      handleEmployeeUploadClose();
+      fetchEmployeesSheets();
+      toast.dismiss();
+      toast.success(response?.data?.message || "wages uploaded successfully");
+    } catch (error) {
+      console.error(error);
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload wages sheet.");
+    }
+  };
+
+  const handleSubmit = (values) => {
+    if (values.uploadFor === 'Employee') {
+      handleUploadEmployee(values);
+    } else if (values.uploadFor === 'Wages') {
+      handleUploadwages(values);
+    }
+  };
+
   return (
     <>
       {useHasAccessToFeature("F033", "P000000008") && (
@@ -283,12 +434,14 @@ function Contacts() {
               pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
             }
             btnName={"New Employee"}
+            btnNameX={"Upload"}
             page={"contact"}
             data={contactData}
             totalItems={filteredRows?.length || 0}
             currentPage={currentPage}
             itemsPerPage={itemsPerPage}
             onUploadClick={handleUploadClick}
+            onUploadClickX={handleEmployeeUploadClick}
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Employees", "Recently Viewed"]}
@@ -299,6 +452,23 @@ function Contacts() {
             onSelectedItem={handleSelectedHeaderItem}
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
+            //000000000000000000000
+            employeeNavs={employeeNavs}
+            handleSelectedTab={handleSelectedTab}
+            selectedTab={selectedTab}
+          />
+          {/* <ContactAddModal
+            open={showAddEmployeeModal}
+            handleClose={handleEmployeeUploadClose}
+            // handleSubmit={handleUploadEmployee}
+            handleSubmit={handleUploadwages}
+            type={"upload"}
+          /> */}
+          <ContactAddModal
+            open={showAddEmployeeModal}
+            handleClose={handleEmployeeUploadClose}
+            handleSubmit={handleSubmit}
+            type={"upload"}
           />
           <ContactModal
             open={modalOpen}
@@ -306,7 +476,8 @@ function Contacts() {
             onAddContact={handleAddContact}
             clients={clientList}
           />
-          <TableContainer>
+          {/* <TableContainer> */}
+          {selectedTab === "All Employees" && <TableContainer>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               {!loading && <ContactsTableBody
@@ -328,7 +499,7 @@ function Contacts() {
                 <CircularProgress sx={{ color: "#00A398" }} />
               </div>
             )}
-            {currentData.length === 0 && (
+            {currentData?.length === 0 && (
               <div
                 style={{
                   display: "flex",
@@ -340,10 +511,24 @@ function Contacts() {
                 No Employees found.
               </div>
             )}
-          </TableContainer>
+            {/* </TableContainer> */}
+
+          </TableContainer>}
+          {selectedTab === "Uploaded Sheets" && (
+            <>
+              <EmployeeListing page={"contacts"} employeesSheets={currentSheetData} />
+              {/* <CustomPagination
+                currentPage={currentPage}
+                totalPages={totalPagesForSheets}
+                changePage={handleChangePage}
+                changeItemsPerPage={handleChangeItemsPerPage}
+                minRows={20}
+              /> */}
+            </>
+          )}
           <CustomPagination
             currentPage={currentPage}
-            totalPages={totalPages}
+            totalPages={totalPagesForSheets}
             changePage={handleChangePage}
             changeItemsPerPage={handleChangeItemsPerPage}
             minRows={20}

@@ -386,8 +386,7 @@ function ProjectsInfo() {
 
   return (
     <>
-    {console.log(details)
-    }
+    
       <Box
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
@@ -462,8 +461,8 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
-              {console.log("symbol",symbol)
-              }
+         
+            
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial
@@ -527,17 +526,6 @@ function ProjectsInfo() {
 
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
-                  // <Documents
-                  //   data={documents}
-                  //   page="project"
-                  //   onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
-                  //   comId={companyId}
-                  //   comName={selectedProject?.companyName}
-                  //   projId={projectId}
-                  //   projName={selectedProject?.projectName}
-                  //   latestUpdateTime={latestDocumentUpdateTime?.difference}
-                  //   modifiedBy={latestDocumentUpdateTime?.modifiedBy}
-                  // />
                   <Documents
                     data={documents}
                     onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}

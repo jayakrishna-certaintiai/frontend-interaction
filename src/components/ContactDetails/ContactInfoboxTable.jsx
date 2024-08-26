@@ -49,7 +49,7 @@ function ContactInfoboxTable({ data }) {
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {data?.employeeTitle}
                 </TableCell>
                 <CompanyTableCell

@@ -49,14 +49,14 @@ function InputBox({
           <span style={{ ...styles.label, color: "#FD5707" }}>*</span>
         )}
       </InputLabel>
-      {console.log("formik values", formik.values[name])
-      }
+     
+      
       <InputBase
         type={type}
-        sx={formik.values[name] ? styles.inputBase2 : styles.inputBase}
+        sx={{...(formik?.values[name] ? styles.inputBase2 : styles.inputBase), textTransform: "none"}}
         disabled={disabled}
-        value={formik.values[name]}
-        onChange={formik.handleChange}
+        value={formik?.values[name]}
+        onChange={formik?.handleChange}
         inputProps={inputProps}
         placeholder={
           // label.length > 13
@@ -66,9 +66,9 @@ function InputBox({
         }
         name={name}
       />
-      {formik.touched[name] && Boolean(formik.errors[name]) ? (
+      {formik?.touched[name] && Boolean(formik?.errors[name]) ? (
         <p style={{ color: "red" }}>
-          {formik.touched[name] && formik.errors[name]}
+          {formik?.touched[name] && formik?.errors[name]}
         </p>
       ) : null}
     </Box>

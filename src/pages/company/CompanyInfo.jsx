@@ -30,6 +30,7 @@ import { UserManagementContext } from "../../context/UserManagementContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import Financial from "../../components/Projects/Financial";
 import Graph from "../../components/CompanyDetails/Graph";
+import Mapper from "../../components/CompanyDetails/Mapper";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -44,6 +45,7 @@ function CompanyInfo() {
     { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
+    { name: "Mappers", isAuth: useHasAccessToFeature("F010", "P000000003") },
     // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
@@ -504,8 +506,6 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-                  {/* {console.log(companyDetails)
-                  } */}
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}
@@ -553,6 +553,18 @@ function CompanyInfo() {
                     onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
                     page="company"
                     comId={companyId}
+                    comName={data?.companyName}
+                    latestUpdateTime={latestDocumentUpdateTime?.difference}
+                    modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                  />
+                )}
+              {useHasAccessToFeature("F010", "P000000003") &&
+                selectedTab === "Mappers" && (
+                  <Mapper
+                    data={documents}
+                    onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
+                    page="company"
+                    companyId={companyId}
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}

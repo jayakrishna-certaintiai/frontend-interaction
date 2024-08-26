@@ -19,7 +19,6 @@ function ProjectFilters({ clientData }) {
   const [portfolioList, setPortfolioList] = useState([]);
 
   useEffect(() => {
-    console.log("filtered company",company)
     setProjectFilterState({
       ...projectFilterState,
       companyId: [
