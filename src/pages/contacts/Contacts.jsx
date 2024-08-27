@@ -73,10 +73,10 @@ function Contacts() {
   const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
 
   //000000000000000000000000
-  const employeeNavs = [
-    { name: "All Employees", isAuth: true },
-    { name: "Uploaded Sheets", isAuth: true }
-  ];
+  // const employeeNavs = [
+  //   { name: "All Employees", isAuth: true },
+  //   { name: "Uploaded Sheets", isAuth: true }
+  // ];
   const [selectedTab, setSelectedTab] = useState("All Employees");
   const {
     contactData,
@@ -453,7 +453,7 @@ function Contacts() {
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
             //000000000000000000000
-            employeeNavs={employeeNavs}
+            // employeeNavs={employeeNavs}
             handleSelectedTab={handleSelectedTab}
             selectedTab={selectedTab}
           />
@@ -477,7 +477,11 @@ function Contacts() {
             clients={clientList}
           />
           {/* <TableContainer> */}
-          {selectedTab === "All Employees" && <TableContainer>
+          {selectedTab === "All Employees" && <TableContainer
+            sx={{
+              maxHeight: "82vh",  // Set the desired height for scrollable area
+              overflowY: "auto",   // Enable vertical scrolling
+            }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               {!loading && <ContactsTableBody

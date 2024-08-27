@@ -25,7 +25,7 @@ import { useAuthContext } from "../../context/AuthProvider";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { CompanyLogo } from "../../constants/Baseurl";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
-import BeaconRdText from "../../assets/BeaconRd-text.png"; 
+import BeaconRdText from "../../assets/BeaconRd-text.png";
 
 const containerStyle = {
   display: "flex",
@@ -33,6 +33,8 @@ const containerStyle = {
   padding: "4px 15px",
   borderBottom: "1px solid rgba(159, 159, 159, 0.2)",
   backgroundColor: "white",
+  height: "90%"
+
 };
 const divStyle = { textAlign: "center" };
 const searchIconStyle = {
@@ -155,7 +157,7 @@ function Header() {
             src={CompanyLogo || defaultCompanyLogo}
             alt="header"
             width="90px"
-          
+
           />
           {/* <p
             style={{
@@ -172,7 +174,7 @@ function Header() {
             src={BeaconRdText || defaultCompanyLogo}
             alt="header"
             width="90px"
-            style={{marginLeft: "0.15rem", marginBottom : "0.65rem"}}
+            style={{ marginLeft: "0.15rem", marginBottom: "0.65rem" }}
           />
           <p
             style={{

@@ -176,11 +176,14 @@ function Cases() {
             clients={clientList}
             handleFetchAllCases={getAllCases}
           />
-          <TableContainer sx={{ height: "650px" }}>
+          <TableContainer sx={{
+            maxHeight: "82vh",
+            overflowY: "auto",
+          }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               <CasesTableBody
-                data={filteredRows}
+                data={currentData}
                 currentPage={currentPage}
                 itemsPerPage={itemsPerPage}
               />

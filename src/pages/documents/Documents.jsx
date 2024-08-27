@@ -239,7 +239,11 @@ function Documents() {
             docType={documentType}
             page="document"
           />
-          <TableContainer>
+          <TableContainer
+            sx={{
+              maxHeight: "82vh",
+              overflowY: "auto",
+            }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader2 tableData={tableData} page={"document"} />
               <DocumentsTableBody data={currentData} />

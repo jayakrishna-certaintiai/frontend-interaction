@@ -235,7 +235,11 @@ function CompanyTableStack({
         handleClose={handleModalClose}
         getData={getData}
       />
-      <TableContainer>
+      <TableContainer
+        sx={{
+          maxHeight: "82vh",  // Set the desired height for scrollable area
+          overflowY: "auto",   // Enable vertical scrolling
+        }}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           {!loading && <CompanyTableBody

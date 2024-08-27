@@ -7,6 +7,10 @@ const headerCellStyle = {
   whiteSpace: "nowrap",
   py: 1,
   textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 1,
+  backgroundColor: "#ececec",
 };
 
 const headerCheckboxStyle = {
@@ -16,9 +20,12 @@ const headerCheckboxStyle = {
 
 const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
+  position: "sticky",
+  top: 0,
+  zIndex: 1,
 };
 
-function TableHeader({ tableData, page, tableData2 }) {
+function TableHeader({ tableData, tableData2 }) {
   return (
     <>
       <TableHead>

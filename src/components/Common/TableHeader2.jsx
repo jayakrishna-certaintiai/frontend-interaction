@@ -8,7 +8,10 @@ const headerCellStyle = {
   whiteSpace: "nowrap",
   py: 1,
   textAlign: "center",
-  backgroundColor:"#ececec",
+  position: "sticky",
+  top: 0,
+  zIndex: 1,
+  backgroundColor: "#ececec",
 };
 
 const headerRowStyle = {
@@ -27,11 +30,11 @@ function TableHeader2({ tableData, page }) {
                 ...headerCellStyle,
                 textAlign:
                   (page === "alerts" || page === "document") &&
-                  (index === 0 || index === 1)
+                    (index === 0 || index === 1)
                     ? "left"
                     : index === 0
-                    ? "left"
-                    : "center",
+                      ? "left"
+                      : "center",
               }}
             >
               {column}

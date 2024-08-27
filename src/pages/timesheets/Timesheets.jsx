@@ -350,7 +350,11 @@ function Timesheets() {
             type={"upload"}
             clients={clientList}
           />
-          <TableContainer>
+          <TableContainer
+            sx={{
+              maxHeight: "82vh",
+              overflowY: "auto",
+            }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               {!loading && <TimesheetTableBody
