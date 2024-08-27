@@ -57,7 +57,7 @@ const ProjectsTableBody = ({ data }) => {
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
-              {row?.accountingYear ? `FY ${+(row?.accountingYear - 1)}-${(+(row?.accountingYear)).toString().slice(-2)}` : ""}
+              {row?.accountingYear ? `FY ${row?.accountingYear}-${+((+(row?.accountingYear)).toString().slice(-2)) + 1}` : ""}
             </TableCell>
 
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
