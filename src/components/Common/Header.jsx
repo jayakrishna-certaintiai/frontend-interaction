@@ -18,6 +18,7 @@ import {
   Popover,
 } from "@mui/material";
 import React, { useState } from "react";
+import { NewInstance } from "../../constants/Baseurl";
 import { useLocation, useNavigate } from "react-router-dom";
 import CertaintiLogo from "../../assets/Certainti.png";
 import CertaintiIcon from "../../assets/login-certainti.png";
@@ -25,7 +26,8 @@ import { useAuthContext } from "../../context/AuthProvider";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { CompanyLogo } from "../../constants/Baseurl";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
-import BeaconRdText from "../../assets/BeaconRd-text.png"; 
+import BeaconRdText from "../../assets/BeaconRd-text.png";
+import { color } from "highcharts";
 
 const containerStyle = {
   display: "flex",
@@ -33,6 +35,8 @@ const containerStyle = {
   padding: "4px 15px",
   borderBottom: "1px solid rgba(159, 159, 159, 0.2)",
   backgroundColor: "white",
+  height: "90%"
+
 };
 const divStyle = { textAlign: "center" };
 const searchIconStyle = {
@@ -47,6 +51,16 @@ const inputStyle = {
   width: "60%",
   height: "36px",
   border: "1px solid #9F9F9F",
+};
+const instance = {
+  fontSize: "1rem",
+  fontWeight: 100,
+  color: "#A0A0A0",
+  // paddingBottom: "8px",
+  // marginTop: "-10px",
+  fontFamily: "Poppins, sans-serif",
+  letterSpacing: "2px",
+  marginLeft: "-50px"
 };
 const iconStyle = {
   "&:hover": { color: "#FD5707" },
@@ -149,13 +163,15 @@ function Header() {
             display: "flex",
             justifyContent: "flex-start",
             alignItems: "flex-end",
+            marginBottom: "7px",
+            marginTop: "7px"
           }}
         >
           <img
             src={CompanyLogo || defaultCompanyLogo}
             alt="header"
             width="90px"
-          
+
           />
           {/* <p
             style={{
@@ -172,7 +188,7 @@ function Header() {
             src={BeaconRdText || defaultCompanyLogo}
             alt="header"
             width="90px"
-            style={{marginLeft: "0.15rem", marginBottom : "0.65rem"}}
+            style={{ marginLeft: "0.15rem", marginBottom: "0.65rem" }}
           />
           <p
             style={{
@@ -193,6 +209,10 @@ function Header() {
             // height="25px"
             width="95px"
           />
+        </div>
+        {/* <div style={instance}>{NewInstance ? `${NewInstance || "Development"}` : ""}</div> */}
+        <div style={instance}>
+          {NewInstance ? `${NewInstance.charAt(0).toUpperCase() + NewInstance.slice(1) || "Development"}` : ""}
         </div>
         <div style={{ ...divStyle, flex: 2.5 }}>
           {/* <InputBase

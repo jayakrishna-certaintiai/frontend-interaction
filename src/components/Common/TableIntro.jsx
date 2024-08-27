@@ -123,7 +123,7 @@ function TableIntro({
     pinStyle: {
       borderRadius: "50%",
       border: "1px solid #00A398",
-      padding: "5px",
+      padding: "15px",
       fontSize: "28px",
       color: isPinnedState ? "white" : "#00A398",
       backgroundColor: isPinnedState ? "#00A398" : "transparent",
@@ -365,8 +365,8 @@ function TableIntro({
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 2, pb: page === "activity" ? 1 : 0 }}>
-        <Box sx={{ flex: 1, display: "flex", alignItems: "center" }}>
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
+        <Box sx={{ flex: 2, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
             onClick={
@@ -395,7 +395,7 @@ function TableIntro({
             handleMenuItemClick={handleMenuItemClick}
           />
           <Box sx={{ display: "flex" }}>
-            {page === "project" && projectNavs.map(({ name, isAuth }) => {
+            {page === "project" && projectNavs?.map(({ name, isAuth }) => {
               if (isAuth) {
                 return (
                   <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>

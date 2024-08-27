@@ -21,6 +21,7 @@ function InputBox({
       pl: 1,
       mb: 0.5,
       width: width,
+      mx: 0,
     },
     inputBase2: {
       // borderRadius: "20px",
@@ -50,7 +51,7 @@ function InputBox({
         )}
       </InputLabel>
      
-      
+    
       <InputBase
         type={type}
         sx={{...(formik?.values[name] ? styles.inputBase2 : styles.inputBase), textTransform: "none"}}

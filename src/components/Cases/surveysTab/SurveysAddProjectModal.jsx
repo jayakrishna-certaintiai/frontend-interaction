@@ -132,7 +132,7 @@ const styles = {
         py: 1,
     },
 };
-const SurveysAddProjectModal = ({ getSelectedProjects }) => {
+const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList, caseSurveysList, open, handleAllReminderSurveys }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -146,18 +146,31 @@ const SurveysAddProjectModal = ({ getSelectedProjects }) => {
     const [selectedProjects, setSelectedProjects] = useState([]);
     const [currency, setCurrency] = useState('');
     const [currencySymbol, setCurrencySymbol] = useState('');
+    const [selectedSurveyId, setSelectedSurveyId] = useState([]);
 
     React.useEffect(() => {
         if (surveyProjects) {
-            getSelectedProjects(surveyProjects, selectedProjects, companyProjects);
+            getSelectedProjects(surveyProjects, selectedProjects, selectedSurveyId);
         }
     }, [surveyProjects])
 
+    useEffect(() => {
+        handleAllReminderSurveys(filteredProject);
+    }, [filteredProject])
+    
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
             const newSelected = filteredProject
-                .map((n) => n.caseProjectId);
+                .map((n) => {
+                    return n.caseProjectId;
+                });
             setSelected(newSelected);
+            if (purpose === "Reminder") {
+                const newSelectedSurveys = filteredProject.map((n) => {
+                    return n.surveyId;
+                })
+                setSelectedSurveyId(newSelectedSurveys);
+            }
             const allProjects = filteredProject.filter(f => {
                 return (f.projectId, f.projectName);
             })
@@ -187,29 +200,35 @@ const SurveysAddProjectModal = ({ getSelectedProjects }) => {
         fetchCurrency();
     }, [detailedCase?.caseId]);
 
-
-
-
-
     const fetchData = async () => {
         setLoading(true);
         setCompanyProjects([]);
         try {
             if (detailedCase?.caseId) {
+                if (purpose === "Survey") {
+                    const response = await axios.get(
+                        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
+                        }/projects`, Authorization_header()
+                    );
 
-                const response = await axios.get(
-                    `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId
-                    }/projects`, Authorization_header()
-                );
+                    const filterCaseProject = await response?.data?.data?.filter((task) => {
+                        return task?.already_added === 0;
+                    });
+                    setCompanyProjects(filterCaseProject);
+                    // console.log("all projects :",response?.data?.data);
+                    setFilteredProject(filterCaseProject);
+                    setSelected([]);
+                    setLoading(false);
+                    setPage(0);
+                } else if (purpose === "Reminder") {
 
-                const filterCaseProject = await response?.data?.data?.filter((task) => {
-                    return task?.already_added === 0;
-                });
-                setCompanyProjects(filterCaseProject);
-                setFilteredProject(filterCaseProject);
-                setSelected([]);
-                setLoading(false);
-                setPage(0);
+                    setCompanyProjects(caseSurveysList.filter(c => (c?.status === "Sent" || c?.status === "Reminder Sent" || c?.status === "Granted")));
+                    // console.log("All survey list :", reminderProjects);
+                    setFilteredProject(caseSurveysList.filter(c => (c?.status === "Sent" || c?.status === "Reminder Sent" || c?.status === "Granted")));
+                    setSelected([]);
+                    setLoading(false);
+                    setPage(0);
+                }
             } else {
                 setLoading(false);
                 setCompanyProjects([]);
@@ -244,31 +263,47 @@ const SurveysAddProjectModal = ({ getSelectedProjects }) => {
 
 
 
-    const handleClick = (event, id, row) => {
+    const handleClick = (event, id, row, surveyId) => {
 
         const selectedIndex = selected.indexOf(id);
         let newSelected = [];
+        let newSelectedSurveyId = [];
         if (selectedIndex === -1) {
             newSelected = newSelected.concat(selected, id);
+            if (purpose === "Reminder") newSelectedSurveyId = newSelectedSurveyId.concat(selectedSurveyId, surveyId);
         } else if (selectedIndex === 0) {
             newSelected = newSelected.concat(selected.slice(1));
+            if (purpose === "Reminder") newSelectedSurveyId.concat(selectedSurveyId.slice(1));
         } else if (selectedIndex === selected.length - 1) {
             newSelected = newSelected.concat(selected.slice(0, -1));
+            if (purpose === "Reminder") newSelectedSurveyId.concat(selectedSurveyId.slice(0, -1));
         } else if (selectedIndex > 0) {
             newSelected = newSelected.concat(
                 selected.slice(0, selectedIndex),
                 selected.slice(selectedIndex + 1)
             );
+            if (purpose === "Reminder") {
+                newSelectedSurveyId = newSelectedSurveyId.concat(
+                    selectedSurveyId.slice(0, selectedIndex),
+                    selectedSurveyId.slice(selectedIndex + 1)
+                );
+            }
         }
         setSelected(newSelected);
+        setSelectedSurveyId(newSelectedSurveyId);
         if (event.target.checked) {
             setSurveyProjects([...surveyProjects, row.caseProjectId]);
             setSelectedProjects([...selectedProjects, row]);
+            if (purpose === "Reminder") setSelectedSurveyId([...selectedSurveyId, row.surveyId]);
         } else {
             const newSurveyProject = surveyProjects.filter((survey) => { return survey !== row.caseProjectId });
             const newSelectedProjects = selectedProjects.filter((survey) => { return survey.caseProjectId !== row.caseProjectId });
             setSurveyProjects(newSurveyProject);
             setSelectedProjects(newSelectedProjects);
+            if (purpose === "Reminder") {
+                const newSurveyIDSelected = selectedSurveyId.filter((survey) => (survey != row.surveyId));
+                setSelectedSurveyId(newSurveyIDSelected);
+            }
         }
     };
 
@@ -330,6 +365,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects }) => {
                                 >
                                     <Checkbox
                                         color="success"
+                                        // color = "##ddd"
                                         onChange={(e) => {
                                             handleSurveySelectAllClick(e);
                                         }}

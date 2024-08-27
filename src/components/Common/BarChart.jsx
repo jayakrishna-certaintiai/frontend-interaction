@@ -103,7 +103,7 @@ function BarChart({
           } else if (value >= 1e3) {
             return (value / 1e3).toFixed(1) + 'K';
           } else {
-            return value.toLocaleString('en-US');
+            return value.toFixed(1).toLocaleString('en-US');
           }
         },
         style: {
@@ -152,7 +152,7 @@ function BarChart({
         } else if (value >= 1e3) {
           formattedValue = (value / 1e3).toFixed(1) + 'K';
         } else {
-          formattedValue = value.toLocaleString('en-US');
+          formattedValue = value.toFixed(1).toLocaleString('en-US');
         }
 
         return this.x + ": " + formattedValue;

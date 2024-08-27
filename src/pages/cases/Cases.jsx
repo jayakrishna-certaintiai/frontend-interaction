@@ -145,9 +145,9 @@ function Cases() {
         <Paper
           sx={{
             display: "flex",
-            width: "98%",
+            width: "98.5%",
             mx: "auto",
-            mt: 2,
+            mt: 1,
             flexDirection: "column",
             borderRadius: "20px",
             mb: 3,
@@ -176,11 +176,14 @@ function Cases() {
             clients={clientList}
             handleFetchAllCases={getAllCases}
           />
-          <TableContainer sx={{ height: "650px" }}>
+          <TableContainer sx={{
+            maxHeight: "82vh",
+            overflowY: "auto",
+          }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />
               <CasesTableBody
-                data={filteredRows}
+                data={currentData}
                 currentPage={currentPage}
                 itemsPerPage={itemsPerPage}
               />
