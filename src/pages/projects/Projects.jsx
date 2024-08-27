@@ -117,9 +117,9 @@ function Projects() {
       {useHasAccessToFeature("F013", "P000000008") && (
         <Paper
           sx={{
-            width: "98%",
+            width: "98.5%",
             mx: "auto",
-            mt: 2,
+            mt: 1,
             borderRadius: "25px",
             mb: 3,
             boxShadow: "0px 3px 6px #0000001F",

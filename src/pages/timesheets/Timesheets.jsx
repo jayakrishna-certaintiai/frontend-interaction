@@ -311,9 +311,9 @@ function Timesheets() {
         <Paper
           sx={{
             display: "flex",
-            width: "98%",
+            width: "98.5%",
             mx: "auto",
-            mt: 2,
+            mt: 1,
             flexDirection: "column",
             borderRadius: "20px",
             mb: 3,

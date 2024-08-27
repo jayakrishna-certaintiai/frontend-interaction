@@ -144,7 +144,7 @@ function Companies() {
     <div>
       {useHasAccessToFeature("F005", "P000000008") && (
         <Paper
-          sx={{ width: "98%", mx: "auto", mt: 2, borderRadius: "25px", mb: 3, height: "100%" }}
+          sx={{ width: "98.5%", mx: "auto", mt: 1, borderRadius: "25px", mb: 3, height: "100%" }}
         >
           <CompanyTableStack
             loading={loading}

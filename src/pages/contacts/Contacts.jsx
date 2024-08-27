@@ -420,9 +420,9 @@ function Contacts() {
         <Paper
           sx={{
             display: "flex",
-            width: "98%",
+            width: "98.5%",
             mx: "auto",
-            mt: 2,
+            mt: 1,
             flexDirection: "column",
             borderRadius: "20px",
             mb: 3,
@@ -479,8 +479,8 @@ function Contacts() {
           {/* <TableContainer> */}
           {selectedTab === "All Employees" && <TableContainer
             sx={{
-              maxHeight: "82vh",  // Set the desired height for scrollable area
-              overflowY: "auto",   // Enable vertical scrolling
+              maxHeight: "82vh",
+              overflowY: "auto",
             }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} />

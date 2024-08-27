@@ -151,6 +151,8 @@ function Header() {
             display: "flex",
             justifyContent: "flex-start",
             alignItems: "flex-end",
+            marginBottom: "7px",
+            marginTop: "7px"
           }}
         >
           <img
