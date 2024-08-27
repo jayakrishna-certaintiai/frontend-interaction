@@ -8,7 +8,7 @@ import {
   InputBase,
   Typography,
 } from "@mui/material";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { GiPin } from "react-icons/gi";
 import { GoUpload } from "react-icons/go";
 import { HiFilter } from "react-icons/hi";
@@ -24,6 +24,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
+import { Link } from "react-router-dom";
 
 function TableIntro({
   heading,
@@ -45,7 +46,16 @@ function TableIntro({
   isPinnedState,
   onPinClicked,
   btnName2,
-  onUploadClick2
+  btnName3,
+  btnNameX,
+  onUploadClickX,
+  onUploadClick2,
+  onUploadClick3,
+  handleSelectedTab,
+  selectedTab,
+  projectNavs,
+  employeeNavs,
+  totalSheetsNumber
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -99,15 +109,21 @@ function TableIntro({
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
 
+  useEffect(() => {
+    console.log("selected tab :", selectedTab);
+  }, [selectedTab])
+
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+
 
   const styleConstants = {
     pinStyle: {
       borderRadius: "50%",
       border: "1px solid #00A398",
-      padding: "5px",
+      padding: "15px",
       fontSize: "28px",
       color: isPinnedState ? "white" : "#00A398",
       backgroundColor: isPinnedState ? "#00A398" : "transparent",
@@ -117,7 +133,7 @@ function TableIntro({
     },
     inputStyle: {
       borderRadius: "20px",
-      width: "50%",
+      width: "30%",
       height: "40px",
       border: "1px solid #9F9F9F",
       mr: 2,
@@ -163,6 +179,48 @@ function TableIntro({
     },
     iconStyle: { fontSize: "17px", marginRight: "3px" },
   };
+  const buttonStyle = (buttonName) => ({
+    textTransform: "capitalize",
+    color: "#404040",
+    fontSize: "0.82rem",
+    fontWeight: "500",
+    px: 1.5,
+    mx: "1",
+    minHeight: "60px",
+    minWidth: "140px",
+    borderBottom: selectedTab === buttonName ? "3px solid #00A398" : "none",
+    backgroundColor:
+      selectedTab === buttonName ? "#00A3981A" : "transparent",
+    borderRadius: "0px",
+    "&:hover": {
+      backgroundColor: "#03A69B1A",
+      borderBottom: "3px solid #00A398",
+    },
+  });
+
+  const buttonStyle1 = (buttonName) => ({
+    textTransform: "capitalize",
+    color: "#404040",
+    fontSize: "0.82rem",
+    fontWeight: "500",
+    px: 1.5,
+    mr: "0",
+    minHeight: "60px",
+    minWidth: "140px",
+    borderBottom: selectedTab === buttonName ? "3px solid #00A398" : "none",
+    backgroundColor:
+      selectedTab === buttonName ? "#00A3981A" : "transparent",
+    borderRadius: "0px",
+    "&:hover": {
+      backgroundColor: "#03A69B1A",
+      borderBottom: "3px solid #00A398",
+    },
+  });
+
+  // const projectNavs = [
+  //   { name: "All Projects", isAuth: true },
+  //   { name: "Uploaded Projects", isAuth: true }
+  // ];
 
   const handlePinClick = () => {
     if (onPinClicked) {
@@ -308,7 +366,7 @@ function TableIntro({
   return (
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
-        <Box sx={{ flex: 1, display: "flex", alignItems: "center" }}>
+        <Box sx={{ flex: 2, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
             onClick={
@@ -324,9 +382,11 @@ function TableIntro({
               </>
             )}
           </Typography>
-          {!(page === "alerts" || page === "document") && (
-            <GiPin style={styleConstants.pinStyle} onClick={handlePinClick} />
-          )}
+          {/*// git pin has been removed here*/}
+          {/* {!(page === "alerts" || page === "document") && (
+            // <GiPin style={styleConstants.pinStyle} onClick={(handlePinClick)} />
+            <GiPin style={styleConstants.pinStyle} onClick={(() => {})} />
+          )} */}
           <TableHeaderDropdown
             open={Boolean(anchorEl)}
             onClose={handleClose}
@@ -334,11 +394,29 @@ function TableIntro({
             items={items}
             handleMenuItemClick={handleMenuItemClick}
           />
+          <Box sx={{ display: "flex" }}>
+            {page === "project" && projectNavs?.map(({ name, isAuth }) => {
+              if (isAuth) {
+                return (
+                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
+                )
+              }
+            })}
+          </Box>
+          <Box sx={{ display: "flex" }}>
+            {page === "contact" && employeeNavs?.map(({ name, isAuth }) => {
+              if (isAuth) {
+                return (
+                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
+                )
+              }
+            })}
+          </Box>
         </Box>
         {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
         <Box
           sx={{
-            flex: 3,
+            flex: 5,
             display: "flex",
             alignItems: "center",
             justifyContent: "flex-end",
@@ -346,8 +424,21 @@ function TableIntro({
         >
           {!(page === "workbench" || page === "alerts") && createPermission && (
             <>
+
               {(page === "project") &&
-                (<Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>)}
+                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button>} </>)}
+
+              {/* {(page === "project") &&
+                  (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)} */}
+
+              {/* {(page === "contact") &&
+                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "contact") && (
+                  <GoUpload style={styleConstants.iconStyle} />
+                )}{" "}{btnNameX}</Button> </>)} */}
+              {(page === "contact") &&
+                (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "contact") && (
+                  <GoUpload style={styleConstants.iconStyle} />
+                )}{" "}{btnNameX}</Button>} </>)}
               <Button
                 variant="contained"
                 sx={styleConstants.newCompanyButtonStyle}
@@ -405,8 +496,10 @@ function TableIntro({
         )} */}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
-        {startItem} - {endItem} of {totalItems} items &bull; Updated{" "}
-        {latestUpdateTime}{" "}
+
+        {(selectedTab === "Uploaded Sheets" && page === "project") ? (`${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated${" "}
+        ${latestUpdateTime}${" "}`) : (`${startItem} - ${endItem} of ${totalItems} items; Updated${" "}
+        ${latestUpdateTime}${" "}`)}
         {page === "document" &&
           areFiltersApplied(appliedFilters) &&
           isFilterApplied && (
@@ -570,6 +663,23 @@ function TableIntro({
       </Typography>
     </>
   );
+
 }
 
 export default TableIntro;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

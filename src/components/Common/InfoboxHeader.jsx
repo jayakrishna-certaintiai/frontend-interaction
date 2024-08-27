@@ -113,6 +113,7 @@ function InfoboxHeader({
   const [noteModal, setNoteModal] = useState(false);
   const [interactionModal, setInteractionModal] = useState(false);
   const [clientsData, setClientsData] = useState(null);
+  const [loading, setLoading] = useState(false);
   const { portfolioFilters, setPortfolioFilters, setIsPortfolioFilterApplied } =
     useContext(PortfolioContext);
   const navigate = useNavigate();
@@ -131,20 +132,31 @@ function InfoboxHeader({
 
   const handleTriggerAi = async () => {
     try {
+      setLoading(true);
+      loading && toast.loading("Triggering Ai")
       let api;
       if (page === "projects") {
         api = `${BaseURL}/api/v1/projects/${projectId}/trigger-ai`;
-        
+
       } else if (page === "companies") {
-     
+
         api = `${BaseURL}/api/v1/company/${comId}/trigger-ai`;
-        
+
       }
-      const response = await axios.post(api,{}, Authorization_header());
-      toast.success("API triggered successfully");
+      const response = await axios.post(api, {}, Authorization_header());
+      response && setLoading(false);
+      if (!loading) {
+        toast.dismiss();
+        toast.success(response?.data?.message || "Ai triggered Successfully");
+      }
+
     } catch (err) {
       console.error(JSON.stringify(err));
-      toast.error("Error in Triggering AI");
+      err && setLoading(false);
+      if (!loading) {
+        toast.dismiss();
+        toast.error("Error in Triggering AI");
+      }
     }
   }
 
@@ -213,9 +225,9 @@ function InfoboxHeader({
             <ChevronRightIcon sx={{ fontSize: "17px" }} />
             <span style={styles.appleSpan}>{head}</span>
           </Typography>
-          <Typography sx={{...styles.appleIncTypography, color: "#00A398"}}>
+          <Typography sx={{ ...styles.appleIncTypography, color: "#00A398" }}>
             {projectId && (
-              <span style={{...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
             )}
             {head}
             {/* <ThemeProvider theme={theme}>
@@ -247,20 +259,18 @@ function InfoboxHeader({
                 <AddIcon /> New Employee
               </Button>
             )}
-          {/* {useHasAccessToFeature("F033", "P000000007") &&
+          {useHasAccessToFeature("F033", "P000000007") &&
             (page === "companies" || page === "projects") && (
               <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={() => {
-                  console.log("Ai triggered");
-
-                  // handleTriggerAi();
+                  handleTriggerAi();
                 }}
               >
                 Trigger AI
               </Button>
-            )} */}
+            )}
           <ContactModal
             open={modalOpen}
             handleClose={handleModalClose}

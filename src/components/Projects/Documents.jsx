@@ -16,7 +16,7 @@ import { token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
 const tableData = {
-  columns: [/*"Document Type",*/ "Document Name", "Related To", "Uploaded Date", "Uploaded By"],
+  columns: [/*"Document Type",*/ "Document Name", "Related To", "Status", "Uploaded Date", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",
@@ -161,6 +161,7 @@ function Documents({
       </Box>
       <Box>
         <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
+          {console.log("table data documents, ", tableData)}
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <DocumentTableBody filledRows={data} />

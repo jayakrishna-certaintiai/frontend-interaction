@@ -31,8 +31,7 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
               id={row?.timesheetId}
             />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
-              {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${row?.accountingYear.slice(-2)}` : ""}
-
+              {row?.accountingYear ? `FY ${row?.accountingYear}-${+(row?.accountingYear.slice(-2)) + 1}` : ""}
             </TableCell>
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>

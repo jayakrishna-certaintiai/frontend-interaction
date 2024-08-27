@@ -300,6 +300,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 <InputLabel sx={styles.label}>
                     Choosing Projects
                 </InputLabel>
+                <Typography sx={{ marginLeft: "2%", fontWeight: 600, color: "#00A398" }}>Total Projects : {selected.length}</Typography>
                 <InputBase
                     type="text"
                     value={search}
@@ -327,7 +328,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                     sx={{ backgroundColor: "#ECECEC" }}
                                 >
                                     <Checkbox
-                                        color="primary"
+                                        color="success"
                                         onChange={(e) => {
                                             handleSelectAllClick(e);
                                         }}
@@ -443,7 +444,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 <Tooltip title={"Already added"} disableHoverListener={row?.already_added == 0}>
                                                     <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                         <Checkbox
-                                                            color="primary"
+                                                            color="success"
                                                             checked={isItemSelected}
                                                             disabled={row?.already_added == 1}
                                                             inputProps={{
@@ -467,18 +468,24 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalEfforts || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.currencyCellStyle}>
+                                            {/* <TableCell sx={styles?.currencyCellStyle}>
 
                                                 {row?.totalCosts ? `${currencySymbol}${row.totalCosts}` : ""}
 
+                                            </TableCell> */}
+                                            <TableCell sx={styles?.currencyCellStyle}>
+                                                {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
                                             </TableCell>
+                                            {/* <TableCell sx={styles?.currencyCellStyle}>
+
+                                                {row?.totalRnDCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
+
+                                            </TableCell> */}
                                             <TableCell sx={styles?.currencyCellStyle}>
-
-                                                {row?.totalRnDCosts ? `${currencySymbol}${row?.totalRnDCosts}` : ""}
-
+                                                {row?.totalRnDCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
                                             </TableCell>
                                         </TableRow>
                                     );

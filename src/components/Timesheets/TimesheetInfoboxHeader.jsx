@@ -74,6 +74,7 @@ function TimesheetInfoboxHeader({
   uploadPermission = true,
 }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
   const openModal = () => {
     setIsModalOpen(true);
   };
@@ -112,16 +113,16 @@ function TimesheetInfoboxHeader({
   };
 
   const handleTriggerAi = async () => {
+    setLoading(true);
+    loading && toast.loading("Triggering AI");
     try {
       let api;
       if (true) {
-       
         api = `${BaseURL}/api/v1/timesheets/${data?.timesheetId}/trigger-ai`;
-        
       }
       const response = await axios.post(api,{}, Authorization_header());
-
-      toast.success("API triggered successfully");
+      response && setLoading(false);
+      !loading && toast.success(response?.data?.message);
     } catch (err) {
       console.error(JSON.stringify(err));
       toast.error("Error in Triggering AI");
@@ -150,16 +151,15 @@ function TimesheetInfoboxHeader({
               >
                 <GoUpload style={{ fontSize: "20px" }} /> Reupload
               </Button>
-              {/* <Button
+              <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={() => {
-                  console.log("Ai triggered for time sheets");
                   handleTriggerAi();
                 }}
               >
                 Trigger AI
-              </Button> */}
+              </Button>
             </>
           )}
           <ModalForm

@@ -7,6 +7,10 @@ const headerCellStyle = {
   whiteSpace: "nowrap",
   py: 1,
   textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 1,
+  backgroundColor: "#ececec",
 };
 
 const headerCheckboxStyle = {
@@ -16,9 +20,12 @@ const headerCheckboxStyle = {
 
 const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
+  position: "sticky",
+  top: 0,
+  zIndex: 1,
 };
 
-function TableHeader({ tableData, page }) {
+function TableHeader({ tableData, tableData2 }) {
   return (
     <>
       <TableHead>
@@ -27,7 +34,18 @@ function TableHeader({ tableData, page }) {
           {/* <Checkbox sx={headerCheckboxStyle} /> */}
           {/* Sl. No. */}
           {/* </TableCell> */}
-          {tableData.columns.map((column, index) => (
+          {tableData?.columns?.map((column, index) => (
+            <TableCell
+              key={index}
+              sx={{
+                ...headerCellStyle,
+                textAlign: index === 0 ? "left" : "center",
+              }}
+            >
+              {column}
+            </TableCell>
+          ))}
+          {tableData2?.columns?.map((column, index) => (
             <TableCell
               key={index}
               sx={{

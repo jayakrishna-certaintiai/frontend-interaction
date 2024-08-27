@@ -19,9 +19,9 @@ const tableData = {
     "Account ID",
     "Total Projects",
     "Billing Country",
+    " Auto Send Interaction",
     "Total Expense",
     "Total R&D Expense",
-    // " Auto Send Interaction",
     "Primary Contact",
     "Phone",
     "Email Address",
@@ -79,11 +79,8 @@ function CompanyTableStack({
     setCurrentPage(newPage);
   };
 
-
-
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
-    // setCurrentPage(1);
   };
   const handleChangeRowsPerPage = (event) => {
     setItemsPerPage(parseInt(event.target.value, 10));
@@ -108,7 +105,6 @@ function CompanyTableStack({
 
   const handleSearch = (input) => {
     setSearch(input);
-
   };
 
   useEffect(() => {
@@ -239,7 +235,11 @@ function CompanyTableStack({
         handleClose={handleModalClose}
         getData={getData}
       />
-      <TableContainer>
+      <TableContainer
+        sx={{
+          maxHeight: "82vh",  // Set the desired height for scrollable area
+          overflowY: "auto",   // Enable vertical scrolling
+        }}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           {!loading && <CompanyTableBody
@@ -294,3 +294,21 @@ function CompanyTableStack({
 }
 
 export default CompanyTableStack;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

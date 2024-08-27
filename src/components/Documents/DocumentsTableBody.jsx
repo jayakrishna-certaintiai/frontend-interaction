@@ -7,6 +7,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -73,16 +74,23 @@ function DocumentsTableBody({ data }) {
                 <a
                   onClick={() => handleDocumentDownload(row?.originalDocumentName)}
                   style={{ color: "#00A398" }}
+                  title={row?.documentName}
                 >
-                  <span>{row?.documentName || ""}</span>
+                  <span>
+                    {row?.documentName?.length > 30
+                      ? `${row?.documentName.substring(0, 30)}...`
+                      : row?.documentName}
+                  </span>
                 </a>
               </TableCell>
             ) : (
               <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-                {row?.documentName || ""}
+                {row?.documentName.length > 30
+                  ? `${row?.documentName.substring(0, 30)}...`
+                  : row?.documentName}
               </TableCell>
             )}
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>{row?.companyName || ""}</TableCell>
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
               {row?.rd_score?.toFixed(2).toLocaleString('en-US') || ""}

@@ -32,9 +32,9 @@ const ProjectsTableBody = ({ data }) => {
   function formatCurrency(amount, locale, currency) {
     // Create a new Intl.NumberFormat instance
     const formatter = new Intl.NumberFormat(locale, {
-        style: 'currency',
-        currency: currency,
-        minimumFractionDigits: 2
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
     });
 
     // Format the amount
@@ -44,7 +44,7 @@ const ProjectsTableBody = ({ data }) => {
     formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
 
     return formattedAmount;
-}
+  }
 
 
   return (
@@ -57,25 +57,24 @@ const ProjectsTableBody = ({ data }) => {
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
-              {row?.accountingYear ? `FY ${+(row?.accountingYear - 1)}-${(+(row?.accountingYear)).toString().slice(-2)}` : ""}
+              {row?.accountingYear ? `FY ${row?.accountingYear}-${+((+(row?.accountingYear)).toString().slice(-2)) + 1}` : ""}
             </TableCell>
 
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.spocName || ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
               {row?.spocEmail || ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              
+
               {row?.TotalExpense ? formatCurrency(row?.TotalExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-             
-              {row?.rndExpense ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
+              {row?.rndExpense !== null & row?.rndExpense !== undefined ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.rndPotential
+              {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>

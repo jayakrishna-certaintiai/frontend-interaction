@@ -143,14 +143,14 @@ function ProjectsInfo() {
   };
 
 
-  const handleChangePage = (newPage) => {
-    setPage(newPage);
-  };
+  // const handleChangePage = (newPage) => {
+  //   setPage(newPage);
+  // };
 
-  const handleChangeRowsPerPage = (event) => {
-    setItemsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
+  // const handleChangeRowsPerPage = (event) => {
+  //   setItemsPerPage(parseInt(event.target.value, 10));
+  //   setPage(0);
+  // };
 
   useEffect(() => {
     fetchDocuments({
@@ -177,7 +177,6 @@ function ProjectsInfo() {
               "userid"
             )}/${companyId}/${projectId}/get-project-financials`, Authorization_header()
           ),
-
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
@@ -387,6 +386,7 @@ function ProjectsInfo() {
 
   return (
     <>
+    
       <Box
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
@@ -461,10 +461,13 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
+         
+            
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial
                     symbol={symbol}
+                    currency={details?.overview[0]?.currency}
                     data={details?.overview}
                     info={details?.overview[0]}
                     totalBudget={totalBudget}
@@ -523,17 +526,6 @@ function ProjectsInfo() {
 
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
-                  // <Documents
-                  //   data={documents}
-                  //   page="project"
-                  //   onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}
-                  //   comId={companyId}
-                  //   comName={selectedProject?.companyName}
-                  //   projId={projectId}
-                  //   projName={selectedProject?.projectName}
-                  //   latestUpdateTime={latestDocumentUpdateTime?.difference}
-                  //   modifiedBy={latestDocumentUpdateTime?.modifiedBy}
-                  // />
                   <Documents
                     data={documents}
                     onProjectDocumentUploadSuccess={handleDocumentUploadSuccess}

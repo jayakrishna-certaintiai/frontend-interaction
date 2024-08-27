@@ -11,6 +11,7 @@ import {
 import React from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactTableCell from "../Common/ContactTableCell";
+import CompanyTableCell from "../Common/CompanyTableCell";
 
 const styles = {
   boxStyle: {
@@ -53,6 +54,15 @@ const styles = {
 function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
   const handleClick = (tab) => {
     onSelectedChange(tab);
+  };
+
+  const formatCurrency = (amount, locale = 'en-US', currencySymbol = 'USD') => {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currencySymbol,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(amount);
   };
 
   return (
@@ -102,44 +112,21 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 <TableCell sx={styles.tableCell}>
                   {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
-                 { info?.totalCosts ? (`${symbol}${`${info?.totalCosts?.toFixed(2).toLocaleString('en-US') || ""}`}`) : ""}
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.totalCosts ? formatCurrency(info?.totalCosts, 'en-US') : ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {console.log("rnd expense in Projects' details page :",info?.rndExpense)
-                  }
-                  {info?.rndExpense ?  `${symbol}${`${info?.rndExpense?.toFixed(2).toLocaleString('en-US') || ""}`}` : ""}
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.rndExpense ? formatCurrency(info?.rndExpense, 'en-US') : ""}
                 </TableCell>
-                {/* <TableCell sx={styles.tableCell}>
-                  {info?.RnDExpenseCumulative
-                    ? `$` + Number(info?.RnDExpenseCumulative)?.toLocaleString()
-                    : ""}
-                </TableCell>
-                {useHasAccessToFeature("F018", "P000000003") ? (
-                  <TableCell
-                    sx={{
-                      ...styles.tableCell,
-                      color: "#FD5707",
-                      textDecoration: "underline",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {info?.uncertainHoursCumulative}
-                  </TableCell>
-                ) : (
-                  <TableCell sx={styles.tableCell}>
-                    {info?.uncertainHoursCumulative}
-                  </TableCell>
-                )} */}
-                <TableCell sx={{...styles.tableCell,  color: "#FD5707"}}>{info?.companyName}</TableCell>
+                <CompanyTableCell id={info?.companyId} name={info?.companyName} />
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.accountingYear}
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.accountingYear ? `FY ${info?.accountingYear}-${+((+(info?.accountingYear)).toString().slice(-2)) + 1}` : ""}
                 </TableCell>
               </TableRow>
             </TableBody>
