@@ -328,7 +328,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                     sx={{ backgroundColor: "#ECECEC" }}
                                 >
                                     <Checkbox
-                                        color="primary"
+                                        color="success"
                                         onChange={(e) => {
                                             handleSelectAllClick(e);
                                         }}
@@ -444,7 +444,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                 <Tooltip title={"Already added"} disableHoverListener={row?.already_added == 0}>
                                                     <div style={{ color: row?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                         <Checkbox
-                                                            color="primary"
+                                                            color="success"
                                                             checked={isItemSelected}
                                                             disabled={row?.already_added == 1}
                                                             inputProps={{
