@@ -92,7 +92,7 @@ function CaseInfoboxTable({ currencySymbol, currency }) {
                   {detailedCase?.caseOwnerName}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {detailedCase?.accountingYear ? `FY ${+(detailedCase?.accountingYear) - 1}-${detailedCase?.accountingYear.slice(-2)}` : ""}
+                  {detailedCase?.accountingYear ? `FY ${detailedCase?.accountingYear}-${+(detailedCase?.accountingYear.slice(-2)) + 1}` : ""}
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {formattedDate(detailedCase?.createdOn).split(" ")[0]}

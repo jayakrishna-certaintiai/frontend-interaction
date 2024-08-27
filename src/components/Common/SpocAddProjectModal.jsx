@@ -395,17 +395,9 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.companyName || "")}
                                             </TableCell>
-                                            {/* <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
-                                                {(row?.accountingYear || "")}
-                                            </TableCell> */}
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                                                {/* {(+row?.accountingYear + 1 || "")} */}
-                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${(row?.accountingYear).toString().slice(-2)}` : ""}
+                                                {row?.accountingYear ? `FY ${row?.accountingYear}-${+((row?.accountingYear).toString().slice(-2)) + 1}` : ""}
                                             </TableCell>
-                                            {/* <TableCell sx={styles?.cellStyle}>
-                                                {(row?.status || "")}
-                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
-                                            </TableCell> */}
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
 
                                                 {row.spocName || ""}
@@ -730,7 +722,7 @@ export default SpocAddProjectModal;
 //                                         onChange={(e) => {
 //                                             // handleSurveySelectAllClick(e);
 //                                             handleSelectAllProjects(e?.target?.checked);
-//                                         
+//
 //                                             if (e?.target?.checked) {
 //                                                 projects.forEach(pr => {
 //                                                     const el = document.getElementById(pr.projectId);
@@ -826,7 +818,7 @@ export default SpocAddProjectModal;
 //                                                         id={row.projectId}
 //                                                         onChange={(event) => {
 //                                                             // handleClick(event, row.projectId, row);
-//                                                          
+//
 //                                                             handleSelectedProjects(row.projectId, event?.target?.checked)
 //                                                             // handleClick(event, row);
 //                                                         }}
