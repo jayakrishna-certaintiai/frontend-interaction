@@ -178,6 +178,12 @@ function NewSurveysInteractionModal({
     const [allProjects, setAllProjects] = React.useState([]);
     const [loading, setLoading] = React.useState(false);
     const [detailedSelectedSurveyIds, setDetailedSelectedSurveyIds] = useState([]);
+    const [allReminderSurveys, setAllReminderSurveys] = useState([]);
+
+
+    const handleAllReminderSurveys = (value) => {
+        setAllReminderSurveys(value);
+    }
 
     const addNewInteractionFormik = useFormik({
         initialValues: {
@@ -343,11 +349,11 @@ function NewSurveysInteractionModal({
                 </Box>
                 <form onSubmit={addNewInteractionFormik.handleSubmit}>
                     <Box sx={{ height: '90%' }}>
-                        <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} purpose={purpose} fetchSurveyList={fetchSurveyList} caseSurveysList={caseSurveysList} />
+                        <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} purpose={purpose} fetchSurveyList={fetchSurveyList} caseSurveysList={caseSurveysList} handleAllReminderSurveys={handleAllReminderSurveys} />
                     </Box>
 
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                        <Box><Typography>Selected {selectedProjects.length} projects out of {allProjects.length}</Typography></Box>
+                        <Box><Typography>Selected {selectedProjects.length} projects out of { purpose === "Survey" ? allProjects.length : purpose === "Reminder" ? allReminderSurveys.length : 0 }</Typography></Box>
                         <Box sx={styles.buttonBox}>
                             <Button
                                 variant="contained"

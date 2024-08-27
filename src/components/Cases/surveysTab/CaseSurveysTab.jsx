@@ -322,7 +322,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 >
                     <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                         <InputLabel sx={styles.label}>
-                            Case Summary
+                            Case Surveys
                         </InputLabel>
                         <InputBase
                             type="text"

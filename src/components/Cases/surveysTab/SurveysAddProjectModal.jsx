@@ -132,7 +132,7 @@ const styles = {
         py: 1,
     },
 };
-const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList, caseSurveysList, open }) => {
+const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList, caseSurveysList, open, handleAllReminderSurveys }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -154,8 +154,10 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
         }
     }, [surveyProjects])
 
-
-
+    useEffect(() => {
+        handleAllReminderSurveys(filteredProject);
+    }, [filteredProject])
+    
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
             const newSelected = filteredProject
@@ -363,6 +365,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                 >
                                     <Checkbox
                                         color="success"
+                                        // color = "##ddd"
                                         onChange={(e) => {
                                             handleSurveySelectAllClick(e);
                                         }}
