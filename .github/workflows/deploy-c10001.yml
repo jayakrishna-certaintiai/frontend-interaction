@@ -48,7 +48,7 @@ jobs:
           git pull
 
           echo "REACT_APP_COMPANY_LOGO=" > .env
-          echo "REACT_APP_COMPANY_INSTANCE=" >> .env
+          echo "REACT_APP_COMPANY_INSTANCE=C10001" >> .env
           echo "REACT_APP_Base_URL=https://platform-resdev-c10001.certainti.ai" >> .env
           echo "HTTPS=true" >> .env
           echo "PORT=8080" >> .env
