@@ -69,7 +69,8 @@ const Navbar = () => {
             justifyContent: "space-between",
             width: "100%",
             marginLeft: "-1.6rem",
-            padding: "4px 5px",
+            padding: "0px 5px",
+            marginBottom: "-3px"
           }}
         >
           <div>

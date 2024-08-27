@@ -68,7 +68,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
     setCurrentState,
     currentState,
     loading,
-    
+
   } = useContext(ProjectContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -84,14 +84,14 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   const [showSendUpdates, setShowSendupdates] = useState(false);
   const [spocProjects, setSpocProjects] = useState([]);
   const [selectedProjectIds, setSelectedProjectIds] = useState([]);
-  const {fetchProjectsSheets} = useContext(SheetsContext);
+  const { fetchProjectsSheets } = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
   const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
-  const projectNavs = [
-    { name: "All Projects", isAuth: true },
-    { name: "Uploaded Sheets", isAuth: true }
-  ];
+  // const projectNavs = [
+  //   { name: "All Projects", isAuth: true },
+  //   { name: "Uploaded Sheets", isAuth: true }
+  // ];
   const [selectedTab, setSelectedTab] = useState("All Projects");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
@@ -103,7 +103,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   useEffect(() => {
     let i = 0;
     let newSheets = [];
-    for ( ; i < projectsSheets.length; i++) {
+    for (; i < projectsSheets.length; i++) {
       newSheets.push(projectsSheets[i]);
     }
     for (; i < itemsPerPage; i++) {
@@ -367,7 +367,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
 
   const handleUploadProject = async (values) => {
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${values.companyId}/projects-upload`;
-    
+
     const data = {
       companyId: values.companyId,
       projects: values.file,
@@ -380,7 +380,8 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         headers: {
           "Content-Type": "multipart/form-data",
           'Authorization': `Bearer ${token_obj?.accessToken}`
-        }});
+        }
+      });
       handleProjectsUploadClose();
       fetchProjectsSheets();
       toast.dismiss();
@@ -421,12 +422,12 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         onSelectedItem={handleSelectedHeaderItem}
         isPinnedState={pinStates[currentState]}
         onPinClicked={() => togglePinState(currentState)}
-        projectNavs={projectNavs}
+        // projectNavs={projectNavs}
         handleSelectedTab={handleSelectedTab}
         selectedTab={selectedTab}
         totalSheetsNumber={projectsSheets?.length}
       />
-      <ProjectsAddModal 
+      <ProjectsAddModal
         open={showAddProjectsModal}
         handleClose={handleProjectsUploadClose}
         handleSubmit={handleUploadProject}
@@ -438,7 +439,11 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         fetchProjectData={fetchProjects}
       />
       {/** Add the projects upload modal Open here **/}
-      { selectedTab === "All Projects" && <TableContainer>
+      {selectedTab === "All Projects" && <TableContainer
+        sx={{
+          maxHeight: "82vh",
+          overflowY: "auto",
+        }}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           {!loading && <ProjectsTableBody
@@ -476,7 +481,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
       {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
       <CustomPagination
         currentPage={currentPageProjects}
-        totalPages={ selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets} 
+        totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
         minRows={20}
