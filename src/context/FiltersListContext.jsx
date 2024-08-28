@@ -26,7 +26,7 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/1/timesheet-logs`, Authorization_header()
         );
-        setTimesheetList(response.data.data);
+        setTimesheetList(response?.data?.data);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -44,7 +44,7 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/get-company-list`, Authorization_header()
         );
-        setClientList(response.data.data);
+        setClientList(response?.data?.data);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -62,7 +62,7 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/1/get-contacts`, Authorization_header()
         );
-        setContactList(response.data.data);
+        setContactList(response?.data?.data);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -80,8 +80,8 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/1/get-user-details?userIds=["${localStorage.getItem("userid")}"]`, Authorization_header()
         );
-        setUserDetails(response.data.data);
-        setPinString(response.data.data[0].pin);
+        setUserDetails(response?.data?.data);
+        setPinString(response?.data?.data[0].pin);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -96,7 +96,7 @@ export const FilterListProvider = ({ children }) => {
   //     const response = await axios.get(
   //       `${BaseURL}/api/v1/users/settings/get-roles-list`, Authorization_header()
   //     );
-  //     setUserRolesList(response.data.data);
+  //     setUserRolesList(response?.data?.data);
   //   } catch (error) {
   //     if (error?.response?.data?.logout === true) {
   //       logout();
@@ -112,7 +112,7 @@ export const FilterListProvider = ({ children }) => {
           "userid"
         )}/1/get-reconciliations`, Authorization_header()
       );
-      setWorkbenchList(response.data.data);
+      setWorkbenchList(response?.data?.data);
     } catch (error) {
       if (error?.response?.data?.logout === true) {
         logout();
@@ -126,7 +126,7 @@ export const FilterListProvider = ({ children }) => {
       const response = await axios.get(
         `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs`, Authorization_header()
       );
-      setDocumentList(response.data.data);
+      setDocumentList(response?.data?.data);
     } catch (error) {
       if (error?.response?.data?.logout === true) {
         logout();
@@ -142,7 +142,7 @@ export const FilterListProvider = ({ children }) => {
           "userid"
         )}/a0ds/get-projects`, Authorization_header()
       );
-      setProjectList(response.data.data);
+      setProjectList(response?.data?.data);
     } catch (error) {
       if (error?.response?.data?.logout === true) {
         logout();

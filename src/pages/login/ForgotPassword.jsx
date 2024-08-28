@@ -215,9 +215,9 @@ const ForgotPasswords = () => {
                     otp: otp,
                     forgotPassword: true,
                 });
-                const msgId = response.data.data.messageId;
-                const msg = response.data.message;
-                const resCipher = response.data.data.cipher;
+                const msgId = response?.data?.data?.messageId;
+                const msg = response?.data?.message;
+                const resCipher = response?.data?.data?.cipher;
                 if (msgId === 1) {
                     setError(null);
                     setIsOtpSend(false);
@@ -242,9 +242,9 @@ const ForgotPasswords = () => {
                 email: values.Email,
                 forgotPassword: true
             });
-            const msgId = response.data.data.messageId;
-            const msg = response.data.message;
-            const resCipher = response.data.data.cipher;
+            const msgId = response?.data?.data?.messageId;
+            const msg = response?.data?.message;
+            const resCipher = response?.data?.data?.cipher;
             if (msgId === 1) {
                 setError(null);
                 setIsOtpSend(true);
@@ -267,8 +267,8 @@ const ForgotPasswords = () => {
                 newPassword: values.confirmPassword,
                 cipher: cipher
             });
-            const msgId = response.data.data.messageId;
-            const msg = response.data.message;
+            const msgId = response?.data?.data?.messageId;
+            const msg = response?.data?.message;
             if (msgId === 1) {
                 setPasswordChangeSucess(true)
                 setError(null);

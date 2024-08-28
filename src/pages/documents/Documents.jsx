@@ -205,9 +205,9 @@ function Documents() {
         <Paper
           sx={{
             display: "flex",
-            width: "98%",
+            width: "98.5%",
             mx: "auto",
-            mt: 2,
+            mt: 1,
             flexDirection: "column",
             borderRadius: "20px",
             mb: 3,
@@ -239,7 +239,11 @@ function Documents() {
             docType={documentType}
             page="document"
           />
-          <TableContainer>
+          <TableContainer
+            sx={{
+              maxHeight: "82vh",
+              overflowY: "auto",
+            }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader2 tableData={tableData} page={"document"} />
               <DocumentsTableBody data={currentData} />

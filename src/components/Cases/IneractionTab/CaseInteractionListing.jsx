@@ -1,5 +1,6 @@
-import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination, Snackbar, Alert, Tooltip } from '@mui/material'
+import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination, Snackbar, Alert, Tooltip, InputBase, InputAdornment } from '@mui/material'
 import React, { useContext, useEffect, useRef, useState } from 'react'
+import SearchIcon from "@mui/icons-material/Search";
 // import { Switch } from '@mui/material';
 import MiniTableHeader from '../../Common/MiniTableHeader';
 import CaseInteractionListingData from './CaseInteractionListingData';
@@ -29,6 +30,7 @@ const styles = {
         height: "40px",
         pl: 1,
         width: "200px",
+        border: "1px solid #E4E4E4",
     },
     label: {
         color: "#404040",
@@ -55,11 +57,20 @@ const styles = {
         backgroundColor: "#9F9F9F",
         "&:hover": { backgroundColor: "#9F9F9F" },
     }, iconStyle: { fontSize: "20px", color: "#9F9F9F" },
+
+    searchIconStyle: {
+        color: "#9F9F9F",
+        ml: "3px",
+        mr: "-3px",
+        width: "20px",
+        height: "20px",
+    },
 }
 
 
 const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
     const [rowsPerPage, setRowsPerPage] = useState(5)
+    const [search, setSearch] = useState("");
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const [interactionData, setInteractionData] = useState([]);
@@ -100,16 +111,6 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
             console.error(error);
         }
     }
-    // const [toggleState, setToggleState] = useState(false);
-    // const [showTooltip, setShowTooltip] = useState(false);
-
-    // const handleToggleChange = (event) => {
-    //     setToggleState(event.target.checked);
-    //     if (event.target.checked) {
-    //         setShowTooltip(true);
-    //         setTimeout(() => setShowTooltip(false), 3000);
-    //     }
-    // };
 
     const handleOpen = () => {
         setShowUpdateSpocModal(true);
@@ -150,9 +151,6 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     const handleShowSendInteractions = () => {
         setShowSendInteractions(!showSendInteractions);
     }
-
-
-
     const getAllInteractions = async () => {
         setLoader(true);
         let url_suffix;
@@ -164,7 +162,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         try {
             const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`, Authorization_header());
 
-            setInteractionData(response.data.data);
+            setInteractionData(response?.data?.data);
             setLoader(false);
         } catch (error) {
             setLoader(false);
@@ -182,9 +180,16 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
 
     }, [])
     useEffect(() => {
-        const newData = interactionData?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+        const filtered = interactionData.filter((data) =>
+            data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
+        );
+        const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
-    }, [rowsPerPage, currentPageNumber, interactionData]);
+    }, [interactionData, search, rowsPerPage, currentPageNumber, interactionData]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
@@ -193,27 +198,16 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         setRowsPerPage(parseInt(event.target.value, 10));
         setCurrentPageNumber(0);
     }
+    const handleSearch = (value) => {
+        setSearch(value);
+    };
     return (
         <>
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
                     <InputLabel sx={styles.label}>Project Interaction</InputLabel>
+                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "30%", alignItems: "right" }} />
                     <Box>
-                        {/* <Button
-                            variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
-                            onClick={() => handleSendInteractionsClick("")}
-                        >
-                            Update SPOC
-                        </Button> */}
-
-                        {/* <Tooltip title="Automatic Send Interactions On" open={showTooltip} placement="top">
-                            <Switch
-                                checked={toggleState}
-                                onChange={handleToggleChange}
-                                color="warning"
-                            />
-                        </Tooltip> */}
                         <Button
                             variant="contained"
                             sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
@@ -287,7 +281,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                     Automatic Send Interaction On
                 </Alert>
             </Snackbar> */}
-       
+
             <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
             <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} interactionPurpose={interactionPurpose} />
         </>

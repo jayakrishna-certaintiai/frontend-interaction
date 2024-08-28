@@ -47,7 +47,7 @@ const layoutBoxStyle = {
   width: "98%",
   mx: "auto",
   display: "flex",
-  mt: 2,
+  mt: 1,
   gap: "20px",
 };
 
@@ -111,7 +111,7 @@ function Home() {
         //   response1.data.data?.projectsClaim?.totalUncertainHours
         // );
       } catch (error) {
-        console.error("error message :",error?.response?.data?.message);
+        console.error("error message :", error?.response?.data?.message);
         if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
           toast.error("Session expired, you need to login again");
           logout();
@@ -145,7 +145,7 @@ function Home() {
           }/get-interactions`, Authorization_header()
         );
 
-        setData(response.data.data);
+        setData(response?.data?.data);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           toast.error("Session expired, you need to login again");

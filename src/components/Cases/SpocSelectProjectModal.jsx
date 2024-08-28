@@ -26,7 +26,7 @@ const styles = {
         flexDirection: "column",
         gap: "0 2rem",
         margin: "auto",
-        width: "100%",
+        width: "95%",
         maxWidth: "1150px"
     },
     titleStyle: {
@@ -123,8 +123,8 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
 
     const handleProjectsSelectAllClick = (e) => {
         if (e.target.checked) {
-            const allSelectedProjects = newFilteredProjects.map(f => updatePurpose === "Surveys" ? f?.caseProjectId  : f?.interactionId);
-            
+            const allSelectedProjects = newFilteredProjects.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.interactionId);
+
             setSelectedSpocProjects(allSelectedProjects);
             setSelected(allSelectedProjects);
         } else {
@@ -180,7 +180,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
     }
 
     const isSelected = (id) => {
-       
+
         return selected.indexOf(id) !== -1
     };
 
@@ -189,8 +189,8 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
             <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
 
                 <InputLabel sx={styles.label}>
-                    Chose {updatePurpose}</InputLabel>
-                <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} />
+                    Choose {updatePurpose}</InputLabel>
+                <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "30%", alignItems: "right" }} />
             </Box>
             <Box sx={{ px: 2 }}>
                 <TableContainer sx={{ height: 300 }} >
@@ -288,20 +288,20 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
 
                                     <TableRow hover role="checkbox" aria-checked={isItemSelected} tabIndex={-1} key={newRow?.id} selected={isItemSelected} sx={{ cursor: "pointer" }}>
 
-                                        <TableCell padding='checkbox'>                                          
+                                        <TableCell padding='checkbox'>
                                             <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                 <Checkbox onClick={event => {
-                                                    
+
                                                     handleClick(event, newRow?.id)
                                                 }} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
                                             </div>
                                         </TableCell>
-                                        <TableCell sx={styles?.cellStyle}>
+                                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>
                                             {(newRow?.Code || "")}
                                         </TableCell>
-                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{(newRow?.projectName || "")}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", color: "#00A398", }}>{(newRow?.projectName || "")}</TableCell>
                                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{newRow?.spocName}</TableCell>
-                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{newRow?.spocEmail}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", color: "#FD5707" }}>{newRow?.spocEmail}</TableCell>
                                         <TableCell sx={styles?.cellStyle}>{(newRow?.previousSpocName || "")}</TableCell>
                                         <TableCell sx={styles?.cellStyle}>{(newRow?.previousSpocEmail || "")}</TableCell>
                                     </TableRow>

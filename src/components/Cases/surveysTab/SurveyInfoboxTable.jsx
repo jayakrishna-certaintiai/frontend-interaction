@@ -25,7 +25,7 @@ const styles = {
         paddingBottom: 0,
         fontWeight: 600,
         fontSize: "13px",
-        textAlign:"center"
+        textAlign: "center"
     },
     tableHeadCell2: {
         border: "none",
@@ -59,14 +59,17 @@ const styles = {
     },
 };
 
-function SurveyInfoboxTable({ caseSurveyDetails }) {
+function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
     // const { caseSurveyDetails } = React.useContext(CaseContext);
-    const [ modalOpen, setModalOpen ] = useState(false);
+    const [modalOpen, setModalOpen] = useState(false);
 
     const handleModalClose = () => {
         setModalOpen(false);
     };
+    const totalResponses = caseSurveyDetails?.totalResponsesReceived || 0;
+    const totalSurveys = caseSurveyDetails?.totalSurveysSent || 100;
 
+    let responsePercentage = (totalResponses * 100) / totalSurveys;
     return (
         <>
             <Box sx={styles.boxStyle}>
@@ -74,28 +77,53 @@ function SurveyInfoboxTable({ caseSurveyDetails }) {
                     <Table sx={styles.tableStyle} aria-label="simple table">
                         <TableHead>
                             <TableRow>
-                                <TableCell sx={{...styles.tableHeadCell}}>Total Surveys (Sent)</TableCell>
-                                <TableCell sx={{...styles.tableHeadCell}}>Total Surveys (Not Sent)</TableCell>
-                                <TableCell sx={{...styles.tableHeadCell}}>Total Responses Received</TableCell>
-                                <TableCell sx={{...styles.tableHeadCell}}>Total Reminders Sent</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Total Surveys (Sent)</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Total Surveys (Not Sent)</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Total Responses Received</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Total Reminders Sent</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Percentage Responses Received</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
                             <TableRow sx={styles.tableRow}>
-                                <TableCell sx={styles.tableCell}>
+                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
+                                    console.log("tapped on all sent");
+                                    if (caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false && caseSurveyDetails?.totalSurveysSent) {
+                                        handleSelectedSurveyType("Sent")
+                                    } else {
+                                        handleSelectedSurveyType("");
+                                    }
+                                }}>
                                     {caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false ? caseSurveyDetails?.totalSurveysSent : ""}
                                 </TableCell>
-                                <TableCell sx={styles.tableCell}>
+                                <TableCell sx={{ ...styles.tableCell }}>
                                     {caseSurveyDetails?.totalSurveysNotSent !== undefined && caseSurveyDetails?.totalSurveysNotSent !== null && caseSurveyDetails?.totalSurveysNotSent !== NaN && caseSurveyDetails?.totalSurveysNotSent !== false ? caseSurveyDetails?.totalSurveysNotSent : ""}
                                 </TableCell>
-                                <TableCell sx={styles.tableCell}>
+                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
+                                    console.log("tapped on response recieved");
+                                    if (caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false && caseSurveyDetails?.totalResponsesReceived) {
+                                        handleSelectedSurveyType("Responses Received");
+                                    } else {
+                                        handleSelectedSurveyType("");
+                                    }
+                                }}>
 
                                     {caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false ? caseSurveyDetails?.totalResponsesReceived : ""}
                                 </TableCell>
-                                <TableCell sx={styles.tableCell}>
+                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
+                                    console.log("tapped on total reminder sent");
+                                    if (caseSurveyDetails?.totalRemindersSent !== undefined && caseSurveyDetails?.totalRemindersSent !== null && caseSurveyDetails?.totalRemindersSent !== NaN && caseSurveyDetails?.totalRemindersSent !== false && caseSurveyDetails?.totalRemindersSent) {
+                                        handleSelectedSurveyType("Reminder Sent");
+                                    } else {
+                                        handleSelectedSurveyType("");
+                                    }
+                                }}>
                                     {caseSurveyDetails?.totalRemindersSent !== undefined && caseSurveyDetails?.totalRemindersSent !== null && caseSurveyDetails?.totalRemindersSent !== NaN && caseSurveyDetails?.totalRemindersSent !== false ? caseSurveyDetails?.totalRemindersSent : ""}
                                 </TableCell>
-
+                                <TableCell sx={{ ...styles.tableCell }}>
+                                    {/* {(caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false ? caseSurveyDetails?.totalResponsesReceived : 0) * 100 / (caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false ? caseSurveyDetails?.totalSurveysSent : 100) } */}
+                                    {responsePercentage = isNaN(responsePercentage) || !isFinite(responsePercentage) ? 0 : responsePercentage}
+                                </TableCell>
                             </TableRow>
                         </TableBody>
                     </Table>
