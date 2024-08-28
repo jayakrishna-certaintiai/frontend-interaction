@@ -1,6 +1,7 @@
-import { TableBody, TableCell, TableRow } from '@mui/material';
+
 import React, { useEffect, useState } from 'react';
-import InputBox from '../Common/InputBox';
+import { TableBody, TableCell, TableRow, TextField } from '@mui/material';
+import { debounce } from 'lodash';
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -10,81 +11,96 @@ const cellStyle = {
   fontSize: "12px",
 };
 
-const ProjectsMapperTableBody = ({ editMode, addProjectsFormik, projectsMapperData = [] }) => {
+const validateSheetColumnName = (value) => {
+  const regex = /^[A-Za-z]+[A-Za-z0-9 _-]*$/;
+  if (!value.match(regex)) {
+    return "Invalid format. Must start with a letter and can only contain letters, numbers, spaces, hyphens, and underscores.";
+  }
+  return null;
+};
 
-  // Ensure `filledRows` has at least as many rows as `projectsMapperData`
-  let [rows, setRows] = useState([]);
+const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdateColumns }) => {
+  const [rows, setRows] = useState(filledRows);
+  const [updateColumns, setUpdateColumns] = useState([]);
 
   useEffect(() => {
-    if (projectsMapperData) {
-      // rows = [...projectsMapperData]
-      setRows([...projectsMapperData]);
-    }
-  }, [projectsMapperData])
+    setRows(filledRows);
+  }, [filledRows]);
 
-  // useEffect(() => {
-  //   console.log("rows",rows);
-  // }, [rows])
+  useEffect(() => {
+    getUpdateColumns(rows);
+  }, [updateColumns])
+
+  const handleInputChange = (index, field, value) => {
+    const newRows = [...rows];
+    newRows[index][field] = value;
+    if (field === 'sheetColumnName') {
+      const error = validateSheetColumnName(value);
+      newRows[index].error = error;
+    }
   
+    setRows(newRows);
+    onUpdateRows(newRows);
+  
+    const debounceUpdateColumns = debounce(() => {
+      const newColumn = {
+        columnName: newRows[index]?.columnName,
+        sheetColumnName: newRows[index]?.sheetColumnName,
+        status: newRows[index]?.status
+      };
+      setUpdateColumns(prevUpdateColumns => [...prevUpdateColumns, newColumn]);
+    }, 2000); // 1 second delay
+  
+    debounceUpdateColumns();
+  };
+
   return (
     <TableBody>
-      {/* {console.log("project Mapper data in ProjectsMapperTableBody", projectsMapperData, rows)} */}
-
-      {rows?.map((row, rowIndex) => {
-        // Ensure `rows[rowIndex]` is defined
-        const currentRow = rows && rows[rowIndex] || {};
-        
-        return (
-          <TableRow key={rowIndex}>
-            <TableCell sx={{ ...cellStyle, borderLeft: "1px solid #ddd" }}>
-              {rowIndex + 1}
-            </TableCell>
-            <TableCell sx={cellStyle}>
-              {row.column || ""}
-            </TableCell>
-            {/* {console.log("currentRow :", currentRow, rowIndex) */}
-            
-            <TableCell sx={{ ...cellStyle, px: "0" }}>
-             
-              {editMode ? (
-                <InputBox
-                  disabled={!editMode}
-                  formik={addProjectsFormik}
-                  name={row?.sheetColumnName}
-                  label=""
-                  value={row.sheetColumn || ""}
-                  onChange={(e) => {
-                    console.log("e.target.value :", e.target.value);
-                    const updatedRows = [...rows];
-                    updatedRows[rowIndex] = { ...updatedRows[rowIndex], sheetColumn: e.target.value };
-                    addProjectsFormik.setFieldValue('rows', updatedRows);
+      {rows.map((row, rowIndex) => (
+        <TableRow key={rowIndex}>
+          <TableCell sx={{ ...cellStyle, borderLeft: "1px solid #ddd" }}>
+            {rowIndex + 1}
+          </TableCell>
+          <TableCell sx={cellStyle}>
+            {row.columnName || ""}
+          </TableCell>
+          <TableCell sx={{ ...cellStyle, px: "0" }}>
+            {editMode ? (
+              <TextField
+                variant="outlined"
+                fullWidth
+                size="small"
+                value={row.sheetColumnName}
+                onChange={(e) =>{
+                   handleInputChange(rowIndex, 'sheetColumnName', e.target.value);
                   }}
-                  sx={{ mx: "0" }}
-                />
-              ) : (
-                row.sheetColumnName
-              )}
-            </TableCell>
-            <TableCell sx={cellStyle}>
-              {/* {console.log()} */}
-              {editMode ? (
-                <input
-                  type="checkbox"
-                  checked={currentRow.active || false}
-                  onChange={(e) => {
-                    console.log("e.target.checked :", e.target.checked);
-                    console.log("currentRow.active", currentRow?.active);
-                    const updatedRows = [...rows];
-                    updatedRows[rowIndex] = { ...updatedRows[rowIndex], active: e.target.checked };
-                    setRows(updatedRows);
-                    addProjectsFormik.setFieldValue('rows', updatedRows);
-                  }}
-                />
-              ) : currentRow.active ? 'Yes' : 'No'}
-            </TableCell>
-          </TableRow>
-        );
-      })}
+                error={!!row.error}
+                helperText={row.error}
+                sx={{
+                  '& .MuiOutlinedInput-root': {
+                    borderRadius: '20px',
+                    height: '32px',
+                    border: '0.1px solid #E4E4E4',
+                    pl: 1,
+                  },
+                }}
+              />
+            ) : (
+              row.sheetColumnName
+            )}
+          </TableCell>
+          <TableCell sx={cellStyle}>
+            {editMode && row.status !== "mandatory" ? (
+              <input
+                type="checkbox"
+                color='success'
+                checked={row.status === "active"}
+                onChange={(e) => handleInputChange(rowIndex, 'status', e.target.checked ? "active" : "inactive")}
+              />
+            ) : row.status === "active" ? 'Yes' : 'No'}
+          </TableCell>
+        </TableRow>
+      ))}
     </TableBody>
   );
 };

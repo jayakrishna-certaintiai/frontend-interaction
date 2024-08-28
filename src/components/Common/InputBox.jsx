@@ -11,6 +11,7 @@ function InputBox({
   type = "text",
   inputProps="",
   width= "210px",
+  value = "",
 }) {
 
   const styles = {
@@ -56,7 +57,7 @@ function InputBox({
         type={type}
         sx={{...(formik?.values[name] ? styles.inputBase2 : styles.inputBase), textTransform: "none"}}
         disabled={disabled}
-        value={formik?.values[name]}
+        value={formik?.values[name] || value}
         onChange={formik?.handleChange}
         inputProps={inputProps}
         placeholder={

@@ -124,8 +124,6 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     const handleSelectedSurveyType = (value) => {
         setSelectedSurveyType(value);
-        // setSearch(value);
-        console.log(value);
     }
 
     UpdatePurposeRef.current = "Surveys"
