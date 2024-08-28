@@ -101,8 +101,8 @@ function BasicDetails({
           `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`, Authorization_header()
         );
 
-        setContacts(response.data.data);
-        setPortfolios(response1.data.data);
+        setContacts(response?.data?.data);
+        setPortfolios(response1?.data?.data);
       } catch (error) {
         console.error(error);
       }
@@ -225,8 +225,8 @@ function BasicDetails({
         </Box>
         <Box sx={styles.flexBoxItem2}>
           <div>
-        <InputLabel sx={styles.label}>Description</InputLabel>
-        </div>
+            <InputLabel sx={styles.label}>Description</InputLabel>
+          </div>
           <TextField
             multiline
             rows={1}

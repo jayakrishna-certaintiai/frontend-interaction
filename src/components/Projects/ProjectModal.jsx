@@ -185,8 +185,8 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
           )}/get-portfolios`, Authorization_header()
         );
 
-        setContacts(response.data.data);
-        setPortfolios(response1.data.data);
+        setContacts(response?.data?.data);
+        setPortfolios(response1?.data?.data);
       } catch (error) {
         console.error(error);
       }
@@ -374,7 +374,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
                 formik={addProjectFormik}
 
                 required={true}
-              
+
                 selectOptions={clientList?.map((item) => ({
                   id: item.companyId,
                   name: item.companyName,

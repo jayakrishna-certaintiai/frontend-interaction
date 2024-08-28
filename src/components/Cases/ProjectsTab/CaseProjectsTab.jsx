@@ -176,7 +176,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/projects`, Authorization_header()
         );
-        setCaseProjects(response.data.data);
+        setCaseProjects(response?.data?.data);
         setLoading(false);
         setFetchCompanyProjects(!fetchCompanyProjects);
       } else {
@@ -303,15 +303,15 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
               alignItems: "right"
             }}
           />
-          <Box sx={{display: "flex", gap: "2rem"}}>
-          <Button
-            variant="contained"
-            sx={styles.uploadButtonStyle}
-            onClick={() => handleModalClose()}
-          >
-            + Projects
-          </Button>
-          {/* <Button
+          <Box sx={{ display: "flex", gap: "2rem" }}>
+            <Button
+              variant="contained"
+              sx={styles.uploadButtonStyle}
+              onClick={() => handleModalClose()}
+            >
+              + Projects
+            </Button>
+            {/* <Button
             variant="contained"
             sx={styles.uploadButtonStyle}
             onClick={() => handleModalClose()}

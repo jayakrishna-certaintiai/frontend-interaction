@@ -118,8 +118,8 @@ function ReconciliationDetails() {
       pinnedObject?.WB === "ALL"
         ? "All Workbench"
         : pinnedObject?.WB === "OPEN"
-        ? "Open Workbench"
-        : "Close Workbench"
+          ? "Open Workbench"
+          : "Close Workbench"
     );
   }, []);
 
@@ -166,7 +166,7 @@ function ReconciliationDetails() {
           "userid"
         )}/${companyId}/get-reconciliations`
       );
-      setReconciliationData(response.data.data);
+      setReconciliationData(response?.data?.data);
     } catch (error) {
       console.error(error);
     }
@@ -338,8 +338,8 @@ function ReconciliationDetails() {
         newState === "All Workbench"
           ? "ALL"
           : newState === "Open Workbench"
-          ? "OPEN"
-          : "CLOSE";
+            ? "OPEN"
+            : "CLOSE";
 
       updatePinState(newStateValue)
         .then(() => {
@@ -372,8 +372,8 @@ function ReconciliationDetails() {
               pinnedObject?.WB === "ALL"
                 ? "All Workbench"
                 : pinnedObject?.WB === "OPEN"
-                ? "Open Workbench"
-                : "Close Workbench"
+                  ? "Open Workbench"
+                  : "Close Workbench"
             }
             data={filteredRows}
             onSearch={handleSearch}

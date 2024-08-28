@@ -8,7 +8,7 @@ export const fetchRecentlyViewed = async (entityType) => {
         "userid"
       )}/get-recently-viewed?recentlyViewedFilters=${entityType}`
     );
-    return response.data.data;
+    return response?.data?.data;
   } catch (error) {
     console.error(error);
     return [];
