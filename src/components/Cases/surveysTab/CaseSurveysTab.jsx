@@ -290,7 +290,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     useEffect(() => {
         if (caseSurveysList) {
-            if (selectedSurveyType === "") { 
+            if (selectedSurveyType === "") {
                 const filteredData = caseSurveysList?.map(task => task)
                 setFilteredSurvey(filteredData);
             } else {
@@ -340,7 +340,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 alignItems: "right"
                             }}
                         />
-                        <Box sx={{ display: "flex", justifyContent: "space-between", width: "35%" }}>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", width: "23%" }}>
                             <Button
                                 variant="contained"
                                 sx={styles.uploadButtonStyle}
@@ -357,14 +357,14 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                             >
                                 Send Surveys
                             </Button>
-                            <Button
+                            {/* <Button
                                 variant="contained"
                                 sx={styles.uploadButtonStyle}
                                 onClick={() => handleUploadClick("Reminder")}
                             // setSelectedEmail={selectedEmail}
                             >
                                 Send Reminder
-                            </Button>
+                            </Button> */}
                         </Box>
                     </Box>
 
