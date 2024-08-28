@@ -57,7 +57,7 @@ export const ProjectProvider = ({ children }) => {
     setIsProjectFilterApplied(queryString);
     try {
       const response = await axios.get(url, Authorization_header());
-      setProjects(response.data.data);
+      setProjects(response?.data?.data);
       if (options?.timesheetId) {
         setTimesheetProject(response?.data?.data)
       }

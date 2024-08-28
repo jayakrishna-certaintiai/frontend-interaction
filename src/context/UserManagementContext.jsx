@@ -63,7 +63,7 @@ export const UserManagementProvider = ({ children }) => {
             "userid"
           )}/1/get-user-list`, Authorization_header()
         );
-        setUserList(response.data.data);
+        setUserList(response?.data?.data);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();

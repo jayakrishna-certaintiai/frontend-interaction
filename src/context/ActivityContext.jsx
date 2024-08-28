@@ -70,7 +70,7 @@ export const ActivityProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url);
-      setActivityData(response.data.data);
+      setActivityData(response?.data?.data);
       setLoading(false);
     } catch (error) {
       setError(error);

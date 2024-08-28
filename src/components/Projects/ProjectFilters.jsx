@@ -50,7 +50,7 @@ function ProjectFilters({ clientData }) {
 
 
   const fetchPortfolioList = async () => {
-    
+
     let url;
     if (projectFilterState.companyId.length > 0) {
       url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios?companyIds=${JSON.stringify(
@@ -62,7 +62,7 @@ function ProjectFilters({ clientData }) {
 
     try {
       const response = await axios.get(url);
-      setPortfolioList(response.data.data);
+      setPortfolioList(response?.data?.data);
     } catch (error) {
       console.error(error);
     }
