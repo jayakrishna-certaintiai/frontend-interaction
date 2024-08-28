@@ -22,7 +22,7 @@ export const NotificationProvider = ({ children }) => {
             "userid"
           )}/welcome-alerts`, Authorization_header()
         );
-        setNotifData(response.data.data);
+        setNotifData(response?.data?.data);
         const results = await axios.get(
           `${BaseURL}/api/v1/alerts/${localStorage.getItem(
             "userid"

@@ -14,8 +14,8 @@ export const WorkbenchProvider = ({ children }) => {
     pinnedObject?.WB === "ALL"
       ? "All Workbench"
       : pinnedObject?.WB === "OPEN"
-      ? "Open Workbench"
-      : "Close Workbench"
+        ? "Open Workbench"
+        : "Close Workbench"
   );
   const [workbenchFilterState, setWorkbenchFilterState] = useState({
     companyId: [],
@@ -69,7 +69,7 @@ export const WorkbenchProvider = ({ children }) => {
     )}/1/get-reconciliations?${finalQueryString}`;
     try {
       const response = await axios.get(url);
-      setWorkbenchData(response.data.data);
+      setWorkbenchData(response?.data?.data);
       setLoading(false);
     } catch (error) {
       setError(error);

@@ -145,7 +145,7 @@ function Home() {
           }/get-interactions`, Authorization_header()
         );
 
-        setData(response.data.data);
+        setData(response?.data?.data);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           toast.error("Session expired, you need to login again");

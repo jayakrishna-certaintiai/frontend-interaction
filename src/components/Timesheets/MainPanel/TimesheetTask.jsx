@@ -58,9 +58,9 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
         try {
             const response = await axios.get(apiUrl, Authorization_header());
 
-            setTimesheetData(response.data.data?.tasks);
-            setTotalPages(response.data.data?.totalCount / itemsPerPage);
-            setTotalCount(response.data.data?.totalCount);
+            setTimesheetData(response?.data?.data?.tasks);
+            setTotalPages(response?.data?.data?.totalCount / itemsPerPage);
+            setTotalCount(response?.data?.data?.totalCount);
         } catch (error) {
             console.error("Error:", error.message);
         }

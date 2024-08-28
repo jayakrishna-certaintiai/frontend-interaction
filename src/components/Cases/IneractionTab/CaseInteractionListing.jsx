@@ -162,7 +162,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         try {
             const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`, Authorization_header());
 
-            setInteractionData(response.data.data);
+            setInteractionData(response?.data?.data);
             setLoader(false);
         } catch (error) {
             setLoader(false);
