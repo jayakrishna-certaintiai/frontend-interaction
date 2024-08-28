@@ -107,7 +107,7 @@ function CasesTableBody({ data }) {
             ) : (
               <TableCell sx={cellStyle}></TableCell>
             )}
-            <TableCell sx={cellStyle}>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.countryName?.charAt(0).toUpperCase() +
                 row?.countryName?.slice(1) || ""}
             </TableCell>

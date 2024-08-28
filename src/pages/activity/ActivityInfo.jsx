@@ -132,11 +132,11 @@ function ActivityInfo() {
         const response = await axios.get(
           `${BaseURL}/api/v1/interactions/${localStorage.getItem("userid")}/${authState?.userInfo?.companyId
           }/get-interactions`
-         
+
         );
 
-     
-        setActivityData(response.data.data);
+
+        setActivityData(response?.data?.data);
       } catch (error) {
         console.error(error);
       }

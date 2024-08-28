@@ -113,7 +113,7 @@ const EditUserModal = ({ open, handleClose, fetchUsers, userToBeEdited }) => {
             "userid"
           )}/1/get-user-details?userIds=["${userToBeEdited}"]`, Authorization_header()
         );
-        setDetails(response.data.data);
+        setDetails(response?.data?.data);
       } catch (error) {
         console.error(error);
       }

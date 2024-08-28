@@ -83,7 +83,7 @@ function ProjectTaskDetails(projectIdentifier) {
                         "userid"
                     )}/1/timesheet-logs`, Authorization_header()
                 );
-                setTsData(response.data.data);
+                setTsData(response?.data?.data);
             } catch (error) {
                 console.error(error);
             }

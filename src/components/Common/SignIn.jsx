@@ -220,7 +220,7 @@ function SignIn({ setIsLoginView }) {
         verifyTotp: true
       });
       if (response.data.success) {
-        const { rolesInfo, userInfo, tokens } = response.data.data;
+        const { rolesInfo, userInfo, tokens } = response?.data?.data;
         login();
         localStorage.setItem("userName", userInfo?.firstName + " " + userInfo?.lastName);
         localStorage.setItem("userid", userInfo?.userId);
@@ -271,7 +271,7 @@ function SignIn({ setIsLoginView }) {
       setIs2FaEnable(response?.data?.data?.TwoFA);
       const isMfaRequired = response?.data?.data?.isMfaRequired;
       if (!isMfaRequired) {
-        const { rolesInfo, userInfo, tokens } = response.data.data.data;
+        const { rolesInfo, userInfo, tokens } = response?.data?.data?.data;
         login();
         localStorage.setItem("userName", userInfo?.firstName + " " + userInfo?.lastName);
         localStorage.setItem("userid", userInfo?.userId);
@@ -336,9 +336,9 @@ function SignIn({ setIsLoginView }) {
         verifyUser: values.verifyUser,
         resetTwoFa: values.resetTwoFa
       });
-      const msgId = response.data.data.messageId;
-      const msg = response.data.message;
-      const resCipher = response.data.data.cipher;
+      const msgId = response?.data?.data?.messageId;
+      const msg = response?.data?.message;
+      const resCipher = response?.data?.data?.cipher;
       setCipher(resCipher);
 
       toast.dismiss();
@@ -531,7 +531,7 @@ function SignIn({ setIsLoginView }) {
         </>
       ) : (
         <>
-          <div style={styles.instance}>{ NewInstance ? `Instance: ${NewInstance || "Development"}` : ""}</div>
+          <div style={styles.instance}>{NewInstance ? `Instance: ${NewInstance || "Development"}` : ""}</div>
           <div style={{ ...styles.title, fontFamily: "Poppins" }}>Sign in to your account </div>
           <form onSubmit={formik.handleSubmit}>
             <div className="form-group">
