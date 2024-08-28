@@ -43,7 +43,7 @@ export const PortfolioProvider = ({ children }) => {
 
     // try {
     //   const response = await axios.get(url);
-    //   setPortfolios(response.data.data);
+    //   setPortfolios(response?.data?.data);
     // } catch (error) {
     //   console.error(error);
     // }

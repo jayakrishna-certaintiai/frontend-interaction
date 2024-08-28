@@ -17,7 +17,7 @@ export const UserRoleManagementProvider = ({ children }) => {
         const response = await axios.get(
           `${BaseURL}/api/v1/users/settings/get-roles-info`, Authorization_header()
         );
-        setUserRolesInfo(response.data.data);
+        setUserRolesInfo(response?.data?.data);
       } catch (error) {
         console.error(error);
       }

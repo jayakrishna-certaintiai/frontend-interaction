@@ -56,7 +56,7 @@ export const ContactProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setContactData(response.data.data);
+      setContactData(response?.data?.data);
       setLoading(false);
     } catch (error) {
       setError(error);
