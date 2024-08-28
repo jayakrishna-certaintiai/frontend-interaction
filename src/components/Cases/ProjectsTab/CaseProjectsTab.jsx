@@ -26,6 +26,7 @@ import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Authorization_header } from "../../../utils/helper/Constant";
+// import FlagProjectsModal from "../../Common/FlagProjectsModal";
 
 const styles = {
   flexBoxItem: {
@@ -144,7 +145,15 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
+  const [flagModalOpen, setFlagModalOpen] = useState(false);
 
+  const handleFlagModalClose = () => {
+    setFlagModalOpen(false);
+  };
+
+  const handleFlagModalOpen = () => {
+    setFlagModalOpen(true);
+  }
 
   const handleSubmenuClick = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -290,10 +299,11 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
             }
             sx={{
               ...styles.inputBase,
-              width: "40%",
+              width: "30%",
               alignItems: "right"
             }}
           />
+          <Box sx={{display: "flex", gap: "2rem"}}>
           <Button
             variant="contained"
             sx={styles.uploadButtonStyle}
@@ -301,6 +311,14 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
           >
             + Projects
           </Button>
+          {/* <Button
+            variant="contained"
+            sx={styles.uploadButtonStyle}
+            onClick={() => handleModalClose()}
+          >
+            Flag Projects
+          </Button> */}
+          </Box>
         </Box>
         <Box sx={{ px: 2 }}>
           <TableContainer sx={{ height: 300 }}>
@@ -519,6 +537,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
         </Box>
+        {/* <FlagProjectsModal open={flagModalOpen} handleClose={handleFlagModalClose} /> */}
         <Toaster />
       </Paper>
     </>

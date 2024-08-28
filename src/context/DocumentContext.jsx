@@ -4,6 +4,7 @@ import axios from "axios";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
+import toast from "react-hot-toast";
 
 export const DocumentContext = createContext();
 
@@ -41,7 +42,8 @@ export const DocumentProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       setDocuments(response?.data?.data);
     } catch (error) {
-      if (error?.response?.data?.logout === true) {
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
         logout();
       }
       console.error("Failed to fetch documents:", error);

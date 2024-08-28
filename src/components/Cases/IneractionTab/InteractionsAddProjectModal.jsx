@@ -28,6 +28,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import ContactTableCell from "../../Common/ContactTableCell";
 import { CaseContext } from "../../../context/CaseContext";
+import { color } from "highcharts";
 
 const styles = {
     flexBoxItem: {
@@ -111,7 +112,7 @@ const styles = {
     cellStyle: {
         whiteSpace: "nowrap",
         borderRight: "1px solid #ddd",
-        textAlign: "center",
+        textAlign: "left",
         fontSize: "13px",
         py: 1,
     },
@@ -306,7 +307,7 @@ const InteractionsAddProjectModal = ({ getSelectedInteractions, interactionData 
                                 >
                                     Status
                                 </TableCell>
-                                <TableCell
+                                {/* <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
                                         textAlign: "left",
@@ -323,7 +324,7 @@ const InteractionsAddProjectModal = ({ getSelectedInteractions, interactionData 
                                     }}
                                 >
                                     Response Date
-                                </TableCell>
+                                </TableCell> */}
                                 <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
@@ -367,12 +368,12 @@ const InteractionsAddProjectModal = ({ getSelectedInteractions, interactionData 
                                                     />
                                                 </div>
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>{row.interactionsIdentifier}</TableCell>
+                                            <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>{row.interactionsIdentifier}</TableCell>
                                             {/* <ProjectTableCell id={row?.interactionId} name={`${row?.interactionsIdentifier}`} /> */}
                                             <TableCell sx={styles?.cellStyle}>
-                                                {(row?.projectId || "")}
+                                                {(row?.projectCode || "")}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>
                                                 {(row?.projectName || "")}
                                             </TableCell>
                                             {/* <TableCell sx={styles?.cellStyle}>
@@ -388,12 +389,12 @@ const InteractionsAddProjectModal = ({ getSelectedInteractions, interactionData 
                                                     : ""}
 
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.sentDate || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.responseDate || "")}
-                                            </TableCell>
+                                            </TableCell> */}
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.sentTo || "")}
                                             </TableCell>

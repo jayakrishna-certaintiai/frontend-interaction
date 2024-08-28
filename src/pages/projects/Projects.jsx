@@ -15,6 +15,7 @@ import {
   getTimeDifference,
 } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { SheetsContext, projectsSheets } from "../../context/SheetsContext";
 
 const chartPaperStyle = {
   p: 1,
@@ -33,7 +34,7 @@ const layoutBoxStyle = {
 };
 
 function Projects() {
-  const { projects } = useContext(ProjectContext);
+  const { projects, fetchProjects } = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
   const [projectTtc, setProjectTtc] = useState(null);
   const [projectUnc, setProjectUnc] = useState(null);
@@ -42,6 +43,9 @@ function Projects() {
   const [uncertainHours, setUncertainHours] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [labelObj, setLabelObj] = useState(null);
+  const { fetchProjectsSheets, projectsSheets } = useContext(SheetsContext);
+  const [selectedTab, setSelectedTab] = useState("");
+  // const [sheets, setSheets] = useState("");
 
   const fetchProjectKPIData = async () => {
     try {
@@ -60,6 +64,24 @@ function Projects() {
       console.error(error);
     }
   };
+
+  useEffect(() => {
+
+  }, [selectedTab])
+
+  const getSelectedTab = (tabName) => {
+    setSelectedTab(tabName);
+  }
+
+  useEffect(() => {
+    console.log(selectedTab);
+    
+    if (selectedTab === "Uploaded Sheets") {
+    fetchProjectsSheets();
+    } else if (selectedTab === "All Projects") {
+      fetchProjects();
+    }
+  }, [Authorization_header, selectedTab])
 
   useEffect(() => {
     fetchProjectKPIData();
@@ -101,9 +123,9 @@ function Projects() {
       {useHasAccessToFeature("F013", "P000000008") && (
         <Paper
           sx={{
-            width: "98%",
+            width: "98.5%",
             mx: "auto",
-            mt: 2,
+            mt: 1,
             borderRadius: "25px",
             mb: 3,
             boxShadow: "0px 3px 6px #0000001F",
@@ -111,6 +133,8 @@ function Projects() {
         >
           <ProjectsTableStack
             latestUpdateTime={latestUpdateTime?.difference}
+            getSelectedTab={getSelectedTab}
+            projectsSheets={projectsSheets}
           />
         </Paper>
       )}

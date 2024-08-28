@@ -26,8 +26,8 @@ const styles = {
   inputBase: {
     borderRadius: "20px",
     height: "40px",
-    border: "1px solid #E4E4E4",
-    pl: 1,
+    // border: "1px solid #E4E4E4",
+    // pl: 1,
     mb: 0.5,
   },
 };

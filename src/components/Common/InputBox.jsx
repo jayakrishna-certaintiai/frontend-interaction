@@ -17,8 +17,18 @@ function InputBox({
     inputBase: {
       borderRadius: "20px",
       height: "32px",
-      border: "1px solid #E4E4E4",
+      border: "0.1px solid #E4E4E4",
       pl: 1,
+      mb: 0.5,
+      width: width,
+      mx: 0,
+    },
+    inputBase2: {
+      // borderRadius: "20px",
+      borderStyle: "hidden",
+      height: "32px",
+      // border: "0.1px solid #E4E4E4",
+      // pl: 1,
       mb: 0.5,
       width: width,
     },
@@ -40,23 +50,26 @@ function InputBox({
           <span style={{ ...styles.label, color: "#FD5707" }}>*</span>
         )}
       </InputLabel>
+     
+    
       <InputBase
         type={type}
-        sx={styles.inputBase}
+        sx={{...(formik?.values[name] ? styles.inputBase2 : styles.inputBase), textTransform: "none"}}
         disabled={disabled}
-        value={formik.values[name]}
-        onChange={formik.handleChange}
+        value={formik?.values[name]}
+        onChange={formik?.handleChange}
         inputProps={inputProps}
         placeholder={
-          label.length > 13
-            ? `Enter ${label.slice(0, 13)}...`
-            : `Enter ${label}`
+          // label.length > 13
+          //   ? `Enter ${label.slice(0, 13)}...`
+          //   : `Enter ${label}`
+          ""
         }
         name={name}
       />
-      {formik.touched[name] && Boolean(formik.errors[name]) ? (
+      {formik?.touched[name] && Boolean(formik?.errors[name]) ? (
         <p style={{ color: "red" }}>
-          {formik.touched[name] && formik.errors[name]}
+          {formik?.touched[name] && formik?.errors[name]}
         </p>
       ) : null}
     </Box>

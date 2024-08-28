@@ -1,5 +1,6 @@
 import { Box, Button, Modal, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from "@mui/material";
 import Certainityaiicon from '../../../assets/Certainityai-icon.png';
+import { useEffect } from "react";
 
 
 
@@ -33,7 +34,11 @@ const style = {
 
 
 
-const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelectedProjects, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose }) => {
+const SurveysMailSendModal = ({ handleSendMail, selectedProjects, detailedSelectedProjects, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose, detailedSelectedSurveyIds, purpose }) => {
+    useEffect(() => {
+        console.log(detailedSelectedSurveyIds);
+        
+    }, [detailedSelectedSurveyIds])
 
     return (
         <Modal
@@ -42,12 +47,13 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelecte
                 handleConfimationModalClose();
             }}
         >
+            
             <Box sx={style.modalStyle}>
                 <Box sx={{ borderRadius: "20px" }}><img src={Certainityaiicon} alt="image-certainity" width="60px" style={{ borderRadius: "12px" }} /></Box>
 
                 <Box sx={{ marginTop: "10px" }}>
                     <Paper sx={{ padding: "10px", overflow: "hidden" }}>
-                        <Typography sx={{ marginLeft: "2%", fontWeight: 800, color:"#00A398" }}>Total Projects : {selectedProjects.length}</Typography>
+                        <Typography sx={{ marginLeft: "2%", fontWeight: 800, color: "#00A398" }}>Total Projects : {selectedProjects.length}</Typography>
                         <TableContainer sx={{ borderRadius: "5px", maxHeight: 440 }}>
                             <Table sx={{ minWidth: 450, width: 450, margin: "auto" }} aria-label="simple table">
                                 <TableHead sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
@@ -61,10 +67,10 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelecte
                                         <TableRow
                                             key={row?.projectId}
                                         >
-                                            <TableCell align="left" sx={{...style.cellStyle, borderLeft: "1px solid #ddd"}}>
+                                            <TableCell align="left" sx={{ ...style.cellStyle, borderLeft: "1px solid #ddd" }}>
                                                 {row?.projectName || ""}
                                             </TableCell>
-                                            <TableCell align="right" sx={{...style.cellStyle}}>{row?.projectId || 0}</TableCell>
+                                            <TableCell align="right" sx={{ ...style.cellStyle }}>{row?.projectCode || 0}</TableCell>
                                         </TableRow>
                                     ))}
                                 </TableBody>
@@ -76,7 +82,11 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects,detailedSelecte
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
                     <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
                     <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={() => {
-                        handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects);
+                        if (purpose === "Reminder") {
+                            handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects, detailedSelectedSurveyIds);
+                        } else {
+                            handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects);
+                        }
                         handleConfimationModalClose();
                         handleClose();
                     }}>Send</Button>

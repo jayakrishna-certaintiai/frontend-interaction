@@ -328,7 +328,6 @@ function SpocModalForm({
                             }}
                         />
                     </IconButton>
-                    {console.log("Projects' list in SpocModalForm :", projects)}
                 </Box>
                 <form onSubmit={() => { console.success("submitted"); }}>
                     <Box sx={{ height: '90%' }}>

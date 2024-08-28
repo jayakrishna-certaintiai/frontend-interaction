@@ -1,11 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { TableBody, TableRow, TableCell } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { VscFilePdf } from "react-icons/vsc";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
-import { getType } from "../../utils/helper/GetType";
-import { iconMapping } from "../../utils/icons/IconMapping";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -47,7 +43,6 @@ function DocumentTableBody({ filledRows }) {
               {row?.documentName || ""}
               {/* </a> */}
             </TableCell>
-            {/* <TableCell sx={cellStyle}>{row?.relatedTo || ""}</TableCell> */}
             <TableCell sx={cellStyle}>
               <Link>
                 {row?.relatedTo
@@ -58,13 +53,11 @@ function DocumentTableBody({ filledRows }) {
                   : ""}
               </Link>
             </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.aistatus || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.modifiedBy || ""}</TableCell>
-            {/* <TableCell sx={cellStyle}>
-              {<MoreVertIcon sx={{ color: "#9F9F9F" }} />}
-            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.modifiedBy || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

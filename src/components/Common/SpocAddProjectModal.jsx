@@ -229,7 +229,7 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 <InputLabel sx={styles.label}>
-                    Choose Interactions
+                    Choose Projects
                 </InputLabel>
                 <InputBase
                     type="text"
@@ -392,20 +392,12 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.projectName || "")}
                                             </TableCell>
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {(row?.companyName || "")}
                                             </TableCell>
-                                            {/* <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
-                                                {(row?.accountingYear || "")}
-                                            </TableCell> */}
-                                            <TableCell sx={{...styles?.cellStyle, textAlign: "left"}}>
-                                                {/* {(+row?.accountingYear + 1 || "")} */}
-                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                                                {row?.accountingYear ? `FY ${row?.accountingYear}-${+((row?.accountingYear).toString().slice(-2)) + 1}` : ""}
                                             </TableCell>
-                                            {/* <TableCell sx={styles?.cellStyle}>
-                                                {(row?.status || "")}
-                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 3}-${(+(row?.accountingYear) - 2).toString().slice(-2)}` : ""}
-                                            </TableCell> */}
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
 
                                                 {row.spocName || ""}
@@ -730,7 +722,7 @@ export default SpocAddProjectModal;
 //                                         onChange={(e) => {
 //                                             // handleSurveySelectAllClick(e);
 //                                             handleSelectAllProjects(e?.target?.checked);
-//                                             console.log("header :",e.target.checked);
+//
 //                                             if (e?.target?.checked) {
 //                                                 projects.forEach(pr => {
 //                                                     const el = document.getElementById(pr.projectId);
@@ -826,8 +818,7 @@ export default SpocAddProjectModal;
 //                                                         id={row.projectId}
 //                                                         onChange={(event) => {
 //                                                             // handleClick(event, row.projectId, row);
-//                                                             console.log("Row: ", event?.target?.checked);
-//                                                             // console.log("Row2: ", event?.target?.value);
+//
 //                                                             handleSelectedProjects(row.projectId, event?.target?.checked)
 //                                                             // handleClick(event, row);
 //                                                         }}

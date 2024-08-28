@@ -11,6 +11,7 @@ import { useAuthContext } from "../../context/AuthProvider";
 import { NotificationContext } from "../../context/NotificationContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { Authorization_header } from "../../utils/helper/Constant";
+import toast from "react-hot-toast";
 
 const paperContainerStyle = {
   width: "98%",
@@ -46,7 +47,7 @@ const layoutBoxStyle = {
   width: "98%",
   mx: "auto",
   display: "flex",
-  mt: 2,
+  mt: 1,
   gap: "20px",
 };
 
@@ -110,8 +111,13 @@ function Home() {
         //   response1.data.data?.projectsClaim?.totalUncertainHours
         // );
       } catch (error) {
-        if (error?.response?.data?.logout === true) {
+        console.error("error message :", error?.response?.data?.message);
+        if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+          toast.error("Session expired, you need to login again");
           logout();
+        }
+        if (error) {
+
         }
         console.error(error);
       }
@@ -142,6 +148,7 @@ function Home() {
         setData(response.data.data);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
+          toast.error("Session expired, you need to login again");
           logout();
         }
         console.error(error);

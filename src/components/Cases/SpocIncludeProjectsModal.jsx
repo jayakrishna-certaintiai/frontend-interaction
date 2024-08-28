@@ -160,7 +160,6 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
     }
 
     const getFilteredProjects = (filteredProjects) => {
-        // console.log(filteredProjects);
         setFilteredProjects(filteredProjects);
     }
 
@@ -187,18 +186,12 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
 
     const handleUpdateSpocDetails = async () => {
         const apiUrl = `${BaseURL}/api/v1/contacts/update-spoc`;
-        // console.log('====================================');
-        // console.log("Selected Projects :", selectedProjects);
-        // console.log('====================================');
         const data = {
             purpose: updatePurpose.slice(0, -1).toUpperCase(),
             ids: selectedProjects,
             spocName: spocDetails.spocName,
             spocEmail: spocDetails.spocEmail,
         };
-        // console.log('====================================');
-        // console.log("data to be requested :", data);
-        // console.log('====================================');
 
         toast.promise((async () => {
             const response = await axios.post(apiUrl, data, Authorization_header());
@@ -214,7 +207,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
         }
     )
 
-        // console.log(`Updated with following Data \n SPOC Name : ${spocDetails.spocName} \n SPOC Email : ${spocDetails.spocEmail} \n update purpose : ${updatePurpose.slice(0, -1).toUpperCase()} \n IDs: ${selectedProjects}`);
+       
         setSelectedProjects([]);
     }
 

@@ -23,6 +23,7 @@ import { ContactContext } from "../../context/ContactContext";
 import { ActivityContext } from "../../context/ActivityContext";
 import UserManagementFilters from "../Settings/UserManagement/UserManagementFilters";
 import { UserManagementContext } from "../../context/UserManagementContext";
+import { EmployeeContext } from "../../context/EmployeeContext";
 
 const styles = {
   drawerPaper: {
@@ -148,6 +149,12 @@ function FilterPanel({
     triggerContactClearFilters,
     setIsContactFilterApplied,
   } = useContext(ContactContext);
+  const {
+    employeeFilterState,
+    setEmployeeFilterState,
+    triggerEmployeeClearFilters,
+    setIsEmployeeFilterApplied,
+  } = useContext(EmployeeContext);
   const {
     activityFilterState,
     setActivityFilterState,
@@ -600,7 +607,7 @@ function FilterPanel({
             p: 2,
           }}
         >
-          {page === "project" && <ProjectFilters clientData={clientList} />}
+          {(page === "project" || page === "company") && <ProjectFilters clientData={clientList} />}
 
           {page === "portfolio" && <PortfolioFilters clientData={clientList} />}
           {page === "document" && (

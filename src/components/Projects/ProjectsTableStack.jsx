@@ -15,6 +15,9 @@ import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SpocModalForm from "../Common/SpocModalForm";
+import ProjectsAddModal from "./ProjectsAddModal";
+import SheetsListing from "../Common/SheetsListing";
+import { SheetsContext } from "../../context/SheetsContext";
 
 const tableData = {
   columns: [
@@ -57,16 +60,17 @@ const styles = {
 }
 
 
-function ProjectsTableStack({ latestUpdateTime }) {
+function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }) {
   const {
     projects,
     fetchProjects,
     projectFilterState,
     setCurrentState,
     currentState,
-    loading
+    loading,
+
   } = useContext(ProjectContext);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -80,16 +84,45 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const [showSendUpdates, setShowSendupdates] = useState(false);
   const [spocProjects, setSpocProjects] = useState([]);
   const [selectedProjectIds, setSelectedProjectIds] = useState([]);
+  const { fetchProjectsSheets } = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
+  const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
+  // const projectNavs = [
+  //   { name: "All Projects", isAuth: true },
+  //   { name: "Uploaded Sheets", isAuth: true }
+  // ];
+  const [selectedTab, setSelectedTab] = useState("All Projects");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
+  const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
+  // const [company, setCompany] = useState("");
+
+  useEffect(() => {
+    let i = 0;
+    let newSheets = [];
+    for (; i < projectsSheets.length; i++) {
+      newSheets.push(projectsSheets[i]);
+    }
+    for (; i < itemsPerPage; i++) {
+      let obj = {};
+      for (let key in projectsSheets[0]) {
+        obj[key] = "";
+      }
+      newSheets.push(obj);
+    }
+    setSheetsToBeShown(newSheets);
+  }, [itemsPerPage])
 
   const handleUpdateSpockData = (spName, spMail) => {
     setSpockName(spName);
     setSpockEmail(spMail);
+  }
+
+  const handleSelectedTab = (name) => {
+    setSelectedTab(name);
   }
 
   const handleSendMail = async ({ updateIds }) => {
@@ -168,20 +201,23 @@ function ProjectsTableStack({ latestUpdateTime }) {
     }
   };
 
-  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
+  const totalPagesProjects = Math.ceil(filteredRows?.length / itemsPerPage);
+  const totalPagesSheets = Math.ceil(projectsSheets?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
-    setCurrentPage(newPage);
+    setCurrentPageProjects(newPage);
+
   };
 
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
-    setCurrentPage(1); // Reset to first page when items per page changes
+    // setMinRows(items)
+    setCurrentPageProjects(1); // Reset to first page when items per page changes
   };
 
   const currentData = filteredRows?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
+    (currentPageProjects - 1) * itemsPerPage,
+    currentPageProjects * itemsPerPage
   );
 
   while (currentData?.length < itemsPerPage) {
@@ -191,6 +227,16 @@ function ProjectsTableStack({ latestUpdateTime }) {
   const handleUploadClick = () => {
     setModalOpen(true);
   };
+
+
+  const handleProjectsUploadClick = () => {
+    setShowAddProjectsModal(true);
+  }
+
+  const handleProjectsUploadClose = () => {
+    setShowAddProjectsModal(false);
+  }
+
   const handleSendUpdatesClick = (val) => {
     setUpdateIds([]);
     if (updatePurpose === 'updates') {
@@ -232,7 +278,8 @@ function ProjectsTableStack({ latestUpdateTime }) {
           task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
-      setCurrentPage(1);
+      setCurrentPageProjects(1);
+
     }
   }, [projects, search]);
 
@@ -312,6 +359,39 @@ function ProjectsTableStack({ latestUpdateTime }) {
         });
     }
   }, [pinStates]);
+
+  useEffect(() => {
+    getSelectedTab(selectedTab);
+    setCurrentPageProjects(1)
+  }, [selectedTab])
+
+  const handleUploadProject = async (values) => {
+    const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${values.companyId}/projects-upload`;
+
+    const data = {
+      companyId: values.companyId,
+      projects: values.file,
+    };
+    toast.loading("Uploading projects sheet....");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        }
+      });
+      handleProjectsUploadClose();
+      fetchProjectsSheets();
+      toast.dismiss();
+      toast.success(response?.data?.message || "Projects uploaded successfully");
+    } catch (error) {
+      console.error(error);
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload projects sheet.");
+    }
+  };
   return (
     <>
       <Box>
@@ -323,13 +403,15 @@ function ProjectsTableStack({ latestUpdateTime }) {
         }
         btnName={"New Project"}
         btnName2={"Update SPOC"}
+        btnName3={"Upload Projects"}
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}
-        currentPage={currentPage}
+        currentPage={currentPageProjects}
         itemsPerPage={itemsPerPage}
         onUploadClick={handleUploadClick}
         onUploadClick2={handleSendUpdatesClick}
+        onUploadClick3={handleProjectsUploadClick}
         onSearch={handleSearch}
         items={["All Projects", "Recently Viewed"]}
         latestUpdateTime={latestUpdateTime}
@@ -340,18 +422,33 @@ function ProjectsTableStack({ latestUpdateTime }) {
         onSelectedItem={handleSelectedHeaderItem}
         isPinnedState={pinStates[currentState]}
         onPinClicked={() => togglePinState(currentState)}
+        // projectNavs={projectNavs}
+        handleSelectedTab={handleSelectedTab}
+        selectedTab={selectedTab}
+        totalSheetsNumber={projectsSheets?.length}
+      />
+      <ProjectsAddModal
+        open={showAddProjectsModal}
+        handleClose={handleProjectsUploadClose}
+        handleSubmit={handleUploadProject}
+        type={"upload"}
       />
       <ProjectModal
         open={modalOpen}
         handleClose={handleModalClose}
         fetchProjectData={fetchProjects}
       />
-      <TableContainer>
+      {/** Add the projects upload modal Open here **/}
+      {selectedTab === "All Projects" && <TableContainer
+        sx={{
+          maxHeight: "82vh",
+          overflowY: "auto",
+        }}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHeader tableData={tableData} />
           {!loading && <ProjectsTableBody
             data={currentData}
-            currentPage={currentPage}
+            currentPage={currentPageProjects}
             itemsPerPage={itemsPerPage}
           />
           }
@@ -380,12 +477,14 @@ function ProjectsTableStack({ latestUpdateTime }) {
             No projects found.
           </div>
         )}
-      </TableContainer>
+      </TableContainer>}
+      {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
       <CustomPagination
-        currentPage={currentPage}
-        totalPages={totalPages}
+        currentPage={currentPageProjects}
+        totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
+        minRows={20}
       />
       <Toaster />
     </>
