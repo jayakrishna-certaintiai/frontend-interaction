@@ -88,10 +88,10 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
   const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
-  // const projectNavs = [
-  //   { name: "All Projects", isAuth: true },
-  //   { name: "Uploaded Sheets", isAuth: true }
-  // ];
+  const projectNavs = [
+    { name: "All Projects", isAuth: true },
+    { name: "Uploaded Sheets", isAuth: true }
+  ];
   const [selectedTab, setSelectedTab] = useState("All Projects");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
@@ -422,7 +422,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         onSelectedItem={handleSelectedHeaderItem}
         isPinnedState={pinStates[currentState]}
         onPinClicked={() => togglePinState(currentState)}
-        // projectNavs={projectNavs}
+        projectNavs={projectNavs}
         handleSelectedTab={handleSelectedTab}
         selectedTab={selectedTab}
         totalSheetsNumber={projectsSheets?.length}

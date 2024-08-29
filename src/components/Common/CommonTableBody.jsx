@@ -24,7 +24,7 @@ const CommonTableBody = ({ data, currentPage, itemsPerPage }) => {
           <TableCell sx={{ ...styles.cellStyle }}>{row?.sheetId || ""}</TableCell>
           <TableCell sx={{ ...styles.cellStyle, color: "#00A398" }}>
             {row?.sheetName ? (
-              <a 
+              <a
                 href={row?.sheetUrl || "#"} // URL to the file
                 style={{ textDecoration: 'underline', color: "#00A398" }}
               >
@@ -36,11 +36,10 @@ const CommonTableBody = ({ data, currentPage, itemsPerPage }) => {
           <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedBy || ""}</TableCell>
           <TableCell sx={{ ...styles.cellStyle }}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
           <TableCell sx={{ ...styles.cellStyle }}>{row?.status || ""}</TableCell>
-          <TableCell sx={{ ...styles.cellStyle }}>{row?.note || ""}</TableCell>
         </TableRow>
       ))}
 
-     
+
     </TableBody>
   );
 };

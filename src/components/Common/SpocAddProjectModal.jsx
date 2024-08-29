@@ -396,7 +396,7 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
                                                 {(row?.companyName || "")}
                                             </TableCell>
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                                                {row?.accountingYear ? `FY ${row?.accountingYear}-${+((row?.accountingYear).toString().slice(-2)) + 1}` : ""}
+                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${row?.accountingYear.slice(-2)}` : ""}
                                             </TableCell>
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
 

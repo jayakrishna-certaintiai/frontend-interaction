@@ -54,13 +54,12 @@ const inputStyle = {
 };
 const instance = {
   fontSize: "1rem",
-  fontWeight: 100,
+  fontWeight: 150,
   color: "#A0A0A0",
-  // paddingBottom: "8px",
-  // marginTop: "-10px",
   fontFamily: "Poppins, sans-serif",
-  letterSpacing: "2px",
-  marginLeft: "-50px"
+  letterSpacing: "1.5px",
+  marginLeft: "20px",
+  marginBottom: "8px"
 };
 const iconStyle = {
   "&:hover": { color: "#FD5707" },
@@ -209,11 +208,11 @@ function Header() {
             // height="25px"
             width="95px"
           />
+          <div style={instance}>{NewInstance ? `${NewInstance || "Development"}` : ""}</div>
         </div>
-        {/* <div style={instance}>{NewInstance ? `${NewInstance || "Development"}` : ""}</div> */}
-        <div style={instance}>
+        {/* <div style={instance}>
           {NewInstance ? `${NewInstance.charAt(0).toUpperCase() + NewInstance.slice(1) || "Development"}` : ""}
-        </div>
+        </div> */}
         <div style={{ ...divStyle, flex: 2.5 }}>
           {/* <InputBase
             type="text"
