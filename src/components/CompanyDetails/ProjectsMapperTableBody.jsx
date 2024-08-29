@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { TableBody, TableCell, TableRow, TextField } from '@mui/material';
 import { debounce } from 'lodash';
@@ -38,10 +37,10 @@ const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdate
       const error = validateSheetColumnName(value);
       newRows[index].error = error;
     }
-  
+
     setRows(newRows);
     onUpdateRows(newRows);
-  
+
     const debounceUpdateColumns = debounce(() => {
       const newColumn = {
         columnName: newRows[index]?.columnName,
@@ -50,16 +49,16 @@ const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdate
       };
       setUpdateColumns(prevUpdateColumns => [...prevUpdateColumns, newColumn]);
     }, 2000); // 1 second delay
-  
+
     debounceUpdateColumns();
   };
 
   return (
     <TableBody>
       {rows.map((row, rowIndex) => (
-        <TableRow key={rowIndex}>
+        row.sequence !== -1 && <TableRow key={rowIndex}>
           <TableCell sx={{ ...cellStyle, borderLeft: "1px solid #ddd" }}>
-            {rowIndex + 1}
+            {row.sequence}
           </TableCell>
           <TableCell sx={cellStyle}>
             {row.columnName || ""}
@@ -71,9 +70,9 @@ const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdate
                 fullWidth
                 size="small"
                 value={row.sheetColumnName}
-                onChange={(e) =>{
-                   handleInputChange(rowIndex, 'sheetColumnName', e.target.value);
-                  }}
+                onChange={(e) => {
+                  handleInputChange(rowIndex, 'sheetColumnName', e.target.value);
+                }}
                 error={!!row.error}
                 helperText={row.error}
                 sx={{
