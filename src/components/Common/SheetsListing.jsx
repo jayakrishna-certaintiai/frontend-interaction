@@ -6,7 +6,7 @@ import CommonTableBody from './CommonTableBody';
 import CustomPagination from './CustomPagination';
 
 const tableData = {
-    columns: ["Sheet ID", "Sheet Name","Account Name", "Uploaded By", "Uploaded On", "Status", "Note"],
+    columns: ["Sheet ID", "Sheet Name", "Account Name", "Uploaded By", "Uploaded On", "Status"],
     rows: [
         {
             sheetID: "SH_0001",
@@ -32,7 +32,7 @@ const styles = {
     }
 }
 
-const SheetsListing = ( {page, projectsSheets, itemsPerPage} ) => {
+const SheetsListing = ({ page, projectsSheets, itemsPerPage }) => {
     const [currentPage, setCurrentPage] = useState(1);
     // const [itemsPerPage, setItemsPerPage] = useState(20);
     const [sheetsToShow, setSheetsToShow] = useState([]);
@@ -41,10 +41,10 @@ const SheetsListing = ( {page, projectsSheets, itemsPerPage} ) => {
     useEffect(() => {
         let newSheetsList = [];
         let i = 0;
-        for ( ; i < projectsSheets.length; i++) {
+        for (; i < projectsSheets.length; i++) {
             newSheetsList.push(projectsSheets[i]);
-        } 
-        for ( ; i < itemsPerPage; i++) {
+        }
+        for (; i < itemsPerPage; i++) {
             let obj = {};
             for (let key in projectsSheets[0]) {
                 obj[key] = "";
@@ -56,23 +56,23 @@ const SheetsListing = ( {page, projectsSheets, itemsPerPage} ) => {
 
     const handleChangePage = (newPage) => {
         setCurrentPage(newPage);
-      };
+    };
 
-      const handleChangeItemsPerPage = (items) => {
+    const handleChangeItemsPerPage = (items) => {
         // setItemsPerPage(items);
         setCurrentPage(1);
-      };
+    };
 
     return (
         <>
-                <TableContainer>
-                    <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                        <TableHeader tableData={tableData} />
-                 
-                        <CommonTableBody data={sheetsToShow} currentPage={currentPage} itemsPerPage={itemsPerPage} page={page} />
-                    </Table>
-                </TableContainer>
-                {/* <CustomPagination currentPage={currentPage} totalPages={totalPages} changePage={handleChangePage} changeItemsPerPage={handleChangeItemsPerPage} minRows={20} /> */}
+            <TableContainer>
+                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                    <TableHeader tableData={tableData} />
+
+                    <CommonTableBody data={sheetsToShow} currentPage={currentPage} itemsPerPage={itemsPerPage} page={page} />
+                </Table>
+            </TableContainer>
+            {/* <CustomPagination currentPage={currentPage} totalPages={totalPages} changePage={handleChangePage} changeItemsPerPage={handleChangeItemsPerPage} minRows={20} /> */}
         </>
     )
 }
