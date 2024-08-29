@@ -161,7 +161,6 @@ function Documents({
       </Box>
       <Box>
         <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
-          {console.log("table data documents, ", tableData)}
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
             <DocumentTableBody filledRows={data} />

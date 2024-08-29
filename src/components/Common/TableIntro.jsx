@@ -109,10 +109,6 @@ function TableIntro({
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
 
-  useEffect(() => {
-    console.log("selected tab :", selectedTab);
-  }, [selectedTab])
-
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);

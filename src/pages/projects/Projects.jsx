@@ -74,8 +74,6 @@ function Projects() {
   }
 
   useEffect(() => {
-    console.log(selectedTab);
-    
     if (selectedTab === "Uploaded Sheets") {
     fetchProjectsSheets();
     } else if (selectedTab === "All Projects") {
