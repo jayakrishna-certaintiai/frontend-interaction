@@ -403,7 +403,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         }
         btnName={"New Project"}
         btnName2={"Update SPOC"}
-        btnName3={"Upload Projects"}
+        btnName3={"Upload"}
         page={"project"}
         data={projects}
         totalItems={filteredRows?.length || 0}

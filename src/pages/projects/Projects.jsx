@@ -65,10 +65,6 @@ function Projects() {
     }
   };
 
-  useEffect(() => {
-
-  }, [selectedTab])
-
   const getSelectedTab = (tabName) => {
     setSelectedTab(tabName);
   }

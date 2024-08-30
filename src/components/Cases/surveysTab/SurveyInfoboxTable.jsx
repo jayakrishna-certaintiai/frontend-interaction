@@ -81,7 +81,7 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Total Surveys (Not Sent)</TableCell>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Total Responses Received</TableCell>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Total Reminders Sent</TableCell>
-                                <TableCell sx={{ ...styles.tableHeadCell }}>Percentage Responses Received</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Responses Received %</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -120,7 +120,7 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
                                 </TableCell>
                                 <TableCell sx={{ ...styles.tableCell }}>
                                     {/* {(caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false ? caseSurveyDetails?.totalResponsesReceived : 0) * 100 / (caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false ? caseSurveyDetails?.totalSurveysSent : 100) } */}
-                                    {responsePercentage = isNaN(responsePercentage) || !isFinite(responsePercentage) ? 0 : responsePercentage}
+                                    {responsePercentage = isNaN(responsePercentage) || !isFinite(responsePercentage) ? 0 : parseFloat(responsePercentage.toFixed(2))}
                                 </TableCell>
                             </TableRow>
                         </TableBody>
