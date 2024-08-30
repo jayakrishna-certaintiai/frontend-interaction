@@ -172,6 +172,7 @@ function TableIntro({
       "&:hover": {
         backgroundColor: "#00A398",
       },
+   
     },
     iconStyle: { fontSize: "17px", marginRight: "3px" },
   };
@@ -422,7 +423,7 @@ function TableIntro({
             <>
 
               {(page === "project") &&
-                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{(page === "project") && (
+                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px:2, py:0.8, my:-0.1 }} onClick={onUploadClick3}>{(page === "project") && (
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnName3}</Button>} </>)}
 
