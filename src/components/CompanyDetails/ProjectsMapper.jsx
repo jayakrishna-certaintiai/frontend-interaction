@@ -169,8 +169,8 @@ const ProjectsMapper = ({ companyId, selectedTab }) => {
         >
           <Box sx={styles.upperBox}>
             <Box>
-              <Typography sx={styles.updateInfo}>Updated {}</Typography>
-              <Typography sx={styles.updateInfo}>Updated by: {}</Typography>
+              {/* <Typography sx={styles.updateInfo}>Updated {}</Typography>
+              <Typography sx={styles.updateInfo}>Updated by: {}</Typography> */}
             </Box>
             <Box style={{ display: "flex", gap: "10px" }}>
               {editMode ? (
