@@ -15,7 +15,6 @@ export const WagesProvider = ({ children }) => {
         try {
             const api = `${BaseURL}/api/v1/contacts/${companyId}/get-employee-mapper`
             const response = await axios.get(api, Authorization_header());
-            console.warn("get warning of response", response?.data?.data?.employeesMapperValues);
             setEmployeesMapperData(response?.data?.data?.employeesMapperValues)
         } catch (error) {
             console.error(error);
@@ -27,7 +26,6 @@ export const WagesProvider = ({ children }) => {
         const api = `${BaseURL}/api/v1/contacts/${companyId}/employee-mapper`
         try {
             const response = await axios.post(api, values, Authorization_header());
-            console.warn("post warning of response :", response);
         } catch (error) {
             console.error(error);
         }
@@ -47,7 +45,6 @@ export const WagesProvider = ({ children }) => {
         try {
             const api = `${BaseURL}/api/v1/contacts/${companyId}/get-wages-mapper`;
             const response = await axios.get(api, Authorization_header());
-            console.warn("get warning of response", response?.data?.data?.wagesMapperValues);
             setWagesMapperData(response?.data?.data?.wagesMapperValues);
         } catch (error) {
             console.error(error);
@@ -60,7 +57,6 @@ export const WagesProvider = ({ children }) => {
         const api = `${BaseURL}/api/v1/contacts/${companyId}/wages-mapper`;
         try {
             const response = await axios.post(api, values, Authorization_header());
-            console.warn("post warning of response", response);
         } catch (error) {
             console.error(error);
 
@@ -80,7 +76,6 @@ export const WagesProvider = ({ children }) => {
         try {
             const api = `${BaseURL}/api/v1/contacts/${companyId}/get-wages-mapper`;
             const response = await axios.get(api, Authorization_header());
-            console.warn("get warning of response", response?.data?.data?.teamsMapperData);
             setTeamsMapperData(response?.data?.data?.teamsMapperData);
         } catch (error) {
             console.error(error);
@@ -93,7 +88,6 @@ export const WagesProvider = ({ children }) => {
         const api = `${BaseURL}/api/v1/contacts/${companyId}/wages-mapper`;
         try {
             const response = await axios.post(api, values, Authorization_header());
-            console.warn("post warning of response", response);
         } catch (error) {
             console.error(error);
 

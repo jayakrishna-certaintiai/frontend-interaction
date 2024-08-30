@@ -57,8 +57,6 @@ const TeamMembersMapperTableBody = ({ editMode, addTeamsFormik, teamsMapperdata 
                                     type="checkbox"
                                     checked={currentRow.active || false}
                                     onChange={(e) => {
-                                        console.log("e.target.checked:", e.target.checked);
-                                        console.log("currentRows.active", currentRow?.active);
                                         const updatedRows = [...rows]
                                         updatedRows[rowIndex] = { ...updatedRows[rowIndex], active: e.target.checked }
 

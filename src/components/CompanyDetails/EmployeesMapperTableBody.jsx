@@ -42,7 +42,6 @@ const EmployeesMapperTableBody = ({ editMode, addEmployeesFormik, employeesMappe
                                     label=""
                                     value={row.sheetColumn || ""}
                                     onChange={(e) => {
-                                        console.log("e.target.value :", e.target.value);
                                         const updatedRows = [...rows];
                                         updatedRows[rowIndex] = { ...updatedRows[rowIndex], sheetColumn: e.target.value };
                                         addEmployeesFormik.setFieldValue('rows', updatedRows);
@@ -59,8 +58,6 @@ const EmployeesMapperTableBody = ({ editMode, addEmployeesFormik, employeesMappe
                                     type="checkbox"
                                     checked={currentRow.active || false}
                                     onChange={(e) => {
-                                        console.log("e.target.checked :", e.target.checked);
-                                        console.log("currentRow.active", currentRow?.active);
                                         const updatedRows = [...rows];
                                         updatedRows[rowIndex] = { ...updatedRows[rowIndex], active: e.target.checked };
                                         setRows(updatedRows);
