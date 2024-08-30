@@ -67,7 +67,7 @@ const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdate
             {editMode ? (
               <TextField
                 variant="outlined"
-                fullWidth
+                
                 size="small"
                 value={row.sheetColumnName}
                 onChange={(e) => {
@@ -89,14 +89,18 @@ const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdate
             )}
           </TableCell>
           <TableCell sx={cellStyle}>
-            {editMode && row.status !== "mandatory" ? (
+            {editMode ? (
               <input
                 type="checkbox"
                 color='success'
-                checked={row.status === "active"}
-                onChange={(e) => handleInputChange(rowIndex, 'status', e.target.checked ? "active" : "inactive")}
+                checked={row.status === "active" || row.status === "mandatory"}
+                disabled={row.status === "mandatory"} 
+                onChange={(e) => {
+                  row.status !== "mandatory" && handleInputChange(rowIndex, 'status', e.target.checked ? "active" : "inactive")
+                }
+              }
               />
-            ) : row.status === "active" ? 'Yes' : 'No'}
+            ) : row.status === "active" || row.status === "mandatory" ? 'Yes' :  'No'}
           </TableCell>
         </TableRow>
       ))}
