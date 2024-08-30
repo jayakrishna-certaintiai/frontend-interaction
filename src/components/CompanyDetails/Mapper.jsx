@@ -10,9 +10,9 @@ const Mapper = ({ companyId }) => {
     const [selectedTab, setSelectedTab] = useState("Projects");
     const arr = [
         { name: "Projects", isAuth: useHasAccessToFeature("F010", "P000000003") },
-        { name: "Employees", isAuth: useHasAccessToFeature("F010", "P000000003") },
-        { name: "Wages", isAuth: useHasAccessToFeature("F010", "P000000003") },
-        { name: "Team Members", isAuth: useHasAccessToFeature("F010", "P000000003") },
+        // { name: "Employees", isAuth: useHasAccessToFeature("F010", "P000000003") },
+        // { name: "Wages", isAuth: useHasAccessToFeature("F010", "P000000003") },
+        // { name: "Team Members", isAuth: useHasAccessToFeature("F010", "P000000003") },
     ]
 
     const handleSelectedTab = (tab) => {
