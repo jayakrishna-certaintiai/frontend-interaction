@@ -70,7 +70,6 @@ const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdate
                 width="20rem"
                 size="small"
                 value={row.sheetColumnName}
-                
                 onChange={(e) => {
                   handleInputChange(rowIndex, 'sheetColumnName', e.target.value);
                 }}
