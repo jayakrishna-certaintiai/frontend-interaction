@@ -2,7 +2,7 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import { Box, Drawer, Typography } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { DocumentContext } from "../../context/DocumentContext";
-import CompanyFilters from "../Companies/CompanyFilters";
+// import CompanyFilters from "../Companies/CompanyFilters";
 import DocumentFilters from "../Documents/DocumentFilters";
 import ActionButton from "../FilterComponents/ActionButton";
 // import TitleSelector from "../FilterComponents/TitleSelector";
@@ -11,7 +11,7 @@ import { ClientContext } from "../../context/ClientContext";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import PortfolioFilters from "../Portfolios/PortfolioFilters";
-import ProjectFilters from "../Projects/ProjectFilters";
+// import ProjectFilters from "../Projects/ProjectFilters";
 import WorkbenchFilters from "../Reconciliations/WorkbenchFilters";
 import { FilterListContext } from "../../context/FiltersListContext";
 import TimesheetFilters from "../Timesheets/TimesheetFilter";
@@ -24,6 +24,11 @@ import { ActivityContext } from "../../context/ActivityContext";
 import UserManagementFilters from "../Settings/UserManagement/UserManagementFilters";
 import { UserManagementContext } from "../../context/UserManagementContext";
 import { EmployeeContext } from "../../context/EmployeeContext";
+import CompanyFilters from "../Projects/CompanyFilters";
+import { Authorization_header } from "../../utils/helper/Constant";
+import axios from "axios";
+import { BaseURL } from "../../constants/Baseurl";
+import toast from "react-hot-toast";
 
 const styles = {
   drawerPaper: {
@@ -106,6 +111,7 @@ function FilterPanel({
   onApplyFilters,
 }) {
   const { clientList } = useContext(FilterListContext);
+  const [companySortParam, setCompanySortParam] = useState({ sortField : "", sortOrder: "" });
   const {
     docFilterState,
     setDocFilterState,
@@ -124,12 +130,14 @@ function FilterPanel({
     setProjectFilterState,
     triggerProjectClearFilters,
     setIsProjectFilterApplied,
+    // applySort,
   } = useContext(ProjectContext);
   const {
     clientFilters,
     setClientFilters,
     setIsClientFilterApplied,
     triggerClientClearFilters,
+    applySort,
   } = useContext(ClientContext);
   const {
     timesheetFilterState,
@@ -190,6 +198,10 @@ function FilterPanel({
       };
     }
   }, [docFilterState]);
+
+  const getCompanySortParams = ({sortField, sortOrder}) => {
+    setCompanySortParam({sortField: sortField, sortOrder: sortOrder});
+  }
 
   let portfolioOptions;
   useEffect(() => {
@@ -495,6 +507,7 @@ function FilterPanel({
       onApplyFilters({});
       triggerContactClearFilters();
       setIsContactFilterApplied(false);
+      
     }
     if (page === "activity") {
       setActivityFilterState({
@@ -532,6 +545,7 @@ function FilterPanel({
     }
   };
 
+
   const applyFilters = () => {
     if (page === "document") {
       onApplyFilters(documentOptions);
@@ -541,10 +555,12 @@ function FilterPanel({
     }
     if (page === "project") {
       onApplyFilters(projectsOptions);
+
     }
-    // if (page === "company") {
-    //   onApplyFilters(clientOptions);
-    // }
+    if (page === "company") {
+      // onApplyFilters(clientOptions);
+      applySort(companySortParam);
+    }
     if (page === "timesheet") {
       onApplyFilters(timesheetOptions);
     }
@@ -607,7 +623,8 @@ function FilterPanel({
             p: 2,
           }}
         >
-          {(page === "project" || page === "company") && <ProjectFilters clientData={clientList} />}
+          {/*(page === "project" || page === "company") && <ProjectFilters clientData={clientList} />*/}
+          {(/*page === "project" ||*/ page === "company") && <CompanyFilters clientData={clientList} getCompanySortParams={getCompanySortParams} />}
 
           {/* {page === "portfolio" && <PortfolioFilters clientData={clientList} />} */}
           {page === "document" && (

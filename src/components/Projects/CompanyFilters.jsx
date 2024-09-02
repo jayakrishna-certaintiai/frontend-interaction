@@ -18,7 +18,7 @@ import AccYearSelector from "../FilterComponents/AccYearSelector";
 import CompanySelector from "../FilterComponents/CompanySelector";
 // import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 
-function ProjectFilters({ clientData }) {
+function CompanyFilters({ clientData, getCompanySortParams }) {
   const {
     projectFilterState,
     setProjectFilterState,
@@ -30,6 +30,10 @@ function ProjectFilters({ clientData }) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
+
+  useEffect(() => {
+    getCompanySortParams({sortField: sortField, sortOrder: sortOrder})
+  }, [sortField, sortOrder])
 
   useEffect(() => {
     setProjectFilterState({
@@ -115,7 +119,7 @@ function ProjectFilters({ clientData }) {
       <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
 
       {/* Expandable Sorts Section */}
-      <Accordion>
+      <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel1a-content"
@@ -123,7 +127,7 @@ function ProjectFilters({ clientData }) {
         >
           <Typography>Sorts</Typography>
         </AccordionSummary>
-        <AccordionDetails>
+        <AccordionDetails sx={{ overflowX: 'hidden' }}>
           {/* Sort Field Selector */}
           <FormControl
             fullWidth
@@ -132,12 +136,13 @@ function ProjectFilters({ clientData }) {
           >
             <InputLabel>Sort Field</InputLabel>
             <Select
+              sx={{ width: '100%' }}
               label="Sort Field"
               value={sortField}
               onChange={(e) => setSortField(e.target.value)}
             >
-              <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
-              <MenuItem value="accountingYear">Accounting Year</MenuItem>
+              {/* <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
+              <MenuItem value="accountingYear">Accounting Year</MenuItem> */}
               <MenuItem value="totalExpense">Total Expense</MenuItem>
               <MenuItem value="rndExpense">R&D Expense</MenuItem>
               <MenuItem value="rndPotential">R&D Potential</MenuItem>
@@ -155,6 +160,7 @@ function ProjectFilters({ clientData }) {
               label="Sort Order"
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value)}
+              sx={{ width: '100%' }}
             >
               <MenuItem value="ascending">Ascending</MenuItem>
               <MenuItem value="descending">Descending</MenuItem>
@@ -166,5 +172,5 @@ function ProjectFilters({ clientData }) {
   );
 }
 
-export default ProjectFilters;
+export default CompanyFilters;
 

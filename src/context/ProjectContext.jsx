@@ -33,6 +33,37 @@ export const ProjectProvider = ({ children }) => {
     setClearProjectFilterTrigger((prev) => !prev);
   };
 
+  function getAccessToken() {
+    const tokens = localStorage.getItem('tokens');
+    const token_obj = JSON.parse(tokens);
+    return token_obj?.accessToken || '';
+  }
+
+  const applySort = async ({ sortField, sortOrder }) => {
+    const url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`;
+    try {
+      toast.loading("Fetching client data");
+      const config = {
+        headers: {
+          Authorization: `Bearer ${getAccessToken()}`,
+        },
+        params: {
+          sortField: sortField,
+          sortOrder: sortOrder,
+        },
+      };
+      const response = await axios.get(url,config)
+      toast.dismiss();
+      console.log("response for fetching clients :", response?.data?.data);
+      setProjects(response?.data?.data);
+      toast.success( response?.data?.message || "Succesfully fetched data");
+    } catch (error) {
+      toast.dismiss();
+      toast.error("Error in fetching client data");
+      console.error("Error in fetching client data : ",error);
+    }
+  }
+
   const fetchProjects = async (options = {}) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
@@ -78,6 +109,7 @@ export const ProjectProvider = ({ children }) => {
         projects,
         timesheetProject,
         fetchProjects,
+        applySort,
         projectFilterState,
         setProjectFilterState,
         triggerProjectClearFilters,

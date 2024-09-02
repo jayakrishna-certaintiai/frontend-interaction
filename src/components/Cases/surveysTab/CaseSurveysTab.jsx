@@ -33,6 +33,7 @@ const styles = {
         color: "#404040",
         fontSize: "14px",
         fontWeight: 600,
+        flexGrow: 1,
     },
     buttonStyle: {
         mr: 1,
