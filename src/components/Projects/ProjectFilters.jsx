@@ -1,11 +1,22 @@
-import { Box } from "@mui/material";
+import {
+  Box,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Select,
+  Typography,
+} from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import { BaseURL } from "../../constants/Baseurl";
 import { ProjectContext } from "../../context/ProjectContext";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
 import CompanySelector from "../FilterComponents/CompanySelector";
-import PortfolioSelector from "../FilterComponents/PortfolioSelector";
+// import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 
 function ProjectFilters({ clientData }) {
   const {
@@ -17,6 +28,8 @@ function ProjectFilters({ clientData }) {
   const [project, setProject] = useState(projectFilterState.project);
   const [accYear, setAccYear] = useState(projectFilterState.accYear);
   const [portfolioList, setPortfolioList] = useState([]);
+  const [sortField, setSortField] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
 
   useEffect(() => {
     setProjectFilterState({
@@ -47,17 +60,18 @@ function ProjectFilters({ clientData }) {
     });
   }, [accYear]);
 
-
-
   const fetchPortfolioList = async () => {
-
     let url;
     if (projectFilterState.companyId.length > 0) {
-      url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios?companyIds=${JSON.stringify(
+      url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+        "userid"
+      )}/get-portfolios?companyIds=${JSON.stringify(
         projectFilterState.companyId
       )}`;
     } else {
-      url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`;
+      url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+        "userid"
+      )}/get-portfolios`;
     }
 
     try {
@@ -77,6 +91,8 @@ function ProjectFilters({ clientData }) {
       setCompany("");
       setProject("");
       setAccYear("");
+      setSortField("");
+      setSortOrder("");
       setProjectFilterState({
         companyId: [],
         portfolioId: [],
@@ -95,17 +111,60 @@ function ProjectFilters({ clientData }) {
         company={company}
         setCompany={setCompany}
       />
-      {/* <PortfolioSelector
-        clients={portfolioList}
-        project={project}
-        setProject={setProject}
-      /> */}
-      <AccYearSelector
-        accountingYear={accYear}
-        setAccountingYear={setAccYear}
-      />
+      
+      <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+
+      {/* Expandable Sorts Section */}
+      <Accordion>
+        <AccordionSummary
+          expandIcon={<ExpandMoreIcon />}
+          aria-controls="panel1a-content"
+          id="panel1a-header"
+        >
+          <Typography>Sorts</Typography>
+        </AccordionSummary>
+        <AccordionDetails>
+          {/* Sort Field Selector */}
+          <FormControl
+            fullWidth
+            margin="normal"
+            variant="outlined" // To match existing MUI styling of similar dropdowns
+          >
+            <InputLabel>Sort Field</InputLabel>
+            <Select
+              label="Sort Field"
+              value={sortField}
+              onChange={(e) => setSortField(e.target.value)}
+            >
+              <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
+              <MenuItem value="accountingYear">Accounting Year</MenuItem>
+              <MenuItem value="totalExpense">Total Expense</MenuItem>
+              <MenuItem value="rndExpense">R&D Expense</MenuItem>
+              <MenuItem value="rndPotential">R&D Potential</MenuItem>
+            </Select>
+          </FormControl>
+
+          {/* Sort Order Selector */}
+          <FormControl
+            fullWidth
+            margin="normal"
+            variant="outlined" // To match existing MUI styling of similar dropdowns
+          >
+            <InputLabel>Sort Order</InputLabel>
+            <Select
+              label="Sort Order"
+              value={sortOrder}
+              onChange={(e) => setSortOrder(e.target.value)}
+            >
+              <MenuItem value="ascending">Ascending</MenuItem>
+              <MenuItem value="descending">Descending</MenuItem>
+            </Select>
+          </FormControl>
+        </AccordionDetails>
+      </Accordion>
     </Box>
   );
 }
 
 export default ProjectFilters;
+

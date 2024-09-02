@@ -47,7 +47,7 @@ const styles = {
   tableContainer: {
     width: "100%",
     overflowX: "auto",
-    maxHeight: "20rem",
+    maxHeight: "30rem",
     overflowY: "auto",
   },
   addRowButton: {
@@ -210,7 +210,7 @@ const ProjectsMapper = ({ companyId, selectedTab }) => {
             </Box>
           </Box>
 
-          <Container>
+          <>
             <TableContainer sx={styles.tableContainer}>
               <Table>
                 <MiniTableHeader
@@ -227,7 +227,7 @@ const ProjectsMapper = ({ companyId, selectedTab }) => {
                 />
               </Table>
             </TableContainer>
-          </Container>
+          </>
         </form>
       </Paper>
 

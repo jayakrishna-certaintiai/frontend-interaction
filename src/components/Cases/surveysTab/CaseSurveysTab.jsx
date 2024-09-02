@@ -338,7 +338,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 alignItems: "right"
                             }}
                         />
-                        <Box sx={{ display: "flex", justifyContent: "space-between", width: "23%" }}>
+                        <Box sx={{ display: "flex", justifyContent: "flex-end",gap: "1rem", width: "40%" }}>
                             <Button
                                 variant="contained"
                                 sx={styles.uploadButtonStyle}
@@ -355,14 +355,14 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                             >
                                 Send Surveys
                             </Button>
-                            {/* <Button
+                            <Button
                                 variant="contained"
                                 sx={styles.uploadButtonStyle}
                                 onClick={() => handleUploadClick("Reminder")}
                             // setSelectedEmail={selectedEmail}
                             >
                                 Send Reminder
-                            </Button> */}
+                            </Button>
                         </Box>
                     </Box>
 

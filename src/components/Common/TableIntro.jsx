@@ -471,7 +471,7 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              {/* {!(page === "alerts") && (
+              {!(page === "alerts") && (
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,
@@ -479,12 +479,12 @@ function TableIntro({
                   }}
                   onClick={handleFilterClick}
                 />
-              )} */}
+              )}
             </>
           )}
 
         </Box>
-        {/* {filterPanelOpen && (
+        {filterPanelOpen && (
           <FilterPanel
             handleClose={handleFilterClose}
             open={filterPanelOpen}
@@ -492,7 +492,7 @@ function TableIntro({
             documentType={documentType}
             onApplyFilters={onApplyFilters}
           />
-        )} */}
+        )}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
 
