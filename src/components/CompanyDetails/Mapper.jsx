@@ -27,7 +27,7 @@ const Mapper = ({ companyId }) => {
                     <ProjectsMapper companyId={companyId} selectedTab={selectedTab} />
                 </>
             )}
-            {selectedTab === "Employees" && (
+            {/* {selectedTab === "Employees" && (
                 <>
                     <EmployeesMapper companyId={companyId} selectedTab={selectedTab} />
                 </>
@@ -41,7 +41,7 @@ const Mapper = ({ companyId }) => {
                 <>
                     <TeamMembersMapper companyId={companyId} selectedTab={selectedTab} />
                 </>
-            )}
+            )} */}
         </>
     )
 }

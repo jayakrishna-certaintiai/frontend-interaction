@@ -484,7 +484,7 @@ function TableIntro({
           )}
 
         </Box>
-        {/* {filterPanelOpen && (
+        {filterPanelOpen && (
           <FilterPanel
             handleClose={handleFilterClose}
             open={filterPanelOpen}
@@ -492,7 +492,7 @@ function TableIntro({
             documentType={documentType}
             onApplyFilters={onApplyFilters}
           />
-        )} */}
+        )}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
 
