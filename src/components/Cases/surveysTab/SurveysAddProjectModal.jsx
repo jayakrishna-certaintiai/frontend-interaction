@@ -215,7 +215,6 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                         return task?.already_added === 0;
                     });
                     setCompanyProjects(filterCaseProject);
-                    // console.log("all projects :",response?.data?.data);
                     setFilteredProject(filterCaseProject);
                     setSelected([]);
                     setLoading(false);
@@ -223,7 +222,6 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                 } else if (purpose === "Reminder") {
 
                     setCompanyProjects(caseSurveysList.filter(c => (c?.status === "Sent" || c?.status === "Reminder Sent" || c?.status === "Granted")));
-                    // console.log("All survey list :", reminderProjects);
                     setFilteredProject(caseSurveysList.filter(c => (c?.status === "Sent" || c?.status === "Reminder Sent" || c?.status === "Granted")));
                     setSelected([]);
                     setLoading(false);

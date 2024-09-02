@@ -36,8 +36,6 @@ const style = {
 
 const SurveysMailSendModal = ({ handleSendMail, selectedProjects, detailedSelectedProjects, addNewInteractionFormik, confirmationModalOpen, handleConfimationModalClose, handleClose, detailedSelectedSurveyIds, purpose }) => {
     useEffect(() => {
-        console.log(detailedSelectedSurveyIds);
-        
     }, [detailedSelectedSurveyIds])
 
     return (

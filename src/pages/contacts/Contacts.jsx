@@ -99,13 +99,6 @@ function Contacts() {
     Clients: contactFilterState.company,
     Title: contactFilterState.titleName,
   };
-  // useEffect(() => {
-  //   console.log("Selected Tab :", selectedTab);
-  // }, [selectedTab])
-
-  // useEffect(() => {
-  //   console.log("Selected Tab :", selectedTab);
-  // }, [selectedTab])
 
   useEffect(() => {
     setCurrentState(
@@ -388,7 +381,6 @@ function Contacts() {
     try {
       const tokens = localStorage.getItem('tokens');
       const token_obj = JSON.parse(tokens);
-      console.log("data values :", data);
       const response = await axios.post(apiUrl, data, {
         headers: {
           "Content-Type": "multipart/form-data",

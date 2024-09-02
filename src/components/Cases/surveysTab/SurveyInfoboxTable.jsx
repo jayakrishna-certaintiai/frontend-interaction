@@ -81,14 +81,14 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Total Surveys (Not Sent)</TableCell>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Total Responses Received</TableCell>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Total Reminders Sent</TableCell>
-                                <TableCell sx={{ ...styles.tableHeadCell }}>Percentage Responses Received</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Responses Received %</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
                             <TableRow sx={styles.tableRow}>
-                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
-                                    console.log("tapped on all sent");
-                                    if (caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false && caseSurveyDetails?.totalSurveysSent) {
+
+                                <TableCell sx={{...styles.tableCell, cursor: "pointer"}} onClick={() => {
+                                    if (caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false && caseSurveyDetails?.totalSurveysSent ) {
                                         handleSelectedSurveyType("Sent")
                                     } else {
                                         handleSelectedSurveyType("");
@@ -99,9 +99,8 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
                                 <TableCell sx={{ ...styles.tableCell }}>
                                     {caseSurveyDetails?.totalSurveysNotSent !== undefined && caseSurveyDetails?.totalSurveysNotSent !== null && caseSurveyDetails?.totalSurveysNotSent !== NaN && caseSurveyDetails?.totalSurveysNotSent !== false ? caseSurveyDetails?.totalSurveysNotSent : ""}
                                 </TableCell>
-                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
-                                    console.log("tapped on response recieved");
-                                    if (caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false && caseSurveyDetails?.totalResponsesReceived) {
+                                <TableCell sx={{...styles.tableCell, cursor: "pointer"}} onClick={() => {
+                                    if(caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false && caseSurveyDetails?.totalResponsesReceived) {
                                         handleSelectedSurveyType("Responses Received");
                                     } else {
                                         handleSelectedSurveyType("");
@@ -110,8 +109,7 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
 
                                     {caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false ? caseSurveyDetails?.totalResponsesReceived : ""}
                                 </TableCell>
-                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
-                                    console.log("tapped on total reminder sent");
+                                <TableCell sx={{...styles.tableCell, cursor: "pointer"}} onClick={() => {
                                     if (caseSurveyDetails?.totalRemindersSent !== undefined && caseSurveyDetails?.totalRemindersSent !== null && caseSurveyDetails?.totalRemindersSent !== NaN && caseSurveyDetails?.totalRemindersSent !== false && caseSurveyDetails?.totalRemindersSent) {
                                         handleSelectedSurveyType("Reminder Sent");
                                     } else {
@@ -122,7 +120,7 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
                                 </TableCell>
                                 <TableCell sx={{ ...styles.tableCell }}>
                                     {/* {(caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false ? caseSurveyDetails?.totalResponsesReceived : 0) * 100 / (caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false ? caseSurveyDetails?.totalSurveysSent : 100) } */}
-                                    {responsePercentage = isNaN(responsePercentage) || !isFinite(responsePercentage) ? 0 : responsePercentage}
+                                    {responsePercentage = isNaN(responsePercentage) || !isFinite(responsePercentage) ? 0 : parseFloat(responsePercentage.toFixed(2))}
                                 </TableCell>
                             </TableRow>
                         </TableBody>
