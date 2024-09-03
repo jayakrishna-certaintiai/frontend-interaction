@@ -29,6 +29,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import toast from "react-hot-toast";
+import ProjectsFilters from "../Projects/ProjectsFilters";
 
 const styles = {
   drawerPaper: {
@@ -112,6 +113,7 @@ function FilterPanel({
 }) {
   const { clientList } = useContext(FilterListContext);
   const [companySortParam, setCompanySortParam] = useState({ sortField : "", sortOrder: "" });
+  const [projectSortParam, setProjectSortParam] = useState({ sortField : "", sortOrder: "" });
   const {
     docFilterState,
     setDocFilterState,
@@ -130,7 +132,7 @@ function FilterPanel({
     setProjectFilterState,
     triggerProjectClearFilters,
     setIsProjectFilterApplied,
-    // applySort,
+    ProjectSort,
   } = useContext(ProjectContext);
   const {
     clientFilters,
@@ -201,6 +203,10 @@ function FilterPanel({
 
   const getCompanySortParams = ({sortField, sortOrder}) => {
     setCompanySortParam({sortField: sortField, sortOrder: sortOrder});
+  }
+
+  const getProjectSortParams = ({sortField, sortOrder}) => {
+    setProjectSortParam({ sortField: sortField, sortOrder: sortOrder });
   }
 
   let portfolioOptions;
@@ -545,6 +551,13 @@ function FilterPanel({
     }
   };
 
+  const companySort = () => {
+    applySort(companySortParam);
+  }
+
+  const projectSort = () => {
+    ProjectSort(projectSortParam);
+  }
 
   const applyFilters = () => {
     if (page === "document") {
@@ -558,8 +571,8 @@ function FilterPanel({
 
     }
     if (page === "company") {
-      // onApplyFilters(clientOptions);
-      applySort(companySortParam);
+      onApplyFilters(clientOptions);
+      // applySort(companySortParam);
     }
     if (page === "timesheet") {
       onApplyFilters(timesheetOptions);
@@ -623,8 +636,8 @@ function FilterPanel({
             p: 2,
           }}
         >
-          {/*(page === "project" || page === "company") && <ProjectFilters clientData={clientList} />*/}
-          {(/*page === "project" ||*/ page === "company") && <CompanyFilters clientData={clientList} getCompanySortParams={getCompanySortParams} />}
+          {page === "project" && <ProjectsFilters clientData={clientList} getProjectSortParams={getProjectSortParams} projectSort={projectSort} />}
+          {(/*page === "project" ||*/ page === "company") && <CompanyFilters clientData={clientList} getCompanySortParams={getCompanySortParams} companySort={companySort} />}
 
           {/* {page === "portfolio" && <PortfolioFilters clientData={clientList} />} */}
           {page === "document" && (

@@ -471,7 +471,7 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              {/* {!(page === "alerts") && (
+              {!(page === "alerts") && (
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,
@@ -479,7 +479,7 @@ function TableIntro({
                   }}
                   onClick={handleFilterClick}
                 />
-              )} */}
+              )}
             </>
           )}
 
