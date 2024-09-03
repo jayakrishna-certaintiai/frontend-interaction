@@ -38,7 +38,7 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
   };
 
   useEffect(() => {
-    getTimeSheetSortParams({ sortField: sortField, sortOrder: sortField });
+    getTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
   }, [sortField, sortOrder])
 
   useEffect(() => {
