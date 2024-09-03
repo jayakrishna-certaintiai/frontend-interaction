@@ -25,7 +25,7 @@ jobs:
             }
 
             if (reviewers.length > 0) {
-              await github.pulls.requestReviewers({
+              await github.rest.pulls.requestReviewers({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 pull_number: pr.number,
