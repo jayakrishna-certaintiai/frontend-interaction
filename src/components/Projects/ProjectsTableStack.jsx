@@ -101,20 +101,22 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   // const [company, setCompany] = useState("");
 
   useEffect(() => {
-    let i = 0;
-    let newSheets = [];
-    for (; i < projectsSheets.length; i++) {
-      newSheets.push(projectsSheets[i]);
-    }
-    for (; i < itemsPerPage; i++) {
-      let obj = {};
-      for (let key in projectsSheets[0]) {
-        obj[key] = "";
+    if (projectsSheets && projectsSheets?.length > 0) {
+      let i = 0;
+      let newSheets = [];
+      for (; i < projectsSheets?.length; i++) {
+        newSheets.push(projectsSheets[i]);
       }
-      newSheets.push(obj);
+      for (; i < itemsPerPage; i++) {
+        let obj = {};
+        for (let key in projectsSheets[0]) {
+          obj[key] = "";
+        }
+        newSheets.push(obj);
+      }
+      setSheetsToBeShown(newSheets);
     }
-    setSheetsToBeShown(newSheets);
-  }, [itemsPerPage])
+  }, [itemsPerPage]);
 
   const handleUpdateSpockData = (spName, spMail) => {
     setSpockName(spName);
@@ -149,6 +151,18 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
     Clients: projectFilterState.company,
     Projects: projectFilterState.project,
     AccountingYear: projectFilterState.accYear,
+    minTotalExpense: projectFilterState.totalExpense[0],
+    maxTotalExpense: projectFilterState.totalExpense[1],
+    minRnDExpense: projectFilterState.rndExpense[0],
+    maxRnDExpense: projectFilterState.rndExpense[1],
+    minRnDPotential: projectFilterState.rndPotential[0],
+    maxRnDPotential: projectFilterState.rndPotential[1],
+    // minTotalExpense: projectFilterState.TotalExpense[0],
+    // maxTotalExpense: projectFilterState.TotalExpense[1],
+    // minRnDExpense: projectFilterState.RnDExpenseCumulative[0],
+    // maxRnDExpense: projectFilterState.RnDExpenseCumulative[1],
+    // minRnDPotential: projectFilterState.rndpotential[0],
+    // maxRnDPotential: projectFilterState.rndpotential[1],
   };
 
   const filterSpocProjects = () => {
@@ -172,20 +186,58 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyId.length > 0 ||
-      projectFilterState.portfolioId.length > 0 ||
-      projectFilterState.accountingYear.length > 0;
+      projectFilterState.companyId?.length > 0 ||
+      projectFilterState.portfolioId?.length > 0 ||
+      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.totalExpense?.length > 0 ||
+      projectFilterState.rndExpense?.length > 0 ||
+      projectFilterState.rndPotential?.length > 0;
+
     if (shouldFetchWithFiltersProjects) {
       let options = {
-        ...(projectFilterState.companyId.length > 0 && {
+        ...(projectFilterState.companyId?.length > 0 && {
           companyId: projectFilterState.companyId,
         }),
-        ...(projectFilterState.portfolioId.length > 0 && {
-          portfolioId: projectFilterState.portfolioId,
-        }),
-        ...(projectFilterState.accountingYear.length > 0 && {
+        ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
         }),
+        ...(projectFilterState.totalExpense?.length && {
+          totalExpenseMin: projectFilterState.totalExpense[0],
+        }),
+        ...(projectFilterState.totalExpense && {
+          totalExpenseMax: projectFilterState.totalExpense[1],
+        }),
+        ...(projectFilterState.rndExpense && {
+          rnDExpenseMin: projectFilterState.rndExpense[0],
+        }),
+        ...(projectFilterState.rndExpense && {
+          rnDExpenseMax: projectFilterState.rndExpense[1],
+        }),
+        ...(projectFilterState.rndPotential && {
+          rnDPotentialMin: projectFilterState.rndPotential[0],
+        }),
+        ...(projectFilterState.rndPotential && {
+          rnDPotentialMax: projectFilterState.rndPotential[1],
+        }),
+
+        // ...(projectFilterState.totalExpense && {
+        //   totalExpenseMin: projectFilterState.totalExpense[0],
+        // }),
+        // ...(projectFilterState.totalExpense && {
+        //   totalExpenseMax: projectFilterState.totalExpense[1],
+        // }),
+        // ...(projectFilterState.RnDExpenseCumulative && {
+        //   rnDMin: projectFilterState.RnDExpenseCumulative[0],
+        // }),
+        // ...(projectFilterState.RnDExpenseCumulative && {
+        //   rnDMax: projectFilterState.RnDExpenseCumulative[1],
+        // }),
+        // ...(projectFilterState.rndpotential && {
+        //   rnDPotentialMin: projectFilterState.rndpotential[0],
+        // }),
+        // ...(projectFilterState.rndpotential && {
+        //   rnDpotentialMax: projectFilterState.rndpotential[1],
+        // }),
       };
       fetchProjects(options);
     } else {
@@ -273,10 +325,11 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
           task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
           task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
-      );
+          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()));
+      // task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+      // task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+      // task?.rndpotential?.toString?.toLowerCase()?.includes(search?.toLocaleLowerCase()));
+
       setFilteredRows(filteredData);
       setCurrentPageProjects(1);
 
@@ -465,7 +518,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
             <CircularProgress sx={{ color: "#00A398" }} />
           </div>
         )}
-        {currentData.length === 0 && (
+        {currentData?.length === 0 && (
           <div
             style={{
               display: "flex",

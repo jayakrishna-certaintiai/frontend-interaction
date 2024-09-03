@@ -18,6 +18,10 @@ export const ProjectProvider = ({ children }) => {
     accYear: "",
     company: "",
     project: "",
+    // rndExpense: [0, 5000],
+    totalExpense: [0, 5000],
+    rndExpense: [0, 5000],
+    rndPotential: [0, 5000],
   });
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] =
     useState(false);
@@ -52,34 +56,43 @@ export const ProjectProvider = ({ children }) => {
           sortOrder: sortOrder,
         },
       };
-      const response = await axios.get(url,config)
+      const response = await axios.get(url, config)
       toast.dismiss();
       console.log("response for fetching projects :", response?.data?.data);
       setProjects(response?.data?.data);
-      toast.success( response?.data?.message || "Succesfully fetched data");
+      toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
       toast.error("Error in fetching client data");
-      console.error("Error in fetching client data : ",error);
+      console.error("Error in fetching client data : ", error);
     }
   }
 
   const fetchProjects = async (options = {}) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
-    if (options.companyId)
-      queryParams.append("companyIds", JSON.stringify(options.companyId));
+    if (options.companyId || projectFilterState.companyId.length > 0) {
+      queryParams.append("companyIds", JSON.stringify(options.companyId || projectFilterState.companyId));
+    }
     if (options.timesheetId)
       queryParams.append("timesheetId", JSON.stringify(options.timesheetId));
-    if (options.portfolioId)
-      queryParams.append("portfolioIds", JSON.stringify(options.portfolioId));
     if (options.accountingYear)
       queryParams.append(
         "accountingYears",
         JSON.stringify(options.accountingYear)
       );
-    if (currentState === "Recently Viewed")
-      queryParams.append("recentlyViewed", true);
+    if (options.totalExpenseMin !== undefined)
+      queryParams.append("totalExpenseMin", options.totalExpenseMin);
+    if (options.totalExpenseMax !== undefined)
+      queryParams.append("totalExpenseMax", options.totalExpenseMax);
+    if (options.rnDExpenseMin)
+      queryParams.append("rnDExpenseMin", options.rnDExpenseMin);
+    if (options.rnDExpenseMax)
+      queryParams.append("rnDExpenseMax", options.rnDExpenseMax);
+    if (options.rnDPotentialMin)
+      queryParams.append("rnDPotentialMin", options.rnDPotentialMin);
+    if (options.rnDPotentialMax)
+      queryParams.append("rnDPotentialMax", options.rnDPotentialMax);
 
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
