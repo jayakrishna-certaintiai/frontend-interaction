@@ -78,21 +78,21 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("timesheetId", JSON.stringify(options.timesheetId));
     if (options.accountingYear)
       queryParams.append(
-        "accountingYears",
+        "fiscalYears",
         JSON.stringify(options.accountingYear)
       );
-    if (options.totalExpenseMin !== undefined)
-      queryParams.append("totalExpenseMin", options.totalExpenseMin);
-    if (options.totalExpenseMax !== undefined)
-      queryParams.append("totalExpenseMax", options.totalExpenseMax);
-    if (options.rnDExpenseMin)
-      queryParams.append("rnDExpenseMin", options.rnDExpenseMin);
-    if (options.rnDExpenseMax)
-      queryParams.append("rnDExpenseMax", options.rnDExpenseMax);
-    if (options.rnDPotentialMin)
-      queryParams.append("rnDPotentialMin", options.rnDPotentialMin);
-    if (options.rnDPotentialMax)
-      queryParams.append("rnDPotentialMax", options.rnDPotentialMax);
+    if (options.minTotalExpense !== undefined)
+      queryParams.append("minTotalExpense", options.minTotalExpense);
+    if (options.maxTotalExpense !== undefined)
+      queryParams.append("maxTotalExpense", options.maxTotalExpense);
+    if (options.minRnDExpense)
+      queryParams.append("minRnDExpense", options.minRnDExpense);
+    if (options.maxRnDExpense)
+      queryParams.append("maxRnDExpense", options.maxRnDExpense);
+    if (options.minRnDPotential)
+      queryParams.append("minRnDPotential", options.minRnDPotential);
+    if (options.maxRnDPotential)
+      queryParams.append("maxRnDPotential", options.maxRnDPotential);
 
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(

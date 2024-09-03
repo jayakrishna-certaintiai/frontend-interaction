@@ -202,29 +202,29 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
           accountingYear: projectFilterState.accountingYear,
         }),
         ...(projectFilterState.totalExpense?.length && {
-          totalExpenseMin: projectFilterState.totalExpense[0],
+          minTotalExpense: projectFilterState.totalExpense[0],
         }),
         ...(projectFilterState.totalExpense && {
-          totalExpenseMax: projectFilterState.totalExpense[1],
+          maxTotalExpense: projectFilterState.totalExpense[1],
         }),
         ...(projectFilterState.rndExpense && {
-          rnDExpenseMin: projectFilterState.rndExpense[0],
+          minRnDExpense: projectFilterState.rndExpense[0],
         }),
         ...(projectFilterState.rndExpense && {
-          rnDExpenseMax: projectFilterState.rndExpense[1],
+          maxRnDExpense: projectFilterState.rndExpense[1],
         }),
         ...(projectFilterState.rndPotential && {
-          rnDPotentialMin: projectFilterState.rndPotential[0],
+          minRnDPotential: projectFilterState.rndPotential[0],
         }),
         ...(projectFilterState.rndPotential && {
-          rnDPotentialMax: projectFilterState.rndPotential[1],
+          maxRnDPotential: projectFilterState.rndPotential[1],
         }),
 
         // ...(projectFilterState.totalExpense && {
-        //   totalExpenseMin: projectFilterState.totalExpense[0],
+        //   minTotalExpense: projectFilterState.totalExpense[0],
         // }),
         // ...(projectFilterState.totalExpense && {
-        //   totalExpenseMax: projectFilterState.totalExpense[1],
+        //   maxTotalExpense: projectFilterState.totalExpense[1],
         // }),
         // ...(projectFilterState.RnDExpenseCumulative && {
         //   rnDMin: projectFilterState.RnDExpenseCumulative[0],
@@ -233,10 +233,10 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         //   rnDMax: projectFilterState.RnDExpenseCumulative[1],
         // }),
         // ...(projectFilterState.rndpotential && {
-        //   rnDPotentialMin: projectFilterState.rndpotential[0],
+        //   minRnDPotential: projectFilterState.rndpotential[0],
         // }),
         // ...(projectFilterState.rndpotential && {
-        //   rnDpotentialMax: projectFilterState.rndpotential[1],
+        //   maxRnDPotential: projectFilterState.rndpotential[1],
         // }),
       };
       fetchProjects(options);

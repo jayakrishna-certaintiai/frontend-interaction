@@ -251,22 +251,22 @@ function FilterPanel({
           accountingYear: projectFilterState.accountingYear,
         }),
         ...(projectFilterState.totalExpense && {
-          totalExpenseMin: projectFilterState.totalExpense[0],
+          minTotalExpense: projectFilterState.totalExpense[0],
         }),
         ...(projectFilterState.totalExpense && {
-          totalExpenseMax: projectFilterState.totalExpense[1],
+          maxTotalExpense: projectFilterState.totalExpense[1],
         }),
         ...(projectFilterState.rndExpense && {
-          rnDExpenseMin: projectFilterState.rndExpense[0],
+          minRnDExpense: projectFilterState.rndExpense[0],
         }),
         ...(projectFilterState.rndExpense && {
-          rnDExpenseMax: projectFilterState.rndExpense[1],
+          maxRnDExpense: projectFilterState.rndExpense[1],
         }),
         ...(projectFilterState.rndPotential && {
-          rnDPotentialMin: projectFilterState.rndPotential[0],
+          minRnDPotential: projectFilterState.rndPotential[0],
         }),
         ...(projectFilterState.rndPotential && {
-          rnDPotentialMax: projectFilterState.rndPotential[1],
+          maxRnDPotential: projectFilterState.rndPotential[1],
         }),
       };
     }
