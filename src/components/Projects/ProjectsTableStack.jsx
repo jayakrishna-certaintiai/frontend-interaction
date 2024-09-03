@@ -152,7 +152,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   };
 
   const filterSpocProjects = () => {
-    const sp = projects.filter((p) => {
+    const sp = projects?.filter((p) => {
       return ((!p.spocName || !p.spocEmail || p.spocEmail === "" || p.spocName === ""))
     })
     setSpocProjects(sp);

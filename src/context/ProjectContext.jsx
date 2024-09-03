@@ -39,10 +39,10 @@ export const ProjectProvider = ({ children }) => {
     return token_obj?.accessToken || '';
   }
 
-  const applySort = async ({ sortField, sortOrder }) => {
-    const url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`;
+  const ProjectSort = async ({ sortField, sortOrder }) => {
+    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/a0ds/get-projects`;
     try {
-      toast.loading("Fetching client data");
+      toast.loading("Fetching projects data");
       const config = {
         headers: {
           Authorization: `Bearer ${getAccessToken()}`,
@@ -54,7 +54,7 @@ export const ProjectProvider = ({ children }) => {
       };
       const response = await axios.get(url,config)
       toast.dismiss();
-      console.log("response for fetching clients :", response?.data?.data);
+      console.log("response for fetching projects :", response?.data?.data);
       setProjects(response?.data?.data);
       toast.success( response?.data?.message || "Succesfully fetched data");
     } catch (error) {
@@ -109,7 +109,7 @@ export const ProjectProvider = ({ children }) => {
         projects,
         timesheetProject,
         fetchProjects,
-        applySort,
+        ProjectSort,
         projectFilterState,
         setProjectFilterState,
         triggerProjectClearFilters,
