@@ -545,6 +545,10 @@ function FilterPanel({
     }
   };
 
+  const companySort = () => {
+    applySort(companySortParam);
+  }
+
 
   const applyFilters = () => {
     if (page === "document") {
@@ -558,8 +562,8 @@ function FilterPanel({
 
     }
     if (page === "company") {
-      // onApplyFilters(clientOptions);
-      applySort(companySortParam);
+      onApplyFilters(clientOptions);
+      // applySort(companySortParam);
     }
     if (page === "timesheet") {
       onApplyFilters(timesheetOptions);
@@ -624,7 +628,7 @@ function FilterPanel({
           }}
         >
           {/*(page === "project" || page === "company") && <ProjectFilters clientData={clientList} />*/}
-          {(/*page === "project" ||*/ page === "company") && <CompanyFilters clientData={clientList} getCompanySortParams={getCompanySortParams} />}
+          {(/*page === "project" ||*/ page === "company") && <CompanyFilters clientData={clientList} getCompanySortParams={getCompanySortParams} companySort={companySort} />}
 
           {/* {page === "portfolio" && <PortfolioFilters clientData={clientList} />} */}
           {page === "document" && (
