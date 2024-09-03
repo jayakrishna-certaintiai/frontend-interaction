@@ -114,11 +114,14 @@ function FilterPanel({
   const { clientList } = useContext(FilterListContext);
   const [companySortParam, setCompanySortParam] = useState({ sortField : "", sortOrder: "" });
   const [projectSortParam, setProjectSortParam] = useState({ sortField : "", sortOrder: "" });
+  const [timeSheetSortParam, setTimeSheetSortParam] = useState({ sortField : "", sortOrder: "" });
+  const [documentSortParam, setDocumentSortParam] = useState({ sortField : "", sortOrder: "" });
   const {
     docFilterState,
     setDocFilterState,
     triggerClearFilters,
     setIsFilterApplied,
+    documentSort,
   } = useContext(DocumentContext);
   const {
     portfolioFilters,
@@ -146,6 +149,7 @@ function FilterPanel({
     setTimesheetFilterState,
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
+    timeSheetSort,
   } = useContext(TimesheetContext);
   const {
     workbenchFilterState,
@@ -207,6 +211,14 @@ function FilterPanel({
 
   const getProjectSortParams = ({sortField, sortOrder}) => {
     setProjectSortParam({ sortField: sortField, sortOrder: sortOrder });
+  }
+
+  const getTimeSheetSortParams = ({sortField, sortOrder}) => {
+    setTimeSheetSortParam({sortField: sortField, sortOrder: sortOrder});
+  }
+
+  const getDocumentSortParams = ({sortField, sortOrder}) => {
+    setDocumentSortParam({sortField: sortField, sortOrder: sortOrder});
   }
 
   let portfolioOptions;
@@ -559,6 +571,14 @@ function FilterPanel({
     ProjectSort(projectSortParam);
   }
 
+  const TimeSheetSort = () => {
+    timeSheetSort(timeSheetSortParam);
+  }
+
+  const DocumentSort = () => {
+    documentSort(documentSortParam)
+  }
+
   const applyFilters = () => {
     if (page === "document") {
       onApplyFilters(documentOptions);
@@ -644,11 +664,13 @@ function FilterPanel({
             <DocumentFilters
               documentClientData={clientList}
               documentType={documentType}
+              getDocumentSortParams={getDocumentSortParams}
+              DocumentSort={DocumentSort}
             />
           )}
           {/* {page === "company" && <CompanyFilters />} */}
           {page === "workbench" && <WorkbenchFilters />}
-          {page === "timesheet" && <TimesheetFilters clientData={clientList} />}
+          {page === "timesheet" && <TimesheetFilters clientData={clientList} TimeSheetSort={TimeSheetSort} getTimeSheetSortParams={getTimeSheetSortParams} />}
           {page === "contact" && <ContactFilters />}
           {page === "activity" && <ActivityFilter />}
           {page === "user management" && <UserManagementFilters />}
