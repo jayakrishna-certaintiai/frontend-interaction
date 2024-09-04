@@ -349,12 +349,9 @@ function TableIntro({
       setTimesheetFilterState({
         companyId: [],
         company: "",
-        monthName: "",
-        month: [],
-        nonRnDHours: [0, 50000],
-        rnDHours: [0, 50000],
-        uncertainHours: [0, 50000],
-        reconciledHours: [0, 50000],
+        accountingYear: [],
+        accYear: "",
+        totalHours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();

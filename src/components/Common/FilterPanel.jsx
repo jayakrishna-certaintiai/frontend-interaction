@@ -300,43 +300,22 @@ function FilterPanel({
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId?.length > 0 ||
-      (timesheetFilterState.month?.length > 0 &&
-        timesheetFilterState.month[0] !== "") ||
-      timesheetFilterState.nonRnDHours?.length > 0 ||
-      timesheetFilterState.rnDHours?.length > 0 ||
-      timesheetFilterState.uncertainHours?.length > 0 ||
-      timesheetFilterState.reconciledHours?.length > 0;
+      (timesheetFilterState.accountingYear?.length > 0 &&
+        timesheetFilterState.accountingYear[0] !== "") ||
+      timesheetFilterState.totalHours?.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       timesheetOptions = {
         ...(timesheetFilterState.companyId?.length > 0 && {
           client: timesheetFilterState.companyId,
         }),
-        ...(timesheetFilterState.month?.length > 0 && {
-          month: timesheetFilterState.month,
+        ...(timesheetFilterState.accountingYear?.length > 0 && {
+          accountingYear: timesheetFilterState.accountingYear,
         }),
-        ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMin: timesheetFilterState.nonRnDHours[0],
+        ...(timesheetFilterState.totalHours && {
+          totalHoursMin: timesheetFilterState.totalHours[0],
         }),
-        ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMax: timesheetFilterState.nonRnDHours[1],
-        }),
-        ...(timesheetFilterState.rnDHours && {
-          rnDHoursMin: timesheetFilterState.rnDHours[0],
-        }),
-        ...(timesheetFilterState.rnDHours && {
-          rnDHoursMax: timesheetFilterState.rnDHours[1],
-        }),
-        ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMin: timesheetFilterState.uncertainHours[0],
-        }),
-        ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMax: timesheetFilterState.uncertainHours[1],
-        }),
-        ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMin: timesheetFilterState.reconciledHours[0],
-        }),
-        ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMax: timesheetFilterState.reconciledHours[1],
+        ...(timesheetFilterState.totalHours && {
+          totalHoursMax: timesheetFilterState.totalHours[1],
         }),
       };
     }
@@ -501,12 +480,9 @@ function FilterPanel({
         ...timesheetFilterState,
         companyId: [],
         company: "",
-        monthName: "",
-        month: [],
-        nonRnDHours: [1, 100000],
-        rnDHours: [1, 100000],
-        uncertainHours: [1, 100000],
-        reconciledHours: [1, 100000],
+        accountingYear: [],
+        accYear: "",
+        totalHours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();

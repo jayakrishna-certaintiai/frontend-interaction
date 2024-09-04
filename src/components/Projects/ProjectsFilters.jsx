@@ -30,6 +30,9 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
   const [company, setCompany] = useState(projectFilterState.company);
   const [project, setProject] = useState(projectFilterState.project);
   const [accYear, setAccYear] = useState(projectFilterState.accYear);
+  const [totalExpense, setTotalExpense] = useState(projectFilterState.totalExpense);
+  const [rndExpense, setRndExpense] = useState(projectFilterState.rndExpense);
+  const [rndPotential, setRndPotential] = useState(projectFilterState.rndPotential);
   const [portfolioList, setPortfolioList] = useState([]);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");

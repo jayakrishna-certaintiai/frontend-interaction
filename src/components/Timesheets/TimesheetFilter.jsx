@@ -5,6 +5,7 @@ import CompanySelector from "../FilterComponents/CompanySelector";
 import MonthSelector from "../FilterComponents/MonthSelector.";
 import SliderInput from "../FilterComponents/SliderInput";
 import { MonthNames } from "../../constants/Months";
+import AccYearSelector from "../FilterComponents/AccYearSelector";
 
 function TimesheetFilters({ clientData }) {
   const {
@@ -14,6 +15,7 @@ function TimesheetFilters({ clientData }) {
   } = useContext(TimesheetContext);
   const [company, setCompany] = useState(timesheetFilterState.company);
   const [monthName, setMonthName] = useState(timesheetFilterState.monthName);
+  const [accYear, setAccYear] = useState(timesheetFilterState.accYear);
 
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
@@ -35,6 +37,13 @@ function TimesheetFilters({ clientData }) {
   useEffect(() => {
     setTimesheetFilterState({
       ...timesheetFilterState,
+      accountingYear: accYear === "" ? [] : [accYear],
+      accYear: accYear,
+    });
+  }, [accYear]);
+  useEffect(() => {
+    setTimesheetFilterState({
+      ...timesheetFilterState,
       month: [monthName],
       monthName: monthName,
     });
@@ -47,12 +56,10 @@ function TimesheetFilters({ clientData }) {
         ...timesheetFilterState,
         companyId: [],
         company: "",
-        monthName: "",
-        month: [],
-        nonRnDHours: [0, 5000],
-        rnDHours: [0, 5000],
-        uncertainHours: [0, 5000],
-        reconciledHours: [0, 5000],
+        accountingYear: [],
+        accYear: "",
+        totalhours: [0, 100000],
+
       });
     }
   }, [clearTimesheetFilterTrigger]);
@@ -64,28 +71,29 @@ function TimesheetFilters({ clientData }) {
         company={company}
         setCompany={setCompany}
       />
-      <MonthSelector
+      <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+      {/* <MonthSelector
         monthNames={MonthNames}
         month={monthName}
         setMonth={setMonthName}
-      />
+      /> */}
       <SliderInput
         minWidth={220}
-        label="Non R&D Hours"
-        value={timesheetFilterState?.nonRnDHours}
-        onChange={handleFilterChange("nonRnDHours")}
-        min={0}
-        max={100000}
+        label="Total Hours"
+        value={timesheetFilterState?.totalhours}
+        onChange={handleFilterChange("totalhours")}
+        initialMin={0}
+        initialMax={100000}
       />
-      <SliderInput
+      {/* <SliderInput
         minWidth={220}
         label="R&D Hours"
         value={timesheetFilterState?.rnDHours}
         onChange={handleFilterChange("rnDHours")}
         min={0}
         max={100000}
-      />
-      <SliderInput
+      /> */}
+      {/* <SliderInput
         minWidth={220}
         label="Uncertain Hours"
         value={timesheetFilterState?.uncertainHours}
@@ -100,7 +108,7 @@ function TimesheetFilters({ clientData }) {
         onChange={handleFilterChange("reconciledHours")}
         min={0}
         max={100000}
-      />
+      /> */}
     </Box>
   );
 }
