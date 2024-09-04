@@ -163,9 +163,6 @@ const styles = {
 
 function SignIn({ setIsLoginView }) {
 
-  // const showSpecialMessage = process.env.REACT_APP_SHOW_C100000 === 'true';
-  // console.log("ssssssssss", showSpecialMessage);
-
   const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState(null);
