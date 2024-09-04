@@ -1,16 +1,17 @@
-name: Auto Assign Reviewers
+name: Auto Assign Reviewers and Auto Merge
 
 on:
   pull_request:
-    types: [opened, edited]
+    types: [opened, edited, review_requested, review_submitted]
 
 jobs:
-  assign-reviewers:
+  assign-and-merge:
     runs-on: ubuntu-latest
     steps:
       - name: Assign reviewers based on branch
         uses: actions/github-script@v6
         with:
+          github-token: ${{ secrets.GH_PAT }}
           script: |
             const pr = context.payload.pull_request;
             const branch = pr.base.ref;
@@ -32,3 +33,11 @@ jobs:
                 reviewers: reviewers
               });
             }
+
+      - name: Auto-merge pull request if approved
+        uses: pascalgn/automerge-action@v0.14.3
+        with:
+          github-token: ${{ secrets.GH_PAT }}
+          merge-method: squash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
