@@ -172,7 +172,7 @@ function TableIntro({
       "&:hover": {
         backgroundColor: "#00A398",
       },
-   
+
     },
     iconStyle: { fontSize: "17px", marginRight: "3px" },
   };
@@ -282,6 +282,9 @@ function TableIntro({
         accYear: "",
         company: "",
         project: "",
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
+        rndPotential: [1, 100],
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -290,7 +293,7 @@ function TableIntro({
     if (page === "company") {
       setClientFilters({
         type: "",
-        NoOfProjects: [1, 500],
+        NoOfProjects: [1, 5000],
         location: "",
       });
       onApplyFilters({});
@@ -348,10 +351,10 @@ function TableIntro({
         company: "",
         monthName: "",
         month: [],
-        nonRnDHours: [0, 5000],
-        rnDHours: [0, 5000],
-        uncertainHours: [0, 5000],
-        reconciledHours: [0, 5000],
+        nonRnDHours: [0, 50000],
+        rnDHours: [0, 50000],
+        uncertainHours: [0, 50000],
+        reconciledHours: [0, 50000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -423,7 +426,7 @@ function TableIntro({
             <>
 
               {(page === "project") &&
-                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px:2, py:0.8, my:-0.1 }} onClick={onUploadClick3}>{(page === "project") && (
+                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 2, py: 0.8, my: -0.1 }} onClick={onUploadClick3}>{(page === "project") && (
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnName3}</Button>} </>)}
 
