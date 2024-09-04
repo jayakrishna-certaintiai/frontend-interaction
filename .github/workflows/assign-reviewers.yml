@@ -39,10 +39,3 @@ jobs:
         uses: pascalgn/automerge-action@v0.14.3
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
-        with:
-          merge-method: squash
-      - name: Auto-merge pull request if approved
-        uses: pascalgn/automerge-action@v0.14.3
-        with:
-          github-token: ${{ secrets.GH_PAT }}
-          merge-method: squash
