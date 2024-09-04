@@ -40,7 +40,7 @@ export const CaseContextProvider = ({ children }) => {
         return token_obj?.accessToken || '';
       }
     
-      const CaseSort = async ({ sortField, sortOrder }) => {
+      const caseSort = async ({ sortField, sortOrder }) => {
         const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases`;
         try {
           toast.loading("Fetching case data");
@@ -140,7 +140,8 @@ export const CaseContextProvider = ({ children }) => {
                 detailedCase,
                 currency,
                 loading,
-                getCaseOnLanding
+                getCaseOnLanding,
+                caseSort
             }}
         >{children}
         </CaseContext.Provider>)

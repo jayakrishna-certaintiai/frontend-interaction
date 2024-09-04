@@ -30,6 +30,8 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import toast from "react-hot-toast";
 import ProjectsFilters from "../Projects/ProjectsFilters";
+import { CaseContext } from "../../context/CaseContext";
+import CaseFilter from "../Cases/CaseFilter";
 
 const styles = {
   drawerPaper: {
@@ -116,6 +118,7 @@ function FilterPanel({
   const [projectSortParam, setProjectSortParam] = useState({ sortField : "", sortOrder: "" });
   const [timeSheetSortParam, setTimeSheetSortParam] = useState({ sortField : "", sortOrder: "" });
   const [documentSortParam, setDocumentSortParam] = useState({ sortField : "", sortOrder: "" });
+  const [caseSortParam, setCaseSortParam] = useState({ sortField: "", sortOrder: "" });
   const {
     docFilterState,
     setDocFilterState,
@@ -144,6 +147,9 @@ function FilterPanel({
     triggerClientClearFilters,
     applySort,
   } = useContext(ClientContext);
+  const {
+    caseSort,
+  } = useContext(CaseContext);
   const {
     timesheetFilterState,
     setTimesheetFilterState,
@@ -219,6 +225,10 @@ function FilterPanel({
 
   const getDocumentSortParams = ({sortField, sortOrder}) => {
     setDocumentSortParam({sortField: sortField, sortOrder: sortOrder});
+  }
+
+  const getCaseSortParams = ({sortField, sortOrder}) => {
+    setCaseSortParam({ sortField: sortField, sortOrder: sortOrder });
   }
 
   let portfolioOptions;
@@ -579,6 +589,10 @@ function FilterPanel({
     documentSort(documentSortParam)
   }
 
+  const CaseSort = () => {
+    caseSort(caseSortParam);
+  }
+
   const applyFilters = () => {
     if (page === "document") {
       onApplyFilters(documentOptions);
@@ -671,6 +685,7 @@ function FilterPanel({
           {/* {page === "company" && <CompanyFilters />} */}
           {page === "workbench" && <WorkbenchFilters />}
           {page === "timesheet" && <TimesheetFilters clientData={clientList} TimeSheetSort={TimeSheetSort} getTimeSheetSortParams={getTimeSheetSortParams} />}
+          {page === "case" && <CaseFilter CaseSort={CaseSort} getCaseSortParams={getCaseSortParams} />}
           {page === "contact" && <ContactFilters />}
           {page === "activity" && <ActivityFilter />}
           {page === "user management" && <UserManagementFilters />}
