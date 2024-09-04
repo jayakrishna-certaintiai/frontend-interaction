@@ -679,7 +679,7 @@ function FilterPanel({
               color="#00A398"
               onClick={() => {
                 applyFilters();
-                projectSort();
+                // projectSort();
               }}
             />
           </Box>

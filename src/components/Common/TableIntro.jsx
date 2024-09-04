@@ -666,19 +666,3 @@ function TableIntro({
 }
 
 export default TableIntro;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
