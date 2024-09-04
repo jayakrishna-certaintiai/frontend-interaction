@@ -11,7 +11,6 @@ jobs:
       - name: Assign reviewers based on branch
         uses: actions/github-script@v6
         with:
-          github-token: ${{ secrets.GH_PAT }}
           script: |
             const pr = context.payload.pull_request;
             const branch = pr.base.ref;
@@ -33,11 +32,11 @@ jobs:
                 reviewers: reviewers
               });
             }
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
 
       - name: Auto-merge pull request if approved
         uses: pascalgn/automerge-action@v0.14.3
         with:
           github-token: ${{ secrets.GH_PAT }}
           merge-method: squash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
