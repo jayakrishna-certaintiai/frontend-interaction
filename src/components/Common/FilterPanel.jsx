@@ -10,7 +10,6 @@ import ActionButton from "../FilterComponents/ActionButton";
 import { ClientContext } from "../../context/ClientContext";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { ProjectContext } from "../../context/ProjectContext";
-import PortfolioFilters from "../Portfolios/PortfolioFilters";
 // import ProjectFilters from "../Projects/ProjectFilters";
 import WorkbenchFilters from "../Reconciliations/WorkbenchFilters";
 import { FilterListContext } from "../../context/FiltersListContext";
