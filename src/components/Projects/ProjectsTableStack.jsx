@@ -101,12 +101,9 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   // const [company, setCompany] = useState("");
 
   useEffect(() => {
-    if (projectsSheets && projectsSheets?.length > 0) {
+    if (projectsSheets && projectsSheets.length > 0) {
       let i = 0;
       let newSheets = [];
-      for (; i < projectsSheets?.length; i++) {
-        newSheets.push(projectsSheets[i]);
-      }
       for (; i < itemsPerPage; i++) {
         let obj = {};
         for (let key in projectsSheets[0]) {
@@ -151,18 +148,12 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
     Clients: projectFilterState.company,
     Projects: projectFilterState.project,
     AccountingYear: projectFilterState.accYear,
-    minTotalExpense: projectFilterState.totalExpense[0],
-    maxTotalExpense: projectFilterState.totalExpense[1],
-    minRnDExpense: projectFilterState.rndExpense[0],
-    maxRnDExpense: projectFilterState.rndExpense[1],
-    minRnDPotential: projectFilterState.rndPotential[0],
-    maxRnDPotential: projectFilterState.rndPotential[1],
-    // minTotalExpense: projectFilterState.TotalExpense[0],
-    // maxTotalExpense: projectFilterState.TotalExpense[1],
-    // minRnDExpense: projectFilterState.RnDExpenseCumulative[0],
-    // maxRnDExpense: projectFilterState.RnDExpenseCumulative[1],
-    // minRnDPotential: projectFilterState.rndpotential[0],
-    // maxRnDPotential: projectFilterState.rndpotential[1],
+    MinTotalExpense: projectFilterState.totalExpense[0],
+    MaxTotalExpense: projectFilterState.totalExpense[1],
+    MinRnDExpense: projectFilterState.rndExpense[0],
+    MaxRnDExpense: projectFilterState.rndExpense[1],
+    MinRnDPotential: projectFilterState.rndPotential[0],
+    MaxRnDPotential: projectFilterState.rndPotential[1],
   };
 
   const filterSpocProjects = () => {
@@ -201,7 +192,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
         }),
-        ...(projectFilterState.totalExpense?.length && {
+        ...(projectFilterState.totalExpense && {
           minTotalExpense: projectFilterState.totalExpense[0],
         }),
         ...(projectFilterState.totalExpense && {
@@ -219,25 +210,6 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
         ...(projectFilterState.rndPotential && {
           maxRnDPotential: projectFilterState.rndPotential[1],
         }),
-
-        // ...(projectFilterState.totalExpense && {
-        //   minTotalExpense: projectFilterState.totalExpense[0],
-        // }),
-        // ...(projectFilterState.totalExpense && {
-        //   maxTotalExpense: projectFilterState.totalExpense[1],
-        // }),
-        // ...(projectFilterState.RnDExpenseCumulative && {
-        //   rnDMin: projectFilterState.RnDExpenseCumulative[0],
-        // }),
-        // ...(projectFilterState.RnDExpenseCumulative && {
-        //   rnDMax: projectFilterState.RnDExpenseCumulative[1],
-        // }),
-        // ...(projectFilterState.rndpotential && {
-        //   minRnDPotential: projectFilterState.rndpotential[0],
-        // }),
-        // ...(projectFilterState.rndpotential && {
-        //   maxRnDPotential: projectFilterState.rndpotential[1],
-        // }),
       };
       fetchProjects(options);
     } else {
@@ -325,14 +297,16 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
           task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
           task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()));
-      // task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-      // task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-      // task?.rndpotential?.toString?.toLowerCase()?.includes(search?.toLocaleLowerCase()));
+          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.rndpotential?.toString?.toLowerCase()?.includes(search?.toLocaleLowerCase()));
 
       setFilteredRows(filteredData);
       setCurrentPageProjects(1);
 
+    } else {
+      setFilteredRows([]);
     }
   }, [projects, search]);
 

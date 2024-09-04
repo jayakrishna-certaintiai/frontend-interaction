@@ -478,9 +478,9 @@ function FilterPanel({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 5000],
-        rndExpense: [1, 5000],
-        rndPotential: [1, 5000],
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
+        rndPotential: [1, 100],
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -503,10 +503,10 @@ function FilterPanel({
         company: "",
         monthName: "",
         month: [],
-        nonRnDHours: [1, 5000],
-        rnDHours: [1, 5000],
-        uncertainHours: [1, 5000],
-        reconciledHours: [1, 5000],
+        nonRnDHours: [1, 100000],
+        rnDHours: [1, 100000],
+        uncertainHours: [1, 100000],
+        reconciledHours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();

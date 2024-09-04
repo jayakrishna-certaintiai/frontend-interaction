@@ -18,10 +18,9 @@ export const ProjectProvider = ({ children }) => {
     accYear: "",
     company: "",
     project: "",
-    // rndExpense: [0, 5000],
-    totalExpense: [0, 5000],
-    rndExpense: [0, 5000],
-    rndPotential: [0, 5000],
+    totalExpense: [0, 100000],
+    rndExpense: [0, 100000],
+    rndPotential: [0, 100],
   });
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] =
     useState(false);
@@ -76,23 +75,35 @@ export const ProjectProvider = ({ children }) => {
     }
     if (options.timesheetId)
       queryParams.append("timesheetId", JSON.stringify(options.timesheetId));
-    if (options.accountingYear)
+    if (options.accountingYear || projectFilterState.accountingYear.length > 0)
       queryParams.append(
         "fiscalYears",
-        JSON.stringify(options.accountingYear)
+        JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
       );
-    if (options.minTotalExpense !== undefined)
+    // Validate and append min/max values only if the user has interacted with them
+    if (options.minTotalExpense != null && options.minTotalExpense > 0) {
       queryParams.append("minTotalExpense", options.minTotalExpense);
-    if (options.maxTotalExpense !== undefined)
+    }
+
+    if (options.maxTotalExpense != null && options.maxTotalExpense < 100000) {
       queryParams.append("maxTotalExpense", options.maxTotalExpense);
-    if (options.minRnDExpense)
+    }
+
+    if (options.minRnDExpense != null && options.minRnDExpense > 0) {
       queryParams.append("minRnDExpense", options.minRnDExpense);
-    if (options.maxRnDExpense)
+    }
+
+    if (options.maxRnDExpense != null && options.maxRnDExpense < 100000) {
       queryParams.append("maxRnDExpense", options.maxRnDExpense);
-    if (options.minRnDPotential)
+    }
+
+    if (options.minRnDPotential != null && options.minRnDPotential > 0) {
       queryParams.append("minRnDPotential", options.minRnDPotential);
-    if (options.maxRnDPotential)
+    }
+
+    if (options.maxRnDPotential != null && options.maxRnDPotential < 100) {
       queryParams.append("maxRnDPotential", options.maxRnDPotential);
+    }
 
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(

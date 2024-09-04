@@ -115,10 +115,9 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
         accYear: "",
         company: "",
         project: "",
-        // rndExpense: [0, 5000],
-        totalExpense: [0, 5000],
-        rndExpense: [0, 5000],
-        rndPotential: [0, 5000],
+        totalExpense: [0, 100000],
+        rndExpense: [0, 100000],
+        rndPotential: [0, 100],
       });
     }
   }, [clearProjectFilterTrigger]);
@@ -134,20 +133,20 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
 
         <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
         <SliderInput
-          minWidth={220}
-          label="Total Expense"
+          initialMin={0}
+          initialMax={100000}
           value={projectFilterState?.totalExpense}
           onChange={handleFilterChange("totalExpense")}
-          min={0}
-          max={100000}
+          label="Total Expense"
+          minWidth={220}
         />
         <SliderInput
+          initialMin={0}
+          initialMax={100000}
           minWidth={220}
           label="R&D Expense"
           value={projectFilterState?.rndExpense}
           onChange={handleFilterChange("rndExpense")}
-          min={0}
-          max={100000}
         />
         <SliderInput
           minWidth={220}
@@ -155,7 +154,7 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
           value={projectFilterState?.rndPotential}
           onChange={handleFilterChange("rndPotential")}
           min={0}
-          max={100000}
+          max={100}
         />
 
         {/* <SliderInput
@@ -184,7 +183,7 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
         /> */}
       </Box>
 
-      <Box sx={{ marginTop: "100px" }}>
+      <Box sx={{ marginTop: "40px" }}>
         <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}
