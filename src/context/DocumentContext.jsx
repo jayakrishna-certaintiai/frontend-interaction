@@ -25,6 +25,37 @@ export const DocumentProvider = ({ children }) => {
   };
   const { logout } = useAuthContext();
 
+  function getAccessToken() {
+    const tokens = localStorage.getItem('tokens');
+    const token_obj = JSON.parse(tokens);
+    return token_obj?.accessToken || '';
+  }
+
+  const documentSort = async ({ sortField, sortOrder }) => {
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs`;
+    try {
+      toast.loading("Fetching projects data");
+      const config = {
+        headers: {
+          Authorization: `Bearer ${getAccessToken()}`,
+        },
+        params: {
+          sortField: sortField,
+          sortOrder: sortOrder,
+        },
+      };
+      const response = await axios.get(url,config)
+      toast.dismiss();
+      console.log("response for fetching projects :", response?.data?.data);
+      setDocuments(response?.data?.data);
+      toast.success( response?.data?.message || "Succesfully fetched data");
+    } catch (error) {
+      toast.dismiss();
+      toast.error("Error in fetching Timesheet data");
+      console.error("Error in fetching client data : ",error);
+    }
+  }
+
   const fetchDocuments = async (options = {}) => {
     const queryParams = new URLSearchParams();
     if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
@@ -65,6 +96,7 @@ export const DocumentProvider = ({ children }) => {
         clearFilterTrigger,
         isFilterApplied,
         setIsFilterApplied,
+        documentSort
       }}
     >
       {children}

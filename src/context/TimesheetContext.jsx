@@ -35,6 +35,37 @@ export const TimesheetProvider = ({ children }) => {
     setClearTimesheetFilterTrigger((prev) => !prev);
   };
 
+  function getAccessToken() {
+    const tokens = localStorage.getItem('tokens');
+    const token_obj = JSON.parse(tokens);
+    return token_obj?.accessToken || '';
+  }
+
+  const timeSheetSort = async ({ sortField, sortOrder }) => {
+    const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem("userid")}/1/timesheet-logs`;
+    try {
+      toast.loading("Fetching projects data");
+      const config = {
+        headers: {
+          Authorization: `Bearer ${getAccessToken()}`,
+        },
+        params: {
+          sortField: sortField,
+          sortOrder: sortOrder,
+        },
+      };
+      const response = await axios.get(url,config)
+      toast.dismiss();
+      console.log("response for fetching projects :", response?.data?.data);
+      setTimesheets(response?.data?.data);
+      toast.success( response?.data?.message || "Succesfully fetched data");
+    } catch (error) {
+      toast.dismiss();
+      toast.error("Error in fetching Timesheet data");
+      console.error("Error in fetching client data : ",error);
+    }
+  }
+
   const fetchTimesheets = async (options = {}) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
@@ -95,6 +126,7 @@ export const TimesheetProvider = ({ children }) => {
         setIsTimesheetFilterApplied,
         currentState,
         setCurrentState,
+        timeSheetSort,
         loading
       }}
     >

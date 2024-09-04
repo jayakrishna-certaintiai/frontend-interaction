@@ -34,6 +34,53 @@ export const CaseContextProvider = ({ children }) => {
         }
     };
 
+    function getAccessToken() {
+        const tokens = localStorage.getItem('tokens');
+        const token_obj = JSON.parse(tokens);
+        return token_obj?.accessToken || '';
+      }
+    
+      const caseSort = async ({ sortField, sortOrder }) => {
+        const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases`;
+        try {
+          toast.loading("Fetching case data");
+          const config = {
+            headers: {
+              Authorization: `Bearer ${getAccessToken()}`,
+            },
+            params: {
+              sortField: sortField,
+              sortOrder: sortOrder,
+            },
+          };
+          const response = await axios.get(url,config)
+          const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
+            caseCode: elemnt.caseCode,
+            caseId: elemnt.caseId,
+            status: elemnt.status,
+            caseType: elemnt.caseType,
+            companyId: elemnt.companyId,
+            companyName: elemnt.companyName,
+            countryName: elemnt.countryName,
+            contactId: elemnt.primaryContactId,
+            contactName: elemnt.primaryContactName,
+            caseRoleName: elemnt.caseRoleName,
+            caseOwnerName: elemnt?.caseOwnerName,
+            email: elemnt.primaryContactEmail,
+            caseTypeDescription: elemnt.caseTypeDescription,
+            createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
+        }))
+        setCaseData(caseList);
+          toast.dismiss();
+          console.log("response for fetching projects :", response?.data?.data?.caseDetails);
+          toast.success( response?.data?.message || "Succesfully fetched data");
+        } catch (error) {
+          toast.dismiss();
+          toast.error("Error in fetching Timesheet data");
+          console.error("Error in fetching client data : ",error);
+        }
+      }
+
     const getAllCases = async () => {
         setLoading(true);
         try {
@@ -93,7 +140,8 @@ export const CaseContextProvider = ({ children }) => {
                 detailedCase,
                 currency,
                 loading,
-                getCaseOnLanding
+                getCaseOnLanding,
+                caseSort
             }}
         >{children}
         </CaseContext.Provider>)

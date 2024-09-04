@@ -30,6 +30,8 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import toast from "react-hot-toast";
 import ProjectsFilters from "../Projects/ProjectsFilters";
+import { CaseContext } from "../../context/CaseContext";
+import CaseFilter from "../Cases/CaseFilter";
 
 const styles = {
   drawerPaper: {
@@ -114,11 +116,15 @@ function FilterPanel({
   const { clientList } = useContext(FilterListContext);
   const [companySortParam, setCompanySortParam] = useState({ sortField : "", sortOrder: "" });
   const [projectSortParam, setProjectSortParam] = useState({ sortField : "", sortOrder: "" });
+  const [timeSheetSortParam, setTimeSheetSortParam] = useState({ sortField : "", sortOrder: "" });
+  const [documentSortParam, setDocumentSortParam] = useState({ sortField : "", sortOrder: "" });
+  const [caseSortParam, setCaseSortParam] = useState({ sortField: "", sortOrder: "" });
   const {
     docFilterState,
     setDocFilterState,
     triggerClearFilters,
     setIsFilterApplied,
+    documentSort,
   } = useContext(DocumentContext);
   const {
     portfolioFilters,
@@ -142,10 +148,14 @@ function FilterPanel({
     applySort,
   } = useContext(ClientContext);
   const {
+    caseSort,
+  } = useContext(CaseContext);
+  const {
     timesheetFilterState,
     setTimesheetFilterState,
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
+    timeSheetSort,
   } = useContext(TimesheetContext);
   const {
     workbenchFilterState,
@@ -207,6 +217,18 @@ function FilterPanel({
 
   const getProjectSortParams = ({sortField, sortOrder}) => {
     setProjectSortParam({ sortField: sortField, sortOrder: sortOrder });
+  }
+
+  const getTimeSheetSortParams = ({sortField, sortOrder}) => {
+    setTimeSheetSortParam({sortField: sortField, sortOrder: sortOrder});
+  }
+
+  const getDocumentSortParams = ({sortField, sortOrder}) => {
+    setDocumentSortParam({sortField: sortField, sortOrder: sortOrder});
+  }
+
+  const getCaseSortParams = ({sortField, sortOrder}) => {
+    setCaseSortParam({ sortField: sortField, sortOrder: sortOrder });
   }
 
   let portfolioOptions;
@@ -559,6 +581,18 @@ function FilterPanel({
     ProjectSort(projectSortParam);
   }
 
+  const TimeSheetSort = () => {
+    timeSheetSort(timeSheetSortParam);
+  }
+
+  const DocumentSort = () => {
+    documentSort(documentSortParam)
+  }
+
+  const CaseSort = () => {
+    caseSort(caseSortParam);
+  }
+
   const applyFilters = () => {
     if (page === "document") {
       onApplyFilters(documentOptions);
@@ -644,11 +678,14 @@ function FilterPanel({
             <DocumentFilters
               documentClientData={clientList}
               documentType={documentType}
+              getDocumentSortParams={getDocumentSortParams}
+              DocumentSort={DocumentSort}
             />
           )}
           {/* {page === "company" && <CompanyFilters />} */}
           {page === "workbench" && <WorkbenchFilters />}
-          {page === "timesheet" && <TimesheetFilters clientData={clientList} />}
+          {page === "timesheet" && <TimesheetFilters clientData={clientList} TimeSheetSort={TimeSheetSort} getTimeSheetSortParams={getTimeSheetSortParams} />}
+          {page === "case" && <CaseFilter CaseSort={CaseSort} getCaseSortParams={getCaseSortParams} />}
           {page === "contact" && <ContactFilters />}
           {page === "activity" && <ActivityFilter />}
           {page === "user management" && <UserManagementFilters />}
