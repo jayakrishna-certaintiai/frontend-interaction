@@ -677,7 +677,10 @@ function FilterPanel({
             <ActionButton
               label="Apply"
               color="#00A398"
-              onClick={applyFilters}
+              onClick={() => {
+                applyFilters();
+                projectSort();
+              }}
             />
           </Box>
         </Box>
