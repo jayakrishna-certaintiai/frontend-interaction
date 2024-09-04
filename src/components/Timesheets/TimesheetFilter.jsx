@@ -17,6 +17,7 @@ import SliderInput from "../FilterComponents/SliderInput";
 import { MonthNames } from "../../constants/Months";
 import ActionButton from "../FilterComponents/ActionButton";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import AccYearSelector from "../FilterComponents/AccYearSelector";
 
 function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort }) {
   const {
@@ -25,7 +26,7 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
     clearTimesheetFilterTrigger,
   } = useContext(TimesheetContext);
   const [company, setCompany] = useState(timesheetFilterState.company);
-  const [monthName, setMonthName] = useState(timesheetFilterState.monthName);
+  const [accYear, setAccYear] = useState(timesheetFilterState.accYear);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 
@@ -54,24 +55,29 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
   useEffect(() => {
     setTimesheetFilterState({
       ...timesheetFilterState,
-      month: [monthName],
-      monthName: monthName,
+      accountingYear: accYear === "" ? [] : [accYear],
+      accYear: accYear,
     });
-  }, [monthName]);
+  }, [accYear]);
+  // useEffect(() => {
+  //   setTimesheetFilterState({
+  //     ...timesheetFilterState,
+  //     month: [monthName],
+  //     monthName: monthName,
+  //   });
+  // }, [monthName]);
   useEffect(() => {
     if (clearTimesheetFilterTrigger) {
       setCompany("");
-      setMonthName("");
+      // setMonthName("");
       setTimesheetFilterState({
         ...timesheetFilterState,
         companyId: [],
         company: "",
-        monthName: "",
-        month: [],
-        nonRnDHours: [0, 5000],
-        rnDHours: [0, 5000],
-        uncertainHours: [0, 5000],
-        reconciledHours: [0, 5000],
+        accountingYear: [],
+        accYear: "",
+        totalhours: [0, 100000],
+
       });
     }
   }, [clearTimesheetFilterTrigger]);
@@ -83,44 +89,21 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
         company={company}
         setCompany={setCompany}
       />
-      <MonthSelector
+      <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+      {/* <MonthSelector
         monthNames={MonthNames}
         month={monthName}
         setMonth={setMonthName}
-      />
+      /> */}
       <SliderInput
         minWidth={220}
-        label="Non R&D Hours"
-        value={timesheetFilterState?.nonRnDHours}
-        onChange={handleFilterChange("nonRnDHours")}
-        min={0}
-        max={100000}
+        label="Total Hours"
+        value={timesheetFilterState?.totalhours}
+        onChange={handleFilterChange("totalhours")}
+        initialMin={0}
+        initialMax={100000}
       />
-      <SliderInput
-        minWidth={220}
-        label="R&D Hours"
-        value={timesheetFilterState?.rnDHours}
-        onChange={handleFilterChange("rnDHours")}
-        min={0}
-        max={100000}
-      />
-      <SliderInput
-        minWidth={220}
-        label="Uncertain Hours"
-        value={timesheetFilterState?.uncertainHours}
-        onChange={handleFilterChange("uncertainHours")}
-        min={0}
-        max={100000}
-      />
-      <SliderInput
-        minWidth={220}
-        label="Reconciled Hours"
-        value={timesheetFilterState?.reconciledHours}
-        onChange={handleFilterChange("reconciledHours")}
-        min={0}
-        max={100000}
-      />
-      <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
+      <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden', mt: "50px" }}>
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel1a-content"
@@ -174,9 +157,8 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
               onClick={TimeSheetSort} />
           </Box>
         </AccordionDetails>
-
-      </Accordion>
-    </Box>
+      </Accordion >
+    </Box >
   );
 }
 

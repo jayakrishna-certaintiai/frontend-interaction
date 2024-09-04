@@ -30,7 +30,7 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
   const [company, setCompany] = useState(projectFilterState.company);
   const [project, setProject] = useState(projectFilterState.project);
   const [accYear, setAccYear] = useState(projectFilterState.accYear);
-  const [portfolioList, setPortfolioList] = useState([]);
+  // const [portfolioList, setPortfolioList] = useState([]);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
   const handleFilterChange = (field) => (event, newValue) => {
@@ -57,15 +57,15 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
     });
   }, [company]);
 
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      portfolioId: [
-        portfolioList?.find((proj) => proj?.name === project)?.portfolioId,
-      ],
-      project: project,
-    });
-  }, [project]);
+  // useEffect(() => {
+  //   setProjectFilterState({
+  //     ...projectFilterState,
+  //     portfolioId: [
+  //       portfolioList?.find((proj) => proj?.name === project)?.portfolioId,
+  //     ],
+  //     project: project,
+  //   });
+  // }, [project]);
 
   useEffect(() => {
     setProjectFilterState({
@@ -75,31 +75,31 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
     });
   }, [accYear]);
 
-  const fetchPortfolioList = async () => {
-    let url;
-    if (projectFilterState.companyId?.length > 0) {
-      url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-        "userid"
-      )}/get-portfolios?companyIds=${JSON.stringify(
-        projectFilterState.companyId
-      )}`;
-    } else {
-      url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-        "userid"
-      )}/get-portfolios`;
-    }
+  // const fetchPortfolioList = async () => {
+  //   let url;
+  //   if (projectFilterState.companyId?.length > 0) {
+  //     url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+  //       "userid"
+  //     )}/get-portfolios?companyIds=${JSON.stringify(
+  //       projectFilterState.companyId
+  //     )}`;
+  //   } else {
+  //     url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+  //       "userid"
+  //     )}/get-portfolios`;
+  //   }
 
-    try {
-      const response = await axios.get(url);
-      setPortfolioList(response?.data?.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  //   try {
+  //     const response = await axios.get(url);
+  //     setPortfolioList(response?.data?.data);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
-  useEffect(() => {
-    fetchPortfolioList();
-  }, [projectFilterState.companyId]);
+  // useEffect(() => {
+  //   fetchPortfolioList();
+  // }, [projectFilterState.companyId]);
 
   useEffect(() => {
     if (clearProjectFilterTrigger) {
@@ -156,31 +156,6 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
           min={0}
           max={100}
         />
-
-        {/* <SliderInput
-          minWidth={220}
-          label="R&D Hours"
-          value={projectFilterState?.rndExpense}
-          onChange={handleFilterChange("totalExpense")}
-          min={0}
-          max={100000}
-        />
-        <SliderInput
-          minWidth={220}
-          label="Total Expense"
-          value={projectFilterState?.rndExpense}
-          onChange={handleFilterChange("totalExpense")}
-          min={0}
-          max={100000}
-        />
-        <SliderInput
-          minWidth={220}
-          label="R&D Potential"
-          value={projectFilterState?.rndExpense}
-          onChange={handleFilterChange("totalExpense")}
-          min={0}
-          max={100000}
-        /> */}
       </Box>
 
       <Box sx={{ marginTop: "40px" }}>
@@ -238,7 +213,6 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
                 onClick={projectSort} />
             </Box>
           </AccordionDetails>
-
         </Accordion>
       </Box>
     </Box>
