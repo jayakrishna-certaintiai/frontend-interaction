@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { createContext, useState } from "react";
+import React, { createContext, useState, useEffect } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
@@ -33,9 +33,28 @@ export const ProjectProvider = ({ children }) => {
   const { logout } = useAuthContext();
 
   const triggerProjectClearFilters = () => {
+    // Reset the filter state to its initial values
+    setProjectFilterState({
+      companyId: [],
+      portfolioId: [],
+      accountingYear: [],
+      accYear: "",
+      company: "",
+      project: "",
+      totalExpense: [0, 100000],
+      rndExpense: [0, 100000],
+      rndPotential: [0, 100],
+    });
+
+    // Toggle the clearProjectFilterTrigger to notify the useEffect
     setClearProjectFilterTrigger((prev) => !prev);
   };
-
+  useEffect(() => {
+    // Fetch all projects when clearProjectFilterTrigger changes
+    if (clearProjectFilterTrigger) {
+      fetchProjects();
+    }
+  }, [clearProjectFilterTrigger]);
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);
