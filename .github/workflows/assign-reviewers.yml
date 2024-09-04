@@ -18,7 +18,7 @@ jobs:
 
             if (branch === 'dev') {
               reviewers = ['ManishaCertainti', 'Satya-Certainti'];
-            } else if (branch === 'qa' || branch.startsWith('release-')) {
+            } else if (branch === 'QA' || branch === 'qa' || branch.startsWith('release-')) {
               reviewers = ['kvelusam', 'Ananthakrishnanvelusamy'];
             } else if (branch.startsWith('c10') || branch === 'main') {
               reviewers = ['b-prabhu'];
