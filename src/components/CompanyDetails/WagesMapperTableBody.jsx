@@ -42,7 +42,6 @@ const WagesMapperTableBody = ({ editMode, addWagesFormik, wagesMapperData = [] }
                                     label=""
                                     value={row.sheetColumn || ""}
                                     onChange={(e) => {
-                                        console.log("e.target.value :", e.target.value);
                                         const updatedRows = [...rows];
                                         updatedRows[rowIndex] = { ...updatedRows[rowIndex], sheetColumn: e.target.value };
                                         addWagesFormik.setFieldValue('rows', updatedRows);
@@ -59,8 +58,6 @@ const WagesMapperTableBody = ({ editMode, addWagesFormik, wagesMapperData = [] }
                                     type="checkbox"
                                     checked={currentRow.active || false}
                                     onChange={(e) => {
-                                        console.log("e.target.checked :", e.target.checked);
-                                        console.log("currentRow.active", currentRow?.active);
                                         const updatedRows = [...rows];
                                         updatedRows[rowIndex] = { ...updatedRows[rowIndex], active: e.target.checked };
                                         setRows(updatedRows);

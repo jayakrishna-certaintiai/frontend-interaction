@@ -1,11 +1,11 @@
-name: Auto Assign Reviewers
+name: Auto Assign Reviewers and Auto Merge
 
 on:
   pull_request:
-    types: [opened, edited]
+    types: [opened, edited, review_requested, review_submitted]
 
 jobs:
-  assign-reviewers:
+  assign-and-merge:
     runs-on: ubuntu-latest
     steps:
       - name: Assign reviewers based on branch
@@ -18,17 +18,24 @@ jobs:
 
             if (branch === 'dev') {
               reviewers = ['ManishaCertainti', 'Satya-Certainti'];
-            } else if (branch === 'qa' || branch.startsWith('release-')) {
+            } else if (branch === 'QA' || branch === 'qa' || branch.startsWith('release-')) {
               reviewers = ['kvelusam', 'Ananthakrishnanvelusamy'];
             } else if (branch.startsWith('c10') || branch === 'main') {
               reviewers = ['b-prabhu'];
             }
 
             if (reviewers.length > 0) {
-              await github.pulls.requestReviewers({
+              await github.rest.pulls.requestReviewers({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 pull_number: pr.number,
                 reviewers: reviewers
               });
             }
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+
+      - name: Auto-merge pull request if approved
+        uses: pascalgn/automerge-action@v0.14.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}

@@ -109,10 +109,6 @@ function TableIntro({
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
 
-  useEffect(() => {
-    console.log("selected tab :", selectedTab);
-  }, [selectedTab])
-
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
@@ -176,6 +172,7 @@ function TableIntro({
       "&:hover": {
         backgroundColor: "#00A398",
       },
+   
     },
     iconStyle: { fontSize: "17px", marginRight: "3px" },
   };
@@ -366,7 +363,7 @@ function TableIntro({
   return (
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
-        <Box sx={{ flex: 2, display: "flex", alignItems: "center" }}>
+        <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
             onClick={
@@ -426,7 +423,9 @@ function TableIntro({
             <>
 
               {(page === "project") &&
-                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button>} </>)}
+                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px:2, py:0.8, my:-0.1 }} onClick={onUploadClick3}>{(page === "project") && (
+                  <GoUpload style={styleConstants.iconStyle} />
+                )}{" "}{btnName3}</Button>} </>)}
 
               {/* {(page === "project") &&
                   (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)} */}
@@ -485,7 +484,7 @@ function TableIntro({
           )}
 
         </Box>
-        {/* {filterPanelOpen && (
+        {filterPanelOpen && (
           <FilterPanel
             handleClose={handleFilterClose}
             open={filterPanelOpen}
@@ -493,7 +492,7 @@ function TableIntro({
             documentType={documentType}
             onApplyFilters={onApplyFilters}
           />
-        )} */}
+        )}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
 
