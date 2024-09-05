@@ -31,6 +31,7 @@ import toast from "react-hot-toast";
 import ProjectsFilters from "../Projects/ProjectsFilters";
 import { CaseContext } from "../../context/CaseContext";
 import CaseFilter from "../Cases/CaseFilter";
+import AccountFilters from "../Companies/AccountFilters";
 
 const styles = {
   drawerPaper: {
@@ -240,11 +241,11 @@ function FilterPanel({
         ...(portfolioFilters.companyId?.length > 0 && {
           companyIds: portfolioFilters.companyId,
         }),
-        ...(portfolioFilters.NoOfProjects && {
-          minProjects: portfolioFilters.NoOfProjects[0],
+        ...(portfolioFilters.projectsCount && {
+          minProjects: portfolioFilters.projectsCount[0],
         }),
-        ...(portfolioFilters.NoOfProjects && {
-          maxProjects: portfolioFilters.NoOfProjects[1],
+        ...(portfolioFilters.projectsCount && {
+          maxProjects: portfolioFilters.projectsCount[1],
         }),
       };
     }
@@ -296,22 +297,32 @@ function FilterPanel({
   let clientOptions;
   useEffect(() => {
     const shouldFetchWithFiltersClient =
-      clientFilters.location ||
-      clientFilters.type ||
-      clientFilters.NoOfProjects?.length > 0;
+      clientFilters.billingCountry?.length > 0 ||
+      clientFilters.projectsCount?.length > 0 ||
+      clientFilters.totalProjectCost?.length > 0 ||
+      clientFilters.totalRnDCost?.length > 0;
     if (shouldFetchWithFiltersClient) {
       clientOptions = {
-        ...(clientFilters.location && {
-          location: clientFilters.location,
+        ...(clientFilters.billingCountry && {
+          billingCountry: clientFilters.billingCountry,
         }),
-        ...(clientFilters.NoOfProjects && {
-          minProjectsCount: clientFilters.NoOfProjects[0],
+        ...(clientFilters.projectsCount && {
+          minProjectsCount: clientFilters.projectsCount[0],
         }),
-        ...(clientFilters.NoOfProjects && {
-          maxProjectsCount: clientFilters.NoOfProjects[1],
+        ...(clientFilters.projectsCount && {
+          maxProjectsCount: clientFilters.projectsCount[1],
         }),
-        ...(clientFilters.type && {
-          companyType: clientFilters.type,
+        ...(clientFilters.totalProjectCost && {
+          minTotalExpense: clientFilters.totalProjectCost[0],
+        }),
+        ...(clientFilters.totalProjectCost && {
+          maxTotalExpense: clientFilters.totalProjectCost[1],
+        }),
+        ...(clientFilters.totalRnDCost && {
+          minTotalRnDExpense: clientFilters.totalRnDCost[0],
+        }),
+        ...(clientFilters.totalRnDCost && {
+          maxTotalRnDExpense: clientFilters.totalRnDCost[1],
         }),
       };
     }
@@ -462,7 +473,7 @@ function FilterPanel({
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [1, 500],
+        projectsCount: [1, 500],
         company: "",
       });
       onApplyFilters({});
@@ -487,9 +498,10 @@ function FilterPanel({
     }
     if (page === "company") {
       setClientFilters({
-        type: "",
-        NoOfProjects: [1, 500],
-        location: "",
+        projectsCount: [1, 100000],
+        billingCountry: "",
+        totalProjectCost: [1, 100000],
+        totalRnDCost: [1, 100000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -669,7 +681,7 @@ function FilterPanel({
           }}
         >
           {page === "project" && <ProjectsFilters clientData={clientList} getProjectSortParams={getProjectSortParams} projectSort={projectSort} />}
-          {(/*page === "project" ||*/ page === "company") && <CompanyFilters clientData={clientList} getCompanySortParams={getCompanySortParams} companySort={companySort} />}
+          {(/*page === "project" ||*/ page === "company") && <AccountFilters clientData={clientList} getCompanySortParams={getCompanySortParams} companySort={companySort} />}
 
           {/* {page === "portfolio" && <PortfolioFilters clientData={clientList} />} */}
           {page === "document" && (
