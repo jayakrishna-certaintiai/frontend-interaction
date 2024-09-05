@@ -99,8 +99,8 @@ function Timesheets() {
   const appliedFilters = {
     Clients: timesheetFilterState.company,
     AccountingYear: timesheetFilterState.accYear,
-    MinimumTotalHours: timesheetFilterState.totalHours[0],
-    MaximumTotalHours: timesheetFilterState.totalHours[1],
+    MinimumTotalHours: timesheetFilterState.totalhours[0],
+    MaximumTotalHours: timesheetFilterState.totalhours[1],
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -127,7 +127,9 @@ function Timesheets() {
 
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
-      timesheetFilterState.companyId.length > 0;
+      timesheetFilterState.companyId.length > 0 ||
+      timesheetFilterState.accountingYear.length > 0 ||
+      timesheetFilterState.totalhours.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       let timesheetOptions = {
         ...(timesheetFilterState.companyId.length > 0 && {
@@ -136,11 +138,11 @@ function Timesheets() {
         ...(timesheetFilterState.accountingYear.length > 0 && {
           accountingYear: timesheetFilterState.accountingYear,
         }),
-        ...(timesheetFilterState.totalHours && {
-          totalHoursMin: timesheetFilterState.totalHours[0],
+        ...(timesheetFilterState.totalhours && {
+          minTotalhours: timesheetFilterState.totalhours[0],
         }),
-        ...(timesheetFilterState.totalHours && {
-          totalHoursMax: timesheetFilterState.totalHours[1],
+        ...(timesheetFilterState.totalhours && {
+          maxTotalhours: timesheetFilterState.totalhours[1],
         }),
       };
       fetchTimesheets(timesheetOptions);
@@ -198,7 +200,7 @@ function Timesheets() {
           //   ?.toLowerCase()
           //   ?.includes(search?.toLowerCase())
           task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.totalHours?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+          task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

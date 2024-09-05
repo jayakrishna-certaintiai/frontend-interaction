@@ -321,9 +321,8 @@ function FilterPanel({
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId?.length > 0 ||
-      (timesheetFilterState.accountingYear?.length > 0 &&
-        timesheetFilterState.accountingYear[0] !== "") ||
-      timesheetFilterState.totalHours?.length > 0;
+      timesheetFilterState.accountingYear?.length > 0 ||
+      timesheetFilterState.totalhours?.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       timesheetOptions = {
         ...(timesheetFilterState.companyId?.length > 0 && {
@@ -332,11 +331,11 @@ function FilterPanel({
         ...(timesheetFilterState.accountingYear?.length > 0 && {
           accountingYear: timesheetFilterState.accountingYear,
         }),
-        ...(timesheetFilterState.totalHours && {
-          totalHoursMin: timesheetFilterState.totalHours[0],
+        ...(timesheetFilterState.totalhours && {
+          minTotalhours: timesheetFilterState.totalhours[0],
         }),
-        ...(timesheetFilterState.totalHours && {
-          totalHoursMax: timesheetFilterState.totalHours[1],
+        ...(timesheetFilterState.totalhours && {
+          maxTotalhours: timesheetFilterState.totalhours[1],
         }),
       };
     }
@@ -503,7 +502,7 @@ function FilterPanel({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalHours: [1, 100000],
+        totalhours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
