@@ -97,22 +97,22 @@ function DocumentsTableBody({ data }) {
             </TableCell>
             <TableCell sx={cellStyle}>
               <Link>
-                {row?.aistatus
-                  ? row?.aistatus
+                {row?.status
+                  ? row?.status
                     .toLowerCase()
                     .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
                     .trim()
                   : ""}
               </Link>
             </TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.projectName ? formattedDate(row?.modifiedTime) : ""}
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
+              {row?.projectName || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
+              {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
             <TableCell sx={cellStyle1}>
-              {row?.modifiedBy ? row?.modifiedBy : ""}
+              {row?.createdBy ? row?.createdBy : ""}
             </TableCell>
           </TableRow>
         ))}
