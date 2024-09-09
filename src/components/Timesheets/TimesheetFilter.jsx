@@ -90,11 +90,7 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
         setCompany={setCompany}
       />
       <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
-      {/* <MonthSelector
-        monthNames={MonthNames}
-        month={monthName}
-        setMonth={setMonthName}
-      /> */}
+     
       <SliderInput
         minWidth={220}
         label="Total Hours"

@@ -113,14 +113,18 @@ function Companies() {
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
+  useEffect(() => {
+    console.log(" type of project count :", clientFilters)
+  }, [clientFilters])
+
   const appliedFilters = {
-    MinimumProjects: clientFilters.projectsCount[0],
-    MaximumProjects: clientFilters.projectsCount[1],
-    BillingAddress: clientFilters.billingCountry,
-    MinimumTotalProjectCost: clientFilters.totalProjectCost[0],
-    MaximimTotalProjectCost: clientFilters.totalProjectCost[1],
-    MinimumTotalRnDCost: clientFilters.totalRnDCost[0],
-    MaximumTotalRnDCost: clientFilters.totalRnDCost[1],
+    MinimumProjects: clientFilters?.projectsCount != undefined && clientFilters?.projectsCount[0],
+    MaximumProjects: clientFilters?.projectsCount != undefined  && clientFilters?.projectsCount[1],
+    BillingAddress: clientFilters?.billingCountry,
+    MinimumTotalProjectCost: clientFilters?.totalProjectCost != undefined && clientFilters?.totalProjectCost[0],
+    MaximimTotalProjectCost: clientFilters?.totalProjectCost != undefined && clientFilters?.totalProjectCost[1],
+    MinimumTotalRnDCost: clientFilters?.totalRnDCost != undefined && clientFilters?.totalRnDCost[0],
+    MaximumTotalRnDCost: clientFilters?.totalRnDCost != undefined && clientFilters?.totalRnDCost[1],
   };
 
   const applyFiltersAndFetch = (filters) => {

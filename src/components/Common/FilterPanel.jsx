@@ -300,7 +300,9 @@ function FilterPanel({
       clientFilters.billingCountry?.length > 0 ||
       clientFilters.projectsCount?.length > 0 ||
       clientFilters.totalProjectCost?.length > 0 ||
-      clientFilters.totalRnDCost?.length > 0;
+      clientFilters.totalRnDCost?.length > 0 ||
+      clientFilters.sortField?.length > 0 ||
+      clientFilters.sortOrder?.length > 0;
     if (shouldFetchWithFiltersClient) {
       clientOptions = {
         ...(clientFilters.billingCountry && {
@@ -324,6 +326,10 @@ function FilterPanel({
         ...(clientFilters.totalRnDCost && {
           maxTotalRnDExpense: clientFilters.totalRnDCost[1],
         }),
+        ...(clientFilters.sortField && clientFilters.sortOrder && {
+          sortField: clientFilters.sortField,
+          sortOrder: clientFilters.sortOrder
+        })
       };
     }
   }, [clientFilters]);

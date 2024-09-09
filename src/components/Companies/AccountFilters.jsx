@@ -41,11 +41,27 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
 
     const handleFilterChange = (field) => (event, newValue) => {
         const value = newValue ?? event.target.value;
-
-        setClientFilters({
-            ...clientFilters,
-            [field]: value,
-        });
+        console.log("value :", value);
+        if (field === "sortField") {
+            console.log("sort field new Value", newValue);
+            console.log("sort filed value", value?.props?.value)
+            setSortField(event.target.value);
+        } else if (field === "sortOrder") {
+            console.log("sort order new value", newValue);
+            console.log("sort order value :", value?.props?.value);
+            setSortOrder(event.target.value);
+        }
+        if (field === "sortField" || field === "sortOrder") {
+            setClientFilters({
+                ...clientFilters,
+                [field]: value?.props?.value,
+            });
+        } else {
+            setClientFilters({
+                ...clientFilters,
+                [field]: value
+            })
+        }
     };
 
 
@@ -70,6 +86,20 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
             company: company,
         });
     }, [company, billingCountry]);
+
+    useEffect(() => {
+        if (sortField) {
+            setClientFilters({
+                ...clientFilters,
+                sortField
+            })
+        } else if (sortOrder) {
+            setClientFilters({
+                ...clientFilters,
+                sortOrder
+            })
+        }
+    }, [sortField, sortOrder])
 
     useEffect(() => {
         setClientFilters({
@@ -173,7 +203,9 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
                             sx={{ width: '100%' }}
                             label="Sort Field"
                             value={sortField}
-                            onChange={(e) => setSortField(e.target.value)}
+                            onChange={
+                                handleFilterChange("sortField")
+                            }
                         >
                             {/* <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
               <MenuItem value="accountingYear">Accounting Year</MenuItem> */}
@@ -194,7 +226,7 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
                         <Select
                             label="Sort Order"
                             value={sortOrder}
-                            onChange={(e) => setSortOrder(e.target.value)}
+                            onChange={handleFilterChange("sortOrder")}
                             sx={{ width: '100%' }}
                         >
                             <MenuItem value="ascending">Ascending</MenuItem>
