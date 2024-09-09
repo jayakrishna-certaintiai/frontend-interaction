@@ -351,7 +351,7 @@ function TableIntro({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalHours: [1, 100000],
+        totalhours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();

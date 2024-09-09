@@ -69,7 +69,7 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
   useEffect(() => {
     if (clearTimesheetFilterTrigger) {
       setCompany("");
-      // setMonthName("");
+      setAccYear("");
       setTimesheetFilterState({
         ...timesheetFilterState,
         companyId: [],
