@@ -14,18 +14,53 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import { BaseURL } from "../../constants/Baseurl";
 import ActionButton from "../FilterComponents/ActionButton";
+import CompanySelector from "../FilterComponents/CompanySelector";
+import { CaseContext } from "../../context/CaseContext";
 
-const CaseFilter = ({ getCaseSortParams, CaseSort }) => {
+const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
+    const {
+        caseFilterState,
+        setCaseFilterState,
+        clearCaseFilterTrigger,
+    } = useContext(CaseContext);
+    const [companyName, setCompany] = useState(caseFilterState.companyName);
     const [sortField, setSortField] = useState("");
     const [sortOrder, setSortOrder] = useState("");
+    useEffect(() => {
+        setCaseFilterState({
+            ...caseFilterState,
+            companyId: [
+                clientData?.find((client) => client?.companyName === companyName)
+                    ?.companyId,
+            ],
+            companyName: companyName,
+        });
+    }, [companyName]);
+
 
     useEffect(() => {
         getCaseSortParams({ sortField: sortField, sortOrder: sortOrder });
-    }, [sortField, sortOrder])
+    }, [sortField, sortOrder]);
+
+    useEffect(() => {
+        if (clearCaseFilterTrigger) {
+            setCompany("");
+            setCaseFilterState({
+                ...caseFilterState,
+                companyId: [],
+                companyName: "",
+            });
+        }
+    }, [clearCaseFilterTrigger]);
 
     return (
         <Box>
-            
+            <CompanySelector
+                clients={clientData}
+                companyName={companyName}
+                setCompany={setCompany}
+            />
+
             <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
                 <AccordionSummary
                     expandIcon={<ExpandMoreIcon />}
