@@ -24,7 +24,7 @@ const tableData = {
     "Category",
     "R&D Potential (%)",
     "Status",
-    "Related To",
+    "Projects",
     "Uploaded On",
     "Uploaded By",
   ],

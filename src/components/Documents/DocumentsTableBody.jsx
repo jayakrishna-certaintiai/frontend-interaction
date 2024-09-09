@@ -106,14 +106,7 @@ function DocumentsTableBody({ data }) {
               </Link>
             </TableCell>
             <TableCell sx={cellStyle}>
-              <Link>
-                {row?.relatedTo
-                  ? row?.relatedTo
-                    .toLowerCase()
-                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
-                    .trim()
-                  : ""}
-              </Link>
+              {row?.projectName ? formattedDate(row?.modifiedTime) : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
