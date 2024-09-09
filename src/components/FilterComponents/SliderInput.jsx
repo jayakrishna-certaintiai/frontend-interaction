@@ -1,5 +1,5 @@
 import React from "react";
-import { Slider, FormControl, Box, InputLabel } from "@mui/material";
+import { Slider, FormControl, Box, InputLabel, TextField } from "@mui/material";
 
 function valuetext(value) {
   return `${value}`;
@@ -45,26 +45,55 @@ const styles = {
     justifyContent: "center",
     color: "#404040",
   },
+  textField: {
+    margin: "10px",
+    width: "50px",
+    height: "30px",
+    "& input": {
+      padding: "8px",
+      textAlign: "center",
+    },
+  },
 };
 
-const SliderInput = ({ min, max, value, onChange, label, minWidth = 120 }) => (
-  <>
-    <InputLabel sx={styles.label}>{label}</InputLabel>
-    <FormControl sx={{ m: 1, minWidth: minWidth }}>
-      <Slider
-        min={min}
-        max={max}
-        value={value}
-        onChange={onChange}
-        getAriaValueText={valuetext}
-        sx={styles.slider}
-      />
-    </FormControl>
-    <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-      <Box sx={styles.valueBox}>{value[0]}</Box>
-      <Box sx={styles.valueBox}>{value[1]}</Box>
-    </Box>
-  </>
-);
+const SliderInput = ({ min, max, value, onChange, label, minWidth = 120 }) => {
+  const handleInputChange = (index) => (event) => {
+    const newValue = [...value];
+    newValue[index] = Math.max(min, Math.min(max, Number(event.target.value))); // Constrain within min and max
+    onChange(null, newValue); // Trigger slider change with the new value
+  };
+
+  return (
+    <>
+      <InputLabel sx={styles.label}>{label}</InputLabel>
+      <FormControl sx={{ m: 1, minWidth: minWidth }}>
+        <Slider
+          min={min}
+          max={max}
+          value={value}
+          onChange={onChange}
+          getAriaValueText={valuetext}
+          sx={styles.slider}
+        />
+      </FormControl>
+      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <TextField
+          variant="outlined"
+          size="small"
+          value={value[0]}
+          onChange={handleInputChange(0)}
+          sx={styles.textField}
+        />
+        <TextField
+          variant="outlined"
+          size="small"
+          value={value[1]}
+          onChange={handleInputChange(1)}
+          sx={styles.textField}
+        />
+      </Box>
+    </>
+  );
+};
 
 export default SliderInput;

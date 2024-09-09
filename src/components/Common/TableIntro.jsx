@@ -362,7 +362,7 @@ function TableIntro({
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
+      <Box sx={{ display: "flex", pt: 1, pb:  1 }}>
         <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
