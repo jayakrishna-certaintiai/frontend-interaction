@@ -18,6 +18,8 @@ export const ClientProvider = ({ children }) => {
     projectsCount: [1, 100000],
     totalProjectCost: [1, 100000],
     totalRnDCost: [1, 100000],
+    sortOrder: "",
+    sortField: ""
   });
   const [clearClientFilterTrigger, setClearClientFilterTrigger] =
     useState(false);
@@ -84,6 +86,10 @@ export const ClientProvider = ({ children }) => {
 
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
+    if (options.sortField && options.sortOrder && options.sortField !== null && options.sortOrder !== null) {
+      queryParams.append("sortField", options.sortField);
+      queryParams.append("sortOrder", options.sortOrder);
+    }
 
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
