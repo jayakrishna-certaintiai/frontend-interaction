@@ -1,19 +1,19 @@
 import React from "react";
 import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
-const TitleSelector = ({ titles, title, setTitle }) => (
+const TitleSelector = ({ employeeTitles, employeeTitleList, setEmployeeTitle }) => (
   <>
     <FilterCustomAutocomplete
       label=""
       placeholder="Select Title"
-      options={titles?.map((title) => title) ?? []}
-      value={title}
+      options={employeeTitleList?.map((employeeTitles) => employeeTitles) ?? []}
+      value={employeeTitles}
       onChange={(event, newValue) => {
-        setTitle(newValue ?? "");
+        setEmployeeTitle(newValue ?? "");
       }}
-      inputValue={title}
+      inputValue={employeeTitles}
       onInputChange={(event, newInputValue) => {
-        setTitle(newInputValue ?? "");
+        setEmployeeTitle(newInputValue ?? "");
       }}
       heading={"Title"}
     />
