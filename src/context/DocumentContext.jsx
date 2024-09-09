@@ -16,6 +16,8 @@ export const DocumentProvider = ({ children }) => {
     document: "",
     company: "",
     project: "",
+    sortField: "",
+    sortOrder: "",
   });
   const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
   const [isFilterApplied, setIsFilterApplied] = useState(false);
@@ -63,6 +65,8 @@ export const DocumentProvider = ({ children }) => {
     if (options.relatedTo) queryParams.append("relatedTo", options.relatedTo);
     if (options.relationId) queryParams.append("relationId", options.relationId);
     if (options.documentType) queryParams.append("documentType", options.documentType);
+    options?.sortField && queryParams.append("sortField", options.sortField);
+    options?.sortOrder && queryParams.append("sortOrder", options.sortOrder);
 
     const queryString = queryParams.toString();
     const company = options.relatedTo == 'clients' ? options.relationId : null;
@@ -70,8 +74,12 @@ export const DocumentProvider = ({ children }) => {
       }`;
 
     try {
+      toast.loading("fetching documents");
       const response = await axios.get(url, Authorization_header());
       setDocuments(response?.data?.data);
+      toast.dismiss();
+      toast.success(response?.data?.message);
+      console.warn("documents fetch api :", response?.data?.message);
     } catch (error) {
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
         toast.error("Session expired, you need to login again");

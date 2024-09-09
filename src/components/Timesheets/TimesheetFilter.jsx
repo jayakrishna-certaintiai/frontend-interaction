@@ -32,16 +32,48 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
 
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
+    if (field === "sortField") {
+      console.log("sort field value in timeSheets :", value?.props?.value);
+      setSortField(value?.props?.value);
+    }
+    if (field === "sortOrder") {
+      console.log("sort order value in timeSheets :", value?.props?.value);
+      setSortOrder(value?.props?.value);
+    }
+    if (field === "sortField" || field === "sortOrder") {
+      setTimesheetFilterState({
+        ...timesheetFilterState,
+        [field]: value?.props?.value
+      })
+    }
     setTimesheetFilterState({
       ...timesheetFilterState,
-      [field]: value,
+      [field]: value?.props?.value,
     });
   };
 
   useEffect(() => {
+    console.log("the timesheet filter state in TimesheetFilter.jsx, line no : 56 :",timesheetFilterState);
+  }, [timesheetFilterState])
+
+  useEffect(() => {
     getTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
-    
+
   }, [sortField, sortOrder])
+
+  useEffect(() => {
+    setTimesheetFilterState({
+      ...timesheetFilterState,
+      sortOrder: sortOrder
+    })
+  }, [sortOrder])
+
+  useEffect(() => {
+    setTimesheetFilterState({
+      ...timesheetFilterState,
+      sortOrder: sortField
+    })
+  }, [sortField])
 
   useEffect(() => {
     setTimesheetFilterState({
@@ -122,8 +154,8 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
             <Select
               sx={{ width: '100%' }}
               label="Sort Field"
-              value={sortField}
-              onChange={(e) => setSortField(e.target.value)}
+              value={timesheetFilterState?.sortField}
+              onChange={handleFilterChange("sortField")}
             >
               <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
               <MenuItem value="totalHours">Total Hours</MenuItem>
@@ -142,8 +174,8 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
             <InputLabel>Sort Order</InputLabel>
             <Select
               label="Sort Order"
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
+              value={timesheetFilterState?.sortOrder}
+              onChange={handleFilterChange("sortOrder")}
               sx={{ width: '100%' }}
             >
               <MenuItem value="ascending">Ascending</MenuItem>

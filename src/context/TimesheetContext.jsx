@@ -67,6 +67,7 @@ export const TimesheetProvider = ({ children }) => {
 
   const fetchTimesheets = async (options = {}) => {
     setLoading(true);
+    console.log("timesheets options :",options);
     const queryParams = new URLSearchParams();
     if (options.client)
       queryParams.append("companyIds", JSON.stringify(options.client));
@@ -82,8 +83,9 @@ export const TimesheetProvider = ({ children }) => {
       queryParams.append("maxTotalhours", options.maxTotalhours);
     }
     if (options?.sortField && options?.sortField != null && options?.sortOrder && options?.sortOrder != null) {
+      console.log("queey options on sort field and sort order change in timesheets :", options)
       queryParams.append("sortField", options?.sortField);
-      queryParams.append("sortOrder", options.sortOrder);
+      queryParams.append("sortOrder", options?.sortOrder);
     }
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
