@@ -35,43 +35,12 @@ function ContactFilters() {
     });
   }, [company, employeeTitles]);
 
-  // useEffect(() => {
-  //   setContactFilterState({
-  //     ...contactFilterState,
-  //     employeeTitles,
-  //     employeeId: [
-  //       employeeTitleList?.find((emp) => emp?.employeeTitleName === employeeTitles)?.employeeId
-  //         ?.companyId,
-  //     ],
-  //     company: company,
-  //   });
-  // }, [company, employeeTitles]);
-
   useEffect(() => {
     setContactFilterState({
       ...contactFilterState,
       employeeTitles: "",
     });
   }, [title]);
-
-  // const fetchEmployeeTitleList = async () => {
-  //   let url;
-  //   if (contactFilterState.companyId) {
-  //     url = `${BaseURL}/api/v1/contact/${localStorage.getItem("userid")}/get-contacts-roles?companyIds=${JSON.stringify(
-  //       contactFilterState.companyId
-  //     )}`;
-  //   } else {
-  //     url = `${BaseURL}/api/v1/contact/${localStorage.getItem("userid")}/get-contacts-roles`;
-  //   }
-
-  //   try {
-  //     const response = await axios.get(url, Authorization_header());
-  //     setEmployeetitleList(response?.data?.data);
-
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
 
   const fetchData = async () => {
     try {
@@ -92,11 +61,6 @@ function ContactFilters() {
     fetchData();
   }, [contactFilterState?.companyId]);
 
-  // useEffect(() => {
-  //   fetchEmployeeTitleList();
-  // }, [contactFilterState.companyId]);
-
-
   useEffect(() => {
     setCompany("");
     setEmployeeTitle("");
@@ -109,7 +73,6 @@ function ContactFilters() {
         company={company}
         setCompany={setCompany}
       />
-      {/* <TitleSelector titles={titles} title={title} setTitle={setTitle} /> */}
       <TitleSelector
         employeeTitles={employeeTitles}
         employeeTitleList={employeeTitleList}
