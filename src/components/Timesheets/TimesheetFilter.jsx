@@ -27,8 +27,8 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
   } = useContext(TimesheetContext);
   const [company, setCompany] = useState(timesheetFilterState.company);
   const [accYear, setAccYear] = useState(timesheetFilterState.accYear);
-  const [sortField, setSortField] = useState("");
-  const [sortOrder, setSortOrder] = useState("");
+  const [sortField, setSortField] = useState(timesheetFilterState?.sortField);
+  const [sortOrder, setSortOrder] = useState(timesheetFilterState?.sortOrder);
 
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
@@ -40,6 +40,7 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
 
   useEffect(() => {
     getTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
+    
   }, [sortField, sortOrder])
 
   useEffect(() => {
@@ -70,6 +71,8 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
     if (clearTimesheetFilterTrigger) {
       setCompany("");
       setAccYear("");
+      setSortField("");
+      setSortOrder("");
       setTimesheetFilterState({
         ...timesheetFilterState,
         companyId: [],
@@ -77,7 +80,8 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
         accountingYear: [],
         accYear: "",
         totalhours: [0, 100000],
-
+        sortOrder: "",
+        sortField: "",
       });
     }
   }, [clearTimesheetFilterTrigger]);

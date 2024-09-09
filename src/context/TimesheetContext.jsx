@@ -17,6 +17,8 @@ export const TimesheetProvider = ({ children }) => {
     accountingYear: [],
     accYear: "",
     totalhours: [0, 100000],
+    sortOrder: "",
+    sortField: ""
   });
   const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] =
     useState(false);
@@ -78,6 +80,10 @@ export const TimesheetProvider = ({ children }) => {
     }
     if (options.maxTotalhours != null && options.maxTotalhours < 100000) {
       queryParams.append("maxTotalhours", options.maxTotalhours);
+    }
+    if (options?.sortField && options?.sortField != null && options?.sortOrder && options?.sortOrder != null) {
+      queryParams.append("sortField", options?.sortField);
+      queryParams.append("sortOrder", options.sortOrder);
     }
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);

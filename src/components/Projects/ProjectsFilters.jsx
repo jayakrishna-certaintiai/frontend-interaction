@@ -30,11 +30,27 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
   const [company, setCompany] = useState(projectFilterState.company);
   const [project, setProject] = useState(projectFilterState.project);
   const [accYear, setAccYear] = useState(projectFilterState.accYear);
+  
   // const [portfolioList, setPortfolioList] = useState([]);
-  const [sortField, setSortField] = useState("");
-  const [sortOrder, setSortOrder] = useState("");
+  const [sortField, setSortField] = useState(projectFilterState.sortField);
+  const [sortOrder, setSortOrder] = useState(projectFilterState.sortOrder);
+
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event?.target?.value;
+    if (field === "sortField") {
+      setSortField(event.target.value);
+      console.log("sort field value projects :", value?.props?.value);
+    } else if (field === "sortOrder") {
+      setSortOrder(event.target.value);
+      console.log("sort order value projectss :", value?.props?.value);
+    }
+    if (field === "sortField" || field === "sortOrder") {
+      console.log("projects filter and value :", field, ": ", value?.props?.value)
+      setProjectFilterState({
+        ...projectFilterState,
+        [field]: value?.props?.value,
+      })
+    }
     setProjectFilterState({
       ...projectFilterState,
       [field]: value,
@@ -58,6 +74,13 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
   }, [company]);
 
   // useEffect(() => {
+  //   if (sortField != undefined && sortField) {
+  //     ...projectFilterState,
+
+  //   }
+  // }, [sortField, sortOrder])
+
+  // useEffect(() => {
   //   setProjectFilterState({
   //     ...projectFilterState,
   //     portfolioId: [
@@ -74,6 +97,27 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
       accYear: accYear,
     });
   }, [accYear]);
+
+  useEffect(() => {
+    console.log("sort field in projects on change :", sortField);
+      setProjectFilterState({
+        ...projectFilterState,
+        sortField: sortField === "" ? "" : sortField
+      })
+   
+  }, [sortField]);
+
+  useEffect(() => {
+    console.log("sort order in projects on change :", sortOrder)
+    setProjectFilterState({
+      ...projectFilterState,
+      sortOrder: sortOrder,
+    })
+  }, [sortOrder]);
+
+  useEffect(() => {
+    console.log("The project filter state :", projectFilterState);
+  }, [projectFilterState])
 
   // const fetchPortfolioList = async () => {
   //   let url;
@@ -118,6 +162,8 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
         totalExpense: [0, 100000],
         rndExpense: [0, 100000],
         rndPotential: [0, 100],
+        sortField: "",
+        sortOrder: ""
       });
     }
   }, [clearProjectFilterTrigger]);
@@ -178,8 +224,8 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
               <Select
                 sx={{ width: '100%' }}
                 label="Sort Field"
-                value={sortField}
-                onChange={(e) => setSortField(e.target.value)}
+                value={projectFilterState?.sortField}
+                onChange={handleFilterChange("sortField")}
               >
                 <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
                 <MenuItem value="totalExpense">Total Expense</MenuItem>
@@ -198,8 +244,8 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
               <InputLabel>Sort Order</InputLabel>
               <Select
                 label="Sort Order"
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value)}
+                value={projectFilterState?.sortOrder}
+                onChange={handleFilterChange("sortOrder")}
                 sx={{ width: '100%' }}
               >
                 <MenuItem value="ascending">Ascending</MenuItem>

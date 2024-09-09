@@ -21,6 +21,8 @@ export const ProjectProvider = ({ children }) => {
     totalExpense: [0, 100000],
     rndExpense: [0, 100000],
     rndPotential: [0, 100],
+    sortOrder: "",
+    sortField: ""
   });
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] =
     useState(false);
@@ -44,6 +46,8 @@ export const ProjectProvider = ({ children }) => {
       totalExpense: [0, 100000],
       rndExpense: [0, 100000],
       rndPotential: [0, 100],
+      sortOrder: "",
+      sortField: ""
     });
 
     // Toggle the clearProjectFilterTrigger to notify the useEffect
@@ -90,6 +94,7 @@ export const ProjectProvider = ({ children }) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
     if (options.companyId || projectFilterState.companyId.length > 0) {
+      console.log("company id for company",options.companyId)
       queryParams.append("companyIds", JSON.stringify(options.companyId || projectFilterState.companyId));
     }
     if (options.timesheetId)
@@ -122,6 +127,14 @@ export const ProjectProvider = ({ children }) => {
 
     if (options.maxRnDPotential != null && options.maxRnDPotential < 100) {
       queryParams.append("maxRnDPotential", options.maxRnDPotential);
+    }
+    if (options?.sortField != null && options?.sortField) {
+      console.log("projects querry options for sortField:", options);
+      queryParams.append("sortField", options.sortField)
+    }
+    if (options?.sortOrder != null && options?.sortOrder) {
+      console.log("projects querry options for sortOrder:", options);
+      queryParams.append("sortOrder", options.sortOrder)
     }
 
     const queryString = queryParams.toString();
