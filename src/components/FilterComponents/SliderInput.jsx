@@ -33,7 +33,8 @@ const styles = {
     fontWeight: 500,
     color: "#404040",
     fontSize: "13px",
-    mb: -0.5,
+    mb: 1.2,
+    mt: 0.1,
   },
   valueBox: {
     borderRadius: "20px",

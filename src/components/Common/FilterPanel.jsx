@@ -10,7 +10,6 @@ import ActionButton from "../FilterComponents/ActionButton";
 import { ClientContext } from "../../context/ClientContext";
 import { PortfolioContext } from "../../context/PortfolioContext";
 import { ProjectContext } from "../../context/ProjectContext";
-import PortfolioFilters from "../Portfolios/PortfolioFilters";
 // import ProjectFilters from "../Projects/ProjectFilters";
 import WorkbenchFilters from "../Reconciliations/WorkbenchFilters";
 import { FilterListContext } from "../../context/FiltersListContext";
@@ -114,10 +113,10 @@ function FilterPanel({
   onApplyFilters,
 }) {
   const { clientList } = useContext(FilterListContext);
-  const [companySortParam, setCompanySortParam] = useState({ sortField : "", sortOrder: "" });
-  const [projectSortParam, setProjectSortParam] = useState({ sortField : "", sortOrder: "" });
-  const [timeSheetSortParam, setTimeSheetSortParam] = useState({ sortField : "", sortOrder: "" });
-  const [documentSortParam, setDocumentSortParam] = useState({ sortField : "", sortOrder: "" });
+  const [companySortParam, setCompanySortParam] = useState({ sortField: "", sortOrder: "" });
+  const [projectSortParam, setProjectSortParam] = useState({ sortField: "", sortOrder: "" });
+  const [timeSheetSortParam, setTimeSheetSortParam] = useState({ sortField: "", sortOrder: "" });
+  const [documentSortParam, setDocumentSortParam] = useState({ sortField: "", sortOrder: "" });
   const [caseSortParam, setCaseSortParam] = useState({ sortField: "", sortOrder: "" });
   const {
     docFilterState,
@@ -192,13 +191,13 @@ function FilterPanel({
   let documentOptions;
   useEffect(() => {
     const shouldFetchWithFilters =
-      docFilterState.companyId.length > 0 ||
+      docFilterState.companyId?.length > 0 ||
       docFilterState.projectId ||
       docFilterState.document;
 
     if (shouldFetchWithFilters) {
       documentOptions = {
-        ...(docFilterState.companyId.length > 0 && {
+        ...(docFilterState.companyId?.length > 0 && {
           companyIds: docFilterState.companyId,
         }),
         ...(docFilterState.projectId && {
@@ -211,34 +210,34 @@ function FilterPanel({
     }
   }, [docFilterState]);
 
-  const getCompanySortParams = ({sortField, sortOrder}) => {
-    setCompanySortParam({sortField: sortField, sortOrder: sortOrder});
+  const getCompanySortParams = ({ sortField, sortOrder }) => {
+    setCompanySortParam({ sortField: sortField, sortOrder: sortOrder });
   }
 
-  const getProjectSortParams = ({sortField, sortOrder}) => {
+  const getProjectSortParams = ({ sortField, sortOrder }) => {
     setProjectSortParam({ sortField: sortField, sortOrder: sortOrder });
   }
 
-  const getTimeSheetSortParams = ({sortField, sortOrder}) => {
-    setTimeSheetSortParam({sortField: sortField, sortOrder: sortOrder});
+  const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
+    setTimeSheetSortParam({ sortField: sortField, sortOrder: sortOrder });
   }
 
-  const getDocumentSortParams = ({sortField, sortOrder}) => {
-    setDocumentSortParam({sortField: sortField, sortOrder: sortOrder});
+  const getDocumentSortParams = ({ sortField, sortOrder }) => {
+    setDocumentSortParam({ sortField: sortField, sortOrder: sortOrder });
   }
 
-  const getCaseSortParams = ({sortField, sortOrder}) => {
+  const getCaseSortParams = ({ sortField, sortOrder }) => {
     setCaseSortParam({ sortField: sortField, sortOrder: sortOrder });
   }
 
   let portfolioOptions;
   useEffect(() => {
     const shouldFetchWithFiltersPortfolio =
-      portfolioFilters.companyId.length > 0;
+      portfolioFilters.companyId?.length > 0;
 
     if (shouldFetchWithFiltersPortfolio) {
       portfolioOptions = {
-        ...(portfolioFilters.companyId.length > 0 && {
+        ...(portfolioFilters.companyId?.length > 0 && {
           companyIds: portfolioFilters.companyId,
         }),
         ...(portfolioFilters.NoOfProjects && {
@@ -254,20 +253,41 @@ function FilterPanel({
   let projectsOptions;
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyId.length > 0 ||
-      projectFilterState.portfolioId.length > 0 ||
-      projectFilterState.accountingYear.length > 0;
+      projectFilterState.companyId?.length > 0 ||
+      projectFilterState.portfolioId?.length > 0 ||
+      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.totalExpense?.length > 0 ||
+      projectFilterState.rndExpense?.length > 0 ||
+      projectFilterState.rndPotential?.length > 0;
 
     if (shouldFetchWithFiltersProjects) {
       projectsOptions = {
-        ...(projectFilterState.companyId.length > 0 && {
+        ...(projectFilterState.companyId?.length > 0 && {
           companyId: projectFilterState.companyId,
         }),
-        ...(projectFilterState.portfolioId.length > 0 && {
+        ...(projectFilterState.portfolioId?.length > 0 && {
           portfolioId: projectFilterState.portfolioId,
         }),
-        ...(projectFilterState.accountingYear.length > 0 && {
+        ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
+        }),
+        ...(projectFilterState.totalExpense && {
+          minTotalExpense: projectFilterState.totalExpense[0],
+        }),
+        ...(projectFilterState.totalExpense && {
+          maxTotalExpense: projectFilterState.totalExpense[1],
+        }),
+        ...(projectFilterState.rndExpense && {
+          minRnDExpense: projectFilterState.rndExpense[0],
+        }),
+        ...(projectFilterState.rndExpense && {
+          maxRnDExpense: projectFilterState.rndExpense[1],
+        }),
+        ...(projectFilterState.rndPotential && {
+          minRnDPotential: projectFilterState.rndPotential[0],
+        }),
+        ...(projectFilterState.rndPotential && {
+          maxRnDPotential: projectFilterState.rndPotential[1],
         }),
       };
     }
@@ -278,7 +298,7 @@ function FilterPanel({
     const shouldFetchWithFiltersClient =
       clientFilters.location ||
       clientFilters.type ||
-      clientFilters.NoOfProjects.length > 0;
+      clientFilters.NoOfProjects?.length > 0;
     if (shouldFetchWithFiltersClient) {
       clientOptions = {
         ...(clientFilters.location && {
@@ -300,44 +320,23 @@ function FilterPanel({
   let timesheetOptions;
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
-      timesheetFilterState.companyId.length > 0 ||
-      (timesheetFilterState.month.length > 0 &&
-        timesheetFilterState.month[0] !== "") ||
-      timesheetFilterState.nonRnDHours.length > 0 ||
-      timesheetFilterState.rnDHours.length > 0 ||
-      timesheetFilterState.uncertainHours.length > 0 ||
-      timesheetFilterState.reconciledHours.length > 0;
+      timesheetFilterState.companyId?.length > 0 ||
+      (timesheetFilterState.accountingYear?.length > 0 &&
+        timesheetFilterState.accountingYear[0] !== "") ||
+      timesheetFilterState.totalHours?.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       timesheetOptions = {
-        ...(timesheetFilterState.companyId.length > 0 && {
+        ...(timesheetFilterState.companyId?.length > 0 && {
           client: timesheetFilterState.companyId,
         }),
-        ...(timesheetFilterState.month.length > 0 && {
-          month: timesheetFilterState.month,
+        ...(timesheetFilterState.accountingYear?.length > 0 && {
+          accountingYear: timesheetFilterState.accountingYear,
         }),
-        ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMin: timesheetFilterState.nonRnDHours[0],
+        ...(timesheetFilterState.totalHours && {
+          totalHoursMin: timesheetFilterState.totalHours[0],
         }),
-        ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMax: timesheetFilterState.nonRnDHours[1],
-        }),
-        ...(timesheetFilterState.rnDHours && {
-          rnDHoursMin: timesheetFilterState.rnDHours[0],
-        }),
-        ...(timesheetFilterState.rnDHours && {
-          rnDHoursMax: timesheetFilterState.rnDHours[1],
-        }),
-        ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMin: timesheetFilterState.uncertainHours[0],
-        }),
-        ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMax: timesheetFilterState.uncertainHours[1],
-        }),
-        ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMin: timesheetFilterState.reconciledHours[0],
-        }),
-        ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMax: timesheetFilterState.reconciledHours[1],
+        ...(timesheetFilterState.totalHours && {
+          totalHoursMax: timesheetFilterState.totalHours[1],
         }),
       };
     }
@@ -348,19 +347,19 @@ function FilterPanel({
   let workbenchOptions;
   useEffect(() => {
     const shouldFetchWithFilters =
-      workbenchFilterState.companyId.length > 0 ||
-      workbenchFilterState.projectId.length > 0 ||
+      workbenchFilterState.companyId?.length > 0 ||
+      workbenchFilterState.projectId?.length > 0 ||
       workbenchFilterState.monthName !== "" ||
-      workbenchFilterState.timesheetId.length > 0;
+      workbenchFilterState.timesheetId?.length > 0;
     if (shouldFetchWithFilters) {
       workbenchOptions = {
-        ...(workbenchFilterState.companyId.length > 0 && {
+        ...(workbenchFilterState.companyId?.length > 0 && {
           companyId: workbenchFilterState.companyId,
         }),
-        ...(workbenchFilterState.projectId.length > 0 && {
+        ...(workbenchFilterState.projectId?.length > 0 && {
           projectId: workbenchFilterState.projectId,
         }),
-        ...(workbenchFilterState.timesheetId.length > 0 && {
+        ...(workbenchFilterState.timesheetId?.length > 0 && {
           timesheetId: workbenchFilterState.timesheetId,
         }),
         ...(workbenchFilterState.monthName !== "" && {
@@ -373,11 +372,11 @@ function FilterPanel({
   let contactOptions;
   useEffect(() => {
     const shouldFetchWithFiltersContact =
-      contactFilterState.companyId.length > 0 ||
+      contactFilterState.companyId?.length > 0 ||
       contactFilterState.titleName !== "";
     if (shouldFetchWithFiltersContact) {
       contactOptions = {
-        ...(contactFilterState.companyId.length > 0 && {
+        ...(contactFilterState.companyId?.length > 0 && {
           companyIds: contactFilterState.companyId,
         }),
         ...(contactFilterState.titleName !== "" && {
@@ -390,21 +389,21 @@ function FilterPanel({
   let activityOptions;
   useEffect(() => {
     const shouldFetchWithFiltersActivity =
-      activityFilterState.interactionActivityType.length > 0 ||
-      activityFilterState.interactionTo.length > 0 ||
+      activityFilterState.interactionActivityType?.length > 0 ||
+      activityFilterState.interactionTo?.length > 0 ||
       activityFilterState.status !== "" ||
       activityFilterState.from !== "" ||
       activityFilterState.to !== "" ||
-      activityFilterState.modifiedTime.length > 0;
+      activityFilterState.modifiedTime?.length > 0;
     if (shouldFetchWithFiltersActivity) {
       activityOptions = {
-        ...(activityFilterState.interactionActivityType.length > 0 && {
+        ...(activityFilterState.interactionActivityType?.length > 0 && {
           interactionActivityType: activityFilterState.interactionActivityType,
         }),
-        ...(activityFilterState.interactionTo.length > 0 && {
+        ...(activityFilterState.interactionTo?.length > 0 && {
           interactionTo: activityFilterState.interactionTo,
         }),
-        ...(activityFilterState.modifiedTime.length > 0 && {
+        ...(activityFilterState.modifiedTime?.length > 0 && {
           modifiedTime: activityFilterState.modifiedTime,
         }),
         ...(activityFilterState.status !== "" && {
@@ -423,19 +422,19 @@ function FilterPanel({
   let userOptions;
   useEffect(() => {
     const shouldFetchWithFiltersUsers =
-      userFilterState.clients.length > 0 ||
-      userFilterState.title.length > 0 ||
-      userFilterState.role.length > 0 ||
+      userFilterState.clients?.length > 0 ||
+      userFilterState.title?.length > 0 ||
+      userFilterState.role?.length > 0 ||
       userFilterState.status !== "";
     if (shouldFetchWithFiltersUsers) {
       userOptions = {
-        ...(userFilterState.clients.length > 0 && {
+        ...(userFilterState.clients?.length > 0 && {
           clients: userFilterState.clients,
         }),
-        ...(userFilterState.title.length > 0 && {
+        ...(userFilterState.title?.length > 0 && {
           title: userFilterState.title,
         }),
-        ...(userFilterState.role.length > 0 && {
+        ...(userFilterState.role?.length > 0 && {
           role: userFilterState.role,
         }),
         ...(userFilterState.status !== "" && {
@@ -479,6 +478,9 @@ function FilterPanel({
         accYear: "",
         company: "",
         project: "",
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
+        rndPotential: [1, 100],
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -499,12 +501,9 @@ function FilterPanel({
         ...timesheetFilterState,
         companyId: [],
         company: "",
-        monthName: "",
-        month: [],
-        nonRnDHours: [1, 5000],
-        rnDHours: [1, 5000],
-        uncertainHours: [1, 5000],
-        reconciledHours: [1, 5000],
+        accountingYear: [],
+        accYear: "",
+        totalHours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -535,7 +534,7 @@ function FilterPanel({
       onApplyFilters({});
       triggerContactClearFilters();
       setIsContactFilterApplied(false);
-      
+
     }
     if (page === "activity") {
       setActivityFilterState({
@@ -715,7 +714,10 @@ function FilterPanel({
             <ActionButton
               label="Apply"
               color="#00A398"
-              onClick={applyFilters}
+              onClick={() => {
+                applyFilters();
+                // projectSort();
+              }}
             />
           </Box>
         </Box>

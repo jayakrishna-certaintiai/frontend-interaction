@@ -14,12 +14,9 @@ export const TimesheetProvider = ({ children }) => {
   const [timesheetFilterState, setTimesheetFilterState] = useState({
     companyId: [],
     company: "",
-    monthName: "",
-    month: [],
-    nonRnDHours: [0, 5000],
-    rnDHours: [0, 5000],
-    uncertainHours: [0, 5000],
-    reconciledHours: [0, 5000],
+    accountingYear: [],
+    accYear: "",
+    totalHours: [0, 100000],
   });
   const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] =
     useState(false);
@@ -71,24 +68,17 @@ export const TimesheetProvider = ({ children }) => {
     const queryParams = new URLSearchParams();
     if (options.client)
       queryParams.append("client", JSON.stringify(options.client));
-    if (options.month)
-      queryParams.append("month", JSON.stringify(options.month));
-    if (options.nonRnDHoursMin)
-      queryParams.append("nonRnDHoursMin", options.nonRnDHoursMin);
-    if (options.nonRnDHoursMax)
-      queryParams.append("nonRnDHoursMax", options.nonRnDHoursMax);
-    if (options.rnDHoursMin)
-      queryParams.append("rnDHoursMin", options.rnDHoursMin);
-    if (options.rnDHoursMax)
-      queryParams.append("rnDHoursMax", options.rnDHoursMax);
-    if (options.uncertainHoursMin)
-      queryParams.append("uncertainHoursMin", options.uncertainHoursMin);
-    if (options.uncertainHoursMax)
-      queryParams.append("uncertainHoursMax", options.uncertainHoursMax);
-    if (options.reconciledHoursMin)
-      queryParams.append("reconciledHoursMin", options.reconciledHoursMin);
-    if (options.reconciledHoursMax)
-      queryParams.append("reconciledHoursMax", options.reconciledHoursMax);
+    if (options.accountingYear || timesheetFilterState.accountingYear.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(options.accountingYear || timesheetFilterState.accountingYear)
+      );
+    if (options.totalHoursMin != null && options.totalHoursMin > 0) {
+      queryParams.append("totalHoursMin", options.totalHoursMin);
+    }
+    if (options.totalHoursMax != null && options.totalHoursMax < 100000) {
+      queryParams.append("totalHoursMax", options.totalHoursMax);
+    }
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
 

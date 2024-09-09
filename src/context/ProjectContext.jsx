@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { createContext, useState } from "react";
+import React, { createContext, useState, useEffect } from "react";
 import { BaseURL } from "../constants/Baseurl";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
@@ -18,6 +18,9 @@ export const ProjectProvider = ({ children }) => {
     accYear: "",
     company: "",
     project: "",
+    totalExpense: [0, 100000],
+    rndExpense: [0, 100000],
+    rndPotential: [0, 100],
   });
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] =
     useState(false);
@@ -30,9 +33,28 @@ export const ProjectProvider = ({ children }) => {
   const { logout } = useAuthContext();
 
   const triggerProjectClearFilters = () => {
+    // Reset the filter state to its initial values
+    setProjectFilterState({
+      companyId: [],
+      portfolioId: [],
+      accountingYear: [],
+      accYear: "",
+      company: "",
+      project: "",
+      totalExpense: [0, 100000],
+      rndExpense: [0, 100000],
+      rndPotential: [0, 100],
+    });
+
+    // Toggle the clearProjectFilterTrigger to notify the useEffect
     setClearProjectFilterTrigger((prev) => !prev);
   };
-
+  useEffect(() => {
+    // Fetch all projects when clearProjectFilterTrigger changes
+    if (clearProjectFilterTrigger) {
+      fetchProjects();
+    }
+  }, [clearProjectFilterTrigger]);
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);
@@ -52,34 +74,55 @@ export const ProjectProvider = ({ children }) => {
           sortOrder: sortOrder,
         },
       };
-      const response = await axios.get(url,config)
+      const response = await axios.get(url, config)
       toast.dismiss();
       console.log("response for fetching projects :", response?.data?.data);
       setProjects(response?.data?.data);
-      toast.success( response?.data?.message || "Succesfully fetched data");
+      toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
       toast.error("Error in fetching client data");
-      console.error("Error in fetching client data : ",error);
+      console.error("Error in fetching client data : ", error);
     }
   }
 
   const fetchProjects = async (options = {}) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
-    if (options.companyId)
-      queryParams.append("companyIds", JSON.stringify(options.companyId));
+    if (options.companyId || projectFilterState.companyId.length > 0) {
+      queryParams.append("companyIds", JSON.stringify(options.companyId || projectFilterState.companyId));
+    }
     if (options.timesheetId)
       queryParams.append("timesheetId", JSON.stringify(options.timesheetId));
-    if (options.portfolioId)
-      queryParams.append("portfolioIds", JSON.stringify(options.portfolioId));
-    if (options.accountingYear)
+    if (options.accountingYear || projectFilterState.accountingYear.length > 0)
       queryParams.append(
-        "accountingYears",
-        JSON.stringify(options.accountingYear)
+        "fiscalYears",
+        JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
       );
-    if (currentState === "Recently Viewed")
-      queryParams.append("recentlyViewed", true);
+    // Validate and append min/max values only if the user has interacted with them
+    if (options.minTotalExpense != null && options.minTotalExpense > 0) {
+      queryParams.append("minTotalExpense", options.minTotalExpense);
+    }
+
+    if (options.maxTotalExpense != null && options.maxTotalExpense < 100000) {
+      queryParams.append("maxTotalExpense", options.maxTotalExpense);
+    }
+
+    if (options.minRnDExpense != null && options.minRnDExpense > 0) {
+      queryParams.append("minRnDExpense", options.minRnDExpense);
+    }
+
+    if (options.maxRnDExpense != null && options.maxRnDExpense < 100000) {
+      queryParams.append("maxRnDExpense", options.maxRnDExpense);
+    }
+
+    if (options.minRnDPotential != null && options.minRnDPotential > 0) {
+      queryParams.append("minRnDPotential", options.minRnDPotential);
+    }
+
+    if (options.maxRnDPotential != null && options.maxRnDPotential < 100) {
+      queryParams.append("maxRnDPotential", options.maxRnDPotential);
+    }
 
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
