@@ -97,8 +97,8 @@ function DocumentsTableBody({ data }) {
             </TableCell>
             <TableCell sx={cellStyle}>
               <Link>
-                {row?.status
-                  ? row?.status
+                {row?.aistatus
+                  ? row?.aistatus
                     .toLowerCase()
                     .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
                     .trim()
