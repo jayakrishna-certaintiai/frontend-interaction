@@ -16,39 +16,102 @@ import { BaseURL } from "../../constants/Baseurl";
 import ActionButton from "../FilterComponents/ActionButton";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import { CaseContext } from "../../context/CaseContext";
+import LocationFilter from "../FilterComponents/LocationFilter";
+import { Authorization_header } from "../../utils/helper/Constant";
+import CountrySelect from "../Contacts/ContactModalDropdowns/CountrySelect";
 
+const locations = ["Canada", "USA", "United Kingdom"];
 const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     const {
         caseFilterState,
         setCaseFilterState,
         clearCaseFilterTrigger,
     } = useContext(CaseContext);
-    const [companyName, setCompany] = useState(caseFilterState.companyName);
+    const [company, setCompany] = useState(caseFilterState.company);
+    const [countryName, setBillingCountry] = useState(caseFilterState.countryName);
+    const [billingCountryList, setBillingCountryList] = useState([]);
     const [sortField, setSortField] = useState("");
     const [sortOrder, setSortOrder] = useState("");
     useEffect(() => {
         setCaseFilterState({
             ...caseFilterState,
             companyId: [
-                clientData?.find((client) => client?.companyName === companyName)
+                clientData?.find((client) => client?.companyName === company)
                     ?.companyId,
             ],
-            companyName: companyName,
+            company: company,
         });
-    }, [companyName]);
+    }, [company]);
 
+    useEffect(() => {
+        setCaseFilterState({
+            ...caseFilterState,
+            countryName,
+            countryId: [
+                billingCountryList?.find((proj) => proj?.countryName === countryName)?.countryId,
+            ],
+            countryName: countryName,
+        });
+    }, [countryName]);
 
     useEffect(() => {
         getCaseSortParams({ sortField: sortField, sortOrder: sortOrder });
     }, [sortField, sortOrder]);
 
+    // const fetchBillingCountryList = async () => {
+    //     if (clearCaseFilterTrigger) return;
+
+    //     let url;
+    //     if (caseFilterState.companyId) {
+    //         url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country?companyIds=${JSON.stringify(
+    //             caseFilterState.companyId
+    //         )}`;
+    //     } else {
+    //         url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country`;
+    //     }
+
+    //     try {
+    //         const response = await axios.get(url, Authorization_header());
+    //         setBillingCountryList(response?.data?.data);
+    //     } catch (error) {
+    //         console.error(error);
+    //     }
+    // };
+
+    // useEffect(() => {
+    //     if (!clearCaseFilterTrigger) {
+    //         fetchBillingCountryList();
+    //     }
+    // }, [caseFilterState.companyId, clearCaseFilterTrigger]);
+
+    const fetchData = async () => {
+        try {
+            if (caseFilterState?.companyId) {
+                const response3 = await axios.get(
+                    `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country`, Authorization_header()
+                );
+                setBillingCountryList(response3.data.data);
+            } else {
+                console.error("companyId not available in data object");
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    useEffect(() => {
+        fetchData();
+    }, [caseFilterState?.companyId]);
+
     useEffect(() => {
         if (clearCaseFilterTrigger) {
             setCompany("");
+            setBillingCountry("");
             setCaseFilterState({
                 ...caseFilterState,
                 companyId: [],
-                companyName: "",
+                company: "",
+                countryName: "",
             });
         }
     }, [clearCaseFilterTrigger]);
@@ -57,10 +120,14 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
         <Box>
             <CompanySelector
                 clients={clientData}
-                companyName={companyName}
+                company={company}
                 setCompany={setCompany}
             />
-
+            <CountrySelect
+                countryName={countryName}
+                billingCountryList={billingCountryList}
+                setBillingCountry={setBillingCountry}
+            />
             <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
                 <AccordionSummary
                     expandIcon={<ExpandMoreIcon />}

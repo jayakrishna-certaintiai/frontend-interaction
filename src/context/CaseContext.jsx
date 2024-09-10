@@ -12,12 +12,16 @@ export const CaseContext = React.createContext();
 
 export const CaseContextProvider = ({ children }) => {
     const [caseData, setCaseData] = React.useState([]);
+    const [cases, setCase] = React.useState([]);
     const [selectedCase, setSelectedCase] = React.useState(null);
     const [detailedCase, setDetailedCase] = React.useState(null);
     const [reqCaseId, setReqCaseId] = React.useState(null);
     const [loading, setLoading] = React.useState(false);
     const [currency, setCurrency] = React.useState(null);
-    const [isCaseFilterApplied, setIsCaseFilterApplied] = useState(false);
+    const [clearCaseFilterTrigger, setClearCaseFilterTrigger] =
+        useState(false);
+    const [isCaseFilterApplied, setIsCaseFilterApplied] =
+        useState(false);
     const { logout } = useAuthContext();
     const { pinnedObject } = usePinnedData();
     const [currentState, setCurrentState] = useState(
@@ -26,6 +30,7 @@ export const CaseContextProvider = ({ children }) => {
     const [caseFilterState, setCaseFilterState] = useState({
         companyId: [],
         companyName: "",
+        countryName: "",
     });
 
 
@@ -43,6 +48,15 @@ export const CaseContextProvider = ({ children }) => {
             console.error("Error fetching case by ID:", error);
         }
     };
+    const triggerCaseClearFilters = () => {
+        setCaseFilterState({
+            companyId: [],
+            companyName: "",
+            countryName: "",
+        });
+        setClearCaseFilterTrigger((prev) => !prev);
+    };
+
 
     function getAccessToken() {
         const tokens = localStorage.getItem('tokens');
@@ -134,17 +148,41 @@ export const CaseContextProvider = ({ children }) => {
 
     const getCaseOnLanding = async (options = {}) => {
         const queryParams = new URLSearchParams(window.location.search);
-        if (options.client)
+        if (options.client && options.client[0]) {
             queryParams.append("companyIds", JSON.stringify(options.client));
-        if (currentState === "Recently Viewed")
-            queryParams.append("recentlyViewed", true);
+            if (currentState === "Recently Viewed")
+                queryParams.append("recentlyViewed", true);
+        }
+        // if (options.client || caseFilterState?.client?.length > 0) {
+        //     queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
+        // }
+        if (options.countryName) {
+            queryParams.append("Location", options.countryName);
+        }
         const value = queryParams.get('caseId');
         setReqCaseId(value);
-        getCaseById(value);
+
+        const queryString = queryParams.toString();
+        const url = `${BaseURL}/api/v1/case/${localStorage.getItem(
+            "userid"
+        )}/cases${queryString ? `?${queryString}` : ""}`;
+
+        setIsCaseFilterApplied(Boolean(queryString));
+
+        try {
+            const response = await axios.get(url, Authorization_header());
+            setCase(response?.data?.data);
+            setLoading(false);
+        } catch (error) {
+            console.error("error", error);
+            if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+                toast.error("Session expired, you need to login again");
+                logout();
+            }
+            setLoading(false);
+            console.error(error);
+        }
     }
-    // useEffect(() => {
-    //     getCaseOnLanding();
-    // }, [caseData])
 
     const handleSelectedCase = (c) => {
         setSelectedCase(c);
@@ -156,6 +194,7 @@ export const CaseContextProvider = ({ children }) => {
                 getAllCases,
                 caseFilterState,
                 setCaseFilterState,
+                isCaseFilterApplied,
                 caseData,
                 selectedCase,
                 handleSelectedCase,
@@ -165,6 +204,9 @@ export const CaseContextProvider = ({ children }) => {
                 loading,
                 getCaseOnLanding,
                 setCurrentState,
+                setIsCaseFilterApplied,
+                triggerCaseClearFilters,
+                clearCaseFilterTrigger,
                 caseSort
             }}
         >{children}
