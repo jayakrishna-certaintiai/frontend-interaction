@@ -359,11 +359,15 @@ function FilterPanel({
   let caseOptions;
   useEffect(() => {
     const shouldFetchWithFiltersCase =
-      caseFilterState?.companyId?.length > 0;
+      caseFilterState?.companyId?.length > 0 ||
+      caseFilterState?.countryName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       caseOptions = {
         ...(caseFilterState.companyId?.length > 0 && {
           client: caseFilterState.companyId,
+        }),
+        ...(caseFilterState.countryName && {
+          countryName: caseFilterState.countryName,
         }),
       };
     }
@@ -543,6 +547,7 @@ function FilterPanel({
         ...caseFilterState,
         companyId: [],
         company: "",
+        countryName: "",
       });
       onApplyFilters({});
       triggerCaseClearFilters();
@@ -650,7 +655,7 @@ function FilterPanel({
       onApplyFilters(timesheetOptions);
     }
     if (page === "case") {
-      onApplyFilters(timesheetOptions);
+      onApplyFilters(caseOptions);
     }
     if (page === "workbench") {
       onApplyFilters(workbenchOptions);

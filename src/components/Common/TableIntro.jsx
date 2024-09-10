@@ -370,7 +370,8 @@ function TableIntro({
     if (page === "case") {
       setCaseFilterState({
         companyId: [],
-        companyName: "",
+        company: "",
+        countryName: "",
       });
       onApplyFilters({});
       triggerCaseClearFilters();
