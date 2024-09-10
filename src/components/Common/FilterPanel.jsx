@@ -153,7 +153,7 @@ function FilterPanel({
     triggerCaseClearFilters,
     setIsCaseFilterApplied,
     caseSort,
-    
+
   } = useContext(CaseContext);
   const {
     timesheetFilterState,
@@ -223,7 +223,7 @@ function FilterPanel({
           sortOrder: docFilterState.sortOrder,
         })
       };
-      console.log("the document options in filter panel page :",documentOptions)
+      console.log("the document options in filter panel page :", documentOptions)
     }
   }, [docFilterState]);
 
@@ -385,21 +385,31 @@ function FilterPanel({
           sortField: timesheetFilterState?.sortField,
           sortOrder: timesheetFilterState?.sortOrder,
         }),
-        
+
       };
     }
   }, [timesheetFilterState]);
 
-  let caseOptions;
+  let caseOptions = {};
   useEffect(() => {
+    console.log("case filter state in FilterPanel :",caseFilterState)
     const shouldFetchWithFiltersCase =
-      caseFilterState?.companyId?.length > 0;
+      caseFilterState?.companyId?.length > 0 ||
+      caseFilterState?.sortField?.length > 0 ||
+      caseFilterState?.sortOrder?.length > 0;
     if (shouldFetchWithFiltersCase) {
       caseOptions = {
         ...(caseFilterState.companyId?.length > 0 && {
           client: caseFilterState.companyId,
         }),
+        ...(caseFilterState.sortField.length > 0 && {
+          sortField: caseFilterState?.sortField
+        }),
+        ...(caseFilterState.sortOrder.length > 0 && {
+          sortOrder: caseFilterState?.sortOrder
+        })
       };
+      console.log("case options in filter panel :", caseOptions)
     }
   }, [caseFilterState]);
 
@@ -690,7 +700,8 @@ function FilterPanel({
       onApplyFilters(timesheetOptions);
     }
     if (page === "case") {
-      onApplyFilters(timesheetOptions);
+      console.log("case options in case apply filter button click :", caseOptions)
+      onApplyFilters(caseOptions);
     }
     if (page === "workbench") {
       onApplyFilters(workbenchOptions);

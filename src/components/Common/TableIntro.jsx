@@ -371,6 +371,8 @@ function TableIntro({
       setCaseFilterState({
         companyId: [],
         companyName: "",
+        sortField: "",
+        sortOrder: "",
       });
       onApplyFilters({});
       triggerCaseClearFilters();

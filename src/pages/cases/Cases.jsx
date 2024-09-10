@@ -82,7 +82,8 @@ function Cases() {
     if (areFiltersApplied(appliedFilters)) {
       getCaseOnLanding(filters);
     } else {
-      toast.error("Please select at least one filter.");
+      // toast.error("Please select at least one filter.");
+      getCaseOnLanding();
     }
   };
 

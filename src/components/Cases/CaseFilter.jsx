@@ -53,14 +53,39 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
         }
     }, [clearCaseFilterTrigger]);
 
+    useEffect(() => {
+        companyName && setCaseFilterState({
+            ...caseFilterState,
+            companyName: companyName,
+        })
+    }, [companyName]);
+
+    useEffect(() => {
+        sortField && setCaseFilterState({
+            ...caseFilterState,
+            sortField: sortField
+        })
+    }, [sortField]);
+
+    useEffect(() => {
+        sortOrder && setCaseFilterState({
+            ...caseFilterState,
+            sortOrder: sortOrder
+        })
+    }, [sortOrder]);
+
+    useEffect(() => {
+        console.log("the case filter state, CaseFilter.jsx :",caseFilterState);
+    }, [caseFilterState])
+
     return (
         <Box>
+            {console.log("the case fileter state in CaseFiletr.jsx :",caseFilterState)}
             <CompanySelector
                 clients={clientData}
-                companyName={companyName}
+                company={caseFilterState?.companyName}
                 setCompany={setCompany}
             />
-
             <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
                 <AccordionSummary
                     expandIcon={<ExpandMoreIcon />}
