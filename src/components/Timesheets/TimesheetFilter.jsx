@@ -45,15 +45,16 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
         ...timesheetFilterState,
         [field]: value?.props?.value
       })
+    } else {
+      setTimesheetFilterState({
+        ...timesheetFilterState,
+        [field]: value,
+      });
     }
-    setTimesheetFilterState({
-      ...timesheetFilterState,
-      [field]: value?.props?.value,
-    });
   };
 
   useEffect(() => {
-    console.log("the timesheet filter state in TimesheetFilter.jsx, line no : 56 :",timesheetFilterState);
+    console.log("the timesheet filter state in TimesheetFilter.jsx, line no : 56 :", timesheetFilterState);
   }, [timesheetFilterState])
 
   useEffect(() => {
@@ -126,7 +127,7 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
         setCompany={setCompany}
       />
       <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
-     
+
       <SliderInput
         minWidth={220}
         label="Total Hours"
