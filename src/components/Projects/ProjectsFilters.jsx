@@ -30,7 +30,7 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
   const [company, setCompany] = useState(projectFilterState.company);
   const [project, setProject] = useState(projectFilterState.project);
   const [accYear, setAccYear] = useState(projectFilterState.accYear);
-  
+
   // const [portfolioList, setPortfolioList] = useState([]);
   const [sortField, setSortField] = useState(projectFilterState.sortField);
   const [sortOrder, setSortOrder] = useState(projectFilterState.sortOrder);
@@ -100,11 +100,11 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
 
   useEffect(() => {
     console.log("sort field in projects on change :", sortField);
-      setProjectFilterState({
-        ...projectFilterState,
-        sortField: sortField === "" ? "" : sortField
-      })
-   
+    setProjectFilterState({
+      ...projectFilterState,
+      sortField: sortField === "" ? "" : sortField
+    })
+
   }, [sortField]);
 
   useEffect(() => {
@@ -252,12 +252,12 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
                 <MenuItem value="descending">Descending</MenuItem>
               </Select>
             </FormControl>
-            <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
+            {/* <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
               <ActionButton
                 label="Apply"
                 color="#00A398"
                 onClick={projectSort} />
-            </Box>
+            </Box> */}
           </AccordionDetails>
         </Accordion>
       </Box>

@@ -25,6 +25,7 @@ import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { Link } from "react-router-dom";
+import { CaseContext } from "../../context/CaseContext";
 
 function TableIntro({
   heading,
@@ -62,8 +63,8 @@ function TableIntro({
   const {
     setDocFilterState,
     triggerClearFilters,
-    isFilterApplied,
-    setIsFilterApplied,
+    isDocFilterApplied,
+    setIsDocFilterApplied,
   } = useContext(DocumentContext);
   const {
     setPortfolioFilters,
@@ -108,6 +109,13 @@ function TableIntro({
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
+  const {
+    isCaseFilterApplied,
+    setCaseFilterState,
+    triggerCaseClearFilters,
+    setIsCaseFilterApplied,
+  } = useContext(CaseContext);
+
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
@@ -262,7 +270,7 @@ function TableIntro({
       });
       onApplyFilters({});
       triggerClearFilters();
-      setIsFilterApplied(false);
+      setIsDocFilterApplied(false);
     }
     if (page === "portfolio") {
       setPortfolioFilters({
@@ -358,6 +366,15 @@ function TableIntro({
       onApplyFilters({});
       triggerTimesheetClearFilters();
       setIsTimesheetFilterApplied(false);
+    }
+    if (page === "case") {
+      setCaseFilterState({
+        companyId: [],
+        companyName: "",
+      });
+      onApplyFilters({});
+      triggerCaseClearFilters();
+      setIsCaseFilterApplied(false);
     }
   };
 
@@ -503,7 +520,7 @@ function TableIntro({
         ${latestUpdateTime}${" "}`)}
         {page === "document" &&
           areFiltersApplied(appliedFilters) &&
-          isFilterApplied && (
+          isDocFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span
@@ -644,6 +661,26 @@ function TableIntro({
         {page === "timesheet" &&
           areFiltersApplied(appliedFilters) &&
           isTimesheetFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
+        {page === "case" &&
+          areFiltersApplied(appliedFilters) &&
+          isCaseFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span

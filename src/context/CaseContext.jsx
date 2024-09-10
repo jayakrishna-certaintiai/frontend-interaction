@@ -5,6 +5,7 @@ import FormatDatetime from '../utils/helper/FormatDatetime';
 import { Authorization_header } from '../utils/helper/Constant';
 import { useAuthContext } from './AuthProvider';
 import toast from 'react-hot-toast';
+import usePinnedData from "../components/CustomHooks/usePinnedData";
 
 
 export const CaseContext = React.createContext();
@@ -18,6 +19,14 @@ export const CaseContextProvider = ({ children }) => {
     const [currency, setCurrency] = React.useState(null);
     const [isCaseFilterApplied, setIsCaseFilterApplied] = useState(false);
     const { logout } = useAuthContext();
+    const { pinnedObject } = usePinnedData();
+    const [currentState, setCurrentState] = useState(
+        pinnedObject?.CASES === "RV" ? "Recently Viewed" : "All Cases"
+    );
+    const [caseFilterState, setCaseFilterState] = useState({
+        companyId: [],
+        companyName: "",
+    });
 
 
     const getCaseById = async (id) => {
@@ -39,48 +48,47 @@ export const CaseContextProvider = ({ children }) => {
         const tokens = localStorage.getItem('tokens');
         const token_obj = JSON.parse(tokens);
         return token_obj?.accessToken || '';
-      }
-    
-      const caseSort = async ({ sortField, sortOrder }) => {
+    }
+    const caseSort = async ({ sortField, sortOrder }) => {
         const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases`;
         try {
-          toast.loading("Fetching case data");
-          const config = {
-            headers: {
-              Authorization: `Bearer ${getAccessToken()}`,
-            },
-            params: {
-              sortField: sortField,
-              sortOrder: sortOrder,
-            },
-          };
-          const response = await axios.get(url,config)
-          const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
-            caseCode: elemnt.caseCode,
-            caseId: elemnt.caseId,
-            status: elemnt.status,
-            caseType: elemnt.caseType,
-            companyId: elemnt.companyId,
-            companyName: elemnt.companyName,
-            countryName: elemnt.countryName,
-            contactId: elemnt.primaryContactId,
-            contactName: elemnt.primaryContactName,
-            caseRoleName: elemnt.caseRoleName,
-            caseOwnerName: elemnt?.caseOwnerName,
-            email: elemnt.primaryContactEmail,
-            caseTypeDescription: elemnt.caseTypeDescription,
-            createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
-        }))
-        setCaseData(caseList);
-          toast.dismiss();
-          console.log("response for fetching projects :", response?.data?.data?.caseDetails);
-          toast.success( response?.data?.message || "Succesfully fetched data");
+            toast.loading("Fetching case data");
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${getAccessToken()}`,
+                },
+                params: {
+                    sortField: sortField,
+                    sortOrder: sortOrder,
+                },
+            };
+            const response = await axios.get(url, config)
+            const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
+                caseCode: elemnt.caseCode,
+                caseId: elemnt.caseId,
+                status: elemnt.status,
+                caseType: elemnt.caseType,
+                companyId: elemnt.companyId,
+                companyName: elemnt.companyName,
+                countryName: elemnt.countryName,
+                contactId: elemnt.primaryContactId,
+                contactName: elemnt.primaryContactName,
+                caseRoleName: elemnt.caseRoleName,
+                caseOwnerName: elemnt?.caseOwnerName,
+                email: elemnt.primaryContactEmail,
+                caseTypeDescription: elemnt.caseTypeDescription,
+                createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
+            }))
+            setCaseData(caseList);
+            toast.dismiss();
+            console.log("response for fetching projects :", response?.data?.data?.caseDetails);
+            toast.success(response?.data?.message || "Succesfully fetched data");
         } catch (error) {
-          toast.dismiss();
-          toast.error("Error in fetching Timesheet data");
-          console.error("Error in fetching client data : ",error);
+            toast.dismiss();
+            toast.error("Error in fetching Timesheet data");
+            console.error("Error in fetching client data : ", error);
         }
-      }
+    }
 
     const getAllCases = async (options = {}) => {
         setLoading(true);
@@ -124,8 +132,12 @@ export const CaseContextProvider = ({ children }) => {
         }
     };
 
-    const getCaseOnLanding = () => {
+    const getCaseOnLanding = async (options = {}) => {
         const queryParams = new URLSearchParams(window.location.search);
+        if (options.client)
+            queryParams.append("companyIds", JSON.stringify(options.client));
+        if (currentState === "Recently Viewed")
+            queryParams.append("recentlyViewed", true);
         const value = queryParams.get('caseId');
         setReqCaseId(value);
         getCaseById(value);
@@ -142,6 +154,8 @@ export const CaseContextProvider = ({ children }) => {
         <CaseContext.Provider
             value={{
                 getAllCases,
+                caseFilterState,
+                setCaseFilterState,
                 caseData,
                 selectedCase,
                 handleSelectedCase,
@@ -150,6 +164,7 @@ export const CaseContextProvider = ({ children }) => {
                 currency,
                 loading,
                 getCaseOnLanding,
+                setCurrentState,
                 caseSort
             }}
         >{children}

@@ -15,16 +15,13 @@ import React, { useContext, useEffect, useState } from "react";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import ProjectSelector from "../FilterComponents/ProjectSelector";
 import DocumentTypeSelector from "../FilterComponents/DocumentTypeSelector";
-// import UploadOnSelector from "../FilterComponents/UploadOnSelector";
-// import UploadBySelector from "../FilterComponents/UploadedBySelector";
-// import { Box } from "@mui/material";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { DocumentContext } from "../../context/DocumentContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 
 function DocumentFilters({ documentClientData, documentType, getDocumentSortParams, DocumentSort }) {
-  const { docFilterState, setDocFilterState, clearFilterTrigger } =
+  const { docFilterState, setDocFilterState, isDocFilterApplied, clearFilterTrigger } =
     useContext(DocumentContext);
   const [company, setCompany] = useState(docFilterState.company);
   const [project, setProject] = useState(docFilterState.project);
@@ -32,6 +29,28 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
   const [companyProjects, setCompanyProjects] = useState(null);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
+  const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+
+  const clearAllFilters = () => {
+    setCompany("");
+    setProject("");
+    setDoc("");
+    setSortField("");
+    setSortOrder("");
+    setDocFilterState({
+      companyId: [],
+      projectId: "",
+      document: "",
+      company: "",
+      project: "",
+      sortField: "",
+      sortOrder: "",
+    });
+  };
+
+  useEffect(() => {
+    console.log("document filter state on change :",docFilterState);
+  }, [docFilterState])
 
   useEffect(() => {
     setDocFilterState({
@@ -51,6 +70,24 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
   useEffect(() => {
     getDocumentSortParams({ sortField: sortField, sortOrder: sortOrder });
   }, [sortField, sortOrder])
+
+  useEffect(() => {
+    setDocFilterState({
+      ...docFilterState,
+      sortField: sortField,
+    })
+  }, [sortField])
+
+  useEffect(() => {
+    setDocFilterState({
+      ...docFilterState,
+      sortOrder: sortOrder,
+    });
+  }, [sortOrder])
+
+  const handleFilterChange = () => {
+
+  }
 
   const fetchData = async () => {
     try {
@@ -74,9 +111,7 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
 
   useEffect(() => {
     if (clearFilterTrigger) {
-      setCompany("");
-      setProject("");
-      setDoc("");
+      clearAllFilters();
     }
   }, [clearFilterTrigger]);
 
@@ -93,9 +128,16 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
         setProject={setProject}
       />
       <DocumentTypeSelector docType={documentType} doc={doc} setDoc={setDoc} />
-      {/* <UploadOnSelector />
-      <UploadBySelector /> */}
-      <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
+      <Accordion
+        sx={{ maxWidth: '100%', overflowX: 'hidden' }}
+        expanded={isAccordionOpen}
+        onChange={() => {
+          setIsAccordionOpen(!isAccordionOpen);
+          if (isAccordionOpen) {
+            clearAllFilters();
+          }
+        }}
+      >
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel1a-content"
@@ -108,7 +150,6 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
           <FormControl
             fullWidth
             margin="normal"
-          // variant="outlined" // To match existing MUI styling of similar dropdowns
           >
             <InputLabel>Sort Field</InputLabel>
             <Select
@@ -117,11 +158,8 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
               value={sortField}
               onChange={(e) => setSortField(e.target.value)}
             >
-              {/* <MenuItem value="fiscalYear">Fiscal Year</MenuItem> */}
-              {/* <MenuItem value="totalHours">Total Hours</MenuItem> */}
               <MenuItem value="uploadedOn">Uploaded On</MenuItem>
               <MenuItem value="rndPotential">R&D Potential</MenuItem>
-                {/* <MenuItem value="createdTime">Created Time</MenuItem> */}
             </Select>
           </FormControl>
 
@@ -129,7 +167,6 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
           <FormControl
             fullWidth
             margin="normal"
-            variant="outlined" // To match existing MUI styling of similar dropdowns
           >
             <InputLabel>Sort Order</InputLabel>
             <Select
@@ -142,14 +179,13 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
               <MenuItem value="descending">Descending</MenuItem>
             </Select>
           </FormControl>
-          <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
+          {/* <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
             <ActionButton
               label="Apply"
               color="#00A398"
               onClick={DocumentSort} />
-          </Box>
+          </Box> */}
         </AccordionDetails>
-
       </Accordion>
     </Box>
   );
