@@ -5,6 +5,7 @@ import FormatDatetime from '../utils/helper/FormatDatetime';
 import { Authorization_header } from '../utils/helper/Constant';
 import { useAuthContext } from './AuthProvider';
 import toast from 'react-hot-toast';
+import usePinnedData from "../components/CustomHooks/usePinnedData";
 
 
 export const CaseContext = React.createContext();
@@ -17,6 +18,10 @@ export const CaseContextProvider = ({ children }) => {
     const [loading, setLoading] = React.useState(false);
     const [currency, setCurrency] = React.useState(null);
     const { logout } = useAuthContext();
+    const { pinnedObject } = usePinnedData();
+    const [currentState, setCurrentState] = useState(
+        pinnedObject?.CASES === "RV" ? "Recently Viewed" : "All Cases"
+    );
     const [caseFilterState, setCaseFilterState] = useState({
         companyId: [],
         companyName: "",
@@ -122,6 +127,8 @@ export const CaseContextProvider = ({ children }) => {
         const queryParams = new URLSearchParams(window.location.search);
         if (options.client)
             queryParams.append("companyIds", JSON.stringify(options.client));
+        if (currentState === "Recently Viewed")
+            queryParams.append("recentlyViewed", true);
         const value = queryParams.get('caseId');
         setReqCaseId(value);
         getCaseById(value);
@@ -148,6 +155,7 @@ export const CaseContextProvider = ({ children }) => {
                 currency,
                 loading,
                 getCaseOnLanding,
+                setCurrentState,
                 caseSort
             }}
         >{children}

@@ -109,7 +109,7 @@ function Documents() {
     if (areFiltersApplied(appliedFilters) || filters.sortField || filters.sortOrder) {
       fetchDocuments(filters);
     } else {
-      fetchDocuments(); // Fetch all documents when no filters are applied
+      fetchDocuments();
       // toast.error("Please select at least one filter.");
     }
   };

@@ -31,10 +31,11 @@ function Cases() {
     caseData,
     caseFilterState,
     currentState,
+    setCurrentState,
     getCaseOnLanding,
     loading
   } = useContext(CaseContext);
-  const { clientList, } = useContext(FilterListContext);
+  const { clientList, fetchClientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -89,7 +90,12 @@ function Cases() {
     getAllCases();
   }, [Authorization_header]);
 
-
+  useEffect(() => {
+    fetchClientList();
+    setCurrentState(
+      pinnedObject?.CASES === "RV" ? "Recently Viewed" : "All Documents"
+    );
+  }, [Authorization_header]);
 
   useEffect(() => {
     const updatedPinStates = {
