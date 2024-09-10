@@ -106,10 +106,11 @@ export const DocumentProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}`;
 
     try {
-      // toast.loading("Fetching Documents");
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
+
       setDocuments(response?.data?.data);
+
     } catch (error) {
       toast.dismiss()
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {

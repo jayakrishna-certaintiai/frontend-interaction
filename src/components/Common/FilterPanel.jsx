@@ -153,6 +153,7 @@ function FilterPanel({
     triggerCaseClearFilters,
     setIsCaseFilterApplied,
     caseSort,
+    
   } = useContext(CaseContext);
   const {
     timesheetFilterState,
