@@ -5,6 +5,7 @@ import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
+import usePinnedData from "../components/CustomHooks/usePinnedData";
 
 export const DocumentContext = createContext();
 
@@ -19,6 +20,10 @@ export const DocumentProvider = ({ children }) => {
   });
   const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
   const [isDocFilterApplied, setIsDocFilterApplied] = useState(false);
+  const { pinnedObject } = usePinnedData();
+  const [currentState, setCurrentState] = useState(
+    pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
+  );
 
   const triggerClearFilters = () => {
     setClearFilterTrigger(!clearFilterTrigger);
@@ -84,6 +89,8 @@ export const DocumentProvider = ({ children }) => {
       queryParams.append("relationId", options.relationId);
       queryParams.append("project", options.relationId);
     }
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
 
     // Convert query params into query string
     const queryString = queryParams.toString();
@@ -119,6 +126,7 @@ export const DocumentProvider = ({ children }) => {
         clearFilterTrigger,
         isDocFilterApplied,
         setIsDocFilterApplied,
+        setCurrentState,
         documentSort
       }}
     >

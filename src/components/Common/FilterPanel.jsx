@@ -477,6 +477,7 @@ function FilterPanel({
   const clearFilters = () => {
     if (page === "document") {
       setDocFilterState({
+        ...docFilterState,
         companyId: [],
         projectId: "",
         document: "",
