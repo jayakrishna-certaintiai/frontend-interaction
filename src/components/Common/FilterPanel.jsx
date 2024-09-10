@@ -123,7 +123,7 @@ function FilterPanel({
     docFilterState,
     setDocFilterState,
     triggerClearFilters,
-    setIsFilterApplied,
+    setIsDocFilterApplied,
     documentSort,
   } = useContext(DocumentContext);
   const {
@@ -485,7 +485,7 @@ function FilterPanel({
       });
       onApplyFilters({});
       triggerClearFilters();
-      setIsFilterApplied(false);
+      setIsDocFilterApplied(false);
     }
     if (page === "portfolio") {
       setPortfolioFilters({

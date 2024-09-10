@@ -61,7 +61,7 @@ function Documents() {
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [documentData, setDocumentdata] = useState(null);
 
-  const { documents, fetchDocuments, docFilterState, setIsFilterApplied } =
+  const { documents, fetchDocuments, docFilterState, setIsDocFilterApplied } =
     useContext(DocumentContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -105,7 +105,7 @@ function Documents() {
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchDocuments(filters);
-      setIsFilterApplied(true);
+      setIsDocFilterApplied(true);
     } else {
       toast.error("Please select at least one filter.");
     }

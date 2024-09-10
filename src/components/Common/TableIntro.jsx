@@ -63,8 +63,8 @@ function TableIntro({
   const {
     setDocFilterState,
     triggerClearFilters,
-    isFilterApplied,
-    setIsFilterApplied,
+    isDocFilterApplied,
+    setIsDocFilterApplied,
   } = useContext(DocumentContext);
   const {
     setPortfolioFilters,
@@ -270,7 +270,7 @@ function TableIntro({
       });
       onApplyFilters({});
       triggerClearFilters();
-      setIsFilterApplied(false);
+      setIsDocFilterApplied(false);
     }
     if (page === "portfolio") {
       setPortfolioFilters({
@@ -520,7 +520,7 @@ function TableIntro({
         ${latestUpdateTime}${" "}`)}
         {page === "document" &&
           areFiltersApplied(appliedFilters) &&
-          isFilterApplied && (
+          isDocFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span

@@ -118,10 +118,11 @@ function CompanyInfo() {
 
   const appliedFilters = {
     Type: clientFilters.type,
-    MinimumProjects: clientFilters.NoOfProjects[0],
-    MaximumProjects: clientFilters.NoOfProjects[1],
+    MinimumProjects: clientFilters.NoOfProjects ? clientFilters.NoOfProjects[0] : undefined,
+    MaximumProjects: clientFilters.NoOfProjects ? clientFilters.NoOfProjects[1] : undefined,
     BillingAddress: clientFilters.location,
   };
+
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
