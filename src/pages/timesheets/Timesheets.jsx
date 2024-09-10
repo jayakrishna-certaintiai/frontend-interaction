@@ -96,11 +96,12 @@ function Timesheets() {
     setModalOpen(false);
   };
 
+
   const appliedFilters = {
     Clients: timesheetFilterState.company,
     AccountingYear: timesheetFilterState.accYear,
-    MinimumTotalHours: timesheetFilterState.totalhours[0],
-    MaximumTotalHours: timesheetFilterState.totalhours[1],
+    MinimumTotalHours: timesheetFilterState.totalhours ? timesheetFilterState.totalhours[0] : undefined,
+    MaximumTotalHours: timesheetFilterState.totalhours ? timesheetFilterState.totalhours[1] : undefined,
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {

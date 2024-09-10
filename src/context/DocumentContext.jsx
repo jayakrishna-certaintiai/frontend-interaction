@@ -20,10 +20,11 @@ export const DocumentProvider = ({ children }) => {
     sortOrder: "",
   });
   const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
-  const [isFilterApplied, setIsFilterApplied] = useState(false);
+  const [isDocFilterApplied, setIsDocFilterApplied] = useState(false);
 
   const triggerClearFilters = () => {
-    setClearFilterTrigger((prev) => !prev);
+    setClearFilterTrigger(!clearFilterTrigger);
+    setIsDocFilterApplied(false);
   };
   const { logout } = useAuthContext();
 
@@ -46,48 +47,70 @@ export const DocumentProvider = ({ children }) => {
           sortOrder: sortOrder,
         },
       };
-      const response = await axios.get(url,config)
+      const response = await axios.get(url, config)
       toast.dismiss();
       console.log("response for fetching projects :", response?.data?.data);
       setDocuments(response?.data?.data);
-      toast.success( response?.data?.message || "Succesfully fetched data");
+      toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
       toast.error("Error in fetching Timesheet data");
-      console.error("Error in fetching client data : ",error);
+      console.error("Error in fetching client data : ", error);
     }
   }
 
   const fetchDocuments = async (options = {}) => {
     const queryParams = new URLSearchParams();
-    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.documentId) queryParams.append("documentId", options.documentId);
-    if (options.relatedTo) queryParams.append("relatedTo", options.relatedTo);
-    if (options.relationId) queryParams.append("relationId", options.relationId);
-    if (options.documentType) queryParams.append("documentType", options.documentType);
-    options?.sortField && queryParams.append("sortField", options.sortField);
-    options?.sortOrder && queryParams.append("sortOrder", options.sortOrder);
+    setIsDocFilterApplied(!!JSON.stringify(options));
 
+    // Check if relatedTo is clients, if so, only include companyIds
+    if (options.relatedTo === "clients" && options.companyIds && options.companyIds[0]) {
+      queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    } else {
+      // Add other filters for non-client related queries
+      if (options.companyIds && options.companyIds[0]) {
+        queryParams.append("companyIds", JSON.stringify(options.companyIds));
+      }
+      if (options.projectId) {
+        queryParams.append("projectId", options.projectId);
+      }
+      if (options.documentType) {
+        queryParams.append("documentType", options.documentType);
+      }
+    }
+
+    // Additional filtering conditions can be added here as needed
+    if (options.documentId) queryParams.append("documentId", options.documentId);
+    if (options.relatedTo && options.relatedTo !== "clients") queryParams.append("relatedTo", options.relatedTo);
+    if (options.relationId && options.relatedTo !== "clients") {
+      queryParams.append("relationId", options.relationId);
+      queryParams.append("project", options.relationId);
+    }
+
+    // Convert query params into query string
     const queryString = queryParams.toString();
-    const company = options.relatedTo == 'clients' ? options.relationId : null;
-    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString} &project=${options.relationId} &company = ${company} ` : ""
-      }`;
+
+    // Construct the URL with query parameters
+    const company = options.relatedTo === "clients" ? options.relationId : null;
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}${company ? `&company=${company}` : ""}`;
 
     try {
-      toast.loading("fetching documents");
+      toast.loading("Fetching Documents");
       const response = await axios.get(url, Authorization_header());
-      setDocuments(response?.data?.data);
       toast.dismiss();
-      toast.success(response?.data?.message);
-      console.warn("documents fetch api :", response?.data?.message);
+      setDocuments(response?.data?.data);
     } catch (error) {
+      toast.dismiss()
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
         toast.error("Session expired, you need to login again");
         logout();
+        return;
       }
+      toast.error("Error in fetching Documents!");
       console.error("Failed to fetch documents:", error);
     }
   };
+
 
   useEffect(() => {
     fetchDocuments();
@@ -102,8 +125,8 @@ export const DocumentProvider = ({ children }) => {
         setDocFilterState,
         triggerClearFilters,
         clearFilterTrigger,
-        isFilterApplied,
-        setIsFilterApplied,
+        isDocFilterApplied,
+        setIsDocFilterApplied,
         documentSort
       }}
     >

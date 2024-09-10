@@ -11,6 +11,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CaseModalForm from "../../components/Cases/CaseModalForm";
 import { CaseContext } from "../../context/CaseContext";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const tableData = {
   columns: [
@@ -28,6 +29,9 @@ function Cases() {
   const {
     getAllCases,
     caseData,
+    caseFilterState,
+    currentState,
+    getCaseOnLanding,
     loading
   } = useContext(CaseContext);
   const { clientList, } = useContext(FilterListContext);
@@ -69,6 +73,16 @@ function Cases() {
 
   const handleModalClose = () => {
     setModalOpen(false);
+  };
+  const appliedFilters = {
+    Clients: caseFilterState?.companyName,
+  };
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      getCaseOnLanding(filters);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
   };
 
   useEffect(() => {
@@ -138,6 +152,20 @@ function Cases() {
       const newStateValue = newState === "All Cases" ? "ALL" : "RV";
     }
   }, [pinStates]);
+  useEffect(() => {
+    const shouldFetchWithFiltersCase =
+      caseFilterState?.companyId?.length > 0;
+    if (shouldFetchWithFiltersCase) {
+      let caseOptions = {
+        ...(caseFilterState?.companyId?.length > 0 && {
+          client: caseFilterState?.companyId,
+        }),
+      };
+      getCaseOnLanding(caseOptions);
+    } else {
+      getCaseOnLanding();
+    }
+  }, [currentState, Authorization_header]);
 
   return (
     <>
@@ -168,6 +196,7 @@ function Cases() {
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Cases", "Recently Viewed"]}
+            onApplyFilters={applyFiltersAndFetch}
             searchPermission={isSearch}
           />
           <CaseModalForm
