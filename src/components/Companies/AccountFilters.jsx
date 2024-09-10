@@ -233,12 +233,12 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
                             <MenuItem value="descending">Descending</MenuItem>
                         </Select>
                     </FormControl>
-                    <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
+                    {/* <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
                         <ActionButton
                             label="Apply"
                             color="#00A398"
                             onClick={companySort} />
-                    </Box>
+                    </Box> */}
                 </AccordionDetails>
 
             </Accordion>

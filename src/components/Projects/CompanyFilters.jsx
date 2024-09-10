@@ -35,7 +35,7 @@ function CompanyFilters({ clientData, getCompanySortParams, companySort }) {
 
 
   useEffect(() => {
-    getCompanySortParams({sortField: sortField, sortOrder: sortOrder})
+    getCompanySortParams({ sortField: sortField, sortOrder: sortOrder })
   }, [sortField, sortOrder])
 
   useEffect(() => {
@@ -118,7 +118,7 @@ function CompanyFilters({ clientData, getCompanySortParams, companySort }) {
         company={company}
         setCompany={setCompany}
       />
-      
+
       <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
 
       {/* Expandable Sorts Section */}
@@ -135,7 +135,7 @@ function CompanyFilters({ clientData, getCompanySortParams, companySort }) {
           <FormControl
             fullWidth
             margin="normal"
-            // variant="outlined" // To match existing MUI styling of similar dropdowns
+          // variant="outlined" // To match existing MUI styling of similar dropdowns
           >
             <InputLabel>Sort Field</InputLabel>
             <Select
@@ -170,14 +170,14 @@ function CompanyFilters({ clientData, getCompanySortParams, companySort }) {
               <MenuItem value="descending">Descending</MenuItem>
             </Select>
           </FormControl>
-          <Box sx={{display: "flex", justifyContent: "flex-end", padding: "0%"}}>
+          {/* <Box sx={{display: "flex", justifyContent: "flex-end", padding: "0%"}}>
           <ActionButton 
               label="Apply"
               color="#00A398"
               onClick={companySort} />
-        </Box>
+        </Box> */}
         </AccordionDetails>
-        
+
       </Accordion>
     </Box>
   );

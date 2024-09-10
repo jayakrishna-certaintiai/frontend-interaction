@@ -183,12 +183,12 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
               <MenuItem value="descending">Descending</MenuItem>
             </Select>
           </FormControl>
-          <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
+          {/* <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
             <ActionButton
               label="Apply"
               color="#00A398"
               onClick={TimeSheetSort} />
-          </Box>
+          </Box> */}
         </AccordionDetails>
       </Accordion >
     </Box >

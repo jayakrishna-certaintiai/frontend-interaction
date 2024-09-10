@@ -155,12 +155,12 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
               <MenuItem value="descending">Descending</MenuItem>
             </Select>
           </FormControl>
-          <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
+          {/* <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
             <ActionButton
               label="Apply"
               color="#00A398"
               onClick={DocumentSort} />
-          </Box>
+          </Box> */}
         </AccordionDetails>
       </Accordion>
     </Box>
