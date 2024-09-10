@@ -67,8 +67,9 @@ export const DocumentProvider = ({ children }) => {
   const fetchDocuments = async (options = {}) => {
     const queryParams = new URLSearchParams();
     setIsDocFilterApplied(!!JSON.stringify(options));
-
+    console.log("Options on sort field and sort order change :", options)
     // Check if relatedTo is clients, if so, only include companyIds
+    const company = options.relatedTo === "clients" ? options.relationId : null;
     if (options.relatedTo === "clients" && options.companyIds && options.companyIds[0]) {
       queryParams.append("companyIds", JSON.stringify(options.companyIds));
     } else {
@@ -82,6 +83,9 @@ export const DocumentProvider = ({ children }) => {
       if (options.documentType) {
         queryParams.append("documentType", options.documentType);
       }
+      options?.sortField?.length && queryParams.append("sortField", options.sortField);
+      options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
+      company && queryParams.append("company", company); 
     }
 
     // Additional filtering conditions can be added here as needed
@@ -98,11 +102,11 @@ export const DocumentProvider = ({ children }) => {
     const queryString = queryParams.toString();
 
     // Construct the URL with query parameters
-    const company = options.relatedTo === "clients" ? options.relationId : null;
-    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}${company ? `&company=${company}` : ""}`;
+    
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}`;
 
     try {
-      toast.loading("Fetching Documents");
+      // toast.loading("Fetching Documents");
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
       setDocuments(response?.data?.data);
@@ -117,7 +121,6 @@ export const DocumentProvider = ({ children }) => {
       console.error("Failed to fetch documents:", error);
     }
   };
-
 
   useEffect(() => {
     fetchDocuments();

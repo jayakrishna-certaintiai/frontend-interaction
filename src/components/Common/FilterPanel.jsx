@@ -195,12 +195,16 @@ function FilterPanel({
 
   let documentOptions;
   useEffect(() => {
+    // console.log("the doc filter state :",docFilterState);
     const shouldFetchWithFilters =
       docFilterState.companyId?.length > 0 ||
-      docFilterState.projectId ||
-      docFilterState.document;
+      docFilterState.projectId.length ||
+      docFilterState.document.length ||
+      docFilterState?.sortField ||
+      docFilterState?.sortOrder;
 
     if (shouldFetchWithFilters) {
+      console.log("document filter state :", docFilterState);
       documentOptions = {
         ...(docFilterState.companyId?.length > 0 && {
           companyIds: docFilterState.companyId,
@@ -211,7 +215,14 @@ function FilterPanel({
         ...(docFilterState.document && {
           documentType: docFilterState.document,
         }),
+        ...(docFilterState?.sortField && {
+          sortField: docFilterState.sortField,
+        }),
+        ...(docFilterState?.sortOrder && {
+          sortOrder: docFilterState.sortOrder,
+        })
       };
+      console.log("the document options in filter panel page :",documentOptions)
     }
   }, [docFilterState]);
 
@@ -348,6 +359,7 @@ function FilterPanel({
 
   let timesheetOptions;
   useEffect(() => {
+    // console.log("sort field and sort order change option values:", timesheetFilterState);
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId?.length > 0 ||
       timesheetFilterState.accountingYear?.length > 0 ||
@@ -368,7 +380,7 @@ function FilterPanel({
         ...(timesheetFilterState.totalhours && {
           maxTotalhours: timesheetFilterState.totalhours[1],
         }),
-        ...(timesheetFilterState?.sortField?.length > 0 && timesheetFilterState?.sortOrder?.length && {
+        ...(timesheetFilterState?.sortField > 0 && timesheetFilterState?.sortOrder?.length && {
           sortField: timesheetFilterState?.sortField,
           sortOrder: timesheetFilterState?.sortOrder,
         }),
@@ -504,6 +516,8 @@ function FilterPanel({
         document: "",
         company: "",
         project: "",
+        sortField: "",
+        sortOrder: ""
       });
       onApplyFilters({});
       triggerClearFilters();

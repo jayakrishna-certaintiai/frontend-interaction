@@ -43,8 +43,14 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
       document: "",
       company: "",
       project: "",
+      sortField: "",
+      sortOrder: "",
     });
   };
+
+  useEffect(() => {
+    console.log("document filter state on change :",docFilterState);
+  }, [docFilterState])
 
   useEffect(() => {
     setDocFilterState({
@@ -64,6 +70,24 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
   useEffect(() => {
     getDocumentSortParams({ sortField: sortField, sortOrder: sortOrder });
   }, [sortField, sortOrder])
+
+  useEffect(() => {
+    setDocFilterState({
+      ...docFilterState,
+      sortField: sortField,
+    })
+  }, [sortField])
+
+  useEffect(() => {
+    setDocFilterState({
+      ...docFilterState,
+      sortOrder: sortOrder,
+    });
+  }, [sortOrder])
+
+  const handleFilterChange = () => {
+
+  }
 
   const fetchData = async () => {
     try {
