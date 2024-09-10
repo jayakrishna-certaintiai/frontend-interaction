@@ -100,8 +100,8 @@ function Timesheets() {
   const appliedFilters = {
     Clients: timesheetFilterState.company,
     AccountingYear: timesheetFilterState.accYear,
-    MinimumTotalHours: timesheetFilterState.totalhours ? timesheetFilterState.totalhours[0] : undefined,
-    MaximumTotalHours: timesheetFilterState.totalhours ? timesheetFilterState.totalhours[1] : undefined,
+    MinimumTotalHours: timesheetFilterState.totalhours && timesheetFilterState.totalhours[0],
+    MaximumTotalHours: timesheetFilterState.totalhours && timesheetFilterState.totalhours[1],
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
