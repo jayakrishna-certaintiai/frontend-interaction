@@ -14,7 +14,8 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { token_obj } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
 
 const tableData = {
   columns: [
@@ -55,21 +56,20 @@ function Documents() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
-  const { clientList } = useContext(FilterListContext);
+  const { clientList, fetchClientList } = useContext(FilterListContext);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [documentData, setDocumentdata] = useState(null);
+  const { pinnedObject } = usePinnedData();
+  const [pinStates, setPinStates] = useState({
+    "All Documents": false,
+    "Recently Viewed": false,
+  });
 
-  const { documents, fetchDocuments, docFilterState, setIsDocFilterApplied } =
+  const { documents, setCurrentState, fetchDocuments, docFilterState, currentState } =
     useContext(DocumentContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
-
-  const appliedFilters = {
-    Clients: docFilterState.company,
-    Projects: docFilterState.project,
-    DocumentType: docFilterState.document,
-  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -84,32 +84,50 @@ function Documents() {
       docFilterState.companyId.length > 0 ||
       docFilterState.projectId ||
       docFilterState.document;
-    if (shouldFetchWithFilters) {
-      let options = {
-        ...(docFilterState.companyId.length > 0 && {
-          companyIds: docFilterState.companyId,
-        }),
-        ...(docFilterState.projectId && {
-          relationId: docFilterState.projectId,
-        }),
-        ...(docFilterState.document && {
-          documentType: docFilterState.document,
-        }),
-      };
-      fetchDocuments(options);
-    } else {
-      fetchDocuments();
-    }
-  }, [localStorage?.getItem("keys")]);
+
+    const options = {
+      ...(docFilterState.companyId.length > 0 && { companyIds: docFilterState.companyId }),
+      ...(docFilterState.projectId && { relationId: docFilterState.projectId }),
+      ...(docFilterState.document && { documentType: docFilterState.document }),
+    };
+
+    fetchDocuments(shouldFetchWithFilters ? options : undefined);
+  }, [currentState, Authorization_header]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
+  const appliedFilters = {
+    Clients: docFilterState.company,
+    Projects: docFilterState.project,
+    DocumentType: docFilterState.document,
+  };
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchDocuments(filters);
-      setIsDocFilterApplied(true);
     } else {
-      toast.error("Please select at least one filter.");
+      fetchDocuments(); // Fetch all documents when no filters are applied
+      // toast.error("Please select at least one filter.");
     }
   };
+
+
+  useEffect(() => {
+    fetchClientList();
+    setCurrentState(
+      pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
+    );
+  }, [Authorization_header]);
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Documents": pinnedObject.DOCUMENTS === "ALL",
+      "Recently Viewed": pinnedObject.DOCUMENTS === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.DOCUMENTS]);
+
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -229,6 +247,7 @@ function Documents() {
             appliedFilters={appliedFilters}
             createPermission={isUpload}
             searchPermission={isSearch}
+            onSelectedItem={handleSelectedHeaderItem}
           />
           <DocumentsModal
             open={modalOpen}
