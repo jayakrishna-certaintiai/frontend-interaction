@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BaseURL } from "../constants/Baseurl";
 import axios from 'axios';
 import FormatDatetime from '../utils/helper/FormatDatetime';
@@ -16,6 +16,7 @@ export const CaseContextProvider = ({ children }) => {
     const [reqCaseId, setReqCaseId] = React.useState(null);
     const [loading, setLoading] = React.useState(false);
     const [currency, setCurrency] = React.useState(null);
+    const [isCaseFilterApplied, setIsCaseFilterApplied] = useState(false);
     const { logout } = useAuthContext();
 
 
@@ -81,12 +82,20 @@ export const CaseContextProvider = ({ children }) => {
         }
       }
 
-    const getAllCases = async () => {
+    const getAllCases = async (options = {}) => {
         setLoading(true);
+        const queryParams = new URLSearchParams();
+        options.sortField && queryParams.append("sortField", options?.sortField);
+        options.sortOrder && queryParams.append("sortOrder", options.sortOrder);
+        const queryString = queryParams.toString();
+        const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryString ? `?${queryString}` : ""}`
+        setIsCaseFilterApplied(!!queryString);
+
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
-                "userid"
-            )}/cases`, Authorization_header())
+            // const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
+            //     "userid"
+            // )}/cases`, Authorization_header())
+            const response = await axios.get(url, Authorization_header());
             const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
                 caseCode: elemnt.caseCode,
                 caseId: elemnt.caseId,

@@ -149,6 +149,7 @@ function FilterPanel({
   } = useContext(ClientContext);
   const {
     caseSort,
+    
   } = useContext(CaseContext);
   const {
     timesheetFilterState,

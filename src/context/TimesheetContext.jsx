@@ -67,7 +67,6 @@ export const TimesheetProvider = ({ children }) => {
 
   const fetchTimesheets = async (options = {}) => {
     setLoading(true);
-    console.log("timesheets options :",options);
     const queryParams = new URLSearchParams();
     if (options.client)
       queryParams.append("companyIds", JSON.stringify(options.client));
@@ -94,7 +93,7 @@ export const TimesheetProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
       "userid"
     )}/1/timesheet-logs${queryString ? `?${queryString}` : ""}`;
-    setIsTimesheetFilterApplied(queryString);
+    setIsTimesheetFilterApplied(!!queryString);
 
     try {
       const response = await axios.get(url, Authorization_header());

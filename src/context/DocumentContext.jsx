@@ -74,12 +74,12 @@ export const DocumentProvider = ({ children }) => {
       }`;
 
     try {
-      toast.loading("fetching documents");
+      toast.loading("fetching documents", {autoClose: 3000,theme: "dark",closeOnClick: false,});
       const response = await axios.get(url, Authorization_header());
       setDocuments(response?.data?.data);
       toast.dismiss();
-      toast.success(response?.data?.message);
-      console.warn("documents fetch api :", response?.data?.message);
+      // toast.success(response?.data?.message);
+    
     } catch (error) {
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
         toast.error("Session expired, you need to login again");
