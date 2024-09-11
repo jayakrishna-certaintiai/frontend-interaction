@@ -94,8 +94,8 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
                     task?.taskDescription
                         ?.toLowerCase()
                         ?.includes(searchInput?.toLowerCase()) ||
-                    task?.firstName?.toLowerCase().includes(searchInput.toLowerCase()) ||
-                    task?.projectId?.toLowerCase().includes(searchInput.toLowerCase()) ||
+                    task?.firstName?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.projectId?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.taskClassification
                         ?.toLowerCase()
                         ?.includes(searchInput?.toLowerCase()) ||

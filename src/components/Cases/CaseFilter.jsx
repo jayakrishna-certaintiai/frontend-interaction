@@ -16,9 +16,9 @@ import { BaseURL } from "../../constants/Baseurl";
 import ActionButton from "../FilterComponents/ActionButton";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import { CaseContext } from "../../context/CaseContext";
-import LocationFilter from "../FilterComponents/LocationFilter";
 import { Authorization_header } from "../../utils/helper/Constant";
 import CountrySelect from "../Contacts/ContactModalDropdowns/CountrySelect";
+// import CaseOwnerSelecter from "./CaseOwnerSelector";
 
 const locations = ["Canada", "USA", "United Kingdom"];
 const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
@@ -29,9 +29,13 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     } = useContext(CaseContext);
     const [company, setCompany] = useState(caseFilterState.company);
     const [countryName, setBillingCountry] = useState(caseFilterState.countryName);
+    const [caseOwnerName, setCaseOwnerName] = useState(caseFilterState.caseOwnerName);
     const [billingCountryList, setBillingCountryList] = useState([]);
+    const [caseOwnerList, setCaseOwnerList] = useState([]);
     const [sortField, setSortField] = useState("");
     const [sortOrder, setSortOrder] = useState("");
+    const [isExpanded, setIsExpanded] = useState(false);
+    const [hasFetchedData, setHasFetchedData] = useState(false);
     useEffect(() => {
         setCaseFilterState({
             ...caseFilterState,
@@ -53,6 +57,16 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
             countryName: countryName,
         });
     }, [countryName]);
+    useEffect(() => {
+        setCaseOwnerName({
+            ...caseFilterState,
+            caseOwnerName,
+            countryId: [
+                caseOwnerList?.find((proj) => proj?.caseOwnerName === caseOwnerName)?.countryId,
+            ],
+            caseOwnerName: caseOwnerName,
+        });
+    }, [caseOwnerName]);
 
     useEffect(() => {
         getCaseSortParams({ sortField: sortField, sortOrder: sortOrder });
@@ -91,6 +105,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                     `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country`, Authorization_header()
                 );
                 setBillingCountryList(response3.data.data);
+                setHasFetchedData(true);
             } else {
                 console.error("companyId not available in data object");
             }
@@ -115,6 +130,12 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
             });
         }
     }, [clearCaseFilterTrigger]);
+    const handleAccordionChange = (event, isExpanded) => {
+        setIsExpanded(isExpanded);
+        if (isExpanded && !hasFetchedData) {
+            fetchData();
+        }
+    };
 
     return (
         <Box>
@@ -128,7 +149,17 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                 billingCountryList={billingCountryList}
                 setBillingCountry={setBillingCountry}
             />
-            <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
+
+            {/* <CaseOwnerSelecter
+                caseOwnerName={caseOwnerName}
+                caseOwnerList={caseOwnerList}
+                setCaseOwnerName={setCaseOwnerName}
+            /> */}
+            <Accordion
+                sx={{ maxWidth: '100%', overflowX: 'hidden' }}
+                expanded={isExpanded}
+                onChange={handleAccordionChange}
+            >
                 <AccordionSummary
                     expandIcon={<ExpandMoreIcon />}
                     aria-controls="panel1a-content"

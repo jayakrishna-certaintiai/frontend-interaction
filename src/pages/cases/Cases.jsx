@@ -77,6 +77,7 @@ function Cases() {
   const appliedFilters = {
     Clients: caseFilterState?.company,
     Countryname: caseFilterState?.countryName,
+    caseOwnerName: caseFilterState?.caseOwnerName,
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -158,7 +159,8 @@ function Cases() {
   useEffect(() => {
     const shouldFetchWithFiltersCase =
       caseFilterState?.companyId?.length > 0 ||
-      caseFilterState?.countryName?.length > 0;
+      caseFilterState?.countryName?.length > 0 ||
+      caseFilterState?.caseOwnerName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       let caseOptions = {
         ...(caseFilterState?.companyId?.length > 0 && {
@@ -166,6 +168,9 @@ function Cases() {
         }),
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
+        }),
+        ...(caseFilterState.caseOwnerName && {
+          caseOwnerName: caseFilterState.caseOwnerName,
         }),
       };
       getCaseOnLanding(caseOptions);

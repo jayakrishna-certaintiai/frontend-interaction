@@ -369,6 +369,9 @@ function FilterPanel({
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
         }),
+        ...(caseFilterState.caseOwnerName && {
+          caseOwnerName: caseFilterState.caseOwnerName,
+        })
       };
     }
   }, [caseFilterState]);
@@ -548,6 +551,7 @@ function FilterPanel({
         companyId: [],
         company: "",
         countryName: "",
+        caseOwnerName: "",
       });
       onApplyFilters({});
       triggerCaseClearFilters();

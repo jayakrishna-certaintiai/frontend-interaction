@@ -30,6 +30,8 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [hasFetchedData, setHasFetchedData] = useState(false);
 
   const clearAllFilters = () => {
     setCompany("");
@@ -73,6 +75,7 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
           }/get-projects-by-company`, Authorization_header()
         );
         setCompanyProjects(response3.data.data);
+        setHasFetchedData(true);
       } else {
         console.error("companyId not available in data object");
       }
@@ -90,6 +93,12 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
       clearAllFilters();
     }
   }, [clearFilterTrigger]);
+  const handleAccordionChange = (event, isExpanded) => {
+    setIsExpanded(isExpanded);
+    if (isExpanded && !hasFetchedData) {
+      fetchData();
+    }
+  };
 
   return (
     <Box>
@@ -106,13 +115,15 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
       <DocumentTypeSelector docType={documentType} doc={doc} setDoc={setDoc} />
       <Accordion
         sx={{ maxWidth: '100%', overflowX: 'hidden' }}
-        expanded={isAccordionOpen}
-        onChange={() => {
-          setIsAccordionOpen(!isAccordionOpen);
-          if (isAccordionOpen) {
-            clearAllFilters();
-          }
-        }}
+        // expanded={isAccordionOpen}
+        expanded={isExpanded}
+        onChange={handleAccordionChange}
+      // onChange={() => {
+      //   setIsAccordionOpen(!isAccordionOpen);
+      //   if (isAccordionOpen) {
+      //     clearAllFilters();
+      //   }
+      // }}
       >
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}

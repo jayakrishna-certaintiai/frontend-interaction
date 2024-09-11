@@ -26,6 +26,7 @@ export const CaseContextProvider = ({ children }) => {
         companyId: [],
         companyName: "",
         countryName: "",
+        caseOwnerName: "",
     });
 
 
@@ -48,6 +49,7 @@ export const CaseContextProvider = ({ children }) => {
             companyId: [],
             companyName: "",
             countryName: "",
+            caseOwnerName: "",
         });
         setClearCaseFilterTrigger((prev) => !prev);
     };
@@ -143,6 +145,9 @@ export const CaseContextProvider = ({ children }) => {
         // }
         if (options.countryName) {
             queryParams.append("Location", options.countryName);
+        }
+        if (options.caseOwnerName) {
+            queryParams.append("caseOwnerName", options.caseOwnerName);
         }
         const value = queryParams.get('caseId');
         setReqCaseId(value);
