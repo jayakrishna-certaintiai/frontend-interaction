@@ -76,14 +76,18 @@ function Cases() {
     setModalOpen(false);
   };
   const appliedFilters = {
-    Clients: caseFilterState?.companyName,
+    Clients: caseFilterState?.company,
+    Countryname: caseFilterState?.countryName,
+    caseOwnerName: caseFilterState?.caseOwnerName,
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       getCaseOnLanding(filters);
     } else {
-      // toast.error("Please select at least one filter.");
       getCaseOnLanding();
+    }
+    else {
+      getCaseOnLanding(filters);
     }
   };
 
@@ -117,7 +121,7 @@ function Cases() {
         (task) =>
           task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.company?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContactEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase())
       );
@@ -161,11 +165,19 @@ function Cases() {
   }, [pinStates]);
   useEffect(() => {
     const shouldFetchWithFiltersCase =
-      caseFilterState?.companyId?.length > 0;
+      caseFilterState?.companyId?.length > 0 ||
+      caseFilterState?.countryName?.length > 0 ||
+      caseFilterState?.caseOwnerName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       let caseOptions = {
         ...(caseFilterState?.companyId?.length > 0 && {
           client: caseFilterState?.companyId,
+        }),
+        ...(caseFilterState.countryName && {
+          countryName: caseFilterState.countryName,
+        }),
+        ...(caseFilterState.caseOwnerName && {
+          caseOwnerName: caseFilterState.caseOwnerName,
         }),
       };
       getCaseOnLanding(caseOptions);
@@ -205,6 +217,7 @@ function Cases() {
             items={["All Cases", "Recently Viewed"]}
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={isSearch}
+            appliedFilters={appliedFilters}
           />
           <CaseModalForm
             open={modalOpen}

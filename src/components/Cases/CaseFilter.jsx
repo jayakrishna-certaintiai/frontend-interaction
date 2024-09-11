@@ -16,42 +16,100 @@ import { BaseURL } from "../../constants/Baseurl";
 import ActionButton from "../FilterComponents/ActionButton";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import { CaseContext } from "../../context/CaseContext";
+import { Authorization_header } from "../../utils/helper/Constant";
+import CountrySelect from "../Contacts/ContactModalDropdowns/CountrySelect";
+// import CaseOwnerSelecter from "./CaseOwnerSelector";
 
+const locations = ["Canada", "USA", "United Kingdom"];
 const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     const {
         caseFilterState,
         setCaseFilterState,
         clearCaseFilterTrigger,
     } = useContext(CaseContext);
-    const [companyName, setCompany] = useState(caseFilterState.companyName);
+    const [company, setCompany] = useState(caseFilterState.company);
+    const [countryName, setBillingCountry] = useState(caseFilterState.countryName);
+    const [caseOwnerName, setCaseOwnerName] = useState(caseFilterState.caseOwnerName);
+    const [billingCountryList, setBillingCountryList] = useState([]);
+    const [caseOwnerList, setCaseOwnerList] = useState([]);
     const [sortField, setSortField] = useState("");
     const [sortOrder, setSortOrder] = useState("");
+    const [isExpanded, setIsExpanded] = useState(false);
+    const [hasFetchedData, setHasFetchedData] = useState(false);
     useEffect(() => {
         setCaseFilterState({
             ...caseFilterState,
             companyId: [
-                clientData?.find((client) => client?.companyName === companyName)
+                clientData?.find((client) => client?.companyName === company)
                     ?.companyId,
             ],
-            companyName: companyName,
+            company: company,
         });
-    }, [companyName]);
+    }, [company]);
 
+    useEffect(() => {
+        setCaseFilterState({
+            ...caseFilterState,
+            countryName,
+            countryId: [
+                billingCountryList?.find((proj) => proj?.countryName === countryName)?.countryId,
+            ],
+            countryName: countryName,
+        });
+    }, [countryName]);
+    useEffect(() => {
+        setCaseOwnerName({
+            ...caseFilterState,
+            caseOwnerName,
+            countryId: [
+                caseOwnerList?.find((proj) => proj?.caseOwnerName === caseOwnerName)?.countryId,
+            ],
+            caseOwnerName: caseOwnerName,
+        });
+    }, [caseOwnerName]);
 
     useEffect(() => {
         getCaseSortParams({ sortField: sortField, sortOrder: sortOrder });
     }, [sortField, sortOrder]);
 
+    const fetchData = async () => {
+        try {
+            if (caseFilterState?.companyId) {
+                const response3 = await axios.get(
+                    `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country`, Authorization_header()
+                );
+                setBillingCountryList(response3.data.data);
+                setHasFetchedData(true);
+            } else {
+                console.error("companyId not available in data object");
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    useEffect(() => {
+        fetchData();
+    }, [caseFilterState?.companyId]);
+
     useEffect(() => {
         if (clearCaseFilterTrigger) {
             setCompany("");
+            setBillingCountry("");
             setCaseFilterState({
                 ...caseFilterState,
                 companyId: [],
-                companyName: "",
+                company: "",
+                countryName: "",
             });
         }
     }, [clearCaseFilterTrigger]);
+    const handleAccordionChange = (event, isExpanded) => {
+        setIsExpanded(isExpanded);
+        if (isExpanded && !hasFetchedData) {
+            fetchData();
+        }
+    };
 
     useEffect(() => {
         companyName && setCaseFilterState({
@@ -83,10 +141,26 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
             {console.log("the case fileter state in CaseFiletr.jsx :",caseFilterState)}
             <CompanySelector
                 clients={clientData}
-                company={caseFilterState?.companyName}
+                company={company}
                 setCompany={setCompany}
             />
-            <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
+            <CountrySelect
+                countryName={countryName}
+                billingCountryList={billingCountryList}
+                setBillingCountry={setBillingCountry}
+            />
+
+            {/* <CaseOwnerSelecter
+                caseOwnerName={caseOwnerName}
+                caseOwnerList={caseOwnerList}
+                setCaseOwnerName={setCaseOwnerName}
+            /> */}
+            <Accordion
+                sx={{ maxWidth: '100%', overflowX: 'hidden' }}
+                expanded={isExpanded}
+                onChange={handleAccordionChange}
+            >
+
                 <AccordionSummary
                     expandIcon={<ExpandMoreIcon />}
                     aria-controls="panel1a-content"

@@ -153,7 +153,6 @@ function FilterPanel({
     triggerCaseClearFilters,
     setIsCaseFilterApplied,
     caseSort,
-
   } = useContext(CaseContext);
   const {
     timesheetFilterState,
@@ -196,7 +195,6 @@ function FilterPanel({
 
   let documentOptions;
   useEffect(() => {
-    // console.log("the doc filter state :",docFilterState);
     const shouldFetchWithFilters =
       docFilterState.companyId?.length > 0 ||
       docFilterState.projectId.length ||
@@ -360,7 +358,6 @@ function FilterPanel({
 
   let timesheetOptions;
   useEffect(() => {
-    // console.log("sort field and sort order change option values:", timesheetFilterState);
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId?.length > 0 ||
       timesheetFilterState.accountingYear?.length > 0 ||
@@ -397,6 +394,7 @@ function FilterPanel({
       caseFilterState?.companyId?.length > 0 ||
       caseFilterState?.sortField?.length > 0 ||
       caseFilterState?.sortOrder?.length > 0;
+      caseFilterState?.countryName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       caseOptions = {
         ...(caseFilterState.companyId?.length > 0 && {
@@ -407,9 +405,13 @@ function FilterPanel({
         }),
         ...(caseFilterState.sortOrder.length > 0 && {
           sortOrder: caseFilterState?.sortOrder
+        ...(caseFilterState.countryName && {
+          countryName: caseFilterState.countryName,
+        }),
+        ...(caseFilterState.caseOwnerName && {
+          caseOwnerName: caseFilterState.caseOwnerName,
         })
       };
-      console.log("case options in filter panel :", caseOptions)
     }
   }, [caseFilterState]);
 
@@ -593,6 +595,8 @@ function FilterPanel({
         ...caseFilterState,
         companyId: [],
         company: "",
+        countryName: "",
+        caseOwnerName: "",
       });
       onApplyFilters({});
       triggerCaseClearFilters();
@@ -700,7 +704,6 @@ function FilterPanel({
       onApplyFilters(timesheetOptions);
     }
     if (page === "case") {
-      console.log("case options in case apply filter button click :", caseOptions)
       onApplyFilters(caseOptions);
     }
     if (page === "workbench") {
