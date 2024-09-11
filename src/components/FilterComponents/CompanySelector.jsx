@@ -9,11 +9,11 @@ function CompanySelector({ clients, company, setCompany }) {
         placeholder="Select Account"
         options={clients?.map((client) => client?.companyName) ?? []}
         value={company}
-        onChange={(newValue) => {
+        onChange={(event, newValue) => {
           setCompany(newValue ?? "");
         }}
         inputValue={company}
-        onInputChange={(newInputValue) => {
+        onInputChange={(event, newInputValue) => {
           setCompany(newInputValue ?? "");
         }}
         heading={"Account"}

@@ -54,17 +54,17 @@ function Companies() {
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
-      clientFilters.location || clientFilters.type;
+      clientFilters.billingCountry.length > 0;
     if (shouldFetchWithFiltersClient) {
       let clientOptions = {
-        ...(clientFilters.location && {
-          location: clientFilters.location,
+        ...(clientFilters.billingCountry && {
+          billingCountry: clientFilters.billingCountry,
         }),
-        ...(clientFilters.NoOfProjects && {
-          minProjectsCount: clientFilters.NoOfProjects[0],
+        ...(clientFilters.projectsCount && {
+          minProjectsCount: clientFilters.projectsCount[0],
         }),
-        ...(clientFilters.NoOfProjects && {
-          maxProjectsCount: clientFilters.NoOfProjects[1],
+        ...(clientFilters.projectsCount && {
+          maxProjectsCount: clientFilters.projectsCount[1],
         }),
         ...(clientFilters.type && {
           companyType: clientFilters.type,
@@ -113,11 +113,15 @@ function Companies() {
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
+
   const appliedFilters = {
-    Type: clientFilters.type,
-    MinimumProjects: clientFilters.NoOfProjects[0],
-    MaximumProjects: clientFilters.NoOfProjects[1],
-    BillingAddress: clientFilters.location,
+    MinimumProjects: clientFilters?.projectsCount != undefined && clientFilters?.projectsCount[0],
+    MaximumProjects: clientFilters?.projectsCount != undefined  && clientFilters?.projectsCount[1],
+    BillingAddress: clientFilters?.billingCountry,
+    MinimumTotalProjectCost: clientFilters?.totalProjectCost != undefined && clientFilters?.totalProjectCost[0],
+    MaximimTotalProjectCost: clientFilters?.totalProjectCost != undefined && clientFilters?.totalProjectCost[1],
+    MinimumTotalRnDCost: clientFilters?.totalRnDCost != undefined && clientFilters?.totalRnDCost[0],
+    MaximumTotalRnDCost: clientFilters?.totalRnDCost != undefined && clientFilters?.totalRnDCost[1],
   };
 
   const applyFiltersAndFetch = (filters) => {

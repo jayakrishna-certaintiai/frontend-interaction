@@ -14,12 +14,11 @@ export const TimesheetProvider = ({ children }) => {
   const [timesheetFilterState, setTimesheetFilterState] = useState({
     companyId: [],
     company: "",
-    monthName: "",
-    month: [],
-    nonRnDHours: [0, 5000],
-    rnDHours: [0, 5000],
-    uncertainHours: [0, 5000],
-    reconciledHours: [0, 5000],
+    accountingYear: [],
+    accYear: "",
+    totalhours: [0, 100000],
+    sortOrder: "",
+    sortField: ""
   });
   const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] =
     useState(false);
@@ -35,29 +34,56 @@ export const TimesheetProvider = ({ children }) => {
     setClearTimesheetFilterTrigger((prev) => !prev);
   };
 
+  function getAccessToken() {
+    const tokens = localStorage.getItem('tokens');
+    const token_obj = JSON.parse(tokens);
+    return token_obj?.accessToken || '';
+  }
+
+  const timeSheetSort = async ({ sortField, sortOrder }) => {
+    const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem("userid")}/1/timesheet-logs`;
+    try {
+      toast.loading("Fetching projects data");
+      const config = {
+        headers: {
+          Authorization: `Bearer ${getAccessToken()}`,
+        },
+        params: {
+          sortField: sortField,
+          sortOrder: sortOrder,
+        },
+      };
+      const response = await axios.get(url, config)
+      toast.dismiss();
+      setTimesheets(response?.data?.data);
+      toast.success(response?.data?.message || "Succesfully fetched data");
+    } catch (error) {
+      toast.dismiss();
+      toast.error("Error in fetching Timesheet data");
+      console.error("Error in fetching client data : ", error);
+    }
+  }
+
   const fetchTimesheets = async (options = {}) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
     if (options.client)
-      queryParams.append("client", JSON.stringify(options.client));
-    if (options.month)
-      queryParams.append("month", JSON.stringify(options.month));
-    if (options.nonRnDHoursMin)
-      queryParams.append("nonRnDHoursMin", options.nonRnDHoursMin);
-    if (options.nonRnDHoursMax)
-      queryParams.append("nonRnDHoursMax", options.nonRnDHoursMax);
-    if (options.rnDHoursMin)
-      queryParams.append("rnDHoursMin", options.rnDHoursMin);
-    if (options.rnDHoursMax)
-      queryParams.append("rnDHoursMax", options.rnDHoursMax);
-    if (options.uncertainHoursMin)
-      queryParams.append("uncertainHoursMin", options.uncertainHoursMin);
-    if (options.uncertainHoursMax)
-      queryParams.append("uncertainHoursMax", options.uncertainHoursMax);
-    if (options.reconciledHoursMin)
-      queryParams.append("reconciledHoursMin", options.reconciledHoursMin);
-    if (options.reconciledHoursMax)
-      queryParams.append("reconciledHoursMax", options.reconciledHoursMax);
+      queryParams.append("companyIds", JSON.stringify(options.client));
+    if (options.accountingYear || timesheetFilterState.accountingYear.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(options.accountingYear || timesheetFilterState.accountingYear)
+      );
+    if (options.minTotalhours != null && options.minTotalhours > 0) {
+      queryParams.append("minTotalhours", options.minTotalhours);
+    }
+    if (options.maxTotalhours != null && options.maxTotalhours < 100000) {
+      queryParams.append("maxTotalhours", options.maxTotalhours);
+    }
+    if (options?.sortField && options?.sortField != null && options?.sortOrder && options?.sortOrder != null) {
+      queryParams.append("sortField", options?.sortField);
+      queryParams.append("sortOrder", options?.sortOrder);
+    }
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
 
@@ -65,7 +91,7 @@ export const TimesheetProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
       "userid"
     )}/1/timesheet-logs${queryString ? `?${queryString}` : ""}`;
-    setIsTimesheetFilterApplied(queryString);
+    setIsTimesheetFilterApplied(!!queryString);
 
     try {
       const response = await axios.get(url, Authorization_header());
@@ -95,6 +121,7 @@ export const TimesheetProvider = ({ children }) => {
         setIsTimesheetFilterApplied,
         currentState,
         setCurrentState,
+        timeSheetSort,
         loading
       }}
     >

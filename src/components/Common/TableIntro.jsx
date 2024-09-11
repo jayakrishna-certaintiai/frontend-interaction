@@ -25,6 +25,7 @@ import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { Link } from "react-router-dom";
+import { CaseContext } from "../../context/CaseContext";
 
 function TableIntro({
   heading,
@@ -62,8 +63,8 @@ function TableIntro({
   const {
     setDocFilterState,
     triggerClearFilters,
-    isFilterApplied,
-    setIsFilterApplied,
+    isDocFilterApplied,
+    setIsDocFilterApplied,
   } = useContext(DocumentContext);
   const {
     setPortfolioFilters,
@@ -108,6 +109,13 @@ function TableIntro({
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
   } = useContext(TimesheetContext);
+  const {
+    isCaseFilterApplied,
+    setCaseFilterState,
+    triggerCaseClearFilters,
+    setIsCaseFilterApplied,
+  } = useContext(CaseContext);
+
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
@@ -172,7 +180,7 @@ function TableIntro({
       "&:hover": {
         backgroundColor: "#00A398",
       },
-   
+
     },
     iconStyle: { fontSize: "17px", marginRight: "3px" },
   };
@@ -262,12 +270,12 @@ function TableIntro({
       });
       onApplyFilters({});
       triggerClearFilters();
-      setIsFilterApplied(false);
+      setIsDocFilterApplied(false);
     }
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [1, 500],
+        projectsCount: [1, 500],
         company: "",
       });
       onApplyFilters({});
@@ -282,6 +290,9 @@ function TableIntro({
         accYear: "",
         company: "",
         project: "",
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
+        rndPotential: [1, 100],
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -290,8 +301,10 @@ function TableIntro({
     if (page === "company") {
       setClientFilters({
         type: "",
-        NoOfProjects: [1, 500],
-        location: "",
+        projectsCount: [1, 5000],
+        billingCountry: "",
+        totalProjectCost: [1, 100000],
+        totalRnDCost: [1, 100000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -346,23 +359,33 @@ function TableIntro({
       setTimesheetFilterState({
         companyId: [],
         company: "",
-        monthName: "",
-        month: [],
-        nonRnDHours: [0, 5000],
-        rnDHours: [0, 5000],
-        uncertainHours: [0, 5000],
-        reconciledHours: [0, 5000],
+        accountingYear: [],
+        accYear: "",
+        totalhours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
       setIsTimesheetFilterApplied(false);
+    }
+    if (page === "case") {
+      setCaseFilterState({
+        companyId: [],
+        sortField: "",
+        sortOrder: "",
+        companyName: "",
+        countryName: "",
+        caseOwnerName: "",
+      });
+      onApplyFilters({});
+      triggerCaseClearFilters();
+      setIsCaseFilterApplied(false);
     }
   };
 
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
+      <Box sx={{ display: "flex", pt: 1, pb:  1 }}>
         <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
@@ -423,7 +446,7 @@ function TableIntro({
             <>
 
               {(page === "project") &&
-                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px:2, py:0.8, my:-0.1 }} onClick={onUploadClick3}>{(page === "project") && (
+                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 2, py: 0.8, my: -0.1 }} onClick={onUploadClick3}>{(page === "project") && (
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnName3}</Button>} </>)}
 
@@ -471,7 +494,8 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              {/* {!(page === "alerts") && (
+              {!(page === "alerts" || (page === "case")) ? (
+                <>
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,
@@ -479,7 +503,8 @@ function TableIntro({
                   }}
                   onClick={handleFilterClick}
                 />
-              )} */}
+                </>
+              ) : <></>}
             </>
           )}
 
@@ -501,7 +526,7 @@ function TableIntro({
         ${latestUpdateTime}${" "}`)}
         {page === "document" &&
           areFiltersApplied(appliedFilters) &&
-          isFilterApplied && (
+          isDocFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span
@@ -659,6 +684,26 @@ function TableIntro({
               </span>
             </span>
           )}
+        {page === "case" &&
+          areFiltersApplied(appliedFilters) &&
+          isCaseFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )}
       </Typography>
     </>
   );
@@ -666,19 +711,3 @@ function TableIntro({
 }
 
 export default TableIntro;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

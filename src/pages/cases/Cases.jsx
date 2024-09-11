@@ -11,6 +11,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CaseModalForm from "../../components/Cases/CaseModalForm";
 import { CaseContext } from "../../context/CaseContext";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 
 const tableData = {
   columns: [
@@ -28,9 +29,13 @@ function Cases() {
   const {
     getAllCases,
     caseData,
+    caseFilterState,
+    currentState,
+    setCurrentState,
+    getCaseOnLanding,
     loading
   } = useContext(CaseContext);
-  const { clientList, } = useContext(FilterListContext);
+  const { clientList, fetchClientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -70,12 +75,30 @@ function Cases() {
   const handleModalClose = () => {
     setModalOpen(false);
   };
+  const appliedFilters = {
+    Clients: caseFilterState?.company,
+    Countryname: caseFilterState?.countryName,
+    caseOwnerName: caseFilterState?.caseOwnerName,
+  };
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      getCaseOnLanding(filters);
+    } 
+    else {
+      getCaseOnLanding(filters);
+    }
+  };
 
   useEffect(() => {
     getAllCases();
   }, [Authorization_header]);
 
-
+  useEffect(() => {
+    fetchClientList();
+    setCurrentState(
+      pinnedObject?.CASES === "RV" ? "Recently Viewed" : "All Documents"
+    );
+  }, [Authorization_header]);
 
   useEffect(() => {
     const updatedPinStates = {
@@ -96,7 +119,7 @@ function Cases() {
         (task) =>
           task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.company?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContactEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase())
       );
@@ -138,6 +161,28 @@ function Cases() {
       const newStateValue = newState === "All Cases" ? "ALL" : "RV";
     }
   }, [pinStates]);
+  useEffect(() => {
+    const shouldFetchWithFiltersCase =
+      caseFilterState?.companyId?.length > 0 ||
+      caseFilterState?.countryName?.length > 0 ||
+      caseFilterState?.caseOwnerName?.length > 0;
+    if (shouldFetchWithFiltersCase) {
+      let caseOptions = {
+        ...(caseFilterState?.companyId?.length > 0 && {
+          client: caseFilterState?.companyId,
+        }),
+        ...(caseFilterState.countryName && {
+          countryName: caseFilterState.countryName,
+        }),
+        ...(caseFilterState.caseOwnerName && {
+          caseOwnerName: caseFilterState.caseOwnerName,
+        }),
+      };
+      getCaseOnLanding(caseOptions);
+    } else {
+      getCaseOnLanding();
+    }
+  }, [currentState, Authorization_header]);
 
   return (
     <>
@@ -168,7 +213,9 @@ function Cases() {
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Cases", "Recently Viewed"]}
+            onApplyFilters={applyFiltersAndFetch}
             searchPermission={isSearch}
+            appliedFilters={appliedFilters}
           />
           <CaseModalForm
             open={modalOpen}

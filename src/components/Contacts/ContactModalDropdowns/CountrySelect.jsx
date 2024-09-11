@@ -1,28 +1,25 @@
-import { Box, InputLabel } from "@mui/material";
 import React from "react";
-import CustomAutocomplete from "../../Common/CustomAutocomplete";
+import FilterCustomAutocomplete from "../../Common/FilterCustomAutocomplete";
 
-const CountrySelect = ({ cntry, country, setCountry }) => {
+function CountrySelect({ countryName, billingCountryList, setBillingCountry, }) {
   return (
-    <Box>
-      <InputLabel sx={{ color: "#404040", fontSize: "14px", fontWeight: 400 }}>
-        Country
-      </InputLabel>
-      <CustomAutocomplete
+    <>
+      <FilterCustomAutocomplete
         label=""
         placeholder="Select Country"
-        options={cntry?.map((ctry) => ctry) ?? []}
-        value={country}
+        options={billingCountryList?.map((countryName) => countryName) ?? []}
+        value={countryName}
         onChange={(event, newValue) => {
-          setCountry(newValue ?? "");
+          setBillingCountry(newValue ?? "");
         }}
-        inputValue={country}
+        inputValue={countryName}
         onInputChange={(event, newInputValue) => {
-          setCountry(newInputValue ?? "");
+          setBillingCountry(newInputValue ?? "");
         }}
+        heading={"Country"}
       />
-    </Box>
+    </>
   );
-};
+}
 
 export default CountrySelect;

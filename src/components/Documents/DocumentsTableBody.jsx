@@ -105,21 +105,14 @@ function DocumentsTableBody({ data }) {
                   : ""}
               </Link>
             </TableCell>
-            <TableCell sx={cellStyle}>
-              <Link>
-                {row?.relatedTo
-                  ? row?.relatedTo
-                    .toLowerCase()
-                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
-                    .trim()
-                  : ""}
-              </Link>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
+              {row?.projectName || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.modifiedTime ? formattedDate(row?.modifiedTime) : ""}
+              {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
             <TableCell sx={cellStyle1}>
-              {row?.modifiedBy ? row?.modifiedBy : ""}
+              {row?.createdBy ? row?.createdBy : ""}
             </TableCell>
           </TableRow>
         ))}

@@ -96,17 +96,12 @@ function Timesheets() {
     setModalOpen(false);
   };
 
+
   const appliedFilters = {
     Clients: timesheetFilterState.company,
-    Month: timesheetFilterState.monthName,
-    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
-    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
-    MinimumRnDHours: timesheetFilterState.rnDHours[0],
-    MaximumRnDHours: timesheetFilterState.rnDHours[1],
-    MinimumUncertainHours: timesheetFilterState.uncertainHours[0],
-    MaximumUncertainHours: timesheetFilterState.uncertainHours[1],
-    MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
-    MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
+    AccountingYear: timesheetFilterState.accYear,
+    MinimumTotalHours: timesheetFilterState.totalhours && timesheetFilterState.totalhours[0],
+    MaximumTotalHours: timesheetFilterState.totalhours && timesheetFilterState.totalhours[1],
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -133,38 +128,22 @@ function Timesheets() {
 
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
-      timesheetFilterState.companyId.length > 0;
+      timesheetFilterState.companyId.length > 0 ||
+      timesheetFilterState.accountingYear.length > 0 ||
+      timesheetFilterState.totalhours.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       let timesheetOptions = {
         ...(timesheetFilterState.companyId.length > 0 && {
           client: timesheetFilterState.companyId,
         }),
-        ...(timesheetFilterState.month.length > 0 && {
-          month: timesheetFilterState.month,
+        ...(timesheetFilterState.accountingYear.length > 0 && {
+          accountingYear: timesheetFilterState.accountingYear,
         }),
-        ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMin: timesheetFilterState.nonRnDHours[0],
+        ...(timesheetFilterState.totalhours && {
+          minTotalhours: timesheetFilterState.totalhours[0],
         }),
-        ...(timesheetFilterState.nonRnDHours && {
-          nonRnDHoursMax: timesheetFilterState.nonRnDHours[1],
-        }),
-        ...(timesheetFilterState.rnDHours && {
-          rnDHoursMin: timesheetFilterState.rnDHours[0],
-        }),
-        ...(timesheetFilterState.rnDHours && {
-          rnDHoursMax: timesheetFilterState.rnDHours[1],
-        }),
-        ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMin: timesheetFilterState.uncertainHours[0],
-        }),
-        ...(timesheetFilterState.uncertainHours && {
-          uncertainHoursMax: timesheetFilterState.uncertainHours[1],
-        }),
-        ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMin: timesheetFilterState.reconciledHours[0],
-        }),
-        ...(timesheetFilterState.reconciledHours && {
-          reconciledHoursMax: timesheetFilterState.reconciledHours[1],
+        ...(timesheetFilterState.totalhours && {
+          maxTotalhours: timesheetFilterState.totalhours[1],
         }),
       };
       fetchTimesheets(timesheetOptions);
@@ -218,9 +197,11 @@ function Timesheets() {
           task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          `${task?.month} ${task?.year}`
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase())
+          // `${task?.month} ${task?.year}`
+          //   ?.toLowerCase()
+          //   ?.includes(search?.toLowerCase())
+          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
