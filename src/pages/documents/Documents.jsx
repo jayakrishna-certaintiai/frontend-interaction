@@ -102,6 +102,8 @@ function Documents() {
     Clients: docFilterState.company,
     Projects: docFilterState.project,
     DocumentType: docFilterState.document,
+    SortField: docFilterState.sortField,
+    SortOrder: docFilterState.sortOrder
   };
 
   const applyFiltersAndFetch = (filters) => {
