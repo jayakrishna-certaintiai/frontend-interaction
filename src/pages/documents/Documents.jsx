@@ -107,11 +107,11 @@ function Documents() {
   };
 
   const applyFiltersAndFetch = (filters) => {
-    if (areFiltersApplied(appliedFilters) || filters.sortField || filters.sortOrder) {
+    if (areFiltersApplied(appliedFilters) || filters?.sortField || filters?.sortOrder) {
       fetchDocuments(filters);
     } else {
       fetchDocuments();
-      // toast.error("Please select at least one filter.");
+      toast.error("Please select at least one filter.");
     }
   };
 

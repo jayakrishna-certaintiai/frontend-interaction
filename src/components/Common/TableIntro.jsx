@@ -290,8 +290,8 @@ function TableIntro({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 100000],
-        rndExpense: [1, 100000],
+        totalExpense: [1, 2000000],
+        rndExpense: [1, 2000000],
         rndPotential: [1, 100],
       });
       onApplyFilters({});
@@ -303,8 +303,8 @@ function TableIntro({
         type: "",
         projectsCount: [1, 5000],
         billingCountry: "",
-        totalProjectCost: [1, 100000],
-        totalRnDCost: [1, 100000],
+        totalProjectCost: [1, 2000000],
+        totalRnDCost: [1, 2000000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -360,7 +360,7 @@ function TableIntro({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 100000],
+        totalhours: [1, 2000000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();

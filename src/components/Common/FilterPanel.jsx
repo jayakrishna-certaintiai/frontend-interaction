@@ -552,8 +552,8 @@ function FilterPanel({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 100000],
-        rndExpense: [1, 100000],
+        totalExpense: [1, 2000000],
+        rndExpense: [1, 2000000],
         rndPotential: [1, 100],
         sortOrder: "",
         sortField: ""
@@ -564,10 +564,10 @@ function FilterPanel({
     }
     if (page === "company") {
       setClientFilters({
-        projectsCount: [1, 100000],
+        projectsCount: [1, 2000000],
         billingCountry: "",
-        totalProjectCost: [1, 100000],
-        totalRnDCost: [1, 100000],
+        totalProjectCost: [1, 2000000],
+        totalRnDCost: [1, 2000000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -580,7 +580,7 @@ function FilterPanel({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 100000],
+        totalhours: [1, 2000000],
         sortOrder: "",
         sortField: "",
       });
