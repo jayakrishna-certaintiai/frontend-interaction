@@ -95,10 +95,16 @@ function Contacts() {
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
   const totalPagesForSheets = Math.ceil(employeesSheets?.length / itemsPerPage);
 
-  const appliedFilters = {
-    Clients: contactFilterState.company,
-    Title: contactFilterState.titleName,
-  };
+  const appliedFilters = {};
+
+  if (contactFilterState?.company) {
+    appliedFilters.Company = contactFilterState.company;
+  }
+
+  if (contactFilterState?.employementType) {
+    appliedFilters.EmployementType = contactFilterState.employementType;
+  }
+
 
   useEffect(() => {
     setCurrentState(
@@ -117,14 +123,14 @@ function Contacts() {
   useEffect(() => {
     const shouldFetchWithFiltersContact =
       contactFilterState.companyId?.length > 0 ||
-      contactFilterState.titleName !== "";
+      contactFilterState.employementType.length > 0;
     if (shouldFetchWithFiltersContact) {
       let contactOptions = {
         ...(contactFilterState.companyId?.length > 0 && {
           companyIds: contactFilterState.companyId,
         }),
-        ...(contactFilterState.titleName !== "" && {
-          employeeTitles: [contactFilterState.titleName],
+        ...(contactFilterState.employementType && {
+          employementType: [contactFilterState.employementType],
         }),
       };
       fetchContactData(contactOptions);
@@ -141,7 +147,8 @@ function Contacts() {
       fetchEmployeesSheets(filters);
       setIsContactFilterApplied(true);
     } else {
-      toast.error("Please select at least one filter.");
+      fetchContactData(filters);
+      // toast.error("Please select at least one filter.");
     }
   };
 

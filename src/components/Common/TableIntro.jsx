@@ -328,9 +328,8 @@ function TableIntro({
     if (page === "contact") {
       setContactFilterState({
         companyId: [],
-        title: [],
+        employementType: "",
         company: "",
-        titleName: "",
       });
       onApplyFilters({});
       triggerContactClearFilters();
@@ -385,7 +384,7 @@ function TableIntro({
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 1, pb:  1 }}>
+      <Box sx={{ display: "flex", pt: 1, pb: 1 }}>
         <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
@@ -496,13 +495,13 @@ function TableIntro({
               />
               {!(page === "alerts" || (page === "case")) ? (
                 <>
-                <HiFilter
-                  style={{
-                    ...styleConstants.filterDownloadStyle,
-                    marginRight: "16px",
-                  }}
-                  onClick={handleFilterClick}
-                />
+                  <HiFilter
+                    style={{
+                      ...styleConstants.filterDownloadStyle,
+                      marginRight: "16px",
+                    }}
+                    onClick={handleFilterClick}
+                  />
                 </>
               ) : <></>}
             </>

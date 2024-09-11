@@ -444,14 +444,14 @@ function FilterPanel({
   useEffect(() => {
     const shouldFetchWithFiltersContact =
       contactFilterState.companyId?.length > 0 ||
-      contactFilterState.titleName !== "";
+      contactFilterState.employementType !== "";
     if (shouldFetchWithFiltersContact) {
       contactOptions = {
         ...(contactFilterState.companyId?.length > 0 && {
           companyIds: contactFilterState.companyId,
         }),
-        ...(contactFilterState.titleName !== "" && {
-          employeeTitles: [contactFilterState.titleName],
+        ...(contactFilterState.employementType !== "" && {
+          employementType: [contactFilterState.employementType],
         }),
       };
     }
@@ -618,9 +618,8 @@ function FilterPanel({
     if (page === "contact") {
       setContactFilterState({
         companyId: [],
-        title: [],
         company: "",
-        titleName: "",
+        employementType: "",
       });
       onApplyFilters({});
       triggerContactClearFilters();
@@ -653,7 +652,7 @@ function FilterPanel({
         role: [],
         status: "",
         clientName: "",
-        titleName: "",
+        employementType: "",
         roleType: "",
         statusType: "",
       });
