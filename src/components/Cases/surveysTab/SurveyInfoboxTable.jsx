@@ -101,7 +101,7 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
                                 </TableCell>
                                 <TableCell sx={{...styles.tableCell, cursor: "pointer"}} onClick={() => {
                                     if(caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false && caseSurveyDetails?.totalResponsesReceived) {
-                                        handleSelectedSurveyType("Responses Received");
+                                        handleSelectedSurveyType("Response Received");
                                     } else {
                                         handleSelectedSurveyType("");
                                     }
