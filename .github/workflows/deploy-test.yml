@@ -25,7 +25,7 @@ jobs:
 
     - name: Update Docker image tag and deploy
       run: |
-      # Extract the branch name from the GitHub context
+        # Extract the branch name from the GitHub context
         BRANCH_NAME=$(echo "${{ github.ref }}" | sed 's/refs\/heads\///')
         SERVICE_NAME="FE"  # Service name in uppercase
         IMAGE_NAME="fe"    # Image name in lowercase
@@ -71,4 +71,18 @@ jobs:
           docker-compose -f /app/docker-compose.yml stop ${SERVICE_NAME} || true
           docker-compose -f /app/docker-compose.yml rm -f ${SERVICE_NAME} || true
           docker-compose -f /app/docker-compose.yml up -d ${SERVICE_NAME}
+          
+          # Remove Docker images older than 7 days
+          CURRENT_DATE=$(date +%Y%m%d)
+          DATE_THRESHOLD=$(date -d '-7 days' +%Y%m%d)
+          
+          docker images --format '{{.Repository}}:{{.Tag}}' | grep "^${IMAGE_NAME}:${BRANCH_NAME}_" | while read -r IMAGE; do
+            IMAGE_TAG=$(echo "$IMAGE" | awk -F':' '{print $2}')
+            IMAGE_DATE=$(echo "$IMAGE_TAG" | awk -F'_' '{print $2}' | sed 's/-//g')
+            
+            if [ "$IMAGE_DATE" -lt "$DATE_THRESHOLD" ]; then
+              echo "Removing image: $IMAGE"
+              docker rmi "$IMAGE"
+            fi
+          done
         EOF
