@@ -120,16 +120,16 @@ function TimesheetDetails() {
   }, [timesheetId]);
 
   const appliedFilters = {
-    Clients: timesheetFilterState.company,
-    Month: timesheetFilterState.monthName,
-    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
-    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
-    MinimumRnDHours: timesheetFilterState.rnDHours[0],
-    MaximumRnDHours: timesheetFilterState.rnDHours[1],
-    MinimumUncertainHours: timesheetFilterState.uncertainHours[0],
-    MaximumUncertainHours: timesheetFilterState.uncertainHours[1],
-    MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
-    MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
+    Clients: timesheetFilterState.company || "",
+    Month: timesheetFilterState.monthName || "",
+    MinimumNonRnDHours: timesheetFilterState.nonRnDHours?.[0] || 0,
+    MaximumNonRnDHours: timesheetFilterState.nonRnDHours?.[1] || 0,
+    MinimumRnDHours: timesheetFilterState.rnDHours?.[0] || 0,
+    MaximumRnDHours: timesheetFilterState.rnDHours?.[1] || 0,
+    MinimumUncertainHours: timesheetFilterState.uncertainHours?.[0] || 0,
+    MaximumUncertainHours: timesheetFilterState.uncertainHours?.[1] || 0,
+    MinimumReconciledHours: timesheetFilterState.reconciledHours?.[0] || 0,
+    MaximumReconciledHours: timesheetFilterState.reconciledHours?.[1] || 0,
   };
 
   useEffect(() => {
