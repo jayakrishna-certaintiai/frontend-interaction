@@ -16,9 +16,8 @@ export const ContactProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [contactFilterState, setContactFilterState] = useState({
     companyId: [],
-    title: [],
+    employementType: [],
     company: "",
-    titleName: "",
   });
   const [clearContactFilterCounter, setClearContactFilterCounter] = useState(0);
 
@@ -37,16 +36,10 @@ export const ContactProvider = ({ children }) => {
   const fetchContactData = async (options = {}) => {
     const queryParams = new URLSearchParams();
     setLoading(true);
-    if (options.companyIds)
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.employeeTitles)
-      queryParams.append(
-        "employeeTitles",
-        JSON.stringify(options.employeeTitles)
-      );
+    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    if (options.employementType) queryParams.append("employementType", options.employementType);
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
-
     const queryString = queryParams.toString();
     const finalQueryString = queryString ? `${queryString}` : "";
 

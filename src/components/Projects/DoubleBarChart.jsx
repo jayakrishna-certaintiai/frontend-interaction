@@ -21,7 +21,7 @@ const DoubleBarChart = ({
     "Scotia-CBT-Pega T&M",
     "Roche PDIX Managed Services",
   ],
-  series1Data = [100000, 100234, 577676, 868653, 543556],
+  series1Data = [2000000, 100234, 577676, 868653, 543556],
   series2Data = [100020, 10024, 577976, 868653, 543156],
   title,
 }) => {

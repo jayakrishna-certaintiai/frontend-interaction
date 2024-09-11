@@ -119,6 +119,7 @@ function TimesheetDetails() {
     return () => updateAlertCriteria(null, null);
   }, [timesheetId]);
 
+
   // const appliedFilters = {
   //   Clients: timesheetFilterState.company,
   //   Month: timesheetFilterState.monthName,
@@ -173,6 +174,7 @@ function TimesheetDetails() {
   if (timesheetFilterState.reconciledHours && timesheetFilterState.reconciledHours[1] > 2000000) {
     appliedFilters.MaximumReconciledHours = timesheetFilterState.reconciledHours[1];
   }
+
 
 
   useEffect(() => {

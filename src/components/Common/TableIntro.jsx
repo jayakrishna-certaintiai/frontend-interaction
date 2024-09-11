@@ -290,8 +290,8 @@ function TableIntro({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 100000],
-        rndExpense: [1, 100000],
+        totalExpense: [1, 2000000],
+        rndExpense: [1, 2000000],
         rndPotential: [1, 100],
       });
       onApplyFilters({});
@@ -303,8 +303,8 @@ function TableIntro({
         type: "",
         projectsCount: [1, 5000],
         billingCountry: "",
-        totalProjectCost: [1, 100000],
-        totalRnDCost: [1, 100000],
+        totalProjectCost: [1, 2000000],
+        totalRnDCost: [1, 2000000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -328,9 +328,8 @@ function TableIntro({
     if (page === "contact") {
       setContactFilterState({
         companyId: [],
-        title: [],
+        employementType: "",
         company: "",
-        titleName: "",
       });
       onApplyFilters({});
       triggerContactClearFilters();
@@ -361,7 +360,7 @@ function TableIntro({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 100000],
+        totalhours: [1, 2000000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -385,7 +384,7 @@ function TableIntro({
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 1, pb:  1 }}>
+      <Box sx={{ display: "flex", pt: 1, pb: 1 }}>
         <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
@@ -496,13 +495,13 @@ function TableIntro({
               />
               {!(page === "alerts" || (page === "case")) ? (
                 <>
-                <HiFilter
-                  style={{
-                    ...styleConstants.filterDownloadStyle,
-                    marginRight: "16px",
-                  }}
-                  onClick={handleFilterClick}
-                />
+                  <HiFilter
+                    style={{
+                      ...styleConstants.filterDownloadStyle,
+                      marginRight: "16px",
+                    }}
+                    onClick={handleFilterClick}
+                  />
                 </>
               ) : <></>}
             </>

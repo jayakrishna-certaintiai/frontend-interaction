@@ -45,7 +45,7 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects, detailedSelect
                 handleConfimationModalClose();
             }}
         >
-            
+
             <Box sx={style.modalStyle}>
                 <Box sx={{ borderRadius: "20px" }}><img src={Certainityaiicon} alt="image-certainity" width="60px" style={{ borderRadius: "12px" }} /></Box>
 
@@ -78,7 +78,7 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects, detailedSelect
                 </Box>
                 <Box sx={{ marginTop: "10px" }}><Typography>Would you like to proceed with sending the surveys ? </Typography></Box>
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
-                    <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
+                    <Button variant="contained" style={{ backgroundColor: '#9F9F9F', marginRight: '10px', borderRadius: "20px" }} onClick={handleConfimationModalClose}>Cancel</Button>
                     <Button variant="contained" style={{ backgroundColor: '#00A398', marginRight: '10px', borderRadius: "20px" }} onClick={() => {
                         if (purpose === "Reminder") {
                             handleSendMail(addNewInteractionFormik.values.interactionTo, addNewInteractionFormik.values.interactionDesc, addNewInteractionFormik.values.ccRecipients, selectedProjects, detailedSelectedSurveyIds);

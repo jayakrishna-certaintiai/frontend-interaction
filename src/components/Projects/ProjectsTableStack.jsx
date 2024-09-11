@@ -149,31 +149,31 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   if (projectFilterState.company) {
     appliedFilters.Clients = projectFilterState.company;
   }
-  
+
   if (projectFilterState.project) {
     appliedFilters.Projects = projectFilterState.project;
   }
-  
+
   if (projectFilterState.totalExpense && projectFilterState.totalExpense[0] > 0) {
     appliedFilters.MinTotalExpense = projectFilterState.totalExpense[0];
   }
-  
-  if (projectFilterState.totalExpense && projectFilterState.totalExpense[1] < 100000) {
+
+  if (projectFilterState.totalExpense && projectFilterState.totalExpense[1] < 2000000) {
     appliedFilters.MaxTotalExpense = projectFilterState.totalExpense[1];
   }
-  
+
   if (projectFilterState.rndExpense && projectFilterState.rndExpense[0] > 0) {
     appliedFilters.MinRnDExpense = projectFilterState.rndExpense[0];
   }
-  
-  if (projectFilterState.rndExpense && projectFilterState.rndExpense[1] < 100000) {
+
+  if (projectFilterState.rndExpense && projectFilterState.rndExpense[1] < 2000000) {
     appliedFilters.MaxRnDExpense = projectFilterState.rndExpense[1];
   }
-  
+
   if (projectFilterState.rndPotential && projectFilterState.rndPotential[0] > 0) {
     appliedFilters.MinRnDPotential = projectFilterState.rndPotential[0];
   }
-  
+
   if (projectFilterState.rndPotential && projectFilterState.rndPotential[1] < 100) {
     appliedFilters.MaxRnDPotential = projectFilterState.rndPotential[1];
   }
@@ -185,7 +185,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   if (projectFilterState.sortOrder) {
     appliedFilters.SortOrder = projectFilterState.sortOrder;
   }
-  
+
 
   // appliedFilters = {
   //   Clients: projectFilterState.company,

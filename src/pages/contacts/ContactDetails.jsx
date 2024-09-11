@@ -89,7 +89,7 @@ function ContactDetails() {
 
   const appliedFilters = {
     Clients: contactFilterState.company,
-    Title: contactFilterState.titleName,
+    Title: contactFilterState.employementType,
   };
 
   useEffect(() => {
@@ -107,14 +107,14 @@ function ContactDetails() {
   useEffect(() => {
     const shouldFetchWithFiltersContact =
       contactFilterState.companyId.length > 0 ||
-      contactFilterState.titleName !== "";
+      contactFilterState.employementType !== "";
     if (shouldFetchWithFiltersContact) {
       let contactOptions = {
         ...(contactFilterState.companyId.length > 0 && {
           companyIds: contactFilterState.companyId,
         }),
-        ...(contactFilterState.titleName !== "" && {
-          employeeTitles: [contactFilterState.titleName],
+        ...(contactFilterState.employementType !== "" && {
+          employementType: [contactFilterState.employementType],
         }),
       };
       fetchContactData(contactOptions);
