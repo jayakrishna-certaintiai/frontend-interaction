@@ -40,7 +40,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
         setCaseFilterState({
             ...caseFilterState,
             companyId: [
-                clientData?.find((client) => client?.companyName === company)
+                clientData?.find((client) => client?.company === company)
                     ?.companyId,
             ],
             company: company,
@@ -112,11 +112,11 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     };
 
     useEffect(() => {
-        companyName && setCaseFilterState({
+        company && setCaseFilterState({
             ...caseFilterState,
-            companyName: companyName,
+            company: company,
         })
-    }, [companyName]);
+    }, [company]);
 
     useEffect(() => {
         sortField && setCaseFilterState({
@@ -132,13 +132,8 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
         })
     }, [sortOrder]);
 
-    useEffect(() => {
-        console.log("the case filter state, CaseFilter.jsx :",caseFilterState);
-    }, [caseFilterState])
-
     return (
         <Box>
-            {console.log("the case fileter state in CaseFiletr.jsx :",caseFilterState)}
             <CompanySelector
                 clients={clientData}
                 company={company}

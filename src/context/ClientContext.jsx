@@ -52,7 +52,6 @@ export const ClientProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      console.log("response for fetching clients :", response?.data?.data);
       setClientData(response?.data?.data);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {

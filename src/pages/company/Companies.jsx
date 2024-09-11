@@ -113,9 +113,6 @@ function Companies() {
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
-  useEffect(() => {
-    console.log(" type of project count :", clientFilters)
-  }, [clientFilters])
 
   const appliedFilters = {
     MinimumProjects: clientFilters?.projectsCount != undefined && clientFilters?.projectsCount[0],

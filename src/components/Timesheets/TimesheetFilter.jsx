@@ -33,11 +33,10 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
   const handleFilterChange = (field) => (event, newValue) => {
     const value = newValue ?? event.target.value;
     if (field === "sortField") {
-      console.log("sort field value in timeSheets :", value?.props?.value);
       setSortField(value?.props?.value);
     }
     if (field === "sortOrder") {
-      console.log("sort order value in timeSheets :", value?.props?.value);
+
       setSortOrder(value?.props?.value);
     }
     if (field === "sortField" || field === "sortOrder") {
@@ -52,10 +51,6 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
       });
     }
   };
-
-  useEffect(() => {
-    console.log("the timesheet filter state in TimesheetFilter.jsx, line no : 56 :", timesheetFilterState);
-  }, [timesheetFilterState])
 
   useEffect(() => {
     getTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });

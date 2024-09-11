@@ -55,7 +55,6 @@ export const TimesheetProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      console.log("response for fetching projects :", response?.data?.data);
       setTimesheets(response?.data?.data);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
@@ -82,7 +81,6 @@ export const TimesheetProvider = ({ children }) => {
       queryParams.append("maxTotalhours", options.maxTotalhours);
     }
     if (options?.sortField && options?.sortField != null && options?.sortOrder && options?.sortOrder != null) {
-      console.log("queey options on sort field and sort order change in timesheets :", options)
       queryParams.append("sortField", options?.sortField);
       queryParams.append("sortOrder", options?.sortOrder);
     }

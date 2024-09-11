@@ -105,7 +105,6 @@ function Documents() {
   };
 
   const applyFiltersAndFetch = (filters) => {
-    console.log("the documents filter at Documents.jsx :",filters);
     if (areFiltersApplied(appliedFilters) || filters.sortField || filters.sortOrder) {
       fetchDocuments(filters);
     } else {

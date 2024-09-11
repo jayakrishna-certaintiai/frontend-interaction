@@ -496,7 +496,6 @@ function TableIntro({
               />
               {!(page === "alerts" || (page === "case")) ? (
                 <>
-                {console.log(page)}
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,

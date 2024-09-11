@@ -80,7 +80,6 @@ export const ProjectProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      console.log("response for fetching projects :", response?.data?.data);
       setProjects(response?.data?.data);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
@@ -94,7 +93,6 @@ export const ProjectProvider = ({ children }) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
     if (options.companyId || projectFilterState.companyId.length > 0) {
-      console.log("company id for company",options.companyId)
       queryParams.append("companyIds", JSON.stringify(options.companyId || projectFilterState.companyId));
     }
     if (options.timesheetId)
@@ -129,11 +127,9 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("maxRnDPotential", options.maxRnDPotential);
     }
     if (options?.sortField != null && options?.sortField) {
-      console.log("projects querry options for sortField:", options);
       queryParams.append("sortField", options.sortField)
     }
     if (options?.sortOrder != null && options?.sortOrder) {
-      console.log("projects querry options for sortOrder:", options);
       queryParams.append("sortOrder", options.sortOrder)
     }
 

@@ -41,14 +41,9 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
 
     const handleFilterChange = (field) => (event, newValue) => {
         const value = newValue ?? event.target.value;
-        console.log("value :", value);
         if (field === "sortField") {
-            console.log("sort field new Value", newValue);
-            console.log("sort filed value", value?.props?.value)
             setSortField(event.target.value);
         } else if (field === "sortOrder") {
-            console.log("sort order new value", newValue);
-            console.log("sort order value :", value?.props?.value);
             setSortOrder(event.target.value);
         }
         if (field === "sortField" || field === "sortOrder") {
