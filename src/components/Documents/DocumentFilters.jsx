@@ -51,10 +51,6 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
   };
 
   useEffect(() => {
-    console.log("document filter state on change :",docFilterState);
-  }, [docFilterState])
-
-  useEffect(() => {
     setDocFilterState({
       ...docFilterState,
       companyId: [

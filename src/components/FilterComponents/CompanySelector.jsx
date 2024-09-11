@@ -4,7 +4,6 @@ import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 function CompanySelector({ clients, company, setCompany }) {
   return (
     <>
-    {console.log("changes in company :",company)}
       <FilterCustomAutocomplete
         label=""
         placeholder="Select Account"

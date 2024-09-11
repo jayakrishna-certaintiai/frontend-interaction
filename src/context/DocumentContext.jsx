@@ -54,7 +54,6 @@ export const DocumentProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      console.log("response for fetching projects :", response?.data?.data);
       setDocuments(response?.data?.data);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
@@ -67,8 +66,7 @@ export const DocumentProvider = ({ children }) => {
   const fetchDocuments = async (options = {}) => {
     const queryParams = new URLSearchParams();
     setIsDocFilterApplied(!!JSON.stringify(options));
-    console.log("Options on sort field and sort order change :", options)
-    // Check if relatedTo is clients, if so, only include companyIds
+
     const company = options.relatedTo === "clients" ? options.relationId : null;
     if (options.relatedTo === "clients" && options.companyIds && options.companyIds[0]) {
       queryParams.append("companyIds", JSON.stringify(options.companyIds));

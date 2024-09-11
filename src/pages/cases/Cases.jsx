@@ -83,9 +83,7 @@ function Cases() {
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       getCaseOnLanding(filters);
-    } else {
-      getCaseOnLanding();
-    }
+    } 
     else {
       getCaseOnLanding(filters);
     }

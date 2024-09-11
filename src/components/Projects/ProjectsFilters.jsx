@@ -39,13 +39,11 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
     const value = newValue ?? event?.target?.value;
     if (field === "sortField") {
       setSortField(event.target.value);
-      console.log("sort field value projects :", value?.props?.value);
     } else if (field === "sortOrder") {
       setSortOrder(event.target.value);
-      console.log("sort order value projectss :", value?.props?.value);
     }
     if (field === "sortField" || field === "sortOrder") {
-      console.log("projects filter and value :", field, ": ", value?.props?.value)
+
       setProjectFilterState({
         ...projectFilterState,
         [field]: value?.props?.value,
@@ -99,7 +97,6 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
   }, [accYear]);
 
   useEffect(() => {
-    console.log("sort field in projects on change :", sortField);
     setProjectFilterState({
       ...projectFilterState,
       sortField: sortField === "" ? "" : sortField
@@ -108,43 +105,11 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
   }, [sortField]);
 
   useEffect(() => {
-    console.log("sort order in projects on change :", sortOrder)
     setProjectFilterState({
       ...projectFilterState,
       sortOrder: sortOrder,
     })
   }, [sortOrder]);
-
-  useEffect(() => {
-    console.log("The project filter state :", projectFilterState);
-  }, [projectFilterState])
-
-  // const fetchPortfolioList = async () => {
-  //   let url;
-  //   if (projectFilterState.companyId?.length > 0) {
-  //     url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-  //       "userid"
-  //     )}/get-portfolios?companyIds=${JSON.stringify(
-  //       projectFilterState.companyId
-  //     )}`;
-  //   } else {
-  //     url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-  //       "userid"
-  //     )}/get-portfolios`;
-  //   }
-
-  //   try {
-  //     const response = await axios.get(url);
-  //     setPortfolioList(response?.data?.data);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   fetchPortfolioList();
-  // }, [projectFilterState.companyId]);
-
   useEffect(() => {
     if (clearProjectFilterTrigger) {
       setCompany("");
@@ -214,11 +179,11 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
             <Typography>Sorts</Typography>
           </AccordionSummary>
           <AccordionDetails sx={{ overflowX: 'hidden' }}>
-            {/* Sort Field Selector */}
+          
             <FormControl
               fullWidth
               margin="normal"
-            // variant="outlined" // To match existing MUI styling of similar dropdowns
+
             >
               <InputLabel>Sort Field</InputLabel>
               <Select

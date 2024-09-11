@@ -203,7 +203,6 @@ function FilterPanel({
       docFilterState?.sortOrder;
 
     if (shouldFetchWithFilters) {
-      console.log("document filter state :", docFilterState);
       documentOptions = {
         ...(docFilterState.companyId?.length > 0 && {
           companyIds: docFilterState.companyId,
@@ -221,7 +220,6 @@ function FilterPanel({
           sortOrder: docFilterState.sortOrder,
         })
       };
-      console.log("the document options in filter panel page :", documentOptions)
     }
   }, [docFilterState]);
 
@@ -378,7 +376,7 @@ function FilterPanel({
         ...(timesheetFilterState.totalhours && {
           maxTotalhours: timesheetFilterState.totalhours[1],
         }),
-        ...(timesheetFilterState?.sortField > 0 && timesheetFilterState?.sortOrder?.length && {
+        ...(timesheetFilterState?.sortField?.length > 0 && timesheetFilterState?.sortOrder?.length && {
           sortField: timesheetFilterState?.sortField,
           sortOrder: timesheetFilterState?.sortOrder,
         }),
@@ -389,11 +387,10 @@ function FilterPanel({
 
   let caseOptions = {};
   useEffect(() => {
-    console.log("case filter state in FilterPanel :",caseFilterState)
     const shouldFetchWithFiltersCase =
       caseFilterState?.companyId?.length > 0 ||
       caseFilterState?.sortField?.length > 0 ||
-      caseFilterState?.sortOrder?.length > 0;
+      caseFilterState?.sortOrder?.length > 0 ||
       caseFilterState?.countryName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       caseOptions = {
@@ -405,6 +402,7 @@ function FilterPanel({
         }),
         ...(caseFilterState.sortOrder.length > 0 && {
           sortOrder: caseFilterState?.sortOrder
+        }),
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
         }),
