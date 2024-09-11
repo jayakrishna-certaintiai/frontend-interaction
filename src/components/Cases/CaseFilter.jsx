@@ -72,32 +72,6 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
         getCaseSortParams({ sortField: sortField, sortOrder: sortOrder });
     }, [sortField, sortOrder]);
 
-    // const fetchBillingCountryList = async () => {
-    //     if (clearCaseFilterTrigger) return;
-
-    //     let url;
-    //     if (caseFilterState.companyId) {
-    //         url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country?companyIds=${JSON.stringify(
-    //             caseFilterState.companyId
-    //         )}`;
-    //     } else {
-    //         url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country`;
-    //     }
-
-    //     try {
-    //         const response = await axios.get(url, Authorization_header());
-    //         setBillingCountryList(response?.data?.data);
-    //     } catch (error) {
-    //         console.error(error);
-    //     }
-    // };
-
-    // useEffect(() => {
-    //     if (!clearCaseFilterTrigger) {
-    //         fetchBillingCountryList();
-    //     }
-    // }, [caseFilterState.companyId, clearCaseFilterTrigger]);
-
     const fetchData = async () => {
         try {
             if (caseFilterState?.companyId) {
@@ -137,8 +111,34 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
         }
     };
 
+    useEffect(() => {
+        companyName && setCaseFilterState({
+            ...caseFilterState,
+            companyName: companyName,
+        })
+    }, [companyName]);
+
+    useEffect(() => {
+        sortField && setCaseFilterState({
+            ...caseFilterState,
+            sortField: sortField
+        })
+    }, [sortField]);
+
+    useEffect(() => {
+        sortOrder && setCaseFilterState({
+            ...caseFilterState,
+            sortOrder: sortOrder
+        })
+    }, [sortOrder]);
+
+    useEffect(() => {
+        console.log("the case filter state, CaseFilter.jsx :",caseFilterState);
+    }, [caseFilterState])
+
     return (
         <Box>
+            {console.log("the case fileter state in CaseFiletr.jsx :",caseFilterState)}
             <CompanySelector
                 clients={clientData}
                 company={company}
@@ -160,6 +160,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                 expanded={isExpanded}
                 onChange={handleAccordionChange}
             >
+
                 <AccordionSummary
                     expandIcon={<ExpandMoreIcon />}
                     aria-controls="panel1a-content"

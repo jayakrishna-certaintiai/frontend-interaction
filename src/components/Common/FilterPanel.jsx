@@ -153,7 +153,6 @@ function FilterPanel({
     triggerCaseClearFilters,
     setIsCaseFilterApplied,
     caseSort,
-    
   } = useContext(CaseContext);
   const {
     timesheetFilterState,
@@ -196,7 +195,6 @@ function FilterPanel({
 
   let documentOptions;
   useEffect(() => {
-    // console.log("the doc filter state :",docFilterState);
     const shouldFetchWithFilters =
       docFilterState.companyId?.length > 0 ||
       docFilterState.projectId.length ||
@@ -223,7 +221,7 @@ function FilterPanel({
           sortOrder: docFilterState.sortOrder,
         })
       };
-      console.log("the document options in filter panel page :",documentOptions)
+      console.log("the document options in filter panel page :", documentOptions)
     }
   }, [docFilterState]);
 
@@ -360,7 +358,6 @@ function FilterPanel({
 
   let timesheetOptions;
   useEffect(() => {
-    // console.log("sort field and sort order change option values:", timesheetFilterState);
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId?.length > 0 ||
       timesheetFilterState.accountingYear?.length > 0 ||
@@ -385,21 +382,29 @@ function FilterPanel({
           sortField: timesheetFilterState?.sortField,
           sortOrder: timesheetFilterState?.sortOrder,
         }),
-        
+
       };
     }
   }, [timesheetFilterState]);
 
-  let caseOptions;
+  let caseOptions = {};
   useEffect(() => {
+    console.log("case filter state in FilterPanel :",caseFilterState)
     const shouldFetchWithFiltersCase =
       caseFilterState?.companyId?.length > 0 ||
+      caseFilterState?.sortField?.length > 0 ||
+      caseFilterState?.sortOrder?.length > 0;
       caseFilterState?.countryName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       caseOptions = {
         ...(caseFilterState.companyId?.length > 0 && {
           client: caseFilterState.companyId,
         }),
+        ...(caseFilterState.sortField.length > 0 && {
+          sortField: caseFilterState?.sortField
+        }),
+        ...(caseFilterState.sortOrder.length > 0 && {
+          sortOrder: caseFilterState?.sortOrder
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
         }),

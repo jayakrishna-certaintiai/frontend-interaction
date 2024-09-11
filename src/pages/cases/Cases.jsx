@@ -83,10 +83,11 @@ function Cases() {
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       getCaseOnLanding(filters);
+    } else {
+      getCaseOnLanding();
     }
     else {
       getCaseOnLanding(filters);
-      // toast.error("Please select at least one filter.");
     }
   };
 

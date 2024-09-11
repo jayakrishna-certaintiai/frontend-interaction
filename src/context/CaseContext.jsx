@@ -30,9 +30,20 @@ export const CaseContextProvider = ({ children }) => {
     const [caseFilterState, setCaseFilterState] = useState({
         companyId: [],
         companyName: "",
+        sortField: "",
+        sortOrder: "",
         countryName: "",
         caseOwnerName: "",
     });
+
+    const triggerCaseClearFilters = () => {
+        setCaseFilterState({
+            companyId: [],
+            companyName: "",
+            sortField: "",
+            sortOrder: "",
+        })
+    }
 
 
     const getCaseById = async (id) => {
@@ -107,18 +118,16 @@ export const CaseContextProvider = ({ children }) => {
     }
 
     const getAllCases = async (options = {}) => {
+        console.log("all case options in caseContext page :", options);
         setLoading(true);
         const queryParams = new URLSearchParams();
         options.sortField && queryParams.append("sortField", options?.sortField);
-        options.sortOrder && queryParams.append("sortOrder", options.sortOrder);
+        options.sortOrder && queryParams.append("sortOrder", options?.sortOrder);
         const queryString = queryParams.toString();
-        const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryString ? `?${queryString}` : ""}`
+        const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryString && `?${queryString}`}`
         setIsCaseFilterApplied(!!queryString);
 
         try {
-            // const response = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
-            //     "userid"
-            // )}/cases`, Authorization_header())
             const response = await axios.get(url, Authorization_header());
             const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
                 caseCode: elemnt.caseCode,
@@ -149,6 +158,7 @@ export const CaseContextProvider = ({ children }) => {
     };
 
     const getCaseOnLanding = async (options = {}) => {
+        console.log("Cases option in getCaseOnLanding :", options)
         const queryParams = new URLSearchParams(window.location.search);
         if (options.client && options.client[0]) {
             queryParams.append("companyIds", JSON.stringify(options.client));
@@ -209,10 +219,10 @@ export const CaseContextProvider = ({ children }) => {
                 loading,
                 getCaseOnLanding,
                 setCurrentState,
-                setIsCaseFilterApplied,
+                caseSort,
                 triggerCaseClearFilters,
+                setIsCaseFilterApplied,     
                 clearCaseFilterTrigger,
-                caseSort
             }}
         >{children}
         </CaseContext.Provider>)
