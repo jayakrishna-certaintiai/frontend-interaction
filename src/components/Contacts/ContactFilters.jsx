@@ -4,7 +4,6 @@ import { ContactContext } from "../../context/ContactContext";
 import { FilterListContext } from "../../context/FiltersListContext";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import TitleSelector from "../FilterComponents/TitleSelector";
-import { titles } from "../../constants/Titles";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
@@ -16,54 +15,50 @@ function ContactFilters() {
     clearContactFilterCounter
   } = useContext(ContactContext);
   const { clientList } = useContext(FilterListContext);
+
   const [company, setCompany] = useState(contactFilterState.company);
-  const [title, setTitle] = useState(contactFilterState.titleName);
-  const [employeeTitles, setEmployeeTitle] = useState(contactFilterState.employeeTitles);
+  const [employementType, setEmployeeTitle] = useState(contactFilterState.employementType);
   const [employeeTitleList, setEmployeetitleList] = useState([]);
 
   useEffect(() => {
-    setContactFilterState({
-      ...contactFilterState,
-      companyId: [
-        clientList?.find((client) => client?.companyName === company)
-          ?.companyId,
-      ],
-      employeeId: employeeTitleList?.find((emp) => emp?.employeeTitleName == employeeTitles)
-        ?.employeeId,
-      company: company,
-      employeeTitles: employeeTitles,
-    });
-  }, [company, employeeTitles]);
-
-  useEffect(() => {
-    setContactFilterState({
-      ...contactFilterState,
-      employeeTitles: "",
-    });
-  }, [title]);
-
-  const fetchData = async () => {
-    try {
-      if (contactFilterState?.companyId) {
-        const response3 = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/get-contacts-roles`, Authorization_header()
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/get-contacts-roles`,
+          Authorization_header()
         );
-        setEmployeetitleList(response3.data.data);
-      } else {
-        console.error("companyId not available in data object");
+        setEmployeetitleList(response.data.data);
+      } catch (error) {
+        console.error("Error fetching employee title list:", error);
       }
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
+    };
     fetchData();
-  }, [contactFilterState?.companyId]);
+  }, []);
 
   useEffect(() => {
-    setCompany("");
-    setEmployeeTitle("");
+    const selectedCompanyId = clientList?.find(client => client?.companyName === company)?.companyId;
+    const selectedEmployeeId = employeeTitleList?.find(emp => emp?.employeeTitleName === employementType)?.employeeId;
+
+    setContactFilterState(prevState => ({
+      ...prevState,
+      companyId: selectedCompanyId ? [selectedCompanyId] : [],
+      employeeId: selectedEmployeeId ? [selectedEmployeeId] : [],
+      company: company,
+      employementType: employementType,
+    }));
+  }, [company, employementType, clientList, employeeTitleList]);
+
+  useEffect(() => {
+    if (clearContactFilterCounter) {
+      setCompany("");
+      setEmployeeTitle("");
+      setContactFilterState(prevState => ({
+        ...prevState,
+        companyId: [],
+        company: "",
+        employementType: "",
+      }));
+    }
   }, [clearContactFilterCounter]);
 
   return (
@@ -74,7 +69,7 @@ function ContactFilters() {
         setCompany={setCompany}
       />
       <TitleSelector
-        employeeTitles={employeeTitles}
+        employementType={employementType}
         employeeTitleList={employeeTitleList}
         setEmployeeTitle={setEmployeeTitle}
       />

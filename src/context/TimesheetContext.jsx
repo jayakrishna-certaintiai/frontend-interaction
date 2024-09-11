@@ -16,7 +16,7 @@ export const TimesheetProvider = ({ children }) => {
     company: "",
     accountingYear: [],
     accYear: "",
-    totalhours: [0, 100000],
+    totalhours: [0, 2000000],
     sortOrder: "",
     sortField: ""
   });
@@ -77,7 +77,7 @@ export const TimesheetProvider = ({ children }) => {
     if (options.minTotalhours != null && options.minTotalhours > 0) {
       queryParams.append("minTotalhours", options.minTotalhours);
     }
-    if (options.maxTotalhours != null && options.maxTotalhours < 100000) {
+    if (options.maxTotalhours != null && options.maxTotalhours < 2000000) {
       queryParams.append("maxTotalhours", options.maxTotalhours);
     }
     if (options?.sortField && options?.sortField != null && options?.sortOrder && options?.sortOrder != null) {

@@ -107,7 +107,7 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [0, 100000],
+        totalhours: [0, 2000000],
         sortOrder: "",
         sortField: "",
       });
@@ -129,7 +129,7 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
         value={timesheetFilterState?.totalhours}
         onChange={handleFilterChange("totalhours")}
         initialMin={0}
-        initialMax={100000}
+        initialMax={2000000}
       />
       <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden', mt: "50px" }}>
         <AccordionSummary

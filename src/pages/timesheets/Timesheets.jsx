@@ -96,13 +96,32 @@ function Timesheets() {
     setModalOpen(false);
   };
 
+  const appliedFilters = {};
 
-  const appliedFilters = {
-    Clients: timesheetFilterState.company,
-    AccountingYear: timesheetFilterState.accYear,
-    MinimumTotalHours: timesheetFilterState.totalhours && timesheetFilterState.totalhours[0],
-    MaximumTotalHours: timesheetFilterState.totalhours && timesheetFilterState.totalhours[1],
-  };
+  if (timesheetFilterState.company) {
+    appliedFilters.Clients = timesheetFilterState.company;
+  }
+
+  if (timesheetFilterState.accYear) {
+    appliedFilters.AccountingYear = timesheetFilterState.accYear;
+  }
+
+  if (timesheetFilterState.totalhours && timesheetFilterState.totalhours[0] !== undefined) {
+    appliedFilters.MinimumTotalHours = timesheetFilterState.totalhours[0];
+  }
+
+  if (timesheetFilterState.totalhours && timesheetFilterState.totalhours[1] < 2000000) {
+    appliedFilters.MaximumTotalHours = timesheetFilterState.totalhours[1];
+  }
+
+  if (timesheetFilterState.sortField) {
+    appliedFilters.SortField = timesheetFilterState.sortField;
+  }
+
+  if (timesheetFilterState.sortOrder) {
+    appliedFilters.sortOrder = timesheetFilterState.sortOrder;
+  }
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchTimesheets(filters);

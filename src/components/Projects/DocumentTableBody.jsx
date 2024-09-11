@@ -43,21 +43,11 @@ function DocumentTableBody({ filledRows }) {
               {row?.documentName || ""}
               {/* </a> */}
             </TableCell>
-            <TableCell sx={cellStyle}>
-              <Link>
-                {row?.relatedTo
-                  ? row?.relatedTo
-                    .toLowerCase()
-                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
-                    .trim()
-                  : ""}
-              </Link>
-            </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.aistatus || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.modifiedBy || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.createdBy || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

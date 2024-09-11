@@ -102,14 +102,16 @@ function Documents() {
     Clients: docFilterState.company,
     Projects: docFilterState.project,
     DocumentType: docFilterState.document,
+    SortField: docFilterState.sortField,
+    SortOrder: docFilterState.sortOrder
   };
 
   const applyFiltersAndFetch = (filters) => {
-    if (areFiltersApplied(appliedFilters) || filters.sortField || filters.sortOrder) {
+    if (areFiltersApplied(appliedFilters) || filters?.sortField || filters?.sortOrder) {
       fetchDocuments(filters);
     } else {
       fetchDocuments();
-      // toast.error("Please select at least one filter.");
+      toast.error("Please select at least one filter.");
     }
   };
 

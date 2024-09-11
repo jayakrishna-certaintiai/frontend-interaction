@@ -99,10 +99,10 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
     useEffect(() => {
         setClientFilters({
             ...clientFilters,
-            projectsCount: [1, 100000],
+            projectsCount: [1, 2000000],
             billingCountry: "",
-            totalProjectCost: [1, 100000],
-            totalRnDCost: [1, 100000],
+            totalProjectCost: [1, 2000000],
+            totalRnDCost: [1, 2000000],
         });
     }, []);
 
@@ -134,10 +134,10 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
             setBillingCountry("");
             setClientFilters({
                 ...clientFilters,
-                projectsCount: [1, 100000],
+                projectsCount: [1, 2000000],
                 billingCountry: "",
-                totalProjectCost: [1, 100000],
-                totalRnDCost: [1, 100000],
+                totalProjectCost: [1, 2000000],
+                totalRnDCost: [1, 2000000],
             });
         }
     }, [clearClientFilterTrigger]);
@@ -157,11 +157,11 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
                 value={clientFilters?.projectsCount}
                 onChange={handleFilterChange("projectsCount")}
                 initialMin={0}
-                initialMax={100000}
+                initialMax={2000000}
             />
             <SliderInput
                 initialMin={0}
-                initialMax={100000}
+                initialMax={2000000}
                 value={clientFilters?.totalProjectCost}
                 onChange={handleFilterChange("totalProjectCost")}
                 label="Total Expense"
@@ -169,7 +169,7 @@ function AccountFilters({ clientData, getCompanySortParams, companySort }) {
             />
             <SliderInput
                 initialMin={0}
-                initialMax={100000}
+                initialMax={2000000}
                 minWidth={220}
                 label="R&D Expense"
                 value={clientFilters?.totalRnDCost}

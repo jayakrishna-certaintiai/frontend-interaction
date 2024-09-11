@@ -15,9 +15,9 @@ export const ClientProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [clientFilters, setClientFilters] = useState({
     billingCountry: "",
-    projectsCount: [1, 100000],
-    totalProjectCost: [1, 100000],
-    totalRnDCost: [1, 100000],
+    projectsCount: [1, 2000000],
+    totalProjectCost: [1, 2000000],
+    totalRnDCost: [1, 2000000],
     sortOrder: "",
     sortField: ""
   });
@@ -70,17 +70,17 @@ export const ClientProvider = ({ children }) => {
     }
     if (options.minProjectsCount != null && options.minProjectsCount > 1)
       queryParams.append("minTotalProjects", options.minProjectsCount);
-    if (options.maxProjectsCount != null && options.maxProjectsCount < 100000)
+    if (options.maxProjectsCount != null && options.maxProjectsCount < 2000000)
       queryParams.append("maxTotalProjects", options.maxProjectsCount);
 
     if (options.minTotalExpense != null && options.minTotalExpense > 1)
       queryParams.append("minTotalExpense", options.minTotalExpense);
-    if (options.maxTotalExpense != null && options.maxTotalExpense < 100000)
+    if (options.maxTotalExpense != null && options.maxTotalExpense < 2000000)
       queryParams.append("maxTotalExpense", options.maxTotalExpense);
 
     if (options.minTotalRnDExpense != null && options.minTotalRnDExpense > 1)
       queryParams.append("minTotalRnDExpense", options.minTotalRnDExpense);
-    if (options.maxTotalRnDExpense != null && options.maxTotalRnDExpense < 100000)
+    if (options.maxTotalRnDExpense != null && options.maxTotalRnDExpense < 2000000)
       queryParams.append("maxTotalRnDExpense", options.maxTotalRnDExpense);
 
     if (currentState === "Recently Viewed")

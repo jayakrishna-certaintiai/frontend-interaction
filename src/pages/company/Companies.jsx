@@ -114,15 +114,42 @@ function Companies() {
   }, [data]);
 
 
-  const appliedFilters = {
-    MinimumProjects: clientFilters?.projectsCount != undefined && clientFilters?.projectsCount[0],
-    MaximumProjects: clientFilters?.projectsCount != undefined  && clientFilters?.projectsCount[1],
-    BillingAddress: clientFilters?.billingCountry,
-    MinimumTotalProjectCost: clientFilters?.totalProjectCost != undefined && clientFilters?.totalProjectCost[0],
-    MaximimTotalProjectCost: clientFilters?.totalProjectCost != undefined && clientFilters?.totalProjectCost[1],
-    MinimumTotalRnDCost: clientFilters?.totalRnDCost != undefined && clientFilters?.totalRnDCost[0],
-    MaximumTotalRnDCost: clientFilters?.totalRnDCost != undefined && clientFilters?.totalRnDCost[1],
-  };
+  const appliedFilters = {};
+
+  if (clientFilters?.projectsCount !== undefined && clientFilters.projectsCount[0] > 0) {
+    appliedFilters.MinimumProjects = clientFilters.projectsCount[0];
+  }
+
+  if (clientFilters?.projectsCount !== undefined && clientFilters.projectsCount[1] < 2000000) {
+    appliedFilters.MaximumProjects = clientFilters.projectsCount[1];
+  }
+
+  if (clientFilters?.billingCountry) {
+    appliedFilters.BillingAddress = clientFilters.billingCountry;
+  }
+  if (clientFilters?.sortField) {
+    appliedFilters.SortField = clientFilters.sortField;
+  }
+  if (clientFilters?.sortOrder) {
+    appliedFilters.SortOrder = clientFilters.sortOrder;
+  }
+
+  if (clientFilters?.totalProjectCost !== undefined && clientFilters.totalProjectCost[0] > 0) {
+    appliedFilters.MinimumTotalProjectCost = clientFilters.totalProjectCost[0];
+  }
+
+  if (clientFilters?.totalProjectCost !== undefined && clientFilters.totalProjectCost[1] < 2000000) {
+    appliedFilters.MaximimTotalProjectCost = clientFilters.totalProjectCost[1];
+  }
+
+  if (clientFilters?.totalRnDCost !== undefined && clientFilters.totalRnDCost[0] > 0) {
+    appliedFilters.MinimumTotalRnDCost = clientFilters.totalRnDCost[0];
+  }
+
+  if (clientFilters?.totalRnDCost !== undefined && clientFilters.totalRnDCost[1] < 2000000) {
+    appliedFilters.MaximumTotalRnDCost = clientFilters.totalRnDCost[1];
+  }
+
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {

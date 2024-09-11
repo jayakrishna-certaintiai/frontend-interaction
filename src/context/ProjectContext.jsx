@@ -18,8 +18,8 @@ export const ProjectProvider = ({ children }) => {
     accYear: "",
     company: "",
     project: "",
-    totalExpense: [0, 100000],
-    rndExpense: [0, 100000],
+    totalExpense: [0, 2000000],
+    rndExpense: [0, 2000000],
     rndPotential: [0, 100],
     sortOrder: "",
     sortField: ""
@@ -43,8 +43,8 @@ export const ProjectProvider = ({ children }) => {
       accYear: "",
       company: "",
       project: "",
-      totalExpense: [0, 100000],
-      rndExpense: [0, 100000],
+      totalExpense: [0, 2000000],
+      rndExpense: [0, 2000000],
       rndPotential: [0, 100],
       sortOrder: "",
       sortField: ""
@@ -107,7 +107,7 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("minTotalExpense", options.minTotalExpense);
     }
 
-    if (options.maxTotalExpense != null && options.maxTotalExpense < 100000) {
+    if (options.maxTotalExpense != null && options.maxTotalExpense < 2000000) {
       queryParams.append("maxTotalExpense", options.maxTotalExpense);
     }
 
@@ -115,7 +115,7 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("minRnDExpense", options.minRnDExpense);
     }
 
-    if (options.maxRnDExpense != null && options.maxRnDExpense < 100000) {
+    if (options.maxRnDExpense != null && options.maxRnDExpense < 2000000) {
       queryParams.append("maxRnDExpense", options.maxRnDExpense);
     }
 
