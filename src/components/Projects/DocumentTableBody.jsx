@@ -47,7 +47,7 @@ function DocumentTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.modifiedBy || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.createdBy || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>
