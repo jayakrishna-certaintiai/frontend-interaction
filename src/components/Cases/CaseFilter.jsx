@@ -201,12 +201,12 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                             <MenuItem value="descending">Descending</MenuItem>
                         </Select>
                     </FormControl>
-                    <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
+                    {/* <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
                         <ActionButton
                             label="Apply"
                             color="#00A398"
                             onClick={CaseSort} />
-                    </Box>
+                    </Box> */}
                 </AccordionDetails>
             </Accordion>
         </Box>

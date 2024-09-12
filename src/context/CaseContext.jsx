@@ -119,8 +119,11 @@ export const CaseContextProvider = ({ children }) => {
         queryParams.append("countryName", options.countryName);
       }
 
-      if (options.sortField && options.sortOrder) {
+      if (options?.sortField) {
         queryParams.append("sortField", options.sortField);
+      }
+
+      if (options?.sortOrder) {
         queryParams.append("sortOrder", options.sortOrder);
       }
       const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
