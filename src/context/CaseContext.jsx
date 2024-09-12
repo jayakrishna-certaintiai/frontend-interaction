@@ -112,7 +112,7 @@ export const CaseContextProvider = ({ children }) => {
     try {
       // Build query string from params
       const queryParams = new URLSearchParams(params);
-      if (options.client || caseFilterState?.companyId.length > 0) {
+      if (options.client || caseFilterState?.companyId?.length > 0) {
         queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
       }
       if (options.countryName) {
