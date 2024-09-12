@@ -31,7 +31,6 @@ function Cases() {
     caseData,
     caseFilterState,
     currentState,
-    getCaseOnLanding,
     loading
   } = useContext(CaseContext);
   const { clientList, } = useContext(FilterListContext);
@@ -77,14 +76,13 @@ function Cases() {
   const appliedFilters = {
     Clients: caseFilterState?.company,
     Countryname: caseFilterState?.countryName,
-    caseOwnerName: caseFilterState?.caseOwnerName,
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
-      getCaseOnLanding(filters);
+      getAllCases(filters);
     }
     else {
-      getCaseOnLanding(filters);
+      getAllCases(filters);
       // toast.error("Please select at least one filter.");
     }
   };
@@ -159,8 +157,7 @@ function Cases() {
   useEffect(() => {
     const shouldFetchWithFiltersCase =
       caseFilterState?.companyId?.length > 0 ||
-      caseFilterState?.countryName?.length > 0 ||
-      caseFilterState?.caseOwnerName?.length > 0;
+      caseFilterState?.countryName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       let caseOptions = {
         ...(caseFilterState?.companyId?.length > 0 && {
@@ -169,13 +166,10 @@ function Cases() {
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
         }),
-        ...(caseFilterState.caseOwnerName && {
-          caseOwnerName: caseFilterState.caseOwnerName,
-        }),
       };
-      getCaseOnLanding(caseOptions);
+      getAllCases(caseOptions);
     } else {
-      getCaseOnLanding();
+      getAllCases();
     }
   }, [currentState, Authorization_header]);
 

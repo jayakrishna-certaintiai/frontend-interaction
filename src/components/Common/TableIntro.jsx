@@ -372,7 +372,7 @@ function TableIntro({
         companyId: [],
         company: "",
         countryName: "",
-        caseOwnerName: "",
+
       });
       onApplyFilters({});
       triggerCaseClearFilters();
