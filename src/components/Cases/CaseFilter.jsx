@@ -29,9 +29,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     } = useContext(CaseContext);
     const [company, setCompany] = useState(caseFilterState.company);
     const [countryName, setBillingCountry] = useState(caseFilterState.countryName);
-    const [caseOwnerName, setCaseOwnerName] = useState(caseFilterState.caseOwnerName);
     const [billingCountryList, setBillingCountryList] = useState([]);
-    const [caseOwnerList, setCaseOwnerList] = useState([]);
     const [sortField, setSortField] = useState("");
     const [sortOrder, setSortOrder] = useState("");
     const [isExpanded, setIsExpanded] = useState(false);
@@ -52,21 +50,11 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
             ...caseFilterState,
             countryName,
             countryId: [
-                billingCountryList?.find((proj) => proj?.countryName === countryName)?.countryId,
+                billingCountryList?.find((proj) => proj?.countryName2 === countryName)?.countryId,
             ],
-            countryName: countryName,
+            company: company,
         });
     }, [countryName]);
-    useEffect(() => {
-        setCaseOwnerName({
-            ...caseFilterState,
-            caseOwnerName,
-            countryId: [
-                caseOwnerList?.find((proj) => proj?.caseOwnerName === caseOwnerName)?.countryId,
-            ],
-            caseOwnerName: caseOwnerName,
-        });
-    }, [caseOwnerName]);
 
     useEffect(() => {
         getCaseSortParams({ sortField: sortField, sortOrder: sortOrder });
@@ -144,12 +132,6 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                 billingCountryList={billingCountryList}
                 setBillingCountry={setBillingCountry}
             />
-
-            {/* <CaseOwnerSelecter
-                caseOwnerName={caseOwnerName}
-                caseOwnerList={caseOwnerList}
-                setCaseOwnerName={setCaseOwnerName}
-            /> */}
             <Accordion
                 sx={{ maxWidth: '100%', overflowX: 'hidden' }}
                 expanded={isExpanded}

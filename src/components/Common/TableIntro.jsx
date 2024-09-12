@@ -373,7 +373,7 @@ function TableIntro({
         sortOrder: "",
         companyName: "",
         countryName: "",
-        caseOwnerName: "",
+
       });
       onApplyFilters({});
       triggerCaseClearFilters();
@@ -493,17 +493,15 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              {!(page === "alerts" || (page === "case")) ? (
-                <>
-                  <HiFilter
-                    style={{
-                      ...styleConstants.filterDownloadStyle,
-                      marginRight: "16px",
-                    }}
-                    onClick={handleFilterClick}
-                  />
-                </>
-              ) : <></>}
+              <>
+                <HiFilter
+                  style={{
+                    ...styleConstants.filterDownloadStyle,
+                    marginRight: "16px",
+                  }}
+                  onClick={handleFilterClick}
+                />
+              </>
             </>
           )}
 
