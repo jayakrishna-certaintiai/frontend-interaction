@@ -15,17 +15,17 @@ import DocumentTableBody from "./DocumentTableBody";
 import { token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 
-const tableData = {
-  columns: [/*"Document Type",*/ "Document Name", "Status", "Uploaded Date", "Uploaded By"],
-  rows: [
-    {
-      name: "Attachment 01",
-      category: "POC",
-      uploadedOn: "18/11/2023",
-      uploadedBy: "Prabhu Balakrishnan",
-    },
-  ],
-};
+// const tableData = {
+//   columns: [/*"Document Type",*/ "Document Name", "Project Name", "Status", "Uploaded Date", "Uploaded By"],
+//   rows: [
+//     {
+//       name: "Attachment 01",
+//       category: "POC",
+//       uploadedOn: "18/11/2023",
+//       uploadedBy: "Prabhu Balakrishnan",
+//     },
+//   ],
+// };
 
 const documentType = ["SOW", "Technical Documents"];
 
@@ -46,6 +46,17 @@ function Documents({
 
   const { clientList } = useContext(FilterListContext);
   const { documents, fetchDocuments } = useContext(DocumentContext);
+
+  const tableData = {
+    columns: [
+      "Document Name",
+      ...(page !== "project" ? ["Project Name"] : []), // Hide "Project Name" only for the project page
+      "Status",
+      "Uploaded Date",
+      "Uploaded By",
+    ],
+    rows: data || [],
+  };
 
   useEffect(() => {
     // Ensure comId and projId are not null or undefined
@@ -163,7 +174,7 @@ function Documents({
         <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <DocumentTableBody filledRows={data} />
+            <DocumentTableBody filledRows={data} page={page} />
           </Table>
         </TableContainer>
       </Box>

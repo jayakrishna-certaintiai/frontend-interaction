@@ -18,7 +18,7 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function DocumentTableBody({ filledRows }) {
+function DocumentTableBody({ filledRows, page }) {
   const rows =
     filledRows?.length > 10
       ? filledRows
@@ -43,6 +43,11 @@ function DocumentTableBody({ filledRows }) {
               {row?.documentName || ""}
               {/* </a> */}
             </TableCell>
+            {page !== "project" && (
+              <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
+                {row?.projectName || ""}
+              </TableCell>
+            )}
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.aistatus || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
