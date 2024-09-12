@@ -359,8 +359,13 @@ function FilterPanel({
   let caseOptions;
   useEffect(() => {
     const shouldFetchWithFiltersCase =
+      caseFilterState?.company?.length > 0 ||
       caseFilterState?.companyId?.length > 0 ||
-      caseFilterState?.countryName?.length > 0;
+      caseFilterState?.sortField?.length > 0 ||
+      caseFilterState?.sortOrder?.length > 0 ||
+      caseFilterState?.countryName?.length > 0 ||
+      caseFilterState?.sortField?.length ||
+      caseFilterState?.sortOrder?.length;
     if (shouldFetchWithFiltersCase) {
       caseOptions = {
         ...(caseFilterState.companyId?.length > 0 && {
@@ -369,6 +374,9 @@ function FilterPanel({
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
         }),
+        ...(caseFilterState?.company && {
+          company: caseFilterState.company,
+        })
       };
     }
   }, [caseFilterState]);
@@ -545,9 +553,12 @@ function FilterPanel({
     if (page === "case") {
       setCaseFilterState({
         ...caseFilterState,
-        companyId: [],
         company: "",
+        companyId: [],
         countryName: "",
+        caseOwnerName: "",
+        sortField: "",
+        sortOrder: "",
       });
       onApplyFilters({});
       triggerCaseClearFilters();

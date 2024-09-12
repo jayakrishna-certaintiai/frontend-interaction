@@ -30,8 +30,9 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     const [company, setCompany] = useState(caseFilterState.company);
     const [countryName, setBillingCountry] = useState(caseFilterState.countryName);
     const [billingCountryList, setBillingCountryList] = useState([]);
-    const [sortField, setSortField] = useState("");
-    const [sortOrder, setSortOrder] = useState("");
+    const [caseOwnerList, setCaseOwnerList] = useState([]);
+    const [sortField, setSortField] = useState(caseFilterState.sortField);
+    const [sortOrder, setSortOrder] = useState(caseFilterState.sortOrder);
     const [isExpanded, setIsExpanded] = useState(false);
     const [hasFetchedData, setHasFetchedData] = useState(false);
     useEffect(() => {
@@ -48,6 +49,20 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     useEffect(() => {
         setCaseFilterState({
             ...caseFilterState,
+            sortField: sortField,
+        })
+    }, [sortField])
+
+    useEffect(() => {
+        setCaseFilterState({
+            ...caseFilterState,
+            sortOrder: sortOrder,
+        })
+    }, [sortOrder])
+
+    useEffect(() => {
+        setCaseFilterState({
+            ...caseFilterState,
             countryName,
             countryId: [
                 billingCountryList?.find((proj) => proj?.countryName2 === countryName)?.countryId,
@@ -57,7 +72,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     }, [countryName]);
 
     useEffect(() => {
-        getCaseSortParams({ sortField: sortField, sortOrder: sortOrder });
+        setCaseFilterState({ sortField: sortField, sortOrder: sortOrder });
     }, [sortField, sortOrder]);
 
     // const fetchBillingCountryList = async () => {
@@ -115,6 +130,8 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                 companyId: [],
                 company: "",
                 countryName: "",
+                sortField: "",
+                sortOrder: "",
             });
         }
     }, [clearCaseFilterTrigger]);
@@ -138,7 +155,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                 setBillingCountry={setBillingCountry}
             />
             <Accordion
-                sx={{ maxWidth: '100%', overflowX: 'hidden' }}
+                sx={{ maxWidth: '100%', width: "100%", overflowX: 'hidden' }}
                 expanded={isExpanded}
                 onChange={handleAccordionChange}
             >
@@ -160,8 +177,11 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                         <Select
                             sx={{ width: '100%' }}
                             label="Sort Field"
-                            value={sortField}
-                            onChange={(e) => setSortField(e.target.value)}
+                            value={caseFilterState?.sortField}
+                            onChange={(e) => {
+                                setSortField(e.target.value);
+                                setCaseFilterState({...caseFilterState, sortField: sortField});
+                            }}
                         >
                             {/* <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
                 <MenuItem value="totalExpense">Total Expense</MenuItem>
@@ -180,20 +200,23 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                         <InputLabel>Sort Order</InputLabel>
                         <Select
                             label="Sort Order"
-                            value={sortOrder}
-                            onChange={(e) => setSortOrder(e.target.value)}
+                            value={caseFilterState?.sortOrder}
+                            onChange={(e) => { 
+                                setSortOrder(e.target.value);
+                                setCaseFilterState({...caseFilterState, sortOrder: sortOrder});
+                            }}
                             sx={{ width: '100%' }}
                         >
                             <MenuItem value="ascending">Ascending</MenuItem>
                             <MenuItem value="descending">Descending</MenuItem>
                         </Select>
                     </FormControl>
-                    <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
+                    {/* <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
                         <ActionButton
                             label="Apply"
                             color="#00A398"
                             onClick={CaseSort} />
-                    </Box>
+                    </Box> */}
                 </AccordionDetails>
             </Accordion>
         </Box>
