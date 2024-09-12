@@ -76,6 +76,9 @@ function Cases() {
   const appliedFilters = {
     Clients: caseFilterState?.company,
     Countryname: caseFilterState?.countryName,
+    caseOwnerName: caseFilterState?.caseOwnerName,
+    sortField: caseFilterState?.sortField,
+    sortOrder: caseFilterState?.sortOrder
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -156,8 +159,12 @@ function Cases() {
   }, [pinStates]);
   useEffect(() => {
     const shouldFetchWithFiltersCase =
+      caseFilterState?.company?.length > 0 ||
       caseFilterState?.companyId?.length > 0 ||
-      caseFilterState?.countryName?.length > 0;
+      caseFilterState?.countryName?.length > 0 ||
+      caseFilterState?.caseOwnerName?.length > 0 ||
+      caseFilterState?.sortField?.length > 0 ||
+      caseFilterState?.sortOrder?.length > 0;
     if (shouldFetchWithFiltersCase) {
       let caseOptions = {
         ...(caseFilterState?.companyId?.length > 0 && {
@@ -166,6 +173,15 @@ function Cases() {
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
         }),
+        ...(caseFilterState.caseOwnerName && {
+          caseOwnerName: caseFilterState.caseOwnerName,
+        }),
+        ...(caseFilterState?.sortField && {
+          sortField: caseFilterState?.sortField
+        }),
+        ...(caseFilterState?.sortOrder && {
+          sortOrder: caseFilterState?.sortOrder
+        })
       };
       getAllCases(caseOptions);
     } else {

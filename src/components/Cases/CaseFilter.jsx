@@ -30,8 +30,9 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     const [company, setCompany] = useState(caseFilterState.company);
     const [countryName, setBillingCountry] = useState(caseFilterState.countryName);
     const [billingCountryList, setBillingCountryList] = useState([]);
-    const [sortField, setSortField] = useState("");
-    const [sortOrder, setSortOrder] = useState("");
+    const [caseOwnerList, setCaseOwnerList] = useState([]);
+    const [sortField, setSortField] = useState(caseFilterState.sortField);
+    const [sortOrder, setSortOrder] = useState(caseFilterState.sortOrder);
     const [isExpanded, setIsExpanded] = useState(false);
     const [hasFetchedData, setHasFetchedData] = useState(false);
     useEffect(() => {
@@ -48,6 +49,20 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     useEffect(() => {
         setCaseFilterState({
             ...caseFilterState,
+            sortField: sortField,
+        })
+    }, [sortField])
+
+    useEffect(() => {
+        setCaseFilterState({
+            ...caseFilterState,
+            sortOrder: sortOrder,
+        })
+    }, [sortOrder])
+
+    useEffect(() => {
+        setCaseFilterState({
+            ...caseFilterState,
             countryName,
             countryId: [
                 billingCountryList?.find((proj) => proj?.countryName2 === countryName)?.countryId,
@@ -57,7 +72,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
     }, [countryName]);
 
     useEffect(() => {
-        getCaseSortParams({ sortField: sortField, sortOrder: sortOrder });
+        setCaseFilterState({ sortField: sortField, sortOrder: sortOrder });
     }, [sortField, sortOrder]);
 
     const fetchData = async () => {
@@ -89,6 +104,8 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
                 companyId: [],
                 company: "",
                 countryName: "",
+                sortField: "",
+                sortOrder: "",
             });
         }
     }, [clearCaseFilterTrigger]);
