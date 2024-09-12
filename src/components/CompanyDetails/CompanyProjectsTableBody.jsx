@@ -18,12 +18,31 @@ const currencyCellStyle = {
   color: "#FD5707"
 };
 
+
+
 function CompanyProjectsTableBody({ filledRows }) {
   const rows =
     filledRows?.length > 10
       ? filledRows
       : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
   const [symbol, setSymbol] = useState("");
+
+  function formatCurrency(amount, locale, currency) {
+    // Create a new Intl.NumberFormat instance
+    const formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
+    });
+
+    // Format the amount
+    let formattedAmount = formatter.format(amount);
+
+    // Remove only alphabetic characters from the formatted string
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+
+    return formattedAmount;
+  }
 
   const getSymbol = (sym) => {
     const codePoint = parseInt(sym, 16);
@@ -51,11 +70,17 @@ function CompanyProjectsTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.spocName || ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            {/* <TableCell sx={currencyCellStyle}>
               {row?.totalCosts ? `${symbol}${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts)}` : ""}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={currencyCellStyle}>
+              {row?.totalCosts ? formatCurrency(row?.totalCosts, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            {/* <TableCell sx={currencyCellStyle}>
               {row?.rndExpense ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.rndExpense)}` : ""}
+            </TableCell> */}
+            <TableCell sx={currencyCellStyle}>
+              {row?.rndExpense ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               {row?.rndPotential !== undefined ? `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row.rndPotential)}` : ""}

@@ -118,10 +118,20 @@ export const CaseContextProvider = ({ children }) => {
       if (options.countryName) {
         queryParams.append("countryName", options.countryName);
       }
-
       if (options?.sortField) {
         queryParams.append("sortField", options.sortField);
       }
+
+    const getCaseOnLanding = async (options = {}) => {
+        const queryParams = new URLSearchParams(window.location.search);
+        if (options.client || caseFilterState?.companyId.length > 0) {
+            queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
+        }
+        if (options.countryName) {
+            queryParams.append("countryName", options.countryName);
+        }
+        const value = queryParams.get('caseId');
+        setReqCaseId(value);
 
       if (options?.sortOrder) {
         queryParams.append("sortOrder", options.sortOrder);

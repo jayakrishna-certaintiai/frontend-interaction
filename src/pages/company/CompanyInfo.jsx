@@ -122,8 +122,6 @@ function CompanyInfo() {
     MaximumProjects: clientFilters.NoOfProjects ? clientFilters.NoOfProjects[1] : undefined,
     BillingAddress: clientFilters.location,
   };
-
-
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchClientData(filters);
@@ -540,6 +538,7 @@ function CompanyInfo() {
               {useHasAccessToFeature("F008", "P000000003") &&
                 selectedTab === "Projects" && (
                   <CompanyProjects
+                    symbol={companyDetails?.primaryCurrency}
                     data={companyProjects}
                     latestUpdateTime={latestProjectUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
