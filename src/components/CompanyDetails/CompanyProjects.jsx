@@ -38,6 +38,7 @@ function CompanyProjects({
   modifiedBy,
   comId,
   fetchCompanyProjects,
+  symbol,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -102,7 +103,7 @@ function CompanyProjects({
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <CompanyProjectsTableBody filledRows={data} />
+            <CompanyProjectsTableBody filledRows={data} symbol={symbol} />
           </Table>
         </TableContainer>
       </Box>
