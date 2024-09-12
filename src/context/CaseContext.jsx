@@ -148,9 +148,6 @@ export const CaseContextProvider = ({ children }) => {
         if (options.client || caseFilterState?.companyId.length > 0) {
             queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
         }
-        // if (options.client || caseFilterState?.client?.length > 0) {
-        //     queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
-        // }
         if (options.countryName) {
             queryParams.append("countryName", options.countryName);
         }

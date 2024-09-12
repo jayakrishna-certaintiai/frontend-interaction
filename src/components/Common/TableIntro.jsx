@@ -290,8 +290,8 @@ function TableIntro({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 2000000],
-        rndExpense: [1, 2000000],
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
         rndPotential: [1, 100],
       });
       onApplyFilters({});
@@ -303,8 +303,8 @@ function TableIntro({
         type: "",
         projectsCount: [1, 5000],
         billingCountry: "",
-        totalProjectCost: [1, 2000000],
-        totalRnDCost: [1, 2000000],
+        totalProjectCost: [1, 100000],
+        totalRnDCost: [1, 100000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -328,8 +328,9 @@ function TableIntro({
     if (page === "contact") {
       setContactFilterState({
         companyId: [],
-        employementType: "",
+        title: [],
         company: "",
+        titleName: "",
       });
       onApplyFilters({});
       triggerContactClearFilters();
@@ -360,7 +361,7 @@ function TableIntro({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 2000000],
+        totalhours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -369,9 +370,7 @@ function TableIntro({
     if (page === "case") {
       setCaseFilterState({
         companyId: [],
-        sortField: "",
-        sortOrder: "",
-        companyName: "",
+        company: "",
         countryName: "",
 
       });
@@ -384,7 +383,7 @@ function TableIntro({
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 1, pb: 1 }}>
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
         <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
@@ -493,7 +492,7 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              <>
+              {!(page === "alerts") && (
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,
@@ -501,7 +500,7 @@ function TableIntro({
                   }}
                   onClick={handleFilterClick}
                 />
-              </>
+              )}
             </>
           )}
 

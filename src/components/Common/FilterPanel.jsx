@@ -197,10 +197,8 @@ function FilterPanel({
   useEffect(() => {
     const shouldFetchWithFilters =
       docFilterState.companyId?.length > 0 ||
-      docFilterState.projectId.length ||
-      docFilterState.document.length ||
-      docFilterState?.sortField ||
-      docFilterState?.sortOrder;
+      docFilterState.projectId ||
+      docFilterState.document;
 
     if (shouldFetchWithFilters) {
       documentOptions = {
@@ -213,12 +211,6 @@ function FilterPanel({
         ...(docFilterState.document && {
           documentType: docFilterState.document,
         }),
-        ...(docFilterState?.sortField && {
-          sortField: docFilterState.sortField,
-        }),
-        ...(docFilterState?.sortOrder && {
-          sortOrder: docFilterState.sortOrder,
-        })
       };
     }
   }, [docFilterState]);
@@ -271,9 +263,7 @@ function FilterPanel({
       projectFilterState.accountingYear?.length > 0 ||
       projectFilterState.totalExpense?.length > 0 ||
       projectFilterState.rndExpense?.length > 0 ||
-      projectFilterState.rndPotential?.length > 0 ||
-      projectFilterState?.sortField?.length > 0 ||
-      projectFilterState?.sortOrder?.length > 0
+      projectFilterState.rndPotential?.length > 0;
 
     if (shouldFetchWithFiltersProjects) {
       projectsOptions = {
@@ -304,12 +294,6 @@ function FilterPanel({
         ...(projectFilterState.rndPotential && {
           maxRnDPotential: projectFilterState.rndPotential[1],
         }),
-        ...(projectFilterState.sortField && {
-          sortField: projectFilterState?.sortField
-        }),
-        ...(projectFilterState.sortOrder && {
-          sortOrder: projectFilterState?.sortOrder
-        })
       };
     }
   }, [projectFilterState]);
@@ -320,9 +304,7 @@ function FilterPanel({
       clientFilters.billingCountry?.length > 0 ||
       clientFilters.projectsCount?.length > 0 ||
       clientFilters.totalProjectCost?.length > 0 ||
-      clientFilters.totalRnDCost?.length > 0 ||
-      clientFilters.sortField?.length > 0 ||
-      clientFilters.sortOrder?.length > 0;
+      clientFilters.totalRnDCost?.length > 0;
     if (shouldFetchWithFiltersClient) {
       clientOptions = {
         ...(clientFilters.billingCountry && {
@@ -346,10 +328,6 @@ function FilterPanel({
         ...(clientFilters.totalRnDCost && {
           maxTotalRnDExpense: clientFilters.totalRnDCost[1],
         }),
-        ...(clientFilters.sortField && clientFilters.sortOrder && {
-          sortField: clientFilters.sortField,
-          sortOrder: clientFilters.sortOrder
-        })
       };
     }
   }, [clientFilters]);
@@ -359,9 +337,7 @@ function FilterPanel({
     const shouldFetchWithFiltersTimesheet =
       timesheetFilterState.companyId?.length > 0 ||
       timesheetFilterState.accountingYear?.length > 0 ||
-      timesheetFilterState.totalhours?.length > 0 ||
-      timesheetFilterState?.sortField?.length > 0 ||
-      timesheetFilterState?.sortOrder?.length > 0;
+      timesheetFilterState.totalhours?.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       timesheetOptions = {
         ...(timesheetFilterState.companyId?.length > 0 && {
@@ -376,32 +352,19 @@ function FilterPanel({
         ...(timesheetFilterState.totalhours && {
           maxTotalhours: timesheetFilterState.totalhours[1],
         }),
-        ...(timesheetFilterState?.sortField?.length > 0 && timesheetFilterState?.sortOrder?.length && {
-          sortField: timesheetFilterState?.sortField,
-          sortOrder: timesheetFilterState?.sortOrder,
-        }),
-
       };
     }
   }, [timesheetFilterState]);
 
-  let caseOptions = {};
+  let caseOptions;
   useEffect(() => {
     const shouldFetchWithFiltersCase =
       caseFilterState?.companyId?.length > 0 ||
-      caseFilterState?.sortField?.length > 0 ||
-      caseFilterState?.sortOrder?.length > 0 ||
       caseFilterState?.countryName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       caseOptions = {
         ...(caseFilterState.companyId?.length > 0 && {
           client: caseFilterState.companyId,
-        }),
-        ...(caseFilterState.sortField.length > 0 && {
-          sortField: caseFilterState?.sortField
-        }),
-        ...(caseFilterState.sortOrder.length > 0 && {
-          sortOrder: caseFilterState?.sortOrder
         }),
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
@@ -441,14 +404,14 @@ function FilterPanel({
   useEffect(() => {
     const shouldFetchWithFiltersContact =
       contactFilterState.companyId?.length > 0 ||
-      contactFilterState.employementType !== "";
+      contactFilterState.titleName !== "";
     if (shouldFetchWithFiltersContact) {
       contactOptions = {
         ...(contactFilterState.companyId?.length > 0 && {
           companyIds: contactFilterState.companyId,
         }),
-        ...(contactFilterState.employementType !== "" && {
-          employementType: [contactFilterState.employementType],
+        ...(contactFilterState.titleName !== "" && {
+          employeeTitles: [contactFilterState.titleName],
         }),
       };
     }
@@ -524,8 +487,6 @@ function FilterPanel({
         document: "",
         company: "",
         project: "",
-        sortField: "",
-        sortOrder: ""
       });
       onApplyFilters({});
       triggerClearFilters();
@@ -549,11 +510,9 @@ function FilterPanel({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 2000000],
-        rndExpense: [1, 2000000],
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
         rndPotential: [1, 100],
-        sortOrder: "",
-        sortField: ""
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -561,10 +520,10 @@ function FilterPanel({
     }
     if (page === "company") {
       setClientFilters({
-        projectsCount: [1, 2000000],
+        projectsCount: [1, 100000],
         billingCountry: "",
-        totalProjectCost: [1, 2000000],
-        totalRnDCost: [1, 2000000],
+        totalProjectCost: [1, 100000],
+        totalRnDCost: [1, 100000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -577,9 +536,7 @@ function FilterPanel({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 2000000],
-        sortOrder: "",
-        sortField: "",
+        totalhours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -614,8 +571,9 @@ function FilterPanel({
     if (page === "contact") {
       setContactFilterState({
         companyId: [],
+        title: [],
         company: "",
-        employementType: "",
+        titleName: "",
       });
       onApplyFilters({});
       triggerContactClearFilters();
@@ -648,7 +606,7 @@ function FilterPanel({
         role: [],
         status: "",
         clientName: "",
-        employementType: "",
+        titleName: "",
         roleType: "",
         statusType: "",
       });
