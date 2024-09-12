@@ -31,11 +31,9 @@ function Cases() {
     caseData,
     caseFilterState,
     currentState,
-    setCurrentState,
-    getCaseOnLanding,
     loading
   } = useContext(CaseContext);
-  const { clientList, fetchClientList } = useContext(FilterListContext);
+  const { clientList, } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -78,14 +76,14 @@ function Cases() {
   const appliedFilters = {
     Clients: caseFilterState?.company,
     Countryname: caseFilterState?.countryName,
-    caseOwnerName: caseFilterState?.caseOwnerName,
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
-      getCaseOnLanding(filters);
-    } 
+      getAllCases(filters);
+    }
     else {
-      getCaseOnLanding(filters);
+      getAllCases(filters);
+      // toast.error("Please select at least one filter.");
     }
   };
 
@@ -93,12 +91,7 @@ function Cases() {
     getAllCases();
   }, [Authorization_header]);
 
-  useEffect(() => {
-    fetchClientList();
-    setCurrentState(
-      pinnedObject?.CASES === "RV" ? "Recently Viewed" : "All Documents"
-    );
-  }, [Authorization_header]);
+
 
   useEffect(() => {
     const updatedPinStates = {
@@ -164,8 +157,7 @@ function Cases() {
   useEffect(() => {
     const shouldFetchWithFiltersCase =
       caseFilterState?.companyId?.length > 0 ||
-      caseFilterState?.countryName?.length > 0 ||
-      caseFilterState?.caseOwnerName?.length > 0;
+      caseFilterState?.countryName?.length > 0;
     if (shouldFetchWithFiltersCase) {
       let caseOptions = {
         ...(caseFilterState?.companyId?.length > 0 && {
@@ -174,13 +166,10 @@ function Cases() {
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
         }),
-        ...(caseFilterState.caseOwnerName && {
-          caseOwnerName: caseFilterState.caseOwnerName,
-        }),
       };
-      getCaseOnLanding(caseOptions);
+      getAllCases(caseOptions);
     } else {
-      getCaseOnLanding();
+      getAllCases();
     }
   }, [currentState, Authorization_header]);
 
