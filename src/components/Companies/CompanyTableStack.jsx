@@ -19,7 +19,7 @@ const tableData = {
     "Account ID",
     "Total Projects",
     "Billing Country",
-    " Auto Send Interaction",
+    "Auto Send Interaction",
     "Total Expense",
     "Total R&D Expense",
     "Primary Contact",
