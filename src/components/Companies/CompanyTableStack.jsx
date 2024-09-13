@@ -241,7 +241,7 @@ function CompanyTableStack({
           overflowY: "auto",   // Enable vertical scrolling
         }}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHeader tableData={tableData} />
+          <TableHeader tableData={tableData} page="accounts" />
           {!loading && <CompanyTableBody
             filledRows={currentData}
             currentPage={currentPage}
