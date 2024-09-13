@@ -16,6 +16,7 @@ import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import CloseIcon from "@mui/icons-material/Close";
 import MenuTwoToneIcon from "@mui/icons-material/MenuTwoTone";
 import { ClientContext } from "../../context/ClientContext";
+import { ProjectContext } from "../../context/ProjectContext";
 
 const headerCellStyle = {
   fontSize: "13px",
@@ -43,11 +44,13 @@ function TableHeader({ tableData, tableData2, page }) {
   const [sortField, setSortField] = useState(null); // Field to be sorted
   const [sortOrder, setSortOrder] = useState(null); // Sorting order, Asc or Dsc
   const {getAccountsSortParams} = useContext(ClientContext);
+  const {getProjectsSortParams} = useContext(ProjectContext);
 
 
   useEffect(() => {
     console.log("sort order and sort field in tableHeader :", sortField, sortField);
     page === "accounts" && getAccountsSortParams({sortField, sortOrder});
+    page === "projects" && getProjectsSortParams({sortField, sortOrder});
   }, [sortField, sortOrder])
 
   const handleOpenMenu = (event, column) => {
@@ -87,15 +90,15 @@ function TableHeader({ tableData, tableData2, page }) {
         <>
           <MenuItem onClick={() => handleOptionSelect("Dsc")}>
             <ListItemIcon>
-              <ArrowDownwardIcon fontSize="small" sx={{fontSize: "15px"}} />
+              <ArrowDownwardIcon fontSize="small"  />
             </ListItemIcon >
-            <ListItemText sx={{fontSize: "15px"}}>Dsc</ListItemText>
+            <ListItemText >Dsc</ListItemText>
           </MenuItem>
           <MenuItem onClick={() => handleOptionSelect("Rem")}>
             <ListItemIcon>
-              <CloseIcon fontSize="small" sx={{fontSize: "15px"}} />
+              <CloseIcon fontSize="small"  />
             </ListItemIcon>
-            <ListItemText sx={{fontSize: "15px"}}>Rem</ListItemText>
+            <ListItemText >Rem</ListItemText>
           </MenuItem>
         </>
       );
@@ -106,15 +109,15 @@ function TableHeader({ tableData, tableData2, page }) {
         <>
           <MenuItem onClick={() => handleOptionSelect("Asc")}>
             <ListItemIcon>
-              <ArrowUpwardIcon fontSize="small" sx={{fontSize: "15px"}} />
+              <ArrowUpwardIcon fontSize="small"  />
             </ListItemIcon>
-            <ListItemText sx={{fontSize: "15px"}}>Asc</ListItemText>
+            <ListItemText >Asc</ListItemText>
           </MenuItem>
           <MenuItem onClick={() => handleOptionSelect("Rem")}>
-            <ListItemIcon sx={{fontSize: "15px"}}>
-              <CloseIcon fontSize="small" sx={{fontSize: "15px"}} />
+            <ListItemIcon >
+              <CloseIcon fontSize="small"  />
             </ListItemIcon>
-            <ListItemText sx={{fontSize: "15px"}}>Rem</ListItemText>
+            <ListItemText >Rem</ListItemText>
           </MenuItem>
         </>
       );
@@ -124,15 +127,15 @@ function TableHeader({ tableData, tableData2, page }) {
       <>
         <MenuItem onClick={() => handleOptionSelect("Asc")}>
           <ListItemIcon>
-            <ArrowUpwardIcon fontSize="small" sx={{fontSize: "15px"}} />
+            <ArrowUpwardIcon fontSize="small"  />
           </ListItemIcon >
-          <ListItemText sx={{fontSize: "15px"}}>Asc</ListItemText>
+          <ListItemText >Asc</ListItemText>
         </MenuItem>
         <MenuItem onClick={() => handleOptionSelect("Dsc")}>
           <ListItemIcon>
-            <ArrowDownwardIcon fontSize="small" sx={{fontSize: "15px"}} />
+            <ArrowDownwardIcon fontSize="small"  />
           </ListItemIcon>
-          <ListItemText sx={{fontSize: "15px"}} >Dsc</ListItemText>
+          <ListItemText  >Dsc</ListItemText>
         </MenuItem>
       </>
     );
