@@ -520,10 +520,11 @@ function FilterPanel({
     }
     if (page === "company") {
       setClientFilters({
-        projectsCount: [1, 100000],
+        ...clientFilters,
+        projectsCount: [0, 500000],
         billingCountry: "",
-        totalProjectCost: [1, 100000],
-        totalRnDCost: [1, 100000],
+        totalProjectCost: [0, 500000],
+        totalRnDCost: [0, 500000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -673,7 +674,7 @@ function FilterPanel({
   };
   return (
     <Drawer
-      anchor="right"
+      anchor="left"
       open={open}
       onClose={handleClose}
       sx={styles.drawerPaper}
@@ -738,11 +739,11 @@ function FilterPanel({
         </Box>
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
-            <ActionButton
+            {/* <ActionButton
               label="Clear"
-              color="#FD5707"
+              color="#9F9F9F"
               onClick={clearFilters}
-            />
+            /> */}
           </Box>
           <Box
             sx={{
@@ -753,10 +754,15 @@ function FilterPanel({
             }}
           >
             <ActionButton
+              label="Clear"
+              color="#9F9F9F"
+              onClick={clearFilters}
+            />
+            {/* <ActionButton
               label="Cancel"
               color="#9F9F9F"
               onClick={handleClose}
-            />
+            /> */}
 
             <ActionButton
               label="Apply"

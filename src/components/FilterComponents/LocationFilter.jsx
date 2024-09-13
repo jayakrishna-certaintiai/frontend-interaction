@@ -16,7 +16,7 @@ function LocationFilter({ billingCountry, billingCountryList, setBillingCountry,
         onInputChange={(event, newInputValue) => {
           setBillingCountry(newInputValue ?? "");
         }}
-        heading={"Billing Country"}
+      // heading={"Billing Country"}
       />
     </>
   );

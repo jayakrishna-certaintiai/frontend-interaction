@@ -114,14 +114,15 @@ function Companies() {
   }, [data]);
 
   const appliedFilters = {
-    MinimumProjects: clientFilters.projectsCount[0],
-    MaximumProjects: clientFilters.projectsCount[1],
-    BillingAddress: clientFilters.billingCountry,
-    MinimumTotalProjectCost: clientFilters.totalProjectCost[0],
-    MaximimTotalProjectCost: clientFilters.totalProjectCost[1],
-    MinimumTotalRnDCost: clientFilters.totalRnDCost[0],
-    MaximumTotalRnDCost: clientFilters.totalRnDCost[1],
+    MinimumProjects: clientFilters.projectsCount ? clientFilters.projectsCount[0] : null,
+    MaximumProjects: clientFilters.projectsCount ? clientFilters.projectsCount[1] : null,
+    BillingAddress: clientFilters.billingCountry || null,
+    MinimumTotalProjectCost: clientFilters.totalProjectCost ? clientFilters.totalProjectCost[0] : null,
+    MaximimTotalProjectCost: clientFilters.totalProjectCost ? clientFilters.totalProjectCost[1] : null,
+    MinimumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[0] : null,
+    MaximumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[1] : null,
   };
+
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {

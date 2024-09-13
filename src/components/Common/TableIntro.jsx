@@ -301,10 +301,10 @@ function TableIntro({
     if (page === "company") {
       setClientFilters({
         type: "",
-        projectsCount: [1, 5000],
+        projectsCount: [0, 500000],
         billingCountry: "",
-        totalProjectCost: [1, 100000],
-        totalRnDCost: [1, 100000],
+        totalProjectCost: [0, 500000],
+        totalRnDCost: [0, 500000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -384,6 +384,28 @@ function TableIntro({
   return (
     <>
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
+        <Box sx={{ marginLeft: "7px", marginTop: "4px" }}>
+          {!(page === "alerts") && (
+            <HiFilter
+              style={{
+                ...styleConstants.filterDownloadStyle,
+                marginRight: "-7px",
+              }}
+              onClick={handleFilterClick}
+            />
+          )}
+        </Box>
+        {filterPanelOpen && (
+          <FilterPanel
+            handleClose={handleFilterClose}
+            open={filterPanelOpen}
+            page={page}
+            documentType={documentType}
+            onApplyFilters={onApplyFilters}
+            style={{ position: 'absolute', left: 0 }}
+          />
+
+        )}
         <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
           <Typography
             sx={styleConstants.titleStyle}
@@ -492,7 +514,7 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              {!(page === "alerts") && (
+              {/* {!(page === "alerts") && (
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,
@@ -500,12 +522,12 @@ function TableIntro({
                   }}
                   onClick={handleFilterClick}
                 />
-              )}
+              )} */}
             </>
           )}
 
         </Box>
-        {filterPanelOpen && (
+        {/* {filterPanelOpen && (
           <FilterPanel
             handleClose={handleFilterClose}
             open={filterPanelOpen}
@@ -513,7 +535,7 @@ function TableIntro({
             documentType={documentType}
             onApplyFilters={onApplyFilters}
           />
-        )}
+        )} */}
       </Box>
       <Typography sx={styleConstants.subTitleStyle}>
 
