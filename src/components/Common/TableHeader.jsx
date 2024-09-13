@@ -60,19 +60,24 @@ function TableHeader({ tableData, tableData2, page }) {
   };
 
   const handleOptionSelect = (option) => {
-    setColumnOptions((prev) => ({
-      ...prev,
-      [selectedColumn]: option,
-    }));
-
-    // Set sortField and sortOrder based on the selection
-    if (option === "Asc" || option === "Dsc") {
+    // If option is "Rem", reset sortField and sortOrder
+    if (option === "Rem") {
+      setSortField(null);
+      setSortOrder(null);
+      setColumnOptions((prev) => ({
+        ...prev,
+        [selectedColumn]: null,
+      }));
+    } else {
+      // Set sortField and sortOrder based on the selection and reset others
       setSortField(selectedColumn);
       setSortOrder(option.toLowerCase()); // "asc" or "dsc"
+      setColumnOptions({ [selectedColumn]: option }); // Reset options for other columns
     }
 
     handleCloseMenu();
   };
+
 
   const getMenuItems = () => {
     const selectedOption = columnOptions[selectedColumn];
