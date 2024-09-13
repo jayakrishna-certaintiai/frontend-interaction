@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { createContext, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
@@ -13,6 +13,7 @@ export const ClientProvider = ({ children }) => {
   const [clientData, setClientData] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
   const [clientFilters, setClientFilters] = useState({
     billingCountry: "",
     projectsCount: [1, 2000000],
@@ -21,15 +22,31 @@ export const ClientProvider = ({ children }) => {
     sortOrder: "",
     sortField: ""
   });
+
+  const [clientFilterOptions, setClientFilterOptions] = useState({});
   const [clearClientFilterTrigger, setClearClientFilterTrigger] =
     useState(false);
   const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
   const [currentState, setCurrentState] = useState(pinnedObject?.CLNT || "All");
   const { logout } = useAuthContext();
 
+  useEffect(() => {
+    console.log("The sort order and sort field :", sortParams);
+    getClientData();
+  }, [sortParams])
+
   const triggerClientClearFilters = () => {
     setClearClientFilterTrigger((prev) => !prev);
   };
+
+  const getAccountsSortParams = ({sortField, sortOrder}) => {
+ 
+    setSortPrams({
+      sortOrder: sortOrder,
+      sortField: sortField,
+    });
+    
+  }
 
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
@@ -61,7 +78,53 @@ export const ClientProvider = ({ children }) => {
     }
   }
 
+  const getClientData = async () => {
+    const queryParams = new URLSearchParams();
+
+    if (clientFilterOptions.billingCountry) {
+      queryParams.append("billingCountry", clientFilterOptions.billingCountry);
+    }
+    if (clientFilterOptions.minProjectsCount != null && clientFilterOptions.minProjectsCount > 1)
+      queryParams.append("minTotalProjects", clientFilterOptions.minProjectsCount);
+    if (clientFilterOptions.maxProjectsCount != null && clientFilterOptions.maxProjectsCount < 2000000)
+      queryParams.append("maxTotalProjects", clientFilterOptions.maxProjectsCount);
+    if (clientFilterOptions.minTotalExpense != null && clientFilterOptions.minTotalExpense > 1)
+      queryParams.append("minTotalExpense", clientFilterOptions.minTotalExpense);
+    if (clientFilterOptions.maxTotalExpense != null && clientFilterOptions.maxTotalExpense < 2000000)
+      queryParams.append("maxTotalExpense", clientFilterOptions.maxTotalExpense);
+    if (clientFilterOptions.minTotalRnDExpense != null && clientFilterOptions.minTotalRnDExpense > 1)
+      queryParams.append("minTotalRnDExpense", clientFilterOptions.minTotalRnDExpense);
+    if (clientFilterOptions.maxTotalRnDExpense != null && clientFilterOptions.maxTotalRnDExpense < 2000000)
+      queryParams.append("maxTotalRnDExpense", clientFilterOptions.maxTotalRnDExpense);
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
+    
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
+      "userid"
+    )}/get-company-list${queryString ? `?${queryString}` : ""}`;
+    try {
+      const response = await axios.get(url, Authorization_header());
+      setClientData(response?.data?.data);
+      setLoading(false);
+    } catch (error) {
+      console.error("error :", error);
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+      setError(error.toString());
+    } finally {
+      setLoading(false);
+    }
+  }
+
   const fetchClientData = async (options = {}) => {
+    setClientFilterOptions(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
 
@@ -88,6 +151,10 @@ export const ClientProvider = ({ children }) => {
     if (options.sortField && options.sortOrder && options.sortField !== null && options.sortOrder !== null) {
       queryParams.append("sortField", options.sortField);
       queryParams.append("sortOrder", options.sortOrder);
+    }
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
     }
 
     const queryString = queryParams.toString();
@@ -125,6 +192,7 @@ export const ClientProvider = ({ children }) => {
     triggerClientClearFilters,
     setCurrentState,
     currentState,
+    getAccountsSortParams,
   };
 
   return (
