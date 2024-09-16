@@ -68,6 +68,7 @@ export const ProjectProvider = ({ children }) => {
       fetchProjects();
     }
   }, [clearProjectFilterTrigger]);
+  
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);

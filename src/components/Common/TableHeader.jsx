@@ -4,11 +4,17 @@ import {
   TableHead,
   TableRow,
   IconButton,
+  Tooltip,
 } from "@mui/material";
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { ClientContext } from "../../context/ClientContext";
 import { ProjectContext } from "../../context/ProjectContext";
+import { TimesheetContext } from "../../context/TimesheetContext";
+import { CaseContext } from "../../context/CaseContext";
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import StraightIcon from '@mui/icons-material/Straight';
 
 const headerCellStyle = {
   fontSize: "13px",
@@ -30,16 +36,23 @@ const headerRowStyle = {
   zIndex: 1,
 };
 
+// Define colors
+const activeColor = "#404040"; // Darker color for active arrow
+const inactiveColor = "#ccc"; // Lighter color for inactive arrow
+
 function TableHeader({ tableData, tableData2, page }) {
   const [sortField, setSortField] = useState(null); // Field to be sorted
   const [sortOrder, setSortOrder] = useState(null); // Sorting order, Asc, Dsc, or null
   const { getAccountsSortParams } = useContext(ClientContext);
   const { getProjectsSortParams } = useContext(ProjectContext);
+  const { getTimeSheetsortParams } = useContext(TimesheetContext);
+  const { getCaseSortParams } = useContext(CaseContext);
 
   useEffect(() => {
-    console.log("sort order and sort field in tableHeader:", sortField, sortOrder);
     if (page === "accounts") getAccountsSortParams({ sortField, sortOrder });
     if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
+    if (page === "timeSheet") getTimeSheetsortParams({ sortField, sortOrder });
+    if (page === "cases") getCaseSortParams({ sortField, sortOrder });
   }, [sortField, sortOrder, page]);
 
   const handleColumnClick = (column) => {
@@ -59,18 +72,30 @@ function TableHeader({ tableData, tableData2, page }) {
   };
 
   const renderSortIcons = (column) => {
+    let upColor = activeColor;
+    let downColor = activeColor;
+
     if (sortField === column) {
-      if (sortOrder === "dsc") {
-        return <ArrowDropUpIcon fontSize="small" />;
-      }
       if (sortOrder === "asc") {
-        return <ArrowDropDownIcon fontSize="small" />;
+        upColor = inactiveColor; // Downward arrow is active
+      } else if (sortOrder === "dsc") {
+        downColor = inactiveColor; // Upward arrow is active
       }
     }
+
     return (
       <>
-        <ArrowDropUpIcon fontSize="small" />
-        <ArrowDropDownIcon fontSize="small" />
+        <StraightIcon fontSize="small" style={{ color: upColor, opacity: 0.6, marginRight: -5, fontSize: "17px"}} />
+        <StraightIcon
+        fontSize="small"
+        style={{
+          color: downColor,
+          opacity: 0.6,
+          marginLeft: -5,
+           fontSize: "17px",
+          transform: "rotate(180deg)", // Rotates the icon by 180 degrees
+        }}
+      />
       </>
     );
   };
@@ -88,9 +113,11 @@ function TableHeader({ tableData, tableData2, page }) {
             onClick={() => handleColumnClick(column)}
           >
             {column}
-            <IconButton size="small">
-              {renderSortIcons(column)}
-            </IconButton>
+            
+              <IconButton size="small">
+                {renderSortIcons(column)}
+              </IconButton>
+           
           </TableCell>
         ))}
         {tableData2?.columns?.map((column, index) => (
@@ -106,9 +133,11 @@ function TableHeader({ tableData, tableData2, page }) {
             onClick={() => handleColumnClick(column)}
           >
             {column}
-            <IconButton size="small">
-              {renderSortIcons(column)}
-            </IconButton>
+            
+              <IconButton size="small">
+                {renderSortIcons(column)}
+              </IconButton>
+           
           </TableCell>
         ))}
       </TableRow>

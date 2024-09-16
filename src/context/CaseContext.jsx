@@ -22,6 +22,10 @@ export const CaseContextProvider = ({ children }) => {
   const [isCaseFilterApplied, setIsCaseFilterApplied] = useState(false);
   const { logout } = useAuthContext();
   const { pinnedObject } = usePinnedData();
+  const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+  const [caseFilterOptions, setCaseFilterOptions] = useState(null);
+  const [caseFilterParams, setCasefilterParams] = useState(null);
+  // const [caseFilterOptions]
   const [currentState, setCurrentState] = useState(
     pinnedObject?.CASES === 'RV' ? 'Recently Viewed' : 'All Cases'
   );
@@ -33,6 +37,14 @@ export const CaseContextProvider = ({ children }) => {
     countryName: '',
     caseOwnerName: '',
   });
+
+  const getCaseSortParams = ({ sortField, sortOrder }) => {
+    console.log("The projets sort params are :", sortField, ",", sortOrder, ",", sortParams);
+    setSortPrams({
+      sortField,
+      sortOrder
+    })
+  }
 
   const triggerCaseClearFilters = () => {
     setCaseFilterState({
@@ -46,20 +58,30 @@ export const CaseContextProvider = ({ children }) => {
     setClearCaseFilterTrigger((prev) => !prev);
   };
 
+  useEffect(() => {
+    if (clearCaseFilterTrigger) {
+      getAllCases();
+    }
+  }, [clearCaseFilterTrigger]);
+
+  useEffect(() => {
+    fetchAllCases();
+  }, [sortParams])
+
   const getCaseById = async (id) => {
     try {
-        const response1 = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
-            "userid"
-        )}/${id}/casedetails`, Authorization_header());
-        const singleCase = response1?.data?.data?.casedetails;
-        setDetailedCase(singleCase);
+      const response1 = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
+        "userid"
+      )}/${id}/casedetails`, Authorization_header());
+      const singleCase = response1?.data?.data?.casedetails;
+      setDetailedCase(singleCase);
     } catch (error) {
-        if (error?.response?.data?.logout === true) {
-            logout();
-        }
-        console.error("Error fetching case by ID:", error);
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
+      console.error("Error fetching case by ID:", error);
     }
-};
+  };
 
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
@@ -107,8 +129,61 @@ export const CaseContextProvider = ({ children }) => {
     }
   }
 
+  const fetchAllCases = async () => {
+    const queryParams = new URLSearchParams(caseFilterParams);
+    try {
+      if (caseFilterOptions?.client || caseFilterState?.companyId?.length > 0) {
+        queryParams.append("companyIds", JSON.stringify(caseFilterOptions?.client || caseFilterState?.companyId));
+      }
+      if (caseFilterOptions?.countryName) {
+        queryParams.append("countryName", caseFilterOptions?.countryName);
+      }
+      if (sortParams?.sortField && sortParams?.sortOrder) {
+        queryParams.append("sortField", sortParams?.sortField);
+      }
+      if (sortParams?.sortOrder && sortParams?.sortOrder) {
+        queryParams.append("sortOrder", sortParams?.sortOrder);
+      }
+      const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
+      const response = await axios.get(url, Authorization_header());
+      const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
+        caseCode: elemnt.caseCode,
+        caseId: elemnt.caseId,
+        status: elemnt.status,
+        caseType: elemnt.caseType,
+        companyId: elemnt.companyId,
+        companyName: elemnt.companyName,
+        countryName: elemnt.countryName,
+        contactId: elemnt.primaryContactId,
+        contactName: elemnt.primaryContactName,
+        caseRoleName: elemnt.caseRoleName,
+        caseOwnerName: elemnt?.caseOwnerName,
+        email: elemnt.primaryContactEmail,
+        caseTypeDescription: elemnt.caseTypeDescription,
+        createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
+      }));
+      setCaseData(caseList);
+      setLoading(false);
+      return caseList;
+    } catch (error) {
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+      setLoading(false);
+      toast.error("Error fetching cases");
+      console.error("Error in fetching cases: ", error);
+    }
+  }
+
   const getAllCases = async (params = {}, options = {}) => {
     setLoading(true);
+    if (params) {
+      setCasefilterParams(params);
+    }
+    if (options) {
+      setCaseFilterOptions(options);
+    }
     try {
       // Build query string from params
       const queryParams = new URLSearchParams(params);
@@ -219,7 +294,8 @@ export const CaseContextProvider = ({ children }) => {
         setIsCaseFilterApplied,
         triggerCaseClearFilters,
         clearCaseFilterTrigger,
-        caseSort
+        caseSort,
+        getCaseSortParams
       }}
     >{children}
     </CaseContext.Provider>)

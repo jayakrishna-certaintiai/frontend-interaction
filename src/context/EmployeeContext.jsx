@@ -8,6 +8,15 @@ export const EmployeeContext = createContext();
 export const EmployeesProvider = ({ children }) => {
     const [employeesSheets, setEmployeesSheets] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+
+    const getProjectsSortParams = ({ sortField, sortOrder }) => {
+        console.log("The projets sort params are :", sortField, ",", sortOrder, ",", sortParams);
+        setSortPrams({
+            sortField,
+            sortOrder
+        })
+    }
 
     const fetchEmployeesSheets = async (options) => {
         setLoading(true);
@@ -21,7 +30,6 @@ export const EmployeesProvider = ({ children }) => {
             console.error(err);
         }
     };
-
 
     return (
         <EmployeeContext.Provider
