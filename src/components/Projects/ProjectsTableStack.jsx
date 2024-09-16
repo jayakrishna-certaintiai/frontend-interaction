@@ -515,7 +515,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
           overflowY: "auto",
         }}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHeader tableData={tableData} />
+          <TableHeader tableData={tableData} page="projects" />
           {!loading && <ProjectsTableBody
             data={currentData}
             currentPage={currentPageProjects}

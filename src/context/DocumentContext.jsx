@@ -6,6 +6,8 @@ import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
+import { options } from "marked";
+
 
 export const DocumentContext = createContext();
 
@@ -22,6 +24,8 @@ export const DocumentProvider = ({ children }) => {
   });
   const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
   const [isDocFilterApplied, setIsDocFilterApplied] = useState(false);
+  const [sortParams, setSortPrams] = useState({ sortOrder: null, sortField: null });
+  const [documentFilterOption, setDocumentFilterOption] = useState({});
   const { pinnedObject } = usePinnedData();
   const [currentState, setCurrentState] = useState(
     pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
@@ -38,6 +42,15 @@ export const DocumentProvider = ({ children }) => {
     const token_obj = JSON.parse(tokens);
     return token_obj?.accessToken || '';
   }
+
+  const getDocumentsSortParams = ({ sortField, sortOrder }) => {
+    console.log(`The douments context, Sort field: ${sortField} & sort order: ${sortOrder}`);
+    setSortPrams({sortField, sortOrder});
+  }
+
+  useEffect(() => {
+    getDocuments();
+  }, [sortParams])
 
   const documentSort = async ({ sortField, sortOrder }) => {
     const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs`;
@@ -63,7 +76,58 @@ export const DocumentProvider = ({ children }) => {
     }
   }
 
+  const getDocuments = async () => {
+    const queryParams = new URLSearchParams();
+    const company = documentFilterOption.relatedTo === "clients" ? documentFilterOption.relationId : null;
+    if (documentFilterOption?.relatedTo === "clients" && documentFilterOption.companyIds && documentFilterOption.companyIds[0]) {
+      queryParams.append("companyIds", JSON.stringify(documentFilterOption?.companyIds));
+    } else {
+      if (documentFilterOption.companyIds && documentFilterOption.companyIds[0]) {
+        queryParams.append("companyIds", JSON.stringify(documentFilterOption.companyIds));
+      }
+      if (documentFilterOption.projectId) {
+        queryParams.append("projectId", documentFilterOption.projectId);
+      }
+      if (documentFilterOption.documentType) {
+        queryParams.append("documentType", documentFilterOption.documentType);
+      }
+    }
+    if (documentFilterOption.documentId) queryParams.append("documentId", documentFilterOption.documentId);
+    if (documentFilterOption.relatedTo && documentFilterOption.relatedTo !== "clients") queryParams.append("relatedTo", documentFilterOption.relatedTo);
+    if (documentFilterOption.relationId && documentFilterOption.relatedTo !== "clients") {
+      queryParams.append("relationId", documentFilterOption.relationId);
+      queryParams.append("project", documentFilterOption.relationId);
+    }
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
+
+    // Convert query params into query string
+    sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
+    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
+
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}`;
+
+    try {
+      const response = await axios.get(url, Authorization_header());
+      toast.dismiss();
+
+      setDocuments(response?.data?.data);
+
+    } catch (error) {
+      toast.dismiss()
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+        return;
+      }
+      toast.error("Error in fetching Documents!");
+      console.error("Failed to fetch documents:", error);
+    }
+  };
+
   const fetchDocuments = async (options = {}) => {
+    setDocumentFilterOption(options);
     const queryParams = new URLSearchParams();
     setIsDocFilterApplied(!!JSON.stringify(options));
 
@@ -137,7 +201,8 @@ export const DocumentProvider = ({ children }) => {
         isDocFilterApplied,
         setIsDocFilterApplied,
         setCurrentState,
-        documentSort
+        documentSort,
+        getDocumentsSortParams,
       }}
     >
       {children}

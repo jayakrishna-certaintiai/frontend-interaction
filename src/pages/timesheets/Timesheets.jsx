@@ -356,7 +356,7 @@ function Timesheets() {
               overflowY: "auto",
             }}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHeader tableData={tableData} />
+              <TableHeader tableData={tableData} page="timeSheet" />
               {!loading && <TimesheetTableBody
                 data={currentData}
                 currentPage={currentPage}

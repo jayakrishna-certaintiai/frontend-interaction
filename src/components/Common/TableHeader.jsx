@@ -1,21 +1,20 @@
-
 import React, { useContext, useEffect, useState } from "react";
 import {
   TableCell,
   TableHead,
   TableRow,
   IconButton,
-  Menu,
-  MenuItem,
-  ListItemIcon,
-  ListItemText,
+  Tooltip,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
-import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
-import CloseIcon from "@mui/icons-material/Close";
-import MenuTwoToneIcon from "@mui/icons-material/MenuTwoTone";
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { ClientContext } from "../../context/ClientContext";
+import { ProjectContext } from "../../context/ProjectContext";
+import { TimesheetContext } from "../../context/TimesheetContext";
+import { CaseContext } from "../../context/CaseContext";
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import StraightIcon from '@mui/icons-material/Straight';
 
 const headerCellStyle = {
   fontSize: "13px",
@@ -27,6 +26,7 @@ const headerCellStyle = {
   top: 0,
   zIndex: 1,
   backgroundColor: "#ececec",
+  cursor: "pointer",
 };
 
 const headerRowStyle = {
@@ -36,163 +36,113 @@ const headerRowStyle = {
   zIndex: 1,
 };
 
-function TableHeader({ tableData, tableData2, page }) {
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [selectedColumn, setSelectedColumn] = useState(null);
-  const [columnOptions, setColumnOptions] = useState({});
-  const [sortField, setSortField] = useState(null); // Field to be sorted
-  const [sortOrder, setSortOrder] = useState(null); // Sorting order, Asc or Dsc
-  const {getAccountsSortParams} = useContext(ClientContext);
+// Define colors
+const activeColor = "#404040"; // Darker color for active arrow
+const inactiveColor = "#ccc"; // Lighter color for inactive arrow
 
+function TableHeader({ tableData, tableData2, page }) {
+  const [sortField, setSortField] = useState(null); // Field to be sorted
+  const [sortOrder, setSortOrder] = useState(null); // Sorting order, Asc, Dsc, or null
+  const { getAccountsSortParams } = useContext(ClientContext);
+  const { getProjectsSortParams } = useContext(ProjectContext);
+  const { getTimeSheetsortParams } = useContext(TimesheetContext);
+  const { getCaseSortParams } = useContext(CaseContext);
 
   useEffect(() => {
-    console.log("sort order and sort field in tableHeader :", sortField, sortField);
-    page === "accounts" && getAccountsSortParams({sortField, sortOrder});
-  }, [sortField, sortOrder])
+    if (page === "accounts") getAccountsSortParams({ sortField, sortOrder });
+    if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
+    if (page === "timeSheet") getTimeSheetsortParams({ sortField, sortOrder });
+    if (page === "cases") getCaseSortParams({ sortField, sortOrder });
+  }, [sortField, sortOrder, page]);
 
-  const handleOpenMenu = (event, column) => {
-    setAnchorEl(event.currentTarget);
-    setSelectedColumn(column);
-  };
-
-  const handleCloseMenu = () => {
-    setAnchorEl(null);
-  };
-
-  const handleOptionSelect = (option) => {
-    // If option is "Rem", reset sortField and sortOrder
-    if (option === "Rem") {
-      setSortField(null);
-      setSortOrder(null);
-      setColumnOptions((prev) => ({
-        ...prev,
-        [selectedColumn]: null,
-      }));
+  const handleColumnClick = (column) => {
+    if (sortField === column) {
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null); 
+      } else {
+        setSortOrder("asc");
+      }
     } else {
-      // Set sortField and sortOrder based on the selection and reset others
-      setSortField(selectedColumn);
-      setSortOrder(option.toLowerCase()); // "asc" or "dsc"
-      setColumnOptions({ [selectedColumn]: option }); // Reset options for other columns
+      setSortField(column);
+      setSortOrder("asc");
     }
-
-    handleCloseMenu();
   };
 
+  const renderSortIcons = (column) => {
+    let upColor = activeColor;
+    let downColor = activeColor;
 
-  const getMenuItems = () => {
-    const selectedOption = columnOptions[selectedColumn];
-
-    if (selectedOption === "Asc") {
-      return (
-        <>
-          <MenuItem onClick={() => handleOptionSelect("Dsc")}>
-            <ListItemIcon>
-              <ArrowDownwardIcon fontSize="small" sx={{fontSize: "15px"}} />
-            </ListItemIcon >
-            <ListItemText sx={{fontSize: "15px"}}>Dsc</ListItemText>
-          </MenuItem>
-          <MenuItem onClick={() => handleOptionSelect("Rem")}>
-            <ListItemIcon>
-              <CloseIcon fontSize="small" sx={{fontSize: "15px"}} />
-            </ListItemIcon>
-            <ListItemText sx={{fontSize: "15px"}}>Rem</ListItemText>
-          </MenuItem>
-        </>
-      );
-    }
-
-    if (selectedOption === "Dsc") {
-      return (
-        <>
-          <MenuItem onClick={() => handleOptionSelect("Asc")}>
-            <ListItemIcon>
-              <ArrowUpwardIcon fontSize="small" sx={{fontSize: "15px"}} />
-            </ListItemIcon>
-            <ListItemText sx={{fontSize: "15px"}}>Asc</ListItemText>
-          </MenuItem>
-          <MenuItem onClick={() => handleOptionSelect("Rem")}>
-            <ListItemIcon sx={{fontSize: "15px"}}>
-              <CloseIcon fontSize="small" sx={{fontSize: "15px"}} />
-            </ListItemIcon>
-            <ListItemText sx={{fontSize: "15px"}}>Rem</ListItemText>
-          </MenuItem>
-        </>
-      );
+    if (sortField === column) {
+      if (sortOrder === "asc") {
+        upColor = inactiveColor; // Downward arrow is active
+      } else if (sortOrder === "dsc") {
+        downColor = inactiveColor; // Upward arrow is active
+      }
     }
 
     return (
       <>
-        <MenuItem onClick={() => handleOptionSelect("Asc")}>
-          <ListItemIcon>
-            <ArrowUpwardIcon fontSize="small" sx={{fontSize: "15px"}} />
-          </ListItemIcon >
-          <ListItemText sx={{fontSize: "15px"}}>Asc</ListItemText>
-        </MenuItem>
-        <MenuItem onClick={() => handleOptionSelect("Dsc")}>
-          <ListItemIcon>
-            <ArrowDownwardIcon fontSize="small" sx={{fontSize: "15px"}} />
-          </ListItemIcon>
-          <ListItemText sx={{fontSize: "15px"}} >Dsc</ListItemText>
-        </MenuItem>
+        <StraightIcon fontSize="small" style={{ color: upColor, opacity: 0.6, marginRight: -5, fontSize: "17px"}} />
+        <StraightIcon
+        fontSize="small"
+        style={{
+          color: downColor,
+          opacity: 0.6,
+          marginLeft: -5,
+           fontSize: "17px",
+          transform: "rotate(180deg)", // Rotates the icon by 180 degrees
+        }}
+      />
       </>
     );
   };
 
   return (
-    <>
-      <TableHead>
-        <TableRow sx={headerRowStyle}>
-          {tableData?.columns?.map((column, index) => (
-            <TableCell
-              key={index}
-              sx={{
-                ...headerCellStyle,
-                textAlign: index === 0 ? "left" : "center",
-              }}
-            >
-              {column}
-              <IconButton
-                onClick={(event) => handleOpenMenu(event, column)}
-                size="small"
-              >
-                <MenuTwoToneIcon />
+    <TableHead>
+      <TableRow sx={headerRowStyle}>
+        {tableData?.columns?.map((column, index) => (
+          <TableCell
+            key={index}
+            sx={{
+              ...headerCellStyle,
+              textAlign: index === 0 ? "left" : "center",
+            }}
+            onClick={() => handleColumnClick(column)}
+          >
+            {column}
+            
+              <IconButton size="small">
+                {renderSortIcons(column)}
               </IconButton>
-            </TableCell>
-          ))}
-          {tableData2?.columns?.map((column, index) => (
-            <TableCell
-              key={index}
-              sx={{
-                ...headerCellStyle,
-                textAlign: index === 0 ? "left" : "center",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              {column}
-              <IconButton
-                onClick={(event) => handleOpenMenu(event, column)}
-                size="small"
-              >
-                <MoreVertIcon />
+           
+          </TableCell>
+        ))}
+        {tableData2?.columns?.map((column, index) => (
+          <TableCell
+            key={index}
+            sx={{
+              ...headerCellStyle,
+              textAlign: index === 0 ? "left" : "center",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+            onClick={() => handleColumnClick(column)}
+          >
+            {column}
+            
+              <IconButton size="small">
+                {renderSortIcons(column)}
               </IconButton>
-            </TableCell>
-          ))}
-        </TableRow>
-      </TableHead>
-
-      <Menu
-        anchorEl={anchorEl}
-        open={Boolean(anchorEl)}
-        onClose={handleCloseMenu}
-        anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
-      >
-        {getMenuItems()}
-      </Menu>
-    </>
+           
+          </TableCell>
+        ))}
+      </TableRow>
+    </TableHead>
   );
 }
 
 export default TableHeader;
-
