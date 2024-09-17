@@ -15,6 +15,7 @@ import { CaseContext } from "../../context/CaseContext";
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import StraightIcon from '@mui/icons-material/Straight';
+import { ContactContext } from "../../context/ContactContext";
 
 const headerCellStyle = {
   fontSize: "13px",
@@ -47,12 +48,15 @@ function TableHeader({ tableData, tableData2, page }) {
   const { getProjectsSortParams } = useContext(ProjectContext);
   const { getTimeSheetsortParams } = useContext(TimesheetContext);
   const { getCaseSortParams } = useContext(CaseContext);
+  const { getEmployeeSortParams } = useContext(ContactContext);
 
   useEffect(() => {
+    console.log(page);
     if (page === "accounts") getAccountsSortParams({ sortField, sortOrder });
     if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
     if (page === "timeSheet") getTimeSheetsortParams({ sortField, sortOrder });
     if (page === "cases") getCaseSortParams({ sortField, sortOrder });
+    if (page === "contacts") getEmployeeSortParams({ sortField, sortOrder });
   }, [sortField, sortOrder, page]);
 
   const handleColumnClick = (column) => {

@@ -147,6 +147,8 @@ export const DocumentProvider = ({ children }) => {
       }
       options?.sortField?.length && queryParams.append("sortField", options.sortField);
       options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
+      sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
+      sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
       company && queryParams.append("company", company); 
     }
 

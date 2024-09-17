@@ -158,7 +158,7 @@ export const TimesheetProvider = ({ children }) => {
     }
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
-      queryParams.append("sortOrder", queryParams?.sortOrder);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
     }
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
