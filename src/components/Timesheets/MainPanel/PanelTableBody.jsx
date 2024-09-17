@@ -4,10 +4,12 @@ import FormatDatetime, {
   formattedDateOnly,
 } from "../../../utils/helper/FormatDatetime";
 import ContactTableCell from "../../Common/ContactTableCell";
+import { BorderLeft } from "@mui/icons-material";
 
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   textAlign: "center",
   px: 0.5,
   fontSize: "12px",
@@ -15,6 +17,7 @@ const cellStyle = {
 const currencyCellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   textAlign: "right",
   px: 0.5,
   fontSize: "12px",

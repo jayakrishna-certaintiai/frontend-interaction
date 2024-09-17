@@ -37,6 +37,9 @@ const styles = {
   drawerPaper: {
     "& .MuiDrawer-paper": {
       borderRadius: "20px 0px 0px 20px",
+      height: "72%",
+      marginTop: "15%",
+      borderRadius: "20px"
     },
   },
   label: {
@@ -718,7 +721,7 @@ function FilterPanel({
           }}
         >
           {page === "project" && <ProjectsFilters clientData={clientList} getProjectSortParams={getProjectSortParams} projectSort={projectSort} />}
-          {(/*page === "project" ||*/ page === "company") && <AccountFilters clientData={clientList} getCompanySortParams={getCompanySortParams} companySort={companySort} />}
+          {(/*page === "project" ||*/ page === "company") && <AccountFilters clientData={clientList} />}
 
           {/* {page === "portfolio" && <PortfolioFilters clientData={clientList} />} */}
           {page === "document" && (

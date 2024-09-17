@@ -4,12 +4,13 @@ import { TableCell, TableHead, TableRow, Checkbox } from "@mui/material";
 const headerCellStyle = {
   fontSize: "13px",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   whiteSpace: "nowrap",
   py: 1,
   textAlign: "left",
   position: "sticky",
   top: 0,
-  zIndex: 1,
+  zIndex: 10,
   backgroundColor: "#ececec",
 };
 
@@ -22,7 +23,8 @@ const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
   position: "sticky",
   top: 0,
-  zIndex: 1,
+  zIndex: 10,
+  borderLeft: "1px solid #E4E4E4",
 };
 
 function TableHeader({ tableData, tableData2 }) {
