@@ -57,8 +57,9 @@ const EmployeeListing = ({ page, employeesSheets }) => {
         <>
             <Paper sx={styles.paper}>
                 <TableContainer>
+                    {console.log(page)}
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                        <TableHeader tableData={tableData} />
+                        <TableHeader tableData={tableData} page={page} />
                         <EmployeeTableBody data={employeesSheets} currentPage={currentPage} itemsPerPage={itemsPerPage} page={page} />
                     </Table>
                 </TableContainer>

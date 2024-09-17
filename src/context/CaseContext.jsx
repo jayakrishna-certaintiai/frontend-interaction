@@ -201,6 +201,14 @@ export const CaseContextProvider = ({ children }) => {
       if (options?.sortOrder) {
         queryParams.append("sortOrder", options.sortOrder);
       }
+
+      if (sortParams?.sortField && sortParams?.sortOrder) {
+        queryParams.append("sortField", sortParams?.sortField);
+      }
+      
+      if (sortParams?.sortOrder && sortParams?.sortOrder) {
+        queryParams.append("sortOrder", sortParams?.sortOrder);
+      }
       const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
 
       const response = await axios.get(url, Authorization_header());
