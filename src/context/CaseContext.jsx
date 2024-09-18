@@ -39,7 +39,7 @@ export const CaseContextProvider = ({ children }) => {
   });
 
   const getCaseSortParams = ({ sortField, sortOrder }) => {
-    console.log("The projets sort params are :", sortField, ",", sortOrder, ",", sortParams);
+   
     setSortPrams({
       sortField,
       sortOrder
@@ -120,7 +120,7 @@ export const CaseContextProvider = ({ children }) => {
       }))
       setCaseData(caseList);
       toast.dismiss();
-      console.log("response for fetching projects :", response?.data?.data?.caseDetails);
+     
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();

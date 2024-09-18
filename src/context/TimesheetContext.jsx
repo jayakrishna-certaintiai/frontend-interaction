@@ -33,7 +33,7 @@ export const TimesheetProvider = ({ children }) => {
   const [timeSheetOptions, setTimeSheetOptions] = useState({});
 
   const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
-    // console.log(`SortField : ${sortField}, SortOrder : ${sortOrder}, the timesheetContext page`);
+
     setSortParams({ 
       sortField: sortField,
       sortOrder: sortOrder,
@@ -60,7 +60,6 @@ export const TimesheetProvider = ({ children }) => {
   }, [clearTimesheetFilterTrigger]);
 
   useEffect(() => {
-    console.log("The sort Params :",sortParams);
     getTimeSheets();
   }, [sortParams])
 

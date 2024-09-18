@@ -36,7 +36,7 @@ export const ProjectProvider = ({ children }) => {
   const [projectsFilterOptions, setProjectsFilterOptions] = useState({});
 
   const getProjectsSortParams = ({sortField, sortOrder}) => {
-    console.log("The projets sort params are :", sortField, ",", sortOrder, ",", sortParams);
+
     setSortPrams({
       sortField,
       sortOrder
@@ -104,7 +104,7 @@ export const ProjectProvider = ({ children }) => {
   }
 
   const getProjects = async () => {
-    console.log("The get projects function");
+    
     const queryParams = new URLSearchParams();
 
     if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0) 

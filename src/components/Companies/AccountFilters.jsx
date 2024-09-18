@@ -302,10 +302,10 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
 
         onApplyFilters(filters);
     };
-    const handleApplyFilters = (filters) => {
-        console.log("Applied Filters..:", filters);
-        // Your logic to apply the filters
-    };
+    // const handleApplyFilters = (filters) => {
+    //     
+    //     // Your logic to apply the filters
+    // };
 
     return (
         <Drawer

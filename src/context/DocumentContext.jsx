@@ -44,7 +44,6 @@ export const DocumentProvider = ({ children }) => {
   }
 
   const getDocumentsSortParams = ({ sortField, sortOrder }) => {
-    console.log(`The douments context, Sort field: ${sortField} & sort order: ${sortOrder}`);
     setSortPrams({sortField, sortOrder});
   }
 

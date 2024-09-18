@@ -40,7 +40,7 @@ export const ContactProvider = ({ children }) => {
   };
 
   const getEmployeeSortParams = ({ sortField, sortOrder }) => {
-    console.log("The employee sort params are :", sortField, ",", sortOrder, ",", sortParams);
+   
     setSortPrams({ sortField, sortOrder });
   }
 

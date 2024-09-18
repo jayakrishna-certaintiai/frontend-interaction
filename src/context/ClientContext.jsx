@@ -31,7 +31,7 @@ export const ClientProvider = ({ children }) => {
   const { logout } = useAuthContext();
 
   useEffect(() => {
-    console.log("The sort order and sort field :", sortParams);
+ 
     getClientData();
   }, [sortParams])
 

@@ -399,7 +399,7 @@ function CompanyTableStack({
               borderTopLeftRadius: "20px",
             }}>
             <Table sx={{ minWidth: 60 }} aria-label="simple table">
-              <TableHeader tableData={tableData} />
+              <TableHeader tableData={tableData} page="accounts" />
               {!loading && <CompanyTableBody
                 filledRows={currentData}
                 currentPage={currentPage}
