@@ -39,13 +39,13 @@ export const ClientProvider = ({ children }) => {
     setClearClientFilterTrigger((prev) => !prev);
   };
 
-  const getAccountsSortParams = ({sortField, sortOrder}) => {
- 
+  const getAccountsSortParams = ({ sortField, sortOrder }) => {
+
     setSortPrams({
       sortOrder: sortOrder,
       sortField: sortField,
     });
-    
+
   }
 
   function getAccessToken() {
@@ -102,7 +102,7 @@ export const ClientProvider = ({ children }) => {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);
     }
-    
+
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
       "userid"

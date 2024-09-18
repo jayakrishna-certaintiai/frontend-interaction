@@ -1,6 +1,7 @@
 import AddIcon from "@mui/icons-material/Add";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
+import { Drawer } from "@mui/material";
 import {
   Box,
   Button,
@@ -56,7 +57,8 @@ function TableIntro({
   selectedTab,
   projectNavs,
   employeeNavs,
-  totalSheetsNumber
+  totalSheetsNumber,
+  handleHiFilterClick,
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
@@ -120,6 +122,8 @@ function TableIntro({
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [filterClicked, setFilterClicked] = useState(false); // New state for filter click
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
 
 
@@ -234,7 +238,17 @@ function TableIntro({
   };
 
   const handleFilterClick = () => {
+    setFilterClicked(!filterClicked);
+    setDrawerOpen(!drawerOpen);
     setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setTimeout(() => {
+      setDrawerOpen(false);
+      setFilterClicked(false);  // Reset the table movement after drawer closes
+    }, 300);  // Timeout to match the drawer's closing transition duration
   };
 
   const handleFilterClose = () => {
@@ -301,10 +315,10 @@ function TableIntro({
     if (page === "company") {
       setClientFilters({
         type: "",
-        projectsCount: [1, 5000],
-        billingCountry: "",
-        totalProjectCost: [1, 2000000],
-        totalRnDCost: [1, 2000000],
+        projectsCount: [0, 500000],
+        billingCountry: [],
+        totalProjectCost: [0, 500000],
+        totalRnDCost: [0, 500000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -383,52 +397,90 @@ function TableIntro({
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 1, pb: 1 }}>
-        <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
-          <Typography
-            sx={styleConstants.titleStyle}
-            onClick={
-              page !== "alerts" && page !== "document" ? handleClick : undefined
-            }
-          >
-            {selectedItem}{" "}
-            {!(page === "alerts" || page === "document") && (
-              <>
-                <KeyboardArrowDownIcon
-                  sx={{ fontSize: "17px", ml: 0.5, mr: 1 }}
-                />
-              </>
-            )}
-          </Typography>
-          {/*// git pin has been removed here*/}
-          {/* {!(page === "alerts" || page === "document") && (
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 3 }}>
+        {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
+          {!(page === "alerts") && (
+            <HiFilter
+              style={styleConstants.filterDownloadStyle}
+              onClick={handleFilterClick}  // Click to toggle filter panel
+            />
+          )}
+        </Box>
+        <Drawer
+          anchor="left"
+          open={drawerOpen}
+          onClose={handleFilterPanelClose}
+          sx={{
+            width: '300px',
+            flexShrink: 0,
+            transition: 'transform 0.3s ease-in-out',
+          }}
+          variant="persistent"
+        >
+          {filterPanelOpen && (
+            <FilterPanel
+              handleClose={handleFilterClose}
+              open={filterPanelOpen}
+              page={page}
+              documentType={documentType}
+              onApplyFilters={onApplyFilters}
+              style={{ position: 'absolute', left: 0 }}
+            />
+
+          )}
+        </Drawer> */}
+        <Box
+          sx={{
+            marginLeft: filterClicked ? '300px' : '0',   // Shift table if filter clicked
+            transition: 'margin-left 0.3s ease',         // Smooth transition for table movement
+          }}
+        >
+          <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
+            <Typography
+              sx={styleConstants.titleStyle}
+              onClick={
+                page !== "alerts" && page !== "document" ? handleClick : undefined
+              }
+            >
+              {selectedItem}{" "}
+              {!(page === "alerts" || page === "document") && (
+                <>
+                  <KeyboardArrowDownIcon
+                    sx={{ fontSize: "17px", ml: 0.5, mr: 1 }}
+                  />
+                </>
+              )}
+            </Typography>
+            {/*// git pin has been removed here*/}
+            {/* {!(page === "alerts" || page === "document") && (
             // <GiPin style={styleConstants.pinStyle} onClick={(handlePinClick)} />
             <GiPin style={styleConstants.pinStyle} onClick={(() => {})} />
           )} */}
-          <TableHeaderDropdown
-            open={Boolean(anchorEl)}
-            onClose={handleClose}
-            anchorEl={anchorEl}
-            items={items}
-            handleMenuItemClick={handleMenuItemClick}
-          />
-          <Box sx={{ display: "flex" }}>
-            {page === "project" && projectNavs?.map(({ name, isAuth }) => {
-              if (isAuth) {
-                return (
-                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
-                )
-              }
-            })}
-          </Box>
-          <Box sx={{ display: "flex" }}>
-            {page === "contact" && employeeNavs?.map(({ name, isAuth }) => {
-              if (isAuth) {
-                return (
-                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
-                )
-              }
-            })}
+            <TableHeaderDropdown
+              open={Boolean(anchorEl)}
+              onClose={handleClose}
+              anchorEl={anchorEl}
+              items={items}
+              handleMenuItemClick={handleMenuItemClick}
+            />
+            <Box sx={{ display: "flex" }}>
+              {page === "project" && projectNavs?.map(({ name, isAuth }) => {
+                if (isAuth) {
+                  return (
+                    <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
+                  )
+                }
+              })}
+            </Box>
+            <Box sx={{ display: "flex" }}>
+              {page === "contact" && employeeNavs?.map(({ name, isAuth }) => {
+                if (isAuth) {
+                  return (
+                    <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
+                  )
+                }
+              })}
+            </Box>
           </Box>
         </Box>
         {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
@@ -492,7 +544,7 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              <>
+              {/* {!(page === "alerts") && (
                 <HiFilter
                   style={{
                     ...styleConstants.filterDownloadStyle,
@@ -500,12 +552,13 @@ function TableIntro({
                   }}
                   onClick={handleFilterClick}
                 />
-              </>
+              )} */}
             </>
-          )}
+          )
+          }
 
-        </Box>
-        {filterPanelOpen && (
+        </Box >
+        {/* {filterPanelOpen && (
           <FilterPanel
             handleClose={handleFilterClose}
             open={filterPanelOpen}
@@ -513,8 +566,8 @@ function TableIntro({
             documentType={documentType}
             onApplyFilters={onApplyFilters}
           />
-        )}
-      </Box>
+        )} */}
+      </Box >
       <Typography sx={styleConstants.subTitleStyle}>
 
         {(selectedTab === "Uploaded Sheets" && page === "project") ? (`${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated${" "}
@@ -580,7 +633,7 @@ function TableIntro({
               </span>
             </span>
           )}
-        {page === "company" &&
+        {/* {page === "company" &&
           areFiltersApplied(appliedFilters) &&
           isClientFilterApplied && (
             <span>
@@ -599,7 +652,7 @@ function TableIntro({
                 Clear Filters
               </span>
             </span>
-          )}
+          )} */}
         {page === "workbench" &&
           areFiltersApplied(appliedFilters) &&
           isWorkbenchFilterApplied && (

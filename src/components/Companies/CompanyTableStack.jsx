@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, TablePagination } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -12,6 +12,8 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { token_obj } from "../../utils/helper/Constant";
+import { HiFilter } from "react-icons/hi";
+import AccountFilters from "./AccountFilters";
 
 const tableData = {
   columns: [
@@ -51,6 +53,36 @@ const tableData = {
     },
   ],
 };
+const opacityValue = -1;  // Set opacity value here
+const styleConstants = {
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+    // opacity: opacityValue,
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
+  },
+  overlay: {
+    // position: 'fixed',
+    // top: 0,
+    // left: 0,
+    // width: '100%',
+    // height: '100%',
+    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
+    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
+  },
+  containerDimmed: {
+    // opacity: -10.5,  // Adjust opacity as needed
+    // transition: 'opacity 0s ease-in-out',  // Smooth transition
+  },
+};
 
 function CompanyTableStack({
   data,
@@ -58,20 +90,75 @@ function CompanyTableStack({
   getData,
   onApplyFilters,
   appliedFilters,
-  loading
+  loading,
+  page,
+  documentType = "",
 }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const { currentState, setCurrentState } = useContext(ClientContext);
+  const { clientFilters, setClientFilters, triggerClientClearFilters, setIsClientFilterApplied } = useContext(ClientContext);
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const { clientList } = useContext(FilterListContext);
   const { pinnedObject } = usePinnedData();
   const [pinStates, setPinStates] = useState({
     "All Accounts": false,
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
+
+  const clearFilters = () => {
+    if (page === "company") {
+      setClientFilters({
+        type: "",
+        projectsCount: [0, 500000],
+        billingCountry: [],
+        totalProjectCost: [0, 500000],
+        totalRnDCost: [0, 500000],
+      });
+      onApplyFilters({});
+      triggerClientClearFilters();
+      setIsClientFilterApplied(false);
+    }
+  };
+
+  let clientOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersClient =
+      clientFilters.billingCountry?.length > 0 ||
+      clientFilters.projectsCount?.length > 0 ||
+      clientFilters.totalProjectCost?.length > 0 ||
+      clientFilters.totalRnDCost?.length > 0;
+    if (shouldFetchWithFiltersClient) {
+      clientOptions = {
+        ...(clientFilters.billingCountry && {
+          billingCountry: clientFilters.billingCountry,
+        }),
+        ...(clientFilters.projectsCount && {
+          minProjectsCount: clientFilters.projectsCount[0],
+        }),
+        ...(clientFilters.projectsCount && {
+          maxProjectsCount: clientFilters.projectsCount[1],
+        }),
+        ...(clientFilters.totalProjectCost && {
+          minTotalExpense: clientFilters.totalProjectCost[0],
+        }),
+        ...(clientFilters.totalProjectCost && {
+          maxTotalExpense: clientFilters.totalProjectCost[1],
+        }),
+        ...(clientFilters.totalRnDCost && {
+          minTotalRnDExpense: clientFilters.totalRnDCost[0],
+        }),
+        ...(clientFilters.totalRnDCost && {
+          maxTotalRnDExpense: clientFilters.totalRnDCost[1],
+        }),
+      };
+    }
+  }, [clientFilters]);
 
   const totalPages = Math.ceil(data?.length / itemsPerPage);
 
@@ -82,10 +169,12 @@ function CompanyTableStack({
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
   };
+
   const handleChangeRowsPerPage = (event) => {
     setItemsPerPage(parseInt(event.target.value, 10));
     setCurrentPage(0);
   };
+
   const currentData = filteredRows?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
@@ -109,7 +198,6 @@ function CompanyTableStack({
 
   useEffect(() => {
     if (data) {
-
       const filteredData = data?.filter(
         (task) => {
           const id = task.companyIdentifier;
@@ -130,7 +218,7 @@ function CompanyTableStack({
   }, [data, search]);
 
   const handleSelectedHeaderItem = (item) => {
-    setCurrentState(item);
+    // setCurrentState(item);
   };
 
   useEffect(() => {
@@ -182,8 +270,7 @@ function CompanyTableStack({
     };
 
     try {
-      const response = await axios.request(config);
-
+      await axios.request(config);
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -207,82 +294,145 @@ function CompanyTableStack({
     }
   }, [pinStates]);
 
+  const handleFilterClick = () => {
+    setFilterClicked(!filterClicked);
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setTimeout(() => {
+      setDrawerOpen(false);
+      setFilterClicked(false);  // Reset the table movement after drawer closes
+    }, 0);  // Timeout to match the drawer's closing transition duration
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
+
   return (
     <>
-      <TableIntro
-        heading={
-          (!pinnedObject || !pinnedObject?.CLNT || pinnedObject?.CLNT?.toUpperCase() === "ALL") ? "All Accounts" : "Recently Viewed"
-        }
-        btnName={"New Account"}
-        page={"company"}
-        currentPage={currentPage}
-        itemsPerPage={itemsPerPage}
-        totalItems={filteredRows?.length || 0}
-        onUploadClick={handleUploadClick}
-        onSearch={handleSearch}
-        latestUpdateTime={latestUpdateTime}
-        items={["All Accounts", "Recently Viewed"]}
-        onApplyFilters={onApplyFilters}
-        appliedFilters={appliedFilters}
-        createPermission={useHasAccessToFeature("F005", "P000000007")}
-        searchPermission={useHasAccessToFeature("F005", "P000000009")}
-        onSelectedItem={handleSelectedHeaderItem}
-        isPinnedState={pinStates[currentState]}
-        onPinClicked={() => togglePinState(currentState)}
-      />
-      <CompanyModal
-        open={modalOpen}
-        handleClose={handleModalClose}
-        getData={getData}
-      />
-      <TableContainer
+      {/* Overlay for the filter modal */}
+      {drawerOpen && <div style={styleConstants.overlay} />}
+
+      <Box
         sx={{
-          maxHeight: "82vh",  // Set the desired height for scrollable area
-          overflowY: "auto",   // Enable vertical scrolling
-        }}>
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHeader tableData={tableData} page="accounts" />
-          {!loading && <CompanyTableBody
-            filledRows={currentData}
-            currentPage={currentPage}
-            itemsPerPage={itemsPerPage}
-          />
-          }
-        </Table>
-        {loading && (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginTop: "50px",
-              minHeight: "380px",
+          opacity: drawerOpen ? 15 : 1,  // Dim the background when the drawer is open
+          transition: 'opacity 0.3s ease-in-out',  // Smooth transition
+        }}
+      >
+        <TableIntro
+          heading={(!pinnedObject || !pinnedObject?.CLNT || pinnedObject?.CLNT?.toUpperCase() === "ALL") ? "All Accounts" : "Recently Viewed"}
+          btnName={"New Account"}
+          page={"company"}
+          currentPage={currentPage}
+          itemsPerPage={itemsPerPage}
+          totalItems={filteredRows?.length || 0}
+          onUploadClick={handleUploadClick}
+          onSearch={handleSearch}
+          latestUpdateTime={latestUpdateTime}
+          items={["All Accounts", "Recently Viewed"]}
+          onApplyFilters={onApplyFilters}
+          appliedFilters={appliedFilters}
+          createPermission={useHasAccessToFeature("F005", "P000000007")}
+          searchPermission={useHasAccessToFeature("F005", "P000000009")}
+          onSelectedItem={handleSelectedHeaderItem}
+        />
+        <CompanyModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+          getData={getData}
+        />
+        <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+          <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+            {!(page === "alerts") && (
+              <HiFilter
+                style={{
+                  ...styleConstants.filterDownloadStyle,
+                  marginTop: "-80px", // Adjust this value to give it more margin on top
+                  zIndex: 2,
+                  marginRight: "-10px"
+                }}
+                onClick={handleFilterClick}
+              />
+            )}
+          </Box>
+          <Drawer
+            anchor="left"
+            open={drawerOpen}
+            onClose={handleFilterPanelClose}
+            sx={{
+              width: '300px',
+              flexShrink: 0,
+              // zIndex: 1200,  // Keep the filter drawer on top of other elements
+              // visibility: drawerOpen ? 'visible' : 'visible',
             }}
+            variant="persistent"
           >
-            <CircularProgress sx={{ color: "#00A398" }} />
-          </div>
-        )}
-        {currentData.length === 0 && (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginTop: "50px",
-              minHeight: "380px",
-            }}
-          >
-            No Account found.
-          </div>
-        )}
-        {/* <TablePagination
-          rowsPerPageOptions={[10, 25, 50, 100]}
-          component="div"
-          count={data?.length}
-          rowsPerPage={itemsPerPage}
-          page={currentPage}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-        /> */}
-      </TableContainer>
+            {/* <AccountFilters /> */}
+            {filterPanelOpen && (
+              <AccountFilters
+                handleClose={handleFilterPanelClose}
+                open={filterPanelOpen}
+                page={page}
+                documentType={documentType}
+                onApplyFilters={onApplyFilters}
+                style={{ position: 'absolute', left: 0 }}
+              />
+            )}
+          </Drawer>
+        </Box>
+        <Box
+          sx={{
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '300px' : '0',
+            // maxHeight: "82vh",
+            // overflowY: "auto",
+          }}
+        >
+          <TableContainer
+            sx={{
+              maxHeight: "82vh",  // Set the desired height for scrollable area
+              overflowY: "auto",   // Enable vertical scrolling
+              borderTopLeftRadius: "20px",
+            }}>
+            <Table sx={{ minWidth: 60 }} aria-label="simple table">
+              <TableHeader tableData={tableData} />
+              {!loading && <CompanyTableBody
+                filledRows={currentData}
+                currentPage={currentPage}
+                itemsPerPage={itemsPerPage}
+              />}
+            </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {currentData.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No Account found.
+              </div>
+            )}
+          </TableContainer>
+        </Box>
+      </Box>
       <CustomPagination
         currentPage={currentPage}
         totalPages={totalPages}
@@ -294,21 +444,3 @@ function CompanyTableStack({
 }
 
 export default CompanyTableStack;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

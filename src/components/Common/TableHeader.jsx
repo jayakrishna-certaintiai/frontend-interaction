@@ -20,12 +20,13 @@ import { ContactContext } from "../../context/ContactContext";
 const headerCellStyle = {
   fontSize: "13px",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   whiteSpace: "nowrap",
   py: 1,
   textAlign: "left",
   position: "sticky",
   top: 0,
-  zIndex: 1,
+  zIndex: 10,
   backgroundColor: "#ececec",
   cursor: "pointer",
 };
@@ -34,7 +35,8 @@ const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
   position: "sticky",
   top: 0,
-  zIndex: 1,
+  zIndex: 10,
+  borderLeft: "1px solid #E4E4E4",
 };
 
 // Define colors

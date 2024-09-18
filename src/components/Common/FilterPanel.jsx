@@ -37,6 +37,9 @@ const styles = {
   drawerPaper: {
     "& .MuiDrawer-paper": {
       borderRadius: "20px 0px 0px 20px",
+      height: "72%",
+      marginTop: "15%",
+      borderRadius: "20px"
     },
   },
   label: {
@@ -567,10 +570,11 @@ function FilterPanel({
     }
     if (page === "company") {
       setClientFilters({
-        projectsCount: [1, 2000000],
-        billingCountry: "",
-        totalProjectCost: [1, 2000000],
-        totalRnDCost: [1, 2000000],
+        ...clientFilters,
+        projectsCount: [0, 500000],
+        billingCountry: [],
+        totalProjectCost: [0, 500000],
+        totalRnDCost: [0, 500000],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -724,7 +728,7 @@ function FilterPanel({
   };
   return (
     <Drawer
-      anchor="right"
+      anchor="left"
       open={open}
       onClose={handleClose}
       sx={styles.drawerPaper}
@@ -768,7 +772,7 @@ function FilterPanel({
           }}
         >
           {page === "project" && <ProjectsFilters clientData={clientList} getProjectSortParams={getProjectSortParams} projectSort={projectSort} />}
-          {(/*page === "project" ||*/ page === "company") && <AccountFilters clientData={clientList} getCompanySortParams={getCompanySortParams} companySort={companySort} />}
+          {(/*page === "project" ||*/ page === "company") && <AccountFilters clientData={clientList} />}
 
           {/* {page === "portfolio" && <PortfolioFilters clientData={clientList} />} */}
           {page === "document" && (
@@ -789,11 +793,11 @@ function FilterPanel({
         </Box>
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
-            <ActionButton
+            {/* <ActionButton
               label="Clear"
-              color="#FD5707"
+              color="#9F9F9F"
               onClick={clearFilters}
-            />
+            /> */}
           </Box>
           <Box
             sx={{
@@ -804,10 +808,15 @@ function FilterPanel({
             }}
           >
             <ActionButton
+              label="Clear"
+              color="#9F9F9F"
+              onClick={clearFilters}
+            />
+            {/* <ActionButton
               label="Cancel"
               color="#9F9F9F"
               onClick={handleClose}
-            />
+            /> */}
 
             <ActionButton
               label="Apply"
