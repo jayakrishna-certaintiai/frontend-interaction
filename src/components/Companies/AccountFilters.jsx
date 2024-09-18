@@ -42,7 +42,7 @@ const styles = {
             height: "72.5%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "14.8%",
+            marginTop: "11.5rem",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
@@ -71,6 +71,7 @@ const styles = {
         marginRight: '-2px',
         color: 'black',
         fontSize: '16px',
+        position: "sticky",
     },
     closeButton: {
         color: "#9F9F9F",
@@ -138,6 +139,8 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
     const [showTotalProjectCost, setShowTotalProjectCost] = useState(false);
     const [showRnDCost, setShowRnDCost] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+    const [projectsCountError, setProjectsCountError] = useState('');
+    const [positiveNumberError, setPositiveNumberError] = useState('');
     useEffect(() => {
         if (open) {
             document.body.style.overflow = "hidden"; // Disable background scroll
@@ -153,10 +156,26 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
     const handleFilterChange = ({ field, scale }) => (event, newValue) => {
         const value = newValue ?? event.target.value;
 
+        if (value < 0) {
+            setPositiveNumberError("Only positive num.");
+        } else {
+            setPositiveNumberError("");
+        }
+
         setClientFilters((prev) => {
             if (scale === "min" || scale === "max") {
                 const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
                 updatedField[scale === "min" ? 0 : 1] = value;
+
+                // Validation for min and max
+                const minValue = parseFloat(updatedField[0]);
+                const maxValue = parseFloat(updatedField[1]);
+
+                if (minValue && maxValue && minValue > maxValue) {
+                    setProjectsCountError("Max should be greater than Min");
+                } else {
+                    setProjectsCountError('');
+                }
 
                 return {
                     ...prev,
@@ -170,7 +189,6 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
             }
         });
     };
-
     useEffect(() => {
         setClientFilters(prev => ({
             ...prev,
@@ -344,6 +362,8 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
             totalProjectCost: [0, null],
             totalRnDCost: [0, null],
         });
+        setPositiveNumberError('');
+        setProjectsCountError('');
         onApplyFilters({});
         triggerClientClearFilters();
         setIsClientFilterApplied(false);
@@ -521,7 +541,8 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                 label="No. Of Projects"
                             />
                             <Collapse in={showProjectsCount}>
-                                <Box display="flex" gap={5}>
+                                {/* <Box display="flex" flexDirection="column" gap={3}> */}
+                                <Box display="flex" gap={3}>
                                     <TextField
                                         name="min"
                                         type="number"
@@ -535,6 +556,12 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                         InputLabelProps={{
                                             style: { width: '100%', marginTop: "-10px" },
                                         }}
+                                        error={!!positiveNumberError}
+                                        helperText={positiveNumberError || ""}
+                                        FormHelperTextProps={{
+                                            sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                        }}
+                                        sx={{ padding: '0px' }}
                                     />
                                     <TextField
                                         name="max"
@@ -547,8 +574,17 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                         InputProps={{
                                             sx: styles.textField,
                                         }}
+                                    // error={!!positiveNumberError}
+                                    // helperText={positiveNumberError || ""}
                                     />
                                 </Box>
+
+                                {projectsCountError && (
+                                    <Typography color="error" variant="body2">
+                                        {projectsCountError}
+                                    </Typography>
+                                )}
+                                {/* </Box> */}
                             </Collapse>
                             <FormControlLabel
                                 control={
@@ -568,7 +604,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                 label="Total Expense"
                             />
                             <Collapse in={showTotalProjectCost}>
-                                <Box display="flex" gap={5}>
+                                <Box display="flex" gap={3}>
                                     <TextField
                                         name="min"
                                         type="number"
@@ -582,6 +618,12 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                         InputLabelProps={{
                                             style: { width: '100%', marginTop: "-10px" },
                                         }}
+                                        error={!!positiveNumberError}
+                                        helperText={positiveNumberError || ""}
+                                        FormHelperTextProps={{
+                                            sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                        }}
+                                        sx={{ padding: '0px' }}
                                     />
                                     <TextField
                                         name="max"
@@ -596,6 +638,11 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                         }}
                                     />
                                 </Box>
+                                {projectsCountError && (
+                                    <Typography color="error" variant="body2">
+                                        {projectsCountError}
+                                    </Typography>
+                                )}
                             </Collapse>
                             <FormControlLabel
                                 control={
@@ -615,7 +662,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                 label="R&D Expense"
                             />
                             <Collapse in={showRnDCost}>
-                                <Box display="flex" gap={5}>
+                                <Box display="flex" gap={3}>
                                     <TextField
                                         name="min"
                                         type="number"
@@ -626,6 +673,12 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                         InputProps={{
                                             sx: styles.textField,
                                         }}
+                                        error={!!positiveNumberError}
+                                        helperText={positiveNumberError || ""}
+                                        FormHelperTextProps={{
+                                            sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                        }}
+                                        sx={{ padding: '0px' }}
                                     />
                                     <TextField
                                         name="max"
@@ -640,6 +693,11 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                         }}
                                     />
                                 </Box>
+                                {projectsCountError && (
+                                    <Typography color="error" variant="body2">
+                                        {projectsCountError}
+                                    </Typography>
+                                )}
                             </Collapse>
                         </AccordionDetails>
                     </Accordion>
