@@ -632,7 +632,7 @@ function TableIntro({
               </span>
             </span>
           )}
-        {/* {page === "company" &&
+        {page === "company" &&
           areFiltersApplied(appliedFilters) &&
           isClientFilterApplied && (
             <span>
@@ -651,7 +651,7 @@ function TableIntro({
                 Clear Filters
               </span>
             </span>
-          )} */}
+          )}
         {page === "workbench" &&
           areFiltersApplied(appliedFilters) &&
           isWorkbenchFilterApplied && (

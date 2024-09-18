@@ -16,9 +16,12 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
 import LocationFilter from "../FilterComponents/LocationFilter";
+import EmailsFilter from "../FilterComponents/EmailsFilter"
 import { Authorization_header } from "../../utils/helper/Constant";
 import CancelIcon from "@mui/icons-material/Cancel";
 import ActionButton from "../FilterComponents/ActionButton";
+import PhonesFilter from "../FilterComponents/PhonesFilters";
+import PrimaryContactsFilter from "../FilterComponents/PrimaryContactsFilter";
 
 const triangleStyle = {
     display: 'inline-block',
@@ -119,9 +122,18 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
         triggerClientClearFilters, } = useContext(ClientContext);
 
     const [company, setCompany] = useState(clientFilters.company);
-    const [billingCountry, setBillingCountry] = useState(clientFilters.billingCountry);
+    const [billingCountry, setBillingCountry] = useState(clientFilters.billingCountry || []);
+    const [emails, setEmails] = useState(clientFilters.emails || []);
+    const [phones, setPhones] = useState(clientFilters.phones || []);
+    const [primaryContacts, setPrimaryContacts] = useState(clientFilters.primaryContacts || []);
     const [billingCountryList, setBillingCountryList] = useState([]);
     const [showBillingCountry, setShowBillingCountry] = useState(false);
+    const [emailsList, setEmailsList] = useState([]);
+    const [showEmails, setShowEmails] = useState(false);
+    const [primaryContactsList, setPrimaryContactsList] = useState([]);
+    const [showPrimaryContacts, setShowPrimaryContacts] = useState(false);
+    const [phonesList, setPhonesList] = useState([]);
+    const [showPhones, setShowPhones] = useState(false);
     const [showProjectsCount, setShowProjectsCount] = useState(false);
     const [showTotalProjectCost, setShowTotalProjectCost] = useState(false);
     const [showRnDCost, setShowRnDCost] = useState(false);
@@ -179,12 +191,45 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
             company,
         }));
     }, [company, billingCountry]);
+    useEffect(() => {
+        setClientFilters(prev => ({
+            ...prev,
+            emails,
+            countryId: [
+                emailsList?.find((proj) => proj?.countryName === emails)?.countryId,
+            ],
+            company,
+        }));
+    }, [company, emails]);
+    useEffect(() => {
+        setClientFilters(prev => ({
+            ...prev,
+            phones,
+            countryId: [
+                phonesList?.find((proj) => proj?.countryName === phones)?.countryId,
+            ],
+            company,
+        }));
+    }, [company, phones]);
+    useEffect(() => {
+        setClientFilters(prev => ({
+            ...prev,
+            primaryContacts,
+            countryId: [
+                primaryContactsList?.find((proj) => proj?.countryName === primaryContacts)?.countryId,
+            ],
+            company,
+        }));
+    }, [company, primaryContacts]);
 
     useEffect(() => {
         setClientFilters(prev => ({
             ...prev,
             projectsCount: [0, 500000],
-            billingCountry: "",
+            billingCountry: [],
+            emails: [],
+            phones: [],
+            primaryContacts: [],
             totalProjectCost: [0, 500000],
             totalRnDCost: [0, 500000],
         }));
@@ -201,6 +246,9 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
         try {
             const response = await axios.get(url, Authorization_header());
             setBillingCountryList(response?.data?.data?.billingCountries);
+            setEmailsList(response?.data?.data?.emails);
+            setPhonesList(response?.data?.data?.phones);
+            setPrimaryContactsList(response?.data?.data?.primaryContacts);
         } catch (error) {
             console.error(error);
         }
@@ -212,15 +260,24 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
 
     useEffect(() => {
         if (clearClientFilterTrigger) {
-            setBillingCountry("");
+            setBillingCountry([]);
+            setEmails([]);
+            setPhones([]);
+            setPrimaryContacts([]);
             setCompany("");
             setClientFilters({
                 ...clientFilters,
                 projectsCount: [0, 500000],
-                billingCountry: "",
+                billingCountry: [],
+                emails: [],
+                phones: [],
+                primaryContacts: [],
                 totalProjectCost: [0, 500000],
                 totalRnDCost: [0, 500000],
             });
+            setEmails(false);
+            setPhones(false);
+            setPrimaryContacts(false);
             setShowBillingCountry(false);
             setShowProjectsCount(false);
             setShowTotalProjectCost(false);
@@ -231,6 +288,9 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
     useEffect(() => {
         const shouldFetchWithFiltersClient =
             clientFilters.billingCountry?.length > 0 ||
+            clientFilters.emails?.length > 0 ||
+            clientFilters.phones?.length > 0 ||
+            clientFilters.primaryContacts?.length > 0 ||
             clientFilters.projectsCount?.length > 0 ||
             clientFilters.totalProjectCost?.length > 0 ||
             clientFilters.totalRnDCost?.length > 0;
@@ -238,6 +298,15 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
             clientOptions = {
                 ...(clientFilters.billingCountry && {
                     billingCountry: clientFilters.billingCountry,
+                }),
+                ...(clientFilters.emails && {
+                    emails: clientFilters.emails,
+                }),
+                ...(clientFilters.phones && {
+                    phones: clientFilters.phones,
+                }),
+                ...(clientFilters.primaryContacts && {
+                    primaryContacts: clientFilters.primaryContacts,
                 }),
                 ...(clientFilters.projectsCount && {
                     minProjectsCount: clientFilters.projectsCount[0],
@@ -261,31 +330,31 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
         }
     }, [clientFilters]);
     const clearFilters = () => {
-        if (page === "company") {
-            setCompany("");
-            setBillingCountry("");
-            setShowBillingCountry(false);
-            setShowProjectsCount(false);
-            setShowTotalProjectCost(false);
-            setShowRnDCost(false);
-            setClientFilters({
-                ...clientFilters,
-                projectsCount: [0, 500000],
-                billingCountry: "",
-                totalProjectCost: [0, 500000],
-                totalRnDCost: [0, 500000],
-            });
-
-            onApplyFilters({});
-            triggerClientClearFilters();
-            setIsClientFilterApplied(false);
-        }
+        setCompany("");
+        setBillingCountry([]);
+        setEmails([]);
+        setPhones([]);
+        setPrimaryContacts([]);
+        setClientFilters({
+            ...clientFilters,
+            billingCountry: [],
+            phones: [],
+            primaryContacts: [],
+            projectsCount: [0, 500000],
+            totalProjectCost: [0, 500000],
+            totalRnDCost: [0, 500000],
+        });
+        onApplyFilters({});
+        triggerClientClearFilters();
+        setIsClientFilterApplied(false);
     };
-
     const applyFilters = () => {
         const filters = {
             ...(company && { company }),
-            ...(billingCountry && { billingCountry }),
+            ...(billingCountry.length > 0 && { billingCountry }),
+            ...(emails.length > 0 && { emails }),
+            ...(phones.length > 0 && { phones }),
+            ...(primaryContacts.length > 0 && { primaryContacts }),
             ...(clientFilters.projectsCount && {
                 minProjectsCount: clientFilters.projectsCount[0],
                 maxProjectsCount: clientFilters.projectsCount[1],
@@ -337,34 +406,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                         }}
                         expanded={isAccordionOpen}
                     >
-                        {/* <AccordionSummary
-                            aria-controls="panel1a-content"
-                            id="panel1a-header"
-                            onClick={() => setIsAccordionOpen(!isAccordionOpen)}
-                            sx={styles.accordionSummary}
-                        >
-                            <Box
-                                sx={{
-                                    ...triangleStyle,
-                                    transform: isAccordionOpen ? 'rotate(180deg)' : 'rotate(90deg)',
-                                    borderBottomColor: isAccordionOpen ? 'black' : 'black',
-                                    height: "10px",
-                                    marginTop: "18px",
-                                }}
-                            />
-                            <Typography
-                                sx={{
-                                    color: 'black',
-                                    fontSize: '16px',
-                                    '&:hover': { color: '#00A398' },
-                                    marginTop: "12px",
-                                }}
-                            >
-                                Filter by Fields
-                            </Typography>
-                        </AccordionSummary> */}
                         <AccordionDetails sx={styles.accordionDetails}>
-                            {/* Billing Country with checkbox */}
                             <FormControlLabel
                                 control={
                                     <Checkbox
@@ -389,8 +431,78 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     setBillingCountry={setBillingCountry}
                                 />
                             </Collapse>
-
-                            {/* Projects Count Slider with checkbox */}
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={showEmails}
+                                        onChange={() => setShowEmails(prev => !prev)}
+                                        sx={{
+                                            '&.Mui-checked': {
+                                                color: '#00A398',
+                                            },
+                                            '& .MuiSvgIcon-root': {
+                                                fontSize: 20,
+                                            },
+                                        }}
+                                    />
+                                }
+                                label="Email Address"
+                            />
+                            <Collapse in={showEmails}>
+                                <EmailsFilter
+                                    emails={emails}
+                                    emailsList={emailsList}
+                                    setEmails={setEmails}
+                                />
+                            </Collapse>
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={showPhones}
+                                        onChange={() => setShowPhones(prev => !prev)}
+                                        sx={{
+                                            '&.Mui-checked': {
+                                                color: '#00A398',
+                                            },
+                                            '& .MuiSvgIcon-root': {
+                                                fontSize: 20,
+                                            },
+                                        }}
+                                    />
+                                }
+                                label="Phone"
+                            />
+                            <Collapse in={showPhones}>
+                                <PhonesFilter
+                                    phones={phones}
+                                    phonesList={phonesList}
+                                    setPhones={setPhones}
+                                />
+                            </Collapse>
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={showPrimaryContacts}
+                                        onChange={() => setShowPrimaryContacts(prev => !prev)}
+                                        sx={{
+                                            '&.Mui-checked': {
+                                                color: '#00A398',
+                                            },
+                                            '& .MuiSvgIcon-root': {
+                                                fontSize: 20,
+                                            },
+                                        }}
+                                    />
+                                }
+                                label="Primary Contacts"
+                            />
+                            <Collapse in={showPrimaryContacts}>
+                                <PrimaryContactsFilter
+                                    primaryContacts={primaryContacts}
+                                    primaryContactsList={primaryContactsList}
+                                    setPrimaryContacts={setPrimaryContacts}
+                                />
+                            </Collapse>
                             <FormControlLabel
                                 control={
                                     <Checkbox
@@ -427,7 +539,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     <TextField
                                         name="max"
                                         type="number"
-                                        value={clientFilters.projectsCount[1] || ''}
+                                        value={clientFilters.projectsCount[0] || ''}
                                         onChange={handleFilterChange({ field: "projectsCount", scale: "max" })}
                                         fullWidth
                                         placeholder="Max Value"
@@ -438,8 +550,6 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     />
                                 </Box>
                             </Collapse>
-
-                            {/* Total Project Cost Slider with checkbox */}
                             <FormControlLabel
                                 control={
                                     <Checkbox
@@ -487,8 +597,6 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     />
                                 </Box>
                             </Collapse>
-
-                            {/* R&D Cost Slider with checkbox */}
                             <FormControlLabel
                                 control={
                                     <Checkbox
@@ -522,7 +630,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     <TextField
                                         name="max"
                                         type="number"
-                                        value={clientFilters.totalRnDCost[1] || ''}
+                                        value={clientFilters.totalRnDCost[0] || ''}
                                         onChange={handleFilterChange({ field: "totalRnDCost", scale: "max" })}
                                         fullWidth
                                         placeholder="Max Value"

@@ -14,7 +14,9 @@ export const ClientProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [clientFilters, setClientFilters] = useState({
-    billingCountry: "",
+    billingCountry: [],
+    emails: [],
+    phones: [],
     projectsCount: [0, 500000],
     totalProjectCost: [0, 500000],
     totalRnDCost: [0, 500000],
@@ -64,8 +66,17 @@ export const ClientProvider = ({ children }) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
 
-    if (options.billingCountry) {
-      queryParams.append("billingCountry", options.billingCountry);
+    if (options.billingCountry && Array?.isArray(options.billingCountry) && options.billingCountry.length > 0) {
+      queryParams.append("billingCountries", JSON.stringify(options.billingCountry));
+    }
+    if (options.emails && Array?.isArray(options.emails) && options.emails.length > 0) {
+      queryParams.append("emails", JSON.stringify(options.emails));
+    }
+    if (options.phones && Array?.isArray(options.phones) && options.phones.length > 0) {
+      queryParams.append("phones", JSON.stringify(options.phones));
+    }
+    if (options.primaryContacts && Array?.isArray(options.primaryContacts) && options.primaryContacts.length > 0) {
+      queryParams.append("primaryContacts", JSON.stringify(options.primaryContacts));
     }
     if (options.minProjectsCount != null && options.minProjectsCount > 1)
       queryParams.append("minTotalProjects", options.minProjectsCount);
