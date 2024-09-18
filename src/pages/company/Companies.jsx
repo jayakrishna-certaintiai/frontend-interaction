@@ -54,11 +54,20 @@ function Companies() {
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
-      clientFilters.billingCountry.length > 0;
+      clientFilters.billingCountry.length > 0 ||
+      clientFilters.emails.length > 0 ||
+      clientFilters.phones.length > 0;
+
     if (shouldFetchWithFiltersClient) {
       let clientOptions = {
-        ...(clientFilters.billingCountry && {
+        ...(clientFilters.billingCountry.length > 0 && {
           billingCountry: clientFilters.billingCountry,
+        }),
+        ...(clientFilters.emails.length > 0 && {
+          emails: clientFilters.emails,
+        }),
+        ...(clientFilters.phones.length > 0 && {
+          phones: clientFilters.phones,
         }),
         ...(clientFilters.projectsCount && {
           minProjectsCount: clientFilters.projectsCount[0],
@@ -75,7 +84,6 @@ function Companies() {
       fetchClientData();
     }
   }, [currentState, Authorization_header]);
-
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
@@ -117,6 +125,8 @@ function Companies() {
     MinimumProjects: clientFilters.projectsCount ? clientFilters.projectsCount[0] : null,
     MaximumProjects: clientFilters.projectsCount ? clientFilters.projectsCount[1] : null,
     BillingAddress: clientFilters.billingCountry || null,
+    Emails: clientFilters.emails || null,
+    Phones: clientFilters.phones || null,
     MinimumTotalProjectCost: clientFilters.totalProjectCost ? clientFilters.totalProjectCost[0] : null,
     MaximimTotalProjectCost: clientFilters.totalProjectCost ? clientFilters.totalProjectCost[1] : null,
     MinimumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[0] : null,

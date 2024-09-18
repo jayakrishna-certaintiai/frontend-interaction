@@ -571,10 +571,10 @@ function FilterPanel({
     if (page === "company") {
       setClientFilters({
         ...clientFilters,
-        projectsCount: [0, 500000],
+        projectsCount: [0, null],
         billingCountry: [],
-        totalProjectCost: [0, 500000],
-        totalRnDCost: [0, 500000],
+        totalProjectCost: [0, null],
+        totalRnDCost: [0, null],
       });
       onApplyFilters({});
       triggerClientClearFilters();

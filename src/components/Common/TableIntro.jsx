@@ -315,10 +315,10 @@ function TableIntro({
     if (page === "company") {
       setClientFilters({
         type: "",
-        projectsCount: [0, 500000],
+        projectsCount: [0, null],
         billingCountry: [],
-        totalProjectCost: [0, 500000],
-        totalRnDCost: [0, 500000],
+        totalProjectCost: [0, null],
+        totalRnDCost: [0, null],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -633,7 +633,7 @@ function TableIntro({
               </span>
             </span>
           )}
-        {/* {page === "company" &&
+        {page === "company" &&
           areFiltersApplied(appliedFilters) &&
           isClientFilterApplied && (
             <span>
@@ -652,7 +652,7 @@ function TableIntro({
                 Clear Filters
               </span>
             </span>
-          )} */}
+          )}
         {page === "workbench" &&
           areFiltersApplied(appliedFilters) &&
           isWorkbenchFilterApplied && (
