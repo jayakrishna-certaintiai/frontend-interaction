@@ -225,13 +225,13 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
     useEffect(() => {
         setClientFilters(prev => ({
             ...prev,
-            projectsCount: [0, 500000],
+            projectsCount: [0, null],
             billingCountry: [],
             emails: [],
             phones: [],
             primaryContacts: [],
-            totalProjectCost: [0, 500000],
-            totalRnDCost: [0, 500000],
+            totalProjectCost: [0, null],
+            totalRnDCost: [0, null],
         }));
     }, []);
 
@@ -267,17 +267,17 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
             setCompany("");
             setClientFilters({
                 ...clientFilters,
-                projectsCount: [0, 500000],
+                projectsCount: [0, null],
                 billingCountry: [],
                 emails: [],
                 phones: [],
                 primaryContacts: [],
-                totalProjectCost: [0, 500000],
-                totalRnDCost: [0, 500000],
+                totalProjectCost: [0, null],
+                totalRnDCost: [0, null],
             });
-            setEmails(false);
-            setPhones(false);
-            setPrimaryContacts(false);
+            setShowEmails(false);
+            setShowPhones(false);
+            setShowPrimaryContacts(false);
             setShowBillingCountry(false);
             setShowProjectsCount(false);
             setShowTotalProjectCost(false);
@@ -340,9 +340,9 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
             billingCountry: [],
             phones: [],
             primaryContacts: [],
-            projectsCount: [0, 500000],
-            totalProjectCost: [0, 500000],
-            totalRnDCost: [0, 500000],
+            projectsCount: [0, null],
+            totalProjectCost: [0, null],
+            totalRnDCost: [0, null],
         });
         onApplyFilters({});
         triggerClientClearFilters();
@@ -539,7 +539,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     <TextField
                                         name="max"
                                         type="number"
-                                        value={clientFilters.projectsCount[0] || ''}
+                                        value={clientFilters.projectsCount[1] || ''}
                                         onChange={handleFilterChange({ field: "projectsCount", scale: "max" })}
                                         fullWidth
                                         placeholder="Max Value"
@@ -586,7 +586,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     <TextField
                                         name="max"
                                         type="number"
-                                        value={clientFilters.totalProjectCost[0] || ''}
+                                        value={clientFilters.totalProjectCost[1] || ''}
                                         onChange={handleFilterChange({ field: "totalProjectCost", scale: "max" })}
                                         fullWidth
                                         placeholder="Max Value"
@@ -630,7 +630,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     <TextField
                                         name="max"
                                         type="number"
-                                        value={clientFilters.totalRnDCost[0] || ''}
+                                        value={clientFilters.totalRnDCost[1] || ''}
                                         onChange={handleFilterChange({ field: "totalRnDCost", scale: "max" })}
                                         fullWidth
                                         placeholder="Max Value"
