@@ -525,7 +525,7 @@ function FilterPanel({
       setClientFilters({
         ...clientFilters,
         projectsCount: [0, 500000],
-        billingCountry: "",
+        billingCountry: [],
         totalProjectCost: [0, 500000],
         totalRnDCost: [0, 500000],
       });

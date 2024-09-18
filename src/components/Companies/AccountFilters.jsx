@@ -115,7 +115,8 @@ const styles = {
 };
 
 function AccountFilters({ clientData, handleClose, open, page, documentType, onApplyFilters }) {
-    const { clientFilters, setClientFilters, clearClientFilterTrigger } = useContext(ClientContext);
+    const { clientFilters, setClientFilters, clearClientFilterTrigger, setIsClientFilterApplied,
+        triggerClientClearFilters, } = useContext(ClientContext);
 
     const [company, setCompany] = useState(clientFilters.company);
     const [billingCountry, setBillingCountry] = useState(clientFilters.billingCountry);
@@ -192,14 +193,14 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
     const fetchBillingCountryList = async () => {
         let url;
         if (clientFilters.companyId) {
-            url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country?companyIds=${JSON.stringify(clientFilters.companyId)}`;
+            url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-filter-values?companyIds=${JSON.stringify(clientFilters.companyId)}`;
         } else {
-            url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country`;
+            url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-filter-values`;
         }
 
         try {
             const response = await axios.get(url, Authorization_header());
-            setBillingCountryList(response?.data?.data);
+            setBillingCountryList(response?.data?.data?.billingCountries);
         } catch (error) {
             console.error(error);
         }
@@ -226,6 +227,85 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
             setShowRnDCost(false);
         }
     }, [clearClientFilterTrigger]);
+    let clientOptions;
+    useEffect(() => {
+        const shouldFetchWithFiltersClient =
+            clientFilters.billingCountry?.length > 0 ||
+            clientFilters.projectsCount?.length > 0 ||
+            clientFilters.totalProjectCost?.length > 0 ||
+            clientFilters.totalRnDCost?.length > 0;
+        if (shouldFetchWithFiltersClient) {
+            clientOptions = {
+                ...(clientFilters.billingCountry && {
+                    billingCountry: clientFilters.billingCountry,
+                }),
+                ...(clientFilters.projectsCount && {
+                    minProjectsCount: clientFilters.projectsCount[0],
+                }),
+                ...(clientFilters.projectsCount && {
+                    maxProjectsCount: clientFilters.projectsCount[1],
+                }),
+                ...(clientFilters.totalProjectCost && {
+                    minTotalExpense: clientFilters.totalProjectCost[0],
+                }),
+                ...(clientFilters.totalProjectCost && {
+                    maxTotalExpense: clientFilters.totalProjectCost[1],
+                }),
+                ...(clientFilters.totalRnDCost && {
+                    minTotalRnDExpense: clientFilters.totalRnDCost[0],
+                }),
+                ...(clientFilters.totalRnDCost && {
+                    maxTotalRnDExpense: clientFilters.totalRnDCost[1],
+                }),
+            };
+        }
+    }, [clientFilters]);
+    const clearFilters = () => {
+        if (page === "company") {
+            setCompany("");
+            setBillingCountry("");
+            setShowBillingCountry(false);
+            setShowProjectsCount(false);
+            setShowTotalProjectCost(false);
+            setShowRnDCost(false);
+            setClientFilters({
+                ...clientFilters,
+                projectsCount: [0, 500000],
+                billingCountry: "",
+                totalProjectCost: [0, 500000],
+                totalRnDCost: [0, 500000],
+            });
+
+            onApplyFilters({});
+            triggerClientClearFilters();
+            setIsClientFilterApplied(false);
+        }
+    };
+
+    const applyFilters = () => {
+        const filters = {
+            ...(company && { company }),
+            ...(billingCountry && { billingCountry }),
+            ...(clientFilters.projectsCount && {
+                minProjectsCount: clientFilters.projectsCount[0],
+                maxProjectsCount: clientFilters.projectsCount[1],
+            }),
+            ...(clientFilters.totalProjectCost && {
+                minTotalExpense: clientFilters.totalProjectCost[0],
+                maxTotalExpense: clientFilters.totalProjectCost[1],
+            }),
+            ...(clientFilters.totalRnDCost && {
+                minTotalRnDExpense: clientFilters.totalRnDCost[0],
+                maxTotalRnDExpense: clientFilters.totalRnDCost[1],
+            }),
+        };
+
+        onApplyFilters(filters);
+    };
+    const handleApplyFilters = (filters) => {
+        console.log("Applied Filters..:", filters);
+        // Your logic to apply the filters
+    };
 
     return (
         <Drawer
@@ -396,7 +476,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                                     <TextField
                                         name="max"
                                         type="number"
-                                        value={clientFilters.totalProjectCost[1] || ''}
+                                        value={clientFilters.totalProjectCost[0] || ''}
                                         onChange={handleFilterChange({ field: "totalProjectCost", scale: "max" })}
                                         fullWidth
                                         placeholder="Max Value"
@@ -460,16 +540,17 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                     <ActionButton
                         label="Clear"
                         color={styles.clearButton.color}
-                        onClick={() => {
-                            // Clear filters logic
-                        }}
+                        onClick={clearFilters}
                     />
+                    {/* <ActionButton
+              label="Cancel"
+              color="#9F9F9F"
+              onClick={handleClose}
+            /> */}
                     <ActionButton
                         label="Apply"
                         color={styles.applyButton.color}
-                        onClick={() => {
-                            onApplyFilters(); // Assuming this is the method to apply filters
-                        }}
+                        onClick={applyFilters} // Updated to use applyFilters
                     />
                 </Box>
             </Box>
