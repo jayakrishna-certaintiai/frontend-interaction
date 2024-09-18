@@ -62,8 +62,9 @@ const styles = {
         borderBottom: "1px solid #E4E4E4",
         borderTop: "1px solid #E4E4E4",
         px: 2,
-        height: "35px",
+        height: "40px",
         justifyContent: "space-between",
+        backgroundColor: "#ececec",
     },
     title: {
         fontWeight: "500",
@@ -71,6 +72,7 @@ const styles = {
         marginRight: '-2px',
         color: 'black',
         fontSize: '16px',
+        backgroundColor: "#ececec",
     },
     closeButton: {
         color: "#9F9F9F",
@@ -371,10 +373,10 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
 
         onApplyFilters(filters);
     };
-    // const handleApplyFilters = (filters) => {
-    //     
-    //     // Your logic to apply the filters
-    // };
+    const handleApplyFilters = (filters) => {
+        console.log("Applied Filters..:", filters);
+        // Your logic to apply the filters
+    };
 
     return (
         <Drawer
