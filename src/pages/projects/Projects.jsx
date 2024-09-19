@@ -5,6 +5,8 @@ import BarChart from "../../components/Common/BarChart";
 import ProjectsTableStack from "../../components/Projects/ProjectsTableStack";
 import { BaseURL } from "../../constants/Baseurl";
 import { ProjectContext } from "../../context/ProjectContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import toast, { Toaster } from "react-hot-toast";
 import {
   DiffBwDays,
   createObjectFromArray,
@@ -34,7 +36,9 @@ const layoutBoxStyle = {
 };
 
 function Projects() {
-  const { projects, fetchProjects } = useContext(ProjectContext);
+  const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied, currentState,
+    setCurrentState,
+    loading } = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
   const [projectTtc, setProjectTtc] = useState(null);
   const [projectUnc, setProjectUnc] = useState(null);
@@ -46,6 +50,53 @@ function Projects() {
   const { fetchProjectsSheets, projectsSheets } = useContext(SheetsContext);
   const [selectedTab, setSelectedTab] = useState("");
   // const [sheets, setSheets] = useState("");
+
+  let projectsOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState.companyId?.length > 0 ||
+      projectFilterState.portfolioId?.length > 0 ||
+      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.totalExpense?.length > 0 ||
+      projectFilterState.rndExpense?.length > 0 ||
+      projectFilterState.rndPotential?.length > 0;
+
+    if (shouldFetchWithFiltersProjects) {
+      projectsOptions = {
+        ...(projectFilterState.companyId?.length > 0 && {
+          companyId: projectFilterState.companyId,
+        }),
+        ...(projectFilterState.portfolioId?.length > 0 && {
+          portfolioId: projectFilterState.portfolioId,
+        }),
+        ...(projectFilterState.accountingYear?.length > 0 && {
+          accountingYear: projectFilterState.accountingYear,
+        }),
+        ...(projectFilterState.totalExpense && {
+          minTotalExpense: projectFilterState.totalExpense[0],
+        }),
+        ...(projectFilterState.totalExpense && {
+          maxTotalExpense: projectFilterState.totalExpense[1],
+        }),
+        ...(projectFilterState.rndExpense && {
+          minRnDExpense: projectFilterState.rndExpense[0],
+        }),
+        ...(projectFilterState.rndExpense && {
+          maxRnDExpense: projectFilterState.rndExpense[1],
+        }),
+        ...(projectFilterState.rndPotential && {
+          minRnDPotential: projectFilterState.rndPotential[0],
+        }),
+        ...(projectFilterState.rndPotential && {
+          maxRnDPotential: projectFilterState.rndPotential[1],
+        }),
+      };
+      fetchProjects(projectsOptions);
+    }
+    else {
+      fetchProjects();
+    }
+  }, [projectFilterState, currentState, Authorization_header]);
 
   const fetchProjectKPIData = async () => {
     try {
@@ -65,13 +116,48 @@ function Projects() {
     }
   };
 
+  useEffect(() => {
+    fetchProjectKPIData();
+    setCurrentState(
+      // (pinnedObject && pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Accounts")
+      (pinnedObject) => {
+        if (pinnedObject && pinnedObject?.CLNT && pinnedObject?.CLNT === "RV") {
+          return "Recently Viewed";
+        } else {
+          return "All Projects";
+        }
+      }
+    );
+  }, [Authorization_header]);
+
+  const appliedFilters = {
+    Clients: projectFilterState.company,
+    Projects: projectFilterState.project,
+    AccountingYear: projectFilterState.accYear,
+    MinTotalExpense: projectFilterState.totalExpense[0],
+    MaxTotalExpense: projectFilterState.totalExpense[1],
+    MinRnDExpense: projectFilterState.rndExpense[0],
+    MaxRnDExpense: projectFilterState.rndExpense[1],
+    MinRnDPotential: projectFilterState.rndPotential[0],
+    MaxRnDPotential: projectFilterState.rndPotential[1],
+  };
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchProjects(filters);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
+
+
   const getSelectedTab = (tabName) => {
     setSelectedTab(tabName);
   }
 
   useEffect(() => {
     if (selectedTab === "Uploaded Sheets") {
-    fetchProjectsSheets();
+      fetchProjectsSheets();
     } else if (selectedTab === "All Projects") {
       fetchProjects();
     }
@@ -126,9 +212,12 @@ function Projects() {
           }}
         >
           <ProjectsTableStack
+            loading={loading}
             latestUpdateTime={latestUpdateTime?.difference}
             getSelectedTab={getSelectedTab}
             projectsSheets={projectsSheets}
+            onApplyFilters={applyFiltersAndFetch}
+            appliedFilters={appliedFilters}
           />
         </Paper>
       )}

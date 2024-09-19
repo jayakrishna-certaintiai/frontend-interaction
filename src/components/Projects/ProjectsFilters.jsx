@@ -8,6 +8,12 @@ import {
   MenuItem,
   Select,
   Typography,
+  Drawer,
+  IconButton,
+  FormControlLabel,
+  Checkbox,
+  Collapse,
+  TextField,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import axios from "axios";
@@ -19,32 +25,190 @@ import CompanySelector from "../FilterComponents/CompanySelector";
 import ActionButton from "../FilterComponents/ActionButton";
 import { ClientContext } from "../../context/ClientContext";
 import SliderInput from "../FilterComponents/SliderInput";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { FilterListContext } from "../../context/FiltersListContext";
+import { Authorization_header } from "../../utils/helper/Constant";
+import SpocNameFilters from "../FilterComponents/SpocNameFilters";
+import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 // import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 
-function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
+const triangleStyle = {
+  display: 'inline-block',
+  width: 0,
+  height: 0,
+  marginTop: "5px",
+  marginRight: '10px',
+  borderLeft: '8px solid transparent',
+  borderRight: '8px solid transparent',
+  borderBottom: '12px solid black',
+  transition: 'transform 0.3s ease',
+};
+
+const styles = {
+  drawerPaper: {
+    "& .MuiDrawer-paper": {
+      // borderRadius: "20px",
+      height: "72.5%",
+      display: "flex",
+      flexDirection: "column",
+      marginTop: "12.6rem",
+      marginLeft: "20px",
+      borderBottom: "1px solid #E4E4E4",
+      borderTopLeftRadius: "20px",
+      borderTopRightRadius: "20px",
+      borderLeft: "1px solid #E4E4E4",
+    },
+  },
+  drawerContainer: {
+    display: "flex",
+    flexDirection: "column",
+    flex: 10,
+    marginTop: "-0%",
+    width: "17rem"
+  },
+  header: {
+    display: "flex",
+    alignItems: "center",
+    borderBottom: "1px solid #E4E4E4",
+    borderTop: "1px solid #E4E4E4",
+    px: 2,
+    height: "35px",
+    justifyContent: "space-between",
+  },
+  title: {
+    fontWeight: "500",
+    textTransform: "capitalize",
+    marginRight: '-2px',
+    color: 'black',
+    fontSize: '16px',
+    position: "sticky",
+  },
+  closeButton: {
+    color: "#9F9F9F",
+    "&:hover": { color: "#FD5707" },
+    marginRight: "-15px"
+  },
+  accordion: {
+    flex: 1,
+    overflow: 'auto',
+    backgroundColor: 'transparent',
+  },
+  accordionSummary: {
+    display: 'flex',
+    alignItems: 'center',
+    cursor: 'pointer',
+    backgroundColor: 'transparent',
+    '&:hover': { backgroundColor: '#03A69B1A' },
+    padding: '10px',
+    marginTop: "-20px"
+  },
+  accordionDetails: {
+    overflowX: 'hidden',
+  },
+  footer: {
+    display: "flex",
+    justifyContent: "flex-end",
+    padding: "16px",
+    borderTop: "1px solid #E4E4E4",
+    marginTop: "1px",
+    gap: 1,
+  },
+  textField: {
+    fontSize: '0.82rem',
+    padding: '2px 0px',
+    height: '32px',
+    width: "100px",
+    borderRadius: "20px",
+  },
+  applyButton: {
+    color: "#00A398",
+  },
+  clearButton: {
+    color: "#9F9F9F",
+  },
+};
+
+function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, getProjectSortParams, projectSort }) {
   const {
     projectFilterState,
     setProjectFilterState,
     clearProjectFilterTrigger,
+    setIsProjectFilterApplied,
+    triggerProjectClearFilters
   } = useContext(ProjectContext);
   const [company, setCompany] = useState(projectFilterState.company);
+  const [showCompany, setShowCompany] = useState(false);
   const [project, setProject] = useState(projectFilterState.project);
+  const [projectList, setProjectList] = useState([]);
+  const [showProject, setShowProject] = useState(false);
+  const [spocName, setSpocName] = useState(projectFilterState.spocName);
+  const [spocNameList, setSpocNameList] = useState([]);
+  const [showSpocName, setShowSpocName] = useState(false);
+  const [spocEmail, setSpocEmail] = useState(projectFilterState.spocEmail);
+  const [spocEmailList, setSpocEmailList] = useState([]);
+  const [showSpocEmail, setShowSpocEmail] = useState(false);
   const [accYear, setAccYear] = useState(projectFilterState.accYear);
-  // const [portfolioList, setPortfolioList] = useState([]);
-  const [sortField, setSortField] = useState("");
-  const [sortOrder, setSortOrder] = useState("");
-  const handleFilterChange = (field) => (event, newValue) => {
-    const value = newValue ?? event?.target?.value;
-    setProjectFilterState({
-      ...projectFilterState,
-      [field]: value,
-    });
-  };
-
+  const [accountingYearList, setAccountingYearList] = useState([]);
+  const [showAccountingYear, setShowAccountingYear] = useState(false);
+  const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+  const [projectsCountError, setProjectsCountError] = useState('');
+  const [positiveNumberError, setPositiveNumberError] = useState('');
+  const { clientList } = useContext(FilterListContext);
+  const [showTotalExpense, setShowTotalExpense] = useState(false);
+  const [showRnDExpense, setShowRnDExpense] = useState(false);
+  const [showRnDPotential, setShowRnDPotential] = useState(false);
 
   useEffect(() => {
-    getProjectSortParams({ sortField: sortField, sortOrder: sortOrder })
-  }, [sortField, sortOrder])
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+  }, [open]);
+  const handleFilterChange = ({ field, scale }) => (event, newValue) => {
+    const value = newValue ?? event.target.value;
+
+    if (value < 0) {
+      setPositiveNumberError("Only positive num.");
+    } else {
+      setPositiveNumberError("");
+    }
+    setProjectFilterState((prev) => {
+      if (scale === "min" || scale === "max") {
+        const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
+        updatedField[scale === "min" ? 0 : 1] = value;
+
+        // Validation for min and max
+        const minValue = parseFloat(updatedField[0]);
+        const maxValue = parseFloat(updatedField[1]);
+
+        if (minValue && maxValue && minValue > maxValue) {
+          setProjectsCountError("Max should be greater than Min");
+        } else {
+          setProjectsCountError('');
+        }
+
+        return {
+          ...prev,
+          [field]: updatedField
+        };
+      } else {
+        return {
+          ...prev,
+          [field]: value
+        };
+      }
+    });
+
+  };
+  // const handleFilterChange = (field) => (event, newValue) => {
+  //   const value = newValue ?? event?.target?.value;
+  //   setProjectFilterState({
+  //     ...projectFilterState,
+  //     [field]: value,
+  //   });
+  // };
+
 
   useEffect(() => {
     setProjectFilterState({
@@ -57,165 +221,503 @@ function ProjectsFilters({ clientData, getProjectSortParams, projectSort }) {
     });
   }, [company]);
 
-  // useEffect(() => {
-  //   setProjectFilterState({
-  //     ...projectFilterState,
-  //     portfolioId: [
-  //       portfolioList?.find((proj) => proj?.name === project)?.portfolioId,
-  //     ],
-  //     project: project,
-  //   });
-  // }, [project]);
+  useEffect(() => {
+    setProjectFilterState({
+      ...projectFilterState,
+      spocNameId: [
+        spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId,
+      ],
+      spocName: spocName,
+    });
+  }, [company, spocName]);
+
+  useEffect(() => {
+    setProjectFilterState({
+      ...projectFilterState,
+      spocEmailId: [
+        spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId,
+      ],
+      spocEmail: spocEmail,
+    });
+  }, [company, spocEmail]);
 
   useEffect(() => {
     setProjectFilterState({
       ...projectFilterState,
       accountingYear: accYear === "" ? [] : [accYear],
       accYear: accYear,
+      spocEmail: [],
+      spocName: [],
     });
   }, [accYear]);
 
-  // const fetchPortfolioList = async () => {
-  //   let url;
-  //   if (projectFilterState.companyId?.length > 0) {
-  //     url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-  //       "userid"
-  //     )}/get-portfolios?companyIds=${JSON.stringify(
-  //       projectFilterState.companyId
-  //     )}`;
-  //   } else {
-  //     url = `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-  //       "userid"
-  //     )}/get-portfolios`;
-  //   }
+  const fetchProjectsList = async () => {
+    // let url;
+    // if (projectFilterState.companyId?.length > 0) {
+    //   url = `${BaseURL}/api/v1/project/get-projects-filter-values?companyIds=${JSON.stringify(
+    //     projectFilterState.companyId
+    //   )}`;
+    // } else {
+    //   url = `${BaseURL}/api/v1/project/get-projects-filter-values`;
+    // }
 
-  //   try {
-  //     const response = await axios.get(url);
-  //     setPortfolioList(response?.data?.data);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
+    // try {
+    //   const response = await axios.get(url);
+    //   // setEmailList(response?.data?.data);
+    // } catch (error) {
+    //   console.error(error);
+    // }
+    try {
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/get-projects-filter-values`;
+      const response = await axios.get(url, Authorization_header());
+      const data = response?.data?.data || {};
+      setCompany(data?.companies || []);
+      setSpocNameList(data?.spocNames || []);
+      setSpocEmailList(data?.spocEmails || []);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
-  // useEffect(() => {
-  //   fetchPortfolioList();
-  // }, [projectFilterState.companyId]);
+  useEffect(() => {
+    fetchProjectsList();
+  }, [projectFilterState.companyId]);
 
   useEffect(() => {
     if (clearProjectFilterTrigger) {
-      setCompany("");
-      setProject("");
-      setAccYear("");
-      setSortField("");
-      setSortOrder("");
+      setCompany([]);
+      setProject([]);
+      setAccYear([]);
+      setSpocName([]);
+      setSpocEmail([]);
       setProjectFilterState({
         companyId: [],
         portfolioId: [],
         accountingYear: [],
-        accYear: "",
-        company: "",
-        project: "",
-        totalExpense: [0, 100000],
-        rndExpense: [0, 100000],
+        accYear: [],
+        company: [],
+        project: [],
+        spocName: [],
+        spocEmail: [],
+        totalExpense: [0, null],
+        rndExpense: [0, null],
         rndPotential: [0, 100],
       });
     }
   }, [clearProjectFilterTrigger]);
 
+  let projectsOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState.companyId?.length > 0 ||
+      projectFilterState.spocName?.length > 0 ||
+      projectFilterState.spocEmail?.length > 0 ||
+      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.totalExpense?.length > 0 ||
+      projectFilterState.rndExpense?.length > 0 ||
+      projectFilterState.rndPotential?.length > 0;
+    if (shouldFetchWithFiltersProjects) {
+      projectsOptions = {
+        ...(projectFilterState.companyId?.length > 0 && {
+          companyId: projectFilterState.companyId,
+        }),
+        ...(projectFilterState.spocName?.length > 0 && {
+          spocName: projectFilterState.spocName,
+        }),
+        ...(projectFilterState.spocEmail?.length > 0 && {
+          spocEmail: projectFilterState.spocEmail,
+        }),
+        ...(projectFilterState.accountingYear?.length > 0 && {
+          accountingYear: projectFilterState.accountingYear,
+        }),
+        ...(projectFilterState.totalExpense && {
+          minTotalExpense: projectFilterState.totalExpense[0],
+        }),
+        ...(projectFilterState.totalExpense && {
+          maxTotalExpense: projectFilterState.totalExpense[1],
+        }),
+        ...(projectFilterState.rndExpense && {
+          minRnDExpense: projectFilterState.rndExpense[0],
+        }),
+        ...(projectFilterState.rndExpense && {
+          maxRnDExpense: projectFilterState.rndExpense[1],
+        }),
+        ...(projectFilterState.rndPotential && {
+          minRnDPotential: projectFilterState.rndPotential[0],
+        }),
+        ...(projectFilterState.rndPotential && {
+          maxRnDPotential: projectFilterState.rndPotential[1],
+        }),
+      };
+    }
+  }, [projectFilterState]);
+
+  const clearFilters = () => {
+    if (page === "project") {
+      setProjectFilterState({
+        companyId: [],
+        portfolioId: [],
+        accountingYear: [],
+        accYear: "",
+        company: [],
+        project: [],
+        spocName: [],
+        spocEmail: [],
+        totalExpense: [0, null],
+        rndExpense: [0, null],
+        rndPotential: [0, 100],
+      });
+      onApplyFilters({});
+      triggerProjectClearFilters();
+      setIsProjectFilterApplied(false);
+    }
+  };
+
+  const applyFilters = () => {
+    const filters = {
+      ...(company && { company }),
+      ...(accYear?.length > 0 && { accYear }),
+      ...(spocName?.length > 0 && { spocName }),
+      ...(spocEmail?.length > 0 && { spocEmail }),
+      ...(projectFilterState.totalExpense && {
+        minTotalExpense: projectFilterState.totalExpense[0],
+        maxTotalExpense: projectFilterState.totalExpense[1],
+      }),
+      ...(projectFilterState.rndExpense && {
+        minRnDExpense: projectFilterState.rndExpense[0],
+        maxRnDExpense: projectFilterState.rndExpense[1],
+      }),
+      ...(projectFilterState.totalRnDPotential && {
+        minRnDPotential: projectFilterState.totalRnDPotential[0],
+        maxRnDPotential: projectFilterState.totalRnDPotential[1],
+      }),
+    };
+
+    onApplyFilters(filters);
+  };
+  const handleApplyFilters = (filters) => {
+    console.log("Applied Filters..:", filters);
+    // Your logic to apply the filters
+  };
+
+
   return (
-    <Box>
-      <Box>
-        <CompanySelector
-          clients={clientData}
-          company={company}
-          setCompany={setCompany}
-        />
-
-        <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
-        <SliderInput
-          initialMin={0}
-          initialMax={100000}
-          value={projectFilterState?.totalExpense}
-          onChange={handleFilterChange("totalExpense")}
-          label="Total Expense"
-          minWidth={220}
-        />
-        <SliderInput
-          initialMin={0}
-          initialMax={100000}
-          minWidth={220}
-          label="R&D Expense"
-          value={projectFilterState?.rndExpense}
-          onChange={handleFilterChange("rndExpense")}
-        />
-        <SliderInput
-          minWidth={220}
-          label="R&D Potential"
-          value={projectFilterState?.rndPotential}
-          onChange={handleFilterChange("rndPotential")}
-          min={0}
-          max={100}
-        />
-      </Box>
-
-      <Box sx={{ marginTop: "40px" }}>
-        <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            aria-controls="panel1a-content"
-            id="panel1a-header"
+    <Drawer
+      anchor="left"
+      open={open}
+      onClose={handleClose}
+      variant="persistent"
+      sx={styles.drawerPaper}
+    >
+      <Box sx={styles.drawerContainer}>
+        <Box sx={styles.header}>
+          <Typography sx={styles.title}>
+            {/* {page === "company" ? "Account" : page} */}
+            Account Filter
+          </Typography>
+          <IconButton onClick={handleClose} sx={styles.closeButton}>
+            <CancelIcon />
+          </IconButton>
+        </Box>
+        <Box sx={styles.accordion}>
+          <Accordion
+            sx={{
+              height: "100%",
+              overflow: 'auto',
+              backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
+              '&:hover': { backgroundColor: '#FFFFFF' },
+              boxShadow: 'none',
+              borderRadius: "20px",
+            }}
+            expanded={isAccordionOpen}
           >
-            <Typography>Sorts</Typography>
-          </AccordionSummary>
-          <AccordionDetails sx={{ overflowX: 'hidden' }}>
-            {/* Sort Field Selector */}
-            <FormControl
-              fullWidth
-              margin="normal"
-            // variant="outlined" // To match existing MUI styling of similar dropdowns
-            >
-              <InputLabel>Sort Field</InputLabel>
-              <Select
-                sx={{ width: '100%' }}
-                label="Sort Field"
-                value={sortField}
-                onChange={(e) => setSortField(e.target.value)}
-              >
-                <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
-                <MenuItem value="totalExpense">Total Expense</MenuItem>
-                <MenuItem value="rndExpense">R&D Expense</MenuItem>
-                <MenuItem value="rndPotential">R&D Potential</MenuItem>
-                <MenuItem value="createdTime">Created Time</MenuItem>
-              </Select>
-            </FormControl>
+            <AccordionDetails sx={styles.accordionDetails}>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showCompany}
+                    onChange={() => setShowCompany(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': { color: '#00A398' },
+                      '& .MuiSvgIcon-root': { fontSize: 20 },
+                    }}
+                  />
+                }
+                label="Account"
+              />
+              <Collapse in={showCompany}>
+                <CompanySelector
+                  clientList={clientList}
+                  company={company}
+                  setCompany={setCompany}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showAccountingYear}
+                    onChange={() => setShowAccountingYear(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Fiscal year"
+              />
+              <Collapse in={showAccountingYear}>
+                <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showSpocName}
+                    onChange={() => setShowSpocName(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="SPOC Name"
+              />
+              <Collapse in={showSpocName}>
+                <SpocNameFilters
+                  spocName={spocName}
+                  spocNameList={spocNameList}
+                  setSpocName={setSpocName}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showSpocEmail}
+                    onChange={() => setShowSpocEmail(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="SPOC Email"
+              />
+              <Collapse in={showSpocEmail}>
+                <SpocEmailFilters
+                  spocEmail={spocEmail}
+                  spocEmailList={spocEmailList}
+                  setSpocEmail={setSpocEmail}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showTotalExpense}
+                    onChange={() => setShowTotalExpense(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Total Expense"
+              />
+              <Collapse in={showTotalExpense}>
+                {/* <Box display="flex" flexDirection="column" gap={3}> */}
+                <Box display="flex" gap={3}>
+                  <TextField
+                    name="min"
+                    type="number"
+                    value={projectFilterState.totalExpense[0] || ''}
+                    onChange={handleFilterChange({ field: "totalExpense", scale: "min" })}
+                    placeholder="Min Value"
+                    fullWidth
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                    InputLabelProps={{
+                      style: { width: '100%', marginTop: "-10px" },
+                    }}
+                    error={!!positiveNumberError}
+                    helperText={positiveNumberError || ""}
+                    FormHelperTextProps={{
+                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                    }}
+                    sx={{ padding: '0px' }}
+                  />
+                  <TextField
+                    name="max"
+                    type="number"
+                    value={projectFilterState.totalExpense[1] || ''}
+                    onChange={handleFilterChange({ field: "totalExpense", scale: "max" })}
+                    fullWidth
+                    placeholder="Max Value"
+                    sx={{ marginRight: "10px" }}
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                  // error={!!positiveNumberError}
+                  // helperText={positiveNumberError || ""}
+                  />
+                </Box>
 
-            {/* Sort Order Selector */}
-            <FormControl
-              fullWidth
-              margin="normal"
-              variant="outlined" // To match existing MUI styling of similar dropdowns
-            >
-              <InputLabel>Sort Order</InputLabel>
-              <Select
-                label="Sort Order"
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value)}
-                sx={{ width: '100%' }}
-              >
-                <MenuItem value="ascending">Ascending</MenuItem>
-                <MenuItem value="descending">Descending</MenuItem>
-              </Select>
-            </FormControl>
-            <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
-              <ActionButton
-                label="Apply"
-                color="#00A398"
-                onClick={projectSort} />
-            </Box>
-          </AccordionDetails>
-        </Accordion>
+                {projectsCountError && (
+                  <Typography color="error" variant="body2">
+                    {projectsCountError}
+                  </Typography>
+                )}
+                {/* </Box> */}
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showRnDExpense}
+                    onChange={() => setShowRnDExpense(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="R&D Expense"
+              />
+              <Collapse in={showRnDExpense}>
+                <Box display="flex" gap={3}>
+                  <TextField
+                    name="min"
+                    type="number"
+                    value={projectFilterState.rndExpense[0] || ''}
+                    onChange={handleFilterChange({ field: "rndExpense", scale: "min" })}
+                    placeholder="Min Value"
+                    fullWidth
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                    InputLabelProps={{
+                      style: { width: '100%', marginTop: "-10px" },
+                    }}
+                    error={!!positiveNumberError}
+                    helperText={positiveNumberError || ""}
+                    FormHelperTextProps={{
+                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                    }}
+                    sx={{ padding: '0px' }}
+                  />
+                  <TextField
+                    name="max"
+                    type="number"
+                    value={projectFilterState.rndExpense[1] || ''}
+                    onChange={handleFilterChange({ field: "rndExpense", scale: "max" })}
+                    fullWidth
+                    placeholder="Max Value"
+                    sx={{ marginRight: "10px" }}
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                  />
+                </Box>
+                {projectsCountError && (
+                  <Typography color="error" variant="body2">
+                    {projectsCountError}
+                  </Typography>
+                )}
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showRnDPotential}
+                    onChange={() => setShowRnDPotential(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="R&D Potential"
+              />
+              <Collapse in={showRnDPotential}>
+                <Box display="flex" gap={3}>
+                  <TextField
+                    name="min"
+                    type="number"
+                    value={projectFilterState.rndPotential[0] || ''}
+                    onChange={handleFilterChange({ field: "rndPotential", scale: "min" })}
+                    placeholder="Min Value"
+                    fullWidth
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                    error={!!positiveNumberError}
+                    helperText={positiveNumberError || ""}
+                    FormHelperTextProps={{
+                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                    }}
+                    sx={{ padding: '0px' }}
+                  />
+                  <TextField
+                    name="max"
+                    type="number"
+                    value={projectFilterState.rndPotential[1] || ''}
+                    onChange={handleFilterChange({ field: "rndPotential", scale: "max" })}
+                    fullWidth
+                    placeholder="Max Value"
+                    sx={{ marginRight: "10px" }}
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                  />
+                </Box>
+                {projectsCountError && (
+                  <Typography color="error" variant="body2">
+                    {projectsCountError}
+                  </Typography>
+                )}
+              </Collapse>
+            </AccordionDetails>
+          </Accordion>
+        </Box>
+        <Box sx={styles.footer}>
+          <ActionButton
+            label="Clear"
+            color={styles.clearButton.color}
+            onClick={clearFilters}
+          />
+          {/* <ActionButton
+              label="Cancel"
+              color="#9F9F9F"
+              onClick={handleClose}
+            /> */}
+          <ActionButton
+            label="Apply"
+            color={styles.applyButton.color}
+            onClick={applyFilters}
+          />
+        </Box>
       </Box>
-    </Box>
+    </Drawer>
   );
 }
 
