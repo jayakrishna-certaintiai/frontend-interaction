@@ -134,7 +134,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
 
   const appliedFilters = {
     Clients: contactFilterState.company,
-    Title: contactFilterState.titleName,
+    EmployeeRoles: contactFilterState.employeeRoles,
   };
 
   useEffect(() => {
