@@ -1,28 +1,39 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
+import PropTypes from 'prop-types';
 
-function TitleSelector({ employeeTitles = [], employeeTitleList, setEmployeeTitle }) {
+function TitleSelector({ employeeRoles = [], employeeRolesList = [], setEmployeeTitle }) {
   const initialHeight = 30;
   const [selectHeight, setSelectHeight] = useState(initialHeight);
 
-  const updateHeight = (selectedCountries) => {
-    setSelectHeight(selectedCountries.length > 0 ? Math.min(80, initialHeight + selectedCountries.length * 20) : initialHeight);
+  // Ensure employeeRolesList is always an array
+  const safeEmployeeRolesList = Array.isArray(employeeRolesList) ? employeeRolesList : [];
+
+  // Update height based on selected roles
+  const updateHeight = (selectedRoles) => {
+    setSelectHeight(selectedRoles.length > 0 ? Math.min(80, initialHeight + selectedRoles.length * 20) : initialHeight);
   };
 
-  const handleCountryChange = (event) => {
-    const selectedCountries = event.target.value || [];
-    setEmployeeTitle(selectedCountries);
-    updateHeight(selectedCountries);
+  // Handle change in selected roles
+  const handleRoleChange = (event) => {
+    const selectedRoles = event.target.value || [];
+    setEmployeeTitle(selectedRoles);
+    updateHeight(selectedRoles);
   };
 
-  const handleDelete = (countryToRemove) => () => {
+  // Handle delete of a selected role
+  const handleDelete = (roleToRemove) => () => {
     setEmployeeTitle((prev) => {
-      const updated = prev.filter((country) => country !== countryToRemove);
+      const updated = prev.filter((role) => role !== roleToRemove);
       updateHeight(updated);
       return updated;
     });
   };
+
+  // Synchronize select height when employeeRoles change
+  useEffect(() => {
+    updateHeight(employeeRoles);
+  }, [employeeRoles]);
 
   return (
     <FormControl
@@ -37,8 +48,8 @@ function TitleSelector({ employeeTitles = [], employeeTitleList, setEmployeeTitl
     >
       <Select
         multiple
-        value={employeeTitles || []}
-        onChange={handleCountryChange}
+        value={employeeRoles}
+        onChange={handleRoleChange}
         renderValue={(selected) => (
           <Box
             sx={{
@@ -50,14 +61,12 @@ function TitleSelector({ employeeTitles = [], employeeTitleList, setEmployeeTitl
               padding: '0',
             }}
           >
-            {selected?.map((value) => (
+            {selected.map((value) => (
               <Chip
                 key={value}
                 label={value}
                 // onDelete={handleDelete(value)}
-                sx={{
-                  margin: '1.5px',
-                }}
+                sx={{ margin: '1.5px' }}
               />
             ))}
           </Box>
@@ -76,9 +85,9 @@ function TitleSelector({ employeeTitles = [], employeeTitleList, setEmployeeTitl
           },
         }}
       >
-        {employeeTitleList?.map((country) => (
-          <MenuItem key={country} value={country}>
-            {country}
+        {safeEmployeeRolesList.map((role) => (
+          <MenuItem key={role} value={role}>
+            {role}
           </MenuItem>
         ))}
       </Select>
@@ -86,5 +95,11 @@ function TitleSelector({ employeeTitles = [], employeeTitleList, setEmployeeTitl
   );
 }
 
-export default TitleSelector;
+// Adding PropTypes for type checking
+TitleSelector.propTypes = {
+  employeeRoles: PropTypes.arrayOf(PropTypes.string),
+  employeeRolesList: PropTypes.arrayOf(PropTypes.string),
+  setEmployeeTitle: PropTypes.func.isRequired,
+};
 
+export default TitleSelector;

@@ -92,7 +92,7 @@ const styleConstants = {
   },
 };
 
-function Contacts(page, documentType = "", onApplyFilters,) {
+function Contacts(page, documentType = "", onApplyFilters) {
   const { pinnedObject } = usePinnedData();
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
@@ -121,6 +121,8 @@ function Contacts(page, documentType = "", onApplyFilters,) {
     setCurrentState,
     currentState,
     loading,
+    setContactFilterState,
+    triggerContactClearFilters,
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Employees": false,
@@ -151,7 +153,7 @@ function Contacts(page, documentType = "", onApplyFilters,) {
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =
-      contactFilterState.companyId?.length > 0 ||
+      contactFilterState.companyIds?.length > 0 ||
       contactFilterState.titleName !== "";
     if (shouldFetchWithFiltersContact) {
       let contactOptions = {
@@ -159,7 +161,7 @@ function Contacts(page, documentType = "", onApplyFilters,) {
           companyIds: contactFilterState.companyId,
         }),
         ...(contactFilterState.titleName !== "" && {
-          employeeTitles: [contactFilterState.titleName],
+          employeeRoles: [contactFilterState.titleName],
         }),
       };
       fetchContactData(contactOptions);
@@ -170,13 +172,25 @@ function Contacts(page, documentType = "", onApplyFilters,) {
     }
   }, [currentState, Authorization_header]);
 
-  const applyFiltersAndFetch = (filters) => {
-    if (areFiltersApplied(appliedFilters)) {
-      fetchContactData(filters);
-      fetchEmployeesSheets(filters);
-      setIsContactFilterApplied(true);
-    } else {
-      toast.error("Please select at least one filter.");
+  // const applyFiltersAndFetch = (filters) => {
+  //   if (areFiltersApplied(appliedFilters)) {
+  //     fetchContactData(filters);
+  //     fetchEmployeesSheets(filters);
+  //     setIsContactFilterApplied(true);
+  //   } else {
+  //     toast.error("Please select at least one filter.");
+  //   }
+  // };
+
+  const clearFilters = () => {
+    if (page === "contact") {
+      setContactFilterState({
+        company: [],
+        employeeRoles: [],
+      });
+      onApplyFilters({});
+      triggerContactClearFilters();
+      setIsContactFilterApplied(false);
     }
   };
 
@@ -266,7 +280,7 @@ function Contacts(page, documentType = "", onApplyFilters,) {
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
           task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toString()?.includes(search) ||
+          task?.companyIds?.toString()?.includes(search) ||
           task?.companyName?.toString()?.includes(search) ||
           task?.phone?.toString()?.includes(search) ||
           task?.employeeTitle?.toString()?.includes(search)
@@ -492,7 +506,7 @@ function Contacts(page, documentType = "", onApplyFilters,) {
               onSearch={handleSearch}
               latestUpdateTime={latestUpdateTime}
               items={["All Employees", "Recently Viewed"]}
-              onApplyFilters={applyFiltersAndFetch}
+              onApplyFilters={onApplyFilters}
               appliedFilters={appliedFilters}
               createPermission={isCreate}
               searchPermission={isSearch}

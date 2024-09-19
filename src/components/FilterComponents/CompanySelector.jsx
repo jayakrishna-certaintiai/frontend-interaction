@@ -1,24 +1,29 @@
-
 import React, { useState } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
 
-function CompanySelector({ company = [], clientList, setCompany }) {
+function CompanySelector({ company = [], clientList = [], setCompany }) {
   const initialHeight = 30;
   const [selectHeight, setSelectHeight] = useState(initialHeight);
 
-  const updateHeight = (selectedCountries) => {
-    setSelectHeight(selectedCountries.length > 0 ? Math.min(80, initialHeight + selectedCountries.length * 20) : initialHeight);
+  // Ensure company is always an array
+  const companyArray = Array.isArray(company) ? company : [];
+
+  const updateHeight = (selectedCompanies) => {
+    const newHeight = selectedCompanies.length > 0
+      ? Math.min(80, initialHeight + selectedCompanies.length * 20)
+      : initialHeight;
+    setSelectHeight(newHeight);
   };
 
   const handleCountryChange = (event) => {
-    const selectedCountries = event.target.value || [];
-    setCompany(selectedCountries);
-    updateHeight(selectedCountries);
+    const selectedCompanies = event.target.value || [];
+    setCompany(selectedCompanies);
+    updateHeight(selectedCompanies);
   };
 
-  const handleDelete = (countryToRemove) => () => {
+  const handleDelete = (companyToRemove) => () => {
     setCompany((prev) => {
-      const updated = prev.filter((country) => country !== countryToRemove);
+      const updated = prev.filter((comp) => comp !== companyToRemove);
       updateHeight(updated);
       return updated;
     });
@@ -37,7 +42,7 @@ function CompanySelector({ company = [], clientList, setCompany }) {
     >
       <Select
         multiple
-        value={company || []}
+        value={companyArray}
         onChange={handleCountryChange}
         renderValue={(selected) => (
           <Box
@@ -50,11 +55,11 @@ function CompanySelector({ company = [], clientList, setCompany }) {
               padding: '0',
             }}
           >
-            {selected?.map((value) => (
+            {selected.map((company) => (
               <Chip
-                key={value}
-                label={value}
-                // onDelete={handleDelete(value)}
+                key={company.companyName} // Use a unique property for the key
+                label={company.companyName || 'Unknown'}
+                // onDelete={handleDelete(company)}
                 sx={{
                   margin: '1.5px',
                 }}
@@ -76,9 +81,9 @@ function CompanySelector({ company = [], clientList, setCompany }) {
           },
         }}
       >
-        {clientList?.map((country) => (
-          <MenuItem key={country} value={country}>
-            {country}
+        {clientList.map((company) => (
+          <MenuItem key={company.companyName} value={company}>
+            {company.companyName}
           </MenuItem>
         ))}
       </Select>
@@ -87,4 +92,3 @@ function CompanySelector({ company = [], clientList, setCompany }) {
 }
 
 export default CompanySelector;
-

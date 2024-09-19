@@ -23,6 +23,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import ActionButton from "../FilterComponents/ActionButton";
 import ClientSelect from "../Documents/ModalComponents/ClientSelect";
 import CancelIcon from "@mui/icons-material/Cancel";
+import PhonesFilter from "../FilterComponents/PhonesFilters";
 
 const triangleStyle = {
   display: 'inline-block',
@@ -118,7 +119,7 @@ const styles = {
   },
 };
 
-function ContactFilters({ clientData, handleClose, open, page, documentType, onApplyFilters }) {
+function ContactFilters({ handleClose, open, onApplyFilters }) {
   const {
     contactFilterState,
     setContactFilterState,
@@ -129,9 +130,12 @@ function ContactFilters({ clientData, handleClose, open, page, documentType, onA
   const { clientList } = useContext(FilterListContext);
   const [company, setCompany] = useState(contactFilterState.company || []);
   const [showCompany, setShowCompany] = useState(false);
-  const [employeeTitles, setEmployeeTitle] = useState(contactFilterState.employeeTitles || []);
+  const [employeeRoles, setEmployeeTitle] = useState(contactFilterState.employeeRoles || []);
   const [showEmployeetitles, setShowEmployeeTitles] = useState(false);
-  const [employeeTitleList, setEmployeetitleList] = useState([]);
+  const [phones, setPhones] = useState(contactFilterState.phones || []);
+  const [phonesList, setPhonesList] = useState([]);
+  const [showPhones, setShowPhones] = useState(false);
+  const [employeeRolesList, setemployeeRolesList] = useState([]);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
 
   useEffect(() => {
@@ -143,37 +147,48 @@ function ContactFilters({ clientData, handleClose, open, page, documentType, onA
   }, [open]);
 
   useEffect(() => {
-    setContactFilterState({
-      ...contactFilterState,
-      companyId: [
-        clientList?.find((client) => client?.companyName === company)
-          ?.companyId,
-      ],
-      employeeId: employeeTitleList?.find((emp) => emp?.employeeTitleName === employeeTitles)
-        ?.employeeId,
-      company: company,
-      employeeTitles: employeeTitles,
-    });
-  }, [company, employeeTitles]);
+    setContactFilterState(prev => ({
+      ...prev,
+      companyIds: clientList?.find(client => client?.companyName === company)?.companyIds || [],
+      employeeId: Array.isArray(employeeRolesList) ? employeeRolesList.find(emp => emp?.employeeTitleName === employeeRoles)?.employeeId : undefined,
+      employeeId: Array.isArray(phonesList) ? phonesList.find(emp => emp?.employeePhone === phones)?.employeeId : undefined,
+      company,
+      employeeRoles,
+      phones,
+    }));
+  }, [company, employeeRoles, employeeRolesList, phones, phonesList, clientList, setContactFilterState]);
+  // useEffect(() => {
+  //   setContactFilterState(prev => {
+  //     const employeeId = Array.isArray(employeeRolesList)
+  //       ? employeeRolesList.find(proj => proj?.employeeTitleName === employeeRoles)?.employeeId
+  //       : undefined;
+
+  //     return {
+  //       ...prev,
+  //       employeeRoles,
+  //       employeeId,
+  //     };
+  //   });
+  // }, [company, employeeRoles]);
+
 
   useEffect(() => {
     setContactFilterState(prev => ({
       ...contactFilterState,
-      employeeTitles: [],
+      employeeRoles: [],
       company: [],
+      phones: [],
     }));
-  }, [employeeTitles, company]);
+  }, [employeeRoles, company, phones]);
 
   const fetchData = async () => {
     try {
-      if (contactFilterState?.companyId) {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/get-contacts-roles`, Authorization_header()
-        );
-        setEmployeetitleList(response?.data?.data);
-      } else {
-        console.error("companyId not available in data object");
-      }
+      const url = `${BaseURL}/api/v1/contacts/get-contacts-filter-values`;
+      const response = await axios.get(url, Authorization_header());
+      const data = response?.data?.data || {};
+      setCompany(data?.companies || []);
+      setemployeeRolesList(data?.employeeRoles || []);
+      setPhonesList(data?.phones || []);
     } catch (error) {
       console.error(error);
     }
@@ -181,41 +196,66 @@ function ContactFilters({ clientData, handleClose, open, page, documentType, onA
 
   useEffect(() => {
     fetchData();
-  }, [contactFilterState?.companyId]);
+  }, [contactFilterState?.companyIds]);
 
   useEffect(() => {
     if (clearContactFilterCounter) {
       setCompany([]);
       setEmployeeTitle([]);
-      setContactFilterState({
-        ...contactFilterState,
+      setPhones([]);
+      setContactFilterState(prev => ({
+        ...prev,
         company: [],
-        employeeTitles: [],
-      });
+        employeeRoles: [],
+        phones: [],
+      }));
       setShowCompany(false);
       setShowEmployeeTitles(false);
     }
-  }, [clearContactFilterCounter]);
+  }, [clearContactFilterCounter, setContactFilterState]);
+
+  let contactOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersContact =
+      contactFilterState.company?.length > 0 ||
+      contactFilterState.employeeRoles?.length > 0 ||
+      contactFilterState.phones?.length > 0;
+    if (shouldFetchWithFiltersContact) {
+      contactOptions = {
+        ...(contactFilterState.companyId?.length > 0 && {
+          companyIds: contactFilterState.companyId,
+        }),
+        ...(contactFilterState.titleName !== "" && {
+          employeeTitles: [contactFilterState.titleName],
+        }),
+        ...(contactFilterState.phones !== "" && {
+          phones: [contactFilterState.phones],
+        }),
+      };
+    }
+  }, [contactFilterState]);
 
   const clearFilters = () => {
     setCompany([]);
     setEmployeeTitle([]);
+    setPhones([]);
     setContactFilterState({
       ...contactFilterState,
       company: [],
-      employeeTitles: [],
+      employeeRoles: [],
+      phones: [],
     });
     onApplyFilters({});
     triggerContactClearFilters();
     setIsContactFilterApplied(false);
   };
-
+  console.log('onApplyFilters:', onApplyFilters);
   const applyFilters = () => {
     const filters = {
       ...(company.length > 0 && { company }),
-      ...(employeeTitles.length > 0 && { employeeTitles }),
+      ...(employeeRoles.length > 0 && { employeeRoles }),
+      ...(phones.length > 0 && { phones }),
     };
-
     onApplyFilters(filters);
   };
 
@@ -262,7 +302,7 @@ function ContactFilters({ clientData, handleClose, open, page, documentType, onA
               />
               <Collapse in={showCompany}>
                 <CompanySelector
-                  clients={clientList}
+                  clientList={clientList}
                   company={company}
                   setCompany={setCompany}
                 />
@@ -282,9 +322,29 @@ function ContactFilters({ clientData, handleClose, open, page, documentType, onA
               />
               <Collapse in={showEmployeetitles}>
                 <TitleSelector
-                  employeeTitles={employeeTitles}
-                  employeeTitleList={employeeTitleList}
+                  employeeRoles={employeeRoles}
+                  employeeRolesList={employeeRolesList}
                   setEmployeeTitle={setEmployeeTitle}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showPhones}
+                    onChange={() => setShowPhones(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': { color: '#00A398' },
+                      '& .MuiSvgIcon-root': { fontSize: 20 },
+                    }}
+                  />
+                }
+                label="Employee contact"
+              />
+              <Collapse in={showPhones}>
+                <PhonesFilter
+                  phones={phones}
+                  phonesList={phonesList}
+                  setPhones={setPhones}
                 />
               </Collapse>
             </AccordionDetails>

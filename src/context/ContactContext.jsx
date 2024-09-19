@@ -15,9 +15,9 @@ export const ContactProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [contactFilterState, setContactFilterState] = useState({
-    companyId: [],
+    companyIds: [],
     title: [],
-    company: "",
+    company: [],
     titleName: "",
   });
   const [clearContactFilterCounter, setClearContactFilterCounter] = useState(0);
@@ -44,8 +44,8 @@ export const ContactProvider = ({ children }) => {
     //     "employeeTitles",
     //     JSON.stringify(options.employeeTitles)
     //   );
-    if (options.employeeTitles)
-      queryParams.append("employeeTitles", JSON.stringify(options.employeeTitles));
+    if (options.employeeRoles)
+      queryParams.append("employeeRoles", JSON.stringify(options.employeeRoles));
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
 
