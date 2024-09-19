@@ -39,11 +39,13 @@ export const ContactProvider = ({ children }) => {
     setLoading(true);
     if (options.companyIds)
       queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    // if (options.employeeTitles)
+    //   queryParams.append(
+    //     "employeeTitles",
+    //     JSON.stringify(options.employeeTitles)
+    //   );
     if (options.employeeTitles)
-      queryParams.append(
-        "employeeTitles",
-        JSON.stringify(options.employeeTitles)
-      );
+      queryParams.append("employeeTitles", JSON.stringify(options.employeeTitles));
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
 
