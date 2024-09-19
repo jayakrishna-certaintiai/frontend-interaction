@@ -16,7 +16,7 @@ export const TimesheetProvider = ({ children }) => {
     company: "",
     accountingYear: [],
     accYear: "",
-    totalhours: [0, 100000],
+    totalhours: [0, null],
   });
   const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] =
     useState(false);

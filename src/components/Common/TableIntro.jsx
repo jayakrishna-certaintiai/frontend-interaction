@@ -304,9 +304,9 @@ function TableIntro({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 100000],
-        rndExpense: [1, 100000],
-        rndPotential: [1, 100],
+        totalExpense: [0, null],
+        rndExpense: [0, null],
+        rndPotential: [0, 100],
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -375,7 +375,7 @@ function TableIntro({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 100000],
+        totalhours: [0, null],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();

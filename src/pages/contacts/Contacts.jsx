@@ -614,6 +614,13 @@ function Contacts(page, documentType = "", onApplyFilters) {
                   )}
                 </TableContainer>
               )}
+              <CustomPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                changePage={handleChangePage}
+                changeItemsPerPage={handleChangeItemsPerPage}
+                minRows={20}
+              />
             </Box>
           </Paper>
         )}

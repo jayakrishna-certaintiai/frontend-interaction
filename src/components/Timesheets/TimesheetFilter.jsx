@@ -8,6 +8,12 @@ import {
   MenuItem,
   Select,
   Typography,
+  Drawer,
+  IconButton,
+  FormControlLabel,
+  Checkbox,
+  Collapse,
+  TextField,
 } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { TimesheetContext } from "../../context/TimesheetContext";
@@ -18,29 +24,175 @@ import { MonthNames } from "../../constants/Months";
 import ActionButton from "../FilterComponents/ActionButton";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { FilterListContext } from "../../context/FiltersListContext";
+import { Authorization_header } from "../../utils/helper/Constant";
 
-function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort }) {
+const triangleStyle = {
+  display: 'inline-block',
+  width: 0,
+  height: 0,
+  marginTop: "5px",
+  marginRight: '10px',
+  borderLeft: '8px solid transparent',
+  borderRight: '8px solid transparent',
+  borderBottom: '12px solid black',
+  transition: 'transform 0.3s ease',
+};
+const styles = {
+  drawerPaper: {
+    "& .MuiDrawer-paper": {
+      // borderRadius: "20px",
+      height: "72.5%",
+      display: "flex",
+      flexDirection: "column",
+      marginTop: "11.5rem",
+      marginLeft: "20px",
+      borderBottom: "1px solid #E4E4E4",
+      borderTopLeftRadius: "20px",
+      borderTopRightRadius: "20px",
+      borderLeft: "1px solid #E4E4E4",
+    },
+  },
+  drawerContainer: {
+    display: "flex",
+    flexDirection: "column",
+    flex: 10,
+    marginTop: "-0%",
+    width: "17rem"
+  },
+  header: {
+    display: "flex",
+    alignItems: "center",
+    borderBottom: "1px solid #E4E4E4",
+    borderTop: "1px solid #E4E4E4",
+    px: 2,
+    height: "35px",
+    justifyContent: "space-between",
+  },
+  title: {
+    fontWeight: "500",
+    textTransform: "capitalize",
+    marginRight: '-2px',
+    color: 'black',
+    fontSize: '16px',
+    position: "sticky",
+  },
+  closeButton: {
+    color: "#9F9F9F",
+    "&:hover": { color: "#FD5707" },
+    marginRight: "-15px"
+  },
+  accordion: {
+    flex: 1,
+    overflow: 'auto',
+    backgroundColor: 'transparent',
+  },
+  accordionSummary: {
+    display: 'flex',
+    alignItems: 'center',
+    cursor: 'pointer',
+    backgroundColor: 'transparent',
+    '&:hover': { backgroundColor: '#03A69B1A' },
+    padding: '10px',
+    marginTop: "-20px"
+  },
+  accordionDetails: {
+    overflowX: 'hidden',
+  },
+  footer: {
+    display: "flex",
+    justifyContent: "flex-end",
+    padding: "16px",
+    borderTop: "1px solid #E4E4E4",
+    marginTop: "1px",
+    gap: 1,
+  },
+  textField: {
+    fontSize: '0.82rem',
+    padding: '2px 0px',
+    height: '32px',
+    width: "100px",
+    borderRadius: "20px",
+  },
+  applyButton: {
+    color: "#00A398",
+  },
+  clearButton: {
+    color: "#9F9F9F",
+  },
+};
+
+function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParams, TimeSheetSort }) {
   const {
     timesheetFilterState,
     setTimesheetFilterState,
     clearTimesheetFilterTrigger,
+    setIsTimesheetFilterApplied,
+    triggerTimesheetClearFilters,
   } = useContext(TimesheetContext);
+  const { clientList } = useContext(FilterListContext);
   const [company, setCompany] = useState(timesheetFilterState.company);
+  const [showCompany, setShowCompany] = useState(false);
   const [accYear, setAccYear] = useState(timesheetFilterState.accYear);
-  const [sortField, setSortField] = useState("");
-  const [sortOrder, setSortOrder] = useState("");
-
-  const handleFilterChange = (field) => (event, newValue) => {
-    const value = newValue ?? event.target.value;
-    setTimesheetFilterState({
-      ...timesheetFilterState,
-      [field]: value,
-    });
-  };
+  const [accountingYearList, setAccountingYearList] = useState([]);
+  const [showAccountingYear, setShowAccountingYear] = useState(false);
+  const [showTotalHours, setShowTotalHours] = useState(false);
+  const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+  const [projectsCountError, setProjectsCountError] = useState('');
+  const [positiveNumberError, setPositiveNumberError] = useState('');
 
   useEffect(() => {
-    getTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
-  }, [sortField, sortOrder])
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+  }, [open]);
+  const handleFilterChange = ({ field, scale }) => (event, newValue) => {
+    const value = newValue ?? event.target.value;
+
+    if (value < 0) {
+      setPositiveNumberError("Only positive num.");
+    } else {
+      setPositiveNumberError("");
+    }
+    setTimesheetFilterState((prev) => {
+      if (scale === "min" || scale === "max") {
+        const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
+        updatedField[scale === "min" ? 0 : 1] = value;
+
+        // Validation for min and max
+        const minValue = parseFloat(updatedField[0]);
+        const maxValue = parseFloat(updatedField[1]);
+
+        if (minValue && maxValue && minValue > maxValue) {
+          setProjectsCountError("Max should be greater than Min");
+        } else {
+          setProjectsCountError('');
+        }
+
+        return {
+          ...prev,
+          [field]: updatedField
+        };
+      } else {
+        return {
+          ...prev,
+          [field]: value
+        };
+      }
+    });
+
+  };
+
+  // const handleFilterChange = (field) => (event, newValue) => {
+  //   const value = newValue ?? event.target.value;
+  //   setTimesheetFilterState({
+  //     ...timesheetFilterState,
+  //     [field]: value,
+  //   });
+  // };
 
   useEffect(() => {
     setTimesheetFilterState({
@@ -76,89 +228,168 @@ function TimesheetFilters({ clientData, getTimeSheetSortParams, TimeSheetSort })
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [0, 100000],
+        totalhours: [0, null],
 
       });
     }
   }, [clearTimesheetFilterTrigger]);
 
   return (
-    <Box>
-      <CompanySelector
-        clients={clientData}
-        company={company}
-        setCompany={setCompany}
-      />
-      <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
-      {/* <MonthSelector
-        monthNames={MonthNames}
-        month={monthName}
-        setMonth={setMonthName}
-      /> */}
-      <SliderInput
-        minWidth={220}
-        label="Total Hours"
-        value={timesheetFilterState?.totalhours}
-        onChange={handleFilterChange("totalhours")}
-        initialMin={0}
-        initialMax={100000}
-      />
-      <Accordion sx={{ maxWidth: '100%', overflowX: 'hidden', mt: "50px" }}>
-        <AccordionSummary
-          expandIcon={<ExpandMoreIcon />}
-          aria-controls="panel1a-content"
-          id="panel1a-header"
-        >
-          <Typography>Sorts</Typography>
-        </AccordionSummary>
-        <AccordionDetails sx={{ overflowX: 'hidden' }}>
-          {/* Sort Field Selector */}
-          <FormControl
-            fullWidth
-            margin="normal"
-          // variant="outlined" // To match existing MUI styling of similar dropdowns
+    <Drawer
+      anchor="left"
+      open={open}
+      onClose={handleClose}
+      variant="persistent"
+      sx={styles.drawerPaper}
+    >
+      <Box sx={styles.drawerContainer}>
+        <Box sx={styles.header}>
+          <Typography sx={styles.title}>
+            {/* {page === "company" ? "Account" : page} */}
+            Timesheet Filter
+          </Typography>
+          <IconButton onClick={handleClose} sx={styles.closeButton}>
+            <CancelIcon />
+          </IconButton>
+        </Box>
+        <Box sx={styles.accordion}>
+          <Accordion
+            sx={{
+              height: "100%",
+              overflow: 'auto',
+              backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
+              '&:hover': { backgroundColor: '#FFFFFF' },
+              boxShadow: 'none',
+              borderRadius: "20px",
+            }}
+            expanded={isAccordionOpen}
           >
-            <InputLabel>Sort Field</InputLabel>
-            <Select
-              sx={{ width: '100%' }}
-              label="Sort Field"
-              value={sortField}
-              onChange={(e) => setSortField(e.target.value)}
-            >
-              <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
-              <MenuItem value="totalHours">Total Hours</MenuItem>
-              <MenuItem value="uploadedOn">Uploaded On</MenuItem>
-              {/* <MenuItem value="rndPotential">R&D Potential</MenuItem>
-                <MenuItem value="createdTime">Created Time</MenuItem> */}
-            </Select>
-          </FormControl>
+            <AccordionDetails sx={styles.accordionDetails}>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showCompany}
+                    onChange={() => setShowCompany(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': { color: '#00A398' },
+                      '& .MuiSvgIcon-root': { fontSize: 20 },
+                    }}
+                  />
+                }
+                label="Account"
+              />
+              <Collapse in={showCompany}>
+                <CompanySelector
+                  clientList={clientList}
+                  company={company}
+                  setCompany={setCompany}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showAccountingYear}
+                    onChange={() => setShowAccountingYear(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Fiscal year"
+              />
+              <Collapse in={showAccountingYear}>
+                <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showTotalHours}
+                    onChange={() => setShowTotalHours(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Total Hours"
+              />
+              <Collapse in={showTotalHours}>
+                {/* <Box display="flex" flexDirection="column" gap={3}> */}
+                <Box display="flex" gap={3}>
+                  <TextField
+                    name="min"
+                    type="number"
+                    value={timesheetFilterState.totalhours[0] || ''}
+                    onChange={handleFilterChange({ field: "totalhours", scale: "min" })}
+                    placeholder="Min Value"
+                    fullWidth
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                    InputLabelProps={{
+                      style: { width: '100%', marginTop: "-10px" },
+                    }}
+                    error={!!positiveNumberError}
+                    helperText={positiveNumberError || ""}
+                    FormHelperTextProps={{
+                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                    }}
+                    sx={{ padding: '0px' }}
+                  />
+                  <TextField
+                    name="max"
+                    type="number"
+                    value={timesheetFilterState.totalhours[1] || ''}
+                    onChange={handleFilterChange({ field: "totalhours", scale: "max" })}
+                    fullWidth
+                    placeholder="Max Value"
+                    sx={{ marginRight: "10px" }}
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                  // error={!!positiveNumberError}
+                  // helperText={positiveNumberError || ""}
+                  />
+                </Box>
 
-          {/* Sort Order Selector */}
-          <FormControl
-            fullWidth
-            margin="normal"
-            variant="outlined" // To match existing MUI styling of similar dropdowns
-          >
-            <InputLabel>Sort Order</InputLabel>
-            <Select
-              label="Sort Order"
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
-              sx={{ width: '100%' }}
-            >
-              <MenuItem value="ascending">Ascending</MenuItem>
-              <MenuItem value="descending">Descending</MenuItem>
-            </Select>
-          </FormControl>
-          <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
-            <ActionButton
-              label="Apply"
-              color="#00A398"
-              onClick={TimeSheetSort} />
-          </Box>
-        </AccordionDetails>
-      </Accordion >
-    </Box >
+                {projectsCountError && (
+                  <Typography color="error" variant="body2">
+                    {projectsCountError}
+                  </Typography>
+                )}
+                {/* </Box> */}
+              </Collapse>
+            </AccordionDetails>
+          </Accordion>
+        </Box>
+        <Box sx={styles.footer}>
+          <ActionButton
+            label="Clear"
+            color={styles.clearButton.color}
+          // onClick={clearFilters}
+          />
+          {/* <ActionButton
+              label="Cancel"
+              color="#9F9F9F"
+              onClick={handleClose}
+            /> */}
+          <ActionButton
+            label="Apply"
+            color={styles.applyButton.color}
+          // onClick={applyFilters}
+          />
+        </Box>
+      </Box>
+    </Drawer>
   );
 }
 

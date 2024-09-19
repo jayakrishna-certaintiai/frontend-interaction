@@ -41,8 +41,8 @@ export const ProjectProvider = ({ children }) => {
       accYear: "",
       company: "",
       project: "",
-      totalExpense: [0, 100000],
-      rndExpense: [0, 100000],
+      totalExpense: [0, null],
+      rndExpense: [0, null],
       rndPotential: [0, 100],
     });
 

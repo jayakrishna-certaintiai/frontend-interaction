@@ -268,7 +268,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     //   console.error(error);
     // }
     try {
-      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/get-projects-filter-values`;
+      const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
       const response = await axios.get(url, Authorization_header());
       const data = response?.data?.data || {};
       setCompany(data?.companies || []);
@@ -413,7 +413,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
         <Box sx={styles.header}>
           <Typography sx={styles.title}>
             {/* {page === "company" ? "Account" : page} */}
-            Account Filter
+            Project Filter
           </Typography>
           <IconButton onClick={handleClose} sx={styles.closeButton}>
             <CancelIcon />

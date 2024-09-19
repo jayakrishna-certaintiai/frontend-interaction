@@ -80,9 +80,18 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
             border: 'none',
           },
         }}
+        MenuProps={{
+          PaperProps: {
+            style: {
+              maxHeight: 300,
+              overflowY: 'auto',
+              marginTop: "-10px",
+            },
+          },
+        }}
       >
         {clientList.map((company) => (
-          <MenuItem key={company.companyName} value={company}>
+          <MenuItem key={company.companyName} value={company} sx={{ fontSize: "0.875rem", width: "20px", paddingLeft: 1 }}>
             {company.companyName}
           </MenuItem>
         ))}

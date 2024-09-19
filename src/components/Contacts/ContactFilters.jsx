@@ -269,7 +269,7 @@ function ContactFilters({ handleClose, open, onApplyFilters }) {
     >
       <Box sx={styles.drawerContainer}>
         <Box sx={styles.header}>
-          <Typography sx={styles.title}>Contact Filter</Typography>
+          <Typography sx={styles.title}>Employee Filter</Typography>
           <IconButton onClick={handleClose} sx={styles.closeButton}>
             <CancelIcon />
           </IconButton>

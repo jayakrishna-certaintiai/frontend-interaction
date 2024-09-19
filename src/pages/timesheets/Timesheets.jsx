@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
@@ -15,6 +15,9 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { HiFilter } from "react-icons/hi";
+import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
+import ContactFilters from "../../components/Contacts/ContactFilters";
 
 const tableData = {
   columns: [
@@ -43,8 +46,37 @@ const tableData = {
     },
   ],
 };
-
-function Timesheets() {
+const opacityValue = -1;
+const styleConstants = {
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+    // opacity: opacityValue,
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
+  },
+  overlay: {
+    // position: 'fixed',
+    // top: 0,
+    // left: 0,
+    // width: '100%',
+    // height: '100%',
+    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
+    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
+  },
+  containerDimmed: {
+    // opacity: -10.5,  // Adjust opacity as needed
+    // transition: 'opacity 0s ease-in-out',  // Smooth transition
+  },
+};
+function Timesheets(page, documentType = "", onApplyFilters,) {
   const { pinnedObject } = usePinnedData();
   const {
     timesheets,
@@ -61,12 +93,27 @@ function Timesheets() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [pinStates, setPinStates] = useState({
     "All Timesheets": false,
     "Recently Viewed": false,
   });
-
+  const handleFilterClick = () => {
+    setDrawerOpen(!drawerOpen);  // Only manage the drawer's open/close state here
+    if (!drawerOpen) {
+      setFilterPanelOpen(true);  // Ensure the filter panel is opened when the drawer is opened
+    }
+  };
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setDrawerOpen(false);  // Always close the drawer when the filter panel is closed
+  };
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleChangePage = (newPage) => {
@@ -287,98 +334,148 @@ function Timesheets() {
 
   return (
     <>
-      {useHasAccessToFeature("F018", "P000000008") && (
-        <Paper
-          sx={{
-            display: "flex",
-            width: "98.5%",
-            mx: "auto",
-            mt: 1,
-            flexDirection: "column",
-            borderRadius: "20px",
-            mb: 3,
-            boxShadow: "0px 3px 6px #0000001F",
-          }}
-        >
-          <TableIntro
-            heading={
-              pinnedObject?.TIMESHEETS === "RV"
-                ? "Recently Viewed"
-                : "All Timesheets"
-            }
-            btnName={"Upload"}
-            page={"timesheet"}
-            totalItems={filteredRows?.length || 0}
-            currentPage={currentPage}
-            itemsPerPage={itemsPerPage}
-            onUploadClick={handleUploadClick}
-            onSearch={handleSearch}
-            latestUpdateTime={latestUpdateTime}
-            items={["All Timesheets", "Recently Viewed"]}
-            onApplyFilters={applyFiltersAndFetch}
-            appliedFilters={appliedFilters}
-            createPermission={isUpload}
-            searchPermission={isSearch}
-            onSelectedItem={handleSelectedHeaderItem}
-            isPinnedState={pinStates[currentState]}
-            onPinClicked={() => togglePinState(currentState)}
-          />
-          <ModalForm
-            open={modalOpen}
-            handleClose={handleModalClose}
-            handleSubmit={handleFormSubmit}
-            type={"upload"}
-            clients={clientList}
-          />
-          <TableContainer
+      <Box
+        sx={{
+          transition: 'opacity 0.3s ease-in-out',
+        }}
+      >
+        {useHasAccessToFeature("F018", "P000000008") && (
+          <Paper
             sx={{
-              maxHeight: "82vh",
-              overflowY: "auto",
-            }}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHeader tableData={tableData} />
-              {!loading && <TimesheetTableBody
-                data={currentData}
-                currentPage={currentPage}
-                itemsPerPage={itemsPerPage}
-              />
+              display: "flex",
+              width: "98.5%",
+              mx: "auto",
+              mt: 1,
+              flexDirection: "column",
+              borderRadius: "20px",
+              mb: 3,
+              boxShadow: "0px 3px 6px #0000001F",
+            }}
+          >
+            <TableIntro
+              heading={
+                pinnedObject?.TIMESHEETS === "RV"
+                  ? "Recently Viewed"
+                  : "All Timesheets"
               }
-            </Table>
-            {loading && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginTop: "50px",
-                  minHeight: "380px",
+              btnName={"Upload"}
+              page={"timesheet"}
+              totalItems={filteredRows?.length || 0}
+              currentPage={currentPage}
+              itemsPerPage={itemsPerPage}
+              onUploadClick={handleUploadClick}
+              onSearch={handleSearch}
+              latestUpdateTime={latestUpdateTime}
+              items={["All Timesheets", "Recently Viewed"]}
+              onApplyFilters={applyFiltersAndFetch}
+              appliedFilters={appliedFilters}
+              createPermission={isUpload}
+              searchPermission={isSearch}
+              onSelectedItem={handleSelectedHeaderItem}
+              isPinnedState={pinStates[currentState]}
+              onPinClicked={() => togglePinState(currentState)}
+            />
+            <ModalForm
+              open={modalOpen}
+              handleClose={handleModalClose}
+              handleSubmit={handleFormSubmit}
+              type={"upload"}
+              clients={clientList}
+            />
+            <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+              <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+                {!(page === "alerts") && (
+                  <HiFilter
+                    style={{
+                      ...styleConstants.filterDownloadStyle,
+                      marginTop: "-80px",
+                      zIndex: 2,
+                      marginRight: "-10px"
+                    }}
+                    onClick={handleFilterClick}
+                  />
+                )}
+              </Box>
+              <Drawer
+                anchor="left"
+                open={drawerOpen}
+                onClose={handleFilterPanelClose}
+                sx={{
+                  width: '300px',
+                  flexShrink: 0,
                 }}
+                variant="persistent"
               >
-                <CircularProgress sx={{ color: "#00A398" }} />
-              </div>
-            )}
-            {currentData.length === 0 && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginTop: "50px",
-                  minHeight: "380px",
-                }}
-              >
-                No timesheet found.
-              </div>
-            )}
-          </TableContainer>
-          <CustomPagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            changePage={handleChangePage}
-            changeItemsPerPage={handleChangeItemsPerPage}
-            minRows={20}
-          />
-        </Paper>
-      )}
-      <Toaster />
+                {filterPanelOpen && (
+                  <TimesheetFilters
+                    handleClose={handleFilterPanelClose}
+                    open={filterPanelOpen}
+                    page={page}
+                    documentType={documentType}
+                    onApplyFilters={onApplyFilters}
+                    style={{ position: 'absolute', left: 0 }}
+                  />
+                )}
+              </Drawer>
+            </Box>
+            <Box
+              sx={{
+                flexGrow: 1,
+                marginLeft: drawerOpen ? '300px' : '0',
+              }}
+            >
+              <TableContainer
+                sx={{
+                  maxHeight: "82vh",
+                  overflowY: "auto",
+                  borderTopLeftRadius: "20px",
+                }}>
+                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                  <TableHeader tableData={tableData} />
+                  {!loading && <TimesheetTableBody
+                    data={currentData}
+                    currentPage={currentPage}
+                    itemsPerPage={itemsPerPage}
+                  />
+                  }
+                </Table>
+                {loading && (
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      marginTop: "50px",
+                      minHeight: "380px",
+                    }}
+                  >
+                    <CircularProgress sx={{ color: "#00A398" }} />
+                  </div>
+                )}
+                {currentData.length === 0 && (
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      marginTop: "50px",
+                      minHeight: "380px",
+                    }}
+                  >
+                    No timesheet found.
+                  </div>
+                )}
+              </TableContainer>
+              <CustomPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                changePage={handleChangePage}
+                changeItemsPerPage={handleChangeItemsPerPage}
+                minRows={20}
+              />
+            </Box>
+          </Paper>
+        )}
+        <Toaster />
+      </Box>
     </>
   );
 }

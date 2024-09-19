@@ -540,7 +540,7 @@ function FilterPanel({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 100000],
+        totalhours: [0, null],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
