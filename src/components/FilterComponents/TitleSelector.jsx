@@ -2,26 +2,22 @@ import React, { useState, useEffect } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
 import PropTypes from 'prop-types';
 
-function TitleSelector({ employeeRoles = [], employeeRolesList = [], setEmployeeTitle }) {
+function TitleSelector({ employeeTitles = [], employeeRolesList = [], setEmployeeTitle }) {
   const initialHeight = 30;
   const [selectHeight, setSelectHeight] = useState(initialHeight);
 
-  // Ensure employeeRolesList is always an array
   const safeEmployeeRolesList = Array.isArray(employeeRolesList) ? employeeRolesList : [];
 
-  // Update height based on selected roles
   const updateHeight = (selectedRoles) => {
     setSelectHeight(selectedRoles.length > 0 ? Math.min(80, initialHeight + selectedRoles.length * 20) : initialHeight);
   };
 
-  // Handle change in selected roles
   const handleRoleChange = (event) => {
     const selectedRoles = event.target.value || [];
     setEmployeeTitle(selectedRoles);
     updateHeight(selectedRoles);
   };
 
-  // Handle delete of a selected role
   const handleDelete = (roleToRemove) => () => {
     setEmployeeTitle((prev) => {
       const updated = prev.filter((role) => role !== roleToRemove);
@@ -30,10 +26,9 @@ function TitleSelector({ employeeRoles = [], employeeRolesList = [], setEmployee
     });
   };
 
-  // Synchronize select height when employeeRoles change
   useEffect(() => {
-    updateHeight(employeeRoles);
-  }, [employeeRoles]);
+    updateHeight(employeeTitles);
+  }, [employeeTitles]);
 
   return (
     <FormControl
@@ -48,7 +43,7 @@ function TitleSelector({ employeeRoles = [], employeeRolesList = [], setEmployee
     >
       <Select
         multiple
-        value={employeeRoles}
+        value={employeeTitles}
         onChange={handleRoleChange}
         renderValue={(selected) => (
           <Box
@@ -95,9 +90,8 @@ function TitleSelector({ employeeRoles = [], employeeRolesList = [], setEmployee
   );
 }
 
-// Adding PropTypes for type checking
 TitleSelector.propTypes = {
-  employeeRoles: PropTypes.arrayOf(PropTypes.string),
+  employeeTitles: PropTypes.arrayOf(PropTypes.string),
   employeeRolesList: PropTypes.arrayOf(PropTypes.string),
   setEmployeeTitle: PropTypes.func.isRequired,
 };

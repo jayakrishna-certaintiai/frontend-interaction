@@ -15,10 +15,11 @@ export const ContactProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [contactFilterState, setContactFilterState] = useState({
-    companyIds: [],
+    companyId: [],
     title: [],
     company: [],
-    titleName: "",
+    titleName: [],
+    phones: [],
   });
   const [clearContactFilterCounter, setClearContactFilterCounter] = useState(0);
 
@@ -37,24 +38,24 @@ export const ContactProvider = ({ children }) => {
   const fetchContactData = async (options = {}) => {
     const queryParams = new URLSearchParams();
     setLoading(true);
-    if (options.companyIds)
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    // if (options.employeeTitles)
-    //   queryParams.append(
-    //     "employeeTitles",
-    //     JSON.stringify(options.employeeTitles)
-    //   );
-    if (options.employeeRoles)
-      queryParams.append("employeeRoles", JSON.stringify(options.employeeRoles));
+    console.log("options", options);
+
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+    if (options.employeeTitles && options.employeeTitles.length > 0)
+      queryParams.append("employeeTitles", JSON.stringify(options.employeeTitles));
+
+    if (options.phones && options.phones.length > 0)
+      queryParams.append("phones", JSON.stringify(options.phones));
+
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
 
     const queryString = queryParams.toString();
     const finalQueryString = queryString ? `${queryString}` : "";
 
-    const url = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-      "userid"
-    )}/1/get-contacts?${finalQueryString}`;
+    const url = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts?${finalQueryString}`;
 
     try {
       const response = await axios.get(url, Authorization_header());
@@ -62,13 +63,14 @@ export const ContactProvider = ({ children }) => {
       setLoading(false);
     } catch (error) {
       setError(error);
-      if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
         toast.error("Session expired, you need to login again");
         logout();
       }
       setLoading(false);
     }
   };
+
 
   // const fetchEmployeeData = async (options = {}) => {
   //   const queryParams = new URLSearchParams();

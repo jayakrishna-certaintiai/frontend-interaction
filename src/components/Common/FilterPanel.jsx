@@ -410,8 +410,8 @@ function FilterPanel({
       contactFilterState.titleName !== "";
     if (shouldFetchWithFiltersContact) {
       contactOptions = {
-        ...(contactFilterState.companyId?.length > 0 && {
-          companyIds: contactFilterState.companyId,
+        ...(timesheetFilterState.companyId?.length > 0 && {
+          client: timesheetFilterState.companyId,
         }),
         ...(contactFilterState.titleName !== "" && {
           employeeTitles: [contactFilterState.titleName],

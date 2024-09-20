@@ -5,7 +5,6 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
   const initialHeight = 30;
   const [selectHeight, setSelectHeight] = useState(initialHeight);
 
-  // Ensure company is always an array
   const companyArray = Array.isArray(company) ? company : [];
 
   const updateHeight = (selectedCompanies) => {
@@ -15,9 +14,10 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
     setSelectHeight(newHeight);
   };
 
-  const handleCountryChange = (event) => {
+  const handleCompanyChange = (event) => {
     const selectedCompanies = event.target.value || [];
     setCompany(selectedCompanies);
+    console.log("Selected company in Campany selector, line 21 :", selectedCompanies);
     updateHeight(selectedCompanies);
   };
 
@@ -40,10 +40,11 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
       }}
       fullWidth
     >
+      {console.log("client list, 44 :", clientList)}
       <Select
         multiple
         value={companyArray}
-        onChange={handleCountryChange}
+        onChange={handleCompanyChange}
         renderValue={(selected) => (
           <Box
             sx={{
@@ -57,7 +58,7 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
           >
             {selected.map((company) => (
               <Chip
-                key={company.companyName} // Use a unique property for the key
+                key={company.companyName}
                 label={company.companyName || 'Unknown'}
                 // onDelete={handleDelete(company)}
                 sx={{

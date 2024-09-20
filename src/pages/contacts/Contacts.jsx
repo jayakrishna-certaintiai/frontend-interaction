@@ -133,8 +133,9 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const totalPagesForSheets = Math.ceil(employeesSheets?.length / itemsPerPage);
 
   const appliedFilters = {
-    Clients: contactFilterState.company,
-    EmployeeRoles: contactFilterState.employeeRoles,
+    company: contactFilterState.company,
+    employeeTitles: contactFilterState.employeeTitles,
+    phoned: contactFilterState.phones,
   };
 
   useEffect(() => {
@@ -158,11 +159,14 @@ function Contacts(page, documentType = "", onApplyFilters) {
     if (shouldFetchWithFiltersContact) {
       let contactOptions = {
         ...(contactFilterState.companyId?.length > 0 && {
-          companyIds: contactFilterState.companyId,
+          company: contactFilterState.companyId,
         }),
         ...(contactFilterState.titleName !== "" && {
-          employeeRoles: [contactFilterState.titleName],
+          employeeTitles: [contactFilterState.titleName],
         }),
+        ...Authorization_header(contactFilterState.phones !== "" && {
+          phones: [contactFilterState.phones],
+        })
       };
       fetchContactData(contactOptions);
       // fetchEmployeesSheets(contactOptions);
@@ -185,8 +189,10 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const clearFilters = () => {
     if (page === "contact") {
       setContactFilterState({
+        companyId: [],
         company: [],
-        employeeRoles: [],
+        employeeTitles: [],
+        phones: [],
       });
       onApplyFilters({});
       triggerContactClearFilters();
@@ -469,7 +475,19 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
   };
-
+  // const applyFilters = (filters) => {
+  //   // Logic to handle applied filters
+  //   console.log('Applied filters:', filters);
+  // };
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchContactData(filters);
+      fetchEmployeesSheets(filters);
+      setIsContactFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
   return (
     <>
       <Box
@@ -506,7 +524,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
               onSearch={handleSearch}
               latestUpdateTime={latestUpdateTime}
               items={["All Employees", "Recently Viewed"]}
-              onApplyFilters={onApplyFilters}
+              onApplyFilters={applyFiltersAndFetch}
               appliedFilters={appliedFilters}
               createPermission={isCreate}
               searchPermission={isSearch}
@@ -558,7 +576,8 @@ function Contacts(page, documentType = "", onApplyFilters) {
                     open={filterPanelOpen}
                     page={page}
                     documentType={documentType}
-                    onApplyFilters={onApplyFilters}
+                    // onApplyFilters={onApplyFilters}
+                    onApplyFilters={applyFiltersAndFetch}
                     style={{ position: 'absolute', left: 0 }}
                   />
                 )}

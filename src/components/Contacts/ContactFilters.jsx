@@ -119,24 +119,26 @@ const styles = {
   },
 };
 
-function ContactFilters({ handleClose, open, onApplyFilters }) {
+function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
   const {
     contactFilterState,
     setContactFilterState,
     clearContactFilterCounter,
     setIsContactFilterApplied,
     triggerContactClearFilters,
+    fetchContactData,
   } = useContext(ContactContext);
   const { clientList } = useContext(FilterListContext);
   const [company, setCompany] = useState(contactFilterState.company || []);
   const [showCompany, setShowCompany] = useState(false);
-  const [employeeRoles, setEmployeeTitle] = useState(contactFilterState.employeeRoles || []);
+  const [employeeTitles, setEmployeeTitle] = useState(contactFilterState.employeeTitles || []);
   const [showEmployeetitles, setShowEmployeeTitles] = useState(false);
   const [phones, setPhones] = useState(contactFilterState.phones || []);
   const [phonesList, setPhonesList] = useState([]);
   const [showPhones, setShowPhones] = useState(false);
   const [employeeRolesList, setemployeeRolesList] = useState([]);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+  const [selectedCompanies, setSelectedCompanies] = useState([]);
 
   useEffect(() => {
     if (open) {
@@ -147,47 +149,40 @@ function ContactFilters({ handleClose, open, onApplyFilters }) {
   }, [open]);
 
   useEffect(() => {
+
+    // const companyList = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
     setContactFilterState(prev => ({
       ...prev,
-      companyIds: clientList?.find(client => client?.companyName === company)?.companyIds || [],
-      employeeId: Array.isArray(employeeRolesList) ? employeeRolesList.find(emp => emp?.employeeTitleName === employeeRoles)?.employeeId : undefined,
+      companyId: Array.isArray(company) ? company.map(c => c.companyId) : undefined,
+      employeeId: Array.isArray(employeeRolesList) ? employeeRolesList.find(emp => emp?.employeeTitleName === employeeTitles)?.employeeId : undefined,
       employeeId: Array.isArray(phonesList) ? phonesList.find(emp => emp?.employeePhone === phones)?.employeeId : undefined,
       company,
-      employeeRoles,
+      employeeTitles,
       phones,
     }));
-  }, [company, employeeRoles, employeeRolesList, phones, phonesList, clientList, setContactFilterState]);
-  // useEffect(() => {
-  //   setContactFilterState(prev => {
-  //     const employeeId = Array.isArray(employeeRolesList)
-  //       ? employeeRolesList.find(proj => proj?.employeeTitleName === employeeRoles)?.employeeId
-  //       : undefined;
-
-  //     return {
-  //       ...prev,
-  //       employeeRoles,
-  //       employeeId,
-  //     };
-  //   });
-  // }, [company, employeeRoles]);
+  }, [company, employeeTitles, employeeRolesList, phones, phonesList, clientList, setContactFilterState]);
+  useEffect(() => {
+    console.log(contactFilterState);
+  }, [contactFilterState])
 
 
   useEffect(() => {
-    setContactFilterState(prev => ({
+    setContactFilterState(({
       ...contactFilterState,
-      employeeRoles: [],
+      employeeTitles: [],
+      companyId: company,
       company: [],
       phones: [],
     }));
-  }, [employeeRoles, company, phones]);
+  }, [employeeTitles, company, phones]);
 
   const fetchData = async () => {
     try {
       const url = `${BaseURL}/api/v1/contacts/get-contacts-filter-values`;
       const response = await axios.get(url, Authorization_header());
       const data = response?.data?.data || {};
-      setCompany(data?.companies || []);
-      setemployeeRolesList(data?.employeeRoles || []);
+      setCompany(data?.companyIds || []);
+      setemployeeRolesList(data?.employeeTitles || []);
       setPhonesList(data?.phones || []);
     } catch (error) {
       console.error(error);
@@ -205,12 +200,14 @@ function ContactFilters({ handleClose, open, onApplyFilters }) {
       setPhones([]);
       setContactFilterState(prev => ({
         ...prev,
+        companyId: [],
         company: [],
-        employeeRoles: [],
+        employeeTitles: [],
         phones: [],
       }));
       setShowCompany(false);
       setShowEmployeeTitles(false);
+      setPhones(false);
     }
   }, [clearContactFilterCounter, setContactFilterState]);
 
@@ -218,7 +215,7 @@ function ContactFilters({ handleClose, open, onApplyFilters }) {
   useEffect(() => {
     const shouldFetchWithFiltersContact =
       contactFilterState.company?.length > 0 ||
-      contactFilterState.employeeRoles?.length > 0 ||
+      contactFilterState.employeeTitles?.length > 0 ||
       contactFilterState.phones?.length > 0;
     if (shouldFetchWithFiltersContact) {
       contactOptions = {
@@ -241,22 +238,23 @@ function ContactFilters({ handleClose, open, onApplyFilters }) {
     setPhones([]);
     setContactFilterState({
       ...contactFilterState,
+      companyId: [],
       company: [],
-      employeeRoles: [],
+      employeeTitles: [],
       phones: [],
     });
     onApplyFilters({});
     triggerContactClearFilters();
     setIsContactFilterApplied(false);
+    setShowPhones(false);
   };
-  console.log('onApplyFilters:', onApplyFilters);
   const applyFilters = () => {
     const filters = {
-      ...(company.length > 0 && { company }),
-      ...(employeeRoles.length > 0 && { employeeRoles }),
+      ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
+      ...(employeeTitles.length > 0 && { employeeTitles }),
       ...(phones.length > 0 && { phones }),
     };
-    onApplyFilters(filters);
+    fetchContactData(filters);
   };
 
   return (
@@ -301,11 +299,7 @@ function ContactFilters({ handleClose, open, onApplyFilters }) {
                 label="Account"
               />
               <Collapse in={showCompany}>
-                <CompanySelector
-                  clientList={clientList}
-                  company={company}
-                  setCompany={setCompany}
-                />
+                <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
               </Collapse>
               <FormControlLabel
                 control={
@@ -322,7 +316,7 @@ function ContactFilters({ handleClose, open, onApplyFilters }) {
               />
               <Collapse in={showEmployeetitles}>
                 <TitleSelector
-                  employeeRoles={employeeRoles}
+                  employeeTitles={employeeTitles}
                   employeeRolesList={employeeRolesList}
                   setEmployeeTitle={setEmployeeTitle}
                 />
