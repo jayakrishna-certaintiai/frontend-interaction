@@ -40,7 +40,6 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
       }}
       fullWidth
     >
-      {console.log("client list, 44 :", clientList)}
       <Select
         multiple
         value={companyArray}

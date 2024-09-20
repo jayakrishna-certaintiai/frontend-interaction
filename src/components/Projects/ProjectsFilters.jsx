@@ -134,7 +134,8 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     setProjectFilterState,
     clearProjectFilterTrigger,
     setIsProjectFilterApplied,
-    triggerProjectClearFilters
+    triggerProjectClearFilters,
+    fetchProjects
   } = useContext(ProjectContext);
   const [company, setCompany] = useState(projectFilterState.company);
   const [showCompany, setShowCompany] = useState(false);
@@ -211,15 +212,16 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
 
 
   useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      companyId: [
-        clientData?.find((client) => client?.companyName === company)
-          ?.companyId,
-      ],
-      company: company,
-    });
-  }, [company]);
+    setProjectFilterState(prev => ({
+      ...prev,
+      companyId: Array.isArray(company) ? company.map(c => c.companyId) : undefined,
+      company,
+    }));
+  }, [company, clientList]);
+
+  useEffect(() => {
+    console.log(projectFilterState);
+  }, [projectFilterState])
 
   useEffect(() => {
     setProjectFilterState({
@@ -244,12 +246,14 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   useEffect(() => {
     setProjectFilterState({
       ...projectFilterState,
+      companyId: [],
+      company: [],
       accountingYear: accYear === "" ? [] : [accYear],
       accYear: accYear,
       spocEmail: [],
       spocName: [],
     });
-  }, [accYear]);
+  }, [accYear, spocName, spocEmail]);
 
   const fetchProjectsList = async () => {
     // let url;
@@ -271,7 +275,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
       const response = await axios.get(url, Authorization_header());
       const data = response?.data?.data || {};
-      setCompany(data?.companies || []);
+      setCompany(data?.companyIds || []);
       setSpocNameList(data?.spocNames || []);
       setSpocEmailList(data?.spocEmails || []);
     } catch (error) {
@@ -281,7 +285,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
 
   useEffect(() => {
     fetchProjectsList();
-  }, [projectFilterState.companyId]);
+  }, [projectFilterState.companyIds]);
 
   useEffect(() => {
     if (clearProjectFilterTrigger) {
@@ -292,7 +296,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       setSpocEmail([]);
       setProjectFilterState({
         companyId: [],
-        portfolioId: [],
         accountingYear: [],
         accYear: [],
         company: [],
@@ -301,15 +304,21 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
         spocEmail: [],
         totalExpense: [0, null],
         rndExpense: [0, null],
-        rndPotential: [0, 100],
+        rndPotential: [0, null],
       });
+      setShowCompany(false);
+      setShowSpocName(false);
+      setShowSpocEmail(false);
+      setShowTotalExpense(false);
+      setShowRnDExpense(false);
+      setShowRnDPotential(false)
     }
   }, [clearProjectFilterTrigger]);
 
   let projectsOptions;
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyId?.length > 0 ||
+      projectFilterState.company?.length > 0 ||
       projectFilterState.spocName?.length > 0 ||
       projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
@@ -319,7 +328,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     if (shouldFetchWithFiltersProjects) {
       projectsOptions = {
         ...(projectFilterState.companyId?.length > 0 && {
-          companyId: projectFilterState.companyId,
+          companyIds: projectFilterState.companyId,
         }),
         ...(projectFilterState.spocName?.length > 0 && {
           spocName: projectFilterState.spocName,
@@ -353,29 +362,34 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   }, [projectFilterState]);
 
   const clearFilters = () => {
-    if (page === "project") {
-      setProjectFilterState({
-        companyId: [],
-        portfolioId: [],
-        accountingYear: [],
-        accYear: "",
-        company: [],
-        project: [],
-        spocName: [],
-        spocEmail: [],
-        totalExpense: [0, null],
-        rndExpense: [0, null],
-        rndPotential: [0, 100],
-      });
-      onApplyFilters({});
-      triggerProjectClearFilters();
-      setIsProjectFilterApplied(false);
-    }
+    setCompany([]);
+    setAccYear([]);
+    setSpocName([]);
+    setSpocEmail([]);
+    setProjectFilterState({
+      companyId: [],
+      portfolioId: [],
+      accountingYear: [],
+      accYear: [],
+      company: [],
+      project: [],
+      spocName: [],
+      spocEmail: [],
+      totalExpense: [0, null],
+      rndExpense: [0, null],
+      rndPotential: [0, null],
+    });
+    setPositiveNumberError('');
+    setProjectsCountError('');
+    onApplyFilters({});
+    triggerProjectClearFilters();
+    setIsProjectFilterApplied(false);
+    setShowAccountingYear(false);
   };
 
   const applyFilters = () => {
     const filters = {
-      ...(company && { company }),
+      ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
       ...(accYear?.length > 0 && { accYear }),
       ...(spocName?.length > 0 && { spocName }),
       ...(spocEmail?.length > 0 && { spocEmail }),
@@ -387,19 +401,14 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
         minRnDExpense: projectFilterState.rndExpense[0],
         maxRnDExpense: projectFilterState.rndExpense[1],
       }),
-      ...(projectFilterState.totalRnDPotential && {
-        minRnDPotential: projectFilterState.totalRnDPotential[0],
-        maxRnDPotential: projectFilterState.totalRnDPotential[1],
+      ...(projectFilterState.rndPotential && {
+        minRnDPotential: projectFilterState.rndPotential[0],
+        maxRnDPotential: projectFilterState.rndPotential[1],
       }),
     };
 
-    onApplyFilters(filters);
+    fetchProjects(filters);
   };
-  const handleApplyFilters = (filters) => {
-    console.log("Applied Filters..:", filters);
-    // Your logic to apply the filters
-  };
-
 
   return (
     <Drawer
@@ -618,7 +627,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                     error={!!positiveNumberError}
                     helperText={positiveNumberError || ""}
                     FormHelperTextProps={{
-                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                     }}
                     sx={{ padding: '0px' }}
                   />

@@ -35,6 +35,7 @@ function SpocNameFilters({ spocName = [], spocNameList, setSpocName }) {
             }}
             fullWidth
         >
+            {console.log("Spoc Name list:", spocNameList)}
             <Select
                 multiple
                 value={spocName || []}

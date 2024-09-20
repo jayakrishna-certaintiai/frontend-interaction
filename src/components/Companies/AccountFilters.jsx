@@ -343,7 +343,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
         }
     }, [clientFilters]);
     const clearFilters = () => {
-        setCompany("");
+        setCompany([]);
         setBillingCountry([]);
         setEmails([]);
         setPhones([]);
@@ -720,3 +720,6 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
 }
 
 export default AccountFilters;
+
+
+

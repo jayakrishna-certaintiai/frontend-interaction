@@ -83,7 +83,7 @@ const styleConstants = {
 
 
 function ProjectsTableStack({ onApplyFilters,
-  appliedFilters,
+  // appliedFilters,
   page,
   documentType = "",
   data,
@@ -134,18 +134,23 @@ function ProjectsTableStack({ onApplyFilters,
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
 
+  const appliedFilters = {
+    company: projectFilterState.company,
+  };
+
   const clearFilters = () => {
     if (page === "project") {
       setProjectFilterState({
         companyId: [],
-        portfolioId: [],
+        spocName: [],
+        spockEmail: [],
         accountingYear: [],
         accYear: "",
         company: "",
         project: "",
         totalExpense: [0, null],
         rndExpense: [0, null],
-        rndPotential: [0, 100],
+        rndPotential: [0, null],
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -156,8 +161,9 @@ function ProjectsTableStack({ onApplyFilters,
   let projectsOptions;
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyId?.length > 0 ||
-      projectFilterState.portfolioId?.length > 0 ||
+      projectFilterState.companyIds?.length > 0 ||
+      projectFilterState.spocName?.length > 0 ||
+      projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
       projectFilterState.totalExpense?.length > 0 ||
       projectFilterState.rndExpense?.length > 0 ||
@@ -168,8 +174,11 @@ function ProjectsTableStack({ onApplyFilters,
         ...(projectFilterState.companyId?.length > 0 && {
           companyId: projectFilterState.companyId,
         }),
-        ...(projectFilterState.portfolioId?.length > 0 && {
-          portfolioId: projectFilterState.portfolioId,
+        ...(projectFilterState.spocName?.length > 0 && {
+          spocName: projectFilterState.spocName,
+        }),
+        ...(projectFilterState.spocEmail?.length > 0 && {
+          spocEmail: projectFilterState.spocEmail,
         }),
         ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
@@ -274,7 +283,8 @@ function ProjectsTableStack({ onApplyFilters,
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
       projectFilterState.companyId?.length > 0 ||
-      projectFilterState.portfolioId?.length > 0 ||
+      projectFilterState.spocName?.length > 0 ||
+      projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
       projectFilterState.totalExpense?.length > 0 ||
       projectFilterState.rndExpense?.length > 0 ||
@@ -283,10 +293,16 @@ function ProjectsTableStack({ onApplyFilters,
     if (shouldFetchWithFiltersProjects) {
       let options = {
         ...(projectFilterState.companyId?.length > 0 && {
-          companyId: projectFilterState.companyId,
+          companyIds: projectFilterState.companyId,
         }),
         ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
+        }),
+        ...(projectFilterState.spocName?.length > 0 && {
+          spocName: projectFilterState.spocName,
+        }),
+        ...(projectFilterState.spocEmail?.length > 0 && {
+          spocEmail: projectFilterState.spocEmail,
         }),
         ...(projectFilterState.totalExpense && {
           minTotalExpense: projectFilterState.totalExpense[0],

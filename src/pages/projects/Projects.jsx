@@ -51,52 +51,52 @@ function Projects() {
   const [selectedTab, setSelectedTab] = useState("");
   // const [sheets, setSheets] = useState("");
 
-  let projectsOptions;
-  useEffect(() => {
-    const shouldFetchWithFiltersProjects =
-      projectFilterState.companyId?.length > 0 ||
-      projectFilterState.portfolioId?.length > 0 ||
-      projectFilterState.accountingYear?.length > 0 ||
-      projectFilterState.totalExpense?.length > 0 ||
-      projectFilterState.rndExpense?.length > 0 ||
-      projectFilterState.rndPotential?.length > 0;
+  // let projectsOptions;
+  // useEffect(() => {
+  //   const shouldFetchWithFiltersProjects =
+  //     projectFilterState.companyId?.length > 0 ||
+  //     projectFilterState.portfolioId?.length > 0 ||
+  //     projectFilterState.accountingYear?.length > 0 ||
+  //     projectFilterState.totalExpense?.length > 0 ||
+  //     projectFilterState.rndExpense?.length > 0 ||
+  //     projectFilterState.rndPotential?.length > 0;
 
-    if (shouldFetchWithFiltersProjects) {
-      projectsOptions = {
-        ...(projectFilterState.companyId?.length > 0 && {
-          companyId: projectFilterState.companyId,
-        }),
-        ...(projectFilterState.portfolioId?.length > 0 && {
-          portfolioId: projectFilterState.portfolioId,
-        }),
-        ...(projectFilterState.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState.accountingYear,
-        }),
-        ...(projectFilterState.totalExpense && {
-          minTotalExpense: projectFilterState.totalExpense[0],
-        }),
-        ...(projectFilterState.totalExpense && {
-          maxTotalExpense: projectFilterState.totalExpense[1],
-        }),
-        ...(projectFilterState.rndExpense && {
-          minRnDExpense: projectFilterState.rndExpense[0],
-        }),
-        ...(projectFilterState.rndExpense && {
-          maxRnDExpense: projectFilterState.rndExpense[1],
-        }),
-        ...(projectFilterState.rndPotential && {
-          minRnDPotential: projectFilterState.rndPotential[0],
-        }),
-        ...(projectFilterState.rndPotential && {
-          maxRnDPotential: projectFilterState.rndPotential[1],
-        }),
-      };
-      fetchProjects(projectsOptions);
-    }
-    else {
-      fetchProjects();
-    }
-  }, [projectFilterState, currentState, Authorization_header]);
+  //   if (shouldFetchWithFiltersProjects) {
+  //     projectsOptions = {
+  //       ...(projectFilterState.companyId?.length > 0 && {
+  //         companyId: projectFilterState.companyId,
+  //       }),
+  //       ...(projectFilterState.portfolioId?.length > 0 && {
+  //         portfolioId: projectFilterState.portfolioId,
+  //       }),
+  //       ...(projectFilterState.accountingYear?.length > 0 && {
+  //         accountingYear: projectFilterState.accountingYear,
+  //       }),
+  //       ...(projectFilterState.totalExpense && {
+  //         minTotalExpense: projectFilterState.totalExpense[0],
+  //       }),
+  //       ...(projectFilterState.totalExpense && {
+  //         maxTotalExpense: projectFilterState.totalExpense[1],
+  //       }),
+  //       ...(projectFilterState.rndExpense && {
+  //         minRnDExpense: projectFilterState.rndExpense[0],
+  //       }),
+  //       ...(projectFilterState.rndExpense && {
+  //         maxRnDExpense: projectFilterState.rndExpense[1],
+  //       }),
+  //       ...(projectFilterState.rndPotential && {
+  //         minRnDPotential: projectFilterState.rndPotential[0],
+  //       }),
+  //       ...(projectFilterState.rndPotential && {
+  //         maxRnDPotential: projectFilterState.rndPotential[1],
+  //       }),
+  //     };
+  //     fetchProjects(projectsOptions);
+  //   }
+  //   else {
+  //     fetchProjects();
+  //   }
+  // }, [projectFilterState, currentState, Authorization_header]);
 
   const fetchProjectKPIData = async () => {
     try {
@@ -134,6 +134,8 @@ function Projects() {
     Clients: projectFilterState.company,
     Projects: projectFilterState.project,
     AccountingYear: projectFilterState.accYear,
+    SpocName: projectFilterState.spocName,
+    SpocEmail: projectFilterState.SpocEmail,
     MinTotalExpense: projectFilterState.totalExpense[0],
     MaxTotalExpense: projectFilterState.totalExpense[1],
     MinRnDExpense: projectFilterState.rndExpense[0],
