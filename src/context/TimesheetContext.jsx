@@ -66,12 +66,23 @@ export const TimesheetProvider = ({ children }) => {
   const fetchTimesheets = async (options = {}) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
-    if (options.client)
-      queryParams.append("companyIds", JSON.stringify(options.client));
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+
     if (options.accountingYear || timesheetFilterState.accountingYear.length > 0)
       queryParams.append(
         "fiscalYears",
         JSON.stringify(options.accountingYear || timesheetFilterState.accountingYear)
+      );
+    if (options.status || timesheetFilterState.status?.length > 0)
+      queryParams.append(
+        "status",
+        JSON.stringify(options.status || timesheetFilterState.status)
+      );
+    if (options.uploadedBy || timesheetFilterState.uploadedBy?.length > 0)
+      queryParams.append(
+        "UploadedBy",
+        JSON.stringify(options.uploadedBy || timesheetFilterState.uploadedBy)
       );
     if (options.minTotalhours != null && options.minTotalhours > 0) {
       queryParams.append("minTotalhours", options.minTotalhours);

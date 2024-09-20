@@ -76,12 +76,15 @@ const styleConstants = {
     // transition: 'opacity 0s ease-in-out',  // Smooth transition
   },
 };
-function Timesheets(page, documentType = "", onApplyFilters,) {
+function Timesheets(page, documentType = "", onApplyFilters) {
   const { pinnedObject } = usePinnedData();
   const {
     timesheets,
     fetchTimesheets,
     timesheetFilterState,
+    setTimesheetFilterState,
+    setIsTimesheetFilterApplied,
+    triggerTimesheetClearFilters,
     currentState,
     setCurrentState,
     loading
@@ -197,6 +200,23 @@ function Timesheets(page, documentType = "", onApplyFilters,) {
       fetchTimesheets();
     }
   }, [currentState, Authorization_header]);
+
+  const clearFilters = () => {
+    if (page === "timesheets") {
+      setTimesheetFilterState({
+        companyId: [],
+        status: [],
+        uploadedBy: [],
+        accountingYear: [],
+        accYear: "",
+        company: "",
+        totalhours: [0, null],
+      });
+      onApplyFilters({});
+      triggerTimesheetClearFilters();
+      setIsTimesheetFilterApplied(false);
+    }
+  };
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
@@ -412,7 +432,7 @@ function Timesheets(page, documentType = "", onApplyFilters,) {
                     open={filterPanelOpen}
                     page={page}
                     documentType={documentType}
-                    onApplyFilters={onApplyFilters}
+                    onApplyFilters={applyFiltersAndFetch}
                     style={{ position: 'absolute', left: 0 }}
                   />
                 )}

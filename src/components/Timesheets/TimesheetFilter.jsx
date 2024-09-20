@@ -31,6 +31,8 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import SpocNameFilters from "../FilterComponents/SpocNameFilters";
 import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
+import StatusFilter from "../FilterComponents/StatusFilter";
+import UploadedBy from "../FilterComponents/UploadedBy";
 
 const triangleStyle = {
   display: 'inline-block',
@@ -127,13 +129,14 @@ const styles = {
   },
 };
 
-function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParams, TimeSheetSort }) {
+function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTimeSheetSortParams, TimeSheetSort }) {
   const {
     timesheetFilterState,
     setTimesheetFilterState,
     clearTimesheetFilterTrigger,
     setIsTimesheetFilterApplied,
     triggerTimesheetClearFilters,
+    fetchTimesheets,
   } = useContext(TimesheetContext);
   const { clientList } = useContext(FilterListContext);
   const [company, setCompany] = useState(timesheetFilterState.company);
@@ -142,15 +145,11 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
   // const [accountingYearList, setAccountingYearList] = useState([]);
   const [status, setStatus] = useState(timesheetFilterState.status || []);
   const [statusList, setStatusList] = useState([]);
+  const [showStatus, setShowStatus] = useState(false);
   const [uploadedBy, setUploadedBy] = useState(timesheetFilterState.uploadedBy || []);
   const [uploadedByList, setUploadedByList] = useState([]);
+  const [showUploadedBy, setShowUploadedBy] = useState(false);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
-  const [spocName, setSpocName] = useState(timesheetFilterState.spocName);
-  const [spocNameList, setSpocNameList] = useState([]);
-  const [showSpocName, setShowSpocName] = useState(false);
-  const [spocEmail, setSpocEmail] = useState(timesheetFilterState.spocEmail);
-  const [spocEmailList, setSpocEmailList] = useState([]);
-  const [showSpocEmail, setShowSpocEmail] = useState(false);
   const [showTotalHours, setShowTotalHours] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const [projectsCountError, setProjectsCountError] = useState('');
@@ -241,10 +240,14 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
   useEffect(() => {
     setTimesheetFilterState({
       ...timesheetFilterState,
+      companyId: [],
+      company: [],
       accountingYear: accYear === "" ? [] : [accYear],
       accYear: accYear,
+      status: [],
+      uploadedBy: [],
     });
-  }, [accYear]);
+  }, [accYear, , status, uploadedBy]);
 
 
   const fetchData = async () => {
@@ -252,9 +255,9 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
       const url = `${BaseURL}/api/v1/timesheets/get-timesheet-filter-values`;
       const response = await axios.get(url, Authorization_header());
       const data = response?.data?.data || {};
-      setCompany(data?.companies || []);
+      setCompany(data?.companyIds || []);
       setStatusList(data?.status || []);
-      setUploadedBy(data?.uploadedBy || []);
+      setUploadedByList(data?.uploadedBy || []);
     } catch (error) {
       console.error(error);
     }
@@ -267,19 +270,66 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
 
   useEffect(() => {
     if (clearTimesheetFilterTrigger) {
-      setCompany("");
-      setAccYear("");
+      setCompany([]);
+      setAccYear([]);
+      setStatus([]);
+      setUploadedBy([]);
       setTimesheetFilterState({
         ...timesheetFilterState,
         companyId: [],
-        company: "",
+        company: [],
         accountingYear: [],
-        accYear: "",
+        accYear: [],
         totalhours: [0, null],
-
+        status: [],
+        uploadedBy: [],
       });
+      setShowTotalHours(false);
+      setIsTimesheetFilterApplied(false);
+      setShowAccountingYear(false);
+      setShowCompany(false);
+      setShowStatus(false);
+      setShowUploadedBy(false);
     }
   }, [clearTimesheetFilterTrigger]);
+
+  const clearFilters = () => {
+    setCompany([]);
+    setAccYear([]);
+    setStatus([]);
+    setUploadedBy([]);
+    setTimesheetFilterState({
+      companyId: [],
+      accountingYear: [],
+      accYear: [],
+      company: [],
+      status: [],
+      UploadedBy: [],
+      totalhours: [0, null],
+    });
+    setPositiveNumberError('');
+    setProjectsCountError('');
+    onApplyFilters({});
+    triggerTimesheetClearFilters();
+  };
+
+
+  const applyFilters = () => {
+    const filters = {
+      ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
+      ...(accYear?.length > 0 && { accYear }),
+      ...(status?.length > 0 && { status }),
+      ...(uploadedBy?.length > 0 && { uploadedBy }),
+      ...(timesheetFilterState.totalhours && {
+        minTotalhours: timesheetFilterState.totalhours[0],
+      }),
+      ...(timesheetFilterState.totalhours && {
+        maxTotalhours: timesheetFilterState.totalhours[1],
+      }),
+    };
+
+    fetchTimesheets(filters);
+  };
 
   return (
     <Drawer
@@ -355,8 +405,8 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
               <FormControlLabel
                 control={
                   <Checkbox
-                    checked={showSpocName}
-                    onChange={() => setShowSpocName(prev => !prev)}
+                    checked={showStatus}
+                    onChange={() => setShowStatus(prev => !prev)}
                     sx={{
                       '&.Mui-checked': {
                         color: '#00A398',
@@ -369,18 +419,18 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
                 }
                 label="Status"
               />
-              <Collapse in={showSpocName}>
-                <SpocNameFilters
-                  spocName={spocName}
-                  spocNameList={spocNameList}
-                  setSpocName={setSpocName}
+              <Collapse in={showStatus}>
+                <StatusFilter
+                  status={status}
+                  statusList={statusList}
+                  setStatus={setStatus}
                 />
               </Collapse>
               <FormControlLabel
                 control={
                   <Checkbox
-                    checked={showSpocEmail}
-                    onChange={() => setShowSpocEmail(prev => !prev)}
+                    checked={showUploadedBy}
+                    onChange={() => setShowUploadedBy(prev => !prev)}
                     sx={{
                       '&.Mui-checked': {
                         color: '#00A398',
@@ -393,11 +443,11 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
                 }
                 label="Uploaded By"
               />
-              <Collapse in={showSpocEmail}>
-                <SpocEmailFilters
-                  spocEmail={spocEmail}
-                  spocEmailList={spocEmailList}
-                  setSpocEmail={setSpocEmail}
+              <Collapse in={showUploadedBy}>
+                <UploadedBy
+                  uploadedBy={uploadedBy}
+                  uploadedByList={uploadedByList}
+                  setUploadedBy={setUploadedBy}
                 />
               </Collapse>
               <FormControlLabel
@@ -470,7 +520,7 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
           <ActionButton
             label="Clear"
             color={styles.clearButton.color}
-          // onClick={clearFilters}
+            onClick={clearFilters}
           />
           {/* <ActionButton
               label="Cancel"
@@ -480,7 +530,7 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
           <ActionButton
             label="Apply"
             color={styles.applyButton.color}
-          // onClick={applyFilters}
+            onClick={applyFilters}
           />
         </Box>
       </Box>
