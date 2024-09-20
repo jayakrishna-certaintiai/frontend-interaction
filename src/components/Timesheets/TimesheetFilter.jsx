@@ -27,6 +27,10 @@ import AccYearSelector from "../FilterComponents/AccYearSelector";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import SpocNameFilters from "../FilterComponents/SpocNameFilters";
+import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 
 const triangleStyle = {
   display: 'inline-block',
@@ -135,8 +139,18 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
   const [company, setCompany] = useState(timesheetFilterState.company);
   const [showCompany, setShowCompany] = useState(false);
   const [accYear, setAccYear] = useState(timesheetFilterState.accYear);
-  const [accountingYearList, setAccountingYearList] = useState([]);
+  // const [accountingYearList, setAccountingYearList] = useState([]);
+  const [status, setStatus] = useState(timesheetFilterState.status || []);
+  const [statusList, setStatusList] = useState([]);
+  const [uploadedBy, setUploadedBy] = useState(timesheetFilterState.uploadedBy || []);
+  const [uploadedByList, setUploadedByList] = useState([]);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
+  const [spocName, setSpocName] = useState(timesheetFilterState.spocName);
+  const [spocNameList, setSpocNameList] = useState([]);
+  const [showSpocName, setShowSpocName] = useState(false);
+  const [spocEmail, setSpocEmail] = useState(timesheetFilterState.spocEmail);
+  const [spocEmailList, setSpocEmailList] = useState([]);
+  const [showSpocEmail, setShowSpocEmail] = useState(false);
   const [showTotalHours, setShowTotalHours] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const [projectsCountError, setProjectsCountError] = useState('');
@@ -207,17 +221,50 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
   useEffect(() => {
     setTimesheetFilterState({
       ...timesheetFilterState,
+      status,
+      countryId: [
+        statusList?.find((proj) => proj?.countryName === status)?.countryId,
+      ],
+      company,
+    });
+  }, [company, status]);
+  useEffect(() => {
+    setTimesheetFilterState({
+      ...timesheetFilterState,
+      uploadedBy,
+      countryId: [
+        uploadedByList?.find((proj) => proj?.countryName === uploadedBy)?.countryId,
+      ],
+      uploadedBy,
+    });
+  }, [company, uploadedBy]);
+  useEffect(() => {
+    setTimesheetFilterState({
+      ...timesheetFilterState,
       accountingYear: accYear === "" ? [] : [accYear],
       accYear: accYear,
     });
   }, [accYear]);
-  // useEffect(() => {
-  //   setTimesheetFilterState({
-  //     ...timesheetFilterState,
-  //     month: [monthName],
-  //     monthName: monthName,
-  //   });
-  // }, [monthName]);
+
+
+  const fetchData = async () => {
+    try {
+      const url = `${BaseURL}/api/v1/timesheets/get-timesheet-filter-values`;
+      const response = await axios.get(url, Authorization_header());
+      const data = response?.data?.data || {};
+      setCompany(data?.companies || []);
+      setStatusList(data?.status || []);
+      setUploadedBy(data?.uploadedBy || []);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [timesheetFilterState?.companyIds]);
+
+
   useEffect(() => {
     if (clearTimesheetFilterTrigger) {
       setCompany("");
@@ -304,6 +351,54 @@ function TimesheetFilters({ open, handleClose, clientData, getTimeSheetSortParam
               />
               <Collapse in={showAccountingYear}>
                 <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showSpocName}
+                    onChange={() => setShowSpocName(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Status"
+              />
+              <Collapse in={showSpocName}>
+                <SpocNameFilters
+                  spocName={spocName}
+                  spocNameList={spocNameList}
+                  setSpocName={setSpocName}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showSpocEmail}
+                    onChange={() => setShowSpocEmail(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Uploaded By"
+              />
+              <Collapse in={showSpocEmail}>
+                <SpocEmailFilters
+                  spocEmail={spocEmail}
+                  spocEmailList={spocEmailList}
+                  setSpocEmail={setSpocEmail}
+                />
               </Collapse>
               <FormControlLabel
                 control={
