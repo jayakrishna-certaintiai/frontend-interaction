@@ -405,9 +405,9 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                         {/* {page === "company" ? "Account" : page} */}
                         Account Filter
                     </Typography>
-                    <IconButton onClick={handleClose} sx={styles.closeButton}>
+                    {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
                         <CancelIcon />
-                    </IconButton>
+                    </IconButton> */}
                 </Box>
                 <Box sx={styles.accordion}>
                     <Accordion
