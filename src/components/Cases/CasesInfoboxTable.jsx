@@ -113,8 +113,10 @@ function CaseInfoboxTable({ currencySymbol, currency }) {
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {(detailedCase?.totalEfforts !== null && detailedCase?.totalEfforts !== undefined && detailedCase?.totalEfforts !== NaN) ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : ``}
+                  {detailedCase?.totalEfforts != null ?
+                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalEfforts) : ""}
                 </TableCell>
+
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.totalCosts != null && `${currencySymbol} `}
                   {detailedCase?.totalCosts != null ?

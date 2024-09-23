@@ -44,7 +44,7 @@ export const DocumentProvider = ({ children }) => {
   }
 
   const getDocumentsSortParams = ({ sortField, sortOrder }) => {
-    setSortPrams({sortField, sortOrder});
+    setSortPrams({ sortField, sortOrder });
   }
 
   useEffect(() => {
@@ -148,7 +148,7 @@ export const DocumentProvider = ({ children }) => {
       options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
       sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
       sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
-      company && queryParams.append("company", company); 
+      company && queryParams.append("company", company);
     }
 
     // Additional filtering conditions can be added here as needed
@@ -165,7 +165,7 @@ export const DocumentProvider = ({ children }) => {
     const queryString = queryParams.toString();
 
     // Construct the URL with query parameters
-    
+
     const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}`;
 
     try {

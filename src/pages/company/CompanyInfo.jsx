@@ -511,7 +511,7 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-                  {console.log(totalExpense, rndExpenseCumulative)}
+
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}

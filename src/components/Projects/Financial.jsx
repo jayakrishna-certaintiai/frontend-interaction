@@ -61,7 +61,7 @@ function Financial({
 
   return (
     <>
-    {console.log(info)}
+
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
         {/* <UpdationDetails
           isAuth={useHasAccessToFeature("F014", "P000000001")}
