@@ -15,12 +15,12 @@ export const DocumentProvider = ({ children }) => {
   const [documents, setDocuments] = useState([]);
   const [docFilterState, setDocFilterState] = useState({
     companyId: [],
-    projectId: "",
-    document: "",
-    company: "",
-    project: "",
-    sortField: "",
-    sortOrder: "",
+    status: [],
+    projectId: [],
+    document: [],
+    company: [],
+    project: [],
+    rndPotential: [0, null],
   });
   const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
   const [isDocFilterApplied, setIsDocFilterApplied] = useState(false);
@@ -130,25 +130,45 @@ export const DocumentProvider = ({ children }) => {
     const queryParams = new URLSearchParams();
     setIsDocFilterApplied(!!JSON.stringify(options));
 
-    const company = options.relatedTo === "clients" ? options.relationId : null;
-    if (options.relatedTo === "clients" && options.companyIds && options.companyIds[0]) {
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    // Check if relatedTo is clients, if so, only include companyIds
+    if (options.relatedTo === "clients" && options.companyId && options.companyId[0]) {
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
     } else {
       // Add other filters for non-client related queries
-      if (options.companyIds && options.companyIds[0]) {
-        queryParams.append("companyIds", JSON.stringify(options.companyIds));
+      if (options.companyId && options.companyId.length > 0)
+        queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+      if (options.projectId && options.projectId.length > 0)
+        queryParams.append("projectIds", JSON.stringify(options.projectId));
+
+      if (options.documentType || options.documentType?.length > 0)
+        queryParams.append(
+          "documentType",
+          JSON.stringify(options.documentType)
+        );
+      if (options.status || options.status?.length > 0)
+        queryParams.append(
+          "status",
+          JSON.stringify(options.status)
+        );
+      if (options.uploadedBy || options.uploadedBy?.length > 0)
+        queryParams.append(
+          "uploadedBy",
+          JSON.stringify(options.uploadedBy)
+        );
+      if (options.minRnDPotential != null) {
+        queryParams.append("minRnDPotential", options.minRnDPotential);
       }
-      if (options.projectId) {
-        queryParams.append("projectId", options.projectId);
-      }
-      if (options.documentType) {
-        queryParams.append("documentType", options.documentType);
+
+      if (options.maxRnDPotential != null) {
+        queryParams.append("maxRnDPotential", options.maxRnDPotential);
+
       }
       options?.sortField?.length && queryParams.append("sortField", options.sortField);
       options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
       sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
       sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
-      company && queryParams.append("company", company);
+      // company && queryParams.append("company", company);
     }
 
     // Additional filtering conditions can be added here as needed

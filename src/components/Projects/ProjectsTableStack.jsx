@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Button } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -18,6 +18,9 @@ import SpocModalForm from "../Common/SpocModalForm";
 import ProjectsAddModal from "./ProjectsAddModal";
 import SheetsListing from "../Common/SheetsListing";
 import { SheetsContext } from "../../context/SheetsContext";
+import { HiFilter } from "react-icons/hi";
+import AccountFilters from "../Companies/AccountFilters";
+import ProjectsFilters from "./ProjectsFilters";
 
 const tableData = {
   columns: [
@@ -58,9 +61,35 @@ const styles = {
     },
   },
 }
+const opacityValue = -1;
+const styleConstants = {
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+  },
+  overlay: {
+  },
+  containerDimmed: {
+  },
+};
 
 
-function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }) {
+function ProjectsTableStack({ onApplyFilters,
+  appliedFilters,
+  page,
+  documentType = "",
+  data,
+  latestUpdateTime,
+  getSelectedTab,
+  projectsSheets }) {
   const {
     projects,
     fetchProjects,
@@ -68,7 +97,9 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
     setCurrentState,
     currentState,
     loading,
-
+    setProjectFilterState,
+    triggerProjectClearFilters,
+    setIsProjectFilterApplied,
   } = useContext(ProjectContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -88,6 +119,9 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
   const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -99,6 +133,77 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   });
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
+
+  // const appliedFilters = {
+  //   company: projectFilterState.company,
+  // };
+
+  const clearFilters = () => {
+    if (page === "project") {
+      setProjectFilterState({
+        companyId: [],
+        spocName: [],
+        spockEmail: [],
+        accountingYear: [],
+        accYear: "",
+        company: "",
+        project: "",
+        totalExpense: [0, null],
+        rndExpense: [0, null],
+        rndPotential: [0, null],
+      });
+      onApplyFilters({});
+      triggerProjectClearFilters();
+      setIsProjectFilterApplied(false);
+    }
+  };
+
+  let projectsOptions;
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState.companyIds?.length > 0 ||
+      projectFilterState.spocName?.length > 0 ||
+      projectFilterState.spocEmail?.length > 0 ||
+      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.totalExpense?.length > 0 ||
+      projectFilterState.rndExpense?.length > 0 ||
+      projectFilterState.rndPotential?.length > 0;
+
+    if (shouldFetchWithFiltersProjects) {
+      projectsOptions = {
+        ...(projectFilterState.companyId?.length > 0 && {
+          companyId: projectFilterState.companyId,
+        }),
+        ...(projectFilterState.spocName?.length > 0 && {
+          spocName: projectFilterState.spocName,
+        }),
+        ...(projectFilterState.spocEmail?.length > 0 && {
+          spocEmail: projectFilterState.spocEmail,
+        }),
+        ...(projectFilterState.accountingYear?.length > 0 && {
+          accountingYear: projectFilterState.accountingYear,
+        }),
+        ...(projectFilterState.totalExpense && {
+          minTotalExpense: projectFilterState.totalExpense[0],
+        }),
+        ...(projectFilterState.totalExpense && {
+          maxTotalExpense: projectFilterState.totalExpense[1],
+        }),
+        ...(projectFilterState.rndExpense && {
+          minRnDExpense: projectFilterState.rndExpense[0],
+        }),
+        ...(projectFilterState.rndExpense && {
+          maxRnDExpense: projectFilterState.rndExpense[1],
+        }),
+        ...(projectFilterState.rndPotential && {
+          minRnDPotential: projectFilterState.rndPotential[0],
+        }),
+        ...(projectFilterState.rndPotential && {
+          maxRnDPotential: projectFilterState.rndPotential[1],
+        }),
+      };
+    }
+  }, [projectFilterState]);
 
   useEffect(() => {
     if (projectsSheets && projectsSheets.length > 0) {
@@ -144,50 +249,7 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
     }
   }
 
-  let appliedFilters = {};
-
-  if (projectFilterState.company) {
-    appliedFilters.Clients = projectFilterState.company;
-  }
-
-  if (projectFilterState.project) {
-    appliedFilters.Projects = projectFilterState.project;
-  }
-
-  if (projectFilterState.totalExpense && projectFilterState.totalExpense[0] > 0) {
-    appliedFilters.MinTotalExpense = projectFilterState.totalExpense[0];
-  }
-
-  if (projectFilterState.totalExpense && projectFilterState.totalExpense[1] < 2000000) {
-    appliedFilters.MaxTotalExpense = projectFilterState.totalExpense[1];
-  }
-
-  if (projectFilterState.rndExpense && projectFilterState.rndExpense[0] > 0) {
-    appliedFilters.MinRnDExpense = projectFilterState.rndExpense[0];
-  }
-
-  if (projectFilterState.rndExpense && projectFilterState.rndExpense[1] < 2000000) {
-    appliedFilters.MaxRnDExpense = projectFilterState.rndExpense[1];
-  }
-
-  if (projectFilterState.rndPotential && projectFilterState.rndPotential[0] > 0) {
-    appliedFilters.MinRnDPotential = projectFilterState.rndPotential[0];
-  }
-
-  if (projectFilterState.rndPotential && projectFilterState.rndPotential[1] < 100) {
-    appliedFilters.MaxRnDPotential = projectFilterState.rndPotential[1];
-  }
-
-  if (projectFilterState.sortField) {
-    appliedFilters.SortField = projectFilterState.sortField;
-  }
-
-  if (projectFilterState.sortOrder) {
-    appliedFilters.SortOrder = projectFilterState.sortOrder;
-  }
-
-
-  // appliedFilters = {
+  // const appliedFilters = {
   //   Clients: projectFilterState.company,
   //   Projects: projectFilterState.project,
   //   AccountingYear: projectFilterState.accYear,
@@ -221,7 +283,8 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
       projectFilterState.companyId?.length > 0 ||
-      projectFilterState.portfolioId?.length > 0 ||
+      projectFilterState.spocName?.length > 0 ||
+      projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
       projectFilterState.totalExpense?.length > 0 ||
       projectFilterState.rndExpense?.length > 0 ||
@@ -230,10 +293,16 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
     if (shouldFetchWithFiltersProjects) {
       let options = {
         ...(projectFilterState.companyId?.length > 0 && {
-          companyId: projectFilterState.companyId,
+          companyIds: projectFilterState.companyId,
         }),
         ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
+        }),
+        ...(projectFilterState.spocName?.length > 0 && {
+          spocName: projectFilterState.spocName,
+        }),
+        ...(projectFilterState.spocEmail?.length > 0 && {
+          spocEmail: projectFilterState.spocEmail,
         }),
         ...(projectFilterState.totalExpense && {
           minTotalExpense: projectFilterState.totalExpense[0],
@@ -462,93 +531,168 @@ function ProjectsTableStack({ latestUpdateTime, getSelectedTab, projectsSheets }
       toast.error(error?.response?.data?.message || "Failed to upload projects sheet.");
     }
   };
+
+  const handleFilterClick = () => {
+    setFilterClicked(!filterClicked);
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setTimeout(() => {
+      setDrawerOpen(false);
+      setFilterClicked(false);  // Reset the table movement after drawer closes
+    }, 0);  // Timeout to match the drawer's closing transition duration
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
+
   return (
     <>
-      <Box>
-        <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
-      </Box >
-      <TableIntro
-        heading={
-          pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
-        }
-        btnName={"New Project"}
-        btnName2={"Update SPOC"}
-        btnName3={"Upload"}
-        page={"project"}
-        data={projects}
-        totalItems={filteredRows?.length || 0}
-        currentPage={currentPageProjects}
-        itemsPerPage={itemsPerPage}
-        onUploadClick={handleUploadClick}
-        onUploadClick2={handleSendUpdatesClick}
-        onUploadClick3={handleProjectsUploadClick}
-        onSearch={handleSearch}
-        items={["All Projects", "Recently Viewed"]}
-        latestUpdateTime={latestUpdateTime}
-        onApplyFilters={applyFiltersAndFetch}
-        appliedFilters={appliedFilters}
-        createPermission={useHasAccessToFeature("F013", "P000000007")}
-        searchPermission={useHasAccessToFeature("F013", "P000000009")}
-        onSelectedItem={handleSelectedHeaderItem}
-        isPinnedState={pinStates[currentState]}
-        onPinClicked={() => togglePinState(currentState)}
-        projectNavs={projectNavs}
-        handleSelectedTab={handleSelectedTab}
-        selectedTab={selectedTab}
-        totalSheetsNumber={projectsSheets?.length}
-      />
-      <ProjectsAddModal
-        open={showAddProjectsModal}
-        handleClose={handleProjectsUploadClose}
-        handleSubmit={handleUploadProject}
-        type={"upload"}
-      />
-      <ProjectModal
-        open={modalOpen}
-        handleClose={handleModalClose}
-        fetchProjectData={fetchProjects}
-      />
-      {/** Add the projects upload modal Open here **/}
-      {selectedTab === "All Projects" && <TableContainer
+      {drawerOpen && <div style={styleConstants.overlay} />}
+
+      <Box
         sx={{
-          maxHeight: "82vh",
-          overflowY: "auto",
-        }}>
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHeader tableData={tableData} page="projects" />
-          {!loading && <ProjectsTableBody
-            data={currentData}
-            currentPage={currentPageProjects}
-            itemsPerPage={itemsPerPage}
-          />
+          opacity: drawerOpen ? 15 : 1,  // Dim the background when the drawer is open
+          transition: 'opacity 0.3s ease-in-out',  // Smooth transition
+        }}
+      >
+        <Box>
+          <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
+        </Box >
+        <TableIntro
+          heading={
+            pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
           }
-        </Table>
-        {loading && (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginTop: "50px",
-              minHeight: "380px",
+          btnName={"New Project"}
+          btnName2={"Update SPOC"}
+          btnName3={"Upload"}
+          page={"project"}
+          data={projects}
+          totalItems={filteredRows?.length || 0}
+          currentPage={currentPageProjects}
+          itemsPerPage={itemsPerPage}
+          onUploadClick={handleUploadClick}
+          onUploadClick2={handleSendUpdatesClick}
+          onUploadClick3={handleProjectsUploadClick}
+          onSearch={handleSearch}
+          items={["All Projects", "Recently Viewed"]}
+          latestUpdateTime={latestUpdateTime}
+          onApplyFilters={applyFiltersAndFetch}
+          appliedFilters={appliedFilters}
+          createPermission={useHasAccessToFeature("F013", "P000000007")}
+          searchPermission={useHasAccessToFeature("F013", "P000000009")}
+          onSelectedItem={handleSelectedHeaderItem}
+          isPinnedState={pinStates[currentState]}
+          onPinClicked={() => togglePinState(currentState)}
+          projectNavs={projectNavs}
+          handleSelectedTab={handleSelectedTab}
+          selectedTab={selectedTab}
+          totalSheetsNumber={projectsSheets?.length}
+        />
+        <ProjectsAddModal
+          open={showAddProjectsModal}
+          handleClose={handleProjectsUploadClose}
+          handleSubmit={handleUploadProject}
+          type={"upload"}
+        />
+        <ProjectModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+          fetchProjectData={fetchProjects}
+        />
+        <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+          <Box sx={{ marginLeft: "7px", marginTop: "-20px", display: "flex", alignItems: "center" }}>
+            {!(page === "alerts") && (
+              <HiFilter
+                style={{
+                  ...styleConstants.filterDownloadStyle,
+                  marginTop: "-80px", // Adjust this value to give it more margin on top
+                  zIndex: 2,
+                  marginRight: "-10px"
+                }}
+                onClick={handleFilterClick}
+              />
+            )}
+          </Box>
+          <Drawer
+            anchor="left"
+            open={drawerOpen}
+            onClose={handleFilterPanelClose}
+            sx={{
+              width: '300px',
+              flexShrink: 0,
             }}
+            variant="persistent"
           >
-            <CircularProgress sx={{ color: "#00A398" }} />
-          </div>
-        )}
-        {currentData?.length === 0 && (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginTop: "50px",
-              minHeight: "380px",
-            }}
-          >
-            No projects found.
-          </div>
-        )}
-      </TableContainer>}
-      {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
+            {/* <AccountFilters /> */}
+            {filterPanelOpen && (
+              <ProjectsFilters
+                handleClose={handleFilterPanelClose}
+                open={filterPanelOpen}
+                page={page}
+                documentType={documentType}
+                onApplyFilters={onApplyFilters}
+                style={{ position: 'absolute', left: 0 }}
+              />
+            )}
+          </Drawer>
+        </Box>
+        {/** Add the projects upload modal Open here **/}
+        <Box
+          sx={{
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '300px' : '0',
+            // maxHeight: "82vh",
+            // overflowY: "auto",
+          }}
+        >
+          {selectedTab === "All Projects" && <TableContainer
+            sx={{
+              maxHeight: "82vh",
+              overflowY: "auto",
+              borderTopLeftRadius: "20px",
+            }}>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHeader tableData={tableData} />
+              {!loading && <ProjectsTableBody
+                data={currentData}
+                currentPage={currentPageProjects}
+                itemsPerPage={itemsPerPage}
+              />
+              }
+            </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {currentData?.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No projects found.
+              </div>
+            )}
+          </TableContainer>}
+        </Box>
+        {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
+      </Box>
       <CustomPagination
         currentPage={currentPageProjects}
         totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}

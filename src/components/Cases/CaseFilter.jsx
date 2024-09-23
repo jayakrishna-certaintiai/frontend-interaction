@@ -8,6 +8,12 @@ import {
     MenuItem,
     Select,
     Typography,
+    Drawer,
+    IconButton,
+    FormControlLabel,
+    Checkbox,
+    Collapse,
+    TextField,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import axios from "axios";
@@ -18,23 +24,177 @@ import CompanySelector from "../FilterComponents/CompanySelector";
 import { CaseContext } from "../../context/CaseContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import CountrySelect from "../Contacts/ContactModalDropdowns/CountrySelect";
+import { FilterListContext } from "../../context/FiltersListContext";
+import CancelIcon from "@mui/icons-material/Cancel";
+import CaseOwnersSelect from "../FilterComponents/CaseOwnersSelect";
 // import CaseOwnerSelecter from "./CaseOwnerSelector";
 
+
+const triangleStyle = {
+    display: 'inline-block',
+    width: 0,
+    height: 0,
+    marginTop: "5px",
+    marginRight: '10px',
+    borderLeft: '8px solid transparent',
+    borderRight: '8px solid transparent',
+    borderBottom: '12px solid black',
+    transition: 'transform 0.3s ease',
+};
+const styles = {
+    drawerPaper: {
+        "& .MuiDrawer-paper": {
+            // borderRadius: "20px",
+            height: "72.5%",
+            display: "flex",
+            flexDirection: "column",
+            marginTop: "11.5rem",
+            marginLeft: "20px",
+            borderBottom: "1px solid #E4E4E4",
+            borderTopLeftRadius: "20px",
+            borderTopRightRadius: "20px",
+            borderLeft: "1px solid #E4E4E4",
+        },
+    },
+    drawerContainer: {
+        display: "flex",
+        flexDirection: "column",
+        flex: 10,
+        marginTop: "-0%",
+        width: "17rem"
+    },
+    header: {
+        display: "flex",
+        alignItems: "center",
+        borderBottom: "1px solid #E4E4E4",
+        borderTop: "1px solid #E4E4E4",
+        px: 2,
+        height: "35px",
+        justifyContent: "space-between",
+    },
+    title: {
+        fontWeight: "500",
+        textTransform: "capitalize",
+        marginRight: '-2px',
+        color: 'black',
+        fontSize: '16px',
+        position: "sticky",
+    },
+    closeButton: {
+        color: "#9F9F9F",
+        "&:hover": { color: "#FD5707" },
+        marginRight: "-15px"
+    },
+    accordion: {
+        flex: 1,
+        overflow: 'auto',
+        backgroundColor: 'transparent',
+    },
+    accordionSummary: {
+        display: 'flex',
+        alignItems: 'center',
+        cursor: 'pointer',
+        backgroundColor: 'transparent',
+        '&:hover': { backgroundColor: '#03A69B1A' },
+        padding: '10px',
+        marginTop: "-20px"
+    },
+    accordionDetails: {
+        overflowX: 'hidden',
+    },
+    footer: {
+        display: "flex",
+        justifyContent: "flex-end",
+        padding: "16px",
+        borderTop: "1px solid #E4E4E4",
+        marginTop: "1px",
+        gap: 1,
+    },
+    textField: {
+        fontSize: '0.82rem',
+        padding: '2px 0px',
+        height: '32px',
+        width: "100px",
+        borderRadius: "20px",
+    },
+    applyButton: {
+        color: "#00A398",
+    },
+    clearButton: {
+        color: "#9F9F9F",
+    },
+};
+
 const locations = ["Canada", "USA", "United Kingdom"];
-const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
+const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose, onApplyFilters }) => {
     const {
         caseFilterState,
         setCaseFilterState,
         clearCaseFilterTrigger,
+        setIsCaseFilterApplied,
+        triggerCaseClearFilters,
+        getAllCases,
     } = useContext(CaseContext);
+    const { clientList } = useContext(FilterListContext);
     const [company, setCompany] = useState(caseFilterState.company);
-    const [countryName, setBillingCountry] = useState(caseFilterState.countryName);
-    const [billingCountryList, setBillingCountryList] = useState([]);
-    const [caseOwnerList, setCaseOwnerList] = useState([]);
-    const [sortField, setSortField] = useState(caseFilterState.sortField);
-    const [sortOrder, setSortOrder] = useState(caseFilterState.sortOrder);
+    const [showCompany, setShowCompany] = useState(false);
+    const [countryName, setCountryName] = useState(caseFilterState.countryName);
+    const [countryNameList, setCountryNameList] = useState([]);
+    const [showCountryName, setShowCountryName] = useState(false);
+    const [caseOwners, setCaseOwners] = useState(caseFilterState.caseOwners);
+    const [caseOwnersList, setCaseOwnersList] = useState([]);
+    const [showCaseOwners, setShowCaseOwners] = useState(false);
+    const [sortField, setSortField] = useState("");
+    const [sortOrder, setSortOrder] = useState("");
     const [isExpanded, setIsExpanded] = useState(false);
     const [hasFetchedData, setHasFetchedData] = useState(false);
+    const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+    const [projectsCountError, setProjectsCountError] = useState('');
+    const [positiveNumberError, setPositiveNumberError] = useState('');
+
+    useEffect(() => {
+        if (open) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "auto";
+        }
+    }, [open]);
+    const handleFilterChange = ({ field, scale }) => (event, newValue) => {
+        const value = newValue ?? event.target.value;
+
+        if (value < 0) {
+            setPositiveNumberError("Only positive num.");
+        } else {
+            setPositiveNumberError("");
+        }
+        setCaseFilterState((prev) => {
+            if (scale === "min" || scale === "max") {
+                const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
+                updatedField[scale === "min" ? 0 : 1] = value;
+
+                // Validation for min and max
+                const minValue = parseFloat(updatedField[0]);
+                const maxValue = parseFloat(updatedField[1]);
+
+                if (minValue && maxValue && minValue > maxValue) {
+                    setProjectsCountError("Max should be greater than Min");
+                } else {
+                    setProjectsCountError('');
+                }
+
+                return {
+                    ...prev,
+                    [field]: updatedField
+                };
+            } else {
+                return {
+                    ...prev,
+                    [field]: value
+                };
+            }
+        });
+
+    };
     useEffect(() => {
         setCaseFilterState({
             ...caseFilterState,
@@ -65,27 +225,31 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
             ...caseFilterState,
             countryName,
             countryId: [
-                billingCountryList?.find((proj) => proj?.countryName2 === countryName)?.countryId,
+                countryNameList?.find((proj) => proj?.countryName === countryName)?.countryId,
             ],
-            company: company,
+            company,
         });
-    }, [countryName]);
-
+    }, [countryName, countryName]);
     useEffect(() => {
-        setCaseFilterState({ sortField: sortField, sortOrder: sortOrder });
-    }, [sortField, sortOrder]);
+        setCaseFilterState({
+            ...caseFilterState,
+            caseOwners,
+            countryId: [
+                caseOwnersList?.find((proj) => proj?.caseOwners === caseOwners)?.countryId,
+            ],
+            company,
+        });
+    }, [caseOwners]);
 
     const fetchData = async () => {
         try {
-            if (caseFilterState?.companyId) {
-                const response3 = await axios.get(
-                    `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-billing-country`, Authorization_header()
-                );
-                setBillingCountryList(response3.data.data);
-                setHasFetchedData(true);
-            } else {
-                console.error("companyId not available in data object");
-            }
+            const url = `${BaseURL}/api/v1/case/get-cases-filter-values`;
+            const response = await axios.get(url, Authorization_header());
+            const data = response?.data?.data || {};
+            console.log("Fetched data:", data);
+            setCompany(data?.companyIds || []);
+            setCountryNameList(data?.countryName || []);
+            setCaseOwnersList(data?.caseOwners || []);
         } catch (error) {
             console.error(error);
         }
@@ -93,22 +257,35 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
 
     useEffect(() => {
         fetchData();
-    }, [caseFilterState?.companyId]);
+    }, [caseFilterState?.companyIds]);
 
     useEffect(() => {
         if (clearCaseFilterTrigger) {
             setCompany("");
-            setBillingCountry("");
+            setCountryName("");
+            setCaseOwners([]);
             setCaseFilterState({
                 ...caseFilterState,
                 companyId: [],
-                company: "",
-                countryName: "",
-                sortField: "",
-                sortOrder: "",
+                company: [],
+                countryName: [],
+                caseOwners: [],
             });
+            setShowCompany(false);
+            setShowCountryName(false);
+            setShowCaseOwners(false);
         }
     }, [clearCaseFilterTrigger]);
+    useEffect(() => {
+        setCaseFilterState({
+            ...caseFilterState,
+            companyId: [],
+            company: [],
+            countryName: [],
+            caseOwners: [],
+        });
+    }, [company]);
+
     const handleAccordionChange = (event, isExpanded) => {
         setIsExpanded(isExpanded);
         if (isExpanded && !hasFetchedData) {
@@ -116,106 +293,187 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort }) => {
         }
     };
 
-    useEffect(() => {
-        company && setCaseFilterState({
-            ...caseFilterState,
-            company: company,
-        })
-    }, [company]);
+    const clearFilters = () => {
+        setCompany([]);
+        setCountryName([]);
+        setCaseOwners([]);
+        setIsCaseFilterApplied({
+            companyId: [],
+            company: [],
+            countryName: [],
+            caseOwners: [],
+        });
+        setPositiveNumberError('');
+        setProjectsCountError('');
+        onApplyFilters({});
+        triggerCaseClearFilters();
+    };
+    const applyFilters = () => {
+        const filters = {
+            ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
+            ...(countryName?.length > 0 && { countryName }),
+            ...(caseOwners?.length > 0 && { caseOwners }),
+        };
 
-    useEffect(() => {
-        sortField && setCaseFilterState({
-            ...caseFilterState,
-            sortField: sortField
-        })
-    }, [sortField]);
-
-    useEffect(() => {
-        sortOrder && setCaseFilterState({
-            ...caseFilterState,
-            sortOrder: sortOrder
-        })
-    }, [sortOrder]);
+        getAllCases(filters);
+    };
+    //  <CompanySelector
+    //             clients={clientData}
+    //             company={company}
+    //             setCompany={setCompany}
+    //         />
+    //         <CountrySelect
+    //             countryName={countryName}
+    //             billingCountryList={billingCountryList}
+    //             setCountryName={setCountryName}
+    //         />
 
     return (
-        <Box>
-            <CompanySelector
-                clients={clientData}
-                company={company}
-                setCompany={setCompany}
-            />
-            <CountrySelect
-                countryName={countryName}
-                billingCountryList={billingCountryList}
-                setBillingCountry={setBillingCountry}
-            />
-            <Accordion
-                sx={{ maxWidth: '100%', width: "100%", overflowX: 'hidden' }}
-                expanded={isExpanded}
-                onChange={handleAccordionChange}
-            >
-
-                <AccordionSummary
-                    expandIcon={<ExpandMoreIcon />}
-                    aria-controls="panel1a-content"
-                    id="panel1a-header"
-                >
-                    <Typography>Sorts</Typography>
-                </AccordionSummary>
-                <AccordionDetails sx={{ overflowX: 'hidden' }}>
-                    {/* Sort Field Selector */}
-                    <FormControl
-                        fullWidth
-                        margin="normal"
-                    // variant="outlined" // To match existing MUI styling of similar dropdowns
+        <Drawer
+            anchor="left"
+            open={open}
+            onClose={handleClose}
+            variant="persistent"
+            sx={styles.drawerPaper}
+        >
+            <Box sx={styles.drawerContainer}>
+                <Box sx={styles.header}>
+                    <Typography sx={styles.title}>
+                        {/* {page === "company" ? "Account" : page} */}
+                        Case Filter
+                    </Typography>
+                    {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
+                        <CancelIcon />
+                    </IconButton> */}
+                </Box>
+                <Box sx={styles.accordion}>
+                    <Accordion
+                        sx={{
+                            height: "100%",
+                            overflow: 'auto',
+                            backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
+                            '&:hover': { backgroundColor: '#FFFFFF' },
+                            boxShadow: 'none',
+                            borderRadius: "20px",
+                        }}
+                        expanded={isAccordionOpen}
                     >
-                        <InputLabel>Sort Field</InputLabel>
-                        <Select
-                            sx={{ width: '100%' }}
-                            label="Sort Field"
-                            value={caseFilterState?.sortField}
-                            onChange={(e) => {
-                                setSortField(e.target.value);
-                                setCaseFilterState({...caseFilterState, sortField: sortField});
-                            }}
-                        >
-                            {/* <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
-                <MenuItem value="totalExpense">Total Expense</MenuItem>
-                <MenuItem value="rndExpense">R&D Expense</MenuItem>
-                <MenuItem value="rndPotential">R&D Potential</MenuItem> */}
-                            <MenuItem value="createdTime">Created Time</MenuItem>
-                        </Select>
-                    </FormControl>
+                        <AccordionDetails sx={styles.accordionDetails}>
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={showCompany}
+                                        onChange={() => setShowCompany(prev => !prev)}
+                                        sx={{
+                                            '&.Mui-checked': { color: '#00A398' },
+                                            '& .MuiSvgIcon-root': { fontSize: 20 },
+                                        }}
+                                    />
+                                }
+                                label="Account"
+                            />
+                            <Collapse in={showCompany}>
+                                <CompanySelector
+                                    clientList={clientList}
+                                    company={company}
+                                    setCompany={setCompany}
+                                />
+                            </Collapse>
 
-                    {/* Sort Order Selector */}
-                    <FormControl
-                        fullWidth
-                        margin="normal"
-                        variant="outlined" // To match existing MUI styling of similar dropdowns
-                    >
-                        <InputLabel>Sort Order</InputLabel>
-                        <Select
-                            label="Sort Order"
-                            value={caseFilterState?.sortOrder}
-                            onChange={(e) => { 
-                                setSortOrder(e.target.value);
-                                setCaseFilterState({...caseFilterState, sortOrder: sortOrder});
-                            }}
-                            sx={{ width: '100%' }}
-                        >
-                            <MenuItem value="ascending">Ascending</MenuItem>
-                            <MenuItem value="descending">Descending</MenuItem>
-                        </Select>
-                    </FormControl>
-                    {/* <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
-                        <ActionButton
-                            label="Apply"
-                            color="#00A398"
-                            onClick={CaseSort} />
-                    </Box> */}
-                </AccordionDetails>
-            </Accordion>
-        </Box>
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={showCountryName}
+                                        onChange={() => setShowCountryName(prev => !prev)}
+                                        sx={{
+                                            '&.Mui-checked': {
+                                                color: '#00A398',
+                                            },
+                                            '& .MuiSvgIcon-root': {
+                                                fontSize: 20,
+                                            },
+                                        }}
+                                    />
+                                }
+                                label="Country Name"
+                            />
+                            <Collapse in={showCountryName}>
+                                <CountrySelect
+                                    countryName={countryName}
+                                    countryNameList={countryNameList}
+                                    setCountryName={setCountryName}
+                                />
+                            </Collapse>
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={showCaseOwners}
+                                        onChange={() => setShowCaseOwners(prev => !prev)}
+                                        sx={{
+                                            '&.Mui-checked': {
+                                                color: '#00A398',
+                                            },
+                                            '& .MuiSvgIcon-root': {
+                                                fontSize: 20,
+                                            },
+                                        }}
+                                    />
+                                }
+                                label="Case Owners"
+                            />
+                            <Collapse in={showCaseOwners}>
+                                <CaseOwnersSelect
+                                    caseOwners={caseOwners}
+                                    caseOwnersList={caseOwnersList}
+                                    setCaseOwners={setCaseOwners}
+                                />
+                            </Collapse>
+                            {/* <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={showUploadedBy}
+                                        onChange={() => setShowUploadedBy(prev => !prev)}
+                                        sx={{
+                                            '&.Mui-checked': {
+                                                color: '#00A398',
+                                            },
+                                            '& .MuiSvgIcon-root': {
+                                                fontSize: 20,
+                                            },
+                                        }}
+                                    />
+                                }
+                                label="Uploaded By"
+                            />
+                            <Collapse in={showUploadedBy}>
+                                <UploadedBy
+                                    uploadedBy={uploadedBy}
+                                    uploadedByList={uploadedByList}
+                                    setUploadedBy={setUploadedBy}
+                                />
+                            </Collapse> */}
+                        </AccordionDetails>
+                    </Accordion>
+                </Box>
+                <Box sx={styles.footer}>
+                    <ActionButton
+                        label="Clear"
+                        color={styles.clearButton.color}
+                        onClick={clearFilters}
+                    />
+                    {/* <ActionButton
+              label="Cancel"
+              color="#9F9F9F"
+              onClick={handleClose}
+            /> */}
+                    <ActionButton
+                        label="Apply"
+                        color={styles.applyButton.color}
+                        onClick={applyFilters}
+                    />
+                </Box>
+            </Box>
+        </Drawer>
     );
 }
 

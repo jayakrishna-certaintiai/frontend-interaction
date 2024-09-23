@@ -453,8 +453,8 @@ function FilterPanel({
       contactFilterState.employementType !== "";
     if (shouldFetchWithFiltersContact) {
       contactOptions = {
-        ...(contactFilterState.companyId?.length > 0 && {
-          companyIds: contactFilterState.companyId,
+        ...(timesheetFilterState.companyId?.length > 0 && {
+          client: timesheetFilterState.companyId,
         }),
         ...(contactFilterState.employementType !== "" && {
           employementType: [contactFilterState.employementType],
@@ -558,11 +558,9 @@ function FilterPanel({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 2000000],
-        rndExpense: [1, 2000000],
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
         rndPotential: [1, 100],
-        sortOrder: "",
-        sortField: ""
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -587,9 +585,7 @@ function FilterPanel({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 2000000],
-        sortOrder: "",
-        sortField: "",
+        totalhours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();

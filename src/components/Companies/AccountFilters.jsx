@@ -149,15 +149,10 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
     const [positiveNumberError, setPositiveNumberError] = useState('');
     useEffect(() => {
         if (open) {
-            document.body.style.overflow = "hidden"; // Disable background scroll
+            document.body.style.overflow = "hidden";
         } else {
-            document.body.style.overflow = "auto"; // Re-enable background scroll
+            document.body.style.overflow = "auto";
         }
-
-        // // Cleanup effect when the component is unmounted or open changes
-        // return () => {
-        //     document.body.style.overflow = "auto";
-        // };
     }, [open]);
     const handleFilterChange = ({ field, scale }) => (event, newValue) => {
         const value = newValue ?? event.target.value;
@@ -354,7 +349,7 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
         }
     }, [clientFilters]);
     const clearFilters = () => {
-        setCompany("");
+        setCompany([]);
         setBillingCountry([]);
         setEmails([]);
         setPhones([]);
@@ -413,9 +408,9 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                         {/* {page === "company" ? "Account" : page} */}
                         Account Filter
                     </Typography>
-                    <IconButton onClick={handleClose} sx={styles.closeButton}>
+                    {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
                         <CancelIcon />
-                    </IconButton>
+                    </IconButton> */}
                 </Box>
                 <Box sx={styles.accordion}>
                     <Accordion
@@ -728,3 +723,6 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
 }
 
 export default AccountFilters;
+
+
+

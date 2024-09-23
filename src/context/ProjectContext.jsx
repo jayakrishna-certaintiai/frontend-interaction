@@ -18,11 +18,9 @@ export const ProjectProvider = ({ children }) => {
     accYear: "",
     company: "",
     project: "",
-    totalExpense: [0, 2000000],
-    rndExpense: [0, 2000000],
-    rndPotential: [0, 100],
-    sortOrder: "",
-    sortField: ""
+    totalExpense: [0, null],
+    rndExpense: [0, null],
+    rndPotential: [0, null],
   });
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] = useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
@@ -35,7 +33,7 @@ export const ProjectProvider = ({ children }) => {
   const { logout } = useAuthContext();
   const [projectsFilterOptions, setProjectsFilterOptions] = useState({});
 
-  const getProjectsSortParams = ({sortField, sortOrder}) => {
+  const getProjectsSortParams = ({ sortField, sortOrder }) => {
 
     setSortPrams({
       sortField,
@@ -47,16 +45,15 @@ export const ProjectProvider = ({ children }) => {
     // Reset the filter state to its initial values
     setProjectFilterState({
       companyId: [],
-      portfolioId: [],
+      spocName: [],
+      spocEmail: [],
       accountingYear: [],
       accYear: "",
       company: "",
       project: "",
-      totalExpense: [0, 2000000],
-      rndExpense: [0, 2000000],
-      rndPotential: [0, 100],
-      sortOrder: "",
-      sortField: ""
+      totalExpense: [0, null],
+      rndExpense: [0, null],
+      rndPotential: [0, null],
     });
 
     // Toggle the clearProjectFilterTrigger to notify the useEffect
@@ -68,7 +65,7 @@ export const ProjectProvider = ({ children }) => {
       fetchProjects();
     }
   }, [clearProjectFilterTrigger]);
-  
+
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);
@@ -104,10 +101,10 @@ export const ProjectProvider = ({ children }) => {
   }
 
   const getProjects = async () => {
-    
+
     const queryParams = new URLSearchParams();
 
-    if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0) 
+    if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(projectFilterState?.companyId || projectFilterState?.companyId));
     if (projectsFilterOptions.timesheetId)
       queryParams.append("timesheetId", JSON.stringify(projectsFilterOptions.timesheetId));
@@ -173,22 +170,36 @@ export const ProjectProvider = ({ children }) => {
     setProjectFilterState(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
-    if (options?.companyId || projectFilterState?.companyId?.length > 0) {
-      queryParams.append("companyIds", JSON.stringify(options.companyId || projectFilterState.companyId));
-    }
-    if (options.timesheetId)
-      queryParams.append("timesheetId", JSON.stringify(options.timesheetId));
-    if (options.accountingYear || projectFilterState?.accountingYear?.length > 0)
+
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+    if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
       queryParams.append(
         "fiscalYears",
         JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
       );
-    // Validate and append min/max values only if the user has interacted with them
+    }
+
+    if (options.spocName || projectFilterState.spocName?.length > 0) {
+      queryParams.append(
+        "spocNames",
+        JSON.stringify(options.spocName || projectFilterState.spocName)
+      );
+    }
+
+    if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
+      queryParams.append(
+        "spocEmails",
+        JSON.stringify(options.spocEmail || projectFilterState.spocEmail)
+      );
+    }
+
     if (options.minTotalExpense != null && options.minTotalExpense > 0) {
       queryParams.append("minTotalExpense", options.minTotalExpense);
     }
 
-    if (options.maxTotalExpense != null && options.maxTotalExpense < 2000000) {
+    if (options.maxTotalExpense != null && options.maxTotalExpense) {
       queryParams.append("maxTotalExpense", options.maxTotalExpense);
     }
 
@@ -196,15 +207,15 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("minRnDExpense", options.minRnDExpense);
     }
 
-    if (options.maxRnDExpense != null && options.maxRnDExpense < 2000000) {
+    if (options.maxRnDExpense != null && options.maxRnDExpense) {
       queryParams.append("maxRnDExpense", options.maxRnDExpense);
     }
 
-    if (options.minRnDPotential != null && options.minRnDPotential > 0) {
+    if (options.minRnDPotential != null) {
       queryParams.append("minRnDPotential", options.minRnDPotential);
     }
 
-    if (options.maxRnDPotential != null && options.maxRnDPotential < 100) {
+    if (options.maxRnDPotential != null) {
       queryParams.append("maxRnDPotential", options.maxRnDPotential);
     }
     if (options?.sortField != null && options?.sortField) {
@@ -219,27 +230,33 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("sortOrder", sortParams.sortOrder);
     }
 
+
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
       "userid"
     )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
+
     try {
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data);
       if (options?.timesheetId) {
-        setTimesheetProject(response?.data?.data)
+        setTimesheetProject(response?.data?.data);
       }
-      setLoading(false)
+      setLoading(false);
     } catch (error) {
       setLoading(false);
-      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+      if (
+        error?.response?.data?.logout === true ||
+        error?.response?.data?.message === "session timed out"
+      ) {
         toast.error("Session expired, you need to login again");
         logout();
       }
       console.error("Failed to fetch Projects:", error);
     }
   };
+
 
   return (
     <ProjectContext.Provider
