@@ -424,9 +424,9 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
             {/* {page === "company" ? "Account" : page} */}
             Project Filter
           </Typography>
-          <IconButton onClick={handleClose} sx={styles.closeButton}>
+          {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
             <CancelIcon />
-          </IconButton>
+          </IconButton> */}
         </Box>
         <Box sx={styles.accordion}>
           <Accordion
