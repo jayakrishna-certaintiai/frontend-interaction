@@ -171,15 +171,15 @@ export const ProjectProvider = ({ children }) => {
     setLoading(true);
     const queryParams = new URLSearchParams();
 
-    if (options.companyId && options.companyId.length > 0)
+    if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-    if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
-      queryParams.append(
-        "fiscalYears",
-        JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
-      );
-    }
+    // if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
+    //   queryParams.append(
+    //     "fiscalYears",
+    //     JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
+    //   );
+    // }
 
     if (options.spocName || projectFilterState.spocName?.length > 0) {
       queryParams.append(

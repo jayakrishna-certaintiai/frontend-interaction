@@ -39,7 +39,7 @@ export const CaseContextProvider = ({ children }) => {
   });
 
   const getCaseSortParams = ({ sortField, sortOrder }) => {
-    console.log("case context sort params :",sortField, sortOrder);
+    console.log("case context sort params :", sortField, sortOrder);
     setSortPrams({
       sortField,
       sortOrder
@@ -176,14 +176,14 @@ export const CaseContextProvider = ({ children }) => {
     }
   }
 
-  const getAllCases = async (params = {}, options = {}) => {
-    setLoading(true);
-    if (params) {
-      setCasefilterParams(params);
-    }
-    if (options) {
-      setCaseFilterOptions(options);
-    }
+  const getAllCases = async (options = {}) => {
+    // setLoading(true);
+    // if (params) {
+    //   setCasefilterParams(params);
+    // }
+    // if (options) {
+    //   setCaseFilterOptions(options);
+    // }
     try {
       // Build query string from params
       const queryParams = new URLSearchParams();

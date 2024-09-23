@@ -49,7 +49,7 @@ export const ContactProvider = ({ children }) => {
   const getContactData = async () => {
     const queryParams = new URLSearchParams();
     setLoading(true);
-    contactFilterOptions?.companyId && queryParams.append("companyIds", JSON.stringify(contactFilterOptions.companyIds));
+    contactFilterOptions?.companyIds && queryParams.append("companyIds", JSON.stringify(contactFilterOptions.companyIds));
     contactFilterOptions?.employementType && queryParams.append("employementType", contactFilterOptions.employementType);
     currentState === "Recently Viewed" && queryParams.append("recentlyViewed", true);
     sortParams?.sortField && queryParams.append("sortField", sortParams?.sortField);
@@ -83,8 +83,6 @@ export const ContactProvider = ({ children }) => {
     setLoading(true);
     if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
     if (options.employementType) queryParams.append("employementType", options.employementType);
-    console.log("options", options);
-
     if (options.companyId && options.companyId.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
@@ -93,6 +91,8 @@ export const ContactProvider = ({ children }) => {
 
     if (options.phones && options.phones.length > 0)
       queryParams.append("phones", JSON.stringify(options.phones));
+    sortParams?.sortField && queryParams.append("sortField", sortParams?.sortField);
+    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams?.sortOrder);
 
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
