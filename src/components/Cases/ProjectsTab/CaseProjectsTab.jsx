@@ -450,16 +450,16 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                           {(row?.spocEmail || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.totalefforts ? new Intl.NumberFormat('en-US').format(row?.totalefforts) : ""}
+                          {row?.totalefforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalefforts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
+                          {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
-                          {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : ""}
+                          {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDEfforts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDcosts) : ""}
+                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDcosts) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon

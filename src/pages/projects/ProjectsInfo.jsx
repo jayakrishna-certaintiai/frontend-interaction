@@ -462,7 +462,7 @@ function ProjectsInfo() {
                 selectedTab={selectedTab}
               />
          
-            
+            {console.log("The projects infobox details", details?.overview[0])}
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial

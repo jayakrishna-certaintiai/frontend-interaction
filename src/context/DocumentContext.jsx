@@ -120,7 +120,7 @@ export const DocumentProvider = ({ children }) => {
         logout();
         return;
       }
-      toast.error("Error in fetching Documents!");
+      // toast.error("Error in fetching Documents!");
       console.error("Failed to fetch documents:", error);
     }
   };
@@ -181,7 +181,7 @@ export const DocumentProvider = ({ children }) => {
         logout();
         return;
       }
-      toast.error("Error in fetching Documents!");
+      // toast.error("Error in fetching Documents!");
       console.error("Failed to fetch documents:", error);
     }
   };
