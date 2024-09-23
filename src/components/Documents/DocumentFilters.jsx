@@ -8,6 +8,12 @@ import {
   MenuItem,
   Select,
   Typography,
+  Drawer,
+  IconButton,
+  FormControlLabel,
+  Checkbox,
+  Collapse,
+  TextField,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ActionButton from "../FilterComponents/ActionButton";
@@ -19,30 +25,177 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { DocumentContext } from "../../context/DocumentContext";
 import { Authorization_header } from "../../utils/helper/Constant";
-
-function DocumentFilters({ documentClientData, documentType, getDocumentSortParams, DocumentSort }) {
-  const { docFilterState, setDocFilterState, isDocFilterApplied, clearFilterTrigger } =
+import CancelIcon from "@mui/icons-material/Cancel";
+import { FilterListContext } from "../../context/FiltersListContext";
+const triangleStyle = {
+  display: 'inline-block',
+  width: 0,
+  height: 0,
+  marginTop: "5px",
+  marginRight: '10px',
+  borderLeft: '8px solid transparent',
+  borderRight: '8px solid transparent',
+  borderBottom: '12px solid black',
+  transition: 'transform 0.3s ease',
+};
+const styles = {
+  drawerPaper: {
+    "& .MuiDrawer-paper": {
+      // borderRadius: "20px",
+      height: "72.5%",
+      display: "flex",
+      flexDirection: "column",
+      marginTop: "11.5rem",
+      marginLeft: "20px",
+      borderBottom: "1px solid #E4E4E4",
+      borderTopLeftRadius: "20px",
+      borderTopRightRadius: "20px",
+      borderLeft: "1px solid #E4E4E4",
+    },
+  },
+  drawerContainer: {
+    display: "flex",
+    flexDirection: "column",
+    flex: 10,
+    marginTop: "-0%",
+    width: "17rem"
+  },
+  header: {
+    display: "flex",
+    alignItems: "center",
+    borderBottom: "1px solid #E4E4E4",
+    borderTop: "1px solid #E4E4E4",
+    px: 2,
+    height: "35px",
+    justifyContent: "space-between",
+  },
+  title: {
+    fontWeight: "500",
+    textTransform: "capitalize",
+    marginRight: '-2px',
+    color: 'black',
+    fontSize: '16px',
+    position: "sticky",
+  },
+  closeButton: {
+    color: "#9F9F9F",
+    "&:hover": { color: "#FD5707" },
+    marginRight: "-15px"
+  },
+  accordion: {
+    flex: 1,
+    overflow: 'auto',
+    backgroundColor: 'transparent',
+  },
+  accordionSummary: {
+    display: 'flex',
+    alignItems: 'center',
+    cursor: 'pointer',
+    backgroundColor: 'transparent',
+    '&:hover': { backgroundColor: '#03A69B1A' },
+    padding: '10px',
+    marginTop: "-20px"
+  },
+  accordionDetails: {
+    overflowX: 'hidden',
+  },
+  footer: {
+    display: "flex",
+    justifyContent: "flex-end",
+    padding: "16px",
+    borderTop: "1px solid #E4E4E4",
+    marginTop: "1px",
+    gap: 1,
+  },
+  textField: {
+    fontSize: '0.82rem',
+    padding: '2px 0px',
+    height: '32px',
+    width: "100px",
+    borderRadius: "20px",
+  },
+  applyButton: {
+    color: "#00A398",
+  },
+  clearButton: {
+    color: "#9F9F9F",
+  },
+};
+function DocumentFilters({ open, handleClose, clientData, documentClientData, onApplyFilters }) {
+  const { docFilterState, setDocFilterState, isDocFilterApplied, clearFilterTrigger, triggerClearFilters,
+    setIsDocFilterApplied, fetchDocuments } =
     useContext(DocumentContext);
+  const { clientList } = useContext(FilterListContext);
   const [company, setCompany] = useState(docFilterState.company);
+  const [showCompany, setShowCompany] = useState(false);
   const [project, setProject] = useState(docFilterState.project);
-  const [doc, setDoc] = useState(docFilterState.document);
+  const [documentType, setDocumentType] = useState(docFilterState.documentType || []);
+  const [documentTypeList, setDocumentTypeList] = useState([]);
+  const [showDocumentType, setShowDocumentType] = useState(false);
   const [companyProjects, setCompanyProjects] = useState(null);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [hasFetchedData, setHasFetchedData] = useState(false);
+  const [projectsCountError, setProjectsCountError] = useState('');
+  const [positiveNumberError, setPositiveNumberError] = useState('');
+  const [showRnDPotential, setShowRnDPotential] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+  }, [open]);
+  const handleFilterChange = ({ field, scale }) => (event, newValue) => {
+    const value = newValue ?? event.target.value;
+
+    if (value < 0) {
+      setPositiveNumberError("Only positive num.");
+    } else {
+      setPositiveNumberError("");
+    }
+    setDocFilterState((prev) => {
+      if (scale === "min" || scale === "max") {
+        const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
+        updatedField[scale === "min" ? 0 : 1] = value;
+
+        // Validation for min and max
+        const minValue = parseFloat(updatedField[0]);
+        const maxValue = parseFloat(updatedField[1]);
+
+        if (minValue && maxValue && minValue > maxValue) {
+          setProjectsCountError("Max should be greater than Min");
+        } else {
+          setProjectsCountError('');
+        }
+
+        return {
+          ...prev,
+          [field]: updatedField
+        };
+      } else {
+        return {
+          ...prev,
+          [field]: value
+        };
+      }
+    });
+
+  };
 
   const clearAllFilters = () => {
     setCompany("");
     setProject("");
-    setDoc("");
+    setDocumentType("");
     setSortField("");
     setSortOrder("");
     setDocFilterState({
       companyId: [],
       projectId: "",
-      document: "",
+      documentType: [],
       company: "",
       project: "",
     });
@@ -57,28 +210,41 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
       ],
       projectId: companyProjects?.find((proj) => proj?.projectName === project)
         ?.projectId,
-      document: doc,
       company: company,
       project: project,
     });
-  }, [company, project, doc]);
-
+  }, [company, project]);
   useEffect(() => {
-    getDocumentSortParams({ sortField: sortField, sortOrder: sortOrder });
-  }, [sortField, sortOrder])
+    setDocFilterState({
+      ...docFilterState,
+      documentType,
+      countryId: [
+        documentTypeList?.find((proj) => proj?.countryName === documentType)?.countryId,
+      ],
+      documentType,
+    });
+  }, [company, documentType]);
 
   const fetchData = async () => {
+    // try {
+    //   if (docFilterState?.companyId) {
+    //     const response3 = await axios.get(
+    //       `${BaseURL}/api/v1/get-documents-filter-values`, Authorization_header()
+    //     );
+    //     setCompanyProjects(response3.data.data);
+    //     setHasFetchedData(true);
+    //   } else {
+    //     console.error("companyId not available in data object");
+    //   }
+    // } catch (error) {
+    //   console.error(error);
+    // }
     try {
-      if (docFilterState?.companyId) {
-        const response3 = await axios.get(
-          `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${docFilterState?.companyId
-          }/get-projects-by-company`, Authorization_header()
-        );
-        setCompanyProjects(response3.data.data);
-        setHasFetchedData(true);
-      } else {
-        console.error("companyId not available in data object");
-      }
+      const url = `${BaseURL}/api/v1/documents/get-documents-filter-values`;
+      const response = await axios.get(url, Authorization_header());
+      const data = response?.data?.data || {};
+      setCompanyProjects(data?.companyIds || []);
+      setDocumentTypeList(data?.documentType || [])
     } catch (error) {
       console.error(error);
     }
@@ -90,7 +256,17 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
 
   useEffect(() => {
     if (clearFilterTrigger) {
-      clearAllFilters();
+      setCompany([]);
+      setDocumentType([]);
+      setDocFilterState({
+        ...docFilterState,
+        companyId: [],
+        company: [],
+        documentType: [],
+        rndPotential: [0, null],
+      })
+      setShowCompany(false);
+      setShowDocumentType(false);
     }
   }, [clearFilterTrigger]);
   const handleAccordionChange = (event, isExpanded) => {
@@ -100,81 +276,197 @@ function DocumentFilters({ documentClientData, documentType, getDocumentSortPara
     }
   };
 
-  return (
-    <Box>
-      <CompanySelector
-        clients={documentClientData}
-        company={company}
-        setCompany={setCompany}
-      />
-      <ProjectSelector
-        companyProjects={companyProjects}
-        project={project}
-        setProject={setProject}
-      />
-      <DocumentTypeSelector docType={documentType} doc={doc} setDoc={setDoc} />
-      <Accordion
-        sx={{ maxWidth: '100%', overflowX: 'hidden' }}
-        // expanded={isAccordionOpen}
-        expanded={isExpanded}
-        onChange={handleAccordionChange}
-      // onChange={() => {
-      //   setIsAccordionOpen(!isAccordionOpen);
-      //   if (isAccordionOpen) {
-      //     clearAllFilters();
-      //   }
-      // }}
-      >
-        <AccordionSummary
-          expandIcon={<ExpandMoreIcon />}
-          aria-controls="panel1a-content"
-          id="panel1a-header"
-        >
-          <Typography>Sorts</Typography>
-        </AccordionSummary>
-        <AccordionDetails sx={{ overflowX: 'hidden' }}>
-          {/* Sort Field Selector */}
-          <FormControl
-            fullWidth
-            margin="normal"
-          >
-            <InputLabel>Sort Field</InputLabel>
-            <Select
-              sx={{ width: '100%' }}
-              label="Sort Field"
-              value={sortField}
-              onChange={(e) => setSortField(e.target.value)}
-            >
-              <MenuItem value="uploadedOn">Uploaded On</MenuItem>
-              <MenuItem value="rndPotential">R&D Potential</MenuItem>
-            </Select>
-          </FormControl>
+  const clearFilters = () => {
+    setCompany([]);
+    setDocumentType([]);
+    setDocFilterState({
+      companyId: [],
+      documentType: [],
+      rndPotential: [0, null],
+    });
+    setPositiveNumberError('');
+    setProjectsCountError('');
+    onApplyFilters({});
+    triggerClearFilters();
+  };
 
-          {/* Sort Order Selector */}
-          <FormControl
-            fullWidth
-            margin="normal"
+  const applyFilters = () => {
+    const filters = {
+      ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
+      ...(documentType?.length > 0 && { documentType }),
+      ...(docFilterState.totalhours && {
+        minTotalhours: docFilterState.totalhours[0],
+      }),
+      ...(docFilterState.totalhours && {
+        maxTotalhours: docFilterState.totalhours[1],
+      }),
+      ...(docFilterState.rndPotential && {
+        minRnDPotential: docFilterState.rndPotential[0],
+        maxRnDPotential: docFilterState.rndPotential[1],
+      }),
+    };
+
+    fetchDocuments(filters);
+  };
+  //  <CompanySelector
+  //         clients={documentClientData}
+  //         company={company}
+  //         setCompany={setCompany}
+  //       />
+  //       <ProjectSelector
+  //         companyProjects={companyProjects}
+  //         project={project}
+  //         setProject={setProject}
+  //       />
+  //       <DocumentTypeSelector docType={documentType} doc={doc} setDoc={setDoc} />
+  return (
+    <Drawer
+      anchor="left"
+      open={open}
+      onClose={handleClose}
+      variant="persistent"
+      sx={styles.drawerPaper}
+    >
+      <Box sx={styles.drawerContainer}>
+        <Box sx={styles.header}>
+          <Typography sx={styles.title}>
+            {/* {page === "company" ? "Account" : page} */}
+            Timesheet Filter
+          </Typography>
+          <IconButton onClick={handleClose} sx={styles.closeButton}>
+            <CancelIcon />
+          </IconButton>
+        </Box>
+        <Box sx={styles.accordion}>
+          <Accordion
+            sx={{
+              height: "100%",
+              overflow: 'auto',
+              backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
+              '&:hover': { backgroundColor: '#FFFFFF' },
+              boxShadow: 'none',
+              borderRadius: "20px",
+            }}
+            expanded={isAccordionOpen}
           >
-            <InputLabel>Sort Order</InputLabel>
-            <Select
-              label="Sort Order"
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
-              sx={{ width: '100%' }}
-            >
-              <MenuItem value="ascending">Ascending</MenuItem>
-              <MenuItem value="descending">Descending</MenuItem>
-            </Select>
-          </FormControl>
-          <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0%" }}>
-            <ActionButton
-              label="Apply"
-              color="#00A398"
-              onClick={DocumentSort} />
-          </Box>
-        </AccordionDetails>
-      </Accordion>
-    </Box>
+            <AccordionDetails sx={styles.accordionDetails}>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showCompany}
+                    onChange={() => setShowCompany(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': { color: '#00A398' },
+                      '& .MuiSvgIcon-root': { fontSize: 20 },
+                    }}
+                  />
+                }
+                label="Account"
+              />
+              <Collapse in={showCompany}>
+                <CompanySelector
+                  clientList={clientList}
+                  company={company}
+                  setCompany={setCompany}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showDocumentType}
+                    onChange={() => setShowDocumentType(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Category"
+              />
+              <Collapse in={showDocumentType}>
+                <DocumentTypeSelector documentType={documentType} documentTypeList={documentTypeList} setDocumentType={setDocumentType} />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showRnDPotential}
+                    onChange={() => setShowRnDPotential(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="R&D Potential"
+              />
+              <Collapse in={showRnDPotential}>
+                <Box display="flex" gap={3}>
+                  <TextField
+                    name="min"
+                    type="number"
+                    value={docFilterState.rndPotential[0] || ''}
+                    onChange={handleFilterChange({ field: "rndPotential", scale: "min" })}
+                    placeholder="Min Value"
+                    fullWidth
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                    error={!!positiveNumberError}
+                    helperText={positiveNumberError || ""}
+                    FormHelperTextProps={{
+                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                    }}
+                    sx={{ padding: '0px' }}
+                  />
+                  <TextField
+                    name="max"
+                    type="number"
+                    value={docFilterState.rndPotential[1] || ''}
+                    onChange={handleFilterChange({ field: "rndPotential", scale: "max" })}
+                    fullWidth
+                    placeholder="Max Value"
+                    sx={{ marginRight: "10px" }}
+                    InputProps={{
+                      sx: styles.textField,
+                    }}
+                  />
+                </Box>
+                {projectsCountError && (
+                  <Typography color="error" variant="body2">
+                    {projectsCountError}
+                  </Typography>
+                )}
+              </Collapse>
+            </AccordionDetails>
+          </Accordion>
+        </Box>
+        <Box sx={styles.footer}>
+          <ActionButton
+            label="Clear"
+            color={styles.clearButton.color}
+            onClick={clearFilters}
+          />
+          {/* <ActionButton
+              label="Cancel"
+              color="#9F9F9F"
+              onClick={handleClose}
+            /> */}
+          <ActionButton
+            label="Apply"
+            color={styles.applyButton.color}
+            onClick={applyFilters}
+          />
+        </Box>
+      </Box>
+    </Drawer>
   );
 }
 

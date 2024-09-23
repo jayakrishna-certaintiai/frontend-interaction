@@ -17,6 +17,7 @@ export const DocumentProvider = ({ children }) => {
     document: "",
     company: "",
     project: "",
+    rndPotential: [0, null],
   });
   const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
   const [isDocFilterApplied, setIsDocFilterApplied] = useState(false);
@@ -67,18 +68,28 @@ export const DocumentProvider = ({ children }) => {
     setIsDocFilterApplied(!!JSON.stringify(options));
 
     // Check if relatedTo is clients, if so, only include companyIds
-    if (options.relatedTo === "clients" && options.companyIds && options.companyIds[0]) {
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    if (options.relatedTo === "clients" && options.companyId && options.companyId[0]) {
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
     } else {
       // Add other filters for non-client related queries
-      if (options.companyIds && options.companyIds[0]) {
-        queryParams.append("companyIds", JSON.stringify(options.companyIds));
-      }
+      if (options.companyId && options.companyId.length > 0)
+        queryParams.append("companyIds", JSON.stringify(options.companyId));
+
       if (options.projectId) {
         queryParams.append("projectId", options.projectId);
       }
-      if (options.documentType) {
-        queryParams.append("documentType", options.documentType);
+      if (options.documentType || options.documentType?.length > 0) {
+        queryParams.append(
+          "documentType",
+          JSON.stringify(options.documentType)
+        );
+        if (options.minRnDPotential != null) {
+          queryParams.append("minRnDPotential", options.minRnDPotential);
+        }
+
+        if (options.maxRnDPotential != null) {
+          queryParams.append("maxRnDPotential", options.maxRnDPotential);
+        }
       }
     }
 
