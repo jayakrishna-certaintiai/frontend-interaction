@@ -598,7 +598,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
                   }}
                 >
                   <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                    <TableHeader tableData={tableData} />
+                    <TableHeader tableData={tableData} page="contacts" />
                     {!loading && (
                       <ContactsTableBody
                         data={currentData}

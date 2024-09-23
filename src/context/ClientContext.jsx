@@ -40,8 +40,9 @@ export const ClientProvider = ({ children }) => {
   };
 
   const getAccountsSortParams = ({ sortField, sortOrder }) => {
-
+    console.log("sort params, client context page :", sortField, sortOrder);
     setSortPrams({
+      
       sortOrder: sortOrder,
       sortField: sortField,
     });
