@@ -354,9 +354,9 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
                         {/* {page === "company" ? "Account" : page} */}
                         Case Filter
                     </Typography>
-                    <IconButton onClick={handleClose} sx={styles.closeButton}>
+                    {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
                         <CancelIcon />
-                    </IconButton>
+                    </IconButton> */}
                 </Box>
                 <Box sx={styles.accordion}>
                     <Accordion
