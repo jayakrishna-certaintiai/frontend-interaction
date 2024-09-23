@@ -53,7 +53,7 @@ function TableHeader({ tableData, tableData2, page }) {
   const { getEmployeeSortParams } = useContext(ContactContext);
 
   useEffect(() => {
- 
+    console.log("sort params in Tsble HEader",page, sortField, sortOrder)
     if (page === "accounts") getAccountsSortParams({ sortField, sortOrder });
     if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
     if (page === "timeSheet") getTimeSheetsortParams({ sortField, sortOrder });

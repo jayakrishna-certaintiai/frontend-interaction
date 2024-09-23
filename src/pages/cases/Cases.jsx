@@ -343,7 +343,8 @@ function Cases(page, documentType = "", onApplyFilters) {
                 borderTopLeftRadius: "20px",
               }}>
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                  <TableHeader tableData={tableData} />
+
+                  <TableHeader tableData={tableData} page={"cases"} />
                   <CasesTableBody
                     data={currentData}
                     currentPage={currentPage}

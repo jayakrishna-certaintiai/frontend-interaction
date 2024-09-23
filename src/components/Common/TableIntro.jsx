@@ -435,6 +435,7 @@ function TableIntro({
             transition: 'margin-left 0.3s ease',         // Smooth transition for table movement
           }}
         >
+          {console.log("page in TableIntro.jsx",page)}
           <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
             <Typography
               sx={styleConstants.titleStyle}

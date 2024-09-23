@@ -39,7 +39,7 @@ export const CaseContextProvider = ({ children }) => {
   });
 
   const getCaseSortParams = ({ sortField, sortOrder }) => {
-
+    console.log("case context sort params :",sortField, sortOrder);
     setSortPrams({
       sortField,
       sortOrder
