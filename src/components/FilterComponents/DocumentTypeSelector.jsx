@@ -1,26 +1,99 @@
-import React from "react";
-import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
+import React, { useState, useEffect } from 'react';
+import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
+import PropTypes from 'prop-types';
 
-function DocumentTypeSelector({ docType, doc, setDoc, disabled, error }) {
+function DocumentTypeSelector({ documentType = [], documentTypeList = [], setDocumentType }) {
+  const initialHeight = 30;
+  const [selectHeight, setSelectHeight] = useState(initialHeight);
+
+  const safeEmployeeRolesList = Array.isArray(documentTypeList) ? documentTypeList : [];
+
+  const updateHeight = (selectedRoles) => {
+    setSelectHeight(selectedRoles.length > 0 ? Math.min(80, initialHeight + selectedRoles.length * 20) : initialHeight);
+  };
+
+  const handleRoleChange = (event) => {
+    const selectedRoles = event.target.value || [];
+    setDocumentType(selectedRoles);
+    updateHeight(selectedRoles);
+  };
+
+  const handleDelete = (roleToRemove) => () => {
+    setDocumentType((prev) => {
+      const updated = prev.filter((role) => role !== roleToRemove);
+      updateHeight(updated);
+      return updated;
+    });
+  };
+
+  useEffect(() => {
+    updateHeight(documentType);
+  }, [documentType]);
+
   return (
-    <>
-      <FilterCustomAutocomplete
-        label=""
-        placeholder="Select Document Type"
-        options={docType?.map((doc) => doc) ?? []}
-        value={doc}
-        onChange={(event, newValue) => {
-          setDoc(newValue ?? "");
+    <FormControl
+      sx={{
+        borderRadius: '20px',
+        overflow: 'hidden',
+        border: '1px solid #E4E4E4',
+        height: `${selectHeight}px`,
+        position: 'relative',
+      }}
+      fullWidth
+    >
+      <Select
+        multiple
+        value={documentType}
+        onChange={handleRoleChange}
+        renderValue={(selected) => (
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0,
+              maxHeight: 80,
+              overflowY: 'auto',
+              padding: '0',
+            }}
+          >
+            {selected.map((value) => (
+              <Chip
+                key={value}
+                label={value}
+                // onDelete={handleDelete(value)}
+                sx={{ margin: '1.5px' }}
+              />
+            ))}
+          </Box>
+        )}
+        sx={{
+          '& .MuiSelect-select': {
+            padding: '8px',
+            borderRadius: '20px',
+            border: 'none',
+            '&:focus': {
+              border: 'none',
+            },
+          },
+          '& .MuiOutlinedInput-notchedOutline': {
+            border: 'none',
+          },
         }}
-        inputValue={doc}
-        onInputChange={(event, newInputValue) => {
-          setDoc(newInputValue ?? "");
-        }}
-        disabled={disabled}
-        heading= {"Document Type"}
-      />
-    </>
+      >
+        {safeEmployeeRolesList.map((role) => (
+          <MenuItem key={role} value={role}>
+            {role}
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 }
+
+DocumentTypeSelector.propTypes = {
+  documentType: PropTypes.arrayOf(PropTypes.string),
+  documentTypeList: PropTypes.arrayOf(PropTypes.string),
+  setDocumentType: PropTypes.func.isRequired,
+};
 
 export default DocumentTypeSelector;

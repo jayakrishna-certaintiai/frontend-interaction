@@ -31,15 +31,15 @@ export const CaseContextProvider = ({ children }) => {
   );
   const [caseFilterState, setCaseFilterState] = useState({
     companyId: [],
-    company: '',
+    company: [],
     sortField: '',
     sortOrder: '',
-    countryName: '',
-    caseOwnerName: '',
+    countryName: [],
+    caseOwners: [],
   });
 
   const getCaseSortParams = ({ sortField, sortOrder }) => {
-   
+
     setSortPrams({
       sortField,
       sortOrder
@@ -49,11 +49,11 @@ export const CaseContextProvider = ({ children }) => {
   const triggerCaseClearFilters = () => {
     setCaseFilterState({
       companyId: [],
-      company: '',
+      company: [],
       sortField: '',
       sortOrder: '',
-      countryName: '',
-      caseOwnerName: '',
+      countryName: [],
+      caseOwners: [],
     });
     setClearCaseFilterTrigger((prev) => !prev);
   };
@@ -120,7 +120,7 @@ export const CaseContextProvider = ({ children }) => {
       }))
       setCaseData(caseList);
       toast.dismiss();
-     
+
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
@@ -186,13 +186,15 @@ export const CaseContextProvider = ({ children }) => {
     }
     try {
       // Build query string from params
-      const queryParams = new URLSearchParams(params);
-      if (options.client || caseFilterState?.companyId?.length > 0) {
-        queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
-      }
-      if (options.countryName) {
-        queryParams.append("countryName", options.countryName);
-      }
+      const queryParams = new URLSearchParams();
+      if (options.companyId && options.companyId.length > 0)
+        queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+      if (options.countryName && options.countryName.length > 0)
+        queryParams.append("countryName", JSON.stringify(options.countryName));
+
+      if (options.caseOwners && options.caseOwners.length > 0)
+        queryParams.append("caseOwners", JSON.stringify(options.caseOwners));
 
       if (options?.sortField) {
         queryParams.append("sortField", options.sortField);
@@ -205,7 +207,7 @@ export const CaseContextProvider = ({ children }) => {
       if (sortParams?.sortField && sortParams?.sortOrder) {
         queryParams.append("sortField", sortParams?.sortField);
       }
-      
+
       if (sortParams?.sortOrder && sortParams?.sortOrder) {
         queryParams.append("sortOrder", sortParams?.sortOrder);
       }

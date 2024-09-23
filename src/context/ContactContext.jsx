@@ -18,8 +18,10 @@ export const ContactProvider = ({ children }) => {
   const [contactFilterOptions, setContactFilterOptions] = useState({});
   const [contactFilterState, setContactFilterState] = useState({
     companyId: [],
-    employementType: [],
-    company: "",
+    title: [],
+    company: [],
+    titleName: [],
+    phones: [],
   });
   const [clearContactFilterCounter, setClearContactFilterCounter] = useState(0);
 
@@ -40,7 +42,7 @@ export const ContactProvider = ({ children }) => {
   };
 
   const getEmployeeSortParams = ({ sortField, sortOrder }) => {
-   
+
     setSortPrams({ sortField, sortOrder });
   }
 
@@ -63,7 +65,7 @@ export const ContactProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       setContactData(response?.data?.data);
       setLoading(false);
-    } catch(err) {
+    } catch (err) {
       setError(error);
       if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
         toast.error("Session expired, you need to login again");
@@ -81,14 +83,23 @@ export const ContactProvider = ({ children }) => {
     setLoading(true);
     if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
     if (options.employementType) queryParams.append("employementType", options.employementType);
+    console.log("options", options);
+
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+    if (options.employeeTitles && options.employeeTitles.length > 0)
+      queryParams.append("employeeTitles", JSON.stringify(options.employeeTitles));
+
+    if (options.phones && options.phones.length > 0)
+      queryParams.append("phones", JSON.stringify(options.phones));
+
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
     const queryString = queryParams.toString();
     const finalQueryString = queryString ? `${queryString}` : "";
 
-    const url = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
-      "userid"
-    )}/1/get-contacts?${finalQueryString}`;
+    const url = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts?${finalQueryString}`;
 
     try {
       const response = await axios.get(url, Authorization_header());
@@ -103,6 +114,7 @@ export const ContactProvider = ({ children }) => {
       }
     }
   };
+
 
   // const fetchEmployeeData = async (options = {}) => {
   //   const queryParams = new URLSearchParams();
