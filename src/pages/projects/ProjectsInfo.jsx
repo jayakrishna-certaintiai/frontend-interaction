@@ -386,7 +386,7 @@ function ProjectsInfo() {
 
   return (
     <>
-    
+
       <Box
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
@@ -461,8 +461,6 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
-         
-            
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial

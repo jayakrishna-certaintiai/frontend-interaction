@@ -17,7 +17,7 @@ const styles = {
     },
 };
 
-function Graph({ totalExpense, rndExpenseCumulative, date, symbol }) {
+function Graph({ totalExpense, rndExpenseCumulative, date, symbol, cumulativeTotalExpenseDisplay, cumulativeRndDisplay }) {
     const [formattedDays, setFormattedDays] = useState([]);
     const [totalExpensesSum, setTotalExpensesSum] = useState("0");
     const [rndExpenseSum, setRndExpenseSum] = useState("0");
@@ -31,16 +31,12 @@ function Graph({ totalExpense, rndExpenseCumulative, date, symbol }) {
 
     useEffect(() => {
         if (currency) {
-            const totalExpenseSums = totalExpense?.reduce((acc, expense) => acc + expense, 0) || 0;
-            const rndExpenseSums = rndExpenseCumulative?.reduce((acc, expense) => acc + expense, 0) || 0;
-
-            const formattedTotal = currency.format(totalExpenseSums).replace(/[^$€£¥0-9,.]/g, '');
-            const formattedRnd = currency.format(rndExpenseSums).replace(/[^$€£¥0-9,.]/g, '');
-
+            const formattedTotal = currency.format(cumulativeTotalExpenseDisplay).replace(/[^$€£¥0-9,.]/g, '');
+            const formattedRnd = currency.format(cumulativeRndDisplay).replace(/[^$€£¥0-9,.]/g, '');
             setTotalExpensesSum(formattedTotal);
             setRndExpenseSum(formattedRnd);
         }
-    }, [currency, totalExpense, rndExpenseCumulative]);
+    }, [cumulativeTotalExpenseDisplay, cumulativeRndDisplay, currency])
 
     const changeDatesFormat = (dates) => {
         const hash = {
@@ -96,7 +92,7 @@ function Graph({ totalExpense, rndExpenseCumulative, date, symbol }) {
                 </Box>
             </Box>
             <Box sx={{ px: 1 }}>
-           
+
                 <ClientLineChart
                     symbol={symbol}
                     totalExpense={totalExpense}

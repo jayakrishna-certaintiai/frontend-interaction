@@ -179,14 +179,14 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
             "userid"
           )}/1/get-contacts`, Authorization_header()
         );
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
-            "userid"
-          )}/get-portfolios`, Authorization_header()
-        );
+        // const response1 = await axios.get(
+        //   `${BaseURL}/api/v1/portfolios/${localStorage.getItem(
+        //     "userid"
+        //   )}/get-portfolios`, Authorization_header()
+        // );
 
         setContacts(response?.data?.data);
-        setPortfolios(response1?.data?.data);
+        // setPortfolios(response1?.data?.data);
       } catch (error) {
         console.error(error);
       }

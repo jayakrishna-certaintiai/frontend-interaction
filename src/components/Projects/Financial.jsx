@@ -26,6 +26,7 @@ function Financial({
   rndExpense,
   date,
   symbol,
+  info,
 }) {
   const [formattedDays, setFormattedDays] = useState([]);
   const totalExpenseSum = totalExpense?.reduce((acc, expense) => acc + expense, 0) || "0";
@@ -60,6 +61,7 @@ function Financial({
 
   return (
     <>
+
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1 }}>
         {/* <UpdationDetails
           isAuth={useHasAccessToFeature("F014", "P000000001")}
@@ -80,7 +82,12 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`${symbol} ${totalExpenseSum?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || ""}`}
+              // value={`${symbol} ${info?.TotalExpense?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || ""}`}
+              value={
+                info?.TotalExpense !== undefined
+                  ? `${symbol} ${(+info.TotalExpense).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,")}`
+                  : `${symbol} 0.00`
+              }
               disabled
             />
           </Box>
@@ -89,7 +96,11 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              value={`${symbol} ${rndExpenseSum?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || ""}`}
+              value={
+                info?.rndExpense !== undefined
+                  ? `${symbol} ${(+info.rndExpense).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,")}`
+                  : `${symbol} 0.00`
+              }
               disabled
             />
           </Box>
