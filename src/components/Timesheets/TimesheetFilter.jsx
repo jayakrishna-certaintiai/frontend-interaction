@@ -33,6 +33,7 @@ import SpocNameFilters from "../FilterComponents/SpocNameFilters";
 import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 import StatusFilter from "../FilterComponents/StatusFilter";
 import UploadedBy from "../FilterComponents/UploadedBy";
+import InputBox from "../Common/InputBox";
 
 const triangleStyle = {
   display: 'inline-block',
@@ -149,6 +150,9 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
   const [uploadedBy, setUploadedBy] = useState(timesheetFilterState.uploadedBy || []);
   const [uploadedByList, setUploadedByList] = useState([]);
   const [showUploadedBy, setShowUploadedBy] = useState(false);
+  const [uploadedOn, setUploadedOn] = useState(timesheetFilterState.uploadedOn || []);
+  const [uploadedOnList, setUploadedOnList] = useState([]);
+  const [showUploadedOn, setShowUploadedOn] = useState(false);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [showTotalHours, setShowTotalHours] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
@@ -331,7 +335,9 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
 
     fetchTimesheets(filters);
   };
-
+  const handleDateChange = (event) => {
+    setUploadedOn(event.target.value);
+  };
   return (
     <Drawer
       anchor="left"
@@ -513,6 +519,31 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
                   </Typography>
                 )}
                 {/* </Box> */}
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showUploadedOn}
+                    onChange={() => setShowUploadedOn(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Uploaded On"
+              />
+              <Collapse in={showUploadedOn}>
+                <InputBox
+                  name="uploadedOn"
+                  type="date"
+                  value={uploadedOn}
+                  onChange={handleDateChange}
+                />
               </Collapse>
             </AccordionDetails>
           </Accordion>
