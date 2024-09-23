@@ -425,7 +425,7 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
                   setCompany={setCompany}
                 />
               </Collapse>
-              <FormControlLabel
+              {/* <FormControlLabel
                 control={
                   <Checkbox
                     checked={showProjectName}
@@ -448,7 +448,7 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
                   project={project}
                   setProject={setProject}
                 />
-              </Collapse>
+              </Collapse> */}
               <FormControlLabel
                 control={
                   <Checkbox
