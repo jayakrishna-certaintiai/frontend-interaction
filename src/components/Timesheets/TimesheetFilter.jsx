@@ -346,9 +346,9 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
             {/* {page === "company" ? "Account" : page} */}
             Timesheet Filter
           </Typography>
-          <IconButton onClick={handleClose} sx={styles.closeButton}>
+          {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
             <CancelIcon />
-          </IconButton>
+          </IconButton> */}
         </Box>
         <Box sx={styles.accordion}>
           <Accordion
