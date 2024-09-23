@@ -55,7 +55,8 @@ function CompanyTableBody({ filledRows }) {
     const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: currency,
-      minimumFractionDigits: 2
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
     });
 
     // Format the amount
