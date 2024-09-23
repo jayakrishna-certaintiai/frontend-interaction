@@ -388,9 +388,9 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
             {/* {page === "company" ? "Account" : page} */}
             Document Filter
           </Typography>
-          <IconButton onClick={handleClose} sx={styles.closeButton}>
+          {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
             <CancelIcon />
-          </IconButton>
+          </IconButton> */}
         </Box>
         <Box sx={styles.accordion}>
           <Accordion
