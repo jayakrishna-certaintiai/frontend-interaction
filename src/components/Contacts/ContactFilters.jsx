@@ -268,9 +268,9 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
       <Box sx={styles.drawerContainer}>
         <Box sx={styles.header}>
           <Typography sx={styles.title}>Employee Filter</Typography>
-          <IconButton onClick={handleClose} sx={styles.closeButton}>
+          {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
             <CancelIcon />
-          </IconButton>
+          </IconButton> */}
         </Box>
         <Box sx={styles.accordion}>
           <Accordion
