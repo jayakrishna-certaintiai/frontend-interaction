@@ -15,6 +15,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { HiFilter } from "react-icons/hi";
 import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
 import ContactFilters from "../../components/Contacts/ContactFilters";
+import CaseFilter from "../../components/Cases/CaseFilter";
 
 const tableData = {
   columns: [
@@ -65,7 +66,10 @@ function Cases(page, documentType = "", onApplyFilters) {
     caseData,
     caseFilterState,
     currentState,
-    loading
+    loading,
+    setCaseFilterState,
+    setIsCaseFilterApplied,
+    triggerCaseClearFilters,
   } = useContext(CaseContext);
   const { clientList, } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
@@ -127,6 +131,7 @@ function Cases(page, documentType = "", onApplyFilters) {
   const appliedFilters = {
     Clients: caseFilterState?.company,
     Countryname: caseFilterState?.countryName,
+    caseOwners: caseFilterState?.caseOwners,
   };
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -214,8 +219,11 @@ function Cases(page, documentType = "", onApplyFilters) {
         ...(caseFilterState?.companyId?.length > 0 && {
           client: caseFilterState?.companyId,
         }),
-        ...(caseFilterState.countryName && {
+        ...(caseFilterState.countryName?.length > 0 && {
           countryName: caseFilterState.countryName,
+        }),
+        ...(caseFilterState.caseOwners?.length > 0 && {
+          caseOwners: caseFilterState.caseOwners,
         }),
       };
       getAllCases(caseOptions);
@@ -223,6 +231,21 @@ function Cases(page, documentType = "", onApplyFilters) {
       getAllCases();
     }
   }, [currentState, Authorization_header]);
+
+  const clearFilters = () => {
+    if (page === "timesheets") {
+      setCaseFilterState({
+        companyId: [],
+        company: [],
+        countryName: [],
+        caseOwners: [],
+      });
+      onApplyFilters({});
+      triggerCaseClearFilters();
+      setIsCaseFilterApplied(false);
+    }
+  };
+
 
   return (
     <>
@@ -293,7 +316,7 @@ function Cases(page, documentType = "", onApplyFilters) {
                 variant="persistent"
               >
                 {filterPanelOpen && (
-                  <TimesheetFilters
+                  <CaseFilter
                     handleClose={handleFilterPanelClose}
                     open={filterPanelOpen}
                     page={page}

@@ -386,7 +386,7 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
         <Box sx={styles.header}>
           <Typography sx={styles.title}>
             {/* {page === "company" ? "Account" : page} */}
-            Timesheet Filter
+            Document Filter
           </Typography>
           <IconButton onClick={handleClose} sx={styles.closeButton}>
             <CancelIcon />

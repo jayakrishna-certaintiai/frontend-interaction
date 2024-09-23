@@ -24,8 +24,8 @@ export const CaseContextProvider = ({ children }) => {
     const { logout } = useAuthContext();
     const [caseFilterState, setCaseFilterState] = useState({
         companyId: [],
-        company: "",
-        countryName: "",
+        company: [],
+        countryName: [],
     });
 
 
@@ -46,8 +46,8 @@ export const CaseContextProvider = ({ children }) => {
     const triggerCaseClearFilters = () => {
         setCaseFilterState({
             companyId: [],
-            companyName: "",
-            countryName: "",
+            companyName: [],
+            countryName: [],
         });
         setClearCaseFilterTrigger((prev) => !prev);
     };
@@ -99,17 +99,20 @@ export const CaseContextProvider = ({ children }) => {
         }
     }
 
-    const getAllCases = async (params = {}, options = {}) => {
+    const getAllCases = async (options = {}) => {
         setLoading(true);
         try {
-            // Build query string from params
-            const queryParams = new URLSearchParams(params);
-            if (options.client || caseFilterState?.companyId.length > 0) {
-                queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
-            }
-            if (options.countryName) {
-                queryParams.append("countryName", options.countryName);
-            }
+            // Build query string from param
+            const queryParams = new URLSearchParams();
+            if (options.companyId && options.companyId.length > 0)
+                queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+            if (options.countryName && options.countryName.length > 0)
+                queryParams.append("countryName", JSON.stringify(options.countryName));
+
+            if (options.caseOwners && options.caseOwners.length > 0)
+                queryParams.append("caseOwners", JSON.stringify(options.caseOwners));
+
             const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
 
             const response = await axios.get(url, Authorization_header());
@@ -118,7 +121,7 @@ export const CaseContextProvider = ({ children }) => {
                 caseId: elemnt.caseId,
                 status: elemnt.status,
                 caseType: elemnt.caseType,
-                companyId: elemnt.companyId,
+                companyIds: elemnt.companyIds,
                 companyName: elemnt.companyName,
                 countryName: elemnt.countryName,
                 contactId: elemnt.primaryContactId,
@@ -145,14 +148,16 @@ export const CaseContextProvider = ({ children }) => {
 
     const getCaseOnLanding = async (options = {}) => {
         const queryParams = new URLSearchParams(window.location.search);
-        if (options.client || caseFilterState?.companyId.length > 0) {
-            queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
-        }
+        if (options.companyId && options.companyId.length > 0)
+            queryParams.append("companyIds", JSON.stringify(options.companyId));
         // if (options.client || caseFilterState?.client?.length > 0) {
         //     queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
         // }
-        if (options.countryName) {
-            queryParams.append("countryName", options.countryName);
+        if (options.countryName && options.countryName.length > 0) {
+            // Append each country name separately to maintain it as an array
+            options.countryName.forEach((country) => {
+                queryParams.append("countryName[]", country);
+            });
         }
         const value = queryParams.get('caseId');
         setReqCaseId(value);
