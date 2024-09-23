@@ -13,10 +13,11 @@ export const DocumentProvider = ({ children }) => {
   const [documents, setDocuments] = useState([]);
   const [docFilterState, setDocFilterState] = useState({
     companyId: [],
-    projectId: "",
-    document: "",
-    company: "",
-    project: "",
+    status: [],
+    projectId: [],
+    document: [],
+    company: [],
+    project: [],
     rndPotential: [0, null],
   });
   const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
@@ -75,21 +76,31 @@ export const DocumentProvider = ({ children }) => {
       if (options.companyId && options.companyId.length > 0)
         queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-      if (options.projectId) {
-        queryParams.append("projectId", options.projectId);
-      }
-      if (options.documentType || options.documentType?.length > 0) {
+      if (options.projectId && options.projectId.length > 0)
+        queryParams.append("projectIds", JSON.stringify(options.projectId));
+
+      if (options.documentType || options.documentType?.length > 0)
         queryParams.append(
           "documentType",
           JSON.stringify(options.documentType)
         );
-        if (options.minRnDPotential != null) {
-          queryParams.append("minRnDPotential", options.minRnDPotential);
-        }
+      if (options.status || options.status?.length > 0)
+        queryParams.append(
+          "status",
+          JSON.stringify(options.status)
+        );
+      if (options.uploadedBy || options.uploadedBy?.length > 0)
+        queryParams.append(
+          "uploadedBy",
+          JSON.stringify(options.uploadedBy)
+        );
+      if (options.minRnDPotential != null) {
+        queryParams.append("minRnDPotential", options.minRnDPotential);
+      }
 
-        if (options.maxRnDPotential != null) {
-          queryParams.append("maxRnDPotential", options.maxRnDPotential);
-        }
+      if (options.maxRnDPotential != null) {
+        queryParams.append("maxRnDPotential", options.maxRnDPotential);
+
       }
     }
 

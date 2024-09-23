@@ -27,6 +27,8 @@ import { DocumentContext } from "../../context/DocumentContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { FilterListContext } from "../../context/FiltersListContext";
+import StatusFilter from "../FilterComponents/StatusFilter";
+import UploadedBy from "../FilterComponents/UploadedBy";
 const triangleStyle = {
   display: 'inline-block',
   width: 0,
@@ -128,10 +130,18 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
   const { clientList } = useContext(FilterListContext);
   const [company, setCompany] = useState(docFilterState.company);
   const [showCompany, setShowCompany] = useState(false);
-  const [project, setProject] = useState(docFilterState.project);
+  const [project, setProject] = useState(docFilterState.project || []);
+  // const [projectNameList, setProjectNameList] = useState([]);
+  const [showProjectName, setShowProjectName] = useState(false);
   const [documentType, setDocumentType] = useState(docFilterState.documentType || []);
   const [documentTypeList, setDocumentTypeList] = useState([]);
   const [showDocumentType, setShowDocumentType] = useState(false);
+  const [uploadedBy, setUploadedBy] = useState(docFilterState.uploadedBy || []);
+  const [uploadedByList, setUploadedByList] = useState([]);
+  const [showUploadedBy, setShowUploadedBy] = useState(false);
+  const [status, setStatus] = useState(docFilterState.status || []);
+  const [statusList, setStatusList] = useState([]);
+  const [showStatus, setShowStatus] = useState(false);
   const [companyProjects, setCompanyProjects] = useState(null);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
@@ -188,7 +198,7 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
 
   const clearAllFilters = () => {
     setCompany("");
-    setProject("");
+    setProject([]);
     setDocumentType("");
     setSortField("");
     setSortOrder("");
@@ -198,6 +208,8 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
       documentType: [],
       company: "",
       project: "",
+      status: [],
+      uploadedBy: [],
     });
   };
 
@@ -208,10 +220,19 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
         documentClientData?.find((client) => client?.companyName === company)
           ?.companyId,
       ],
-      projectId: companyProjects?.find((proj) => proj?.projectName === project)
+      projectId: companyProjects?.find((proj) => proj?.project === project)
         ?.projectId,
       company: company,
       project: project,
+    });
+  }, [company, project]);
+  useEffect(() => {
+    setDocFilterState({
+      ...docFilterState,
+      project,
+      projectId: companyProjects?.find((proj) => proj?.project === project)
+        ?.projectId,
+      project,
     });
   }, [company, project]);
   useEffect(() => {
@@ -224,6 +245,26 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
       documentType,
     });
   }, [company, documentType]);
+  useEffect(() => {
+    setDocFilterState({
+      ...docFilterState,
+      status,
+      countryId: [
+        statusList?.find((proj) => proj?.countryName === status)?.countryId,
+      ],
+      company,
+    });
+  }, [company, status]);
+  useEffect(() => {
+    setDocFilterState({
+      ...docFilterState,
+      uploadedBy,
+      countryId: [
+        uploadedByList?.find((proj) => proj?.countryName === uploadedBy)?.countryId,
+      ],
+      uploadedBy,
+    });
+  }, [company, uploadedBy]);
 
   const fetchData = async () => {
     // try {
@@ -244,7 +285,9 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
       const response = await axios.get(url, Authorization_header());
       const data = response?.data?.data || {};
       setCompanyProjects(data?.companyIds || []);
-      setDocumentTypeList(data?.documentType || [])
+      setDocumentTypeList(data?.documentType || []);
+      setStatusList(data?.status || []);
+      setUploadedByList(data?.uploadedBy || []);
     } catch (error) {
       console.error(error);
     }
@@ -257,16 +300,26 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
   useEffect(() => {
     if (clearFilterTrigger) {
       setCompany([]);
+      setProject([]);
       setDocumentType([]);
+      setStatus([]);
+      setUploadedBy([]);
       setDocFilterState({
         ...docFilterState,
         companyId: [],
         company: [],
         documentType: [],
         rndPotential: [0, null],
+        status: [],
+        uploadedBy: [],
+        projectId: [],
+        project: [],
       })
       setShowCompany(false);
       setShowDocumentType(false);
+      setShowStatus(false);
+      setShowUploadedBy(false);
+      setShowProjectName(false);
     }
   }, [clearFilterTrigger]);
   const handleAccordionChange = (event, isExpanded) => {
@@ -279,10 +332,15 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
   const clearFilters = () => {
     setCompany([]);
     setDocumentType([]);
+    setProject([]);
     setDocFilterState({
       companyId: [],
       documentType: [],
       rndPotential: [0, null],
+      status: [],
+      uploadedBy: [],
+      projectId: [],
+      project: [],
     });
     setPositiveNumberError('');
     setProjectsCountError('');
@@ -294,16 +352,13 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
     const filters = {
       ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
       ...(documentType?.length > 0 && { documentType }),
-      ...(docFilterState.totalhours && {
-        minTotalhours: docFilterState.totalhours[0],
-      }),
-      ...(docFilterState.totalhours && {
-        maxTotalhours: docFilterState.totalhours[1],
-      }),
-      ...(docFilterState.rndPotential && {
-        minRnDPotential: docFilterState.rndPotential[0],
-        maxRnDPotential: docFilterState.rndPotential[1],
-      }),
+      ...(status?.length > 0 && { status }),
+      ...(uploadedBy?.length > 0 && { uploadedBy }),
+      ...(project.length > 0 && { projectId: project.map(c => c.projectId) }),
+      // ...(docFilterState.rndPotential && {
+      //   minRnDPotential: docFilterState.rndPotential[0],
+      //   maxRnDPotential: docFilterState.rndPotential[1],
+      // }),
     };
 
     fetchDocuments(filters);
@@ -373,6 +428,30 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
               <FormControlLabel
                 control={
                   <Checkbox
+                    checked={showProjectName}
+                    onChange={() => setShowProjectName(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Projects"
+              />
+              <Collapse in={showProjectName}>
+                <ProjectSelector
+                  companyProjects={companyProjects}
+                  project={project}
+                  setProject={setProject}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
                     checked={showDocumentType}
                     onChange={() => setShowDocumentType(prev => !prev)}
                     sx={{
@@ -390,7 +469,7 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
               <Collapse in={showDocumentType}>
                 <DocumentTypeSelector documentType={documentType} documentTypeList={documentTypeList} setDocumentType={setDocumentType} />
               </Collapse>
-              <FormControlLabel
+              {/* <FormControlLabel
                 control={
                   <Checkbox
                     checked={showRnDPotential}
@@ -444,6 +523,55 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
                     {projectsCountError}
                   </Typography>
                 )}
+              </Collapse> */}
+
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showStatus}
+                    onChange={() => setShowStatus(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Status"
+              />
+              <Collapse in={showStatus}>
+                <StatusFilter
+                  status={status}
+                  statusList={statusList}
+                  setStatus={setStatus}
+                />
+              </Collapse>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showUploadedBy}
+                    onChange={() => setShowUploadedBy(prev => !prev)}
+                    sx={{
+                      '&.Mui-checked': {
+                        color: '#00A398',
+                      },
+                      '& .MuiSvgIcon-root': {
+                        fontSize: 20,
+                      },
+                    }}
+                  />
+                }
+                label="Uploaded By"
+              />
+              <Collapse in={showUploadedBy}>
+                <UploadedBy
+                  uploadedBy={uploadedBy}
+                  uploadedByList={uploadedByList}
+                  setUploadedBy={setUploadedBy}
+                />
               </Collapse>
             </AccordionDetails>
           </Accordion>
