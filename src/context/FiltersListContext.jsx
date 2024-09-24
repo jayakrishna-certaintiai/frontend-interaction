@@ -44,7 +44,7 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/get-company-list`, Authorization_header()
         );
-        setClientList(response?.data?.data);
+        setClientList(response?.data?.data?.list);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();

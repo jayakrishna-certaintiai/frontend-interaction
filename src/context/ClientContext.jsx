@@ -29,6 +29,8 @@ export const ClientProvider = ({ children }) => {
   const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
   const [currentState, setCurrentState] = useState(pinnedObject?.CLNT || "All");
   const { logout } = useAuthContext();
+  const [clientFilterFields, setClientFilterFields] = useState("");
+  const [clientSortFields, setClientSortFields] = useState("");
 
   useEffect(() => {
 
@@ -110,7 +112,10 @@ export const ClientProvider = ({ children }) => {
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
       const response = await axios.get(url, Authorization_header());
-      setClientData(response?.data?.data);
+      // console.log("applied sort",response?.data?.data?.appliedFilter)
+      setClientData(response?.data?.data?.list);
+      setClientFilterFields(response?.data?.data?.appliedFilter);
+      setClientSortFields(response?.data?.data?.appliedSort)
       setLoading(false);
     } catch (error) {
       console.error("error :", error);
@@ -173,7 +178,9 @@ export const ClientProvider = ({ children }) => {
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
       const response = await axios.get(url, Authorization_header());
-      setClientData(response?.data?.data);
+      // console.log("accounts filter :",response?.data?.data)
+      setClientData(response?.data?.data?.list);
+      setClientFilterFields(response?.data?.data?.appliedFilter);
       setLoading(false);
     } catch (error) {
       console.error("error :", error);
@@ -203,6 +210,8 @@ export const ClientProvider = ({ children }) => {
     setCurrentState,
     currentState,
     getAccountsSortParams,
+    clientFilterFields,
+    clientSortFields,
   };
 
   return (

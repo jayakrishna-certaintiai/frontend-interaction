@@ -24,6 +24,8 @@ export const ContactProvider = ({ children }) => {
     phones: [],
   });
   const [clearContactFilterCounter, setClearContactFilterCounter] = useState(0);
+  const [contactFilterFields, setContactFilterFields] = useState("");
+  const [contactSortFileds, setContactSortFileds] = useState("");
 
   const [clearContactFilterTrigger, setClearContactFilterTrigger] =
     useState(false);
@@ -63,7 +65,7 @@ export const ContactProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setContactData(response?.data?.data);
+      setContactData(response?.data?.data?.list);
       setLoading(false);
     } catch (err) {
       setError(error);
@@ -103,7 +105,9 @@ export const ContactProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setContactData(response?.data?.data);
+      setContactData(response?.data?.data?.list);
+      setContactFilterFields(response?.data?.data?.appliedFilter);
+      setContactSortFileds(response?.data?.data?.appliedSort)
       setLoading(false);
     } catch (error) {
       setError(error);
@@ -163,6 +167,8 @@ export const ContactProvider = ({ children }) => {
         currentState,
         setCurrentState,
         getEmployeeSortParams,
+        contactFilterState,
+        contactSortFileds
       }}
     >
       {children}

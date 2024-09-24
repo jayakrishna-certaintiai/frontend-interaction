@@ -85,6 +85,8 @@ function TableIntro({
     isClientFilterApplied,
     setIsClientFilterApplied,
     triggerClientClearFilters,
+    clientFilterFields,
+    clientSortFields,
   } = useContext(ClientContext);
   const {
     setWorkbenchFilterState,
@@ -97,6 +99,8 @@ function TableIntro({
     isContactFilterApplied,
     setIsContactFilterApplied,
     triggerContactClearFilters,
+    contactFilterState,
+    contactSortFileds
   } = useContext(ContactContext);
   const {
     setActivityFilterState,
@@ -124,8 +128,6 @@ function TableIntro({
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false); // New state for filter click
   const [drawerOpen, setDrawerOpen] = useState(false);
-
-
 
   const styleConstants = {
     pinStyle: {
@@ -397,6 +399,7 @@ function TableIntro({
 
   return (
     <>
+      {console.log("page in tableIntro :", page)}
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 3 }}>
         {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
           {!(page === "alerts") && (
@@ -435,7 +438,7 @@ function TableIntro({
             transition: 'margin-left 0.3s ease',         // Smooth transition for table movement
           }}
         >
-          {console.log("page in TableIntro.jsx",page)}
+          {console.log("page in TableIntro.jsx", page)}
           <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
             <Typography
               sx={styleConstants.titleStyle}
@@ -574,7 +577,8 @@ function TableIntro({
         {(selectedTab === "Uploaded Sheets" && page === "project") ? (`${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated${" "}
         ${latestUpdateTime}${" "}`) : (`${startItem} - ${endItem} of ${totalItems} items; Updated${" "}
         ${latestUpdateTime}${" "}`)}
-        {page === "document" &&
+        ; Sorted by: {page === "company" && clientSortFields} {page === "contact" && contactSortFileds}; Filtered by: {page === "company" && clientFilterFields} {page === "contact" && contactFilterState}
+        {/* {page === "document" &&
           areFiltersApplied(appliedFilters) &&
           isDocFilterApplied && (
             <span>
@@ -753,7 +757,7 @@ function TableIntro({
                 Clear Filters
               </span>
             </span>
-          )}
+          )} */}
       </Typography>
     </>
   );
