@@ -9,9 +9,12 @@ import {
     Typography,
     TextField,
     Drawer,
-    IconButton
+    IconButton,
+    InputBase,
+    InputAdornment
 } from "@mui/material";
 import { useState, useEffect, useContext } from "react";
+import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
@@ -116,9 +119,39 @@ const styles = {
     clearButton: {
         color: "#9F9F9F",
     },
+    searchBox: {
+        mt: 1,
+        alignItems: "center",
+        display: "flex",
+        p: 1,
+        pl: 2,
+        width: "115%"
+    },
+    inputBase: {
+        borderRadius: "20px",
+        width: "80%",
+        height: "35px",
+        border: "1px solid #9F9F9F",
+        mr: 2,
+    },
+    searchIcon: {
+        color: "#9F9F9F",
+        ml: "3px",
+        mr: "-3px",
+        width: "20px",
+        height: "20px",
+    },
+    inputStyle: {
+        borderRadius: "20px",
+        width: "90%",
+        height: "40px",
+        border: "1px solid #9F9F9F",
+        mr: 2,
+        mt: 1,
+    },
 };
 
-function AccountFilters({ clientData, handleClose, open, page, documentType, onApplyFilters }) {
+function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearch }) {
     const { clientFilters, setClientFilters, clearClientFilterTrigger, setIsClientFilterApplied,
         triggerClientClearFilters, } = useContext(ClientContext);
 
@@ -141,6 +174,24 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
+
+    const [searchTerm, setSearchTerm] = useState('');
+    const [filteredLabels, setFilteredLabels] = useState([]);
+    const filterFields = [
+        { label: 'Billing Country' },
+        { label: 'Email Address' },
+        { label: 'Phone' },
+        { label: 'Primary Contacts' },
+        { label: 'No. Of Projects' },
+        { label: 'Total Expense' },
+        { label: 'R&D Expense' },
+    ];
+
+    const handleSearchInputChange = (event) => {
+        const value = event.target.value.toLowerCase();
+        setSearchTerm(value);
+    };
+
     useEffect(() => {
         if (open) {
             document.body.style.overflow = "hidden";
@@ -409,6 +460,19 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                         <CancelIcon />
                     </IconButton> */}
                 </Box>
+                <Box>
+                    <InputBase
+                        type="text"
+                        placeholder="Search Field Here..."
+                        startAdornment={
+                            <InputAdornment position="start">
+                                <SearchIcon />
+                            </InputAdornment>
+                        }
+                        onChange={handleSearchInputChange}
+                        sx={styles.inputStyle}
+                    />
+                </Box>
                 <Box sx={styles.accordion}>
                     <Accordion
                         sx={{
@@ -422,278 +486,222 @@ function AccountFilters({ clientData, handleClose, open, page, documentType, onA
                         expanded={isAccordionOpen}
                     >
                         <AccordionDetails sx={styles.accordionDetails}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showBillingCountry}
-                                        onChange={() => setShowBillingCountry(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="Billing Country"
-                            />
-                            <Collapse in={showBillingCountry}>
-                                <LocationFilter
-                                    billingCountry={billingCountry}
-                                    billingCountryList={billingCountryList}
-                                    setBillingCountry={setBillingCountry}
-                                />
-                            </Collapse>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showEmails}
-                                        onChange={() => setShowEmails(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="Email Address"
-                            />
-                            <Collapse in={showEmails}>
-                                <EmailsFilter
-                                    emails={emails}
-                                    emailsList={emailsList}
-                                    setEmails={setEmails}
-                                />
-                            </Collapse>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showPhones}
-                                        onChange={() => setShowPhones(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="Phone"
-                            />
-                            <Collapse in={showPhones}>
-                                <PhonesFilter
-                                    phones={phones}
-                                    phonesList={phonesList}
-                                    setPhones={setPhones}
-                                />
-                            </Collapse>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showPrimaryContacts}
-                                        onChange={() => setShowPrimaryContacts(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="Primary Contacts"
-                            />
-                            <Collapse in={showPrimaryContacts}>
-                                <PrimaryContactsFilter
-                                    primaryContacts={primaryContacts}
-                                    primaryContactsList={primaryContactsList}
-                                    setPrimaryContacts={setPrimaryContacts}
-                                />
-                            </Collapse>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showProjectsCount}
-                                        onChange={() => setShowProjectsCount(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="No. Of Projects"
-                            />
-                            <Collapse in={showProjectsCount}>
-                                {/* <Box display="flex" flexDirection="column" gap={3}> */}
-                                <Box display="flex" gap={3}>
-                                    <TextField
-                                        name="min"
-                                        type="number"
-                                        value={clientFilters.projectsCount[0] || ''}
-                                        onChange={handleFilterChange({ field: "projectsCount", scale: "min" })}
-                                        placeholder="Min Value"
-                                        fullWidth
-                                        InputProps={{
-                                            sx: styles.textField,
-                                        }}
-                                        InputLabelProps={{
-                                            style: { width: '100%', marginTop: "-10px" },
-                                        }}
-                                        error={!!positiveNumberError}
-                                        helperText={positiveNumberError || ""}
-                                        FormHelperTextProps={{
-                                            sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
-                                        }}
-                                        sx={{ padding: '0px' }}
-                                    />
-                                    <TextField
-                                        name="max"
-                                        type="number"
-                                        value={clientFilters.projectsCount[1] || ''}
-                                        onChange={handleFilterChange({ field: "projectsCount", scale: "max" })}
-                                        fullWidth
-                                        placeholder="Max Value"
-                                        sx={{ marginRight: "10px" }}
-                                        InputProps={{
-                                            sx: styles.textField,
-                                        }}
-                                    // error={!!positiveNumberError}
-                                    // helperText={positiveNumberError || ""}
-                                    />
-                                </Box>
+                            <Box>
+                                {filterFields
+                                    .filter(field => field.label.toLowerCase().includes(searchTerm)) // Filter by label
+                                    .map((field, index) => (
+                                        <Box key={index}>
+                                            <FormControlLabel
+                                                control={
+                                                    <Checkbox
+                                                        checked={field.label === 'Billing Country' ? showBillingCountry :
+                                                            field.label === 'Email Address' ? showEmails :
+                                                                field.label === 'Phone' ? showPhones :
+                                                                    field.label === 'Primary Contacts' ? showPrimaryContacts :
+                                                                        field.label === 'No. Of Projects' ? showProjectsCount :
+                                                                            field.label === 'Total Expense' ? showTotalProjectCost :
+                                                                                field.label === 'R&D Expense' ? showRnDCost :
+                                                                                    false}
+                                                        onChange={() => {
+                                                            if (field.label === 'Billing Country') {
+                                                                setShowBillingCountry(prev => !prev);
+                                                            } else if (field.label === 'Email Address') {
+                                                                setShowEmails(prev => !prev);
+                                                            } else if (field.label === 'Phone') {
+                                                                setShowPhones(prev => !prev);
+                                                            } else if (field.label === 'Primary Contacts') {
+                                                                setShowPrimaryContacts(prev => !prev);
+                                                            } else if (field.label === 'No. Of Projects') {
+                                                                setShowProjectsCount(prev => !prev);
+                                                            } else if (field.label === 'Total Expense') {
+                                                                setShowTotalProjectCost(prev => !prev);
+                                                            } else if (field.label === 'R&D Expense') {
+                                                                setShowRnDCost(prev => !prev);
+                                                            }
 
-                                {projectsCountError && (
-                                    <Typography color="error" variant="body2">
-                                        {projectsCountError}
-                                    </Typography>
-                                )}
-                                {/* </Box> */}
-                            </Collapse>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showTotalProjectCost}
-                                        onChange={() => setShowTotalProjectCost(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="Total Expense"
-                            />
-                            <Collapse in={showTotalProjectCost}>
-                                <Box display="flex" gap={3}>
-                                    <TextField
-                                        name="min"
-                                        type="number"
-                                        value={clientFilters.totalProjectCost[0] || ''}
-                                        onChange={handleFilterChange({ field: "totalProjectCost", scale: "min" })}
-                                        placeholder="Min Value"
-                                        fullWidth
-                                        InputProps={{
-                                            sx: styles.textField,
-                                        }}
-                                        InputLabelProps={{
-                                            style: { width: '100%', marginTop: "-10px" },
-                                        }}
-                                        error={!!positiveNumberError}
-                                        helperText={positiveNumberError || ""}
-                                        FormHelperTextProps={{
-                                            sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
-                                        }}
-                                        sx={{ padding: '0px' }}
-                                    />
-                                    <TextField
-                                        name="max"
-                                        type="number"
-                                        value={clientFilters.totalProjectCost[1] || ''}
-                                        onChange={handleFilterChange({ field: "totalProjectCost", scale: "max" })}
-                                        fullWidth
-                                        placeholder="Max Value"
-                                        sx={{ marginRight: "10px" }}
-                                        InputProps={{
-                                            sx: styles.textField,
-                                        }}
-                                    />
-                                </Box>
-                                {projectsCountError && (
-                                    <Typography color="error" variant="body2">
-                                        {projectsCountError}
-                                    </Typography>
-                                )}
-                            </Collapse>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showRnDCost}
-                                        onChange={() => setShowRnDCost(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="R&D Expense"
-                            />
-                            <Collapse in={showRnDCost}>
-                                <Box display="flex" gap={3}>
-                                    <TextField
-                                        name="min"
-                                        type="number"
-                                        value={clientFilters.totalRnDCost[0] || ''}
-                                        onChange={handleFilterChange({ field: "totalRnDCost", scale: "min" })}
-                                        placeholder="Min Value"
-                                        fullWidth
-                                        InputProps={{
-                                            sx: styles.textField,
-                                        }}
-                                        error={!!positiveNumberError}
-                                        helperText={positiveNumberError || ""}
-                                        FormHelperTextProps={{
-                                            sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
-                                        }}
-                                        sx={{ padding: '0px' }}
-                                    />
-                                    <TextField
-                                        name="max"
-                                        type="number"
-                                        value={clientFilters.totalRnDCost[1] || ''}
-                                        onChange={handleFilterChange({ field: "totalRnDCost", scale: "max" })}
-                                        fullWidth
-                                        placeholder="Max Value"
-                                        sx={{ marginRight: "10px" }}
-                                        InputProps={{
-                                            sx: styles.textField,
-                                        }}
-                                    />
-                                </Box>
-                                {projectsCountError && (
-                                    <Typography color="error" variant="body2">
-                                        {projectsCountError}
-                                    </Typography>
-                                )}
-                            </Collapse>
+                                                        }}
+                                                        sx={{
+                                                            '&.Mui-checked': {
+                                                                color: '#00A398',
+                                                            },
+                                                            '& .MuiSvgIcon-root': {
+                                                                fontSize: 20,
+                                                            },
+                                                        }}
+                                                    />
+                                                }
+                                                label={field.label}
+                                            />
+                                            {field.label === 'Billing Country' && (
+                                                <Collapse in={showBillingCountry}>
+                                                    <LocationFilter
+                                                        billingCountry={billingCountry}
+                                                        billingCountryList={billingCountryList}
+                                                        setBillingCountry={setBillingCountry}
+                                                    />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Email Address' && (
+                                                <Collapse in={showEmails}>
+                                                    <EmailsFilter
+                                                        emails={emails}
+                                                        emailsList={emailsList}
+                                                        setEmails={setEmails}
+                                                    />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Phone' && (
+                                                <Collapse in={showPhones}>
+                                                    <PhonesFilter
+                                                        phones={phones}
+                                                        phonesList={phonesList}
+                                                        setPhones={setPhones}
+                                                    />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Primary Contacts' && (
+                                                <Collapse in={showPrimaryContacts}>
+                                                    <PrimaryContactsFilter
+                                                        primaryContacts={primaryContacts}
+                                                        primaryContactsList={primaryContactsList}
+                                                        setPrimaryContacts={setPrimaryContacts}
+                                                    />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'No. Of Projects' && (
+                                                <Collapse in={showProjectsCount}>
+                                                    {/* <Box display="flex" flexDirection="column" gap={3}> */}
+                                                    <Box display="flex" gap={3}>
+                                                        <TextField
+                                                            name="min"
+                                                            type="number"
+                                                            value={clientFilters.projectsCount[0] || ''}
+                                                            onChange={handleFilterChange({ field: "projectsCount", scale: "min" })}
+                                                            placeholder="Min Value"
+                                                            fullWidth
+                                                            InputProps={{
+                                                                sx: styles.textField,
+                                                            }}
+                                                            InputLabelProps={{
+                                                                style: { width: '100%', marginTop: "-10px" },
+                                                            }}
+                                                            error={!!positiveNumberError}
+                                                            helperText={positiveNumberError || ""}
+                                                            FormHelperTextProps={{
+                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                            }}
+                                                            sx={{ padding: '0px' }}
+                                                        />
+                                                        <TextField
+                                                            name="max"
+                                                            type="number"
+                                                            value={clientFilters.projectsCount[1] || ''}
+                                                            onChange={handleFilterChange({ field: "projectsCount", scale: "max" })}
+                                                            fullWidth
+                                                            placeholder="Max Value"
+                                                            sx={{ marginRight: "10px" }}
+                                                            InputProps={{
+                                                                sx: styles.textField,
+                                                            }}
+                                                        // error={!!positiveNumberError}
+                                                        // helperText={positiveNumberError || ""}
+                                                        />
+                                                    </Box>
+
+                                                    {projectsCountError && (
+                                                        <Typography color="error" variant="body2">
+                                                            {projectsCountError}
+                                                        </Typography>
+                                                    )}
+                                                    {/* </Box> */}
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Total Expense' && (
+                                                <Collapse in={showTotalProjectCost}>
+                                                    <Box display="flex" gap={3}>
+                                                        <TextField
+                                                            name="min"
+                                                            type="number"
+                                                            value={clientFilters.totalProjectCost[0] || ''}
+                                                            onChange={handleFilterChange({ field: "totalProjectCost", scale: "min" })}
+                                                            placeholder="Min Value"
+                                                            fullWidth
+                                                            InputProps={{
+                                                                sx: styles.textField,
+                                                            }}
+                                                            InputLabelProps={{
+                                                                style: { width: '100%', marginTop: "-10px" },
+                                                            }}
+                                                            error={!!positiveNumberError}
+                                                            helperText={positiveNumberError || ""}
+                                                            FormHelperTextProps={{
+                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                            }}
+                                                            sx={{ padding: '0px' }}
+                                                        />
+                                                        <TextField
+                                                            name="max"
+                                                            type="number"
+                                                            value={clientFilters.totalProjectCost[1] || ''}
+                                                            onChange={handleFilterChange({ field: "totalProjectCost", scale: "max" })}
+                                                            fullWidth
+                                                            placeholder="Max Value"
+                                                            sx={{ marginRight: "10px" }}
+                                                            InputProps={{
+                                                                sx: styles.textField,
+                                                            }}
+                                                        />
+                                                    </Box>
+                                                    {projectsCountError && (
+                                                        <Typography color="error" variant="body2">
+                                                            {projectsCountError}
+                                                        </Typography>
+                                                    )}
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'R&D Expense' && (
+                                                <Collapse in={showRnDCost}>
+                                                    <Box display="flex" gap={3}>
+                                                        <TextField
+                                                            name="min"
+                                                            type="number"
+                                                            value={clientFilters.totalRnDCost[0] || ''}
+                                                            onChange={handleFilterChange({ field: "totalRnDCost", scale: "min" })}
+                                                            placeholder="Min Value"
+                                                            fullWidth
+                                                            InputProps={{
+                                                                sx: styles.textField,
+                                                            }}
+                                                            error={!!positiveNumberError}
+                                                            helperText={positiveNumberError || ""}
+                                                            FormHelperTextProps={{
+                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                            }}
+                                                            sx={{ padding: '0px' }}
+                                                        />
+                                                        <TextField
+                                                            name="max"
+                                                            type="number"
+                                                            value={clientFilters.totalRnDCost[1] || ''}
+                                                            onChange={handleFilterChange({ field: "totalRnDCost", scale: "max" })}
+                                                            fullWidth
+                                                            placeholder="Max Value"
+                                                            sx={{ marginRight: "10px" }}
+                                                            InputProps={{
+                                                                sx: styles.textField,
+                                                            }}
+                                                        />
+                                                    </Box>
+                                                    {projectsCountError && (
+                                                        <Typography color="error" variant="body2">
+                                                            {projectsCountError}
+                                                        </Typography>
+                                                    )}
+                                                </Collapse>
+                                            )}
+                                        </Box>
+                                    ))}
+                            </Box>
                         </AccordionDetails>
                     </Accordion>
                 </Box>
