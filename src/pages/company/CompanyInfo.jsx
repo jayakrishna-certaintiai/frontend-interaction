@@ -242,13 +242,21 @@ function CompanyInfo() {
       fetchCompanyProjects();
       fetchCompanyHighlights();
       // fetchDocuments();
+      fetchDocuments({
+        companyIds: [companyId],
+        relationId: companyId,
+        relatedTo: "clients"
+      });
     } else {
       console.error("companyId not available in data object");
     }
   }, [companyId]);
 
   useEffect(() => {
-    if (companyId) { // Check if companyId is not null or undefined
+    if (companyId) {
+      console.log("company fetcdoc", companyId);
+
+      // Check if companyId is not null or undefined
       fetchDocuments({
         companyIds: [companyId],
         relationId: companyId,
@@ -559,7 +567,7 @@ function CompanyInfo() {
                   <Documents
                     data={documents}
                     onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
-                    page="company"
+                    page="clients"
                     comId={companyId}
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}

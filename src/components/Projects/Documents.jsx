@@ -1,194 +1,93 @@
-import { Paper, Table, TableContainer } from "@mui/material";
+
+import { Box, Button, Table, TableContainer } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import CustomPagination from "../../components/Common/CustomPagination";
-import TableHeader2 from "../../components/Common/TableHeader2";
-import TableIntro from "../../components/Common/TableIntro";
-import DocumentsModal from "../../components/Documents/DocumentsModal";
-import DocumentsTableBody from "../../components/Documents/DocumentsTableBody";
+import { GoUpload } from "react-icons/go";
+
 import { BaseURL } from "../../constants/Baseurl";
-import { DocumentContext } from "../../context/DocumentContext";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { formattedDate } from "../../utils/helper/FormatDatetime";
-import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
+import { DocumentContext } from "../../context/DocumentContext";
+import MiniTableHeader from "../Common/MiniTableHeader";
+import UpdationDetails2 from "../Common/UpdationDetails2";
+import DocumentsModal from "../Documents/DocumentsModal";
+import DocumentTableBody from "./DocumentTableBody";
+import { token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { Authorization_header, token_obj } from "../../utils/helper/Constant";
-import usePinnedData from "../../components/CustomHooks/usePinnedData";
 
 const tableData = {
-  columns: [
-
-    "Document Name",
-    "Account",
-    "Category",
-    "R&D Potential (%)",
-    "Status",
-    "Projects",
-    "Uploaded On",
-    "Uploaded By",
-  ],
+  columns: [/*"Document Type",*/ "Document Name", "Status", "Uploaded Date", "Uploaded By"],
   rows: [
     {
-      id: 1,
       name: "Attachment 01",
       category: "POC",
-      relatedTo: "Project 1",
-      uploadedOn: "12/12/2023",
+      uploadedOn: "18/11/2023",
       uploadedBy: "Prabhu Balakrishnan",
     },
-    {
-      id: 2,
-      name: "Attachment 02",
-      category: "POC",
-      relatedTo: "Apple Inc.",
-      uploadedOn: "19/12/2023",
-      uploadedBy: "Prabhu Balakrishnan",
-    },
-    // ...add more rows as needed
   ],
 };
 
 const documentType = ["SOW", "Technical Documents"];
 
-function Documents() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(20);
+function Documents({
+  data,
+  page,
+  comId,
+  comName,
+  projId,
+  projName,
+  onClientDocumentUploadSuccess,
+  onProjectDocumentUploadSuccess,
+  latestUpdateTime,
+  modifiedBy,
+}) {
   const [modalOpen, setModalOpen] = useState(false);
-  const { clientList, fetchClientList } = useContext(FilterListContext);
-  const [search, setSearch] = useState("");
-  const [filteredRows, setFilteredRows] = useState([]);
-  const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [documentData, setDocumentdata] = useState(null);
-  const { pinnedObject } = usePinnedData();
-  const [pinStates, setPinStates] = useState({
-    "All Documents": false,
-    "Recently Viewed": false,
-  });
+  const [documentData, setDocumentData] = useState(null);
 
-  const { documents, setCurrentState, fetchDocuments, docFilterState, currentState } =
-    useContext(DocumentContext);
-  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
+  const { clientList } = useContext(FilterListContext);
+  const { documents, fetchDocuments } = useContext(DocumentContext);
 
-  const handleChangePage = (newPage) => {
-    setCurrentPage(newPage);
+  useEffect(() => {
+    // Ensure comId and projId are not null or undefined
+    if (comId && projId) {
+      const companyIds = [comId.toString()];
+      const relationId = projId.toString();
+      fetchDocuments({ companyIds, relatedTo: "projects", relationId });
+    }
+  }, [comId, projId]);
+
+  // useEffect(() => {
+  //   fetchDocuments({
+  //     companyIds: [companyId?.toString()],
+  //     relatedTo: "projects",
+  //     relationId: projectId?.toString(),
+  //   });
+  //   setShouldRefetch(false);
+  // }, [projectId, shouldRefetch]);
+
+  const handleModalClose = () => {
+    setModalOpen(false);
   };
 
   const handleUploadClick = () => {
     setModalOpen(true);
   };
 
-  useEffect(() => {
-    const shouldFetchWithFilters =
-      docFilterState.companyId.length > 0 ||
-      docFilterState.projectId ||
-      docFilterState.document;
-
-    const options = {
-      ...(docFilterState.companyId.length > 0 && { companyIds: docFilterState.companyId }),
-      ...(docFilterState.projectId && { relationId: docFilterState.projectId }),
-      ...(docFilterState.document && { documentType: docFilterState.document }),
-    };
-
-    fetchDocuments(shouldFetchWithFilters ? options : undefined);
-  }, [currentState, Authorization_header]);
-
-  const handleSelectedHeaderItem = (item) => {
-    setCurrentState(item);
-  };
-
-  const appliedFilters = {
-    Clients: docFilterState.company,
-    Projects: docFilterState.project,
-    DocumentType: docFilterState.document,
-    SortField: docFilterState.sortField,
-    SortOrder: docFilterState.sortOrder
-  };
-
-  const applyFiltersAndFetch = (filters) => {
-    if (areFiltersApplied(appliedFilters) || filters?.sortField || filters?.sortOrder) {
-      fetchDocuments(filters);
+  const handleDocumentUploadSuccess = () => {
+    if (page === "account") {
+      onClientDocumentUploadSuccess();
     } else {
-      fetchDocuments();
-      toast.error("Please select at least one filter.");
+      onProjectDocumentUploadSuccess();
     }
   };
-
-
-  useEffect(() => {
-    fetchClientList();
-    setCurrentState(
-      pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
-    );
-  }, [Authorization_header]);
-  useEffect(() => {
-    const updatedPinStates = {
-      "All Documents": pinnedObject.DOCUMENTS === "ALL",
-      "Recently Viewed": pinnedObject.DOCUMENTS === "RV",
-    };
-    setPinStates(updatedPinStates);
-  }, [pinnedObject.DOCUMENTS]);
-
-
-  const handleModalClose = () => {
-    setModalOpen(false);
-  };
-
-  const handleChangeItemsPerPage = (items) => {
-    setItemsPerPage(items);
-    setCurrentPage(1);
-  };
-
-  let currentData = filteredRows?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
-
-  // Ensuring currentData always has 20 items
-  const placeholderRow = {};
-  while (currentData?.length < itemsPerPage) {
-    currentData.push(placeholderRow);
-  }
-
-  const handleSearch = (input) => {
-    setSearch(input);
-  };
-
-  useEffect(() => {
-    if (documents) {
-      const filteredData = documents?.filter(
-        (task) =>
-          task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          formattedDate(task?.createdTime)
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase())
-      );
-      setFilteredRows(filteredData);
-      setCurrentPage(1);
-    }
-  }, [documents, search]);
-
-  useEffect(() => {
-    const timeDifference = getTimeDifference(documents, "createdTime");
-    setLatestUpdateTime(timeDifference);
-  }, [documents]);
 
   const handleFormSubmit = async (formData) => {
-    const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem(
-      "userid"
-    )}/upload-doc`;
+    const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/upload-doc`;
 
     const formDataToSubmit = new FormData();
-    formData.files?.forEach((file) => {
+    formData?.files?.forEach((file) => {
       formDataToSubmit.append("documents", file);
     });
-
     formDataToSubmit.append("companyId", formData.companyId);
     formDataToSubmit.append("relatedTo", formData.relatedTo);
     formDataToSubmit.append("relationId", formData.relationId);
@@ -205,80 +104,69 @@ function Documents() {
           'Authorization': `Bearer ${token_obj?.accessToken}`
         },
       });
-      setDocumentdata(response?.data?.data);
-      fetchDocuments();
+
+      setDocumentData(response?.data?.data);
+      // Refetch documents with updated companyIds and relationId
+      fetchDocuments({ companyIds: [formData.companyId], relatedTo: "projects", relationId: formData.relationId });
       handleModalClose();
       toast.dismiss();
-      toast.success(response?.data?.message || "The file has been uploaded successfully and is currently in the processing queue. You'll receive a notification once processing is complete.");
+      toast.success(response?.data?.message || "The file has been uploaded successfully.");
     } catch (error) {
       toast.dismiss();
-      toast.error(error?.response?.data?.message || "Failed to upload document.")
+      toast.error(error?.response?.data?.message || "Failed to upload document.");
     }
   };
 
-  const isUpload = useHasAccessToFeature("F029", "P000000002");
-  const isSearch = useHasAccessToFeature("F029", "P000000009");
-
   return (
     <>
-      {useHasAccessToFeature("F029", "P000000008") && (
-        <Paper
-          sx={{
-            display: "flex",
-            width: "98.5%",
-            mx: "auto",
-            mt: 1,
-            flexDirection: "column",
-            borderRadius: "20px",
-            mb: 3,
-            boxShadow: "0px 3px 6px #0000001F",
-          }}
-        >
-          <TableIntro
-            heading={"All Documents"}
-            btnName={"Upload"}
-            page={"document"}
-            totalItems={filteredRows?.length || 0}
-            currentPage={currentPage}
-            itemsPerPage={itemsPerPage}
-            onUploadClick={handleUploadClick}
-            onSearch={handleSearch}
-            latestUpdateTime={latestUpdateTime?.difference}
-            documentType={documentType}
-            onApplyFilters={applyFiltersAndFetch}
-            appliedFilters={appliedFilters}
-            createPermission={isUpload}
-            searchPermission={isSearch}
-            onSelectedItem={handleSelectedHeaderItem}
+      <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <UpdationDetails2
+            items={data?.length}
+            latestUpdateTime={latestUpdateTime}
+            modifiedBy={modifiedBy}
           />
-          <DocumentsModal
-            open={modalOpen}
-            handleClose={handleModalClose}
-            handleSubmit={handleFormSubmit}
-            type={"upload"}
-            clients={clientList}
-            docType={documentType}
-            page="document"
-          />
-          <TableContainer
-            sx={{
-              maxHeight: "82vh",
-              overflowY: "auto",
-            }}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHeader2 tableData={tableData} page={"document"} />
-              <DocumentsTableBody data={currentData} />
-            </Table>
-          </TableContainer>
-          <CustomPagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            changePage={handleChangePage}
-            changeItemsPerPage={handleChangeItemsPerPage}
-            minRows={20}
-          />
-        </Paper>
-      )}
+          {useHasAccessToFeature("F021", "P000000002") && (
+            <Button
+              sx={{
+                textTransform: "capitalize",
+                borderRadius: "20px",
+                backgroundColor: "#00A398",
+                color: "white",
+                mr: 2,
+                "&:hover": {
+                  backgroundColor: "#00A398",
+                },
+              }}
+              onClick={handleUploadClick}
+            >
+              <GoUpload style={{ fontSize: "17px", marginRight: "3px" }} />
+              Upload
+            </Button>
+          )}
+        </Box>
+        <DocumentsModal
+          open={modalOpen}
+          handleClose={handleModalClose}
+          type={"upload"}
+          clients={clientList}
+          docType={documentType}
+          handleSubmit={handleFormSubmit}
+          page={page}
+          comId={comId}
+          comName={comName}
+          projId={projId}
+          projName={projName}
+        />
+      </Box>
+      <Box>
+        <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
+          <Table stickyHeader aria-label="simple table">
+            <MiniTableHeader tableData={tableData} />
+            <DocumentTableBody filledRows={data} />
+          </Table>
+        </TableContainer>
+      </Box>
       <Toaster />
     </>
   );

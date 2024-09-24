@@ -48,7 +48,8 @@ export const DocumentProvider = ({ children }) => {
   }
 
   useEffect(() => {
-    getDocuments();
+    // getDocuments();
+    fetchDocuments(documentFilterOption);
   }, [sortParams])
 
   const documentSort = async ({ sortField, sortOrder }) => {
@@ -126,13 +127,18 @@ export const DocumentProvider = ({ children }) => {
   };
 
   const fetchDocuments = async (options = {}) => {
+    console.log("documentFilterOption data:", documentFilterOption);
+
     setDocumentFilterOption(options);
     const queryParams = new URLSearchParams();
     setIsDocFilterApplied(!!JSON.stringify(options));
 
     // Check if relatedTo is clients, if so, only include companyIds
-    if (options.relatedTo === "clients" && options.companyId && options.companyId[0]) {
-      queryParams.append("companyIds", JSON.stringify(options.companyId));
+    if (options.relatedTo === "clients" || options.relatedTo === "company" || options.relatedTo === "accounts") {
+      queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    }
+    else if (options.relatedTo === "projects") {
+      queryParams.append("projectIds", JSON.stringify([options.relationId]));
     } else {
       // Add other filters for non-client related queries
       if (options.companyId && options.companyId.length > 0)

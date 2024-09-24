@@ -13,10 +13,9 @@ export const ProjectProvider = ({ children }) => {
   const [projects, setProjects] = useState([]);
   const [projectFilterState, setProjectFilterState] = useState({
     companyId: [],
-    portfolioId: [],
     accountingYear: [],
-    accYear: "",
-    company: "",
+    accYear: [],
+    company: [],
     project: "",
     totalExpense: [0, null],
     rndExpense: [0, null],
@@ -174,12 +173,12 @@ export const ProjectProvider = ({ children }) => {
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-    // if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
-    //   queryParams.append(
-    //     "fiscalYears",
-    //     JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
-    //   );
-    // }
+    if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
+      );
+    }
 
     if (options.spocName || projectFilterState.spocName?.length > 0) {
       queryParams.append(
