@@ -1,24 +1,102 @@
-import React from "react";
-import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
+import React, { useState } from 'react';
+import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
 
-function CompanySelector({ clients, company, setCompany }) {
+function CompanySelector({ company = [], clientList = [], setCompany }) {
+  const initialHeight = 30;
+  const [selectHeight, setSelectHeight] = useState(initialHeight);
+
+  const companyArray = Array.isArray(company) ? company : [];
+
+  const updateHeight = (selectedCompanies) => {
+    const newHeight = selectedCompanies.length > 0
+      ? Math.min(80, initialHeight + selectedCompanies.length * 20)
+      : initialHeight;
+    setSelectHeight(newHeight);
+  };
+
+  const handleCompanyChange = (event) => {
+    const selectedCompanies = event.target.value || [];
+    setCompany(selectedCompanies);
+    console.log("Selected company in Campany selector, line 21 :", selectedCompanies);
+    updateHeight(selectedCompanies);
+  };
+
+  const handleDelete = (companyToRemove) => () => {
+    setCompany((prev) => {
+      const updated = prev.filter((comp) => comp !== companyToRemove);
+      updateHeight(updated);
+      return updated;
+    });
+  };
+
   return (
-    <>
-      <FilterCustomAutocomplete
-        label=""
-        placeholder="Select Account"
-        options={clients?.map((client) => client?.companyName) ?? []}
-        value={company}
-        onChange={(event, newValue) => {
-          setCompany(newValue ?? "");
+    <FormControl
+      sx={{
+        borderRadius: '20px',
+        overflow: 'hidden',
+        border: '1px solid #E4E4E4',
+        height: `${selectHeight}px`,
+        position: 'relative',
+      }}
+      fullWidth
+    >
+      <Select
+        multiple
+        value={companyArray}
+        onChange={handleCompanyChange}
+        renderValue={(selected) => (
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0,
+              maxHeight: 80,
+              overflowY: 'auto',
+              padding: '0',
+            }}
+          >
+            {selected.map((company) => (
+              <Chip
+                key={company.companyName}
+                label={company.companyName || 'Unknown'}
+                // onDelete={handleDelete(company)}
+                sx={{
+                  margin: '1.5px',
+                }}
+              />
+            ))}
+          </Box>
+        )}
+        sx={{
+          '& .MuiSelect-select': {
+            padding: '8px',
+            borderRadius: '20px',
+            border: 'none',
+            '&:focus': {
+              border: 'none',
+            },
+          },
+          '& .MuiOutlinedInput-notchedOutline': {
+            border: 'none',
+          },
         }}
-        inputValue={company}
-        onInputChange={(event, newInputValue) => {
-          setCompany(newInputValue ?? "");
+        MenuProps={{
+          PaperProps: {
+            style: {
+              maxHeight: 300,
+              overflowY: 'auto',
+              marginTop: "-10px",
+            },
+          },
         }}
-        heading={"Account"}
-      />
-    </>
+      >
+        {clientList.map((company) => (
+          <MenuItem key={company.companyName} value={company} sx={{ fontSize: "0.875rem", width: "20px", paddingLeft: 1 }}>
+            {company.companyName}
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 }
 

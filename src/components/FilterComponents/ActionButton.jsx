@@ -4,7 +4,7 @@ import { Button } from "@mui/material";
 const ActionButton = ({ label, color, onClick }) => (
   <Button
     sx={{
-      width: "60px",
+      width: "70px",
       height: "30px",
       borderRadius: "20px",
       textTransform: "capitalize",

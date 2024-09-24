@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { createContext, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
@@ -14,10 +14,14 @@ export const ContactProvider = ({ children }) => {
   const [employeeData, setEmployeeData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+  const [contactFilterOptions, setContactFilterOptions] = useState({});
   const [contactFilterState, setContactFilterState] = useState({
     companyId: [],
-    employementType: [],
-    company: "",
+    title: [],
+    company: [],
+    titleName: [],
+    phones: [],
   });
   const [clearContactFilterCounter, setClearContactFilterCounter] = useState(0);
 
@@ -29,17 +33,27 @@ export const ContactProvider = ({ children }) => {
   );
   const { logout } = useAuthContext();
 
+  useEffect(() => {
+    getContactData();
+  }, [sortParams])
+
   const triggerContactClearFilters = () => {
     setClearContactFilterCounter((prevCounter) => prevCounter + 1);
   };
 
-  const fetchContactData = async (options = {}) => {
+  const getEmployeeSortParams = ({ sortField, sortOrder }) => {
+
+    setSortPrams({ sortField, sortOrder });
+  }
+
+  const getContactData = async () => {
     const queryParams = new URLSearchParams();
     setLoading(true);
-    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.employementType) queryParams.append("employementType", options.employementType);
-    if (currentState === "Recently Viewed")
-      queryParams.append("recentlyViewed", true);
+    contactFilterOptions?.companyIds && queryParams.append("companyIds", JSON.stringify(contactFilterOptions.companyIds));
+    contactFilterOptions?.employementType && queryParams.append("employementType", contactFilterOptions.employementType);
+    currentState === "Recently Viewed" && queryParams.append("recentlyViewed", true);
+    sortParams?.sortField && queryParams.append("sortField", sortParams?.sortField);
+    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams?.sortOrder);
     const queryString = queryParams.toString();
     const finalQueryString = queryString ? `${queryString}` : "";
 
@@ -51,15 +65,56 @@ export const ContactProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       setContactData(response?.data?.data);
       setLoading(false);
-    } catch (error) {
+    } catch (err) {
       setError(error);
       if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
         toast.error("Session expired, you need to login again");
         logout();
+      } else {
+        toast.error("Error in fetching Employee data");
       }
       setLoading(false);
     }
   };
+
+  const fetchContactData = async (options = {}) => {
+    setContactFilterOptions(options);
+    const queryParams = new URLSearchParams();
+    setLoading(true);
+    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    if (options.employementType) queryParams.append("employementType", options.employementType);
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+    if (options.employeeTitles && options.employeeTitles.length > 0)
+      queryParams.append("employeeTitles", JSON.stringify(options.employeeTitles));
+
+    if (options.phones && options.phones.length > 0)
+      queryParams.append("phones", JSON.stringify(options.phones));
+    sortParams?.sortField && queryParams.append("sortField", sortParams?.sortField);
+    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams?.sortOrder);
+
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
+    const queryString = queryParams.toString();
+    const finalQueryString = queryString ? `${queryString}` : "";
+
+    const url = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts?${finalQueryString}`;
+
+    try {
+      const response = await axios.get(url, Authorization_header());
+      setContactData(response?.data?.data);
+      setLoading(false);
+    } catch (error) {
+      setError(error);
+      setLoading(false);
+      if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+    }
+  };
+
 
   // const fetchEmployeeData = async (options = {}) => {
   //   const queryParams = new URLSearchParams();
@@ -107,6 +162,7 @@ export const ContactProvider = ({ children }) => {
         clearContactFilterCounter,
         currentState,
         setCurrentState,
+        getEmployeeSortParams,
       }}
     >
       {children}

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { BaseURL } from '../constants/Baseurl';
+import { BaseURL } from "../constants/Baseurl";
 import axios from 'axios';
 import FormatDatetime from '../utils/helper/FormatDatetime';
 import { Authorization_header } from '../utils/helper/Constant';
 import { useAuthContext } from './AuthProvider';
 import toast from 'react-hot-toast';
 import usePinnedData from '../components/CustomHooks/usePinnedData';
+
 
 export const CaseContext = React.createContext();
 
@@ -21,66 +22,86 @@ export const CaseContextProvider = ({ children }) => {
   const [isCaseFilterApplied, setIsCaseFilterApplied] = useState(false);
   const { logout } = useAuthContext();
   const { pinnedObject } = usePinnedData();
+  const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+  const [caseFilterOptions, setCaseFilterOptions] = useState(null);
+  const [caseFilterParams, setCasefilterParams] = useState(null);
+  // const [caseFilterOptions]
   const [currentState, setCurrentState] = useState(
     pinnedObject?.CASES === 'RV' ? 'Recently Viewed' : 'All Cases'
   );
   const [caseFilterState, setCaseFilterState] = useState({
     companyId: [],
-    companyName: '',
+    company: [],
     sortField: '',
     sortOrder: '',
-    countryName: '',
-    caseOwnerName: '',
+    countryName: [],
+    caseOwners: [],
   });
+
+  const getCaseSortParams = ({ sortField, sortOrder }) => {
+    console.log("case context sort params :", sortField, sortOrder);
+    setSortPrams({
+      sortField,
+      sortOrder
+    })
+  }
 
   const triggerCaseClearFilters = () => {
     setCaseFilterState({
       companyId: [],
-      companyName: '',
+      company: [],
       sortField: '',
       sortOrder: '',
-      countryName: '',
-      caseOwnerName: '',
+      countryName: [],
+      caseOwners: [],
     });
     setClearCaseFilterTrigger((prev) => !prev);
   };
 
+  useEffect(() => {
+    if (clearCaseFilterTrigger) {
+      getAllCases();
+    }
+  }, [clearCaseFilterTrigger]);
+
+  useEffect(() => {
+    fetchAllCases();
+  }, [sortParams])
+
   const getCaseById = async (id) => {
     try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/case/${localStorage.getItem('userid')}/${id}/casedetails`,
-        Authorization_header()
-      );
-      const singleCase = response?.data?.data?.casedetails;
+      const response1 = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem(
+        "userid"
+      )}/${id}/casedetails`, Authorization_header());
+      const singleCase = response1?.data?.data?.casedetails;
       setDetailedCase(singleCase);
     } catch (error) {
-      if (error?.response?.data?.logout) {
+      if (error?.response?.data?.logout === true) {
         logout();
       }
-      console.error('Error fetching case by ID:', error);
+      console.error("Error fetching case by ID:", error);
     }
   };
 
-  const getAccessToken = () => {
+  function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
-    const tokenObj = JSON.parse(tokens);
-    return tokenObj?.accessToken || '';
-  };
-
+    const token_obj = JSON.parse(tokens);
+    return token_obj?.accessToken || '';
+  }
   const caseSort = async ({ sortField, sortOrder }) => {
-    const url = `${BaseURL}/api/v1/case/${localStorage.getItem('userid')}/cases`;
+    const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases`;
     try {
-      toast.loading('Fetching case data');
+      toast.loading("Fetching case data");
       const config = {
         headers: {
           Authorization: `Bearer ${getAccessToken()}`,
         },
         params: {
-          sortField,
-          sortOrder,
+          sortField: sortField,
+          sortOrder: sortOrder,
         },
       };
-      const response = await axios.get(url, config);
+      const response = await axios.get(url, config)
       const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
         caseCode: elemnt.caseCode,
         caseId: elemnt.caseId,
@@ -95,28 +116,35 @@ export const CaseContextProvider = ({ children }) => {
         caseOwnerName: elemnt?.caseOwnerName,
         email: elemnt.primaryContactEmail,
         caseTypeDescription: elemnt.caseTypeDescription,
-        createdOn: FormatDatetime(elemnt?.createdOn).split('T')[0].split(' ')[0],
-      }));
+        createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
+      }))
       setCaseData(caseList);
       toast.dismiss();
-      toast.success(response?.data?.message || 'Successfully fetched data');
+
+      toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
-      toast.error('Error in fetching Timesheet data');
-      console.error('Error in fetching client data:', error);
+      toast.error("Error in fetching Timesheet data");
+      console.error("Error in fetching client data : ", error);
     }
-  };
+  }
 
-  const getAllCases = async (options = {}) => {
-    setLoading(true);
-    const queryParams = new URLSearchParams();
-    if (options.sortField) queryParams.append('sortField', options?.sortField);
-    if (options.sortOrder) queryParams.append('sortOrder', options?.sortOrder);
-    const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/case/${localStorage.getItem('userid')}/cases${queryString ? `?${queryString}` : ''}`;
-    setIsCaseFilterApplied(!!queryString);
-
+  const fetchAllCases = async () => {
+    const queryParams = new URLSearchParams(caseFilterParams);
     try {
+      if (caseFilterOptions?.client || caseFilterState?.companyId?.length > 0) {
+        queryParams.append("companyIds", JSON.stringify(caseFilterOptions?.client || caseFilterState?.companyId));
+      }
+      if (caseFilterOptions?.countryName) {
+        queryParams.append("countryName", caseFilterOptions?.countryName);
+      }
+      if (sortParams?.sortField && sortParams?.sortOrder) {
+        queryParams.append("sortField", sortParams?.sortField);
+      }
+      if (sortParams?.sortOrder && sortParams?.sortOrder) {
+        queryParams.append("sortOrder", sortParams?.sortOrder);
+      }
+      const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
       const response = await axios.get(url, Authorization_header());
       const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
         caseCode: elemnt.caseCode,
@@ -132,36 +160,110 @@ export const CaseContextProvider = ({ children }) => {
         caseOwnerName: elemnt?.caseOwnerName,
         email: elemnt.primaryContactEmail,
         caseTypeDescription: elemnt.caseTypeDescription,
-        createdOn: FormatDatetime(elemnt?.createdOn).split('T')[0].split(' ')[0],
+        createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
       }));
       setCaseData(caseList);
       setLoading(false);
       return caseList;
     } catch (error) {
-      if (error?.response?.data?.logout || error?.response?.data?.message === 'session timed out') {
-        toast.error('Session expired, you need to login again');
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
         logout();
       }
       setLoading(false);
-      console.error('Error fetching all cases:', error);
+      toast.error("Error fetching cases");
+      console.error("Error in fetching cases: ", error);
+    }
+  }
+
+  const getAllCases = async (options = {}) => {
+    // setLoading(true);
+    // if (params) {
+    //   setCasefilterParams(params);
+    // }
+    // if (options) {
+    //   setCaseFilterOptions(options);
+    // }
+    try {
+      // Build query string from params
+      const queryParams = new URLSearchParams();
+      if (options.companyId && options.companyId.length > 0)
+        queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+      if (options.countryName && options.countryName.length > 0)
+        queryParams.append("countryName", JSON.stringify(options.countryName));
+
+      if (options.caseOwners && options.caseOwners.length > 0)
+        queryParams.append("caseOwners", JSON.stringify(options.caseOwners));
+
+      if (options?.sortField) {
+        queryParams.append("sortField", options.sortField);
+      }
+
+      if (options?.sortOrder) {
+        queryParams.append("sortOrder", options.sortOrder);
+      }
+
+      if (sortParams?.sortField && sortParams?.sortOrder) {
+        queryParams.append("sortField", sortParams?.sortField);
+      }
+
+      if (sortParams?.sortOrder && sortParams?.sortOrder) {
+        queryParams.append("sortOrder", sortParams?.sortOrder);
+      }
+      const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
+
+      const response = await axios.get(url, Authorization_header());
+      const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
+        caseCode: elemnt.caseCode,
+        caseId: elemnt.caseId,
+        status: elemnt.status,
+        caseType: elemnt.caseType,
+        companyId: elemnt.companyId,
+        companyName: elemnt.companyName,
+        countryName: elemnt.countryName,
+        contactId: elemnt.primaryContactId,
+        contactName: elemnt.primaryContactName,
+        caseRoleName: elemnt.caseRoleName,
+        caseOwnerName: elemnt?.caseOwnerName,
+        email: elemnt.primaryContactEmail,
+        caseTypeDescription: elemnt.caseTypeDescription,
+        createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
+      }));
+      setCaseData(caseList);
+      setLoading(false);
+      return caseList;
+    } catch (error) {
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+      setLoading(false);
+      toast.error("Error fetching cases");
+      console.error("Error in fetching cases: ", error);
     }
   };
 
   const getCaseOnLanding = async (options = {}) => {
-
     const queryParams = new URLSearchParams(window.location.search);
-    if (options.client && options.client[0]) {
-      queryParams.append('companyIds', JSON.stringify(options.client));
-      if (currentState === 'Recently Viewed') queryParams.append('recentlyViewed', true);
+    if (options.client || caseFilterState?.companyId.length > 0) {
+      queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
     }
-    if (options.countryName) queryParams.append('Location', options.countryName);
-    if (options.caseOwnerName) queryParams.append('caseOwnerName', options.caseOwnerName);
+    // if (options.client || caseFilterState?.client?.length > 0) {
+    //     queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
+    // }
+    if (options.countryName) {
+      queryParams.append("countryName", options.countryName);
+    } options.sortField && queryParams.append("sortField", options.sortField);
+    options.sortOrder && queryParams.append("sortOrder", options.sortOrder);
 
     const value = queryParams.get('caseId');
     setReqCaseId(value);
 
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/case/${localStorage.getItem('userid')}/cases${queryString ? `?${queryString}` : ''}`;
+    const url = `${BaseURL}/api/v1/case/${localStorage.getItem(
+      "userid"
+    )}/cases${queryString ? `?${queryString}` : ""}`;
 
     setIsCaseFilterApplied(Boolean(queryString));
 
@@ -170,18 +272,19 @@ export const CaseContextProvider = ({ children }) => {
       setCase(response?.data?.data);
       setLoading(false);
     } catch (error) {
-      console.error('Error fetching case on landing:', error);
-      if (error?.response?.data?.logout || error?.response?.data?.message === 'session timed out') {
-        toast.error('Session expired, you need to login again');
+      console.error("error", error);
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
         logout();
       }
       setLoading(false);
+      console.error(error);
     }
-  };
+  }
 
   const handleSelectedCase = (c) => {
     setSelectedCase(c);
-  };
+  }
 
   return (
     <CaseContext.Provider
@@ -198,14 +301,12 @@ export const CaseContextProvider = ({ children }) => {
         currency,
         loading,
         getCaseOnLanding,
-        setCurrentState,
-        caseSort,
-        triggerCaseClearFilters,
         setIsCaseFilterApplied,
+        triggerCaseClearFilters,
         clearCaseFilterTrigger,
+        caseSort,
+        getCaseSortParams
       }}
-    >
-      {children}
-    </CaseContext.Provider>
-  );
-};
+    >{children}
+    </CaseContext.Provider>)
+}

@@ -54,11 +54,20 @@ function Companies() {
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
-      clientFilters.billingCountry.length > 0;
+      clientFilters.billingCountry.length > 0 ||
+      clientFilters.emails.length > 0 ||
+      clientFilters.phones.length > 0;
+
     if (shouldFetchWithFiltersClient) {
       let clientOptions = {
-        ...(clientFilters.billingCountry && {
+        ...(clientFilters.billingCountry.length > 0 && {
           billingCountry: clientFilters.billingCountry,
+        }),
+        ...(clientFilters.emails.length > 0 && {
+          emails: clientFilters.emails,
+        }),
+        ...(clientFilters.phones.length > 0 && {
+          phones: clientFilters.phones,
         }),
         ...(clientFilters.projectsCount && {
           minProjectsCount: clientFilters.projectsCount[0],
@@ -75,7 +84,6 @@ function Companies() {
       fetchClientData();
     }
   }, [currentState, Authorization_header]);
-
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
@@ -113,42 +121,17 @@ function Companies() {
     setLatestUpdateTime(timeDifference);
   }, [data]);
 
-
-  const appliedFilters = {};
-
-  if (clientFilters?.projectsCount !== undefined && clientFilters.projectsCount[0] > 0) {
-    appliedFilters.MinimumProjects = clientFilters.projectsCount[0];
-  }
-
-  if (clientFilters?.projectsCount !== undefined && clientFilters.projectsCount[1] < 2000000) {
-    appliedFilters.MaximumProjects = clientFilters.projectsCount[1];
-  }
-
-  if (clientFilters?.billingCountry) {
-    appliedFilters.BillingAddress = clientFilters.billingCountry;
-  }
-  if (clientFilters?.sortField) {
-    appliedFilters.SortField = clientFilters.sortField;
-  }
-  if (clientFilters?.sortOrder) {
-    appliedFilters.SortOrder = clientFilters.sortOrder;
-  }
-
-  if (clientFilters?.totalProjectCost !== undefined && clientFilters.totalProjectCost[0] > 0) {
-    appliedFilters.MinimumTotalProjectCost = clientFilters.totalProjectCost[0];
-  }
-
-  if (clientFilters?.totalProjectCost !== undefined && clientFilters.totalProjectCost[1] < 2000000) {
-    appliedFilters.MaximimTotalProjectCost = clientFilters.totalProjectCost[1];
-  }
-
-  if (clientFilters?.totalRnDCost !== undefined && clientFilters.totalRnDCost[0] > 0) {
-    appliedFilters.MinimumTotalRnDCost = clientFilters.totalRnDCost[0];
-  }
-
-  if (clientFilters?.totalRnDCost !== undefined && clientFilters.totalRnDCost[1] < 2000000) {
-    appliedFilters.MaximumTotalRnDCost = clientFilters.totalRnDCost[1];
-  }
+  const appliedFilters = {
+    MinimumProjects: clientFilters.projectsCount ? clientFilters.projectsCount[0] : null,
+    MaximumProjects: clientFilters.projectsCount ? clientFilters.projectsCount[1] : null,
+    BillingAddress: clientFilters.billingCountry || null,
+    Emails: clientFilters.emails || null,
+    Phones: clientFilters.phones || null,
+    MinimumTotalProjectCost: clientFilters.totalProjectCost ? clientFilters.totalProjectCost[0] : null,
+    MaximimTotalProjectCost: clientFilters.totalProjectCost ? clientFilters.totalProjectCost[1] : null,
+    MinimumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[0] : null,
+    MaximumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[1] : null,
+  };
 
 
   const applyFiltersAndFetch = (filters) => {

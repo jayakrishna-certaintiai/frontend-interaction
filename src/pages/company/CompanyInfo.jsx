@@ -61,6 +61,8 @@ function CompanyInfo() {
   const [totalBudget, setTotalBudget] = useState(null);
   const [totalExpense, setTotalExpense] = useState(null);
   const [rndExpenseCumulative, setRndExpenseCumulative] = useState(null);
+  const [cumulativeRndDisplay, setCumulativeRndDisplay] = useState(null);
+  const [cumulativeTotalExpenseDisplay, setCumulativeTotalExpenseDisplay] = useState(null);
   const [date, setDate] = useState(null);
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
@@ -208,6 +210,8 @@ function CompanyInfo() {
       );
 
       setCompanyHighlights(response4.data.data);
+      (response4?.data?.data?.highlights && setCumulativeRndDisplay(response4?.data?.data?.highlights[0]?.rndExpenseCumulative));
+      (response4?.data?.data?.highlights && setCumulativeTotalExpenseDisplay(response4?.data?.data?.highlights[0]?.totalExpense));
       if (response4.data.data && response4.data.data.kpi) {
         setTotalBudget(
           response4.data.data?.kpi?.map((item) => parseFloat(item?.totalBudget))
@@ -238,13 +242,21 @@ function CompanyInfo() {
       fetchCompanyProjects();
       fetchCompanyHighlights();
       // fetchDocuments();
+      fetchDocuments({
+        companyIds: [companyId],
+        relationId: companyId,
+        relatedTo: "clients"
+      });
     } else {
       console.error("companyId not available in data object");
     }
   }, [companyId]);
 
   useEffect(() => {
-    if (companyId) { // Check if companyId is not null or undefined
+    if (companyId) {
+      console.log("company fetcdoc", companyId);
+
+      // Check if companyId is not null or undefined
       fetchDocuments({
         companyIds: [companyId],
         relationId: companyId,
@@ -507,12 +519,15 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
+
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}
                       info={details?.overview[0]}
                       totalExpense={totalExpense}
                       rndExpenseCumulative={rndExpenseCumulative}
+                      cumulativeRndDisplay={cumulativeRndDisplay}
+                      cumulativeTotalExpenseDisplay={cumulativeTotalExpenseDisplay}
                       date={date}
                       latestUpdateTime={latestDetailUpdateTime}
                       modifiedBy={details?.modifiedBy}
@@ -552,7 +567,7 @@ function CompanyInfo() {
                   <Documents
                     data={documents}
                     onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
-                    page="company"
+                    page="clients"
                     comId={companyId}
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}

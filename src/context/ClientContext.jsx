@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { createContext, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
@@ -13,23 +13,41 @@ export const ClientProvider = ({ children }) => {
   const [clientData, setClientData] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
   const [clientFilters, setClientFilters] = useState({
-    billingCountry: "",
-    projectsCount: [1, 2000000],
-    totalProjectCost: [1, 2000000],
-    totalRnDCost: [1, 2000000],
-    sortOrder: "",
-    sortField: ""
+    billingCountry: [],
+    emails: [],
+    phones: [],
+    projectsCount: [0, null],
+    totalProjectCost: [0, null],
+    totalRnDCost: [0, null],
   });
+
+  const [clientFilterOptions, setClientFilterOptions] = useState({});
   const [clearClientFilterTrigger, setClearClientFilterTrigger] =
     useState(false);
   const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
   const [currentState, setCurrentState] = useState(pinnedObject?.CLNT || "All");
   const { logout } = useAuthContext();
 
+  useEffect(() => {
+
+    getClientData();
+  }, [sortParams])
+
   const triggerClientClearFilters = () => {
     setClearClientFilterTrigger((prev) => !prev);
   };
+
+  const getAccountsSortParams = ({ sortField, sortOrder }) => {
+    console.log("sort params, client context page :", sortField, sortOrder);
+    setSortPrams({
+      
+      sortOrder: sortOrder,
+      sortField: sortField,
+    });
+
+  }
 
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
@@ -61,26 +79,81 @@ export const ClientProvider = ({ children }) => {
     }
   }
 
+  const getClientData = async () => {
+    const queryParams = new URLSearchParams();
+
+    if (clientFilterOptions.billingCountry) {
+      queryParams.append("billingCountry", clientFilterOptions.billingCountry);
+    }
+    if (clientFilterOptions.minProjectsCount != null && clientFilterOptions.minProjectsCount > 1)
+      queryParams.append("minTotalProjects", clientFilterOptions.minProjectsCount);
+    if (clientFilterOptions.maxProjectsCount != null && clientFilterOptions.maxProjectsCount < 2000000)
+      queryParams.append("maxTotalProjects", clientFilterOptions.maxProjectsCount);
+    if (clientFilterOptions.minTotalExpense != null && clientFilterOptions.minTotalExpense > 1)
+      queryParams.append("minTotalExpense", clientFilterOptions.minTotalExpense);
+    if (clientFilterOptions.maxTotalExpense != null && clientFilterOptions.maxTotalExpense < 2000000)
+      queryParams.append("maxTotalExpense", clientFilterOptions.maxTotalExpense);
+    if (clientFilterOptions.minTotalRnDExpense != null && clientFilterOptions.minTotalRnDExpense > 1)
+      queryParams.append("minTotalRnDExpense", clientFilterOptions.minTotalRnDExpense);
+    if (clientFilterOptions.maxTotalRnDExpense != null && clientFilterOptions.maxTotalRnDExpense < 2000000)
+      queryParams.append("maxTotalRnDExpense", clientFilterOptions.maxTotalRnDExpense);
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
+
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
+      "userid"
+    )}/get-company-list${queryString ? `?${queryString}` : ""}`;
+    try {
+      const response = await axios.get(url, Authorization_header());
+      setClientData(response?.data?.data);
+      setLoading(false);
+    } catch (error) {
+      console.error("error :", error);
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+      setError(error.toString());
+    } finally {
+      setLoading(false);
+    }
+  }
+
   const fetchClientData = async (options = {}) => {
+    setClientFilterOptions(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
 
-    if (options.billingCountry) {
-      queryParams.append("billingCountry", options.billingCountry);
+    if (options.billingCountry && Array?.isArray(options.billingCountry) && options.billingCountry.length > 0) {
+      queryParams.append("billingCountries", JSON.stringify(options.billingCountry));
+    }
+    if (options.emails && Array?.isArray(options.emails) && options.emails.length > 0) {
+      queryParams.append("emails", JSON.stringify(options.emails));
+    }
+    if (options.phones && Array?.isArray(options.phones) && options.phones.length > 0) {
+      queryParams.append("phones", JSON.stringify(options.phones));
+    }
+    if (options.primaryContacts && Array?.isArray(options.primaryContacts) && options.primaryContacts.length > 0) {
+      queryParams.append("primaryContacts", JSON.stringify(options.primaryContacts));
     }
     if (options.minProjectsCount != null && options.minProjectsCount > 1)
       queryParams.append("minTotalProjects", options.minProjectsCount);
-    if (options.maxProjectsCount != null && options.maxProjectsCount < 2000000)
+    if (options.maxProjectsCount != null)
       queryParams.append("maxTotalProjects", options.maxProjectsCount);
 
     if (options.minTotalExpense != null && options.minTotalExpense > 1)
       queryParams.append("minTotalExpense", options.minTotalExpense);
-    if (options.maxTotalExpense != null && options.maxTotalExpense < 2000000)
+    if (options.maxTotalExpense != null)
       queryParams.append("maxTotalExpense", options.maxTotalExpense);
 
     if (options.minTotalRnDExpense != null && options.minTotalRnDExpense > 1)
       queryParams.append("minTotalRnDExpense", options.minTotalRnDExpense);
-    if (options.maxTotalRnDExpense != null && options.maxTotalRnDExpense < 2000000)
+    if (options.maxTotalRnDExpense != null)
       queryParams.append("maxTotalRnDExpense", options.maxTotalRnDExpense);
 
     if (currentState === "Recently Viewed")
@@ -88,6 +161,10 @@ export const ClientProvider = ({ children }) => {
     if (options.sortField && options.sortOrder && options.sortField !== null && options.sortOrder !== null) {
       queryParams.append("sortField", options.sortField);
       queryParams.append("sortOrder", options.sortOrder);
+    }
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
     }
 
     const queryString = queryParams.toString();
@@ -125,6 +202,7 @@ export const ClientProvider = ({ children }) => {
     triggerClientClearFilters,
     setCurrentState,
     currentState,
+    getAccountsSortParams,
   };
 
   return (

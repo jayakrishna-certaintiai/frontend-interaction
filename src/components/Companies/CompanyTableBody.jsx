@@ -10,30 +10,36 @@ import { BaseURL } from "../../constants/Baseurl";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",  // Added
   textAlign: "left",
   fontSize: "13px",
   py: 0,
 };
+
 const cellStyle1 = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",  // Added
   textAlign: "center",
   fontSize: "13px",
   py: 0,
 };
+
 const currencyCellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",  // Added
   textAlign: "right",
   fontSize: "13px",
   py: 0,
-  color: "#FD5707"
-}
+  color: "#FD5707",
+};
 
 const cellLinkStyle = {
   ...cellStyle,
   textAlign: "right",
-  color: "#00A398"
+  color: "#00A398",
+  borderLeft: "1px solid #ddd",  // Added
 };
 
 function CompanyTableBody({ filledRows }) {
@@ -49,7 +55,8 @@ function CompanyTableBody({ filledRows }) {
     const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: currency,
-      minimumFractionDigits: 2
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
     });
 
     // Format the amount
@@ -98,7 +105,7 @@ function CompanyTableBody({ filledRows }) {
           ...prevStates,
           [companyId]: currentToggleState,
         }));
-      
+
       } catch (error) {
         console.error("Error sending interactions:", error);
         setSnackbarMessage("Error sending interactions. Please try again.");

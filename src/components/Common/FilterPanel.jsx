@@ -37,6 +37,9 @@ const styles = {
   drawerPaper: {
     "& .MuiDrawer-paper": {
       borderRadius: "20px 0px 0px 20px",
+      height: "72%",
+      marginTop: "15%",
+      borderRadius: "20px"
     },
   },
   label: {
@@ -388,10 +391,13 @@ function FilterPanel({
   let caseOptions = {};
   useEffect(() => {
     const shouldFetchWithFiltersCase =
+      caseFilterState?.company?.length > 0 ||
       caseFilterState?.companyId?.length > 0 ||
       caseFilterState?.sortField?.length > 0 ||
       caseFilterState?.sortOrder?.length > 0 ||
-      caseFilterState?.countryName?.length > 0;
+      caseFilterState?.countryName?.length > 0 ||
+      caseFilterState?.sortField?.length ||
+      caseFilterState?.sortOrder?.length;
     if (shouldFetchWithFiltersCase) {
       caseOptions = {
         ...(caseFilterState.companyId?.length > 0 && {
@@ -406,8 +412,8 @@ function FilterPanel({
         ...(caseFilterState.countryName && {
           countryName: caseFilterState.countryName,
         }),
-        ...(caseFilterState.caseOwnerName && {
-          caseOwnerName: caseFilterState.caseOwnerName,
+        ...(caseFilterState?.company && {
+          company: caseFilterState.company,
         })
       };
     }
@@ -447,8 +453,8 @@ function FilterPanel({
       contactFilterState.employementType !== "";
     if (shouldFetchWithFiltersContact) {
       contactOptions = {
-        ...(contactFilterState.companyId?.length > 0 && {
-          companyIds: contactFilterState.companyId,
+        ...(timesheetFilterState.companyId?.length > 0 && {
+          client: timesheetFilterState.companyId,
         }),
         ...(contactFilterState.employementType !== "" && {
           employementType: [contactFilterState.employementType],
@@ -552,11 +558,9 @@ function FilterPanel({
         accYear: "",
         company: "",
         project: "",
-        totalExpense: [1, 2000000],
-        rndExpense: [1, 2000000],
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
         rndPotential: [1, 100],
-        sortOrder: "",
-        sortField: ""
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -564,10 +568,11 @@ function FilterPanel({
     }
     if (page === "company") {
       setClientFilters({
-        projectsCount: [1, 2000000],
-        billingCountry: "",
-        totalProjectCost: [1, 2000000],
-        totalRnDCost: [1, 2000000],
+        ...clientFilters,
+        projectsCount: [0, null],
+        billingCountry: [],
+        totalProjectCost: [0, null],
+        totalRnDCost: [0, null],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -580,9 +585,7 @@ function FilterPanel({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 2000000],
-        sortOrder: "",
-        sortField: "",
+        totalhours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -591,10 +594,12 @@ function FilterPanel({
     if (page === "case") {
       setCaseFilterState({
         ...caseFilterState,
-        companyId: [],
         company: "",
+        companyId: [],
         countryName: "",
         caseOwnerName: "",
+        sortField: "",
+        sortOrder: "",
       });
       onApplyFilters({});
       triggerCaseClearFilters();
@@ -719,7 +724,7 @@ function FilterPanel({
   };
   return (
     <Drawer
-      anchor="right"
+      anchor="left"
       open={open}
       onClose={handleClose}
       sx={styles.drawerPaper}
@@ -763,7 +768,7 @@ function FilterPanel({
           }}
         >
           {page === "project" && <ProjectsFilters clientData={clientList} getProjectSortParams={getProjectSortParams} projectSort={projectSort} />}
-          {(/*page === "project" ||*/ page === "company") && <AccountFilters clientData={clientList} getCompanySortParams={getCompanySortParams} companySort={companySort} />}
+          {(/*page === "project" ||*/ page === "company") && <AccountFilters clientData={clientList} />}
 
           {/* {page === "portfolio" && <PortfolioFilters clientData={clientList} />} */}
           {page === "document" && (
@@ -784,11 +789,11 @@ function FilterPanel({
         </Box>
         <Box sx={{ ...styles.valueBoxStyle, p: 2 }}>
           <Box sx={{ flex: 1 }}>
-            <ActionButton
+            {/* <ActionButton
               label="Clear"
-              color="#FD5707"
+              color="#9F9F9F"
               onClick={clearFilters}
-            />
+            /> */}
           </Box>
           <Box
             sx={{
@@ -799,10 +804,15 @@ function FilterPanel({
             }}
           >
             <ActionButton
+              label="Clear"
+              color="#9F9F9F"
+              onClick={clearFilters}
+            />
+            {/* <ActionButton
               label="Cancel"
               color="#9F9F9F"
               onClick={handleClose}
-            />
+            /> */}
 
             <ActionButton
               label="Apply"
