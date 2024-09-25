@@ -14,9 +14,12 @@ import {
     Checkbox,
     Collapse,
     TextField,
+    InputBase,
+    InputAdornment,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import axios from "axios";
+import SearchIcon from "@mui/icons-material/Search";
 import React, { useContext, useEffect, useState } from "react";
 import { BaseURL } from "../../constants/Baseurl";
 import ActionButton from "../FilterComponents/ActionButton";
@@ -123,6 +126,36 @@ const styles = {
     clearButton: {
         color: "#9F9F9F",
     },
+    searchBox: {
+        mt: 1,
+        alignItems: "center",
+        display: "flex",
+        p: 1,
+        pl: 2,
+        width: "115%"
+    },
+    inputBase: {
+        borderRadius: "20px",
+        width: "80%",
+        height: "35px",
+        border: "1px solid #9F9F9F",
+        mr: 2,
+    },
+    searchIcon: {
+        color: "#9F9F9F",
+        ml: "3px",
+        mr: "-3px",
+        width: "20px",
+        height: "20px",
+    },
+    inputStyle: {
+        borderRadius: "20px",
+        width: "90%",
+        height: "37px",
+        border: "1px solid #9F9F9F",
+        mt: 2,
+        ml: 1.5,
+    },
 };
 
 const locations = ["Canada", "USA", "United Kingdom"];
@@ -151,6 +184,19 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
+
+    const [searchTerm, setSearchTerm] = useState('');
+    const filterFields = [
+        { label: 'Account' },
+        { label: 'Country Name' },
+        { label: 'Case Owners' },
+    ];
+
+    const handleSearchInputChange = (event) => {
+        const value = event.target.value.toLowerCase();
+        setSearchTerm(value);
+    };
+
 
     useEffect(() => {
         if (open) {
@@ -297,6 +343,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
         setCompany([]);
         setCountryName([]);
         setCaseOwners([]);
+        setSearchTerm('');
         setIsCaseFilterApplied({
             companyId: [],
             company: [],
@@ -346,6 +393,20 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
                         <CancelIcon />
                     </IconButton> */}
                 </Box>
+                <Box>
+                    <InputBase
+                        type="text"
+                        placeholder="Search Field Here..."
+                        startAdornment={
+                            <InputAdornment position="start">
+                                <SearchIcon />
+                            </InputAdornment>
+                        }
+                        value={searchTerm}
+                        onChange={handleSearchInputChange}
+                        sx={styles.inputStyle}
+                    />
+                </Box>
                 <Box sx={styles.accordion}>
                     <Accordion
                         sx={{
@@ -359,99 +420,76 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
                         expanded={isAccordionOpen}
                     >
                         <AccordionDetails sx={styles.accordionDetails}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showCompany}
-                                        onChange={() => setShowCompany(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': { color: '#00A398' },
-                                            '& .MuiSvgIcon-root': { fontSize: 20 },
-                                        }}
-                                    />
-                                }
-                                label="Account"
-                            />
-                            <Collapse in={showCompany}>
-                                <CompanySelector
-                                    clientList={clientList}
-                                    company={company}
-                                    setCompany={setCompany}
-                                />
-                            </Collapse>
-
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showCountryName}
-                                        onChange={() => setShowCountryName(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="Country Name"
-                            />
-                            <Collapse in={showCountryName}>
-                                <CountrySelect
-                                    countryName={countryName}
-                                    countryNameList={countryNameList}
-                                    setCountryName={setCountryName}
-                                />
-                            </Collapse>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showCaseOwners}
-                                        onChange={() => setShowCaseOwners(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="Case Owners"
-                            />
-                            <Collapse in={showCaseOwners}>
-                                <CaseOwnersSelect
-                                    caseOwners={caseOwners}
-                                    caseOwnersList={caseOwnersList}
-                                    setCaseOwners={setCaseOwners}
-                                />
-                            </Collapse>
-                            {/* <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={showUploadedBy}
-                                        onChange={() => setShowUploadedBy(prev => !prev)}
-                                        sx={{
-                                            '&.Mui-checked': {
-                                                color: '#00A398',
-                                            },
-                                            '& .MuiSvgIcon-root': {
-                                                fontSize: 20,
-                                            },
-                                        }}
-                                    />
-                                }
-                                label="Uploaded By"
-                            />
-                            <Collapse in={showUploadedBy}>
-                                <UploadedBy
-                                    uploadedBy={uploadedBy}
-                                    uploadedByList={uploadedByList}
-                                    setUploadedBy={setUploadedBy}
-                                />
-                            </Collapse> */}
+                            <Box>
+                                {filterFields
+                                    .filter(field => field.label.toLowerCase().includes(searchTerm))
+                                    .map((field, index) => (
+                                        <Box key={index}>
+                                            <FormControlLabel
+                                                control={
+                                                    <>
+                                                        <Checkbox
+                                                            checked={
+                                                                field.label === "Account"
+                                                                    ? showCompany
+                                                                    : field.label === "Country Name"
+                                                                        ? showCountryName
+                                                                        : field.label === "Case Owners"
+                                                                            ? showCaseOwners
+                                                                            : false
+                                                            }
+                                                            onChange={() => {
+                                                                if (field.label === "Account") {
+                                                                    setShowCompany((prev) => !prev);
+                                                                } else if (field.label === "Country Name") {
+                                                                    setShowCountryName((prev) => !prev);
+                                                                } else if (field.label === "Case Owners") {
+                                                                    setShowCaseOwners((prev) => !prev);
+                                                                }
+                                                            }}
+                                                            sx={{
+                                                                "&.Mui-checked": {
+                                                                    color: "#00A398",
+                                                                },
+                                                                "& .MuiSvgIcon-root": {
+                                                                    fontSize: 20,
+                                                                },
+                                                            }}
+                                                        />
+                                                    </>
+                                                }
+                                                label={field.label}
+                                            />
+                                            {field.label === 'Account' && (
+                                                <Collapse in={showCompany}>
+                                                    <CompanySelector
+                                                        clientList={clientList}
+                                                        company={company}
+                                                        setCompany={setCompany}
+                                                    />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Country Name' && (
+                                                <Collapse in={showCountryName}>
+                                                    <CountrySelect
+                                                        countryName={countryName}
+                                                        countryNameList={countryNameList}
+                                                        setCountryName={setCountryName}
+                                                    />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Case Owners' && (
+                                                <Collapse in={showCaseOwners}>
+                                                    <CaseOwnersSelect
+                                                        caseOwners={caseOwners}
+                                                        caseOwnersList={caseOwnersList}
+                                                        setCaseOwners={setCaseOwners}
+                                                    />
+                                                </Collapse>
+                                            )}
+                                        </Box>
+                                    ))}
+                            </Box>
                         </AccordionDetails>
                     </Accordion>
                 </Box>
