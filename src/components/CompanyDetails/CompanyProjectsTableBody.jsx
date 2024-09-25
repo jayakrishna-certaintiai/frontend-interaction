@@ -33,7 +33,7 @@ function CompanyProjectsTableBody({ filledRows }) {
 
   useEffect(() => {
     const row = rows[0];
-    const sym = row?.symbol;
+    const sym = row?.currencySymbol;
     getSymbol(sym);
   }, [rows])
 

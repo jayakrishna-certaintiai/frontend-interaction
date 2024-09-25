@@ -132,7 +132,6 @@ export const CaseContextProvider = ({ children }) => {
       console.error("Error in fetching client data : ", error);
     }
   }
-  console.log("companyId:", caseFilterOptions);
 
   const fetchAllCases = async () => {
     const queryParams = new URLSearchParams();
