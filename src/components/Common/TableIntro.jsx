@@ -67,6 +67,8 @@ function TableIntro({
     triggerClearFilters,
     isDocFilterApplied,
     setIsDocFilterApplied,
+    documentFilterFields,
+        documentSortFields,
   } = useContext(DocumentContext);
   const {
     setPortfolioFilters,
@@ -79,12 +81,16 @@ function TableIntro({
     triggerProjectClearFilters,
     isProjectFilterApplied,
     setIsProjectFilterApplied,
+    projectsFilterFields,
+    projectsSortFields
   } = useContext(ProjectContext);
   const {
     setClientFilters,
     isClientFilterApplied,
     setIsClientFilterApplied,
     triggerClientClearFilters,
+    clientFilterFields,
+    clientSortFields,
   } = useContext(ClientContext);
   const {
     setWorkbenchFilterState,
@@ -97,6 +103,8 @@ function TableIntro({
     isContactFilterApplied,
     setIsContactFilterApplied,
     triggerContactClearFilters,
+    contactFilterState,
+    contactSortFileds
   } = useContext(ContactContext);
   const {
     setActivityFilterState,
@@ -110,12 +118,16 @@ function TableIntro({
     setTimesheetFilterState,
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
+    timeSheetFilterFields,
+    timeSheetSortFields
   } = useContext(TimesheetContext);
   const {
     isCaseFilterApplied,
     setCaseFilterState,
     triggerCaseClearFilters,
     setIsCaseFilterApplied,
+    caseFilterFields,
+    caseSortFields
   } = useContext(CaseContext);
 
 
@@ -124,8 +136,6 @@ function TableIntro({
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false); // New state for filter click
   const [drawerOpen, setDrawerOpen] = useState(false);
-
-
 
   const styleConstants = {
     pinStyle: {
@@ -397,6 +407,7 @@ function TableIntro({
 
   return (
     <>
+    
       <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 3 }}>
         {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
           {!(page === "alerts") && (
@@ -435,7 +446,7 @@ function TableIntro({
             transition: 'margin-left 0.3s ease',         // Smooth transition for table movement
           }}
         >
-          {console.log("page in TableIntro.jsx",page)}
+
           <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
             <Typography
               sx={styleConstants.titleStyle}
@@ -571,10 +582,25 @@ function TableIntro({
       </Box >
       <Typography sx={styleConstants.subTitleStyle}>
 
-        {(selectedTab === "Uploaded Sheets" && page === "project") ? (`${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated${" "}
-        ${latestUpdateTime}${" "}`) : (`${startItem} - ${endItem} of ${totalItems} items; Updated${" "}
-        ${latestUpdateTime}${" "}`)}
-        {page === "document" &&
+        {(selectedTab === "Uploaded Sheets" && page === "project")
+          ? `${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated ${latestUpdateTime}`
+          : `${startItem} - ${endItem} of ${totalItems} items; Updated ${latestUpdateTime}`
+        }
+        
+        {page === "company" && `; Sorted by: ${clientSortFields};`}
+        {page === "contact" && `; Sorted by: ${contactSortFileds};`}
+        {page === "project" && `; Sorted by: ${projectsSortFields};`}
+        {page === "timesheet" && `; Sorted by : ${timeSheetSortFields};`}
+        {page === "document" && `; Sorted by : ${documentSortFields};`}
+        {page === "case" && `; Sorted by : ${caseSortFields};`}
+
+        {page === "company" && ` Filtered by: ${clientFilterFields}`}
+        {page === "contact" && ` Filtered by: ${contactFilterState}`}
+        {page === "project" && ` Filter by: ${projectsFilterFields}`}
+        {page === "timesheet" && ` Filter by: ${timeSheetFilterFields}`}
+        {page === "document" && ` Filter by: ${documentFilterFields}`}
+        {page === "case" && ` Filter by: ${caseFilterFields}`}
+        {/* {page === "document" &&
           areFiltersApplied(appliedFilters) &&
           isDocFilterApplied && (
             <span>
@@ -753,7 +779,7 @@ function TableIntro({
                 Clear Filters
               </span>
             </span>
-          )}
+          )} */}
       </Typography>
     </>
   );

@@ -475,10 +475,8 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
   };
-  // const applyFilters = (filters) => {
-  //   // Logic to handle applied filters
-  //   console.log('Applied filters:', filters);
-  // };
+
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchContactData(filters);

@@ -136,6 +136,7 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
     useEffect(() => {
         if (projects) {
             const trimmedSearch = search.trim();
+        
             const filteredData = projects.filter((task) =>
                 task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.surveyCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||

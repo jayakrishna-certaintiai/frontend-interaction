@@ -25,6 +25,8 @@ export const CaseContextProvider = ({ children }) => {
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
   const [caseFilterOptions, setCaseFilterOptions] = useState(null);
   const [caseFilterParams, setCasefilterParams] = useState(null);
+  const [caseFilterFields, setCaseFilterFields] = useState("");
+  const [caseSortFields, setCaseSortFields] = useState("");
   // const [caseFilterOptions]
   const [currentState, setCurrentState] = useState(
     pinnedObject?.CASES === 'RV' ? 'Recently Viewed' : 'All Cases'
@@ -39,7 +41,7 @@ export const CaseContextProvider = ({ children }) => {
   });
 
   const getCaseSortParams = ({ sortField, sortOrder }) => {
-    console.log("case context sort params :", sortField, sortOrder);
+
     setSortPrams({
       sortField,
       sortOrder
@@ -102,7 +104,7 @@ export const CaseContextProvider = ({ children }) => {
         },
       };
       const response = await axios.get(url, config)
-      const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
+      const caseList = response?.data?.data?.caseDetails?.list?.map((elemnt) => ({
         caseCode: elemnt.caseCode,
         caseId: elemnt.caseId,
         status: elemnt.status,
@@ -119,6 +121,8 @@ export const CaseContextProvider = ({ children }) => {
         createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
       }))
       setCaseData(caseList);
+      setCaseFilterFields(response?.data?.data?.caseDetails?.appliedFilter);
+      setCaseSortFields(response?.data?.data?.caseDetails?.appliedSort);
       toast.dismiss();
 
       toast.success(response?.data?.message || "Succesfully fetched data");
@@ -146,7 +150,7 @@ export const CaseContextProvider = ({ children }) => {
       }
       const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
       const response = await axios.get(url, Authorization_header());
-      const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
+      const caseList = response?.data?.data?.caseDetails?.list?.map((elemnt) => ({
         caseCode: elemnt.caseCode,
         caseId: elemnt.caseId,
         status: elemnt.status,
@@ -163,6 +167,8 @@ export const CaseContextProvider = ({ children }) => {
         createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
       }));
       setCaseData(caseList);
+      setCaseFilterFields(response?.data?.data?.caseDetails?.appliedFilter);
+      setCaseSortFields(response?.data?.data?.caseDetails?.appliedSort);
       setLoading(false);
       return caseList;
     } catch (error) {
@@ -214,7 +220,7 @@ export const CaseContextProvider = ({ children }) => {
       const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
 
       const response = await axios.get(url, Authorization_header());
-      const caseList = response?.data?.data?.caseDetails?.map((elemnt) => ({
+      const caseList = response?.data?.data?.caseDetails?.list?.map((elemnt) => ({
         caseCode: elemnt.caseCode,
         caseId: elemnt.caseId,
         status: elemnt.status,
@@ -231,6 +237,8 @@ export const CaseContextProvider = ({ children }) => {
         createdOn: FormatDatetime(elemnt?.createdOn).split("T")[0].split(' ')[0],
       }));
       setCaseData(caseList);
+      setCaseFilterFields(response?.data?.data?.caseDetails?.appliedFilter);
+      setCaseSortFields(response?.data?.data?.caseDetails?.appliedSort);
       setLoading(false);
       return caseList;
     } catch (error) {
@@ -269,7 +277,7 @@ export const CaseContextProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setCase(response?.data?.data);
+      setCase(response?.data?.data?.list);
       setLoading(false);
     } catch (error) {
       console.error("error", error);
@@ -305,7 +313,9 @@ export const CaseContextProvider = ({ children }) => {
         triggerCaseClearFilters,
         clearCaseFilterTrigger,
         caseSort,
-        getCaseSortParams
+        getCaseSortParams,
+        caseFilterFields,
+        caseSortFields
       }}
     >{children}
     </CaseContext.Provider>)

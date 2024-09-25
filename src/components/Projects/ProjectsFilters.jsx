@@ -269,7 +269,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   }, [company, clientList]);
 
   useEffect(() => {
-    console.log(projectFilterState);
+
   }, [projectFilterState])
 
   useEffect(() => {

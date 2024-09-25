@@ -149,7 +149,8 @@ const AddDataModal = ({
             "userid"
           )}/${detailedCase?.companyId}/get-contacts?clientContacts=true`
         );
-        setCompanyContacts(response1?.data.data);
+      
+        setCompanyContacts(response1?.data.data?.list);
 
         const response2 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseroles`

@@ -17,7 +17,7 @@ function ProjectSelector({ project = [], companyProjects = [], setProject }) {
   const handleCompanyChange = (event) => {
     const selectedCompanies = event.target.value || [];
     setProject(selectedCompanies);
-    console.log("Selected  ..project :", selectedCompanies);
+
     updateHeight(selectedCompanies);
   };
 
