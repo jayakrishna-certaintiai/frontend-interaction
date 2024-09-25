@@ -292,7 +292,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
             const url = `${BaseURL}/api/v1/case/get-cases-filter-values`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
-           
+            console.log("Fetched data:", data);
             setCompany(data?.companyIds || []);
             setCountryNameList(data?.countryName || []);
             setCaseOwnersList(data?.caseOwners || []);
@@ -320,17 +320,9 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
             setShowCompany(false);
             setShowCountryName(false);
             setShowCaseOwners(false);
+            setIsCaseFilterApplied(false);
         }
     }, [clearCaseFilterTrigger]);
-    useEffect(() => {
-        setCaseFilterState({
-            ...caseFilterState,
-            companyId: [],
-            company: [],
-            countryName: [],
-            caseOwners: [],
-        });
-    }, [company]);
 
     const handleAccordionChange = (event, isExpanded) => {
         setIsExpanded(isExpanded);

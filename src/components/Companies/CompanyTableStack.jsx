@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -57,7 +57,7 @@ const opacityValue = -1;  // Set opacity value here
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
-    borderRadius: "50%",
+    borderRadius: "10px",
     backgroundColor: "#00A398",
     fontSize: "28px",
     padding: "5px",
@@ -312,6 +312,27 @@ function CompanyTableStack({
     setFilterPanelOpen(false);
   };
 
+  const countActiveFilters = (sendInteractions) => {
+    let count = 0;
+
+    if (clientFilters?.company?.length > 0 && clientFilters.company[0] !== "ALL") count += 1;
+    if (clientFilters?.sendInteractions?.length > 0) count += 1;
+    if (clientFilters?.billingCountry?.length > 0) count += 1;
+    if (clientFilters?.phones?.some(phone => phone !== "")) count += 1;
+    if (clientFilters?.primaryContacts?.some(contact => contact !== "")) count += 1;
+    if (clientFilters?.projectsCount?.some(count => count > 0)) count += 1;
+    if (clientFilters?.totalProjectCost?.some(cost => cost > 0)) count += 1;
+    if (clientFilters?.totalRnDCost?.some(cost => cost > 0)) count += 1;
+    if (clientFilters?.emails?.some(email => email !== "")) count += 1;
+
+    // Include sendInteractions count based on its state
+    if (sendInteractions) {
+      count += 1; // Count as an active filter if toggled on
+    }
+
+    return count;
+  };
+
   return (
     <>
       {/* Overlay for the filter modal */}
@@ -346,17 +367,30 @@ function CompanyTableStack({
           getData={getData}
         />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
-              <HiFilter
-                style={{
-                  ...styleConstants.filterDownloadStyle,
-                  marginTop: "-80px", // Adjust this value to give it more margin on top
+              <Badge
+                badgeContent={countActiveFilters()}
+                color="error"
+                overlap="circular"
+                sx={{
                   zIndex: 2,
-                  marginRight: "-10px"
+                  marginRight: "0px",
+                  '& .MuiBadge-badge': {
+                    minWidth: '10px',
+                    height: '16px',
+                    fontSize: '10px',
+                    paddingLeft: '5',
+                    transform: 'translate(25%, -25%)',
+                    backgroundColor: '#FD5707',
+                  },
                 }}
-                onClick={handleFilterClick}
-              />
+              >
+                <HiFilter
+                  style={styleConstants.filterDownloadStyle}
+                  onClick={handleFilterClick}
+                />
+              </Badge>
             )}
           </Box>
           <Drawer

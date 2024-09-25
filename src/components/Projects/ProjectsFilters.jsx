@@ -292,34 +292,19 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     });
   }, [company, spocEmail]);
 
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      companyId: [],
-      company: [],
-      accountingYear: accYear === "" ? [] : [accYear],
-      accYear: accYear,
-      spocEmail: [],
-      spocName: [],
-    });
-  }, [accYear, spocName, spocEmail]);
+  // useEffect(() => {
+  //   setProjectFilterState({
+  //     ...projectFilterState,
+  //     companyId: [],
+  //     company: [],
+  //     accountingYear: accYear === "" ? [] : [accYear],
+  //     accYear: accYear,
+  //     spocEmail: [],
+  //     spocName: [],
+  //   });
+  // }, [accYear, spocName, spocEmail]);
 
   const fetchProjectsList = async () => {
-    // let url;
-    // if (projectFilterState.companyId?.length > 0) {
-    //   url = `${BaseURL}/api/v1/project/get-projects-filter-values?companyIds=${JSON.stringify(
-    //     projectFilterState.companyId
-    //   )}`;
-    // } else {
-    //   url = `${BaseURL}/api/v1/project/get-projects-filter-values`;
-    // }
-
-    // try {
-    //   const response = await axios.get(url);
-    //   // setEmailList(response?.data?.data);
-    // } catch (error) {
-    //   console.error(error);
-    // }
     try {
       const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
       const response = await axios.get(url, Authorization_header());
@@ -336,12 +321,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     fetchProjectsList();
   }, [projectFilterState.companyIds]);
 
-  // useEffect(() => {
-  //   setProjectFilterState({
-  //     ...projectFilterState,
-  //     sortOrder: sortOrder,
-  //   })
-  // }, [sortOrder]);
   useEffect(() => {
     if (clearProjectFilterTrigger) {
       setCompany([]);
