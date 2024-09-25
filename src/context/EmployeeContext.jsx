@@ -39,7 +39,8 @@ export const EmployeesProvider = ({ children }) => {
             setLoading(false);
         } catch (err) {
             console.error(err);
-            toast.error("Error in fetching Employee data");
+            // toast.error("Error in fetching Employee data");
+            
         }
     };
 

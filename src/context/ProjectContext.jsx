@@ -243,6 +243,9 @@ export const ProjectProvider = ({ children }) => {
     if (options?.sortOrder != null && options?.sortOrder) {
       queryParams.append("sortOrder", options.sortOrder)
     }
+    if (options?.timesheetId !== null && options?.timesheetId) {
+      queryParams.append("timesheetId", JSON.stringify(options.timesheetId));
+    } 
 
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
