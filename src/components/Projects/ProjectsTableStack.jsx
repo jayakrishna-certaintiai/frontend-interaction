@@ -542,22 +542,55 @@ function ProjectsTableStack({ onApplyFilters,
   const countActiveFilters = () => {
     let count = 0;
 
-    // if (projectFilterState?.company?.length > 0 && projectFilterState.company[0] !== "ALL") {
-    //   count += projectFilterState.company.length; // Count all selected companies
-    // }
+    // Count selected companies if any
     if (projectFilterState?.company?.length > 0) count += 1;
-    // Check if any accounting year is selected (not empty)
-    if (projectFilterState?.accountingYear?.length > 0 && projectFilterState.accountingYear[0].trim() !== "") {
-      count += projectFilterState.accountingYear.length; // Count all selected accounting years
+
+    // Count selected accounting years if any
+    if (
+      projectFilterState?.accountingYear?.length > 0 &&
+      projectFilterState.accountingYear[0]?.trim() !== ""
+    ) {
+      count += projectFilterState.accountingYear.length;
     }
-    if (projectFilterState?.spocName?.some(spocName => spocName.trim() !== "")) count += 1;
-    if (projectFilterState?.spocEmail?.some(spocEmail => spocEmail.trim() !== "")) count += 1;
-    if (projectFilterState?.totalExpense?.some(expense => expense > 0)) count += 1;
-    if (projectFilterState?.rndExpense?.some(expense => expense > 0)) count += 1;
-    if (projectFilterState?.rndPotential?.some(potential => potential > 0)) count += 1;
+
+    // Ensure spocName is an array and count non-empty names
+    if (Array.isArray(projectFilterState?.spocName)) {
+      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    // Ensure spocEmail is an array and count non-empty emails
+    if (Array.isArray(projectFilterState?.spocEmail)) {
+      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    // Count total expenses greater than 0
+    if (Array.isArray(projectFilterState?.totalExpense)) {
+      if (projectFilterState.totalExpense.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+
+    // Count rnd expenses greater than 0
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+
+    // Count rnd potential greater than 0
+    if (Array.isArray(projectFilterState?.rndPotential)) {
+      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        count += 1;
+      }
+    }
 
     return count;
   };
+
 
 
   return (

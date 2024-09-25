@@ -259,50 +259,33 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   //   });
   // };
 
-
   useEffect(() => {
+    // Update companyId and company
+    const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
+
+    // Update spocNameId and spocEmailId
+    const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
+    const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
+
     setProjectFilterState(prev => ({
       ...prev,
-      companyId: Array.isArray(company) ? company.map(c => c.companyId) : undefined,
+      companyId: updatedCompanyId,
       company,
+      spocNameId: [updatedSpocNameId],
+      spocName,
+      spocEmailId: [updatedSpocEmailId],
+      spocEmail,
     }));
-  }, [company, clientList]);
+  }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList]);
 
-  useEffect(() => {
-
-  }, [projectFilterState])
-
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      spocNameId: [
-        spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId,
-      ],
-      spocName: spocName,
-    });
-  }, [company, spocName]);
-
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      spocEmailId: [
-        spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId,
-      ],
-      spocEmail: spocEmail,
-    });
-  }, [company, spocEmail]);
 
   // useEffect(() => {
   //   setProjectFilterState({
   //     ...projectFilterState,
-  //     companyId: [],
-  //     company: [],
   //     accountingYear: accYear === "" ? [] : [accYear],
   //     accYear: accYear,
-  //     spocEmail: [],
-  //     spocName: [],
   //   });
-  // }, [accYear, spocName, spocEmail]);
+  // }, [accYear]);
 
   const fetchProjectsList = async () => {
     try {
