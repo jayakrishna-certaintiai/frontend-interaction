@@ -161,7 +161,7 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
     }));
   }, [company, employeeTitles, employeeRolesList, phones, phonesList, clientList, setContactFilterState]);
   useEffect(() => {
-    console.log(contactFilterState);
+   
   }, [contactFilterState])
 
 

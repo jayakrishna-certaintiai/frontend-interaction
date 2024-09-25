@@ -42,7 +42,7 @@ export const ClientProvider = ({ children }) => {
   };
 
   const getAccountsSortParams = ({ sortField, sortOrder }) => {
-    console.log("sort params, client context page :", sortField, sortOrder);
+  
     setSortPrams({
       
       sortOrder: sortOrder,
@@ -72,7 +72,7 @@ export const ClientProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      setClientData(response?.data?.data);
+      setClientData(response?.data?.data?.list);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
@@ -112,7 +112,7 @@ export const ClientProvider = ({ children }) => {
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
       const response = await axios.get(url, Authorization_header());
-      // console.log("applied sort",response?.data?.data?.appliedFilter)
+  
       setClientData(response?.data?.data?.list);
       setClientFilterFields(response?.data?.data?.appliedFilter);
       setClientSortFields(response?.data?.data?.appliedSort)
@@ -178,7 +178,7 @@ export const ClientProvider = ({ children }) => {
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
       const response = await axios.get(url, Authorization_header());
-      // console.log("accounts filter :",response?.data?.data)
+   
       setClientData(response?.data?.data?.list);
       setClientFilterFields(response?.data?.data?.appliedFilter);
       setLoading(false);

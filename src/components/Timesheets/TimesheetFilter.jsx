@@ -259,7 +259,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
       const url = `${BaseURL}/api/v1/timesheets/get-timesheet-filter-values`;
       const response = await axios.get(url, Authorization_header());
       const data = response?.data?.data || {};
-      console.log(" timee Fetched data:", data);
+  
       setCompany(data?.companyIds || []);
       setStatusList(data?.status || []);
       setUploadedByList(data?.uploadedBy || []);

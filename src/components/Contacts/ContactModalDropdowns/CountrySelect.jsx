@@ -17,7 +17,7 @@ function CountrySelect({ countryName = [], countryNameList = [], setCountryName 
   const handleCountryChange = (event) => {
     const selectedCountries = event.target.value || [];
     setCountryName(selectedCountries);
-    console.log("Selected countries:", selectedCountries);
+  
     updateHeight(selectedCountries);
   };
 

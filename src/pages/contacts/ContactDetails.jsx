@@ -142,7 +142,8 @@ function ContactDetails() {
         const response2 = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, Authorization_header()
         );
-        setContactProjects(response2.data.data);
+   
+        setContactProjects(response2?.data?.data);
 
         const response3 = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`, Authorization_header()

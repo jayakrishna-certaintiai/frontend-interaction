@@ -26,6 +26,8 @@ export const DocumentProvider = ({ children }) => {
   const [isDocFilterApplied, setIsDocFilterApplied] = useState(false);
   const [sortParams, setSortPrams] = useState({ sortOrder: null, sortField: null });
   const [documentFilterOption, setDocumentFilterOption] = useState({});
+  const [documentFilterFields, setDocumentFilterFields] = useState("");
+  const [documentSortFields, setDocumentSortFields] = useState("");
   const { pinnedObject } = usePinnedData();
   const [currentState, setCurrentState] = useState(
     pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
@@ -67,7 +69,9 @@ export const DocumentProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      setDocuments(response?.data?.data);
+      setDocuments(response?.data?.data?.list);
+      setDocumentFilterFields(response?.data?.data?.appliedFilter);
+      setDocumentSortFields(response?.data?.data?.appliedSort);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
@@ -112,7 +116,9 @@ export const DocumentProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
 
-      setDocuments(response?.data?.data);
+      setDocuments(response?.data?.data?.list);
+      setDocumentFilterFields(response?.data?.data?.appliedFilter);
+      setDocumentSortFields(response?.data?.data?.appliedSort);
 
     } catch (error) {
       toast.dismiss()
@@ -127,7 +133,7 @@ export const DocumentProvider = ({ children }) => {
   };
 
   const fetchDocuments = async (options = {}) => {
-    console.log("documentFilterOption data:", documentFilterOption);
+
 
     setDocumentFilterOption(options);
     const queryParams = new URLSearchParams();
@@ -198,7 +204,9 @@ export const DocumentProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
 
-      setDocuments(response?.data?.data);
+      setDocuments(response?.data?.data?.list);
+      setDocumentFilterFields(response?.data?.data?.appliedFilter);
+      setDocumentSortFields(response?.data?.data?.appliedSort);
 
     } catch (error) {
       toast.dismiss()
@@ -230,6 +238,8 @@ export const DocumentProvider = ({ children }) => {
         setCurrentState,
         documentSort,
         getDocumentsSortParams,
+        documentFilterFields,
+        documentSortFields,
       }}
     >
       {children}

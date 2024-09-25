@@ -26,7 +26,7 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/1/timesheet-logs`, Authorization_header()
         );
-        setTimesheetList(response?.data?.data);
+        setTimesheetList(response?.data?.data?.list);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -62,7 +62,9 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/1/get-contacts`, Authorization_header()
         );
-        setContactList(response?.data?.data);
+        setContactList(response?.data?.data?.list);
+      
+     
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -126,7 +128,7 @@ export const FilterListProvider = ({ children }) => {
       const response = await axios.get(
         `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs`, Authorization_header()
       );
-      setDocumentList(response?.data?.data);
+      setDocumentList(response?.data?.data?.list);
     } catch (error) {
       if (error?.response?.data?.logout === true) {
         logout();
@@ -142,7 +144,7 @@ export const FilterListProvider = ({ children }) => {
           "userid"
         )}/a0ds/get-projects`, Authorization_header()
       );
-      setProjectList(response?.data?.data);
+      setProjectList(response?.data?.data?.list);
     } catch (error) {
       if (error?.response?.data?.logout === true) {
         logout();

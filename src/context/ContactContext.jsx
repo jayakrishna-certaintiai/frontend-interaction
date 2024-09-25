@@ -66,6 +66,8 @@ export const ContactProvider = ({ children }) => {
     try {
       const response = await axios.get(url, Authorization_header());
       setContactData(response?.data?.data?.list);
+      setContactFilterFields(response?.data?.data?.appliedFilter);
+      setContactSortFileds(response?.data?.data?.appliedSort);
       setLoading(false);
     } catch (err) {
       setError(error);

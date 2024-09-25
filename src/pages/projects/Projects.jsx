@@ -130,9 +130,6 @@ function Projects() {
     );
   }, [Authorization_header]);
 
-  console.log("hrr", projectFilterState);
-
-
   const appliedFilters = {
     Clients: projectFilterState.company,
     Projects: projectFilterState.project,
