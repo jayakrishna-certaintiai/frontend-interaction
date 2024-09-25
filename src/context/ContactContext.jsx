@@ -37,7 +37,7 @@ export const ContactProvider = ({ children }) => {
 
   useEffect(() => {
     getContactData();
-  }, [sortParams])
+  }, [sortParams]);
 
   const triggerContactClearFilters = () => {
     setClearContactFilterCounter((prevCounter) => prevCounter + 1);
@@ -169,7 +169,7 @@ export const ContactProvider = ({ children }) => {
         currentState,
         setCurrentState,
         getEmployeeSortParams,
-        contactFilterState,
+        contactFilterFields,
         contactSortFileds
       }}
     >

@@ -103,8 +103,8 @@ function TableIntro({
     isContactFilterApplied,
     setIsContactFilterApplied,
     triggerContactClearFilters,
-    contactFilterState,
-    contactSortFileds
+    contactFilterFields,
+        contactSortFileds
   } = useContext(ContactContext);
   const {
     setActivityFilterState,
@@ -595,7 +595,7 @@ function TableIntro({
         {page === "case" && `; Sorted by : ${caseSortFields};`}
 
         {page === "company" && ` Filtered by: ${clientFilterFields}`}
-        {page === "contact" && ` Filtered by: ${contactFilterState}`}
+        {page === "contact" && ` Filtered by: ${contactFilterFields}`}
         {page === "project" && ` Filter by: ${projectsFilterFields}`}
         {page === "timesheet" && ` Filter by: ${timeSheetFilterFields}`}
         {page === "document" && ` Filter by: ${documentFilterFields}`}
