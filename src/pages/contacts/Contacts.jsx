@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -19,6 +19,8 @@ import ContactAddModal from "../../components/Contacts/ContactAddModal";
 import EmployeeListing from "../../components/Common/EmployeeListing";
 import EmployeeTableBody from "../../components/Common/EmployeeTablebody";
 import { EmployeeContext } from "../../context/EmployeeContext";
+import { HiFilter } from "react-icons/hi";
+import ContactFilters from "../../components/Contacts/ContactFilters";
 
 const tableData = {
   columns: ["Name", "Employee ID", "Employee Role", "Account", "Phone", "Actions"],
@@ -59,8 +61,38 @@ const tableData = {
 //     },
 //   ],
 // };
+const opacityValue = -1;
+const styleConstants = {
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+    // opacity: opacityValue,
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
+  },
+  overlay: {
+    // position: 'fixed',
+    // top: 0,
+    // left: 0,
+    // width: '100%',
+    // height: '100%',
+    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
+    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
+  },
+  containerDimmed: {
+    // opacity: -10.5,  // Adjust opacity as needed
+    // transition: 'opacity 0s ease-in-out',  // Smooth transition
+  },
+};
 
-function Contacts() {
+function Contacts(page, documentType = "", onApplyFilters) {
   const { pinnedObject } = usePinnedData();
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
@@ -71,6 +103,9 @@ function Contacts() {
   const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
 
   //000000000000000000000000
   // const employeeNavs = [
@@ -86,6 +121,8 @@ function Contacts() {
     setCurrentState,
     currentState,
     loading,
+    setContactFilterState,
+    triggerContactClearFilters,
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Employees": false,
@@ -96,8 +133,9 @@ function Contacts() {
   const totalPagesForSheets = Math.ceil(employeesSheets?.length / itemsPerPage);
 
   const appliedFilters = {
-    Clients: contactFilterState.company,
-    Title: contactFilterState.titleName,
+    company: contactFilterState.company,
+    employeeTitles: contactFilterState.employeeTitles,
+    phoned: contactFilterState.phones,
   };
 
   useEffect(() => {
@@ -116,16 +154,19 @@ function Contacts() {
 
   useEffect(() => {
     const shouldFetchWithFiltersContact =
-      contactFilterState.companyId?.length > 0 ||
+      contactFilterState.companyIds?.length > 0 ||
       contactFilterState.titleName !== "";
     if (shouldFetchWithFiltersContact) {
       let contactOptions = {
         ...(contactFilterState.companyId?.length > 0 && {
-          companyIds: contactFilterState.companyId,
+          company: contactFilterState.companyId,
         }),
-        ...(contactFilterState.titleName !== "" && {
-          employeeTitles: [contactFilterState.titleName],
+        ...(contactFilterState.employementType && {
+          employementType: [contactFilterState.employementType],
         }),
+        ...Authorization_header(contactFilterState.phones !== "" && {
+          phones: [contactFilterState.phones],
+        })
       };
       fetchContactData(contactOptions);
       // fetchEmployeesSheets(contactOptions);
@@ -135,13 +176,27 @@ function Contacts() {
     }
   }, [currentState, Authorization_header]);
 
-  const applyFiltersAndFetch = (filters) => {
-    if (areFiltersApplied(appliedFilters)) {
-      fetchContactData(filters);
-      fetchEmployeesSheets(filters);
-      setIsContactFilterApplied(true);
-    } else {
-      toast.error("Please select at least one filter.");
+  // const applyFiltersAndFetch = (filters) => {
+  //   if (areFiltersApplied(appliedFilters)) {
+  //     fetchContactData(filters);
+  //     fetchEmployeesSheets(filters);
+  //     setIsContactFilterApplied(true);
+  //   } else {
+  //     toast.error("Please select at least one filter.");
+  //   }
+  // };
+
+  const clearFilters = () => {
+    if (page === "contact") {
+      setContactFilterState({
+        companyId: [],
+        company: [],
+        employeeTitles: [],
+        phones: [],
+      });
+      onApplyFilters({});
+      triggerContactClearFilters();
+      setIsContactFilterApplied(false);
     }
   };
 
@@ -231,7 +286,7 @@ function Contacts() {
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
           task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toString()?.includes(search) ||
+          task?.companyIds?.toString()?.includes(search) ||
           task?.companyName?.toString()?.includes(search) ||
           task?.phone?.toString()?.includes(search) ||
           task?.employeeTitle?.toString()?.includes(search)
@@ -406,132 +461,187 @@ function Contacts() {
     }
   };
 
+  const handleFilterClick = () => {
+    setDrawerOpen(!drawerOpen);  // Only manage the drawer's open/close state here
+    if (!drawerOpen) {
+      setFilterPanelOpen(true);  // Ensure the filter panel is opened when the drawer is opened
+    }
+  };
+
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setDrawerOpen(false);  // Always close the drawer when the filter panel is closed
+  };
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
+
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchContactData(filters);
+      fetchEmployeesSheets(filters);
+      setIsContactFilterApplied(true);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
   return (
     <>
-      {useHasAccessToFeature("F033", "P000000008") && (
-        <Paper
-          sx={{
-            display: "flex",
-            width: "98.5%",
-            mx: "auto",
-            mt: 1,
-            flexDirection: "column",
-            borderRadius: "20px",
-            mb: 3,
-            boxShadow: "0px 3px 6px #0000001F",
-          }}
-        >
-          <TableIntro
-            heading={
-              pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
-            }
-            btnName={"New Employee"}
-            btnNameX={"Upload"}
-            page={"contact"}
-            data={contactData}
-            totalItems={filteredRows?.length || 0}
-            currentPage={currentPage}
-            itemsPerPage={itemsPerPage}
-            onUploadClick={handleUploadClick}
-            onUploadClickX={handleEmployeeUploadClick}
-            onSearch={handleSearch}
-            latestUpdateTime={latestUpdateTime}
-            items={["All Employees", "Recently Viewed"]}
-            onApplyFilters={applyFiltersAndFetch}
-            appliedFilters={appliedFilters}
-            createPermission={isCreate}
-            searchPermission={isSearch}
-            onSelectedItem={handleSelectedHeaderItem}
-            isPinnedState={pinStates[currentState]}
-            onPinClicked={() => togglePinState(currentState)}
-            //000000000000000000000
-            // employeeNavs={employeeNavs}
-            handleSelectedTab={handleSelectedTab}
-            selectedTab={selectedTab}
-          />
-          {/* <ContactAddModal
-            open={showAddEmployeeModal}
-            handleClose={handleEmployeeUploadClose}
-            // handleSubmit={handleUploadEmployee}
-            handleSubmit={handleUploadwages}
-            type={"upload"}
-          /> */}
-          <ContactAddModal
-            open={showAddEmployeeModal}
-            handleClose={handleEmployeeUploadClose}
-            handleSubmit={handleSubmit}
-            type={"upload"}
-          />
-          <ContactModal
-            open={modalOpen}
-            handleClose={handleModalClose}
-            onAddContact={handleAddContact}
-            clients={clientList}
-          />
-          {/* <TableContainer> */}
-          {selectedTab === "All Employees" && <TableContainer
+      <Box
+        sx={{
+          transition: 'opacity 0.3s ease-in-out',
+        }}
+      >
+        {useHasAccessToFeature("F033", "P000000008") && (
+          <Paper
             sx={{
-              maxHeight: "82vh",
-              overflowY: "auto",
-            }}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHeader tableData={tableData} />
-              {!loading && <ContactsTableBody
-                data={currentData}
-                currentPage={currentPage}
-                itemsPerPage={itemsPerPage}
-              />
+              display: "flex",
+              width: "98.5%",
+              mx: "auto",
+              mt: 1,
+              flexDirection: "column",
+              borderRadius: "20px",
+              mb: 3,
+              boxShadow: "0px 3px 6px #0000001F",
+            }}
+          >
+            <TableIntro
+              heading={
+                pinnedObject?.CONT === "RV" ? "Recently Viewed" : "All Employees"
               }
-            </Table>
-            {loading && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginTop: "50px",
-                  minHeight: "380px",
+              btnName={"New Employee"}
+              btnNameX={"Upload"}
+              page={"contact"}
+              data={contactData}
+              totalItems={filteredRows?.length || 0}
+              currentPage={currentPage}
+              itemsPerPage={itemsPerPage}
+              onUploadClick={handleUploadClick}
+              onUploadClickX={handleEmployeeUploadClick}
+              onSearch={handleSearch}
+              latestUpdateTime={latestUpdateTime}
+              items={["All Employees", "Recently Viewed"]}
+              onApplyFilters={applyFiltersAndFetch}
+              appliedFilters={appliedFilters}
+              createPermission={isCreate}
+              searchPermission={isSearch}
+              onSelectedItem={handleSelectedHeaderItem}
+              isPinnedState={pinStates[currentState]}
+              onPinClicked={() => togglePinState(currentState)}
+              handleSelectedTab={handleSelectedTab}
+              selectedTab={selectedTab}
+            />
+            <ContactAddModal
+              open={showAddEmployeeModal}
+              handleClose={handleEmployeeUploadClose}
+              handleSubmit={handleSubmit}
+              type={"upload"}
+            />
+            <ContactModal
+              open={modalOpen}
+              handleClose={handleModalClose}
+              onAddContact={handleAddContact}
+              clients={clientList}
+            />
+            <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+              <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+                {!(page === "alerts") && (
+                  <HiFilter
+                    style={{
+                      ...styleConstants.filterDownloadStyle,
+                      marginTop: "-80px",
+                      zIndex: 2,
+                      marginRight: "-10px"
+                    }}
+                    onClick={handleFilterClick}
+                  />
+                )}
+              </Box>
+              <Drawer
+                anchor="left"
+                open={drawerOpen}
+                onClose={handleFilterPanelClose}
+                sx={{
+                  width: '300px',
+                  flexShrink: 0,
                 }}
+                variant="persistent"
               >
-                <CircularProgress sx={{ color: "#00A398" }} />
-              </div>
-            )}
-            {currentData?.length === 0 && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginTop: "50px",
-                  minHeight: "380px",
-                }}
-              >
-                No Employees found.
-              </div>
-            )}
-            {/* </TableContainer> */}
-
-          </TableContainer>}
-          {selectedTab === "Uploaded Sheets" && (
-            <>
-              <EmployeeListing page={"contacts"} employeesSheets={currentSheetData} />
-              {/* <CustomPagination
+                {filterPanelOpen && (
+                  <ContactFilters
+                    handleClose={handleFilterPanelClose}
+                    open={filterPanelOpen}
+                    page={page}
+                    documentType={documentType}
+                    // onApplyFilters={onApplyFilters}
+                    onApplyFilters={applyFiltersAndFetch}
+                    style={{ position: 'absolute', left: 0 }}
+                  />
+                )}
+              </Drawer>
+            </Box>
+            <Box
+              sx={{
+                flexGrow: 1,
+                marginLeft: drawerOpen ? '300px' : '0',
+              }}
+            >
+              {selectedTab === "All Employees" && (
+                <TableContainer
+                  sx={{
+                    maxHeight: "82vh",
+                    overflowY: "auto",
+                    borderTopLeftRadius: "20px",
+                  }}
+                >
+                  <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                    <TableHeader tableData={tableData} page="contacts" />
+                    {!loading && (
+                      <ContactsTableBody
+                        data={currentData}
+                        currentPage={currentPage}
+                        itemsPerPage={itemsPerPage}
+                      />
+                    )}
+                  </Table>
+                  {loading && (
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "center",
+                        marginTop: "50px",
+                        minHeight: "380px",
+                      }}
+                    >
+                      <CircularProgress sx={{ color: "#00A398" }} />
+                    </div>
+                  )}
+                  {currentData?.length === 0 && (
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "center",
+                        marginTop: "50px",
+                        minHeight: "380px",
+                      }}
+                    >
+                      No Employees found.
+                    </div>
+                  )}
+                </TableContainer>
+              )}
+              <CustomPagination
                 currentPage={currentPage}
-                totalPages={totalPagesForSheets}
+                totalPages={totalPages}
                 changePage={handleChangePage}
                 changeItemsPerPage={handleChangeItemsPerPage}
                 minRows={20}
-              /> */}
-            </>
-          )}
-          <CustomPagination
-            currentPage={currentPage}
-            totalPages={totalPagesForSheets}
-            changePage={handleChangePage}
-            changeItemsPerPage={handleChangeItemsPerPage}
-            minRows={20}
-          />
-          <Toaster />
-        </Paper>
-      )}
+              />
+            </Box>
+          </Paper>
+        )}
+      </Box>
     </>
   );
 }

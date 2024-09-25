@@ -49,8 +49,8 @@ const FilterCustomAutocomplete = ({
                 mb: 1,
                 borderRadius: "20px",
                 "& input": {
-                  padding: "0 0px",
-                  mt: -1.4,
+                  padding: "0 5px",
+                  mt: 0,
                   fontSize: "13px",
                   "&::placeholder": {
                     color: "#9F9F9F",

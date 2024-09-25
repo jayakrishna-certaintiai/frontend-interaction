@@ -7,6 +7,7 @@ import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
   py: 1,

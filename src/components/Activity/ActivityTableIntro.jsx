@@ -115,12 +115,12 @@ function ActivityTableIntro({ onSelectedTab, tab, onSearch }) {
             }
             sx={styleConstants.inputStyle}
           />
-          <HiFilter
+          {/* <HiFilter
             style={{
               ...styleConstants.filterDownloadStyle,
               marginRight: "16px",
             }}
-          />
+          /> */}
           {/* <GoDownload style={styleConstants.filterDownloadStyle} /> */}
         </Box>
       </Box>

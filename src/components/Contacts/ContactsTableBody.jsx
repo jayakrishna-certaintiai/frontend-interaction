@@ -19,6 +19,7 @@ const cellStyle = {
   borderRight: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
+  borderLeft: "1px solid #ddd",
   py: 1,
 };
 
@@ -27,11 +28,13 @@ const cellLinkStyle = {
   color: "#00A398",
   textDecoration: "underline",
   cursor: "pointer",
+  borderLeft: "1px solid #ddd",
 };
 
 const menuitemStyle = {
   mx: 0.5,
   fontSize: "15px",
+  borderLeft: "1px solid #ddd",
   "&:hover": { backgroundColor: "rgba(253, 87, 7, 0.1)" },
 };
 
@@ -60,6 +63,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             {/* <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell> */}
+            
             <ContactTableCell
               id={row?.contactId}
               name={
@@ -72,7 +76,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
               {row?.employeeId || ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {row?.employeeTitle || ""}
+              {row?.employementType || ""}
             </TableCell>
             {/* <TableCell sx={cellStyle}>{row?.employeeWages || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />

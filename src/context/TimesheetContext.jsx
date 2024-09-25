@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { createContext, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
@@ -14,12 +14,9 @@ export const TimesheetProvider = ({ children }) => {
   const [timesheetFilterState, setTimesheetFilterState] = useState({
     companyId: [],
     company: "",
-    monthName: "",
-    month: [],
-    nonRnDHours: [0, 5000],
-    rnDHours: [0, 5000],
-    uncertainHours: [0, 5000],
-    reconciledHours: [0, 5000],
+    accountingYear: [],
+    accYear: "",
+    totalhours: [0, null],
   });
   const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] =
     useState(false);
@@ -28,36 +25,146 @@ export const TimesheetProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
   );
+  const [sortParams, setSortParams] = useState({ sortField: null, sortOrder: null });
   const [loading, setLoading] = useState(false);
+  const [timeSheetOptions, setTimeSheetOptions] = useState({});
+  const [timeSheetFilterFields, setTimeSheetFilterfields] = useState("");
+  const [timeSheetSortFields, setTimeSheetSortFields] = useState("");
   const { logout } = useAuthContext();
+
+  const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
+
+    setSortParams({
+      sortField: sortField,
+      sortOrder: sortOrder,
+    })
+  }
+
+  useEffect(() => {
+
+    getTimeSheets();
+  }, [sortParams])
 
   const triggerTimesheetClearFilters = () => {
     setClearTimesheetFilterTrigger((prev) => !prev);
   };
 
-  const fetchTimesheets = async (options = {}) => {
+  function getAccessToken() {
+    const tokens = localStorage.getItem('tokens');
+    const token_obj = JSON.parse(tokens);
+    return token_obj?.accessToken || '';
+  }
+
+  const timeSheetSort = async ({ sortField, sortOrder }) => {
+    const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem("userid")}/1/timesheet-logs`;
+    try {
+      toast.loading("Fetching projects data");
+      const config = {
+        headers: {
+          Authorization: `Bearer ${getAccessToken()}`,
+        },
+        params: {
+          sortField: sortField,
+          sortOrder: sortOrder,
+        },
+      };
+      const response = await axios.get(url, config)
+      toast.dismiss();
+
+      setTimesheets(response?.data?.data?.list);
+      setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
+      setTimeSheetSortFields(response?.data?.data?.appliedSort);
+      toast.success(response?.data?.message || "Succesfully fetched data");
+    } catch (error) {
+      toast.dismiss();
+      toast.error("Error in fetching Timesheet data");
+      console.error("Error in fetching client data : ", error);
+    }
+  }
+
+  const getTimeSheets = async () => {
     setLoading(true);
     const queryParams = new URLSearchParams();
-    if (options.client)
-      queryParams.append("client", JSON.stringify(options.client));
-    if (options.month)
-      queryParams.append("month", JSON.stringify(options.month));
-    if (options.nonRnDHoursMin)
-      queryParams.append("nonRnDHoursMin", options.nonRnDHoursMin);
-    if (options.nonRnDHoursMax)
-      queryParams.append("nonRnDHoursMax", options.nonRnDHoursMax);
-    if (options.rnDHoursMin)
-      queryParams.append("rnDHoursMin", options.rnDHoursMin);
-    if (options.rnDHoursMax)
-      queryParams.append("rnDHoursMax", options.rnDHoursMax);
-    if (options.uncertainHoursMin)
-      queryParams.append("uncertainHoursMin", options.uncertainHoursMin);
-    if (options.uncertainHoursMax)
-      queryParams.append("uncertainHoursMax", options.uncertainHoursMax);
-    if (options.reconciledHoursMin)
-      queryParams.append("reconciledHoursMin", options.reconciledHoursMin);
-    if (options.reconciledHoursMax)
-      queryParams.append("reconciledHoursMax", options.reconciledHoursMax);
+    if (timeSheetOptions.companyId && timeSheetOptions.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(timeSheetOptions.companyId));
+
+    if (timeSheetOptions.accountingYear || timesheetFilterState.accountingYear.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(timeSheetOptions.accountingYear || timesheetFilterState.accountingYear)
+      );
+    if (timeSheetOptions.status || timesheetFilterState.status?.length > 0)
+      queryParams.append(
+        "status",
+        JSON.stringify(timeSheetOptions.status || timesheetFilterState.status)
+      );
+    if (timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy?.length > 0)
+      queryParams.append(
+        "UploadedBy",
+        JSON.stringify(timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy)
+      );
+    if (timeSheetOptions.minTotalhours != null && timeSheetOptions.minTotalhours > 0) {
+      queryParams.append("minTotalhours", timeSheetOptions.minTotalhours);
+    }
+    if (timeSheetOptions.maxTotalhours != null && timeSheetOptions.maxTotalhours < 100000) {
+      queryParams.append("maxTotalhours", timeSheetOptions.maxTotalhours);
+    }
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
+
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+      "userid"
+    )}/1/timesheet-logs${queryString ? `?${queryString}` : ""}`;
+    setIsTimesheetFilterApplied(!!queryString);
+
+    try {
+      const response = await axios.get(url, Authorization_header());
+      setTimesheets(response?.data?.data?.list);
+      setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
+      setTimeSheetSortFields(response?.data?.data?.appliedSort);
+      setLoading(false);
+    } catch (error) {
+      console.error("error", error);
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+      setLoading(false);
+      console.error(error);
+    }
+  };
+
+  const fetchTimesheets = async (options = {}) => {
+    setLoading(true);
+    setTimeSheetOptions(options);
+    const queryParams = new URLSearchParams();
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+    if (options.accountingYear || timesheetFilterState.accountingYear.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(options.accountingYear || timesheetFilterState.accountingYear)
+      );
+    if (options.status || timesheetFilterState.status?.length > 0)
+      queryParams.append(
+        "status",
+        JSON.stringify(options.status || timesheetFilterState.status)
+      );
+    if (options.uploadedBy || timesheetFilterState.uploadedBy?.length > 0)
+      queryParams.append(
+        "UploadedBy",
+        JSON.stringify(options.uploadedBy || timesheetFilterState.uploadedBy)
+      );
+    if (options.minTotalhours != null && options.minTotalhours > 0) {
+      queryParams.append("minTotalhours", options.minTotalhours);
+    }
+    if (options.maxTotalhours != null && options.maxTotalhours < 100000) {
+      queryParams.append("maxTotalhours", options.maxTotalhours);
+    }
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
 
@@ -69,7 +176,9 @@ export const TimesheetProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setTimesheets(response?.data?.data);
+      setTimesheets(response?.data?.data?.list);
+      setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
+      setTimeSheetSortFields(response?.data?.data?.appliedSort);
       setLoading(false);
     } catch (error) {
       console.error("error", error);
@@ -95,7 +204,11 @@ export const TimesheetProvider = ({ children }) => {
         setIsTimesheetFilterApplied,
         currentState,
         setCurrentState,
-        loading
+        timeSheetSort,
+        loading,
+        getTimeSheetsortParams,
+        timeSheetFilterFields,
+        timeSheetSortFields
       }}
     >
       {children}

@@ -16,9 +16,11 @@ import { BaseURL } from "../../constants/Baseurl";
 import { ProjectContext } from "../../context/ProjectContext";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
 import CompanySelector from "../FilterComponents/CompanySelector";
+import ActionButton from "../FilterComponents/ActionButton";
+import { ClientContext } from "../../context/ClientContext";
 // import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 
-function CompanyFilters({ clientData, getCompanySortParams }) {
+function CompanyFilters({ clientData, getCompanySortParams, companySort }) {
   const {
     projectFilterState,
     setProjectFilterState,
@@ -31,8 +33,9 @@ function CompanyFilters({ clientData, getCompanySortParams }) {
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 
+
   useEffect(() => {
-    getCompanySortParams({sortField: sortField, sortOrder: sortOrder})
+    getCompanySortParams({ sortField: sortField, sortOrder: sortOrder })
   }, [sortField, sortOrder])
 
   useEffect(() => {
@@ -115,7 +118,7 @@ function CompanyFilters({ clientData, getCompanySortParams }) {
         company={company}
         setCompany={setCompany}
       />
-      
+
       <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
 
       {/* Expandable Sorts Section */}
@@ -132,7 +135,7 @@ function CompanyFilters({ clientData, getCompanySortParams }) {
           <FormControl
             fullWidth
             margin="normal"
-            variant="outlined" // To match existing MUI styling of similar dropdowns
+          // variant="outlined" // To match existing MUI styling of similar dropdowns
           >
             <InputLabel>Sort Field</InputLabel>
             <Select
@@ -146,6 +149,7 @@ function CompanyFilters({ clientData, getCompanySortParams }) {
               <MenuItem value="totalExpense">Total Expense</MenuItem>
               <MenuItem value="rndExpense">R&D Expense</MenuItem>
               <MenuItem value="rndPotential">R&D Potential</MenuItem>
+              <MenuItem value="totalProjects">Total Projects</MenuItem>
             </Select>
           </FormControl>
 
@@ -166,7 +170,14 @@ function CompanyFilters({ clientData, getCompanySortParams }) {
               <MenuItem value="descending">Descending</MenuItem>
             </Select>
           </FormControl>
+          {/* <Box sx={{display: "flex", justifyContent: "flex-end", padding: "0%"}}>
+          <ActionButton 
+              label="Apply"
+              color="#00A398"
+              onClick={companySort} />
+        </Box> */}
         </AccordionDetails>
+
       </Accordion>
     </Box>
   );

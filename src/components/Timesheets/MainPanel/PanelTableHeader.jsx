@@ -5,6 +5,7 @@ const headerCellStyle = {
   fontSize: "12px",
   // fontWeight: 600,
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   whiteSpace: "nowrap",
   px: 1,
   py: 0.5,

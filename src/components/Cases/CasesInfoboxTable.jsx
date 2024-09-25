@@ -113,16 +113,25 @@ function CaseInfoboxTable({ currencySymbol, currency }) {
             <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell}>
-                  {(detailedCase?.totalEfforts !== null && detailedCase?.totalEfforts !== undefined && detailedCase?.totalEfforts !== NaN) ? new Intl.NumberFormat('en-US').format(detailedCase?.totalEfforts) : ``}
+                  {detailedCase?.totalEfforts != null ?
+                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalEfforts) : ""}
                 </TableCell>
+
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalCosts !== null && currencySymbol}{" "}{detailedCase?.totalCosts !== null && detailedCase?.totalCosts !== undefined && detailedCase?.totalCosts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalCosts) : ``}
+                  {detailedCase?.totalCosts != null && `${currencySymbol} `}
+                  {detailedCase?.totalCosts != null ?
+                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalCosts) : ""}
                 </TableCell>
+
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDEfforts !== null && detailedCase?.totalRnDEfforts !== undefined && detailedCase?.totalRnDEfforts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDEfforts) : ``}
+                  {detailedCase?.totalRnDEfforts != null ?
+                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalRnDEfforts) : ""}
                 </TableCell>
+
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalRnDCosts !== null && currencySymbol}{" "}{detailedCase?.totalRnDCosts !== null && detailedCase?.totalRnDCosts !== undefined && detailedCase?.totalRnDCosts !== NaN ? new Intl.NumberFormat('en-US').format(detailedCase?.totalRnDCosts) : ``}
+                  {detailedCase?.totalRnDCosts != null && `${currencySymbol} `}
+                  {detailedCase?.totalRnDCosts != null ?
+                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalRnDCosts) : ""}
                 </TableCell>
               </TableRow>
             </TableBody>
