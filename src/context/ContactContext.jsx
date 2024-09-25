@@ -85,7 +85,8 @@ export const ContactProvider = ({ children }) => {
         toast.error("Session expired, you need to login again");
         logout();
       } else {
-        toast.error("Error in fetching Employee data");
+        // toast.error("Error in fetching Employee data");
+        console.error(error);
       }
       setLoading(false);
     }
