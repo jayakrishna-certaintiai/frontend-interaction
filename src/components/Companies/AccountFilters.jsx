@@ -11,7 +11,10 @@ import {
     Drawer,
     IconButton,
     InputBase,
-    InputAdornment
+    InputAdornment,
+    Snackbar,
+    Alert,
+    Switch
 } from "@mui/material";
 import { useState, useEffect, useContext } from "react";
 import SearchIcon from "@mui/icons-material/Search";
@@ -150,10 +153,10 @@ const styles = {
     inputStyle: {
         borderRadius: "20px",
         width: "90%",
-        height: "40px",
+        height: "37px",
         border: "1px solid #9F9F9F",
-        mr: 2,
-        mt: 1,
+        mt: 2,
+        ml: 1.5,
     },
 };
 
@@ -180,10 +183,21 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
+    const [snackbarOpen, setSnackbarOpen] = useState(false);
+    const [snackbarMessage, setSnackbarMessage] = useState("");
+    const [sendInteractions, setAutoSendInteraction] = useState(0);
+    const [showAutoSendInteraction, setShowAutoSendInteraction] = useState(false);
+    const handleAutoSendToggle = () => {
+        setAutoSendInteraction(prev => (prev === 0 ? 1 : 0));
+    };
+
+    const handleSnackbarClose = () => {
+        setSnackbarOpen(false);
+    };
 
     const [searchTerm, setSearchTerm] = useState('');
-    const [filteredLabels, setFilteredLabels] = useState([]);
     const filterFields = [
+        { label: 'Auto Send Interaction' },
         { label: 'Billing Country' },
         { label: 'Email Address' },
         { label: 'Phone' },
@@ -352,6 +366,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
             setShowProjectsCount(false);
             setShowTotalProjectCost(false);
             setShowRnDCost(false);
+            setShowAutoSendInteraction(false);
         }
     }, [clearClientFilterTrigger]);
     let clientOptions;
@@ -423,6 +438,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     const applyFilters = () => {
         const filters = {
             ...(company && { company }),
+            sendInteractions,
             ...(billingCountry.length > 0 && { billingCountry }),
             ...(emails.length > 0 && { emails }),
             ...(phones.length > 0 && { phones }),
@@ -496,42 +512,83 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                         <Box key={index}>
                                             <FormControlLabel
                                                 control={
-                                                    <Checkbox
-                                                        checked={field.label === 'Billing Country' ? showBillingCountry :
-                                                            field.label === 'Email Address' ? showEmails :
-                                                                field.label === 'Phone' ? showPhones :
-                                                                    field.label === 'Primary Contacts' ? showPrimaryContacts :
-                                                                        field.label === 'No. Of Projects' ? showProjectsCount :
-                                                                            field.label === 'Total Expense' ? showTotalProjectCost :
-                                                                                field.label === 'R&D Expense' ? showRnDCost :
-                                                                                    false}
-                                                        onChange={() => {
-                                                            if (field.label === 'Billing Country') {
-                                                                setShowBillingCountry(prev => !prev);
-                                                            } else if (field.label === 'Email Address') {
-                                                                setShowEmails(prev => !prev);
-                                                            } else if (field.label === 'Phone') {
-                                                                setShowPhones(prev => !prev);
-                                                            } else if (field.label === 'Primary Contacts') {
-                                                                setShowPrimaryContacts(prev => !prev);
-                                                            } else if (field.label === 'No. Of Projects') {
-                                                                setShowProjectsCount(prev => !prev);
-                                                            } else if (field.label === 'Total Expense') {
-                                                                setShowTotalProjectCost(prev => !prev);
-                                                            } else if (field.label === 'R&D Expense') {
-                                                                setShowRnDCost(prev => !prev);
+                                                    <>
+                                                        <Checkbox
+                                                            checked={
+                                                                field.label === "Auto Send Interaction"
+                                                                    ? showAutoSendInteraction
+                                                                    : field.label === "Billing Country"
+                                                                        ? showBillingCountry
+                                                                        : field.label === "Email Address"
+                                                                            ? showEmails
+                                                                            : field.label === "Phone"
+                                                                                ? showPhones
+                                                                                : field.label === "Primary Contacts"
+                                                                                    ? showPrimaryContacts
+                                                                                    : field.label === "No. Of Projects"
+                                                                                        ? showProjectsCount
+                                                                                        : field.label === "Total Expense"
+                                                                                            ? showTotalProjectCost
+                                                                                            : field.label === "R&D Expense"
+                                                                                                ? showRnDCost
+                                                                                                : false
                                                             }
+                                                            onChange={() => {
+                                                                if (field.label === "Auto Send Interaction") {
+                                                                    setShowAutoSendInteraction((prev) => !prev);
+                                                                } else if (field.label === "Billing Country") {
+                                                                    setShowBillingCountry((prev) => !prev);
+                                                                } else if (field.label === "Email Address") {
+                                                                    setShowEmails((prev) => !prev);
+                                                                } else if (field.label === "Phone") {
+                                                                    setShowPhones((prev) => !prev);
+                                                                } else if (field.label === "Primary Contacts") {
+                                                                    setShowPrimaryContacts((prev) => !prev);
+                                                                } else if (field.label === "No. Of Projects") {
+                                                                    setShowProjectsCount((prev) => !prev);
+                                                                } else if (field.label === "Total Expense") {
+                                                                    setShowTotalProjectCost((prev) => !prev);
+                                                                } else if (field.label === "R&D Expense") {
+                                                                    setShowRnDCost((prev) => !prev);
+                                                                }
+                                                            }}
+                                                            sx={{
+                                                                "&.Mui-checked": {
+                                                                    color: "#00A398",
+                                                                },
+                                                                "& .MuiSvgIcon-root": {
+                                                                    fontSize: 20,
+                                                                },
+                                                            }}
+                                                        />
 
-                                                        }}
-                                                        sx={{
-                                                            '&.Mui-checked': {
-                                                                color: '#00A398',
-                                                            },
-                                                            '& .MuiSvgIcon-root': {
-                                                                fontSize: 20,
-                                                            },
-                                                        }}
-                                                    />
+                                                        {field.label === "Auto Send Interaction" && (
+                                                            <Collapse in={showAutoSendInteraction}>
+                                                                <div style={{ marginTop: '2.5rem', marginRight: '-9rem', marginLeft: "35px", marginBottom: "-15px" }}>
+                                                                    <span style={{ fontSize: '0.9rem' }}>Off</span>
+                                                                    <Switch
+                                                                        checked={sendInteractions === 1}
+                                                                        onChange={handleAutoSendToggle}
+                                                                        sx={{
+                                                                            "& .MuiSwitch-track": {
+                                                                                backgroundColor: sendInteractions === 1 ? "#FD5707" : "#cccccc",
+                                                                            },
+                                                                            "& .MuiSwitch-thumb": {
+                                                                                backgroundColor: sendInteractions === 1 ? "#FD5707" : "#ffffff",
+                                                                            },
+                                                                            "& .MuiSwitch-switchBase.Mui-checked": {
+                                                                                color: "#FD5707",
+                                                                            },
+                                                                            "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
+                                                                                backgroundColor: "#FD5707",
+                                                                            },
+                                                                        }}
+                                                                    />
+                                                                    <span style={{ fontSize: "0.9rem" }}>On</span>
+                                                                </div>
+                                                            </Collapse>
+                                                        )}
+                                                    </>
                                                 }
                                                 label={field.label}
                                             />

@@ -128,7 +128,9 @@ export const ClientProvider = ({ children }) => {
     setClientFilterOptions(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
-
+    if (options.sendInteractions != null) {
+      queryParams.append("sendInteractions", options.sendInteractions);
+    }
     if (options.billingCountry && Array?.isArray(options.billingCountry) && options.billingCountry.length > 0) {
       queryParams.append("billingCountries", JSON.stringify(options.billingCountry));
     }
