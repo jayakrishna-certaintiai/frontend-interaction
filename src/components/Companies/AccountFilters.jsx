@@ -183,18 +183,11 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
-    const [snackbarOpen, setSnackbarOpen] = useState(false);
-    const [snackbarMessage, setSnackbarMessage] = useState("");
     const [sendInteractions, setAutoSendInteraction] = useState(0);
     const [showAutoSendInteraction, setShowAutoSendInteraction] = useState(false);
     const handleAutoSendToggle = () => {
         setAutoSendInteraction(prev => (prev === 0 ? 1 : 0));
     };
-
-    const handleSnackbarClose = () => {
-        setSnackbarOpen(false);
-    };
-
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
         { label: 'Auto Send Interaction' },
@@ -420,6 +413,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
         setEmails([]);
         setPhones([]);
         setPrimaryContacts([]);
+        setSearchTerm('');
         setClientFilters({
             ...clientFilters,
             billingCountry: [],
@@ -488,6 +482,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                 <SearchIcon />
                             </InputAdornment>
                         }
+                        value={searchTerm}
                         onChange={handleSearchInputChange}
                         sx={styles.inputStyle}
                     />
