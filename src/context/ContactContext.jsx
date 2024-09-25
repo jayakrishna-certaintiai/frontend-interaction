@@ -51,11 +51,21 @@ export const ContactProvider = ({ children }) => {
   const getContactData = async () => {
     const queryParams = new URLSearchParams();
     setLoading(true);
-    contactFilterOptions?.companyIds && queryParams.append("companyIds", JSON.stringify(contactFilterOptions.companyIds));
-    contactFilterOptions?.employementType && queryParams.append("employementType", contactFilterOptions.employementType);
+    if (contactFilterOptions.companyIds) queryParams.append("companyIds", JSON.stringify(contactFilterOptions.companyIds));
+    if (contactFilterOptions.employementType) queryParams.append("employementType", contactFilterOptions.employementType);
+    if (contactFilterOptions.companyId && contactFilterOptions.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(contactFilterOptions.companyId));
+
+    if (contactFilterOptions.employeeTitles && contactFilterOptions.employeeTitles.length > 0)
+      queryParams.append("employeeTitles", JSON.stringify(contactFilterOptions.employeeTitles));
+
+    if (contactFilterOptions.phones && contactFilterOptions.phones.length > 0)
+      queryParams.append("phones", JSON.stringify(contactFilterOptions.phones));
     currentState === "Recently Viewed" && queryParams.append("recentlyViewed", true);
-    sortParams?.sortField && queryParams.append("sortField", sortParams?.sortField);
-    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams?.sortOrder);
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
     const queryString = queryParams.toString();
     const finalQueryString = queryString ? `${queryString}` : "";
 
