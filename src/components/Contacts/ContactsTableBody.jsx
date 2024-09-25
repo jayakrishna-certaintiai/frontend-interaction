@@ -63,6 +63,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             {/* <TableCell sx={cellStyle}>
               {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
             </TableCell> */}
+            
             <ContactTableCell
               id={row?.contactId}
               name={

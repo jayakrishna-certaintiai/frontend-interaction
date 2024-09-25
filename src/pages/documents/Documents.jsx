@@ -85,7 +85,7 @@ const styleConstants = {
 };
 const documentType = ["SOW", "Technical Documents"];
 
-function Documents(page, documentType = "", onApplyFilters) {
+function Documents(page, onApplyFilters) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);

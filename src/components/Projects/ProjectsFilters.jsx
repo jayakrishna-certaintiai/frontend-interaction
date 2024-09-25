@@ -14,8 +14,11 @@ import {
   Checkbox,
   Collapse,
   TextField,
+  InputBase,
+  InputAdornment,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import { BaseURL } from "../../constants/Baseurl";
@@ -126,6 +129,36 @@ const styles = {
   clearButton: {
     color: "#9F9F9F",
   },
+  searchBox: {
+    mt: 1,
+    alignItems: "center",
+    display: "flex",
+    p: 1,
+    pl: 2,
+    width: "115%"
+  },
+  inputBase: {
+    borderRadius: "20px",
+    width: "80%",
+    height: "35px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIcon: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+  inputStyle: {
+    borderRadius: "20px",
+    width: "90%",
+    height: "37px",
+    border: "1px solid #9F9F9F",
+    mt: 2,
+    ml: 1.5,
+  },
 };
 
 function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, getProjectSortParams, projectSort }) {
@@ -158,6 +191,22 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   const [showTotalExpense, setShowTotalExpense] = useState(false);
   const [showRnDExpense, setShowRnDExpense] = useState(false);
   const [showRnDPotential, setShowRnDPotential] = useState(false);
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const filterFields = [
+    { label: 'Account' },
+    { label: 'Fiscal year' },
+    { label: 'SPOC Name' },
+    { label: 'SPOC Email' },
+    { label: 'Total Expense' },
+    { label: 'R&D Expense' },
+    { label: 'R&D Potential' },
+  ];
+
+  const handleSearchInputChange = (event) => {
+    const value = event.target.value.toLowerCase();
+    setSearchTerm(value);
+  };
 
   useEffect(() => {
     if (open) {
@@ -220,7 +269,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   }, [company, clientList]);
 
   useEffect(() => {
-    console.log(projectFilterState);
+
   }, [projectFilterState])
 
   useEffect(() => {
@@ -372,6 +421,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     setAccYear([]);
     setSpocName([]);
     setSpocEmail([]);
+    setSearchTerm('');
     setProjectFilterState({
       companyId: [],
       portfolioId: [],
@@ -434,6 +484,20 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
             <CancelIcon />
           </IconButton> */}
         </Box>
+        <Box>
+          <InputBase
+            type="text"
+            placeholder="Search Field Here..."
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            }
+            value={searchTerm}
+            onChange={handleSearchInputChange}
+            sx={styles.inputStyle}
+          />
+        </Box>
         <Box sx={styles.accordion}>
           <Accordion
             sx={{
@@ -447,271 +511,221 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
             expanded={isAccordionOpen}
           >
             <AccordionDetails sx={styles.accordionDetails}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showCompany}
-                    onChange={() => setShowCompany(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': { color: '#00A398' },
-                      '& .MuiSvgIcon-root': { fontSize: 20 },
-                    }}
-                  />
-                }
-                label="Account"
-              />
-              <Collapse in={showCompany}>
-                <CompanySelector
-                  clientList={clientList}
-                  company={company}
-                  setCompany={setCompany}
-                />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showAccountingYear}
-                    onChange={() => setShowAccountingYear(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Fiscal year"
-              />
-              <Collapse in={showAccountingYear}>
-                <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showSpocName}
-                    onChange={() => setShowSpocName(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="SPOC Name"
-              />
-              <Collapse in={showSpocName}>
-                <SpocNameFilters
-                  spocName={spocName}
-                  spocNameList={spocNameList}
-                  setSpocName={setSpocName}
-                />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showSpocEmail}
-                    onChange={() => setShowSpocEmail(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="SPOC Email"
-              />
-              <Collapse in={showSpocEmail}>
-                <SpocEmailFilters
-                  spocEmail={spocEmail}
-                  spocEmailList={spocEmailList}
-                  setSpocEmail={setSpocEmail}
-                />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showTotalExpense}
-                    onChange={() => setShowTotalExpense(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Total Expense"
-              />
-              <Collapse in={showTotalExpense}>
-                {/* <Box display="flex" flexDirection="column" gap={3}> */}
-                <Box display="flex" gap={3}>
-                  <TextField
-                    name="min"
-                    type="number"
-                    // value={projectFilterState?.totalExpense[0] || ''}
-                    value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[0] : ''}
-                    onChange={handleFilterChange({ field: "totalExpense", scale: "min" })}
-                    placeholder="Min Value"
-                    fullWidth
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                    InputLabelProps={{
-                      style: { width: '100%', marginTop: "-10px" },
-                    }}
-                    error={!!positiveNumberError}
-                    helperText={positiveNumberError || ""}
-                    FormHelperTextProps={{
-                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
-                    }}
-                    sx={{ padding: '0px' }}
-                  />
-                  <TextField
-                    name="max"
-                    type="number"
-                    value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[1] : ''}
-                    onChange={handleFilterChange({ field: "totalExpense", scale: "max" })}
-                    fullWidth
-                    placeholder="Max Value"
-                    sx={{ marginRight: "10px" }}
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                  // error={!!positiveNumberError}
-                  // helperText={positiveNumberError || ""}
-                  />
-                </Box>
+              <Box>
+                {filterFields
+                  .filter(field => field.label.toLowerCase().includes(searchTerm))
+                  .map((field, index) => (
+                    <Box key={index}>
+                      <FormControlLabel
+                        control={
+                          <>
+                            <Checkbox
+                              checked={
+                                field.label === "Account"
+                                  ? showCompany
+                                  : field.label === "Fiscal year"
+                                    ? showAccountingYear
+                                    : field.label === "SPOC Name"
+                                      ? showSpocName
+                                      : field.label === "SPOC Email"
+                                        ? showSpocEmail
+                                        : field.label === "Total Expense"
+                                          ? showTotalExpense
+                                          : field.label === "R&D Expense"
+                                            ? showRnDExpense
+                                            : field.label === "R&D Potential"
+                                              ? showRnDPotential
+                                              : false
+                              }
+                              onChange={() => {
+                                if (field.label === "Account") {
+                                  setShowCompany((prev) => !prev);
+                                } else if (field.label === "Fiscal year") {
+                                  setShowAccountingYear((prev) => !prev);
+                                } else if (field.label === "SPOC Name") {
+                                  setShowSpocName((prev) => !prev);
+                                } else if (field.label === "SPOC Email") {
+                                  setShowSpocEmail((prev) => !prev);
+                                } else if (field.label === "Total Expense") {
+                                  setShowTotalExpense((prev) => !prev);
+                                } else if (field.label === "R&D Expense") {
+                                  setShowRnDExpense((prev) => !prev);
+                                } else if (field.label === "R&D Potential") {
+                                  setShowRnDPotential((prev) => !prev);
+                                }
+                              }}
+                              sx={{
+                                "&.Mui-checked": {
+                                  color: "#00A398",
+                                },
+                                "& .MuiSvgIcon-root": {
+                                  fontSize: 20,
+                                },
+                              }}
+                            />
+                          </>
+                        }
+                        label={field.label}
+                      />
+                      {field.label === 'Account' && (
+                        <Collapse in={showCompany}>
+                          <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
+                        </Collapse>
+                      )}
+                      {field.label === 'Fiscal year' && (
+                        <Collapse in={showAccountingYear}>
+                          <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+                        </Collapse>
+                      )}
+                      {field.label === 'SPOC Name' && (
+                        <Collapse in={showSpocName}>
+                          <SpocNameFilters
+                            spocName={spocName}
+                            spocNameList={spocNameList}
+                            setSpocName={setSpocName}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'SPOC Email' && (
+                        <Collapse in={showSpocEmail}>
+                          <SpocEmailFilters
+                            spocEmail={spocEmail}
+                            spocEmailList={spocEmailList}
+                            setSpocEmail={setSpocEmail}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Total Expense' && (
+                        <Collapse in={showTotalExpense}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[0] : ''}
+                              onChange={handleFilterChange({ field: "totalExpense", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!positiveNumberError}
+                              helperText={positiveNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[1] : ''}
+                              onChange={handleFilterChange({ field: "totalExpense", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                          </Box>
 
-                {projectsCountError && (
-                  <Typography color="error" variant="body2">
-                    {projectsCountError}
-                  </Typography>
-                )}
-                {/* </Box> */}
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showRnDExpense}
-                    onChange={() => setShowRnDExpense(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="R&D Expense"
-              />
-              <Collapse in={showRnDExpense}>
-                <Box display="flex" gap={3}>
-                  <TextField
-                    name="min"
-                    type="number"
-                    value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[0] : ''}
-                    onChange={handleFilterChange({ field: "rndExpense", scale: "min" })}
-                    placeholder="Min Value"
-                    fullWidth
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                    InputLabelProps={{
-                      style: { width: '100%', marginTop: "-10px" },
-                    }}
-                    error={!!positiveNumberError}
-                    helperText={positiveNumberError || ""}
-                    FormHelperTextProps={{
-                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
-                    }}
-                    sx={{ padding: '0px' }}
-                  />
-                  <TextField
-                    name="max"
-                    type="number"
-                    value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[1] : ''}
-                    onChange={handleFilterChange({ field: "rndExpense", scale: "max" })}
-                    fullWidth
-                    placeholder="Max Value"
-                    sx={{ marginRight: "10px" }}
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                  />
-                </Box>
-                {projectsCountError && (
-                  <Typography color="error" variant="body2">
-                    {projectsCountError}
-                  </Typography>
-                )}
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showRnDPotential}
-                    onChange={() => setShowRnDPotential(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="R&D Potential"
-              />
-              <Collapse in={showRnDPotential}>
-                <Box display="flex" gap={3}>
-                  <TextField
-                    name="min"
-                    type="number"
-                    value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[0] : ''}
-                    onChange={handleFilterChange({ field: "rndPotential", scale: "min" })}
-                    placeholder="Min Value"
-                    fullWidth
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                    error={!!positiveNumberError}
-                    helperText={positiveNumberError || ""}
-                    FormHelperTextProps={{
-                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
-                    }}
-                    sx={{ padding: '0px' }}
-                  />
-                  <TextField
-                    name="max"
-                    type="number"
-                    value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[1] : ''}
-                    onChange={handleFilterChange({ field: "rndPotential", scale: "max" })}
-                    fullWidth
-                    placeholder="Max Value"
-                    sx={{ marginRight: "10px" }}
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                  />
-                </Box>
-                {projectsCountError && (
-                  <Typography color="error" variant="body2">
-                    {projectsCountError}
-                  </Typography>
-                )}
-              </Collapse>
+                          {projectsCountError && (
+                            <Typography color="error" variant="body2">
+                              {projectsCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+                      {field.label === 'R&D Expense' && (
+                        <Collapse in={showRnDExpense}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[0] : ''}
+                              onChange={handleFilterChange({ field: "rndExpense", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!positiveNumberError}
+                              helperText={positiveNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[1] : ''}
+                              onChange={handleFilterChange({ field: "rndExpense", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                          </Box>
+                          {projectsCountError && (
+                            <Typography color="error" variant="body2">
+                              {projectsCountError}
+                            </Typography>
+                          )}
+                        </Collapse>
+                      )}
+                      {field.label === 'R&D Potential' && (
+                        <Collapse in={showRnDPotential}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[0] : ''}
+                              onChange={handleFilterChange({ field: "rndPotential", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!positiveNumberError}
+                              helperText={positiveNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[1] : ''}
+                              onChange={handleFilterChange({ field: "rndPotential", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                          </Box>
+                          {projectsCountError && (
+                            <Typography color="error" variant="body2">
+                              {projectsCountError}
+                            </Typography>
+                          )}
+                        </Collapse>
+                      )}
+                    </Box>
+                  ))}
+              </Box>
             </AccordionDetails>
           </Accordion>
         </Box>

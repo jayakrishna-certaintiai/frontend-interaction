@@ -3,6 +3,9 @@ import { InputLabel, Box, Typography } from "@mui/material";
 import CustomAutocomplete from "../../Common/CustomAutocomplete";
 
 const DocumentTypeSelect = ({ docType, doc, setDoc, disabled, error }) => {
+  // Check if docType is an array; if not, default to an empty array
+  const options = Array.isArray(docType) ? docType : [];
+
   return (
     <Box>
       <InputLabel
@@ -18,7 +21,7 @@ const DocumentTypeSelect = ({ docType, doc, setDoc, disabled, error }) => {
       <CustomAutocomplete
         label=""
         placeholder="Select Document Type"
-        options={docType?.map((doc) => doc) ?? []}
+        options={options?.map((doc) => doc) ?? []}
         value={doc}
         onChange={(event, newValue) => {
           setDoc(newValue ?? "");

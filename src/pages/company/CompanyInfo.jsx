@@ -185,7 +185,7 @@ function CompanyInfo() {
           "userid"
         )}/${companyId}/get-contacts-by-company`, Authorization_header()
       );
-      setCompanyContacts(response2.data.data);
+      setCompanyContacts(response2?.data?.data);
     } catch (error) {
       console.error(error);
     }
@@ -198,7 +198,7 @@ function CompanyInfo() {
           "userid"
         )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header()
       );
-      setCompanyProjects(response3.data.data);
+      setCompanyProjects(response3?.data?.data?.list);
     } catch (error) {
       console.error(error);
     }
@@ -254,7 +254,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     if (companyId) {
-      console.log("company fetcdoc", companyId);
+ 
 
       // Check if companyId is not null or undefined
       fetchDocuments({

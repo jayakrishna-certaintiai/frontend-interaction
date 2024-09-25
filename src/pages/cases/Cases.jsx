@@ -13,8 +13,6 @@ import { CaseContext } from "../../context/CaseContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { HiFilter } from "react-icons/hi";
-import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
-import ContactFilters from "../../components/Contacts/ContactFilters";
 import CaseFilter from "../../components/Cases/CaseFilter";
 
 const tableData = {
@@ -221,7 +219,7 @@ function Cases(page, documentType = "", onApplyFilters) {
     if (shouldFetchWithFiltersCase) {
       let caseOptions = {
         ...(caseFilterState?.companyId?.length > 0 && {
-          client: caseFilterState?.companyId,
+          companyIds: caseFilterState?.companyId,
         }),
         ...(caseFilterState.countryName?.length > 0 && {
           countryName: caseFilterState.countryName,

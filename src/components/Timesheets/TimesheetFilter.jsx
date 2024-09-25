@@ -14,8 +14,11 @@ import {
   Checkbox,
   Collapse,
   TextField,
+  InputBase,
+  InputAdornment,
 } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
+import SearchIcon from "@mui/icons-material/Search";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import MonthSelector from "../FilterComponents/MonthSelector.";
@@ -33,6 +36,7 @@ import SpocNameFilters from "../FilterComponents/SpocNameFilters";
 import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 import StatusFilter from "../FilterComponents/StatusFilter";
 import UploadedBy from "../FilterComponents/UploadedBy";
+import InputBox from "../Common/InputBox";
 
 const triangleStyle = {
   display: 'inline-block',
@@ -127,6 +131,36 @@ const styles = {
   clearButton: {
     color: "#9F9F9F",
   },
+  searchBox: {
+    mt: 1,
+    alignItems: "center",
+    display: "flex",
+    p: 1,
+    pl: 2,
+    width: "115%"
+  },
+  inputBase: {
+    borderRadius: "20px",
+    width: "80%",
+    height: "35px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIcon: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+  inputStyle: {
+    borderRadius: "20px",
+    width: "90%",
+    height: "37px",
+    border: "1px solid #9F9F9F",
+    mt: 2,
+    ml: 1.5,
+  },
 };
 
 function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTimeSheetSortParams, TimeSheetSort }) {
@@ -149,11 +183,29 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
   const [uploadedBy, setUploadedBy] = useState(timesheetFilterState.uploadedBy || []);
   const [uploadedByList, setUploadedByList] = useState([]);
   const [showUploadedBy, setShowUploadedBy] = useState(false);
+  const [uploadedOn, setUploadedOn] = useState(timesheetFilterState.uploadedOn || []);
+  const [uploadedOnList, setUploadedOnList] = useState([]);
+  const [showUploadedOn, setShowUploadedOn] = useState(false);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [showTotalHours, setShowTotalHours] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const [projectsCountError, setProjectsCountError] = useState('');
   const [positiveNumberError, setPositiveNumberError] = useState('');
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const filterFields = [
+    { label: 'Account' },
+    { label: 'Fiscal Year' },
+    { label: 'Status' },
+    { label: 'Uploaded By' },
+    { label: 'Total Hours' },
+    // { label: 'Uploaded On' },
+  ];
+
+  const handleSearchInputChange = (event) => {
+    const value = event.target.value.toLowerCase();
+    setSearchTerm(value);
+  };
 
   useEffect(() => {
     if (open) {
@@ -255,7 +307,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
       const url = `${BaseURL}/api/v1/timesheets/get-timesheet-filter-values`;
       const response = await axios.get(url, Authorization_header());
       const data = response?.data?.data || {};
-      console.log(" timee Fetched data:", data);
+  
       setCompany(data?.companyIds || []);
       setStatusList(data?.status || []);
       setUploadedByList(data?.uploadedBy || []);
@@ -299,6 +351,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
     setAccYear([]);
     setStatus([]);
     setUploadedBy([]);
+    setSearchTerm('');
     setTimesheetFilterState({
       companyId: [],
       accountingYear: [],
@@ -331,7 +384,9 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
 
     fetchTimesheets(filters);
   };
-
+  const handleDateChange = (event) => {
+    setUploadedOn(event.target.value);
+  };
   return (
     <Drawer
       anchor="left"
@@ -350,6 +405,20 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
             <CancelIcon />
           </IconButton> */}
         </Box>
+        <Box>
+          <InputBase
+            type="text"
+            placeholder="Search Field Here..."
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            }
+            value={searchTerm}
+            onChange={handleSearchInputChange}
+            sx={styles.inputStyle}
+          />
+        </Box>
         <Box sx={styles.accordion}>
           <Accordion
             sx={{
@@ -363,157 +432,151 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
             expanded={isAccordionOpen}
           >
             <AccordionDetails sx={styles.accordionDetails}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showCompany}
-                    onChange={() => setShowCompany(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': { color: '#00A398' },
-                      '& .MuiSvgIcon-root': { fontSize: 20 },
-                    }}
-                  />
-                }
-                label="Account"
-              />
-              <Collapse in={showCompany}>
-                <CompanySelector
-                  clientList={clientList}
-                  company={company}
-                  setCompany={setCompany}
-                />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showAccountingYear}
-                    onChange={() => setShowAccountingYear(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Fiscal year"
-              />
-              <Collapse in={showAccountingYear}>
-                <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showStatus}
-                    onChange={() => setShowStatus(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Status"
-              />
-              <Collapse in={showStatus}>
-                <StatusFilter
-                  status={status}
-                  statusList={statusList}
-                  setStatus={setStatus}
-                />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showUploadedBy}
-                    onChange={() => setShowUploadedBy(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Uploaded By"
-              />
-              <Collapse in={showUploadedBy}>
-                <UploadedBy
-                  uploadedBy={uploadedBy}
-                  uploadedByList={uploadedByList}
-                  setUploadedBy={setUploadedBy}
-                />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showTotalHours}
-                    onChange={() => setShowTotalHours(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Total Hours"
-              />
-              <Collapse in={showTotalHours}>
-                {/* <Box display="flex" flexDirection="column" gap={3}> */}
-                <Box display="flex" gap={3}>
-                  <TextField
-                    name="min"
-                    type="number"
-                    value={timesheetFilterState.totalhours[0] || ''}
-                    onChange={handleFilterChange({ field: "totalhours", scale: "min" })}
-                    placeholder="Min Value"
-                    fullWidth
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                    InputLabelProps={{
-                      style: { width: '100%', marginTop: "-10px" },
-                    }}
-                    error={!!positiveNumberError}
-                    helperText={positiveNumberError || ""}
-                    FormHelperTextProps={{
-                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
-                    }}
-                    sx={{ padding: '0px' }}
-                  />
-                  <TextField
-                    name="max"
-                    type="number"
-                    value={timesheetFilterState.totalhours[1] || ''}
-                    onChange={handleFilterChange({ field: "totalhours", scale: "max" })}
-                    fullWidth
-                    placeholder="Max Value"
-                    sx={{ marginRight: "10px" }}
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                  // error={!!positiveNumberError}
-                  // helperText={positiveNumberError || ""}
-                  />
-                </Box>
+              <Box>
+                {filterFields
+                  .filter(field => field.label.toLowerCase().includes(searchTerm))
+                  .map((field, index) => (
+                    <Box key={index}>
+                      <FormControlLabel
+                        control={
+                          <>
+                            <Checkbox
+                              checked={
+                                field.label === "Account"
+                                  ? showCompany
+                                  : field.label === "Fiscal Year"
+                                    ? showAccountingYear
+                                    : field.label === "Status"
+                                      ? showStatus
+                                      : field.label === "Uploaded By"
+                                        ? showUploadedBy
+                                        : field.label === "Total Hours"
+                                          ? showTotalHours
+                                          : field.label === "Uploaded On"
+                                            ? showUploadedOn
+                                            : false
+                              }
+                              onChange={() => {
+                                if (field.label === "Account") {
+                                  setShowCompany((prev) => !prev);
+                                } else if (field.label === "Fiscal Year") {
+                                  setShowAccountingYear((prev) => !prev);
+                                } else if (field.label === "Status") {
+                                  setShowStatus((prev) => !prev);
+                                } else if (field.label === "Uploaded By") {
+                                  setShowUploadedBy((prev) => !prev);
+                                } else if (field.label === "Total Hours") {
+                                  setShowTotalHours((prev) => !prev);
+                                } else if (field.label === "Uploaded On") {
+                                  setShowUploadedOn((prev) => !prev);
+                                }
+                              }}
+                              sx={{
+                                "&.Mui-checked": {
+                                  color: "#00A398",
+                                },
+                                "& .MuiSvgIcon-root": {
+                                  fontSize: 20,
+                                },
+                              }}
+                            />
+                          </>
+                        }
+                        label={field.label}
+                      />
+                      {field.label === 'Account' && (
+                        <Collapse in={showCompany}>
+                          <CompanySelector
+                            clientList={clientList}
+                            company={company}
+                            setCompany={setCompany}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Fiscal Year' && (
+                        <Collapse in={showAccountingYear}>
+                          <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+                        </Collapse>
+                      )}
+                      {field.label === 'Status' && (
+                        <Collapse in={showStatus}>
+                          <StatusFilter
+                            status={status}
+                            statusList={statusList}
+                            setStatus={setStatus}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Uploaded By' && (
+                        <Collapse in={showUploadedBy}>
+                          <UploadedBy
+                            uploadedBy={uploadedBy}
+                            uploadedByList={uploadedByList}
+                            setUploadedBy={setUploadedBy}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Total Hours' && (
+                        <Collapse in={showTotalHours}>
+                          {/* <Box display="flex" flexDirection="column" gap={3}> */}
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={timesheetFilterState.totalhours[0] || ''}
+                              onChange={handleFilterChange({ field: "totalhours", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!positiveNumberError}
+                              helperText={positiveNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={timesheetFilterState.totalhours[1] || ''}
+                              onChange={handleFilterChange({ field: "totalhours", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            // error={!!positiveNumberError}
+                            // helperText={positiveNumberError || ""}
+                            />
+                          </Box>
 
-                {projectsCountError && (
-                  <Typography color="error" variant="body2">
-                    {projectsCountError}
-                  </Typography>
-                )}
-                {/* </Box> */}
-              </Collapse>
+                          {projectsCountError && (
+                            <Typography color="error" variant="body2">
+                              {projectsCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+                      {field.label === 'Uploaded On' && (
+                        <Collapse in={showUploadedOn}>
+                          <InputBox
+                            name="uploadedOn"
+                            type="date"
+                            value={uploadedOn}
+                            onChange={handleDateChange}
+                          />
+                        </Collapse>
+                      )}
+                    </Box>
+                  ))}
+              </Box>
             </AccordionDetails>
           </Accordion>
         </Box>

@@ -237,6 +237,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
+                          
                             <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} getFilteredProjects={getFilteredProjects} />
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>

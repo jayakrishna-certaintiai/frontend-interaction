@@ -262,6 +262,7 @@ function ProjectsTableStack({ onApplyFilters,
   // };
 
   const filterSpocProjects = () => {
+
     const sp = projects?.filter((p) => {
       return ((!p.spocName || !p.spocEmail || p.spocEmail === "" || p.spocName === ""))
     })
@@ -677,6 +678,7 @@ function ProjectsTableStack({ onApplyFilters,
                 <CircularProgress sx={{ color: "#00A398" }} />
               </div>
             )}
+ 
             {currentData?.length === 0 && (
               <div
                 style={{

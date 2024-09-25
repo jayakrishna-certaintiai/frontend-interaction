@@ -29,6 +29,8 @@ export const ClientProvider = ({ children }) => {
   const [isClientFilterApplied, setIsClientFilterApplied] = useState(false);
   const [currentState, setCurrentState] = useState(pinnedObject?.CLNT || "All");
   const { logout } = useAuthContext();
+  const [clientFilterFields, setClientFilterFields] = useState("");
+  const [clientSortFields, setClientSortFields] = useState("");
 
   useEffect(() => {
 
@@ -40,9 +42,9 @@ export const ClientProvider = ({ children }) => {
   };
 
   const getAccountsSortParams = ({ sortField, sortOrder }) => {
-    console.log("sort params, client context page :", sortField, sortOrder);
+
     setSortPrams({
-      
+
       sortOrder: sortOrder,
       sortField: sortField,
     });
@@ -70,7 +72,7 @@ export const ClientProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      setClientData(response?.data?.data);
+      setClientData(response?.data?.data?.list);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
@@ -81,7 +83,9 @@ export const ClientProvider = ({ children }) => {
 
   const getClientData = async () => {
     const queryParams = new URLSearchParams();
-
+    if (clientFilterOptions.sendInteractions != null) {
+      queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
+    }
     if (clientFilterOptions.billingCountry) {
       queryParams.append("billingCountry", clientFilterOptions.billingCountry);
     }
@@ -110,7 +114,10 @@ export const ClientProvider = ({ children }) => {
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
       const response = await axios.get(url, Authorization_header());
-      setClientData(response?.data?.data);
+
+      setClientData(response?.data?.data?.list);
+      setClientFilterFields(response?.data?.data?.appliedFilter);
+      setClientSortFields(response?.data?.data?.appliedSort)
       setLoading(false);
     } catch (error) {
       console.error("error :", error);
@@ -128,7 +135,9 @@ export const ClientProvider = ({ children }) => {
     setClientFilterOptions(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
-
+    if (options.sendInteractions != null) {
+      queryParams.append("sendInteractions", options.sendInteractions);
+    }
     if (options.billingCountry && Array?.isArray(options.billingCountry) && options.billingCountry.length > 0) {
       queryParams.append("billingCountries", JSON.stringify(options.billingCountry));
     }
@@ -173,7 +182,9 @@ export const ClientProvider = ({ children }) => {
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
       const response = await axios.get(url, Authorization_header());
-      setClientData(response?.data?.data);
+
+      setClientData(response?.data?.data?.list);
+      setClientFilterFields(response?.data?.data?.appliedFilter);
       setLoading(false);
     } catch (error) {
       console.error("error :", error);
@@ -203,6 +214,8 @@ export const ClientProvider = ({ children }) => {
     setCurrentState,
     currentState,
     getAccountsSortParams,
+    clientFilterFields,
+    clientSortFields,
   };
 
   return (

@@ -31,6 +31,8 @@ export const ProjectProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const { logout } = useAuthContext();
   const [projectsFilterOptions, setProjectsFilterOptions] = useState({});
+  const [projectsFilterFields, setProjectsFilterFields] = useState("");
+  const [projectsSortFields, setProjectsSortFields] = useState("");
 
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
 
@@ -39,6 +41,8 @@ export const ProjectProvider = ({ children }) => {
       sortOrder
     })
   }
+
+
 
   const triggerProjectClearFilters = () => {
     // Reset the filter state to its initial values
@@ -90,7 +94,10 @@ export const ProjectProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      setProjects(response?.data?.data);
+
+      setProjects(response?.data?.data?.list);
+      setProjectsFilterFields(response?.data?.data?.appliedFilter);
+      setProjectsSortFields(response?.data?.data?.appliedSort);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
@@ -105,8 +112,19 @@ export const ProjectProvider = ({ children }) => {
 
     if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(projectFilterState?.companyId || projectFilterState?.companyId));
-    if (projectsFilterOptions.timesheetId)
-      queryParams.append("timesheetId", JSON.stringify(projectsFilterOptions.timesheetId));
+    if (projectsFilterOptions.spocName || projectFilterState.spocName?.length > 0) {
+      queryParams.append(
+        "spocNames",
+        JSON.stringify(projectsFilterOptions.spocName || projectFilterState.spocName)
+      );
+    }
+
+    if (projectsFilterOptions.spocEmail || projectFilterState.spocEmail?.length > 0) {
+      queryParams.append(
+        "spocEmails",
+        JSON.stringify(projectsFilterOptions.spocEmail || projectFilterState.spocEmail)
+      );
+    }
     if (projectsFilterOptions.accountingYear || projectFilterState?.accountingYear?.length > 0)
       queryParams.append(
         "fiscalYears",
@@ -150,9 +168,11 @@ export const ProjectProvider = ({ children }) => {
     setIsProjectFilterApplied(queryString);
     try {
       const response = await axios.get(url, Authorization_header());
-      setProjects(response?.data?.data);
+      setProjects(response?.data?.data?.list);
+      setProjectsFilterFields(response?.data?.data?.appliedFilter);
+      setProjectsSortFields(response?.data?.data?.appliedSort);
       if (projectsFilterOptions?.timesheetId) {
-        setTimesheetProject(response?.data?.data)
+        setTimesheetProject(response?.data?.data?.list)
       }
       setLoading(false)
     } catch (error) {
@@ -173,12 +193,12 @@ export const ProjectProvider = ({ children }) => {
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-    if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
-      queryParams.append(
-        "fiscalYears",
-        JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
-      );
-    }
+    // if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
+    //   queryParams.append(
+    //     "fiscalYears",
+    //     JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
+    //   );
+    // }
 
     if (options.spocName || projectFilterState.spocName?.length > 0) {
       queryParams.append(
@@ -238,9 +258,11 @@ export const ProjectProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setProjects(response?.data?.data);
+      setProjects(response?.data?.data?.list);
+      setProjectsFilterFields(response?.data?.data?.appliedFilter);
+      setProjectsSortFields(response?.data?.data?.appliedSort);
       if (options?.timesheetId) {
-        setTimesheetProject(response?.data?.data);
+        setTimesheetProject(response?.data?.data?.list);
       }
       setLoading(false);
     } catch (error) {
@@ -273,7 +295,9 @@ export const ProjectProvider = ({ children }) => {
         setCurrentState,
         currentState,
         loading,
-        getProjectsSortParams
+        getProjectsSortParams,
+        projectsFilterFields,
+        projectsSortFields
       }}
     >
       {children}

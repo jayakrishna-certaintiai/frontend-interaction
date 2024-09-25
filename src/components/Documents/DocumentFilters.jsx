@@ -14,9 +14,12 @@ import {
   Checkbox,
   Collapse,
   TextField,
+  InputBase,
+  InputAdornment,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ActionButton from "../FilterComponents/ActionButton";
+import SearchIcon from "@mui/icons-material/Search";
 import React, { useContext, useEffect, useState } from "react";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import ProjectSelector from "../FilterComponents/ProjectSelector";
@@ -122,6 +125,36 @@ const styles = {
   clearButton: {
     color: "#9F9F9F",
   },
+  searchBox: {
+    mt: 1,
+    alignItems: "center",
+    display: "flex",
+    p: 1,
+    pl: 2,
+    width: "115%"
+  },
+  inputBase: {
+    borderRadius: "20px",
+    width: "80%",
+    height: "35px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIcon: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+  inputStyle: {
+    borderRadius: "20px",
+    width: "90%",
+    height: "37px",
+    border: "1px solid #9F9F9F",
+    mt: 2,
+    ml: 1.5,
+  },
 };
 function DocumentFilters({ open, handleClose, clientData, documentClientData, onApplyFilters }) {
   const { docFilterState, setDocFilterState, isDocFilterApplied, clearFilterTrigger, triggerClearFilters,
@@ -151,6 +184,19 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
   const [projectsCountError, setProjectsCountError] = useState('');
   const [positiveNumberError, setPositiveNumberError] = useState('');
   const [showRnDPotential, setShowRnDPotential] = useState(false);
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const filterFields = [
+    { label: 'Account' },
+    { label: 'Category' },
+    { label: 'Status' },
+    { label: 'Uploaded By' },
+  ];
+
+  const handleSearchInputChange = (event) => {
+    const value = event.target.value.toLowerCase();
+    setSearchTerm(value);
+  };
 
   useEffect(() => {
     if (open) {
@@ -347,6 +393,7 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
     setCompany([]);
     setDocumentType([]);
     setProject([]);
+    setSearchTerm('');
     setDocFilterState({
       companyId: [],
       documentType: [],
@@ -406,6 +453,20 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
             <CancelIcon />
           </IconButton> */}
         </Box>
+        <Box>
+          <InputBase
+            type="text"
+            placeholder="Search Field Here..."
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            }
+            value={searchTerm}
+            onChange={handleSearchInputChange}
+            sx={styles.inputStyle}
+          />
+        </Box>
         <Box sx={styles.accordion}>
           <Accordion
             sx={{
@@ -419,174 +480,85 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
             expanded={isAccordionOpen}
           >
             <AccordionDetails sx={styles.accordionDetails}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showCompany}
-                    onChange={() => setShowCompany(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': { color: '#00A398' },
-                      '& .MuiSvgIcon-root': { fontSize: 20 },
-                    }}
-                  />
-                }
-                label="Account"
-              />
-              <Collapse in={showCompany}>
-                <CompanySelector
-                  clientList={clientList}
-                  company={company}
-                  setCompany={setCompany}
-                />
-              </Collapse>
-              {/* <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showProjectName}
-                    onChange={() => setShowProjectName(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Projects"
-              />
-              <Collapse in={showProjectName}>
-                <ProjectSelector
-                  companyProjects={companyProjects}
-                  project={project}
-                  setProject={setProject}
-                />
-              </Collapse> */}
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showDocumentType}
-                    onChange={() => setShowDocumentType(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Category"
-              />
-              <Collapse in={showDocumentType}>
-                <DocumentTypeSelector documentType={documentType} documentTypeList={documentTypeList} setDocumentType={setDocumentType} />
-              </Collapse>
-              {/* <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showRnDPotential}
-                    onChange={() => setShowRnDPotential(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="R&D Potential"
-              />
-              <Collapse in={showRnDPotential}>
-                <Box display="flex" gap={3}>
-                  <TextField
-                    name="min"
-                    type="number"
-                    value={docFilterState.rndPotential[0] || ''}
-                    onChange={handleFilterChange({ field: "rndPotential", scale: "min" })}
-                    placeholder="Min Value"
-                    fullWidth
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                    error={!!positiveNumberError}
-                    helperText={positiveNumberError || ""}
-                    FormHelperTextProps={{
-                      sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
-                    }}
-                    sx={{ padding: '0px' }}
-                  />
-                  <TextField
-                    name="max"
-                    type="number"
-                    value={docFilterState.rndPotential[1] || ''}
-                    onChange={handleFilterChange({ field: "rndPotential", scale: "max" })}
-                    fullWidth
-                    placeholder="Max Value"
-                    sx={{ marginRight: "10px" }}
-                    InputProps={{
-                      sx: styles.textField,
-                    }}
-                  />
-                </Box>
-                {projectsCountError && (
-                  <Typography color="error" variant="body2">
-                    {projectsCountError}
-                  </Typography>
-                )}
-              </Collapse> */}
-
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showStatus}
-                    onChange={() => setShowStatus(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Status"
-              />
-              <Collapse in={showStatus}>
-                <StatusFilter
-                  status={status}
-                  statusList={statusList}
-                  setStatus={setStatus}
-                />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showUploadedBy}
-                    onChange={() => setShowUploadedBy(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': {
-                        color: '#00A398',
-                      },
-                      '& .MuiSvgIcon-root': {
-                        fontSize: 20,
-                      },
-                    }}
-                  />
-                }
-                label="Uploaded By"
-              />
-              <Collapse in={showUploadedBy}>
-                <UploadedBy
-                  uploadedBy={uploadedBy}
-                  uploadedByList={uploadedByList}
-                  setUploadedBy={setUploadedBy}
-                />
-              </Collapse>
+              <Box>
+                {filterFields
+                  .filter(field => field.label.toLowerCase().includes(searchTerm))
+                  .map((field, index) => (
+                    <Box key={index}>
+                      <FormControlLabel
+                        control={
+                          <>
+                            <Checkbox
+                              checked={
+                                field.label === "Account"
+                                  ? showCompany
+                                  : field.label === "Category"
+                                    ? showDocumentType
+                                    : field.label === "Status"
+                                      ? showStatus
+                                      : field.label === "Uploaded By"
+                                        ? showUploadedBy
+                                        : false
+                              }
+                              onChange={() => {
+                                if (field.label === "Account") {
+                                  setShowCompany((prev) => !prev);
+                                } else if (field.label === "Category") {
+                                  setShowDocumentType((prev) => !prev);
+                                } else if (field.label === "Status") {
+                                  setShowStatus((prev) => !prev);
+                                } else if (field.label === "Uploaded By") {
+                                  setShowUploadedBy((prev) => !prev);
+                                }
+                              }}
+                              sx={{
+                                "&.Mui-checked": {
+                                  color: "#00A398",
+                                },
+                                "& .MuiSvgIcon-root": {
+                                  fontSize: 20,
+                                },
+                              }}
+                            />
+                          </>
+                        }
+                        label={field.label}
+                      />
+                      {field.label === 'Account' && (
+                        <Collapse in={showCompany}>
+                          <CompanySelector
+                            clientList={clientList}
+                            company={company}
+                            setCompany={setCompany}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Category' && (
+                        <Collapse in={showDocumentType}>
+                          <DocumentTypeSelector documentType={documentType} documentTypeList={documentTypeList} setDocumentType={setDocumentType} />
+                        </Collapse>
+                      )}
+                      {field.label === 'Status' && (
+                        <Collapse in={showStatus}>
+                          <StatusFilter
+                            status={status}
+                            statusList={statusList}
+                            setStatus={setStatus}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Uploaded By' && (
+                        <Collapse in={showUploadedBy}>
+                          <UploadedBy
+                            uploadedBy={uploadedBy}
+                            uploadedByList={uploadedByList}
+                            setUploadedBy={setUploadedBy}
+                          />
+                        </Collapse>
+                      )}
+                    </Box>
+                  ))}
+              </Box>
             </AccordionDetails>
           </Accordion>
         </Box>

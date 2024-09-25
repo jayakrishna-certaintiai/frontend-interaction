@@ -9,7 +9,9 @@ import {
   Typography,
   TextField,
   Drawer,
-  IconButton
+  IconButton,
+  InputBase,
+  InputAdornment,
 } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ContactContext } from "../../context/ContactContext";
@@ -20,9 +22,8 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
 import ActionButton from "../FilterComponents/ActionButton";
-import ClientSelect from "../Documents/ModalComponents/ClientSelect";
-import CancelIcon from "@mui/icons-material/Cancel";
 import PhonesFilter from "../FilterComponents/PhonesFilters";
+import SearchIcon from "@mui/icons-material/Search";
 
 const triangleStyle = {
   display: 'inline-block',
@@ -116,6 +117,36 @@ const styles = {
   clearButton: {
     color: "#9F9F9F",
   },
+  searchBox: {
+    mt: 1,
+    alignItems: "center",
+    display: "flex",
+    p: 1,
+    pl: 2,
+    width: "115%"
+  },
+  inputBase: {
+    borderRadius: "20px",
+    width: "80%",
+    height: "35px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIcon: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+  inputStyle: {
+    borderRadius: "20px",
+    width: "90%",
+    height: "37px",
+    border: "1px solid #9F9F9F",
+    mt: 2,
+    ml: 1.5,
+  },
 };
 
 function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
@@ -137,7 +168,18 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
   const [showPhones, setShowPhones] = useState(false);
   const [employeeRolesList, setemployeeRolesList] = useState([]);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
-  const [selectedCompanies, setSelectedCompanies] = useState([]);
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const filterFields = [
+    { label: 'Account' },
+    { label: 'Employee Title' },
+    { label: 'Employee Contact' },
+  ];
+
+  const handleSearchInputChange = (event) => {
+    const value = event.target.value.toLowerCase();
+    setSearchTerm(value);
+  };
 
   useEffect(() => {
     if (open) {
@@ -161,7 +203,7 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
     }));
   }, [company, employeeTitles, employeeRolesList, phones, phonesList, clientList, setContactFilterState]);
   useEffect(() => {
-    console.log(contactFilterState);
+   
   }, [contactFilterState])
 
 
@@ -235,6 +277,7 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
     setCompany([]);
     setEmployeeTitle([]);
     setPhones([]);
+    setSearchTerm('');
     setContactFilterState({
       ...contactFilterState,
       companyId: [],
@@ -271,6 +314,20 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
             <CancelIcon />
           </IconButton> */}
         </Box>
+        <Box>
+          <InputBase
+            type="text"
+            placeholder="Search Field Here..."
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            }
+            value={searchTerm}
+            onChange={handleSearchInputChange}
+            sx={styles.inputStyle}
+          />
+        </Box>
         <Box sx={styles.accordion}>
           <Accordion
             sx={{
@@ -284,62 +341,72 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
             expanded={isAccordionOpen}
           >
             <AccordionDetails sx={styles.accordionDetails}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showCompany}
-                    onChange={() => setShowCompany(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': { color: '#00A398' },
-                      '& .MuiSvgIcon-root': { fontSize: 20 },
-                    }}
-                  />
-                }
-                label="Account"
-              />
-              <Collapse in={showCompany}>
-                <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showEmployeetitles}
-                    onChange={() => setShowEmployeeTitles(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': { color: '#00A398' },
-                      '& .MuiSvgIcon-root': { fontSize: 20 },
-                    }}
-                  />
-                }
-                label="Employee Title"
-              />
-              <Collapse in={showEmployeetitles}>
-                <TitleSelector
-                  employeeTitles={employeeTitles}
-                  employeeRolesList={employeeRolesList}
-                  setEmployeeTitle={setEmployeeTitle}
-                />
-              </Collapse>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={showPhones}
-                    onChange={() => setShowPhones(prev => !prev)}
-                    sx={{
-                      '&.Mui-checked': { color: '#00A398' },
-                      '& .MuiSvgIcon-root': { fontSize: 20 },
-                    }}
-                  />
-                }
-                label="Employee contact"
-              />
-              <Collapse in={showPhones}>
-                <PhonesFilter
-                  phones={phones}
-                  phonesList={phonesList}
-                  setPhones={setPhones}
-                />
-              </Collapse>
+              <Box>
+                {filterFields
+                  .filter(field => field.label.toLowerCase().includes(searchTerm))
+                  .map((field, index) => (
+                    <Box key={index}>
+                      <FormControlLabel
+                        control={
+                          <>
+                            <Checkbox
+                              checked={
+                                field.label === "Account"
+                                  ? showCompany
+                                  : field.label === "Employee Title"
+                                    ? showEmployeetitles
+                                    : field.label === "Employee Contact"
+                                      ? showPhones
+                                      : false
+                              }
+                              onChange={() => {
+                                if (field.label === "Account") {
+                                  setShowCompany((prev) => !prev);
+                                } else if (field.label === "Employee Title") {
+                                  setShowEmployeeTitles((prev) => !prev);
+                                } else if (field.label === "Employee Contact") {
+                                  setShowPhones((prev) => !prev);
+                                }
+                              }}
+                              sx={{
+                                "&.Mui-checked": {
+                                  color: "#00A398",
+                                },
+                                "& .MuiSvgIcon-root": {
+                                  fontSize: 20,
+                                },
+                              }}
+                            />
+                          </>
+                        }
+                        label={field.label}
+                      />
+                      {field.label === 'Account' && (
+                        <Collapse in={showCompany}>
+                          <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
+                        </Collapse>
+                      )}
+                      {field.label === 'Employee Title' && (
+                        <Collapse in={showEmployeetitles}>
+                          <TitleSelector
+                            employeeTitles={employeeTitles}
+                            employeeRolesList={employeeRolesList}
+                            setEmployeeTitle={setEmployeeTitle}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Employee Contact' && (
+                        <Collapse in={showPhones}>
+                          <PhonesFilter
+                            phones={phones}
+                            phonesList={phonesList}
+                            setPhones={setPhones}
+                          />
+                        </Collapse>
+                      )}
+                    </Box>
+                  ))}
+              </Box>
             </AccordionDetails>
           </Accordion>
         </Box>

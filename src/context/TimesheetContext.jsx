@@ -28,18 +28,20 @@ export const TimesheetProvider = ({ children }) => {
   const [sortParams, setSortParams] = useState({ sortField: null, sortOrder: null });
   const [loading, setLoading] = useState(false);
   const [timeSheetOptions, setTimeSheetOptions] = useState({});
+  const [timeSheetFilterFields, setTimeSheetFilterfields] = useState("");
+  const [timeSheetSortFields, setTimeSheetSortFields] = useState("");
   const { logout } = useAuthContext();
 
   const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
-    // console.log(`SortField : ${sortField}, SortOrder : ${sortOrder}, the timesheetContext page`);
-    setSortParams({ 
+
+    setSortParams({
       sortField: sortField,
       sortOrder: sortOrder,
-     })
+    })
   }
 
   useEffect(() => {
-    console.log("The sort Params :",sortParams);
+
     getTimeSheets();
   }, [sortParams])
 
@@ -68,8 +70,10 @@ export const TimesheetProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-      console.log("response for fetching projects :", response?.data?.data);
-      setTimesheets(response?.data?.data);
+
+      setTimesheets(response?.data?.data?.list);
+      setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
+      setTimeSheetSortFields(response?.data?.data?.appliedSort);
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
@@ -81,17 +85,29 @@ export const TimesheetProvider = ({ children }) => {
   const getTimeSheets = async () => {
     setLoading(true);
     const queryParams = new URLSearchParams();
-    if (timeSheetOptions?.client) {
-      queryParams.append("companyIds", JSON.stringify(timeSheetOptions?.client));
+    if (timeSheetOptions.companyId && timeSheetOptions.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(timeSheetOptions.companyId));
+
+    if (timeSheetOptions.accountingYear || timesheetFilterState.accountingYear.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(timeSheetOptions.accountingYear || timesheetFilterState.accountingYear)
+      );
+    if (timeSheetOptions.status || timesheetFilterState.status?.length > 0)
+      queryParams.append(
+        "status",
+        JSON.stringify(timeSheetOptions.status || timesheetFilterState.status)
+      );
+    if (timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy?.length > 0)
+      queryParams.append(
+        "UploadedBy",
+        JSON.stringify(timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy)
+      );
+    if (timeSheetOptions.minTotalhours != null && timeSheetOptions.minTotalhours > 0) {
+      queryParams.append("minTotalhours", timeSheetOptions.minTotalhours);
     }
-    if (timeSheetOptions?.accountingYear || timesheetFilterState?.accountingYear?.length > 0) {
-      queryParams.append("fiscalYears", JSON.stringify(timeSheetOptions?.accountingYear || timesheetFilterState.accountingYear));
-    }
-    if (timeSheetOptions?.minTotalhours != null && timeSheetOptions?.minTotalhours > 0) {
-      queryParams.append("minTotalhours", timeSheetOptions?.minTotalhours);
-    }
-    if (timeSheetOptions?.maxTotalhours != null && timeSheetOptions?.maxTotalhours < 2000000) {
-      queryParams.append("maxTotalhours", timeSheetOptions?.maxTotalhours);
+    if (timeSheetOptions.maxTotalhours != null && timeSheetOptions.maxTotalhours < 100000) {
+      queryParams.append("maxTotalhours", timeSheetOptions.maxTotalhours);
     }
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
@@ -106,7 +122,9 @@ export const TimesheetProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setTimesheets(response?.data?.data);
+      setTimesheets(response?.data?.data?.list);
+      setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
+      setTimeSheetSortFields(response?.data?.data?.appliedSort);
       setLoading(false);
     } catch (error) {
       console.error("error", error);
@@ -158,7 +176,9 @@ export const TimesheetProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setTimesheets(response?.data?.data);
+      setTimesheets(response?.data?.data?.list);
+      setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
+      setTimeSheetSortFields(response?.data?.data?.appliedSort);
       setLoading(false);
     } catch (error) {
       console.error("error", error);
@@ -186,7 +206,9 @@ export const TimesheetProvider = ({ children }) => {
         setCurrentState,
         timeSheetSort,
         loading,
-        getTimeSheetsortParams
+        getTimeSheetsortParams,
+        timeSheetFilterFields,
+        timeSheetSortFields
       }}
     >
       {children}

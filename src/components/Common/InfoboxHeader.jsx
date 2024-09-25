@@ -167,7 +167,7 @@ function InfoboxHeader({
           "userid"
         )}/get-company-list`, Authorization_header()
       );
-      setClientsData(response1.data.data);
+      setClientsData(response1?.data?.data?.list);
     } catch (error) {
       console.error(error);
     }

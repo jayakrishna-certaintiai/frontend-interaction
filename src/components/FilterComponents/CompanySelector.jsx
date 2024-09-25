@@ -17,7 +17,7 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
   const handleCompanyChange = (event) => {
     const selectedCompanies = event.target.value || [];
     setCompany(selectedCompanies);
-    console.log("Selected company in Campany selector, line 21 :", selectedCompanies);
+  
     updateHeight(selectedCompanies);
   };
 
