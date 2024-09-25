@@ -572,7 +572,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                           <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
                         </Collapse>
                       )}
-                      {field.label === 'Fiscal Year' && (
+                      {field.label === 'Fiscal year' && (
                         <Collapse in={showAccountingYear}>
                           <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
                         </Collapse>

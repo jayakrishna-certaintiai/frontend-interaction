@@ -94,7 +94,7 @@ export const ProjectProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-    
+
       setProjects(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
       setProjectsSortFields(response?.data?.data?.appliedSort);
@@ -112,8 +112,19 @@ export const ProjectProvider = ({ children }) => {
 
     if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(projectFilterState?.companyId || projectFilterState?.companyId));
-    if (projectsFilterOptions.timesheetId)
-      queryParams.append("timesheetId", JSON.stringify(projectsFilterOptions.timesheetId));
+    if (projectsFilterOptions.spocName || projectFilterState.spocName?.length > 0) {
+      queryParams.append(
+        "spocNames",
+        JSON.stringify(projectsFilterOptions.spocName || projectFilterState.spocName)
+      );
+    }
+
+    if (projectsFilterOptions.spocEmail || projectFilterState.spocEmail?.length > 0) {
+      queryParams.append(
+        "spocEmails",
+        JSON.stringify(projectsFilterOptions.spocEmail || projectFilterState.spocEmail)
+      );
+    }
     if (projectsFilterOptions.accountingYear || projectFilterState?.accountingYear?.length > 0)
       queryParams.append(
         "fiscalYears",
@@ -182,12 +193,12 @@ export const ProjectProvider = ({ children }) => {
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-    if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
-      queryParams.append(
-        "fiscalYears",
-        JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
-      );
-    }
+    // if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
+    //   queryParams.append(
+    //     "fiscalYears",
+    //     JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
+    //   );
+    // }
 
     if (options.spocName || projectFilterState.spocName?.length > 0) {
       queryParams.append(
