@@ -219,7 +219,7 @@ function Cases(page, documentType = "", onApplyFilters) {
     if (shouldFetchWithFiltersCase) {
       let caseOptions = {
         ...(caseFilterState?.companyId?.length > 0 && {
-          client: caseFilterState?.companyId,
+          companyIds: caseFilterState?.companyId,
         }),
         ...(caseFilterState.countryName?.length > 0 && {
           countryName: caseFilterState.countryName,
