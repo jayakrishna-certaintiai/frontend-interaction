@@ -177,7 +177,7 @@ export const CaseContextProvider = ({ children }) => {
         logout();
       }
       setLoading(false);
-      toast.error("Error fetching cases");
+      // toast.error("Error fetching cases");
       console.error("Error in fetching cases: ", error);
     }
   }
@@ -247,7 +247,7 @@ export const CaseContextProvider = ({ children }) => {
         logout();
       }
       setLoading(false);
-      toast.error("Error fetching cases");
+      // toast.error("Error fetching cases");
       console.error("Error in fetching cases: ", error);
     }
   };
@@ -257,9 +257,6 @@ export const CaseContextProvider = ({ children }) => {
     if (options.client || caseFilterState?.companyId.length > 0) {
       queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
     }
-    // if (options.client || caseFilterState?.client?.length > 0) {
-    //     queryParams.append("companyIds", JSON.stringify(options.client || caseFilterState.companyId));
-    // }
     if (options.countryName) {
       queryParams.append("countryName", options.countryName);
     } options.sortField && queryParams.append("sortField", options.sortField);
