@@ -260,57 +260,46 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
   };
 
   useEffect(() => {
-    setDocFilterState({
-      ...docFilterState,
-      companyId: [
-        documentClientData?.find((client) => client?.companyName === company)
-          ?.companyId,
-      ],
-      projectId: companyProjects?.find((proj) => proj?.project === project)
-        ?.projectId,
-      company: company,
-      project: project,
+    const newCompanyId = documentClientData?.find((client) => client?.companyName === company)?.companyId;
+    const newProjectId = companyProjects?.find((proj) => proj?.project === project)?.projectId;
+    const newDocumentTypeCountryId = documentTypeList?.find((proj) => proj?.countryName === documentType)?.countryId;
+    const newStatusCountryId = statusList?.find((proj) => proj?.countryName === status)?.countryId;
+    const newUploadedByCountryId = uploadedByList?.find((proj) => proj?.countryName === uploadedBy)?.countryId;
+
+    setDocFilterState((prevState) => {
+      const updatedState = {
+        ...prevState,
+        companyId: [newCompanyId], // Make sure this is an array
+        projectId: newProjectId,
+        company,
+        project,
+        documentType,
+        // Default to an empty array if none of the country IDs are found
+        countryId: [
+          newDocumentTypeCountryId || newStatusCountryId || newUploadedByCountryId || null,
+        ],
+        status,
+        uploadedBy,
+      };
+
+      // Check if the updated state is different from the previous state
+      const isDifferent =
+        (prevState.companyId[0] !== undefined && prevState.companyId[0] !== updatedState.companyId[0]) ||
+        prevState.projectId !== updatedState.projectId ||
+        prevState.company !== updatedState.company ||
+        prevState.project !== updatedState.project ||
+        prevState.documentType !== updatedState.documentType ||
+        prevState.status !== updatedState.status ||
+        prevState.uploadedBy !== updatedState.uploadedBy ||
+        (prevState.countryId[0] !== undefined && prevState.countryId[0] !== updatedState.countryId[0]);
+
+      return isDifferent ? updatedState : prevState; // Update only if there are changes
     });
-  }, [company, project]);
-  useEffect(() => {
-    setDocFilterState({
-      ...docFilterState,
-      project,
-      projectId: companyProjects?.find((proj) => proj?.project === project)
-        ?.projectId,
-      project,
-    });
-  }, [company, project]);
-  useEffect(() => {
-    setDocFilterState({
-      ...docFilterState,
-      documentType,
-      countryId: [
-        documentTypeList?.find((proj) => proj?.countryName === documentType)?.countryId,
-      ],
-      documentType,
-    });
-  }, [company, documentType]);
-  useEffect(() => {
-    setDocFilterState({
-      ...docFilterState,
-      status,
-      countryId: [
-        statusList?.find((proj) => proj?.countryName === status)?.countryId,
-      ],
-      company,
-    });
-  }, [company, status]);
-  useEffect(() => {
-    setDocFilterState({
-      ...docFilterState,
-      uploadedBy,
-      countryId: [
-        uploadedByList?.find((proj) => proj?.countryName === uploadedBy)?.countryId,
-      ],
-      uploadedBy,
-    });
-  }, [company, uploadedBy]);
+  }, [company, project, documentType, status, uploadedBy, documentClientData, companyProjects, documentTypeList, statusList, uploadedByList]);
+
+
+
+
 
   useEffect(() => {
     setDocFilterState({
@@ -500,15 +489,35 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
                                         ? showUploadedBy
                                         : false
                               }
-                              onChange={() => {
+                              onChange={(e) => {
                                 if (field.label === "Account") {
-                                  setShowCompany((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowCompany(true);
+                                  } else {
+                                    setShowCompany(false);
+                                    setCompany([]);
+                                  }
                                 } else if (field.label === "Category") {
-                                  setShowDocumentType((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowDocumentType(true);
+                                  } else {
+                                    setShowDocumentType(false);
+                                    setDocumentType([]);
+                                  }
                                 } else if (field.label === "Status") {
-                                  setShowStatus((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowStatus(true);
+                                  } else {
+                                    setShowStatus(false);
+                                    setStatus([]);
+                                  }
                                 } else if (field.label === "Uploaded By") {
-                                  setShowUploadedBy((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowUploadedBy(true);
+                                  } else {
+                                    setShowUploadedBy(false);
+                                    setUploadedBy([]);
+                                  }
                                 }
                               }}
                               sx={{

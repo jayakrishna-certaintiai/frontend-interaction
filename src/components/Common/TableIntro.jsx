@@ -68,7 +68,7 @@ function TableIntro({
     isDocFilterApplied,
     setIsDocFilterApplied,
     documentFilterFields,
-        documentSortFields,
+    documentSortFields,
   } = useContext(DocumentContext);
   const {
     setPortfolioFilters,
@@ -104,7 +104,7 @@ function TableIntro({
     setIsContactFilterApplied,
     triggerContactClearFilters,
     contactFilterFields,
-        contactSortFileds
+    contactSortFileds
   } = useContext(ContactContext);
   const {
     setActivityFilterState,
@@ -407,8 +407,8 @@ function TableIntro({
 
   return (
     <>
-    
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 3 }}>
+
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 5 }}>
         {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
           {!(page === "alerts") && (
             <HiFilter
@@ -586,7 +586,7 @@ function TableIntro({
           ? `${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated ${latestUpdateTime}`
           : `${startItem} - ${endItem} of ${totalItems} items; Updated ${latestUpdateTime}`
         }
-        
+
         {page === "company" && `; Sorted by: ${clientSortFields};`}
         {page === "contact" && `; Sorted by: ${contactSortFileds};`}
         {page === "project" && `; Sorted by: ${projectsSortFields};`}

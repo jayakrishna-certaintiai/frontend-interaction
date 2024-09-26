@@ -292,7 +292,7 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
             const url = `${BaseURL}/api/v1/case/get-cases-filter-values`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
-           
+            console.log("Fetched data:", data);
             setCompany(data?.companyIds || []);
             setCountryNameList(data?.countryName || []);
             setCaseOwnersList(data?.caseOwners || []);
@@ -320,17 +320,9 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
             setShowCompany(false);
             setShowCountryName(false);
             setShowCaseOwners(false);
+            setIsCaseFilterApplied(false);
         }
     }, [clearCaseFilterTrigger]);
-    useEffect(() => {
-        setCaseFilterState({
-            ...caseFilterState,
-            companyId: [],
-            company: [],
-            countryName: [],
-            caseOwners: [],
-        });
-    }, [company]);
 
     const handleAccordionChange = (event, isExpanded) => {
         setIsExpanded(isExpanded);
@@ -438,13 +430,28 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
                                                                             ? showCaseOwners
                                                                             : false
                                                             }
-                                                            onChange={() => {
+                                                            onChange={(e) => {
                                                                 if (field.label === "Account") {
-                                                                    setShowCompany((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCompany(true);
+                                                                    } else {
+                                                                        setShowCompany(false);
+                                                                        setCompany([]);
+                                                                    }
                                                                 } else if (field.label === "Country Name") {
-                                                                    setShowCountryName((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCountryName(true);
+                                                                    } else {
+                                                                        setShowCountryName(false);
+                                                                        setCountryName([]);
+                                                                    }
                                                                 } else if (field.label === "Case Owners") {
-                                                                    setShowCaseOwners((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCaseOwners(true);
+                                                                    } else {
+                                                                        setShowCaseOwners(false);
+                                                                        setCaseOwners([]);
+                                                                    }
                                                                 }
                                                             }}
                                                             sx={{

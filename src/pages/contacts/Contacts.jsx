@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -16,14 +16,12 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import ContactAddModal from "../../components/Contacts/ContactAddModal";
-import EmployeeListing from "../../components/Common/EmployeeListing";
-import EmployeeTableBody from "../../components/Common/EmployeeTablebody";
 import { EmployeeContext } from "../../context/EmployeeContext";
 import { HiFilter } from "react-icons/hi";
 import ContactFilters from "../../components/Contacts/ContactFilters";
 
 const tableData = {
-  columns: ["Name", "Employee ID", "Employee Role", "Account", "Phone", "Actions"],
+  columns: ["Name", "Employee ID", "Employement Type", "Employee Title", "Account", "Phone", "Actions"],
   rows: [
     {
       id: 1,
@@ -75,20 +73,7 @@ const styleConstants = {
   },
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
-    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
-  },
-  overlay: {
-    // position: 'fixed',
-    // top: 0,
-    // left: 0,
-    // width: '100%',
-    // height: '100%',
-    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
-    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
-  },
-  containerDimmed: {
-    // opacity: -10.5,  // Adjust opacity as needed
-    // transition: 'opacity 0s ease-in-out',  // Smooth transition
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
   },
 };
 
@@ -135,7 +120,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const appliedFilters = {
     company: contactFilterState.company,
     employeeTitles: contactFilterState.employeeTitles,
-    phoned: contactFilterState.phones,
+    phones: contactFilterState.phones,
   };
 
   useEffect(() => {
@@ -486,6 +471,18 @@ function Contacts(page, documentType = "", onApplyFilters) {
       toast.error("Please select at least one filter.");
     }
   };
+
+  const countActiveFilters = (sendInteractions) => {
+    let count = 0;
+
+    if (contactFilterState?.company?.length > 0 && contactFilterState.company[0] !== "ALL") count += 1;
+    if (contactFilterState?.employeeTitles?.length > 0) count += 1;
+    if (Array.isArray(contactFilterState?.phones) && contactFilterState.phones.some(phone => phone !== "")) count += 1;
+
+    return count;
+  };
+
+
   return (
     <>
       <Box
@@ -545,17 +542,30 @@ function Contacts(page, documentType = "", onApplyFilters) {
               clients={clientList}
             />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
-                  <HiFilter
-                    style={{
-                      ...styleConstants.filterDownloadStyle,
-                      marginTop: "-80px",
+                  <Badge
+                    badgeContent={countActiveFilters()}
+                    color="error"
+                    overlap="circular"
+                    sx={{
                       zIndex: 2,
-                      marginRight: "-10px"
+                      marginRight: "0px",
+                      '& .MuiBadge-badge': {
+                        minWidth: '10px',
+                        height: '16px',
+                        fontSize: '10px',
+                        paddingLeft: '5',
+                        transform: 'translate(25%, -25%)',
+                        backgroundColor: '#FD5707',
+                      },
                     }}
-                    onClick={handleFilterClick}
-                  />
+                  >
+                    <HiFilter
+                      style={styleConstants.filterDownloadStyle}
+                      onClick={handleFilterClick}
+                    />
+                  </Badge>
                 )}
               </Box>
               <Drawer

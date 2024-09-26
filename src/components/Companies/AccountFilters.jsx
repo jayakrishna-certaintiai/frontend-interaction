@@ -183,17 +183,18 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
-    const [sendInteractions, setAutoSendInteraction] = useState(0);
+    const [sendInteractions, setSendInteraction] = useState(0);
     const [showAutoSendInteraction, setShowAutoSendInteraction] = useState(false);
+    const [activeFilters, setActiveFilters] = useState({});
     const handleAutoSendToggle = () => {
-        setAutoSendInteraction(prev => (prev === 0 ? 1 : 0));
+        setSendInteraction(prev => (prev === 0 ? 1 : 0));
     };
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
-        { label: 'Auto Send Interaction' },
         { label: 'Billing Country' },
         { label: 'Email Address' },
         { label: 'Phone' },
+        { label: 'Auto Send Interaction' },
         { label: 'Primary Contacts' },
         { label: 'No. Of Projects' },
         { label: 'Total Expense' },
@@ -414,6 +415,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
         setPhones([]);
         setPrimaryContacts([]);
         setSearchTerm('');
+        setSendInteraction(0);
         setClientFilters({
             ...clientFilters,
             billingCountry: [],
@@ -502,7 +504,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                         <AccordionDetails sx={styles.accordionDetails}>
                             <Box>
                                 {filterFields
-                                    .filter(field => field.label.toLowerCase().includes(searchTerm)) // Filter by label
+                                    .filter(field => field.label.toLowerCase().includes(searchTerm))
                                     .map((field, index) => (
                                         <Box key={index}>
                                             <FormControlLabel
@@ -528,23 +530,72 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                                                                                 ? showRnDCost
                                                                                                 : false
                                                             }
-                                                            onChange={() => {
+                                                            onChange={(e) => {
                                                                 if (field.label === "Auto Send Interaction") {
-                                                                    setShowAutoSendInteraction((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowAutoSendInteraction(true);
+                                                                    } else {
+                                                                        setShowAutoSendInteraction(false);
+                                                                        setSendInteraction([]);
+                                                                    }
                                                                 } else if (field.label === "Billing Country") {
-                                                                    setShowBillingCountry((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowBillingCountry(true);
+                                                                    } else {
+                                                                        setShowBillingCountry(false);
+                                                                        setBillingCountry([]);
+                                                                    }
                                                                 } else if (field.label === "Email Address") {
-                                                                    setShowEmails((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowEmails(true);
+                                                                    } else {
+                                                                        setShowEmails(false);
+                                                                        setEmails([]);
+                                                                    }
                                                                 } else if (field.label === "Phone") {
-                                                                    setShowPhones((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowPhones(true);
+                                                                    } else {
+                                                                        setShowPhones(false);
+                                                                        setPhones([]);
+                                                                    }
                                                                 } else if (field.label === "Primary Contacts") {
-                                                                    setShowPrimaryContacts((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowPrimaryContacts(true);
+                                                                    } else {
+                                                                        setShowPrimaryContacts(false);
+                                                                        setPrimaryContacts([]);
+                                                                    }
                                                                 } else if (field.label === "No. Of Projects") {
-                                                                    setShowProjectsCount((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowProjectsCount(true);
+                                                                    } else {
+                                                                        setShowProjectsCount(false);
+                                                                        setClientFilters(prev => ({
+                                                                            ...prev,
+                                                                            projectsCount: [0, null],
+                                                                        }));
+                                                                    }
                                                                 } else if (field.label === "Total Expense") {
-                                                                    setShowTotalProjectCost((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowTotalProjectCost(true);
+                                                                    } else {
+                                                                        setShowTotalProjectCost(false);
+                                                                        setClientFilters(prev => ({
+                                                                            ...prev,
+                                                                            totalProjectCost: [0, null],
+                                                                        }));
+                                                                    }
                                                                 } else if (field.label === "R&D Expense") {
-                                                                    setShowRnDCost((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowRnDCost(true);
+                                                                    } else {
+                                                                        setShowRnDCost(false);
+                                                                        setClientFilters(prev => ({
+                                                                            ...prev,
+                                                                            totalRnDCost: [0, null],
+                                                                        }));
+                                                                    }
                                                                 }
                                                             }}
                                                             sx={{

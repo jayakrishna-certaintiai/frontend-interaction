@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -269,6 +269,18 @@ function Documents(page, onApplyFilters) {
   const isUpload = useHasAccessToFeature("F029", "P000000002");
   const isSearch = useHasAccessToFeature("F029", "P000000009");
 
+  const countActiveFilters = () => {
+    let count = 0;
+
+    if (docFilterState?.company?.length > 0 && docFilterState.company[0] !== "ALL") count += 1;
+    if (docFilterState?.documentType?.length > 0) count += 1;
+    if (docFilterState?.status?.some(phone => phone !== "")) count += 1;
+    if (Array.isArray(docFilterState.uploadedBy) && docFilterState.uploadedBy.some(u => u !== "")) {
+      count += 1;
+    }
+    return count;
+  };
+
   return (
     <>
       <Box
@@ -316,17 +328,30 @@ function Documents(page, onApplyFilters) {
               page="document"
             />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
-                  <HiFilter
-                    style={{
-                      ...styleConstants.filterDownloadStyle,
-                      marginTop: "-80px",
+                  <Badge
+                    badgeContent={countActiveFilters()}
+                    color="error"
+                    overlap="circular"
+                    sx={{
                       zIndex: 2,
-                      marginRight: "-10px"
+                      marginRight: "0px",
+                      '& .MuiBadge-badge': {
+                        minWidth: '10px',
+                        height: '16px',
+                        fontSize: '10px',
+                        paddingLeft: '5',
+                        transform: 'translate(25%, -25%)',
+                        backgroundColor: '#FD5707',
+                      },
                     }}
-                    onClick={handleFilterClick}
-                  />
+                  >
+                    <HiFilter
+                      style={styleConstants.filterDownloadStyle}
+                      onClick={handleFilterClick}
+                    />
+                  </Badge>
                 )}
               </Box>
               <Drawer
