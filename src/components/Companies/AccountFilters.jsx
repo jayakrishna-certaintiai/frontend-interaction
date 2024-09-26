@@ -185,8 +185,10 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     const [positiveNumberError, setPositiveNumberError] = useState('');
     const [sendInteractions, setAutoSendInteraction] = useState(0);
     const [showAutoSendInteraction, setShowAutoSendInteraction] = useState(false);
+    const [isSendInteractionApplied, setIsSendInteractionApplied] = useState(false);
     const handleAutoSendToggle = () => {
         setAutoSendInteraction(prev => (prev === 0 ? 1 : 0));
+        setIsSendInteractionApplied(true);
     };
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
@@ -433,7 +435,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     const applyFilters = () => {
         const filters = {
             ...(company && { company }),
-            sendInteractions,
+            ...(isSendInteractionApplied && { sendInteractions }),
             ...(billingCountry.length > 0 && { billingCountry }),
             ...(emails.length > 0 && { emails }),
             ...(phones.length > 0 && { phones }),
