@@ -384,7 +384,7 @@ function TableIntro({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 100000],
+        totalhours: [0, null],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -596,10 +596,23 @@ function TableIntro({
 
         {page === "company" && ` Filtered by: ${clientFilterFields}`}
         {page === "contact" && ` Filtered by: ${contactFilterFields}`}
-        {page === "project" && ` Filter by: ${projectsFilterFields}`}
-        {page === "timesheet" && ` Filter by: ${timeSheetFilterFields}`}
-        {page === "document" && ` Filter by: ${documentFilterFields}`}
-        {page === "case" && ` Filter by: ${caseFilterFields}`}
+        {page === "project" && ` Filtered by: ${projectsFilterFields}`}
+        {page === "timesheet" && ` Filtered by: ${timeSheetFilterFields}`}
+        {page === "document" && ` Filtered by: ${documentFilterFields}`}
+        {page === "case" && ` Filtered by: ${caseFilterFields}`}
+        <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
         {/* {page === "document" &&
           areFiltersApplied(appliedFilters) &&
           isDocFilterApplied && (

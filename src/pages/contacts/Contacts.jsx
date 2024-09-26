@@ -21,7 +21,9 @@ import { HiFilter } from "react-icons/hi";
 import ContactFilters from "../../components/Contacts/ContactFilters";
 
 const tableData = {
-  columns: ["Name", "Employee ID", "Employement Type", "Employee Title", "Account", "Phone", "Actions"],
+
+  columns: ["Name", "Employee ID", "Employement Type","Employee Role", "Account", "Actions"],
+
   rows: [
     {
       id: 1,
