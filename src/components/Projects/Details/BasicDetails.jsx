@@ -101,7 +101,8 @@ function BasicDetails({
           `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`, Authorization_header()
         );
 
-        setContacts(response?.data?.data);
+        
+        setContacts(response?.data?.data?.list);
         setPortfolios(response1?.data?.data);
       } catch (error) {
         console.error(error);

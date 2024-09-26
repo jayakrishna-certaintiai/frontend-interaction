@@ -422,7 +422,7 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
                                                 </span>
                                                 {/* </Tooltip> */}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                                                 {row?.sentBy || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>

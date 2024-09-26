@@ -177,8 +177,8 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sendDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.age !== undefined && row?.age !== null && row?.age !== NaN && row?.age !== false ? row?.age : ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.sentBy || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{row?.sendTo || ""}</TableCell>
+                        <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.sentBy || ""}</TableCell>
+                        <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.sendTo || ""}</TableCell>
                         <TableCell sx={cellLinkStyle}>
                             <a href={row?.privateUrl}>Link</a>
                         </TableCell>

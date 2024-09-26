@@ -222,7 +222,7 @@ const ResetPasswordModal = ({ open, handleClose }) => {
     );
   };
   return (
-    <Modal open={open} sx={styles.modalStyle}>
+    <Modal open={open || false} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <form onSubmit={formik.handleSubmit}>
           <Typography variant="h6" sx={styles.titleStyle}>

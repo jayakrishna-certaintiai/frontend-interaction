@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { createContext, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { BaseURL } from "../constants/Baseurl";
 import { Authorization_header } from "../utils/helper/Constant";
@@ -14,13 +14,18 @@ export const ContactProvider = ({ children }) => {
   const [employeeData, setEmployeeData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+  const [contactFilterOptions, setContactFilterOptions] = useState({});
   const [contactFilterState, setContactFilterState] = useState({
     companyId: [],
     title: [],
-    company: "",
-    titleName: "",
+    company: [],
+    titleName: [],
+    phones: [],
   });
   const [clearContactFilterCounter, setClearContactFilterCounter] = useState(0);
+  const [contactFilterFields, setContactFilterFields] = useState("");
+  const [contactSortFileds, setContactSortFileds] = useState("");
 
   const [clearContactFilterTrigger, setClearContactFilterTrigger] =
     useState(false);
@@ -30,23 +35,37 @@ export const ContactProvider = ({ children }) => {
   );
   const { logout } = useAuthContext();
 
+  useEffect(() => {
+    getContactData();
+  }, [sortParams]);
+
   const triggerContactClearFilters = () => {
     setClearContactFilterCounter((prevCounter) => prevCounter + 1);
   };
 
-  const fetchContactData = async (options = {}) => {
+  const getEmployeeSortParams = ({ sortField, sortOrder }) => {
+
+    setSortPrams({ sortField, sortOrder });
+  }
+
+  const getContactData = async () => {
     const queryParams = new URLSearchParams();
     setLoading(true);
-    if (options.companyIds)
-      queryParams.append("companyIds", JSON.stringify(options.companyIds));
-    if (options.employeeTitles)
-      queryParams.append(
-        "employeeTitles",
-        JSON.stringify(options.employeeTitles)
-      );
-    if (currentState === "Recently Viewed")
-      queryParams.append("recentlyViewed", true);
+    if (contactFilterOptions.companyIds) queryParams.append("companyIds", JSON.stringify(contactFilterOptions.companyIds));
+    if (contactFilterOptions.employementType) queryParams.append("employementType", contactFilterOptions.employementType);
+    if (contactFilterOptions.companyId && contactFilterOptions.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(contactFilterOptions.companyId));
 
+    if (contactFilterOptions.employeeTitles && contactFilterOptions.employeeTitles.length > 0)
+      queryParams.append("employeeTitles", JSON.stringify(contactFilterOptions.employeeTitles));
+
+    if (contactFilterOptions.phones && contactFilterOptions.phones.length > 0)
+      queryParams.append("phones", JSON.stringify(contactFilterOptions.phones));
+    currentState === "Recently Viewed" && queryParams.append("recentlyViewed", true);
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
     const queryString = queryParams.toString();
     const finalQueryString = queryString ? `${queryString}` : "";
 
@@ -56,17 +75,63 @@ export const ContactProvider = ({ children }) => {
 
     try {
       const response = await axios.get(url, Authorization_header());
-      setContactData(response?.data?.data);
+      setContactData(response?.data?.data?.list);
+      setContactFilterFields(response?.data?.data?.appliedFilter);
+      setContactSortFileds(response?.data?.data?.appliedSort);
       setLoading(false);
-    } catch (error) {
+    } catch (err) {
       setError(error);
       if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
         toast.error("Session expired, you need to login again");
         logout();
+      } else {
+        // toast.error("Error in fetching Employee data");
+        console.error(error);
       }
       setLoading(false);
     }
   };
+
+  const fetchContactData = async (options = {}) => {
+    setContactFilterOptions(options);
+    const queryParams = new URLSearchParams();
+    setLoading(true);
+    if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
+    if (options.employementType) queryParams.append("employementType", options.employementType);
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+
+    if (options.employeeTitles && options.employeeTitles.length > 0)
+      queryParams.append("employeeTitles", JSON.stringify(options.employeeTitles));
+
+    if (options.phones && options.phones.length > 0)
+      queryParams.append("phones", JSON.stringify(options.phones));
+    sortParams?.sortField && queryParams.append("sortField", sortParams?.sortField);
+    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams?.sortOrder);
+
+    if (currentState === "Recently Viewed")
+      queryParams.append("recentlyViewed", true);
+    const queryString = queryParams.toString();
+    const finalQueryString = queryString ? `${queryString}` : "";
+
+    const url = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts?${finalQueryString}`;
+
+    try {
+      const response = await axios.get(url, Authorization_header());
+      setContactData(response?.data?.data?.list);
+      setContactFilterFields(response?.data?.data?.appliedFilter);
+      setContactSortFileds(response?.data?.data?.appliedSort)
+      setLoading(false);
+    } catch (error) {
+      setError(error);
+      setLoading(false);
+      if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+    }
+  };
+
 
   // const fetchEmployeeData = async (options = {}) => {
   //   const queryParams = new URLSearchParams();
@@ -114,6 +179,9 @@ export const ContactProvider = ({ children }) => {
         clearContactFilterCounter,
         currentState,
         setCurrentState,
+        getEmployeeSortParams,
+        contactFilterFields,
+        contactSortFileds
       }}
     >
       {children}

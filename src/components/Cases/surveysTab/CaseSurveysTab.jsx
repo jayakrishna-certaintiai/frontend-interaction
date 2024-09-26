@@ -298,7 +298,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     values.push(task.status);
                     const bools = values?.filter((value) => {
                         // return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(selectedSurveyType?.toLocaleLowerCase()));
-                        return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString() === (selectedSurveyType?.toLocaleLowerCase()));
+                        return (value?.toLocaleString()?.trim()?.toString()?.toLowerCase() === (selectedSurveyType?.toLocaleLowerCase()));
                     });
                     return bools.length;
                 })

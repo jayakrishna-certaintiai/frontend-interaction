@@ -67,7 +67,7 @@ function TimesheetDetails() {
             "userid"
           )}/1/timesheet-logs`, Authorization_header()
         );
-        setTsData(response?.data?.data);
+        setTsData(response?.data?.data?.list);
       } catch (error) {
         console.error(error);
       }
@@ -119,18 +119,63 @@ function TimesheetDetails() {
     return () => updateAlertCriteria(null, null);
   }, [timesheetId]);
 
-  const appliedFilters = {
-    Clients: timesheetFilterState.company,
-    Month: timesheetFilterState.monthName,
-    MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
-    MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
-    MinimumRnDHours: timesheetFilterState.rnDHours[0],
-    MaximumRnDHours: timesheetFilterState.rnDHours[1],
-    MinimumUncertainHours: timesheetFilterState.uncertainHours[0],
-    MaximumUncertainHours: timesheetFilterState.uncertainHours[1],
-    MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
-    MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
-  };
+
+  // const appliedFilters = {
+  //   Clients: timesheetFilterState.company,
+  //   Month: timesheetFilterState.monthName,
+  //   MinimumNonRnDHours: timesheetFilterState.nonRnDHours[0],
+  //   MaximumNonRnDHours: timesheetFilterState.nonRnDHours[1],
+  //   MinimumRnDHours: timesheetFilterState.rnDHours[0],
+  //   MaximumRnDHours: timesheetFilterState.rnDHours[1],
+  //   MinimumUncertainHours: timesheetFilterState.uncertainHours[0],
+  //   MaximumUncertainHours: timesheetFilterState.uncertainHours[1],
+  //   MinimumReconciledHours: timesheetFilterState.reconciledHours[0],
+  //   MaximumReconciledHours: timesheetFilterState.reconciledHours[1],
+  // };
+
+  const appliedFilters = {};
+
+  if (timesheetFilterState.company) {
+    appliedFilters.Clients = timesheetFilterState.company;
+  }
+
+  if (timesheetFilterState.monthName) {
+    appliedFilters.Month = timesheetFilterState.monthName;
+  }
+
+  if (timesheetFilterState.nonRnDHours && timesheetFilterState.nonRnDHours[0] < 0) {
+    appliedFilters.MinimumNonRnDHours = timesheetFilterState.nonRnDHours[0];
+  }
+
+  if (timesheetFilterState.nonRnDHours && timesheetFilterState.nonRnDHours[1] > 2000000) {
+    appliedFilters.MaximumNonRnDHours = timesheetFilterState.nonRnDHours[1];
+  }
+
+  if (timesheetFilterState.rnDHours && timesheetFilterState.rnDHours[0] < 0) {
+    appliedFilters.MinimumRnDHours = timesheetFilterState.rnDHours[0];
+  }
+
+  if (timesheetFilterState.rnDHours && timesheetFilterState.rnDHours[1] > 2000000) {
+    appliedFilters.MaximumRnDHours = timesheetFilterState.rnDHours[1];
+  }
+
+  if (timesheetFilterState.uncertainHours && timesheetFilterState.uncertainHours[0] < 0) {
+    appliedFilters.MinimumUncertainHours = timesheetFilterState.uncertainHours[0];
+  }
+
+  if (timesheetFilterState.uncertainHours && timesheetFilterState.uncertainHours[1] > 2000000) {
+    appliedFilters.MaximumUncertainHours = timesheetFilterState.uncertainHours[1];
+  }
+
+  if (timesheetFilterState.reconciledHours && timesheetFilterState.reconciledHours[0] < 0) {
+    appliedFilters.MinimumReconciledHours = timesheetFilterState.reconciledHours[0];
+  }
+
+  if (timesheetFilterState.reconciledHours && timesheetFilterState.reconciledHours[1] > 2000000) {
+    appliedFilters.MaximumReconciledHours = timesheetFilterState.reconciledHours[1];
+  }
+
+
 
   useEffect(() => {
     setCurrentState(

@@ -54,17 +54,26 @@ function Companies() {
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
-      clientFilters.location || clientFilters.type;
+      clientFilters.billingCountry.length > 0 ||
+      clientFilters.emails.length > 0 ||
+      clientFilters.phones.length > 0;
+
     if (shouldFetchWithFiltersClient) {
       let clientOptions = {
-        ...(clientFilters.location && {
-          location: clientFilters.location,
+        ...(clientFilters.billingCountry.length > 0 && {
+          billingCountry: clientFilters.billingCountry,
         }),
-        ...(clientFilters.NoOfProjects && {
-          minProjectsCount: clientFilters.NoOfProjects[0],
+        ...(clientFilters.emails.length > 0 && {
+          emails: clientFilters.emails,
         }),
-        ...(clientFilters.NoOfProjects && {
-          maxProjectsCount: clientFilters.NoOfProjects[1],
+        ...(clientFilters.phones.length > 0 && {
+          phones: clientFilters.phones,
+        }),
+        ...(clientFilters.projectsCount && {
+          minProjectsCount: clientFilters.projectsCount[0],
+        }),
+        ...(clientFilters.projectsCount && {
+          maxProjectsCount: clientFilters.projectsCount[1],
         }),
         ...(clientFilters.type && {
           companyType: clientFilters.type,
@@ -75,7 +84,6 @@ function Companies() {
       fetchClientData();
     }
   }, [currentState, Authorization_header]);
-
   const fetchData = async () => {
     try {
       const response1 = await axios.get(
@@ -114,11 +122,17 @@ function Companies() {
   }, [data]);
 
   const appliedFilters = {
-    Type: clientFilters.type,
-    MinimumProjects: clientFilters.NoOfProjects[0],
-    MaximumProjects: clientFilters.NoOfProjects[1],
-    BillingAddress: clientFilters.location,
+    MinimumProjects: clientFilters.projectsCount ? clientFilters.projectsCount[0] : null,
+    MaximumProjects: clientFilters.projectsCount ? clientFilters.projectsCount[1] : null,
+    BillingAddress: clientFilters.billingCountry || null,
+    Emails: clientFilters.emails || null,
+    Phones: clientFilters.phones || null,
+    MinimumTotalProjectCost: clientFilters.totalProjectCost ? clientFilters.totalProjectCost[0] : null,
+    MaximimTotalProjectCost: clientFilters.totalProjectCost ? clientFilters.totalProjectCost[1] : null,
+    MinimumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[0] : null,
+    MaximumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[1] : null,
   };
+
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
