@@ -65,7 +65,7 @@ const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
-    borderRadius: "10px",
+    borderRadius: "50%",
     backgroundColor: "#00A398",
     fontSize: "28px",
     padding: "5px",
