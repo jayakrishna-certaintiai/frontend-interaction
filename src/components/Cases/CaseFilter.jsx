@@ -430,13 +430,28 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
                                                                             ? showCaseOwners
                                                                             : false
                                                             }
-                                                            onChange={() => {
+                                                            onChange={(e) => {
                                                                 if (field.label === "Account") {
-                                                                    setShowCompany((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCompany(true);
+                                                                    } else {
+                                                                        setShowCompany(false);
+                                                                        setCompany([]);
+                                                                    }
                                                                 } else if (field.label === "Country Name") {
-                                                                    setShowCountryName((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCountryName(true);
+                                                                    } else {
+                                                                        setShowCountryName(false);
+                                                                        setCountryName([]);
+                                                                    }
                                                                 } else if (field.label === "Case Owners") {
-                                                                    setShowCaseOwners((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCaseOwners(true);
+                                                                    } else {
+                                                                        setShowCaseOwners(false);
+                                                                        setCaseOwners([]);
+                                                                    }
                                                                 }
                                                             }}
                                                             sx={{

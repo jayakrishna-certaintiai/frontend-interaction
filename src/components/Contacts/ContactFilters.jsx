@@ -359,13 +359,28 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
                                       ? showPhones
                                       : false
                               }
-                              onChange={() => {
+                              onChange={(e) => {
                                 if (field.label === "Account") {
-                                  setShowCompany((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowCompany(true);
+                                  } else {
+                                    setShowCompany(false);
+                                    setCompany([]);
+                                  }
                                 } else if (field.label === "Employee Title") {
-                                  setShowEmployeeTitles((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowEmployeeTitles(true);
+                                  } else {
+                                    setShowEmployeeTitles(false);
+                                    setEmployeeTitle([]);
+                                  }
                                 } else if (field.label === "Employee Contact") {
-                                  setShowPhones((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowPhones(true);
+                                  } else {
+                                    setShowPhones(false);
+                                    setPhones([]);
+                                  }
                                 }
                               }}
                               sx={{

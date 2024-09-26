@@ -489,15 +489,35 @@ function DocumentFilters({ open, handleClose, clientData, documentClientData, on
                                         ? showUploadedBy
                                         : false
                               }
-                              onChange={() => {
+                              onChange={(e) => {
                                 if (field.label === "Account") {
-                                  setShowCompany((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowCompany(true);
+                                  } else {
+                                    setShowCompany(false);
+                                    setCompany([]);
+                                  }
                                 } else if (field.label === "Category") {
-                                  setShowDocumentType((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowDocumentType(true);
+                                  } else {
+                                    setShowDocumentType(false);
+                                    setDocumentType([]);
+                                  }
                                 } else if (field.label === "Status") {
-                                  setShowStatus((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowStatus(true);
+                                  } else {
+                                    setShowStatus(false);
+                                    setStatus([]);
+                                  }
                                 } else if (field.label === "Uploaded By") {
-                                  setShowUploadedBy((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowUploadedBy(true);
+                                  } else {
+                                    setShowUploadedBy(false);
+                                    setUploadedBy([]);
+                                  }
                                 }
                               }}
                               sx={{

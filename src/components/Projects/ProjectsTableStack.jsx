@@ -546,12 +546,7 @@ function ProjectsTableStack({ onApplyFilters,
     if (projectFilterState?.company?.length > 0) count += 1;
 
     // Count selected accounting years if any
-    if (
-      projectFilterState?.accountingYear?.length > 0 &&
-      projectFilterState.accountingYear[0]?.trim() !== ""
-    ) {
-      count += projectFilterState.accountingYear.length;
-    }
+    if (projectFilterState?.accYear?.length > 0) count += 1;
 
     // Ensure spocName is an array and count non-empty names
     if (Array.isArray(projectFilterState?.spocName)) {

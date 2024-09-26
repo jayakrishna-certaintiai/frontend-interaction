@@ -266,6 +266,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     // Update spocNameId and spocEmailId
     const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
     const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
+    const updatedAccountingYearId = accountingYearList?.find((proj) => proj?.name === accYear)?.accYearId;
 
     setProjectFilterState(prev => ({
       ...prev,
@@ -275,8 +276,10 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       spocName,
       spocEmailId: [updatedSpocEmailId],
       spocEmail,
+      accYearId: [updatedAccountingYearId],
+      accYear,
     }));
-  }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList]);
+  }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
 
 
   // useEffect(() => {
@@ -499,21 +502,65 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                                               ? showRnDPotential
                                               : false
                               }
-                              onChange={() => {
+                              onChange={(e) => {
                                 if (field.label === "Account") {
-                                  setShowCompany((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowCompany(true);
+                                  } else {
+                                    setShowCompany(false);
+                                    setCompany([]);
+                                  }
                                 } else if (field.label === "Fiscal year") {
-                                  setShowAccountingYear((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowAccountingYear(true);
+                                  } else {
+                                    setShowAccountingYear(false);
+                                    setAccYear([]);
+                                  }
                                 } else if (field.label === "SPOC Name") {
-                                  setShowSpocName((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowSpocName(true);
+                                  } else {
+                                    setShowSpocName(false);
+                                    setSpocName([]);
+                                  }
                                 } else if (field.label === "SPOC Email") {
-                                  setShowSpocEmail((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowSpocEmail(true);
+                                  } else {
+                                    setShowSpocEmail(false);
+                                    setSpocEmail([]);
+                                  }
                                 } else if (field.label === "Total Expense") {
-                                  setShowTotalExpense((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowTotalExpense(true);
+                                  } else {
+                                    setShowTotalExpense(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      totalExpense: [0, null],
+                                    }));
+                                  }
                                 } else if (field.label === "R&D Expense") {
-                                  setShowRnDExpense((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowRnDExpense(true);
+                                  } else {
+                                    setShowRnDExpense(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      rndExpense: [0, null],
+                                    }));
+                                  }
                                 } else if (field.label === "R&D Potential") {
-                                  setShowRnDPotential((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowRnDPotential(true);
+                                  } else {
+                                    setShowRnDPotential(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      rndPotential: [0, null],
+                                    }));
+                                  }
                                 }
                               }}
                               sx={{

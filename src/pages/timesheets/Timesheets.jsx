@@ -100,6 +100,7 @@ function Timesheets(page, documentType = "", onApplyFilters) {
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+
   const [pinStates, setPinStates] = useState({
     "All Timesheets": false,
     "Recently Viewed": false,
@@ -376,6 +377,7 @@ function Timesheets(page, documentType = "", onApplyFilters) {
     let count = 0;
 
     if (timesheetFilterState?.company?.length > 0 && timesheetFilterState.company[0] !== "ALL") count += 1;
+    if (timesheetFilterState?.accYear?.length > 0) count += 1;
     if (timesheetFilterState?.uploadedBy?.length > 0) count += 1;
     if (timesheetFilterState?.accountingYear?.length > 0) count += 1;
     if (timesheetFilterState?.status?.some(phone => phone !== "")) count += 1;

@@ -191,6 +191,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const [projectsCountError, setProjectsCountError] = useState('');
   const [positiveNumberError, setPositiveNumberError] = useState('');
+  const [accountingYearList, setAccountingYearList] = useState([]);
 
   const [searchTerm, setSearchTerm] = useState('');
   const filterFields = [
@@ -270,19 +271,21 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
       countryId: [
         statusList?.find((proj) => proj?.countryName === status)?.countryId,
         uploadedByList?.find((proj) => proj?.countryName === uploadedBy)?.countryId,
+        accountingYearList?.find((proj) => proj?.countryName === accYear)?.accYearId,
       ],
       uploadedBy,
+      accYear,
     }));
-  }, [company, status, uploadedBy]);
+  }, [company, status, uploadedBy, accYear]);
 
 
-  useEffect(() => {
-    setTimesheetFilterState({
-      ...timesheetFilterState,
-      accountingYear: accYear === "" ? [] : [accYear],
-      accYear: accYear,
-    });
-  }, [accYear]);
+  // useEffect(() => {
+  //   setTimesheetFilterState({
+  //     ...timesheetFilterState,
+  //     accountingYear: accYear === "" ? [] : [accYear],
+  //     accYear: accYear,
+  //   });
+  // }, [accYear]);
 
 
   const fetchData = async () => {
@@ -466,19 +469,52 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
                                             ? showUploadedOn
                                             : false
                               }
-                              onChange={() => {
+                              onChange={(e) => {
                                 if (field.label === "Account") {
-                                  setShowCompany((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowCompany(true);
+                                  } else {
+                                    setShowCompany(false);
+                                    setCompany([]);
+                                  }
                                 } else if (field.label === "Fiscal Year") {
-                                  setShowAccountingYear((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowAccountingYear(true);
+                                  } else {
+                                    setShowAccountingYear(false);
+                                    setAccYear([]);
+                                  }
                                 } else if (field.label === "Status") {
-                                  setShowStatus((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowStatus(true);
+                                  } else {
+                                    setShowStatus(false);
+                                    setStatus([]);
+                                  }
                                 } else if (field.label === "Uploaded By") {
-                                  setShowUploadedBy((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowUploadedBy(true);
+                                  } else {
+                                    setShowUploadedBy(false);
+                                    setUploadedBy([]);
+                                  }
                                 } else if (field.label === "Total Hours") {
-                                  setShowTotalHours((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowTotalHours(true);
+                                  } else {
+                                    setShowTotalHours(false);
+                                    setTimesheetFilterState(prev => ({
+                                      ...prev,
+                                      totalhours: [0, null],
+                                    }));
+                                  }
                                 } else if (field.label === "Uploaded On") {
-                                  setShowUploadedOn((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowUploadedOn(true);
+                                  } else {
+                                    setShowUploadedOn(false);
+                                    setUploadedOn([]);
+                                  }
                                 }
                               }}
                               sx={{
