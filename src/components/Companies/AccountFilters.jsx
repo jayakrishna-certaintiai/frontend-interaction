@@ -190,10 +190,10 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     };
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
-        { label: 'Auto Send Interaction' },
         { label: 'Billing Country' },
         { label: 'Email Address' },
         { label: 'Phone' },
+        { label: 'Auto Send Interaction' },
         { label: 'Primary Contacts' },
         { label: 'No. Of Projects' },
         { label: 'Total Expense' },
@@ -414,6 +414,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
         setPhones([]);
         setPrimaryContacts([]);
         setSearchTerm('');
+        setAutoSendInteraction(0);
         setClientFilters({
             ...clientFilters,
             billingCountry: [],
