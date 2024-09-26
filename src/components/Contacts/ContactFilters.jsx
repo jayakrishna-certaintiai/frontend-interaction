@@ -203,19 +203,19 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
     }));
   }, [company, employeeTitles, employeeRolesList, phones, phonesList, clientList, setContactFilterState]);
   useEffect(() => {
-   
+
   }, [contactFilterState])
 
 
-  useEffect(() => {
-    setContactFilterState(({
-      ...contactFilterState,
-      employeeTitles: [],
-      companyId: company,
-      company: [],
-      phones: [],
-    }));
-  }, [employeeTitles, company, phones]);
+  // useEffect(() => {
+  //   setContactFilterState(({
+  //     ...contactFilterState,
+  //     employeeTitles: [],
+  //     companyId: company,
+  //     company: [],
+  //     phones: [],
+  //   }));
+  // }, [employeeTitles, company, phones]);
 
   const fetchData = async () => {
     try {
