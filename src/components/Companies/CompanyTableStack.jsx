@@ -53,7 +53,6 @@ const tableData = {
     },
   ],
 };
-const opacityValue = -1;  // Set opacity value here
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -67,20 +66,7 @@ const styleConstants = {
   },
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
-    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
-  },
-  overlay: {
-    // position: 'fixed',
-    // top: 0,
-    // left: 0,
-    // width: '100%',
-    // height: '100%',
-    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
-    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
-  },
-  containerDimmed: {
-    // opacity: -10.5,  // Adjust opacity as needed
-    // transition: 'opacity 0s ease-in-out',  // Smooth transition
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
   },
 };
 

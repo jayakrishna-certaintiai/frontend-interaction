@@ -156,7 +156,7 @@ export const TimesheetProvider = ({ children }) => {
       );
     if (options.uploadedBy || timesheetFilterState.uploadedBy?.length > 0)
       queryParams.append(
-        "UploadedBy",
+        "uploadedBy",
         JSON.stringify(options.uploadedBy || timesheetFilterState.uploadedBy)
       );
     if (options.minTotalhours != null && options.minTotalhours > 0) {
