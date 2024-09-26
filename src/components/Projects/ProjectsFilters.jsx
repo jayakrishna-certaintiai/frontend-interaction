@@ -259,67 +259,35 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   //   });
   // };
 
-
   useEffect(() => {
+    // Update companyId and company
+    const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
+
+    // Update spocNameId and spocEmailId
+    const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
+    const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
+
     setProjectFilterState(prev => ({
       ...prev,
-      companyId: Array.isArray(company) ? company.map(c => c.companyId) : undefined,
+      companyId: updatedCompanyId,
       company,
+      spocNameId: [updatedSpocNameId],
+      spocName,
+      spocEmailId: [updatedSpocEmailId],
+      spocEmail,
     }));
-  }, [company, clientList]);
+  }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList]);
 
-  useEffect(() => {
 
-  }, [projectFilterState])
-
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      spocNameId: [
-        spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId,
-      ],
-      spocName: spocName,
-    });
-  }, [company, spocName]);
-
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      spocEmailId: [
-        spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId,
-      ],
-      spocEmail: spocEmail,
-    });
-  }, [company, spocEmail]);
-
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      companyId: [],
-      company: [],
-      accountingYear: accYear === "" ? [] : [accYear],
-      accYear: accYear,
-      spocEmail: [],
-      spocName: [],
-    });
-  }, [accYear, spocName, spocEmail]);
+  // useEffect(() => {
+  //   setProjectFilterState({
+  //     ...projectFilterState,
+  //     accountingYear: accYear === "" ? [] : [accYear],
+  //     accYear: accYear,
+  //   });
+  // }, [accYear]);
 
   const fetchProjectsList = async () => {
-    // let url;
-    // if (projectFilterState.companyId?.length > 0) {
-    //   url = `${BaseURL}/api/v1/project/get-projects-filter-values?companyIds=${JSON.stringify(
-    //     projectFilterState.companyId
-    //   )}`;
-    // } else {
-    //   url = `${BaseURL}/api/v1/project/get-projects-filter-values`;
-    // }
-
-    // try {
-    //   const response = await axios.get(url);
-    //   // setEmailList(response?.data?.data);
-    // } catch (error) {
-    //   console.error(error);
-    // }
     try {
       const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
       const response = await axios.get(url, Authorization_header());
@@ -336,12 +304,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     fetchProjectsList();
   }, [projectFilterState.companyIds]);
 
-  // useEffect(() => {
-  //   setProjectFilterState({
-  //     ...projectFilterState,
-  //     sortOrder: sortOrder,
-  //   })
-  // }, [sortOrder]);
   useEffect(() => {
     if (clearProjectFilterTrigger) {
       setCompany([]);
@@ -572,7 +534,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                           <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
                         </Collapse>
                       )}
-                      {field.label === 'Fiscal Year' && (
+                      {field.label === 'Fiscal year' && (
                         <Collapse in={showAccountingYear}>
                           <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
                         </Collapse>

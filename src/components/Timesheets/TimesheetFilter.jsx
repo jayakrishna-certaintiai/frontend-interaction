@@ -173,7 +173,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
     fetchTimesheets,
   } = useContext(TimesheetContext);
   const { clientList } = useContext(FilterListContext);
-  const [company, setCompany] = useState(timesheetFilterState.company);
+  const [company, setCompany] = useState(timesheetFilterState.company || []);
   const [showCompany, setShowCompany] = useState(false);
   const [accYear, setAccYear] = useState(timesheetFilterState.accYear);
   // const [accountingYearList, setAccountingYearList] = useState([]);
@@ -260,46 +260,29 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
   // };
 
   useEffect(() => {
-    setTimesheetFilterState({
-      ...timesheetFilterState,
+    setTimesheetFilterState((prevState) => ({
+      ...prevState,
       companyId: [
-        clientData?.find((client) => client?.companyName === company)
-          ?.companyId,
+        clientData?.find((companyItem) => companyItem?.companyName === company)?.companyId,
       ],
-      company: company,
-    });
-  }, [company]);
-  useEffect(() => {
-    setTimesheetFilterState({
-      ...timesheetFilterState,
+      company,
       status,
       countryId: [
         statusList?.find((proj) => proj?.countryName === status)?.countryId,
-      ],
-      company,
-    });
-  }, [company, status]);
-  useEffect(() => {
-    setTimesheetFilterState({
-      ...timesheetFilterState,
-      uploadedBy,
-      countryId: [
         uploadedByList?.find((proj) => proj?.countryName === uploadedBy)?.countryId,
       ],
       uploadedBy,
-    });
-  }, [company, uploadedBy]);
+    }));
+  }, [company, status, uploadedBy]);
+
+
   useEffect(() => {
     setTimesheetFilterState({
       ...timesheetFilterState,
-      companyId: [],
-      company: [],
       accountingYear: accYear === "" ? [] : [accYear],
       accYear: accYear,
-      status: [],
-      uploadedBy: [],
     });
-  }, [accYear, , status, uploadedBy]);
+  }, [accYear]);
 
 
   const fetchData = async () => {
@@ -307,7 +290,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
       const url = `${BaseURL}/api/v1/timesheets/get-timesheet-filter-values`;
       const response = await axios.get(url, Authorization_header());
       const data = response?.data?.data || {};
-  
+
       setCompany(data?.companyIds || []);
       setStatusList(data?.status || []);
       setUploadedByList(data?.uploadedBy || []);
@@ -346,6 +329,32 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
     }
   }, [clearTimesheetFilterTrigger]);
 
+  useEffect(() => {
+    const shouldFetchWithFiltersTimesheet =
+      timesheetFilterState.companyId.length > 0 ||
+      timesheetFilterState.accountingYear.length > 0 ||
+      timesheetFilterState.totalhours.length > 0;
+    if (shouldFetchWithFiltersTimesheet) {
+      let timesheetOptions = {
+        ...(timesheetFilterState.companyId.length > 0 && {
+          company: timesheetFilterState.companyId,
+        }),
+        ...(timesheetFilterState.accountingYear.length > 0 && {
+          accountingYear: timesheetFilterState.accountingYear,
+        }),
+        ...(timesheetFilterState.totalhours && {
+          minTotalhours: timesheetFilterState.totalhours[0],
+        }),
+        ...(timesheetFilterState.totalhours && {
+          maxTotalhours: timesheetFilterState.totalhours[1],
+        }),
+      };
+      fetchTimesheets(timesheetOptions);
+    } else {
+      fetchTimesheets();
+    }
+  }, [timesheetFilterState]);
+
   const clearFilters = () => {
     setCompany([]);
     setAccYear([]);
@@ -353,6 +362,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
     setUploadedBy([]);
     setSearchTerm('');
     setTimesheetFilterState({
+      ...timesheetFilterState,
       companyId: [],
       accountingYear: [],
       accYear: [],

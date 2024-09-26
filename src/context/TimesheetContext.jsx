@@ -34,10 +34,10 @@ export const TimesheetProvider = ({ children }) => {
 
   const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
 
-    setSortParams({ 
+    setSortParams({
       sortField: sortField,
       sortOrder: sortOrder,
-     })
+    })
   }
 
   useEffect(() => {
@@ -70,7 +70,7 @@ export const TimesheetProvider = ({ children }) => {
       };
       const response = await axios.get(url, config)
       toast.dismiss();
-   
+
       setTimesheets(response?.data?.data?.list);
       setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
       setTimeSheetSortFields(response?.data?.data?.appliedSort);
@@ -85,17 +85,29 @@ export const TimesheetProvider = ({ children }) => {
   const getTimeSheets = async () => {
     setLoading(true);
     const queryParams = new URLSearchParams();
-    if (timeSheetOptions?.client) {
-      queryParams.append("companyIds", JSON.stringify(timeSheetOptions?.client));
+    if (timeSheetOptions.companyId && timeSheetOptions.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(timeSheetOptions.companyId));
+
+    if (timeSheetOptions.accountingYear || timesheetFilterState.accountingYear.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(timeSheetOptions.accountingYear || timesheetFilterState.accountingYear)
+      );
+    if (timeSheetOptions.status || timesheetFilterState.status?.length > 0)
+      queryParams.append(
+        "status",
+        JSON.stringify(timeSheetOptions.status || timesheetFilterState.status)
+      );
+    if (timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy?.length > 0)
+      queryParams.append(
+        "UploadedBy",
+        JSON.stringify(timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy)
+      );
+    if (timeSheetOptions.minTotalhours != null && timeSheetOptions.minTotalhours > 0) {
+      queryParams.append("minTotalhours", timeSheetOptions.minTotalhours);
     }
-    if (timeSheetOptions?.accountingYear || timesheetFilterState?.accountingYear?.length > 0) {
-      queryParams.append("fiscalYears", JSON.stringify(timeSheetOptions?.accountingYear || timesheetFilterState.accountingYear));
-    }
-    if (timeSheetOptions?.minTotalhours != null && timeSheetOptions?.minTotalhours > 0) {
-      queryParams.append("minTotalhours", timeSheetOptions?.minTotalhours);
-    }
-    if (timeSheetOptions?.maxTotalhours != null && timeSheetOptions?.maxTotalhours < 2000000) {
-      queryParams.append("maxTotalhours", timeSheetOptions?.maxTotalhours);
+    if (timeSheetOptions.maxTotalhours != null && timeSheetOptions.maxTotalhours < 100000) {
+      queryParams.append("maxTotalhours", timeSheetOptions.maxTotalhours);
     }
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
@@ -107,7 +119,7 @@ export const TimesheetProvider = ({ children }) => {
       "userid"
     )}/1/timesheet-logs${queryString ? `?${queryString}` : ""}`;
     setIsTimesheetFilterApplied(!!queryString);
-    
+
     try {
       const response = await axios.get(url, Authorization_header());
       setTimesheets(response?.data?.data?.list);

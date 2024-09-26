@@ -44,8 +44,8 @@ const activeColor = "#404040"; // Darker color for active arrow
 const inactiveColor = "#ccc"; // Lighter color for inactive arrow
 
 function TableHeader({ tableData, tableData2, page }) {
-  const [sortField, setSortField] = useState(null); // Field to be sorted
-  const [sortOrder, setSortOrder] = useState(null); // Sorting order, Asc, Dsc, or null
+  const [sortField, setSortField] = useState(null); 
+  const [sortOrder, setSortOrder] = useState(null); 
   const { getAccountsSortParams } = useContext(ClientContext);
   const { getProjectsSortParams } = useContext(ProjectContext);
   const { getTimeSheetsortParams } = useContext(TimesheetContext);

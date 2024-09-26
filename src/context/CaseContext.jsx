@@ -23,7 +23,7 @@ export const CaseContextProvider = ({ children }) => {
   const { logout } = useAuthContext();
   const { pinnedObject } = usePinnedData();
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
-  const [caseFilterOptions, setCaseFilterOptions] = useState(null);
+  const [caseFilterOptions, setCaseFilterOptions] = useState({});
   const [caseFilterParams, setCasefilterParams] = useState(null);
   const [caseFilterFields, setCaseFilterFields] = useState("");
   const [caseSortFields, setCaseSortFields] = useState("");
@@ -134,14 +134,23 @@ export const CaseContextProvider = ({ children }) => {
   }
 
   const fetchAllCases = async () => {
-    const queryParams = new URLSearchParams(caseFilterParams);
+    const queryParams = new URLSearchParams();
     try {
-      if (caseFilterOptions?.client || caseFilterState?.companyId?.length > 0) {
-        queryParams.append("companyIds", JSON.stringify(caseFilterOptions?.client || caseFilterState?.companyId));
+      // if (caseFilterOptions?.client || caseFilterState?.companyId?.length > 0) {
+      //   queryParams.append("companyIds", JSON.stringify(caseFilterOptions?.client || caseFilterState?.companyId));
+      // }
+      // if (caseFilterOptions?.countryName) {
+      //   queryParams.append("countryName", caseFilterOptions?.countryName);
+      // }
+      if (Array.isArray(caseFilterOptions?.companyId) && caseFilterOptions.companyId.length > 0) {
+        queryParams.append("companyIds", JSON.stringify(caseFilterOptions.companyId));
       }
-      if (caseFilterOptions?.countryName) {
-        queryParams.append("countryName", caseFilterOptions?.countryName);
-      }
+      if (caseFilterOptions?.countryName && caseFilterOptions.countryName.length > 0)
+        queryParams.append("countryName", JSON.stringify(caseFilterOptions.countryName));
+
+      if (caseFilterOptions?.caseOwners && caseFilterOptions.caseOwners.length > 0)
+        queryParams.append("caseOwners", JSON.stringify(caseFilterOptions.caseOwners));
+
       if (sortParams?.sortField && sortParams?.sortOrder) {
         queryParams.append("sortField", sortParams?.sortField);
       }
@@ -183,6 +192,7 @@ export const CaseContextProvider = ({ children }) => {
   }
 
   const getAllCases = async (options = {}) => {
+    setCaseFilterOptions(options);
     // setLoading(true);
     // if (params) {
     //   setCasefilterParams(params);

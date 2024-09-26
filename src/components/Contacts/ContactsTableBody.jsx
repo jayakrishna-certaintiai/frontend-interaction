@@ -58,6 +58,7 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
   return (
     <>
       <TableBody>
+        {console.log(data)}
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             {/* <TableCell sx={cellStyle}>
@@ -77,6 +78,9 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             </TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.employementType || ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+              {row?.employeeTitle || ""}
             </TableCell>
             {/* <TableCell sx={cellStyle}>{row?.employeeWages || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />

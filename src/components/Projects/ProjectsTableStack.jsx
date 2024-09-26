@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -65,7 +65,7 @@ const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
-    borderRadius: "50%",
+    borderRadius: "10px",
     backgroundColor: "#00A398",
     fontSize: "28px",
     padding: "5px",
@@ -83,7 +83,6 @@ const styleConstants = {
 
 
 function ProjectsTableStack({ onApplyFilters,
-  appliedFilters,
   page,
   documentType = "",
   data,
@@ -134,9 +133,9 @@ function ProjectsTableStack({ onApplyFilters,
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
 
-  // const appliedFilters = {
-  //   company: projectFilterState.company,
-  // };
+  const appliedFilters = {
+    company: projectFilterState.company,
+  };
 
   const clearFilters = () => {
     if (page === "project") {
@@ -145,9 +144,8 @@ function ProjectsTableStack({ onApplyFilters,
         spocName: [],
         spockEmail: [],
         accountingYear: [],
-        accYear: "",
-        company: "",
-        project: "",
+        accYear: [],
+        company: [],
         totalExpense: [0, null],
         rndExpense: [0, null],
         rndPotential: [0, null],
@@ -161,7 +159,7 @@ function ProjectsTableStack({ onApplyFilters,
   let projectsOptions;
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyIds?.length > 0 ||
+      projectFilterState.company?.length > 0 ||
       projectFilterState.spocName?.length > 0 ||
       projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
@@ -172,7 +170,7 @@ function ProjectsTableStack({ onApplyFilters,
     if (shouldFetchWithFiltersProjects) {
       projectsOptions = {
         ...(projectFilterState.companyId?.length > 0 && {
-          companyId: projectFilterState.companyId,
+          companyIds: projectFilterState.companyId,
         }),
         ...(projectFilterState.spocName?.length > 0 && {
           spocName: projectFilterState.spocName,
@@ -249,17 +247,6 @@ function ProjectsTableStack({ onApplyFilters,
     }
   }
 
-  // const appliedFilters = {
-  //   Clients: projectFilterState.company,
-  //   Projects: projectFilterState.project,
-  //   AccountingYear: projectFilterState.accYear,
-  //   MinTotalExpense: projectFilterState.totalExpense[0],
-  //   MaxTotalExpense: projectFilterState.totalExpense[1],
-  //   MinRnDExpense: projectFilterState.rndExpense[0],
-  //   MaxRnDExpense: projectFilterState.rndExpense[1],
-  //   MinRnDPotential: projectFilterState.rndPotential[0],
-  //   MaxRnDPotential: projectFilterState.rndPotential[1],
-  // };
 
   const filterSpocProjects = () => {
 
@@ -283,7 +270,7 @@ function ProjectsTableStack({ onApplyFilters,
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyId?.length > 0 ||
+      projectFilterState.companyIds?.length > 0 ||
       projectFilterState.spocName?.length > 0 ||
       projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
@@ -294,7 +281,7 @@ function ProjectsTableStack({ onApplyFilters,
     if (shouldFetchWithFiltersProjects) {
       let options = {
         ...(projectFilterState.companyId?.length > 0 && {
-          companyIds: projectFilterState.companyId,
+          client: projectFilterState.companyId,
         }),
         ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
@@ -410,6 +397,7 @@ function ProjectsTableStack({ onApplyFilters,
           task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
           task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -551,6 +539,60 @@ function ProjectsTableStack({ onApplyFilters,
     setFilterPanelOpen(false);
   };
 
+  const countActiveFilters = () => {
+    let count = 0;
+
+    // Count selected companies if any
+    if (projectFilterState?.company?.length > 0) count += 1;
+
+    // Count selected accounting years if any
+    if (
+      projectFilterState?.accountingYear?.length > 0 &&
+      projectFilterState.accountingYear[0]?.trim() !== ""
+    ) {
+      count += projectFilterState.accountingYear.length;
+    }
+
+    // Ensure spocName is an array and count non-empty names
+    if (Array.isArray(projectFilterState?.spocName)) {
+      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    // Ensure spocEmail is an array and count non-empty emails
+    if (Array.isArray(projectFilterState?.spocEmail)) {
+      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    // Count total expenses greater than 0
+    if (Array.isArray(projectFilterState?.totalExpense)) {
+      if (projectFilterState.totalExpense.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+
+    // Count rnd expenses greater than 0
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+
+    // Count rnd potential greater than 0
+    if (Array.isArray(projectFilterState?.rndPotential)) {
+      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        count += 1;
+      }
+    }
+
+    return count;
+  };
+
+
+
   return (
     <>
       {drawerOpen && <div style={styleConstants.overlay} />}
@@ -606,17 +648,30 @@ function ProjectsTableStack({ onApplyFilters,
           fetchProjectData={fetchProjects}
         />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "7px", marginTop: "-20px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-99px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
-              <HiFilter
-                style={{
-                  ...styleConstants.filterDownloadStyle,
-                  marginTop: "-80px", // Adjust this value to give it more margin on top
+              <Badge
+                badgeContent={countActiveFilters()}
+                color="error"
+                overlap="circular"
+                sx={{
                   zIndex: 2,
-                  marginRight: "-10px"
+                  marginRight: "0px",
+                  '& .MuiBadge-badge': {
+                    minWidth: '10px',
+                    height: '16px',
+                    fontSize: '10px',
+                    paddingLeft: '5',
+                    transform: 'translate(25%, -25%)',
+                    backgroundColor: '#FD5707',
+                  },
                 }}
-                onClick={handleFilterClick}
-              />
+              >
+                <HiFilter
+                  style={styleConstants.filterDownloadStyle}
+                  onClick={handleFilterClick}
+                />
+              </Badge>
             )}
           </Box>
           <Drawer
@@ -678,7 +733,7 @@ function ProjectsTableStack({ onApplyFilters,
                 <CircularProgress sx={{ color: "#00A398" }} />
               </div>
             )}
- 
+
             {currentData?.length === 0 && (
               <div
                 style={{

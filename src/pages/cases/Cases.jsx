@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
 import TableHeader from "../../components/Common/TableHeader";
@@ -13,6 +13,8 @@ import { CaseContext } from "../../context/CaseContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { HiFilter } from "react-icons/hi";
+import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
+import ContactFilters from "../../components/Contacts/ContactFilters";
 import CaseFilter from "../../components/Cases/CaseFilter";
 
 const tableData = {
@@ -30,7 +32,7 @@ const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
-    borderRadius: "50%",
+    borderRadius: "10px",
     backgroundColor: "#00A398",
     fontSize: "28px",
     padding: "5px",
@@ -41,19 +43,6 @@ const styleConstants = {
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
     // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
-  },
-  overlay: {
-    // position: 'fixed',
-    // top: 0,
-    // left: 0,
-    // width: '100%',
-    // height: '100%',
-    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
-    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
-  },
-  containerDimmed: {
-    // opacity: -10.5,  // Adjust opacity as needed
-    // transition: 'opacity 0s ease-in-out',  // Smooth transition
   },
 };
 
@@ -87,14 +76,14 @@ function Cases(page, documentType = "", onApplyFilters) {
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);  // Only manage the drawer's open/close state here
+    setDrawerOpen(!drawerOpen);
     if (!drawerOpen) {
-      setFilterPanelOpen(true);  // Ensure the filter panel is opened when the drawer is opened
+      setFilterPanelOpen(true);
     }
   };
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
-    setDrawerOpen(false);  // Always close the drawer when the filter panel is closed
+    setDrawerOpen(false);
   };
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
@@ -234,18 +223,13 @@ function Cases(page, documentType = "", onApplyFilters) {
     }
   }, [currentState, Authorization_header]);
 
-  const clearFilters = () => {
-    if (page === "timesheets") {
-      setCaseFilterState({
-        companyId: [],
-        company: [],
-        countryName: [],
-        caseOwners: [],
-      });
-      onApplyFilters({});
-      triggerCaseClearFilters();
-      setIsCaseFilterApplied(false);
-    }
+
+  const countActiveFilters = () => {
+    let count = 0;
+    if (caseFilterState?.company?.length > 0) count += 1;
+    if (caseFilterState?.countryName?.length > 0) count += 1;
+    if (caseFilterState?.caseOwners?.length > 0) count += 1;
+    return count;
   };
 
 
@@ -294,17 +278,30 @@ function Cases(page, documentType = "", onApplyFilters) {
               handleFetchAllCases={getAllCases}
             />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
-                  <HiFilter
-                    style={{
-                      ...styleConstants.filterDownloadStyle,
-                      marginTop: "-80px",
+                  <Badge
+                    badgeContent={countActiveFilters()}
+                    color="error"
+                    overlap="circular"
+                    sx={{
                       zIndex: 2,
-                      marginRight: "-10px"
+                      marginRight: "0px",
+                      '& .MuiBadge-badge': {
+                        minWidth: '10px',
+                        height: '16px',
+                        fontSize: '10px',
+                        paddingLeft: '5',
+                        transform: 'translate(25%, -25%)',
+                        backgroundColor: '#FD5707',
+                      },
                     }}
-                    onClick={handleFilterClick}
-                  />
+                  >
+                    <HiFilter
+                      style={styleConstants.filterDownloadStyle}
+                      onClick={handleFilterClick}
+                    />
+                  </Badge>
                 )}
               </Box>
               <Drawer

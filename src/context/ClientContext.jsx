@@ -42,9 +42,9 @@ export const ClientProvider = ({ children }) => {
   };
 
   const getAccountsSortParams = ({ sortField, sortOrder }) => {
-  
+
     setSortPrams({
-      
+
       sortOrder: sortOrder,
       sortField: sortField,
     });
@@ -83,7 +83,9 @@ export const ClientProvider = ({ children }) => {
 
   const getClientData = async () => {
     const queryParams = new URLSearchParams();
-
+    if (clientFilterOptions.sendInteractions != null) {
+      queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
+    }
     if (clientFilterOptions.billingCountry) {
       queryParams.append("billingCountry", clientFilterOptions.billingCountry);
     }
@@ -112,7 +114,7 @@ export const ClientProvider = ({ children }) => {
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
       const response = await axios.get(url, Authorization_header());
-  
+
       setClientData(response?.data?.data?.list);
       setClientFilterFields(response?.data?.data?.appliedFilter);
       setClientSortFields(response?.data?.data?.appliedSort)
@@ -180,7 +182,7 @@ export const ClientProvider = ({ children }) => {
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
       const response = await axios.get(url, Authorization_header());
-   
+
       setClientData(response?.data?.data?.list);
       setClientFilterFields(response?.data?.data?.appliedFilter);
       setLoading(false);
