@@ -16,14 +16,14 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import ContactAddModal from "../../components/Contacts/ContactAddModal";
-import EmployeeListing from "../../components/Common/EmployeeListing";
-import EmployeeTableBody from "../../components/Common/EmployeeTablebody";
 import { EmployeeContext } from "../../context/EmployeeContext";
 import { HiFilter } from "react-icons/hi";
 import ContactFilters from "../../components/Contacts/ContactFilters";
 
 const tableData = {
+
   columns: ["Name", "Employee ID", "Employement Type","Employee Role", "Account", "Actions"],
+
   rows: [
     {
       id: 1,
@@ -65,7 +65,7 @@ const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
-    borderRadius: "10px",
+    borderRadius: "50%",
     backgroundColor: "#00A398",
     fontSize: "28px",
     padding: "5px",
@@ -75,20 +75,7 @@ const styleConstants = {
   },
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
-    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
-  },
-  overlay: {
-    // position: 'fixed',
-    // top: 0,
-    // left: 0,
-    // width: '100%',
-    // height: '100%',
-    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
-    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
-  },
-  containerDimmed: {
-    // opacity: -10.5,  // Adjust opacity as needed
-    // transition: 'opacity 0s ease-in-out',  // Smooth transition
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
   },
 };
 
