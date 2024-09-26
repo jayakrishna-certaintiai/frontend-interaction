@@ -324,14 +324,15 @@ function CompanyTableStack({
     if (clientFilters?.totalProjectCost?.some(cost => cost > 0)) count += 1;
     if (clientFilters?.totalRnDCost?.some(cost => cost > 0)) count += 1;
     if (clientFilters?.emails?.some(email => email !== "")) count += 1;
-
-    // Include sendInteractions count based on its state
-    if (sendInteractions) {
-      count += 1; // Count as an active filter if toggled on
+    if (sendInteractions === 1) {
+      count += 1;
     }
 
     return count;
   };
+
+
+
 
   return (
     <>
