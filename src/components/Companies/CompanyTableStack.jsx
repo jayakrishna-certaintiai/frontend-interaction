@@ -11,7 +11,7 @@ import CompanyTableBody from "./CompanyTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { token_obj } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import { HiFilter } from "react-icons/hi";
 import AccountFilters from "./AccountFilters";
 
@@ -95,7 +95,7 @@ function CompanyTableStack({
     "All Accounts": false,
     "Recently Viewed": false,
   });
-  const { fetchUserDetails } = useContext(FilterListContext);
+  const { fetchUserDetails, fetchClientList } = useContext(FilterListContext);
 
   const clearFilters = () => {
     if (page === "company") {
@@ -206,6 +206,13 @@ function CompanyTableStack({
   const handleSelectedHeaderItem = (item) => {
     // setCurrentState(item);
   };
+
+  useEffect(() => {
+    fetchClientList();
+    // setCurrentState(
+    //   pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    // );
+  }, [Authorization_header]);
 
   useEffect(() => {
     const updatedPinStates = {
