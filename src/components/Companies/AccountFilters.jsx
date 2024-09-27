@@ -28,6 +28,8 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import ActionButton from "../FilterComponents/ActionButton";
 import PhonesFilter from "../FilterComponents/PhonesFilters";
 import PrimaryContactsFilter from "../FilterComponents/PrimaryContactsFilter";
+import CompanySelector from "../FilterComponents/CompanySelector";
+import { FilterListContext } from "../../context/FiltersListContext";
 
 const triangleStyle = {
     display: 'inline-block',
@@ -161,10 +163,11 @@ const styles = {
 };
 
 function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearch }) {
-    const { clientFilters, setClientFilters, clearClientFilterTrigger, setIsClientFilterApplied,
+    const { clientFilters, setClientFilters, clearClientFilterTrigger, setIsClientFilterApplied, fetchClientData,
         triggerClientClearFilters, } = useContext(ClientContext);
-
+    const { clientList } = useContext(FilterListContext);
     const [company, setCompany] = useState(clientFilters.company);
+    const [showCompany, setShowCompany] = useState(false);
     const [billingCountry, setBillingCountry] = useState(clientFilters.billingCountry || []);
     const [emails, setEmails] = useState(clientFilters.emails || []);
     const [phones, setPhones] = useState(clientFilters.phones || []);
@@ -192,6 +195,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     };
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
+        { label: 'Account' },
         { label: 'Billing Country' },
         { label: 'Email Address' },
         { label: 'Phone' },
@@ -254,11 +258,11 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
         setClientFilters(prev => ({
             ...prev,
             companyId: [
-                clientData?.find((client) => client?.companyName === company)?.companyId,
+                clientList?.find((client) => client?.companyName === company)?.companyId,
             ],
             company,
         }));
-    }, [company]);
+    }, [company, clientList]);
 
     useEffect(() => {
         setClientFilters(prev => ({
@@ -314,20 +318,36 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
         }));
     }, []);
 
-    const fetchBillingCountryList = async () => {
-        let url;
-        if (clientFilters.companyId) {
-            url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-filter-values?companyIds=${JSON.stringify(clientFilters.companyId)}`;
-        } else {
-            url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-filter-values`;
-        }
+    // const fetchBillingCountryList = async () => {
+    //     let url;
+    //     if (clientFilters.companyId) {
+    //         url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-filter-values?companyIds=${JSON.stringify(clientFilters.companyId)}`;
+    //     } else {
+    //         url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-filter-values`;
+    //     }
 
+    //     try {
+    //         const response = await axios.get(url, Authorization_header());
+    //         setCompany(response?.data?.data?.companyIds || []);
+    //         setBillingCountryList(response?.data?.data?.billingCountries);
+    //         setEmailsList(response?.data?.data?.emails);
+    //         setPhonesList(response?.data?.data?.phones);
+    //         setPrimaryContactsList(response?.data?.data?.primaryContacts);
+    //     } catch (error) {
+    //         console.error(error);
+    //     }
+    // };
+
+    const fetchBillingCountryList = async () => {
         try {
+            const url = `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-companys-filter-values`;
             const response = await axios.get(url, Authorization_header());
-            setBillingCountryList(response?.data?.data?.billingCountries);
-            setEmailsList(response?.data?.data?.emails);
-            setPhonesList(response?.data?.data?.phones);
-            setPrimaryContactsList(response?.data?.data?.primaryContacts);
+            const data = response?.data?.data || {};
+            setCompany(data?.companyIds || []);
+            setBillingCountryList(data?.billingCountries || []);
+            setEmailsList(data?.emails || []);
+            setPhonesList(data?.phones || []);
+            setPrimaryContactsList(data?.primaryContacts || []);
         } catch (error) {
             console.error(error);
         }
@@ -335,10 +355,11 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
 
     useEffect(() => {
         fetchBillingCountryList();
-    }, [clientFilters.companyId]);
+    }, [clientFilters.companyIds]);
 
     useEffect(() => {
         if (clearClientFilterTrigger) {
+            setCompany([]);
             setBillingCountry([]);
             setEmails([]);
             setPhones([]);
@@ -346,6 +367,8 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
             setCompany("");
             setClientFilters({
                 ...clientFilters,
+                companyId: [],
+                company: [],
                 projectsCount: [0, null],
                 billingCountry: [],
                 emails: [],
@@ -354,6 +377,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                 totalProjectCost: [0, null],
                 totalRnDCost: [0, null],
             });
+            setShowCompany(false);
             setShowEmails(false);
             setShowPhones(false);
             setShowPrimaryContacts(false);
@@ -367,6 +391,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     let clientOptions;
     useEffect(() => {
         const shouldFetchWithFiltersClient =
+            clientFilters.companyIds?.length > 0 ||
             clientFilters.billingCountry?.length > 0 ||
             clientFilters.emails?.length > 0 ||
             clientFilters.phones?.length > 0 ||
@@ -376,6 +401,9 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
             clientFilters.totalRnDCost?.length > 0;
         if (shouldFetchWithFiltersClient) {
             clientOptions = {
+                ...(clientFilters.companyId?.length > 0 && {
+                    company: clientFilters.companyId,
+                }),
                 ...(clientFilters.billingCountry && {
                     billingCountry: clientFilters.billingCountry,
                 }),
@@ -417,8 +445,11 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
         setPrimaryContacts([]);
         setSearchTerm('');
         setAutoSendInteraction(0);
+        setIsSendInteractionApplied();
         setClientFilters({
             ...clientFilters,
+            companyId: [],
+            company: [],
             billingCountry: [],
             phones: [],
             primaryContacts: [],
@@ -434,7 +465,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
     };
     const applyFilters = () => {
         const filters = {
-            ...(company && { company }),
+            ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
             ...(isSendInteractionApplied && { sendInteractions }),
             ...(billingCountry.length > 0 && { billingCountry }),
             ...(emails.length > 0 && { emails }),
@@ -454,7 +485,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
             }),
         };
 
-        onApplyFilters(filters);
+        fetchClientData(filters);
     };
 
 
@@ -513,26 +544,30 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                                     <>
                                                         <Checkbox
                                                             checked={
-                                                                field.label === "Auto Send Interaction"
-                                                                    ? showAutoSendInteraction
-                                                                    : field.label === "Billing Country"
-                                                                        ? showBillingCountry
-                                                                        : field.label === "Email Address"
-                                                                            ? showEmails
-                                                                            : field.label === "Phone"
-                                                                                ? showPhones
-                                                                                : field.label === "Primary Contacts"
-                                                                                    ? showPrimaryContacts
-                                                                                    : field.label === "No. Of Projects"
-                                                                                        ? showProjectsCount
-                                                                                        : field.label === "Total Expense"
-                                                                                            ? showTotalProjectCost
-                                                                                            : field.label === "R&D Expense"
-                                                                                                ? showRnDCost
-                                                                                                : false
+                                                                field.label === "Account"
+                                                                    ? showCompany
+                                                                    : field.label === "Auto Send Interaction"
+                                                                        ? showAutoSendInteraction
+                                                                        : field.label === "Billing Country"
+                                                                            ? showBillingCountry
+                                                                            : field.label === "Email Address"
+                                                                                ? showEmails
+                                                                                : field.label === "Phone"
+                                                                                    ? showPhones
+                                                                                    : field.label === "Primary Contacts"
+                                                                                        ? showPrimaryContacts
+                                                                                        : field.label === "No. Of Projects"
+                                                                                            ? showProjectsCount
+                                                                                            : field.label === "Total Expense"
+                                                                                                ? showTotalProjectCost
+                                                                                                : field.label === "R&D Expense"
+                                                                                                    ? showRnDCost
+                                                                                                    : false
                                                             }
                                                             onChange={() => {
-                                                                if (field.label === "Auto Send Interaction") {
+                                                                if (field.label === "Account") {
+                                                                    setShowCompany((prev) => !prev);
+                                                                } else if (field.label === "Auto Send Interaction") {
                                                                     setShowAutoSendInteraction((prev) => !prev);
                                                                 } else if (field.label === "Billing Country") {
                                                                     setShowBillingCountry((prev) => !prev);
@@ -590,6 +625,11 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                                 }
                                                 label={field.label}
                                             />
+                                            {field.label === 'Account' && (
+                                                <Collapse in={showCompany}>
+                                                    <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
+                                                </Collapse>
+                                            )}
                                             {field.label === 'Billing Country' && (
                                                 <Collapse in={showBillingCountry}>
                                                     <LocationFilter

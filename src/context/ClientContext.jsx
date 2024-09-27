@@ -16,6 +16,8 @@ export const ClientProvider = ({ children }) => {
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
   const [clientFilters, setClientFilters] = useState({
     billingCountry: [],
+    companyId: [],
+    company: [],
     emails: [],
     phones: [],
     projectsCount: [0, null],
@@ -83,6 +85,8 @@ export const ClientProvider = ({ children }) => {
 
   const getClientData = async () => {
     const queryParams = new URLSearchParams();
+    if (clientFilterOptions?.companyId || clientFilters?.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(clientFilters?.companyId || clientFilters?.companyId));
     if (clientFilterOptions.sendInteractions != null) {
       queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
     }
@@ -135,6 +139,8 @@ export const ClientProvider = ({ children }) => {
     setClientFilterOptions(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
+    if (options.companyId && options.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
     if (options.sendInteractions != null) {
       queryParams.append("sendInteractions", options.sendInteractions);
     }
