@@ -53,7 +53,7 @@ function AccYearSelector({
         onInputChange={(event, newInputValue) => {
           setAccountingYear(newInputValue ?? "");
         }}
-        heading={"Fiscal Year"}
+      // heading={"Fiscal Year"}
       />
     </>
   );

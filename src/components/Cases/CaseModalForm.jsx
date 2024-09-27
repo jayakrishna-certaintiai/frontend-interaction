@@ -91,8 +91,7 @@ const styles = {
   textFiled: {
     width: "535px",
     ml: "19px",
-    borderRadius: "20px"
-
+    borderRadius: "20px",
   },
   caseExitsModal: {
     position: 'absolute',
@@ -107,15 +106,6 @@ const styles = {
   }
 };
 
-function getYears(startYear = 1950, endYear = 2100) {
-  const years = [];
-  for (let year = startYear; year <= endYear; year++) {
-    years.push(`${year}`);
-  }
-  return years;
-}
-const AccYears = getYears();
-
 const validationSchema = yup.object({
   caseTypeId: yup
     .string("Select Case Type")
@@ -123,38 +113,20 @@ const validationSchema = yup.object({
   companyId: yup
     .string("Select Account Name")
     .required("Account Name is required"),
-  accountingYear: yup
-    .string("Select your Fiscal Year")
-    .required("Fiscal Year is required"),
-  assessmentYear: yup
-    .string("Select your Assessment Year")
-    .required("Assessment Year is required"),
 });
-
 
 const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) => {
   const [visibility, setVisibility] = useState({});
   const { clientData, fetchClientData } = useContext(ClientContext);
   const [caseType, setCaseType] = useState([]);
-  const [accounting_year, setAccounting_year] = useState("");
-  const [assessment_year, setAssessment_year] = useState("");
   const [existingCases, setExistingCases] = useState([]);
   const [isCaseExist, setIsCaseExist] = useState(false);
-
-  const currentYear = new Date().getFullYear().toString();
 
   const addProjectFormik = useFormik({
     initialValues: {
       caseTypeId: null,
-      accountingYear: (parseInt(currentYear) - 1).toString(),
-      assessmentYear: currentYear,
       companyId: null,
       caseDescription: null,
-      caseCompletionStrategy: null,
-      collateDate: null,
-      reportGenerationDate: null,
-      submissiondate: null,
-      additionalInformation: null,
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
@@ -167,9 +139,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
       try {
         fetchClientData();
         const response3 = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem(
-            "userid"
-          )}/casetypes`, Authorization_header()
+          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/casetypes`, Authorization_header()
         );
         setCaseType(response3?.data.data);
       } catch (error) {
@@ -192,9 +162,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
     toast.loading('Adding New Case...');
     try {
       const response = await axios.post(
-        `${BaseURL}/api/v1/case/${localStorage.getItem(
-          "userid"
-        )}/${companyId}/create`,
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${companyId}/create`,
         {
           caseDetails: values,
           forceCaseCreate: isForceAdd,
@@ -220,19 +188,6 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
       console.error(error);
     }
   };
-
-  useEffect(() => {
-    const { accountingYear } = addProjectFormik.values;
-    setAccounting_year(accountingYear);
-  }, [addProjectFormik.values.accountingYear]);
-
-  useEffect(() => {
-    const { assessmentYear } = addProjectFormik.values;
-    setAssessment_year(assessmentYear);
-  }, [addProjectFormik.values.assessmentYear])
-
-  useEffect(() => {
-  }, [addProjectFormik?.values?.companyId]);
 
   const forceCaseAdd = () => {
     setIsCaseExist(false);
@@ -271,8 +226,10 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
         </Box>
         <form onSubmit={addProjectFormik.handleSubmit}>
           <Box sx={styles.flexBox}>
-            <InputLabel sx={{ ...styles.label, marginLeft: "15px", fontWeight: 520 }}>Case Owner:
-              <Box sx={{ color: "#00A398", mt: "-20px", ml: "95px" }}>{localStorage.getItem("userName")}</Box></InputLabel>
+            <InputLabel sx={{ ...styles.label, marginLeft: "15px", fontWeight: 520 }}>
+              Case Owner:
+              <Box sx={{ color: "#00A398", mt: "-20px", ml: "95px" }}>{localStorage.getItem("userName")}</Box>
+            </InputLabel>
             <Box sx={styles.flexBoxItem}>
               <SelectBox
                 label="Case Type"
@@ -286,42 +243,6 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                 }))}
               />
             </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <SelectBox
-                type="number"
-                label="Fiscal Year"
-                name="accountingYear"
-                width="250px"
-                formik={addProjectFormik}
-                required={true}
-                selectOptions={AccYears?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-              <SelectBox
-                type="number"
-                label="Assessment Year"
-                name="assessmentYear"
-                width="250px"
-                formik={addProjectFormik}
-                required={true}
-                selectOptions={AccYears?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-            </Box>
-            {assessment_year?.length > 0 && assessment_year != currentYear && (
-              <Typography variant="caption" color="#ff6700" sx={{ marginLeft: "20px" }}>
-                !Warning: The chosen assessment year should correspond to the current calendar year.
-              </Typography>
-            )}
-            {accounting_year?.length > 0 && assessment_year?.length > 0 && parseInt(assessment_year) <= parseInt(accounting_year) && (
-              <Typography variant="caption" color="#ff6700" sx={{ marginLeft: "20px" }}>
-                !Warning: The chosen assessment year should be greater than the fiscal year.
-              </Typography>
-            )}
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 label="Account"
@@ -376,7 +297,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
             </Button>
           </Box>
         </form>
-        <Toaster />
+        <Toaster position="top-center" />
       </Paper>
     </Modal>
   );

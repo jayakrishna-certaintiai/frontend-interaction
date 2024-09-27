@@ -1,6 +1,7 @@
 import AddIcon from "@mui/icons-material/Add";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
+import { Drawer } from "@mui/material";
 import {
   Box,
   Button,
@@ -25,6 +26,7 @@ import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { Link } from "react-router-dom";
+import { CaseContext } from "../../context/CaseContext";
 
 function TableIntro({
   heading,
@@ -55,15 +57,18 @@ function TableIntro({
   selectedTab,
   projectNavs,
   employeeNavs,
-  totalSheetsNumber
+  totalSheetsNumber,
+  handleHiFilterClick,
 }) {
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
   const {
     setDocFilterState,
     triggerClearFilters,
-    isFilterApplied,
-    setIsFilterApplied,
+    isDocFilterApplied,
+    setIsDocFilterApplied,
+    documentFilterFields,
+        documentSortFields,
   } = useContext(DocumentContext);
   const {
     setPortfolioFilters,
@@ -76,12 +81,16 @@ function TableIntro({
     triggerProjectClearFilters,
     isProjectFilterApplied,
     setIsProjectFilterApplied,
+    projectsFilterFields,
+    projectsSortFields
   } = useContext(ProjectContext);
   const {
     setClientFilters,
     isClientFilterApplied,
     setIsClientFilterApplied,
     triggerClientClearFilters,
+    clientFilterFields,
+    clientSortFields,
   } = useContext(ClientContext);
   const {
     setWorkbenchFilterState,
@@ -94,6 +103,8 @@ function TableIntro({
     isContactFilterApplied,
     setIsContactFilterApplied,
     triggerContactClearFilters,
+    contactFilterFields,
+        contactSortFileds
   } = useContext(ContactContext);
   const {
     setActivityFilterState,
@@ -107,13 +118,24 @@ function TableIntro({
     setTimesheetFilterState,
     triggerTimesheetClearFilters,
     setIsTimesheetFilterApplied,
+    timeSheetFilterFields,
+    timeSheetSortFields
   } = useContext(TimesheetContext);
+  const {
+    isCaseFilterApplied,
+    setCaseFilterState,
+    triggerCaseClearFilters,
+    setIsCaseFilterApplied,
+    caseFilterFields,
+    caseSortFields
+  } = useContext(CaseContext);
+
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-
-
+  const [filterClicked, setFilterClicked] = useState(false); // New state for filter click
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const styleConstants = {
     pinStyle: {
@@ -172,7 +194,7 @@ function TableIntro({
       "&:hover": {
         backgroundColor: "#00A398",
       },
-   
+
     },
     iconStyle: { fontSize: "17px", marginRight: "3px" },
   };
@@ -226,7 +248,17 @@ function TableIntro({
   };
 
   const handleFilterClick = () => {
+    setFilterClicked(!filterClicked);
+    setDrawerOpen(!drawerOpen);
     setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setTimeout(() => {
+      setDrawerOpen(false);
+      setFilterClicked(false);  // Reset the table movement after drawer closes
+    }, 300);  // Timeout to match the drawer's closing transition duration
   };
 
   const handleFilterClose = () => {
@@ -262,12 +294,12 @@ function TableIntro({
       });
       onApplyFilters({});
       triggerClearFilters();
-      setIsFilterApplied(false);
+      setIsDocFilterApplied(false);
     }
     if (page === "portfolio") {
       setPortfolioFilters({
         companyId: [],
-        NoOfProjects: [1, 500],
+        projectsCount: [1, 500],
         company: "",
       });
       onApplyFilters({});
@@ -282,6 +314,9 @@ function TableIntro({
         accYear: "",
         company: "",
         project: "",
+        totalExpense: [1, 100000],
+        rndExpense: [1, 100000],
+        rndPotential: [1, 100],
       });
       onApplyFilters({});
       triggerProjectClearFilters();
@@ -290,8 +325,10 @@ function TableIntro({
     if (page === "company") {
       setClientFilters({
         type: "",
-        NoOfProjects: [1, 500],
-        location: "",
+        projectsCount: [0, null],
+        billingCountry: [],
+        totalProjectCost: [0, null],
+        totalRnDCost: [0, null],
       });
       onApplyFilters({});
       triggerClientClearFilters();
@@ -315,9 +352,8 @@ function TableIntro({
     if (page === "contact") {
       setContactFilterState({
         companyId: [],
-        title: [],
+        employementType: "",
         company: "",
-        titleName: "",
       });
       onApplyFilters({});
       triggerContactClearFilters();
@@ -346,68 +382,117 @@ function TableIntro({
       setTimesheetFilterState({
         companyId: [],
         company: "",
-        monthName: "",
-        month: [],
-        nonRnDHours: [0, 5000],
-        rnDHours: [0, 5000],
-        uncertainHours: [0, 5000],
-        reconciledHours: [0, 5000],
+        accountingYear: [],
+        accYear: "",
+        totalhours: [1, 100000],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
       setIsTimesheetFilterApplied(false);
+    }
+    if (page === "case") {
+      setCaseFilterState({
+        companyId: [],
+        sortField: "",
+        sortOrder: "",
+        company: "",
+        countryName: "",
+      });
+      onApplyFilters({});
+      triggerCaseClearFilters();
+      setIsCaseFilterApplied(false);
     }
   };
 
 
   return (
     <>
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0 }}>
-        <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
-          <Typography
-            sx={styleConstants.titleStyle}
-            onClick={
-              page !== "alerts" && page !== "document" ? handleClick : undefined
-            }
-          >
-            {selectedItem}{" "}
-            {!(page === "alerts" || page === "document") && (
-              <>
-                <KeyboardArrowDownIcon
-                  sx={{ fontSize: "17px", ml: 0.5, mr: 1 }}
-                />
-              </>
-            )}
-          </Typography>
-          {/*// git pin has been removed here*/}
-          {/* {!(page === "alerts" || page === "document") && (
+    
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 3 }}>
+        {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
+          {!(page === "alerts") && (
+            <HiFilter
+              style={styleConstants.filterDownloadStyle}
+              onClick={handleFilterClick}  // Click to toggle filter panel
+            />
+          )}
+        </Box>
+        <Drawer
+          anchor="left"
+          open={drawerOpen}
+          onClose={handleFilterPanelClose}
+          sx={{
+            width: '300px',
+            flexShrink: 0,
+            transition: 'transform 0.3s ease-in-out',
+          }}
+          variant="persistent"
+        >
+          {filterPanelOpen && (
+            <FilterPanel
+              handleClose={handleFilterClose}
+              open={filterPanelOpen}
+              page={page}
+              documentType={documentType}
+              onApplyFilters={onApplyFilters}
+              style={{ position: 'absolute', left: 0 }}
+            />
+
+          )}
+        </Drawer> */}
+        <Box
+          sx={{
+            marginLeft: filterClicked ? '300px' : '0',   // Shift table if filter clicked
+            transition: 'margin-left 0.3s ease',         // Smooth transition for table movement
+          }}
+        >
+
+          <Box sx={{ flex: 5, display: "flex", alignItems: "center" }}>
+            <Typography
+              sx={styleConstants.titleStyle}
+              onClick={
+                page !== "alerts" && page !== "document" ? handleClick : undefined
+              }
+            >
+              {selectedItem}{" "}
+              {!(page === "alerts" || page === "document") && (
+                <>
+                  <KeyboardArrowDownIcon
+                    sx={{ fontSize: "17px", ml: 0.5, mr: 1 }}
+                  />
+                </>
+              )}
+            </Typography>
+            {/*// git pin has been removed here*/}
+            {/* {!(page === "alerts" || page === "document") && (
             // <GiPin style={styleConstants.pinStyle} onClick={(handlePinClick)} />
             <GiPin style={styleConstants.pinStyle} onClick={(() => {})} />
           )} */}
-          <TableHeaderDropdown
-            open={Boolean(anchorEl)}
-            onClose={handleClose}
-            anchorEl={anchorEl}
-            items={items}
-            handleMenuItemClick={handleMenuItemClick}
-          />
-          <Box sx={{ display: "flex" }}>
-            {page === "project" && projectNavs?.map(({ name, isAuth }) => {
-              if (isAuth) {
-                return (
-                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
-                )
-              }
-            })}
-          </Box>
-          <Box sx={{ display: "flex" }}>
-            {page === "contact" && employeeNavs?.map(({ name, isAuth }) => {
-              if (isAuth) {
-                return (
-                  <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
-                )
-              }
-            })}
+            <TableHeaderDropdown
+              open={Boolean(anchorEl)}
+              onClose={handleClose}
+              anchorEl={anchorEl}
+              items={items}
+              handleMenuItemClick={handleMenuItemClick}
+            />
+            <Box sx={{ display: "flex" }}>
+              {page === "project" && projectNavs?.map(({ name, isAuth }) => {
+                if (isAuth) {
+                  return (
+                    <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
+                  )
+                }
+              })}
+            </Box>
+            <Box sx={{ display: "flex" }}>
+              {page === "contact" && employeeNavs?.map(({ name, isAuth }) => {
+                if (isAuth) {
+                  return (
+                    <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
+                  )
+                }
+              })}
+            </Box>
           </Box>
         </Box>
         {!(page === "workbench") && <Box sx={{ flex: 1 }}></Box>}
@@ -423,7 +508,7 @@ function TableIntro({
             <>
 
               {(page === "project") &&
-                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px:2, py:0.8, my:-0.1 }} onClick={onUploadClick3}>{(page === "project") && (
+                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 2, py: 0.8, my: -0.1 }} onClick={onUploadClick3}>{(page === "project") && (
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnName3}</Button>} </>)}
 
@@ -481,10 +566,11 @@ function TableIntro({
                 />
               )} */}
             </>
-          )}
+          )
+          }
 
-        </Box>
-        {filterPanelOpen && (
+        </Box >
+        {/* {filterPanelOpen && (
           <FilterPanel
             handleClose={handleFilterClose}
             open={filterPanelOpen}
@@ -492,16 +578,31 @@ function TableIntro({
             documentType={documentType}
             onApplyFilters={onApplyFilters}
           />
-        )}
-      </Box>
+        )} */}
+      </Box >
       <Typography sx={styleConstants.subTitleStyle}>
 
-        {(selectedTab === "Uploaded Sheets" && page === "project") ? (`${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated${" "}
-        ${latestUpdateTime}${" "}`) : (`${startItem} - ${endItem} of ${totalItems} items; Updated${" "}
-        ${latestUpdateTime}${" "}`)}
-        {page === "document" &&
+        {(selectedTab === "Uploaded Sheets" && page === "project")
+          ? `${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated ${latestUpdateTime}`
+          : `${startItem} - ${endItem} of ${totalItems} items; Updated ${latestUpdateTime}`
+        }
+        
+        {page === "company" && `; Sorted by: ${clientSortFields};`}
+        {page === "contact" && `; Sorted by: ${contactSortFileds};`}
+        {page === "project" && `; Sorted by: ${projectsSortFields};`}
+        {page === "timesheet" && `; Sorted by : ${timeSheetSortFields};`}
+        {page === "document" && `; Sorted by : ${documentSortFields};`}
+        {page === "case" && `; Sorted by : ${caseSortFields};`}
+
+        {page === "company" && ` Filtered by: ${clientFilterFields}`}
+        {page === "contact" && ` Filtered by: ${contactFilterFields}`}
+        {page === "project" && ` Filter by: ${projectsFilterFields}`}
+        {page === "timesheet" && ` Filter by: ${timeSheetFilterFields}`}
+        {page === "document" && ` Filter by: ${documentFilterFields}`}
+        {page === "case" && ` Filter by: ${caseFilterFields}`}
+        {/* {page === "document" &&
           areFiltersApplied(appliedFilters) &&
-          isFilterApplied && (
+          isDocFilterApplied && (
             <span>
               &bull; Filtered By {formatFilters(appliedFilters)}
               <span
@@ -659,6 +760,26 @@ function TableIntro({
               </span>
             </span>
           )}
+        {page === "case" &&
+          areFiltersApplied(appliedFilters) &&
+          isCaseFilterApplied && (
+            <span>
+              &bull; Filtered By {formatFilters(appliedFilters)}
+              <span
+                style={{
+                  color: "#FD5707",
+                  fontSize: "13px",
+                  marginLeft: "5px",
+                  fontWeight: "500",
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                }}
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </span>
+            </span>
+          )} */}
       </Typography>
     </>
   );
@@ -666,19 +787,3 @@ function TableIntro({
 }
 
 export default TableIntro;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

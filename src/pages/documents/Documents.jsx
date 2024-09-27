@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer } from "@mui/material";
+import { Paper, Table, TableContainer, Box, Drawer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -14,7 +14,12 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { getTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { token_obj } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import usePinnedData from "../../components/CustomHooks/usePinnedData";
+import { HiFilter } from "react-icons/hi";
+import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
+import ContactFilters from "../../components/Contacts/ContactFilters";
+import DocumentFilters from "../../components/Documents/DocumentFilters";
 
 const tableData = {
   columns: [
@@ -24,7 +29,7 @@ const tableData = {
     "Category",
     "R&D Potential (%)",
     "Status",
-    "Related To",
+    "Projects",
     "Uploaded On",
     "Uploaded By",
   ],
@@ -48,27 +53,72 @@ const tableData = {
     // ...add more rows as needed
   ],
 };
-
+const opacityValue = -1;
+const styleConstants = {
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+    // opacity: opacityValue,
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
+  },
+  overlay: {
+    // position: 'fixed',
+    // top: 0,
+    // left: 0,
+    // width: '100%',
+    // height: '100%',
+    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
+    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
+  },
+  containerDimmed: {
+    // opacity: -10.5,  // Adjust opacity as needed
+    // transition: 'opacity 0s ease-in-out',  // Smooth transition
+  },
+};
 const documentType = ["SOW", "Technical Documents"];
 
-function Documents() {
+function Documents(page, onApplyFilters) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
-  const { clientList } = useContext(FilterListContext);
+  const { clientList, fetchClientList } = useContext(FilterListContext);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [documentData, setDocumentdata] = useState(null);
+  const { pinnedObject } = usePinnedData();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [pinStates, setPinStates] = useState({
+    "All Documents": false,
+    "Recently Viewed": false,
+  });
 
-  const { documents, fetchDocuments, docFilterState, setIsFilterApplied } =
+  const { documents, setCurrentState, fetchDocuments, docFilterState, currentState } =
     useContext(DocumentContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
-  const appliedFilters = {
-    Clients: docFilterState.company,
-    Projects: docFilterState.project,
-    DocumentType: docFilterState.document,
+  const handleFilterClick = () => {
+    setDrawerOpen(!drawerOpen);  // Only manage the drawer's open/close state here
+    if (!drawerOpen) {
+      setFilterPanelOpen(true);  // Ensure the filter panel is opened when the drawer is opened
+    }
+  };
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setDrawerOpen(false);  // Always close the drawer when the filter panel is closed
+  };
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
   };
 
   const handleChangePage = (newPage) => {
@@ -84,32 +134,52 @@ function Documents() {
       docFilterState.companyId.length > 0 ||
       docFilterState.projectId ||
       docFilterState.document;
-    if (shouldFetchWithFilters) {
-      let options = {
-        ...(docFilterState.companyId.length > 0 && {
-          companyIds: docFilterState.companyId,
-        }),
-        ...(docFilterState.projectId && {
-          relationId: docFilterState.projectId,
-        }),
-        ...(docFilterState.document && {
-          documentType: docFilterState.document,
-        }),
-      };
-      fetchDocuments(options);
-    } else {
-      fetchDocuments();
-    }
-  }, [localStorage?.getItem("keys")]);
+
+    const options = {
+      ...(docFilterState.companyId.length > 0 && { companyIds: docFilterState.companyId }),
+      ...(docFilterState.projectId && { relationId: docFilterState.projectId }),
+      ...(docFilterState.document && { documentType: docFilterState.document }),
+    };
+
+    fetchDocuments(shouldFetchWithFilters ? options : undefined);
+  }, [currentState, Authorization_header]);
+
+  const handleSelectedHeaderItem = (item) => {
+    setCurrentState(item);
+  };
+
+  const appliedFilters = {
+    Clients: docFilterState.company,
+    Projects: docFilterState.project,
+    DocumentType: docFilterState.document,
+    SortField: docFilterState.sortField,
+    SortOrder: docFilterState.sortOrder
+  };
 
   const applyFiltersAndFetch = (filters) => {
-    if (areFiltersApplied(appliedFilters)) {
+    if (areFiltersApplied(appliedFilters) || filters?.sortField || filters?.sortOrder) {
       fetchDocuments(filters);
-      setIsFilterApplied(true);
     } else {
+      fetchDocuments();
       toast.error("Please select at least one filter.");
     }
   };
+
+
+  useEffect(() => {
+    fetchClientList();
+    setCurrentState(
+      pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
+    );
+  }, [Authorization_header]);
+  useEffect(() => {
+    const updatedPinStates = {
+      "All Documents": pinnedObject.DOCUMENTS === "ALL",
+      "Recently Viewed": pinnedObject.DOCUMENTS === "RV",
+    };
+    setPinStates(updatedPinStates);
+  }, [pinnedObject.DOCUMENTS]);
+
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -201,64 +271,115 @@ function Documents() {
 
   return (
     <>
-      {useHasAccessToFeature("F029", "P000000008") && (
-        <Paper
-          sx={{
-            display: "flex",
-            width: "98.5%",
-            mx: "auto",
-            mt: 1,
-            flexDirection: "column",
-            borderRadius: "20px",
-            mb: 3,
-            boxShadow: "0px 3px 6px #0000001F",
-          }}
-        >
-          <TableIntro
-            heading={"All Documents"}
-            btnName={"Upload"}
-            page={"document"}
-            totalItems={filteredRows?.length || 0}
-            currentPage={currentPage}
-            itemsPerPage={itemsPerPage}
-            onUploadClick={handleUploadClick}
-            onSearch={handleSearch}
-            latestUpdateTime={latestUpdateTime?.difference}
-            documentType={documentType}
-            onApplyFilters={applyFiltersAndFetch}
-            appliedFilters={appliedFilters}
-            createPermission={isUpload}
-            searchPermission={isSearch}
-          />
-          <DocumentsModal
-            open={modalOpen}
-            handleClose={handleModalClose}
-            handleSubmit={handleFormSubmit}
-            type={"upload"}
-            clients={clientList}
-            docType={documentType}
-            page="document"
-          />
-          <TableContainer
+      <Box
+        sx={{
+          transition: 'opacity 0.3s ease-in-out',
+        }}
+      >
+        {useHasAccessToFeature("F029", "P000000008") && (
+          <Paper
             sx={{
-              maxHeight: "82vh",
-              overflowY: "auto",
-            }}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHeader2 tableData={tableData} page={"document"} />
-              <DocumentsTableBody data={currentData} />
-            </Table>
-          </TableContainer>
-          <CustomPagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            changePage={handleChangePage}
-            changeItemsPerPage={handleChangeItemsPerPage}
-            minRows={20}
-          />
-        </Paper>
-      )}
-      <Toaster />
+              display: "flex",
+              width: "98.5%",
+              mx: "auto",
+              mt: 1,
+              flexDirection: "column",
+              borderRadius: "20px",
+              mb: 3,
+              boxShadow: "0px 3px 6px #0000001F",
+            }}
+          >
+            <TableIntro
+              heading={"All Documents"}
+              btnName={"Upload"}
+              page={"document"}
+              totalItems={filteredRows?.length || 0}
+              currentPage={currentPage}
+              itemsPerPage={itemsPerPage}
+              onUploadClick={handleUploadClick}
+              onSearch={handleSearch}
+              latestUpdateTime={latestUpdateTime?.difference}
+              documentType={documentType}
+              onApplyFilters={applyFiltersAndFetch}
+              appliedFilters={appliedFilters}
+              createPermission={isUpload}
+              searchPermission={isSearch}
+              onSelectedItem={handleSelectedHeaderItem}
+            />
+            <DocumentsModal
+              open={modalOpen}
+              handleClose={handleModalClose}
+              handleSubmit={handleFormSubmit}
+              type={"upload"}
+              clients={clientList}
+              docType={documentType}
+              page="document"
+            />
+            <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+              <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+                {!(page === "alerts") && (
+                  <HiFilter
+                    style={{
+                      ...styleConstants.filterDownloadStyle,
+                      marginTop: "-80px",
+                      zIndex: 2,
+                      marginRight: "-10px"
+                    }}
+                    onClick={handleFilterClick}
+                  />
+                )}
+              </Box>
+              <Drawer
+                anchor="left"
+                open={drawerOpen}
+                onClose={handleFilterPanelClose}
+                sx={{
+                  width: '300px',
+                  flexShrink: 0,
+                }}
+                variant="persistent"
+              >
+                {filterPanelOpen && (
+                  <DocumentFilters
+                    handleClose={handleFilterPanelClose}
+                    open={filterPanelOpen}
+                    page={page}
+                    documentType={documentType}
+                    onApplyFilters={applyFiltersAndFetch}
+                    style={{ position: 'absolute', left: 0 }}
+                  />
+                )}
+              </Drawer>
+            </Box>
+            <Box
+              sx={{
+                flexGrow: 1,
+                marginLeft: drawerOpen ? '300px' : '0',
+              }}
+            >
+              <TableContainer
+                sx={{
+                  maxHeight: "82vh",
+                  overflowY: "auto",
+                  borderTopLeftRadius: "20px",
+                }}>
+                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                  <TableHeader2 tableData={tableData} page={"document"} />
+                  <DocumentsTableBody data={currentData} />
+                </Table>
+              </TableContainer>
+              <CustomPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                changePage={handleChangePage}
+                changeItemsPerPage={handleChangeItemsPerPage}
+                minRows={20}
+              />
+            </Box>
+          </Paper>
+        )}
+        <Toaster />
+      </Box >
     </>
   );
 }

@@ -7,6 +7,7 @@ const styles = {
   cellStyle: {
     whiteSpace: "nowrap",
     borderRight: "1px solid #ddd",
+    borderLeft: "1px solid #ddd",
     textAlign: "left",
     fontSize: "13px",
     py: 1,
@@ -36,7 +37,7 @@ const CommonTableBody = ({ data, currentPage, itemsPerPage }) => {
           <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedBy || ""}</TableCell>
           <TableCell sx={{ ...styles.cellStyle }}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
           <TableCell sx={{ ...styles.cellStyle }}>{row?.status || ""}</TableCell>
-          <TableCell sx={{ ...styles.cellStyle }}>{ row && `${row.acceptedrecords || ""} ${row.acceptedrecords ? `of` : ""} ${row.totalrecords || ""}`}</TableCell>
+          <TableCell sx={{ ...styles.cellStyle }}>{row && `${row.acceptedrecords || ""} ${row.acceptedrecords ? `of` : ""} ${row.totalrecords || ""}`}</TableCell>
         </TableRow>
       ))}
 

@@ -26,7 +26,7 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/1/timesheet-logs`, Authorization_header()
         );
-        setTimesheetList(response?.data?.data);
+        setTimesheetList(response?.data?.data?.list);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -44,7 +44,7 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/get-company-list`, Authorization_header()
         );
-        setClientList(response?.data?.data);
+        setClientList(response?.data?.data?.list);
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -62,7 +62,9 @@ export const FilterListProvider = ({ children }) => {
             "userid"
           )}/1/get-contacts`, Authorization_header()
         );
-        setContactList(response?.data?.data);
+        setContactList(response?.data?.data?.list);
+      
+     
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -105,28 +107,28 @@ export const FilterListProvider = ({ children }) => {
   //   }
   // };
 
-  const fetchWorkbenchList = async () => {
-    try {
-      const response = await axios.get(
-        `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
-          "userid"
-        )}/1/get-reconciliations`, Authorization_header()
-      );
-      setWorkbenchList(response?.data?.data);
-    } catch (error) {
-      if (error?.response?.data?.logout === true) {
-        logout();
-      }
-      console.error(error);
-    }
-  };
+  // const fetchWorkbenchList = async () => {
+  //   try {
+  //     const response = await axios.get(
+  //       `${BaseURL}/api/v1/reconciliations/${localStorage.getItem(
+  //         "userid"
+  //       )}/1/get-reconciliations`, Authorization_header()
+  //     );
+  //     setWorkbenchList(response?.data?.data);
+  //   } catch (error) {
+  //     if (error?.response?.data?.logout === true) {
+  //       logout();
+  //     }
+  //     console.error(error);
+  //   }
+  // };
 
   const fetchDocumentList = async () => {
     try {
       const response = await axios.get(
         `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs`, Authorization_header()
       );
-      setDocumentList(response?.data?.data);
+      setDocumentList(response?.data?.data?.list);
     } catch (error) {
       if (error?.response?.data?.logout === true) {
         logout();
@@ -142,7 +144,7 @@ export const FilterListProvider = ({ children }) => {
           "userid"
         )}/a0ds/get-projects`, Authorization_header()
       );
-      setProjectList(response?.data?.data);
+      setProjectList(response?.data?.data?.list);
     } catch (error) {
       if (error?.response?.data?.logout === true) {
         logout();
@@ -157,7 +159,7 @@ export const FilterListProvider = ({ children }) => {
     fetchContactList();
     fetchUserDetails();
     // fetchUserRolesList();
-    fetchWorkbenchList();
+    // fetchWorkbenchList();
     fetchDocumentList();
     fetchProjectList();
   };
@@ -177,7 +179,7 @@ export const FilterListProvider = ({ children }) => {
         // fetchUserRolesList,
         setWorkbenchList,
         workbenchList,
-        fetchWorkbenchList,
+        // fetchWorkbenchList,
         setDocumentList,
         documentList,
         fetchDocumentList,
