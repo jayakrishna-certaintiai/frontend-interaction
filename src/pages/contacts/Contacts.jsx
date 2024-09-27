@@ -268,15 +268,18 @@ function Contacts(page, documentType = "", onApplyFilters) {
   useEffect(() => {
     if (contactData) {
       const filteredData = contactData?.filter(
-        (task) =>
-          task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+        (task) => {
+       
+          return task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
           task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyIds?.toString()?.includes(search) ||
-          task?.companyName?.toString()?.includes(search) ||
-          task?.phone?.toString()?.includes(search) ||
-          task?.employeeTitle?.toString()?.includes(search)
+          task?.companyIds?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+          task?.companyName?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+          task?.employeeTitle?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+          task?.employeeId?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+          task?.employementType?.toString()?.toLowerCase()?.includes(search.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

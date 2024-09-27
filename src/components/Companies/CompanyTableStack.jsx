@@ -186,16 +186,21 @@ function CompanyTableStack({
     if (data) {
       const filteredData = data?.filter(
         (task) => {
+         
           const id = task.companyIdentifier;
           return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
             (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            (task?.projectsCount + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.primaryContact
               ?.toLowerCase()
               ?.includes(search?.toLowerCase()) ||
-            task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
+            (task?.phone + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            (task?.totalProjectCost + "")?.toLowerCase()?.includes((search)?.toLowerCase()) ||
+            (task?.totalRnDCost + "")?.toLowerCase()?.includes((search)?.toLowerCase())
         }
       );
       setFilteredRows(filteredData);

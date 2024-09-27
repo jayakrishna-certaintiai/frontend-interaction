@@ -208,16 +208,21 @@ function Documents(page, onApplyFilters) {
   useEffect(() => {
     if (documents) {
       const filteredData = documents?.filter(
-        (task) =>
-          task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
+        (task) => {
+          return task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.rd_score?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
           formattedDate(task?.createdTime)
             ?.toLowerCase()
             ?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

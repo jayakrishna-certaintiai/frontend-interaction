@@ -159,12 +159,18 @@ function Cases(page, documentType = "", onApplyFilters) {
   useEffect(() => {
     if (caseData) {
       const filteredData = caseData?.filter(
-        (task) =>
-          task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
+        (task) => {
+          console.log(task)
+          return task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.company?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContactEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase())
+          task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.caseId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.caseType?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.countryName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.createdOn?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);

@@ -18,6 +18,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { HiFilter } from "react-icons/hi";
 import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
 import ContactFilters from "../../components/Contacts/ContactFilters";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const tableData = {
   columns: [
@@ -279,8 +280,8 @@ function Timesheets(page, documentType = "", onApplyFilters) {
   useEffect(() => {
     if (timesheets) {
       const filteredData = timesheets?.filter(
-        (task) =>
-          task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+        (task) => {
+          return task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -288,7 +289,11 @@ function Timesheets(page, documentType = "", onApplyFilters) {
           //   ?.toLowerCase()
           //   ?.includes(search?.toLowerCase())
           task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+          task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          formattedDate(task?.uploadedOn)?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
