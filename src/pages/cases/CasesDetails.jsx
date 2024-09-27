@@ -3,7 +3,7 @@ import {
   Paper,
 } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import CaseInfoboxHeader from "../../components/Cases/CasesInfoboxHeader";
 import CaseInfoboxTable from "../../components/Cases/CasesInfoboxTable";
@@ -18,16 +18,19 @@ import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction"
 import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
+import { use } from "marked";
+import { useLocation } from "react-router-dom";
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
-  const { detailedCase, getCaseOnLanding } = useContext(CaseContext);
+  const { detailedCase, getCaseOnLanding, getCaseById, selectedCase, handleSelectedCase } = useContext(CaseContext);
   const [data, setData] = useState(null);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [selectedTab, setSelectedTab] = useState("Details");
   const [showSurveysListing, setShowSurveysListing] = React.useState("true");
   const [selectedSurveyId, setSelectedSurveyId] = React.useState(null);
   const [selectedSummaryId, setSelectedSummaryId] = React.useState(null);
+
   const handleSelectedSummaryId = (id) => {
     setSelectedSummaryId(id);
   }
@@ -41,6 +44,7 @@ function CaseDetails() {
   });
   const [currencySymbol, setCurrencySymbol] = useState();
   const [currency, setCurrency] = useState();
+  const location = useLocation();
 
   const arr = [
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
@@ -48,6 +52,20 @@ function CaseDetails() {
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Project Interactions", isAuth: useHasAccessToFeature("F035", "P000000003") },
   ];
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const caseId = params.get("caseId");
+ 
+    if (caseId ) {
+      getCaseById(caseId).then((caseData) => {
+        if (caseData) {
+          console.log(caseData)
+          handleSelectedCase(caseData); // Set the selected case
+        }
+      });
+    }
+  }, [location.search]);
 
   useEffect(() => {
     setSelectedTab("Projects");

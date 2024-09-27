@@ -58,7 +58,6 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
   return (
     <>
       <TableBody>
-        {console.log(data)}
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             {/* <TableCell sx={cellStyle}>
