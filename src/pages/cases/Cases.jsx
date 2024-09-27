@@ -57,8 +57,9 @@ function Cases(page, documentType = "", onApplyFilters) {
     setCaseFilterState,
     setIsCaseFilterApplied,
     triggerCaseClearFilters,
+    setCurrentState,
   } = useContext(CaseContext);
-  const { clientList, } = useContext(FilterListContext);
+  const { clientList, fetchClientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -130,11 +131,17 @@ function Cases(page, documentType = "", onApplyFilters) {
     }
   };
 
+
   useEffect(() => {
     getAllCases();
   }, [Authorization_header]);
 
-
+  useEffect(() => {
+    fetchClientList();
+    // setCurrentState(
+    //   pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    // );
+  }, [Authorization_header]);
 
   useEffect(() => {
     const updatedPinStates = {
