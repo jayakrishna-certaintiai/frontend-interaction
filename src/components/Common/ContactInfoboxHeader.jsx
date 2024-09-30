@@ -48,7 +48,7 @@ const styles = {
         textTransform: "capitalize",
     },
     appleSpan: {
-        fontSize: "13px",
+        fontSize: "17px",
         color: "#00A398",
     },
     appleIncTypography: {
@@ -120,6 +120,7 @@ const styles = {
 };
 
 function ContactInfoboxHeader({
+    head1,
     head,
     page,
     projectId,
@@ -355,9 +356,9 @@ function ContactInfoboxHeader({
                         {page === "companies" ? "Accounts" : page}{" "}
                         <ChevronRightIcon sx={{ fontSize: "17px" }} />
                         {console.log("Props received:", { head, page, projectId, comId })}
-                        <span style={styles.appleSpan}>{head}</span>
+                        <span style={styles.appleSpan}>{head1}</span>
                     </Typography>
-                    <Typography sx={{ ...styles.appleIncTypography, color: "#00A398" }}>
+                    <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
                         {projectId && (
                             <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
                         )}
