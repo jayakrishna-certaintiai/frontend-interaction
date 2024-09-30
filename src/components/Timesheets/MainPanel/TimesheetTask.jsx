@@ -108,7 +108,6 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
                     FormatDatetime(task?.createdTime)?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     FormatDatetime(task?.modifiedTime)?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.taskEffort?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
-                    // task?.taskClassification?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.taskClassification
                         ?.toLowerCase()
                         ?.includes(searchInput?.toLowerCase()) ||
