@@ -58,7 +58,7 @@ function CompanyProjectsTableBody({ filledRows }) {
               {row?.rndExpense ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.rndExpense)}` : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
-              {row?.rndPotential !== undefined ? `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row.rndPotential)}` : ""}
+              {row?.rndPotential !== undefined & row?.rndPotential != null ? `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row.rndPotential)}` : ""}
             </TableCell>
           </TableRow>
         ))}
