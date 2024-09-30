@@ -217,7 +217,7 @@ function ContactDetails() {
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
-    const pageName = "contact";
+    const pageName = "Employees";
     const relationId = contactId;
 
     updateAlertCriteria(pageName, relationId);
@@ -331,7 +331,7 @@ function ContactDetails() {
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Employees", "Recently Viewed"]}
-            page="contact"
+            page="Employees"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F033", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
@@ -343,7 +343,7 @@ function ContactDetails() {
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-              page={"contact"}
+              page={"Employees"}
             />
           </Box>
         </Paper> */}
@@ -362,7 +362,7 @@ function ContactDetails() {
                   ? data?.firstName + " " + data?.lastName
                   : ""
               }
-              page={"contact"}
+              page={"Employees"}
               downloadPermission={isDownload}
               data={filteredRows}
               fieldMapping={fieldMapping}

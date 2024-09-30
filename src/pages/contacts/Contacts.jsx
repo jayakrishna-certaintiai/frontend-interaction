@@ -174,7 +174,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
   // };
 
   const clearFilters = () => {
-    if (page === "contact") {
+    if (page === "Employees") {
       setContactFilterState({
         companyId: [],
         company: [],
@@ -269,16 +269,16 @@ function Contacts(page, documentType = "", onApplyFilters) {
     if (contactData) {
       const filteredData = contactData?.filter(
         (task) => {
-       
+
           return task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
-          task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyIds?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-          task?.companyName?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-          task?.employeeTitle?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-          task?.employeeId?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-          task?.employementType?.toString()?.toLowerCase()?.includes(search.toLowerCase())
+            task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
+            task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyIds?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+            task?.companyName?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+            task?.employeeTitle?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+            task?.employeeId?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+            task?.employementType?.toString()?.toLowerCase()?.includes(search.toLowerCase())
         }
       );
       setFilteredRows(filteredData);
