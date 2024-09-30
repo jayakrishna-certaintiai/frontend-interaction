@@ -3,7 +3,7 @@ name: Deploy to C10000
 on:
   push:
     branches:
-      - c10000
+      - main
     paths-ignore:
       - '.github/**'  # Ignore changes in the .github folder
   workflow_dispatch: # Allows manual triggering of the workflow
@@ -38,19 +38,29 @@ jobs:
 
         ssh -o StrictHostKeyChecking=no root@$DOMAIN << EOF
           sudo -s
+          # Check if the repo exists in /app
           if [ ! -d "/app/$REPO_NAME" ]; then
             cd /app/
             git clone git@github.com:certainti-ai/certainti.ai-product-fe.git
           fi
+    
+          # Navigate to the repository directory
           cd /app/$REPO_NAME/
+    
+          # Debug: Print current working directory
+          echo "Current working directory after cd:"
+          pwd
+    
+          # Ensure we are on the correct branch
           git checkout -f
           git fetch origin
           git switch ${BRANCH_NAME}
           git pull origin ${BRANCH_NAME}
-            
-          # Delete the existing env file
-          rm .env
-
+    
+          # Delete the existing .env file
+          rm -f .env
+    
+          # Add new .env file with updated variables
           echo "REACT_APP_COMPANY_LOGO=" > .env
           echo "REACT_APP_COMPANY_INSTANCE=C10000" >> .env
           echo "REACT_APP_Base_URL=https://platform-resdev-c10000.certainti.ai" >> .env
@@ -59,28 +69,48 @@ jobs:
 
           # Modify nginx configuration
           sed -i 's/{{DOMAIN}}/$DOMAIN/g' nginx.conf
-
+          
+          # Check if .env was created successfully
+          if [ -f .env ]; then
+            echo ".env file created successfully"
+          else
+            echo "Failed to create .env file"
+          fi
+          
           # Change to the root directory folder
           cd /app/
 
           # Modify Docker Compose file with new image tag suffix
-          sed -i "s|image: ${IMAGE_NAME}:[^ ]*|image: ${IMAGE_NAME}:${IMAGE_TAG_SUFFIX}|g" /app/docker-compose.yml
+          sed -i "/image: ${IMAGE_NAME}:/ s|${IMAGE_NAME}:[^ ]*|${IMAGE_NAME}:${IMAGE_TAG_SUFFIX}|g" /app/docker-compose.yml
           
           # Build, stop, remove, and redeploy only the updated service
-          docker-compose -f /app/docker-compose.yml build ${SERVICE_NAME}
-          docker-compose -f /app/docker-compose.yml stop ${SERVICE_NAME} || true
-          docker-compose -f /app/docker-compose.yml rm -f ${SERVICE_NAME} || true
-          docker-compose -f /app/docker-compose.yml up -d ${SERVICE_NAME}
-          
+          if ! docker-compose -f /app/docker-compose.yml build "${SERVICE_NAME}" > /dev/null 2>&1; then
+            echo "Error: Build failed for service: ${SERVICE_NAME}. Check logs for details."
+          else
+            docker-compose -f /app/docker-compose.yml stop "${SERVICE_NAME}" || true
+            docker-compose -f /app/docker-compose.yml rm -f "${SERVICE_NAME}" || true
+            docker-compose -f /app/docker-compose.yml up -d "${SERVICE_NAME}"
+          fi
+
           # Remove Docker images older than 7 days
           CURRENT_DATE=$(date +%Y%m%d)
-          DATE_THRESHOLD=$(date -d '-7 days' +%Y%m%d)
+          DATE_THRESHOLD=$(date -d '-3 days' +%Y%m%d)
           
           docker images --format '{{.Repository}}:{{.Tag}}' | grep "^${IMAGE_NAME}:${BRANCH_NAME}_" | while read -r IMAGE; do
             IMAGE_TAG=$(echo "$IMAGE" | awk -F':' '{print $2}')
             IMAGE_DATE=$(echo "$IMAGE_TAG" | awk -F'_' '{print $2}' | sed 's/-//g')
-            
-            if [ "$IMAGE_DATE" -lt "$DATE_THRESHOLD" ]; then
+          
+            # Debugging output to check the values
+            echo "Processing image: $IMAGE"
+            echo "IMAGE_TAG: $IMAGE_TAG"
+            echo "IMAGE_DATE: $IMAGE_DATE"
+          
+            if [[ -z "$IMAGE_DATE" ]]; then
+              echo "Warning: IMAGE_DATE is empty for image: $IMAGE"
+              continue
+            fi
+          
+            if [[ "$IMAGE_DATE" -lt "$DATE_THRESHOLD" ]]; then
               echo "Removing image: $IMAGE"
               docker rmi "$IMAGE"
             fi
