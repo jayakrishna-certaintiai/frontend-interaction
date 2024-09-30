@@ -78,6 +78,7 @@ function CompanyInfo() {
     useState("Just now");
   const [latestUserUpdateTime, setLatestUserUpdateTime] = useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
+  const isReUpload = useHasAccessToFeature("F018", "P000000002");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const {
     clientFilters,
@@ -236,6 +237,7 @@ function CompanyInfo() {
   }, [localStorage?.getItem("keys")])
 
   useEffect(() => {
+    console.log("data", data);
     if (companyId) {
       fetchCompanyContacts();
       fetchCompanyDetails();
@@ -254,7 +256,7 @@ function CompanyInfo() {
 
   useEffect(() => {
     if (companyId) {
- 
+
 
       // Check if companyId is not null or undefined
       fetchDocuments({
@@ -449,7 +451,7 @@ function CompanyInfo() {
       <Box
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             display: "flex",
             width: "23%",
@@ -460,8 +462,8 @@ function CompanyInfo() {
             overflowY: "hidden",
             boxShadow: "0px 3px 6px #0000001F",
           }}
-        >
-          <SearchboxHeader
+        > */}
+        {/* <SearchboxHeader
             type={
               pinnedObject?.CLNT === "ALL" ? "All Accounts" : "Recently Viewed"
             }
@@ -475,16 +477,16 @@ function CompanyInfo() {
             onSelectedItem={handleSelectedHeaderItem}
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
+          /> */}
+        {/* <Box sx={{ overflowY: "auto" }}>
+          <CompanySearchboxBody
+            data={filteredRows}
+            fieldMapping={fieldMapping}
+            onItemSelected={handleSelectedItem}
           />
-          <Box sx={{ overflowY: "auto" }}>
-            <CompanySearchboxBody
-              data={filteredRows}
-              fieldMapping={fieldMapping}
-              onItemSelected={handleSelectedItem}
-            />
-          </Box>
-        </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
+        </Box> */}
+        {/* </Paper> */}
+        <Box sx={{ width: "110%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -494,11 +496,14 @@ function CompanyInfo() {
           >
             <InfoboxHeader
               head={data?.companyName}
-              data={data}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              downloadPermission={isDownload}
+              uploadPermission={isReUpload}
               page={"companies"}
               comId={companyId}
               fetchCompanyContacts={fetchCompanyContacts}
-              downloadPermission={isDownload}
             />
             <CompanyInfoboxTable info={data} />
           </Paper>
