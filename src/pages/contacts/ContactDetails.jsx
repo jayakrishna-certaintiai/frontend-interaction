@@ -309,7 +309,7 @@ function ContactDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1.5 }}
       >
         {/* <Paper
           sx={{
@@ -369,7 +369,7 @@ function ContactDetails() {
             />
             <ContactInfoboxTable data={data} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
+          <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",

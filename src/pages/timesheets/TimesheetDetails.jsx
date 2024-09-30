@@ -318,7 +318,7 @@ function TimesheetDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1.5 }}
       >
         {/* <Paper
           sx={{
@@ -390,45 +390,47 @@ function TimesheetDetails() {
             />
             <TimesheetInfoboxTable info={data} />
           </Paper>
-          <Paper
-            sx={{
-              boxShadow: "0px 3px 6px #0000001F",
-              borderRadius: "20px 20px 3px 3px",
-              mb: 3,
-            }}
-          >
-            <PanelHeader
-              data={data}
-              onSearchInput={handleSearchInput}
-              searchPermission={isSearchTask}
-            />
-            <MainPanelHeader
-              arr={arr}
-              first={arr?.[0]?.name}
-              onSelectedChange={handleSelectedTab}
-              selectedTab={selectedTab}
-            />
-            {useHasAccessToFeature("F024", "P000000008") &&
-              selectedTab === "Projects" && (
-                <>
-                  <TimesheetProject
-                    timesheetId={data?.timesheetId}
-                    search={searchInput}
-                  />
-                </>
-              )}
-            {useHasAccessToFeature("F024", "P000000008") &&
-              selectedTab === "Tasks" && (
-                <>
-                  <TimesheetTask
-                    data={data}
-                    timesheetId={data?.timesheetId}
-                    searchInput={searchInput}
-                    timesheets={timesheets}
-                  />
-                </>
-              )}
-          </Paper>
+          <Box sx={{ display: "flex", gap: "10px", mt: -1.5 }}>
+            <Paper
+              sx={{
+                borderRadius: "20px",
+                width: "100%",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
+            >
+              <PanelHeader
+                data={data}
+                onSearchInput={handleSearchInput}
+                searchPermission={isSearchTask}
+              />
+              <MainPanelHeader
+                arr={arr}
+                first={arr?.[0]?.name}
+                onSelectedChange={handleSelectedTab}
+                selectedTab={selectedTab}
+              />
+              {useHasAccessToFeature("F024", "P000000008") &&
+                selectedTab === "Projects" && (
+                  <>
+                    <TimesheetProject
+                      timesheetId={data?.timesheetId}
+                      search={searchInput}
+                    />
+                  </>
+                )}
+              {useHasAccessToFeature("F024", "P000000008") &&
+                selectedTab === "Tasks" && (
+                  <>
+                    <TimesheetTask
+                      data={data}
+                      timesheetId={data?.timesheetId}
+                      searchInput={searchInput}
+                      timesheets={timesheets}
+                    />
+                  </>
+                )}
+            </Paper>
+          </Box>
         </Box>
       </Box>
     </>

@@ -70,7 +70,7 @@ const styles = {
   itemBox: (isSelected) => ({
     display: "flex",
     flexDirection: "column",
-    padding: "8px",
+    padding: "3px",
     // backgroundColor: isSelected ? "rgba(0, 163, 152, 0.1)" : "white",
     // borderBottom: "1px solid #E4E4E4",
     // cursor: "pointer",

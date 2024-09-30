@@ -389,7 +389,7 @@ function ProjectsInfo() {
     <>
 
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1.5 }}
       >
         {/* <Paper
           sx={{
@@ -451,7 +451,7 @@ function ProjectsInfo() {
               symbol={symbol}
             />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px" }}>
+          <Box sx={{ display: "flex", gap: "20px", mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",

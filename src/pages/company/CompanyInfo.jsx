@@ -237,7 +237,6 @@ function CompanyInfo() {
   }, [localStorage?.getItem("keys")])
 
   useEffect(() => {
-    console.log("data", data);
     if (companyId) {
       fetchCompanyContacts();
       fetchCompanyDetails();
@@ -449,7 +448,7 @@ function CompanyInfo() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1 }}
       >
         {/* <Paper
           sx={{
@@ -507,7 +506,7 @@ function CompanyInfo() {
             />
             <CompanyInfoboxTable info={data} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px" }}>
+          <Box sx={{ display: "flex", gap: "10px", mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",
