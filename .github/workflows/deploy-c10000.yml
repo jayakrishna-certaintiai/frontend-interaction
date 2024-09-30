@@ -34,7 +34,7 @@ jobs:
         DOMAIN="platform-resdev-c10000.certainti.ai"
         REPO_NAME=$(basename ${{ github.repository }})
 
-        echo "Deploying $SERVICE_NAME to development environment with DOMAIN=$DOMAIN, REPO=${{ github.repository }}, BRANCH=$BRANCH_NAME"
+        echo "Deploying $SERVICE_NAME to C10000 environment with DOMAIN=$DOMAIN, REPO=${{ github.repository }}, BRANCH=$BRANCH_NAME"
 
         ssh -o StrictHostKeyChecking=no root@$DOMAIN << EOF
           sudo -s
