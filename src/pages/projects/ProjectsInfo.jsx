@@ -437,6 +437,7 @@ function ProjectsInfo() {
             }}
           >
             <ProjectsInfoboxHeader
+              head1={selectedProject?.projectCode}
               head={selectedProject?.projectName}
               projectId={selectedProject?.projectId}
               page={"project"}

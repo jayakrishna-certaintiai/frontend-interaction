@@ -356,6 +356,7 @@ function ContactDetails() {
             }}
           >
             <ContactInfoboxHeader
+              head1={data?.employeeId}
               head={
                 data?.firstName && data?.lastName
                   ? data?.firstName + " " + data?.lastName

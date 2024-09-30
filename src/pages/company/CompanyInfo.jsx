@@ -494,7 +494,8 @@ function CompanyInfo() {
             }}
           >
             <InfoboxHeader
-              head={data?.companyName}
+              head={companyDetails?.companyCode}
+              head1={data?.companyName}
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}

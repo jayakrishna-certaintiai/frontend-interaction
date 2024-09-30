@@ -9,6 +9,7 @@ import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import toast from "react-hot-toast";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { CaseContext } from "../../context/CaseContext";
+import { color } from "highcharts";
 
 const styles = {
   flexBox: {
@@ -24,7 +25,7 @@ const styles = {
     fontSize: "15px",
   },
   appleSpan: {
-    fontSize: "15px",
+    fontSize: "17px",
     color: "#00A398",
   },
   appleIncTypography: {
@@ -32,6 +33,7 @@ const styles = {
     alignItems: "center",
     fontSize: "25px",
     fontWeight: 600,
+    color: "#FD5707",
   },
   lanIcon: {
     borderRadius: "50%",
@@ -91,6 +93,7 @@ const styles = {
 
 function TimesheetInfoboxHeader({
   head,
+  head1,
   data,
   downloadPermission = true,
   uploadPermission = true,
@@ -255,7 +258,7 @@ function TimesheetInfoboxHeader({
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
             Timesheets &gt;
-            <span style={styles.appleSpan}>{head}</span>
+            <span style={styles.appleSpan}>{head1}</span>
           </Typography>
           <Typography sx={styles.appleIncTypography}>{head}</Typography>
         </Box>
