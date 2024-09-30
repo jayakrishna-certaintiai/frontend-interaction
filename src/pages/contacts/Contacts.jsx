@@ -22,7 +22,7 @@ import ContactFilters from "../../components/Contacts/ContactFilters";
 
 const tableData = {
 
-  columns: ["Name", "Employee ID", "Employement Type","Employee Role", "Account", "Actions"],
+  columns: ["Name", "Employee ID", "Employement Type", "Employee Role", "Account", "Actions"],
 
   rows: [
     {
@@ -511,7 +511,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
               }
               btnName={"New Employee"}
               btnNameX={"Upload"}
-              page={"contact"}
+              page={"Employees"}
               data={contactData}
               totalItems={filteredRows?.length || 0}
               currentPage={currentPage}

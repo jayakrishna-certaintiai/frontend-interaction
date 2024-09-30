@@ -26,6 +26,7 @@ import {
 } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SalaryTab from "../../components/ContactDetails/SalaryTab";
+import ContactInfoboxHeader from "../../components/Common/ContactInfoboxHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -142,7 +143,7 @@ function ContactDetails() {
         const response2 = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, Authorization_header()
         );
-   
+
         setContactProjects(response2?.data?.data);
 
         const response3 = await axios.get(
@@ -310,7 +311,7 @@ function ContactDetails() {
       <Box
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             display: "flex",
             width: "23%",
@@ -345,8 +346,8 @@ function ContactDetails() {
               page={"contact"}
             />
           </Box>
-        </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
+        </Paper> */}
+        <Box sx={{ width: "110%", display: "flex", flexDirection: "column" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -354,7 +355,7 @@ function ContactDetails() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <InfoboxHeader
+            <ContactInfoboxHeader
               head={
                 data?.firstName && data?.lastName
                   ? data?.firstName + " " + data?.lastName
@@ -362,6 +363,9 @@ function ContactDetails() {
               }
               page={"Employees"}
               downloadPermission={isDownload}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
             />
             <ContactInfoboxTable data={data} />
           </Paper>
