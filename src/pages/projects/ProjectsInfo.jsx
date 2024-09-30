@@ -29,6 +29,7 @@ import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/Technic
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
 import { Authorization_header } from "../../utils/helper/Constant";
+import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -249,7 +250,7 @@ function ProjectsInfo() {
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
-    const pageName = "project";
+    const pageName = "projects";
     const relationId = projectId;
 
     updateAlertCriteria(pageName, relationId);
@@ -388,9 +389,9 @@ function ProjectsInfo() {
     <>
 
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1.5 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             display: "flex",
             // flex: 1,
@@ -411,7 +412,7 @@ function ProjectsInfo() {
             data={filteredRows}
             latestUpdateTime={latestUpdateTime?.difference}
             items={["All Projects", "Recently Viewed"]}
-            page="project"
+            page="projects"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F013", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
@@ -426,8 +427,8 @@ function ProjectsInfo() {
               page={"project"}
             />
           </Box>
-        </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
+        </Paper> */}
+        <Box sx={{ width: "110%", display: "flex", flexDirection: "column" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -435,11 +436,14 @@ function ProjectsInfo() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <InfoboxHeader
+            <ProjectsInfoboxHeader
               head={selectedProject?.projectName}
               projectId={selectedProject?.projectId}
-              page={"projects"}
+              page={"project"}
               downloadPermission={isDownload}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
             />
             <ProjectsInfoboxTable
               info={details?.overview[0]}
@@ -447,7 +451,7 @@ function ProjectsInfo() {
               symbol={symbol}
             />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px" }}>
+          <Box sx={{ display: "flex", gap: "20px", mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",
