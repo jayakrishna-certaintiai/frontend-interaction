@@ -320,7 +320,7 @@ function TimesheetDetails() {
       <Box
         sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             boxShadow: "0px 3px 6px #0000001F",
             display: "flex",
@@ -362,11 +362,11 @@ function TimesheetDetails() {
               page={"timesheet"}
             />
           </Box>
-        </Paper>
+        </Paper> */}
 
         <Box
           sx={{
-            width: "77%",
+            width: "110%",
             display: "flex",
             flexDirection: "column",
             overflowX: "hidden",
@@ -381,9 +381,12 @@ function TimesheetDetails() {
           >
             <TimesheetInfoboxHeader
               head={data?.timesheetIdentifier}
-              data={data}
               downloadPermission={isDownload}
               uploadPermission={isReUpload}
+              data={filteredData}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              page={"timesheet"}
             />
             <TimesheetInfoboxTable info={data} />
           </Paper>
