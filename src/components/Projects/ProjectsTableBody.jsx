@@ -2,6 +2,7 @@ import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
+import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -57,7 +58,8 @@ const ProjectsTableBody = ({ data }) => {
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
-              {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${row?.accountingYear.slice(-2)}` : ""}
+              {row?.accountingYear ? formatFyscalYear(row?.accountingYear) : ""}
+              {/* {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${row?.accountingYear.slice(-2)}` : ""} */}
             </TableCell>
 
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
