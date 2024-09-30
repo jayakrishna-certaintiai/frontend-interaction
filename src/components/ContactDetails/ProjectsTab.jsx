@@ -1,10 +1,28 @@
-import React from "react";
-import { Box, Button, Table, TableContainer } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import ContactsProjectsTableBody from "./ContactsProjectsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import SearchIcon from "@mui/icons-material/Search";
+
+const styleConstants = {
+  inputStyle: {
+    borderRadius: "20px",
+    width: "30%",
+    height: "40px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIconStyle: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+}
 
 const tableData = {
   columns: ["Project Name", "Project ID", "Role", "Employee Title"],
@@ -27,6 +45,27 @@ const tableData = {
 };
 
 function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+
+  useEffect(() => {
+    const filteredData = data?.filter(task => (
+      task?.projectName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.projectId?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.projectRole?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
+      // task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      // task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
+      // formatFyscalYear(task?.accountingYear)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
+    ))
+    setFilteredRows(filteredData);
+  }, [search, data])
+
+  const handleSearchInputChange = (event) => {
+    setSearch(event?.target?.value);
+  }
   return (
     <>
       <Box
@@ -42,6 +81,17 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
             items={data?.length}
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
+          />
+          <InputBase
+            type="text"
+            placeholder="Search..."
+            onChange={handleSearchInputChange}
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styleConstants.searchIconStyle} />
+              </InputAdornment>
+            }
+            sx={styleConstants.inputStyle}
           />
           {/* {useHasAccessToFeature("F035", "P000000007") && (
             <Button
@@ -72,7 +122,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
         >
           <Table aria-label="simple table" stickyHeader>
             <MiniTableHeader tableData={tableData} />
-            <ContactsProjectsTableBody filledRows={data} />
+            <ContactsProjectsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>
       </Box>
