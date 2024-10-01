@@ -183,8 +183,7 @@ function CompanyContacts({
             maxHeight: "50vh",
           }}
         >
-          {/* {console.log(data)}
-          {console.log("filtered rows :",filteredRows)} */}
+          
           <Table aria-label="simple table" stickyHeader>
             <MiniTableHeader tableData={tableData} />
             <CompanyDetailsTableBody filledRows={filteredRows} />

@@ -160,7 +160,6 @@ function Cases(page, documentType = "", onApplyFilters) {
     if (caseData) {
       const filteredData = caseData?.filter(
         (task) => {
-          console.log(task)
           return task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||

@@ -51,6 +51,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                             name={`${row?.ProjectName}`}
                         />
                         <TableCell sx={cellStyle}>
+                            
                             {row?.Status
                                 ? row?.Status
                                     .toLowerCase()

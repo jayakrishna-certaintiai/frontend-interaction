@@ -251,8 +251,13 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(trimSearch?.toLowerCase()) ||
                     task?.projectId?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.projectCode?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.projectManager?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.totalefforts?.toString()?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.totalCosts?.toString()?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.totalRnDEfforts?.toString()?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.totalRnDcosts?.toString()?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocEmail?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase())
             );
             setFilteredProject(filteredData);

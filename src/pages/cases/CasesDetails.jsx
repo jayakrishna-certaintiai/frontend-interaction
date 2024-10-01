@@ -60,7 +60,6 @@ function CaseDetails() {
     if (caseId ) {
       getCaseById(caseId).then((caseData) => {
         if (caseData) {
-          console.log(caseData)
           handleSelectedCase(caseData); // Set the selected case
         }
       });
