@@ -6,26 +6,28 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 const styles = {
   paginationContainer: {
     display: "flex",
-    justifyContent: "space-between",
+    justifyContent: "flex-end",
     alignItems: "center",
     padding: 1,
+    marginTop: "-20px",
   },
   itemsPerPageContainer: {
-    fontSize: "15px",
+    fontSize: "13px",
+    marginRight: "-8px",
   },
   itemsPerPageSelect: {
     border: "none",
     borderRadius: "20px",
-    width: "80px",
-    textAlign: "center",
-    height: "35px",
-    marginLeft: 1,
-    marginRight: 1,
+    width: "200px",
+    height: "25px",
+    fontSize: "13px",
+    padding: "0 10px",
+    marginRight: "19px",
   },
   pageNavigationContainer: {
     display: "flex",
     alignItems: "center",
-    fontSize: "15px",
+    fontSize: "13px",
   },
   chevronIcon: {
     borderRadius: "50%",
@@ -34,15 +36,17 @@ const styles = {
     marginLeft: 1,
     marginRight: 1,
     cursor: "pointer",
+    height: "25px",
   },
   currentPageBox: {
     padding: 0.5,
     border: "1px solid #E4E4E4",
     borderRadius: "20px",
-    width: "50px",
+    width: "40px",
     textAlign: "center",
-    fontSize: "15px",
+    fontSize: "13px",
     marginRight: 1,
+    height: "23px"
   },
 };
 
@@ -74,7 +78,7 @@ function CustomPagination({
   return (
     <Box sx={styles.paginationContainer}>
       <Box>
-        <span style={styles.itemsPerPageContainer}>Showing: </span>
+        {/* <span style={styles.itemsPerPageContainer}>Showing: </span> */}
         <Select
           value={items}
           onChange={handleItemsChange}
@@ -82,14 +86,14 @@ function CustomPagination({
         >
           {itemsOnPage.map((option, index) => (
             <MenuItem value={option} key={index}>
-              {option}
+              {option} <span style={styles.itemsPerPageContainer}> Records per page</span>
             </MenuItem>
           ))}
         </Select>
-        <span style={styles.itemsPerPageContainer}>Items per page</span>
+        {/* <span style={styles.itemsPerPageContainer}>Items per page</span> */}
       </Box>
       <Box sx={styles.pageNavigationContainer}>
-        <span>Page:</span>
+        {/* <span>Page:</span> */}
         <ChevronLeftIcon sx={styles.chevronIcon} onClick={handlePrevClick} />
         <Typography sx={styles.currentPageBox}>{currentPage}</Typography>
         <span>of {totalPages}</span>
