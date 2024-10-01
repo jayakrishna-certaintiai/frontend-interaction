@@ -36,6 +36,7 @@ const styles = {
     marginLeft: 1,
     marginRight: 1,
     cursor: "pointer",
+    height: "25px",
   },
   currentPageBox: {
     padding: 0.5,
