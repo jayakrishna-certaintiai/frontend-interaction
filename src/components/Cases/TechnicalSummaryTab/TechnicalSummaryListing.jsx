@@ -7,6 +7,7 @@ import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import { CaseContext } from '../../../context/CaseContext';
 import { Authorization_header } from '../../../utils/helper/Constant';
+import FormatDatetime from '../../../utils/helper/FormatDatetime';
 
 
 const columns = [
@@ -81,9 +82,13 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
         const filtered = summaryData.filter((data) =>
             data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.Status?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
             data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
             data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
             data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.GeneratedBy?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
             data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
         );
         const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);

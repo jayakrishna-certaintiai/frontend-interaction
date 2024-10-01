@@ -11,6 +11,7 @@ import NewInteractionModal from '../../Common/NewInteractionModal';
 import toast from 'react-hot-toast';
 import { Authorization_header } from '../../../utils/helper/Constant';
 import SpocIncludeProjectsModal from '../SpocIncludeProjectsModal';
+import FormatDatetime from '../../../utils/helper/FormatDatetime';
 
 const columns = [
     "Interaction ID",
@@ -180,11 +181,15 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
 
     }, [])
     useEffect(() => {
+      
         const filtered = interactionData.filter((data) =>
             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
             data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
         );
         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);

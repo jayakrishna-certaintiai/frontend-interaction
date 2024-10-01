@@ -139,9 +139,17 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
         
             const filteredData = projects.filter((task) =>
                 task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.Code?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.interactionsIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.surveyCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task?.projectName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.spocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.projectCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.sendTo?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.oldSpocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.previousSpocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.previousSpocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.oldSpocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
                 task.spocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
             setFilteredProjects(filteredData)

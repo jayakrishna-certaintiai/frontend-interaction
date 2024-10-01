@@ -1,8 +1,28 @@
-import { Box, Table, TableContainer, TablePagination } from "@mui/material";
+import { Box, InputAdornment, InputBase, Table, TableContainer, TablePagination } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import PanelTableHeader from "../Timesheets/MainPanel/PanelTableHeader";
 import MiniTimesheetTableBody from "./MiniTimesheetTableBody";
+import SearchIcon from "@mui/icons-material/Search";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
+
+
+const styleConstants = {
+  inputStyle: {
+    borderRadius: "20px",
+    width: "30%",
+    height: "40px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIconStyle: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+}
 
 const tableData = {
   columns: [
@@ -74,6 +94,26 @@ function Timesheet({ data, latestUpdateTime, modifiedBy }) {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [filteredProjectTimeheet, setFilteredProjectTimeheet] = useState([]);
+  const [search, setSearch] = useState("");
+  const [filteredRow, setFilteredRows] = useState([]);
+
+  useEffect(() => {
+    const filteredData = data?.filter(task => (
+      task?.timesheetMonth?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.timesheetYear?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.status?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.originalFileName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      FormatDatetime(task?.uploadedOn)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.totalHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
+    ))
+    setFilteredRows(filteredData);
+  }, [search, data])
+
+  const handleSearchInputChange = (event) => {
+    setSearch(event?.target?.value);
+  }
+
+
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -85,11 +125,11 @@ function Timesheet({ data, latestUpdateTime, modifiedBy }) {
   };
 
   useEffect(() => {
-    if (data) {
-      const filteredData = data?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+    if (filteredRow) {
+      const filteredData = filteredRow?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
       setFilteredProjectTimeheet(filteredData);
     }
-  }, [data, page, rowsPerPage]);
+  }, [filteredRow, page, rowsPerPage]);
 
   return (
     <>
@@ -97,14 +137,25 @@ function Timesheet({ data, latestUpdateTime, modifiedBy }) {
         sx={{
           borderTop: "1px solid #E4E4E4",
           p: 1,
-          display: "flex",
-          flexDirection: "column",
+          display: "flex", justifyContent: "space-between"
         }}
       >
         <UpdationDetails2
           items={data?.length}
           latestUpdateTime={latestUpdateTime}
           modifiedBy={modifiedBy}
+        />
+
+        <InputBase
+          type="text"
+          placeholder="Search..."
+          onChange={handleSearchInputChange}
+          startAdornment={
+            <InputAdornment position="start">
+              <SearchIcon sx={styleConstants.searchIconStyle} />
+            </InputAdornment>
+          }
+          sx={styleConstants.inputStyle}
         />
       </Box>
       <Box>
