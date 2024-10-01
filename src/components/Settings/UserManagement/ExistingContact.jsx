@@ -161,7 +161,7 @@ function ExistingContact({
       <Box sx={styles.box1Style}>
         <SelectBox
           label="Pick a Contact"
-          name="contact"
+          name="Employees"
           formik={addExistingContactFormik}
           selectOptions={contactList?.map((item) => ({
             id: item.contactId,

@@ -26,6 +26,7 @@ import {
 } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SalaryTab from "../../components/ContactDetails/SalaryTab";
+import ContactInfoboxHeader from "../../components/Common/ContactInfoboxHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -142,7 +143,7 @@ function ContactDetails() {
         const response2 = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, Authorization_header()
         );
-   
+
         setContactProjects(response2?.data?.data);
 
         const response3 = await axios.get(
@@ -216,7 +217,7 @@ function ContactDetails() {
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
-    const pageName = "contact";
+    const pageName = "Employees";
     const relationId = contactId;
 
     updateAlertCriteria(pageName, relationId);
@@ -308,9 +309,9 @@ function ContactDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1.5 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             display: "flex",
             width: "23%",
@@ -330,7 +331,7 @@ function ContactDetails() {
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Employees", "Recently Viewed"]}
-            page="contact"
+            page="Employees"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F033", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
@@ -342,11 +343,11 @@ function ContactDetails() {
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-              page={"contact"}
+              page={"Employees"}
             />
           </Box>
-        </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
+        </Paper> */}
+        <Box sx={{ width: "110%", display: "flex", flexDirection: "column" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -354,7 +355,8 @@ function ContactDetails() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <InfoboxHeader
+            <ContactInfoboxHeader
+              head1={data?.employeeId}
               head={
                 data?.firstName && data?.lastName
                   ? data?.firstName + " " + data?.lastName
@@ -362,10 +364,13 @@ function ContactDetails() {
               }
               page={"Employees"}
               downloadPermission={isDownload}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
             />
             <ContactInfoboxTable data={data} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
+          <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",

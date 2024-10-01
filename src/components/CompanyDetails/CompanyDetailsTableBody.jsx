@@ -8,7 +8,7 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "center",
-  py: 2,
+  py: 0.5,
   fontSize: "12px",
 };
 
@@ -17,6 +17,7 @@ const cellLinkStyle = {
   color: "#00A398",
   textDecoration: "underline",
   cursor: "pointer",
+  py: 0.5,
 };
 
 function CompanyDetailsTableBody({ filledRows }) {
