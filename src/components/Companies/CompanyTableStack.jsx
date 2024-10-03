@@ -11,7 +11,7 @@ import CompanyTableBody from "./CompanyTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { token_obj } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import { HiFilter } from "react-icons/hi";
 import AccountFilters from "./AccountFilters";
 
@@ -95,7 +95,7 @@ function CompanyTableStack({
     "All Accounts": false,
     "Recently Viewed": false,
   });
-  const { fetchUserDetails } = useContext(FilterListContext);
+  const { fetchUserDetails, fetchClientList } = useContext(FilterListContext);
 
   const clearFilters = () => {
     if (page === "company") {
@@ -186,16 +186,21 @@ function CompanyTableStack({
     if (data) {
       const filteredData = data?.filter(
         (task) => {
+
           const id = task.companyIdentifier;
           return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
             (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            (task?.projectsCount + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.primaryContact
               ?.toLowerCase()
               ?.includes(search?.toLowerCase()) ||
-            task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
+            (task?.phone + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            (task?.totalProjectCost + "")?.toLowerCase()?.includes((search)?.toLowerCase()) ||
+            (task?.totalRnDCost + "")?.toLowerCase()?.includes((search)?.toLowerCase())
         }
       );
       setFilteredRows(filteredData);
@@ -206,6 +211,13 @@ function CompanyTableStack({
   const handleSelectedHeaderItem = (item) => {
     // setCurrentState(item);
   };
+
+  useEffect(() => {
+    fetchClientList();
+    // setCurrentState(
+    //   pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    // );
+  }, [Authorization_header]);
 
   useEffect(() => {
     const updatedPinStates = {
@@ -353,8 +365,14 @@ function CompanyTableStack({
           handleClose={handleModalClose}
           getData={getData}
         />
+        <CustomPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+        />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -454,12 +472,12 @@ function CompanyTableStack({
           </TableContainer>
         </Box>
       </Box>
-      <CustomPagination
+      {/* <CustomPagination
         currentPage={currentPage}
         totalPages={totalPages}
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
-      />
+      /> */}
     </>
   );
 }

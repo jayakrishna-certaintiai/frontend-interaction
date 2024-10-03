@@ -208,16 +208,21 @@ function Documents(page, onApplyFilters) {
   useEffect(() => {
     if (documents) {
       const filteredData = documents?.filter(
-        (task) =>
-          task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          formattedDate(task?.createdTime)
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase())
+        (task) => {
+          return task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rd_score?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            formattedDate(task?.createdTime)
+              ?.toLowerCase()
+              ?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
@@ -327,8 +332,15 @@ function Documents(page, onApplyFilters) {
               docType={documentType}
               page="document"
             />
+            <CustomPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              changePage={handleChangePage}
+              changeItemsPerPage={handleChangeItemsPerPage}
+              minRows={20}
+            />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -393,13 +405,13 @@ function Documents(page, onApplyFilters) {
                   <DocumentsTableBody data={currentData} />
                 </Table>
               </TableContainer>
-              <CustomPagination
+              {/* <CustomPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 changePage={handleChangePage}
                 changeItemsPerPage={handleChangeItemsPerPage}
                 minRows={20}
-              />
+              /> */}
             </Box>
           </Paper>
         )}

@@ -1,5 +1,5 @@
 
-import { Box, Button, Table, TableContainer } from "@mui/material";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -14,6 +14,9 @@ import DocumentsModal from "../Documents/DocumentsModal";
 import DocumentTableBody from "./DocumentTableBody";
 import { token_obj } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import SearchIcon from "@mui/icons-material/Search";
+import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const tableData = {
   columns: [/*"Document Type",*/ "Document Name", "Status", "Uploaded Date", "Uploaded By"],
@@ -26,6 +29,23 @@ const tableData = {
     },
   ],
 };
+
+const styleConstants = {
+  inputStyle: {
+    borderRadius: "20px",
+    width: "30%",
+    height: "40px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIconStyle: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+}
 
 const documentType = ["SOW", "Technical Documents"];
 
@@ -43,7 +63,8 @@ function Documents({
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [documentData, setDocumentData] = useState(null);
-
+  const [search, setSearch] = useState("");
+  const [filterRows, setFilterRows] = useState([]);
   const { clientList } = useContext(FilterListContext);
   const { documents, fetchDocuments } = useContext(DocumentContext);
 
@@ -55,6 +76,25 @@ function Documents({
       fetchDocuments({ companyIds, relatedTo: "projects", relationId });
     }
   }, [comId, projId]);
+
+  useEffect(() => {
+    const filteredData = data?.filter(task => (
+      task?.documentName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      formattedDate(task?.createdTime)?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.createdBy?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
+      // task?.spocName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      // task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      // task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      // formatFyscalYear(task?.accountingYear)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
+    ))
+    setFilterRows(filteredData);
+  }, [search, data])
+
+  const handleSearchInputChange = (event) => {
+    setSearch(event?.target?.value);
+  }
 
   // useEffect(() => {
   //   fetchDocuments({
@@ -126,6 +166,17 @@ function Documents({
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
+          <InputBase
+            type="text"
+            placeholder="Search..."
+            onChange={handleSearchInputChange}
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styleConstants.searchIconStyle} />
+              </InputAdornment>
+            }
+            sx={styleConstants.inputStyle}
+          />
           {useHasAccessToFeature("F021", "P000000002") && (
             <Button
               sx={{
@@ -163,7 +214,7 @@ function Documents({
         <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} />
-            <DocumentTableBody filledRows={data} />
+            <DocumentTableBody filledRows={filterRows} />
           </Table>
         </TableContainer>
       </Box>

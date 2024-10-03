@@ -349,7 +349,7 @@ function TableIntro({
       triggerWorkbenchClearFilters();
       setIsWorkbenchFilterApplied(false);
     }
-    if (page === "contact") {
+    if (page === "Employees") {
       setContactFilterState({
         companyId: [],
         employementType: "",
@@ -384,7 +384,7 @@ function TableIntro({
         company: "",
         accountingYear: [],
         accYear: "",
-        totalhours: [1, 100000],
+        totalhours: [0, null],
       });
       onApplyFilters({});
       triggerTimesheetClearFilters();
@@ -485,7 +485,7 @@ function TableIntro({
               })}
             </Box>
             <Box sx={{ display: "flex" }}>
-              {page === "contact" && employeeNavs?.map(({ name, isAuth }) => {
+              {page === "Employees" && employeeNavs?.map(({ name, isAuth }) => {
                 if (isAuth) {
                   return (
                     <Button key={name} sx={buttonStyle(name)} component={Link} onClick={() => { handleSelectedTab(name) }}>{name}</Button>
@@ -515,12 +515,12 @@ function TableIntro({
               {/* {(page === "project") &&
                   (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)} */}
 
-              {/* {(page === "contact") &&
-                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "contact") && (
+              {/* {(page === "Employees") &&
+                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnNameX}</Button> </>)} */}
-              {(page === "contact") &&
-                (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "contact") && (
+              {(page === "Employees") &&
+                (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnNameX}</Button>} </>)}
               <Button
@@ -530,7 +530,7 @@ function TableIntro({
               >
                 {(page === "company" ||
                   page === "project" ||
-                  page === "contact" ||
+                  page === "Employees" ||
                   page === "activity" ||
                   page === "portfolio" ||
                   page === "case") && (
@@ -582,24 +582,37 @@ function TableIntro({
       </Box >
       <Typography sx={styleConstants.subTitleStyle}>
 
-        {(selectedTab === "Uploaded Sheets" && page === "project")
+        {/* {(selectedTab === "Uploaded Sheets" && page === "project")
           ? `${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated ${latestUpdateTime}`
           : `${startItem} - ${endItem} of ${totalItems} items; Updated ${latestUpdateTime}`
-        }
+        } */}
 
-        {page === "company" && `; Sorted by: ${clientSortFields};`}
-        {page === "contact" && `; Sorted by: ${contactSortFileds};`}
-        {page === "project" && `; Sorted by: ${projectsSortFields};`}
-        {page === "timesheet" && `; Sorted by : ${timeSheetSortFields};`}
-        {page === "document" && `; Sorted by : ${documentSortFields};`}
-        {page === "case" && `; Sorted by : ${caseSortFields};`}
+        {page === "company" && `Sorted by: ${clientSortFields};`}
+        {page === "Employees" && `Sorted by: ${contactSortFileds};`}
+        {page === "project" && `Sorted by: ${projectsSortFields};`}
+        {page === "timesheet" && `Sorted by : ${timeSheetSortFields};`}
+        {page === "document" && `Sorted by : ${documentSortFields};`}
+        {page === "case" && `Sorted by : ${caseSortFields};`}
 
         {page === "company" && ` Filtered by: ${clientFilterFields}`}
-        {page === "contact" && ` Filtered by: ${contactFilterFields}`}
-        {page === "project" && ` Filter by: ${projectsFilterFields}`}
-        {page === "timesheet" && ` Filter by: ${timeSheetFilterFields}`}
-        {page === "document" && ` Filter by: ${documentFilterFields}`}
-        {page === "case" && ` Filter by: ${caseFilterFields}`}
+        {page === "Employees" && ` Filtered by: ${contactFilterFields}`}
+        {page === "project" && ` Filtered by: ${projectsFilterFields}`}
+        {page === "timesheet" && ` Filtered by: ${timeSheetFilterFields}`}
+        {page === "document" && ` Filtered by: ${documentFilterFields}`}
+        {page === "case" && ` Filtered by: ${caseFilterFields}`}
+        <span
+          style={{
+            color: "#FD5707",
+            fontSize: "13px",
+            marginLeft: "5px",
+            fontWeight: "500",
+            textDecoration: "underline",
+            cursor: "pointer",
+          }}
+          onClick={clearFilters}
+        >
+          Clear Filters
+        </span>
         {/* {page === "document" &&
           areFiltersApplied(appliedFilters) &&
           isDocFilterApplied && (
@@ -700,7 +713,7 @@ function TableIntro({
               </span>
             </span>
           )}
-        {page === "contact" &&
+        {page === "Employees" &&
           areFiltersApplied(appliedFilters) &&
           isContactFilterApplied && (
             <span>

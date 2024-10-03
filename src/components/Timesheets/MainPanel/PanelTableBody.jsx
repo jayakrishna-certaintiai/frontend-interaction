@@ -45,6 +45,7 @@ function PanelTableBody({ filledRows }) {
                   : "white",
             }}
           >
+          
             <TableCell sx={cellStyle}>
               {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>

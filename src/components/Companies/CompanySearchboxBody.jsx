@@ -25,12 +25,12 @@ const styles = {
 
 function CompanySearchboxBody({ data, fieldMapping, onItemSelected }) {
   const [searchParams] = useSearchParams();
-  const clientId = searchParams.get("clientId");
+  const companyId = searchParams.get("companyId");
 
   // Calculate the initial index with useMemo
   const initialIndex = useMemo(() => {
-    return data?.findIndex((item) => item?.companyId === clientId) ?? 0;
-  }, [data, clientId]);
+    return data?.findIndex((item) => item?.companyId === companyId) ?? 0;
+  }, [data, companyId]);
 
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
 

@@ -12,6 +12,7 @@ import SurveyInfoboxTable from "./SurveyInfoboxTable";
 import SearchIcon from "@mui/icons-material/Search";
 import { Authorization_header } from "../../../utils/helper/Constant";
 import SpocIncludeProjectsModal from "../SpocIncludeProjectsModal";
+import FormatDatetime, { formattedDate } from "../../../utils/helper/FormatDatetime";
 
 
 const styles = {
@@ -268,9 +269,10 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         if (caseSurveysList && search) {
             const searchText = search?.trim();
             const filteredData = caseSurveysList?.filter((task) => {
+              
                 const values = Object.values(task);
                 const bools = values?.filter((value) => {
-                    return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()));
+                    return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
                 });
                 return bools.length;
             })

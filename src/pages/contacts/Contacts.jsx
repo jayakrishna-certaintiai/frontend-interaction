@@ -21,7 +21,9 @@ import { HiFilter } from "react-icons/hi";
 import ContactFilters from "../../components/Contacts/ContactFilters";
 
 const tableData = {
-  columns: ["Name", "Employee ID", "Employement Type", "Employee Title", "Account", "Phone", "Actions"],
+
+  columns: ["Name", "Employee ID", "Employement Type", "Employee Role", "Account", "Actions"],
+
   rows: [
     {
       id: 1,
@@ -172,7 +174,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
   // };
 
   const clearFilters = () => {
-    if (page === "contact") {
+    if (page === "Employees") {
       setContactFilterState({
         companyId: [],
         company: [],
@@ -266,15 +268,18 @@ function Contacts(page, documentType = "", onApplyFilters) {
   useEffect(() => {
     if (contactData) {
       const filteredData = contactData?.filter(
-        (task) =>
-          task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
-          task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyIds?.toString()?.includes(search) ||
-          task?.companyName?.toString()?.includes(search) ||
-          task?.phone?.toString()?.includes(search) ||
-          task?.employeeTitle?.toString()?.includes(search)
+        (task) => {
+
+          return task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
+            task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyIds?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+            task?.companyName?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+            task?.employeeTitle?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+            task?.employeeId?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
+            task?.employementType?.toString()?.toLowerCase()?.includes(search.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
@@ -509,7 +514,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
               }
               btnName={"New Employee"}
               btnNameX={"Upload"}
-              page={"contact"}
+              page={"Employees"}
               data={contactData}
               totalItems={filteredRows?.length || 0}
               currentPage={currentPage}
@@ -541,8 +546,15 @@ function Contacts(page, documentType = "", onApplyFilters) {
               onAddContact={handleAddContact}
               clients={clientList}
             />
+            <CustomPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              changePage={handleChangePage}
+              changeItemsPerPage={handleChangeItemsPerPage}
+              minRows={20}
+            />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -641,13 +653,13 @@ function Contacts(page, documentType = "", onApplyFilters) {
                   )}
                 </TableContainer>
               )}
-              <CustomPagination
+              {/* <CustomPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 changePage={handleChangePage}
                 changeItemsPerPage={handleChangeItemsPerPage}
                 minRows={20}
-              />
+              /> */}
             </Box>
           </Paper>
         )}

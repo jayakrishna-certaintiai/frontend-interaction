@@ -1,8 +1,9 @@
 import { TableCell } from "@mui/material";
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+import { ClientContext } from "../../context/ClientContext";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -21,15 +22,19 @@ const cellLinkStyle = {
   textAlign: "left",
 };
 
-const CompanyTableCell = ({ id, name }) => {
+const CompanyTableCell = ({ id, name, sCase }) => {
   const navigate = useNavigate();
+  const { handleSelectedItem, fetchCompanyDetails } = React.useContext(ClientContext);
+  const [searchParams] = useSearchParams();
+  const companyId = searchParams.get("companyId");
 
   const handleClick = (e, id) => {
     e.stopPropagation();
-
+    handleSelectedItem(sCase);
+    fetchCompanyDetails(sCase.companyId);
     (async () => {
       await postRecentlyViewed(id, "company");
-      navigate(`/accounts/info?clientId=${encodeURIComponent(id)}`);
+      navigate(`/accounts/info?companyId=${encodeURIComponent(id)}`);
     })();
   };
 
@@ -40,7 +45,7 @@ const CompanyTableCell = ({ id, name }) => {
       {hasAccess ? (
         <button
           style={{ all: "unset", cursor: "pointer" }}
-          onClick={(e) => handleClick(e, id)}
+          onClick={(e) => handleClick(e, id, sCase)}
         >
           {name}
         </button>

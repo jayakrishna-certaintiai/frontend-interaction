@@ -5,6 +5,7 @@ import { CircularProgress, Table, TableContainer, TablePagination } from "@mui/m
 import PanelTableHeader from "./PanelTableHeader";
 import PanelTableBody from "./PanelTableBody";
 import { Authorization_header } from "../../../utils/helper/Constant";
+import FormatDatetime, { formattedDateOnly } from "../../../utils/helper/FormatDatetime";
 
 const tableData = {
     columns: [
@@ -95,7 +96,18 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
                         ?.toLowerCase()
                         ?.includes(searchInput?.toLowerCase()) ||
                     task?.firstName?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    formattedDateOnly(task?.taskDate)?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.projectId?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.projectCode?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.taskHourlyRate?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.taskTotalExpense?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.RnDExpense?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.createdBy?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.modifiedBy?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.taskId?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    FormatDatetime(task?.createdTime)?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    FormatDatetime(task?.modifiedTime)?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.taskEffort?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.taskClassification
                         ?.toLowerCase()
                         ?.includes(searchInput?.toLowerCase()) ||
@@ -107,6 +119,7 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
     }, [timesheetData, searchInput]);
     return (
         <>
+      
             <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
                 <Table stickyHeader aria-label="sticky table">
                     <PanelTableHeader tableData={tableData} />

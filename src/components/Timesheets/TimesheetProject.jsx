@@ -6,6 +6,7 @@ import TableHeader from "../Common/TableHeader";
 import ProjectsTableBody from "../Projects/ProjectsTableBody";
 import CustomPagination from "../Common/CustomPagination";
 import { ProjectContext } from "../../context/ProjectContext";
+import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 
 const tableData = {
     columns: [
@@ -74,9 +75,16 @@ function TimesheetProject({ timesheetId, search }) {
                     task.middleName?.toLowerCase().includes(search.toLowerCase()) ||
                     task.companyName?.toLowerCase().includes(search.toLowerCase()) ||
                     task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.projectCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.rndExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    formatFyscalYear(task?.accountingYear)?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.companyId?.toString()?.includes(search) ||
-                    task?.accountingYear?.toString()?.includes(search) ||
-                    task?.TotalExpense?.toString()?.includes(search) ||
+                    // task?.accountingYear?.toString()?.includes(search) ||
+                    // task?.TotalExpense?.toString()?.includes(search) ||
                     task?.RnDExpenseCumulative?.toString()?.includes(search)
             );
             setFilteredRows(filteredData);
@@ -86,7 +94,7 @@ function TimesheetProject({ timesheetId, search }) {
 
     return (
         <>
-            <div style={{ borderRadius: "20px", overflow: "hidden", padding: "20px", boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.1)" }}>
+            <div style={{ borderRadius: "20px", overflow: "hidden", padding: "10px", boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.1)" }}>
                 <TableContainer>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         <TableHeader tableData={tableData} />
@@ -109,6 +117,7 @@ function TimesheetProject({ timesheetId, search }) {
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
+                   
                     {currentData.length === 0 && (
                         <div
                             style={{

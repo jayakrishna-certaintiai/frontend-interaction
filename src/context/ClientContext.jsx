@@ -14,8 +14,11 @@ export const ClientProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+  const [selectedCompany, setSelectedCompany] = useState(null);
   const [clientFilters, setClientFilters] = useState({
     billingCountry: [],
+    companyId: [],
+    company: [],
     emails: [],
     phones: [],
     projectsCount: [0, null],
@@ -31,6 +34,11 @@ export const ClientProvider = ({ children }) => {
   const { logout } = useAuthContext();
   const [clientFilterFields, setClientFilterFields] = useState("");
   const [clientSortFields, setClientSortFields] = useState("");
+  const [detailedCompany, setDetailedCompany] = useState(null);
+  console.log("dfghjkl;", selectedCompany);
+
+  // const companyId = selectedCompany?.companyId;
+
 
   useEffect(() => {
 
@@ -83,6 +91,8 @@ export const ClientProvider = ({ children }) => {
 
   const getClientData = async () => {
     const queryParams = new URLSearchParams();
+    if (clientFilterOptions?.companyId || clientFilters?.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(clientFilters?.companyId || clientFilters?.companyId));
     if (clientFilterOptions.sendInteractions != null) {
       queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
     }
@@ -135,6 +145,8 @@ export const ClientProvider = ({ children }) => {
     setClientFilterOptions(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
+    if (options.companyId && options.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
     if (options.sendInteractions != null) {
       queryParams.append("sendInteractions", options.sendInteractions);
     }
@@ -199,6 +211,32 @@ export const ClientProvider = ({ children }) => {
   };
 
 
+  const companyId = selectedCompany?.companyId;
+  const fetchCompanyDetails = async () => {
+    const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
+      "userid"
+    )}/${companyId}/get-company-details`;
+    const config = {
+      headers: { Authorization: `Bearer ${getAccessToken()}` },
+    };
+
+    try {
+      const response = await axios.get(url, config);
+      const singleCompany = response?.data?.data;
+      setDetailedCompany(singleCompany);
+    } catch (error) {
+      console.error("Error fetching company details: ", error);
+      throw error;
+    }
+  };
+
+  const handleSelectedItem = (selectedItemData) => {
+    console.log("Selected Company Data: ", selectedItemData);
+    setSelectedCompany(selectedItemData);
+  };
+
+
+
   const contextValue = {
     clientData,
     loading,
@@ -207,6 +245,7 @@ export const ClientProvider = ({ children }) => {
     applySort,
     isClientFilterApplied,
     setIsClientFilterApplied,
+    fetchCompanyDetails,
     clearClientFilterTrigger,
     clientFilters,
     setClientFilters,
@@ -216,6 +255,9 @@ export const ClientProvider = ({ children }) => {
     getAccountsSortParams,
     clientFilterFields,
     clientSortFields,
+    handleSelectedItem,
+    selectedCompany,
+    detailedCompany
   };
 
   return (
