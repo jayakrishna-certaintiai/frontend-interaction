@@ -13,7 +13,7 @@ const styles = {
   },
   itemsPerPageContainer: {
     fontSize: "13px",
-    marginRight: "-8px",
+    marginRight: "-12px",
   },
   itemsPerPageSelect: {
     border: "none",
@@ -21,7 +21,7 @@ const styles = {
     width: "200px",
     height: "25px",
     fontSize: "13px",
-    padding: "0 10px",
+    padding: "0 15px",
     marginRight: "19px",
   },
   pageNavigationContainer: {
@@ -32,11 +32,13 @@ const styles = {
   chevronIcon: {
     borderRadius: "50%",
     backgroundColor: "#404040",
+    // backgroundColor:"#00A398", //green
     color: "white",
     marginLeft: 1,
     marginRight: 1,
     cursor: "pointer",
-    height: "25px",
+    height: "20px",
+    width: "20px"
   },
   currentPageBox: {
     padding: 0.5,
@@ -86,7 +88,7 @@ function CustomPagination({
         >
           {itemsOnPage.map((option, index) => (
             <MenuItem value={option} key={index}>
-              {option} <span style={styles.itemsPerPageContainer}> Records per page</span>
+              {option} <span style={styles.itemsPerPageContainer}> Records per page</span>
             </MenuItem>
           ))}
         </Select>
