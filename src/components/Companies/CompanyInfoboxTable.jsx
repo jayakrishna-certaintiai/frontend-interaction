@@ -11,11 +11,12 @@ import {
 
 const styles = {
   boxStyle: {
-    p: 1,
+    p: 0,
     borderTop: "1px solid #E4E4E4",
   },
   tableStyle: {
     minWidth: 650,
+    p: 0,
   },
   tableHeadCell: {
     border: "none",
@@ -25,17 +26,21 @@ const styles = {
   },
   tableRow: {
     "&:last-child td, &:last-child th": { border: 0 },
+    paddingTop: "1px"
   },
   tableCell: {
     fontSize: "13px",
+    paddingTop: "1px"
   },
   tableCell1: {
     fontSize: "13px",
     color: "#00A398",
+    paddingTop: "1px"
   },
   tableCell2: {
     fontSize: "13px",
-    color: "#FD5707"
+    color: "#FD5707",
+    paddingTop: "1px"
   },
 };
 

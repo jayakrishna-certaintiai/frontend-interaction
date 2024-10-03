@@ -50,6 +50,11 @@ const styles = {
     fontSize: "17px",
     color: "#00A398",
   },
+  appleSpan2: {
+    fontSize: "20px",
+    color: "#FD5707",
+    padding: 10,
+  },
   appleIncTypography: {
     display: "flex",
     alignItems: "center",
@@ -72,7 +77,7 @@ const styles = {
   buttonGroup: {
     display: "flex",
     alignItems: "center",
-    mt: -3,
+    mt: -0,
     p: 1,
   },
   buttonStyle: {
@@ -287,14 +292,14 @@ function InfoboxHeader({
           <Typography sx={styles.companyTypography}>
             {page === "companies" ? "Accounts" : page}{" "}
             <ChevronRightIcon sx={{ fontSize: "17px" }} />
-            <span style={styles.appleSpan}>{head}</span>
-          </Typography>
-          <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
-            {projectId && (
-              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
-            )}
-            {head1}
-            {/* <ThemeProvider theme={theme}>
+            <span style={styles.appleSpan}>{head} {" "}-</span>
+
+            <span style={styles.appleSpan2}>
+              {projectId && (
+                <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+              )}
+              {head1}
+              {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
                 <Tooltip
@@ -305,7 +310,25 @@ function InfoboxHeader({
                 </Tooltip>
               )}
             </ThemeProvider> */}
+            </span>
           </Typography>
+          {/* <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
+            {projectId && (
+              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+            )}
+            {head1}
+            <ThemeProvider theme={theme}>
+
+              {page === "companies" && (
+                <Tooltip
+                  title="Portfolio"
+                  onClick={() => RedirectToPortfolio(data)}
+                >
+                  <BusinessCenterIcon sx={styles.lanIcon} />
+                </Tooltip>
+              )}
+            </ThemeProvider>
+          </Typography> */}
         </Box>
         <Box sx={styles.buttonGroup}>
           {/* {page === "projects" && (
