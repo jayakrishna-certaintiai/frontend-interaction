@@ -35,7 +35,6 @@ export const ClientProvider = ({ children }) => {
   const [clientFilterFields, setClientFilterFields] = useState("");
   const [clientSortFields, setClientSortFields] = useState("");
   const [detailedCompany, setDetailedCompany] = useState(null);
-  console.log("dfghjkl;", selectedCompany);
 
   // const companyId = selectedCompany?.companyId;
 

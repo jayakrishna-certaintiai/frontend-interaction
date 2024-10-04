@@ -15,6 +15,7 @@ const columns = [
     "Summary History",
     "Project ID",
     "Project Name",
+    "Project Code",
     "Status",
     "Created On",
     "Created By",

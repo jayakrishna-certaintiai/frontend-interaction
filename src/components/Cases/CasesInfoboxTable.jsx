@@ -17,11 +17,12 @@ import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
   boxStyle: {
-    p: 0.5,
+    p: 0,
     borderTop: "1px solid #E4E4E4",
   },
   tableStyle: {
     minWidth: 650,
+    mt: -1,
   },
   tableHeadCell: {
     border: "none",
@@ -104,30 +105,35 @@ function CaseInfoboxTable({ currencySymbol, currency }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>{`Total Efforts (${(("hrs")[0]).toUpperCase() + ("hrs").slice(1)})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total Project</TableCell>
                 <TableCell sx={styles.tableHeadCell}>{`Total Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
-                <TableCell sx={styles.tableHeadCell}>{`Total R&D Efforts (${(("hrs")[0]).toUpperCase() + ("hrs").slice(1)})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Average R&D Potential (${(("%")[0]).toUpperCase() + ("%").slice(1)})`}</TableCell>
                 <TableCell sx={styles.tableHeadCell}>{`Total R&D Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>
+                {/* <TableCell sx={styles.tableCell}>
                   {detailedCase?.totalEfforts != null ?
                     new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalEfforts) : ""}
+                </TableCell> */}
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.totalProjects != null ?
+                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalProjects) : ""}
                 </TableCell>
-
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.totalCosts != null && `${currencySymbol} `}
                   {detailedCase?.totalCosts != null ?
                     new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalCosts) : ""}
                 </TableCell>
-
-                <TableCell sx={styles.tableCell}>
+                {/* <TableCell sx={styles.tableCell}>
                   {detailedCase?.totalRnDEfforts != null ?
                     new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalRnDEfforts) : ""}
+                </TableCell> */}
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.averageRandDPotential != null ?
+                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.averageRandDPotential) : ""}
                 </TableCell>
-
                 <TableCell sx={styles.tableCell}>
                   {detailedCase?.totalRnDCosts != null && `${currencySymbol} `}
                   {detailedCase?.totalRnDCosts != null ?

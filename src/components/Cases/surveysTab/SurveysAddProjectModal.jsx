@@ -157,7 +157,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
     useEffect(() => {
         handleAllReminderSurveys(filteredProject);
     }, [filteredProject])
-    
+
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
             const newSelected = filteredProject
@@ -384,15 +384,6 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Name
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
                                     Project Id
                                 </TableCell>
                                 <TableCell
@@ -402,7 +393,16 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Manager
+                                    Project Name
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Project Code
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -495,6 +495,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                                     />
                                                 </div>
                                             </TableCell>
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
                                             <TableCell sx={styles?.cellStyle}>

@@ -18,6 +18,7 @@ const columns = [
     "Interaction History",
     "Project ID",
     "Project Name",
+    "Project Code",
     "Status",
     "Sent Date",
     "Response Date",
@@ -181,7 +182,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
 
     }, [])
     useEffect(() => {
-      
+
         const filtered = interactionData.filter((data) =>
             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||

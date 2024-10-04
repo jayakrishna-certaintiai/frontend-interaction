@@ -79,6 +79,7 @@ const tableData = {
         "Survey ID",
         "Project ID",
         "Project Name",
+        "Project Code",
         "Status",
         "Sent Date",
         "Response Date",
@@ -101,7 +102,7 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
+const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const [filteredSurvey, setFilteredSurvey] = React.useState([]);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [page, setPage] = React.useState(0);
@@ -269,7 +270,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         if (caseSurveysList && search) {
             const searchText = search?.trim();
             const filteredData = caseSurveysList?.filter((task) => {
-              
+
                 const values = Object.values(task);
                 const bools = values?.filter((value) => {
                     return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
@@ -341,7 +342,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                                 alignItems: "right"
                             }}
                         />
-                        <Box sx={{ display: "flex", justifyContent: "flex-end",gap: "1rem", width: "40%" }}>
+                        <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
                             <Button
                                 variant="contained"
                                 sx={styles.uploadButtonStyle}

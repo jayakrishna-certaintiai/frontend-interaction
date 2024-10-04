@@ -344,15 +344,6 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Name
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
                                     Project ID
                                 </TableCell>
                                 <TableCell
@@ -362,7 +353,16 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Manager
+                                    Project Name
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Project Code
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -382,7 +382,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                 >
                                     SPOC Email
                                 </TableCell>
-                                <TableCell
+                                {/* <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
                                         textAlign: "left",
@@ -390,7 +390,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                     }}
                                 >
                                     Total Efforts(Hrs)
-                                </TableCell>
+                                </TableCell> */}
                                 <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
@@ -400,7 +400,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                 >
                                     {`Total Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
-                                <TableCell
+                                {/* <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
                                         textAlign: "left",
@@ -408,6 +408,15 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                     }}
                                 >
                                     Total R&D Efforts(Hrs)
+                                </TableCell> */}
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    {`R&D Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -416,9 +425,8 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    {`Total R&D Cost (${currencySymbol} ${currency})`}
+                                    R&D Potential(%)
                                 </TableCell>
-
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -454,20 +462,18 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                                     </div>
                                                 </Tooltip>
                                             </TableCell>
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {row?.projectManager || ""}
-                                            </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.spocName || ""}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {row?.spocEmail || ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            {/* <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalEfforts || ""}
-                                            </TableCell>
+                                            </TableCell> */}
                                             {/* <TableCell sx={styles?.currencyCellStyle}>
 
                                                 {row?.totalCosts ? `${currencySymbol}${row.totalCosts}` : ""}
@@ -476,9 +482,9 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             <TableCell sx={styles?.currencyCellStyle}>
                                                 {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalCosts) : ""}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            {/* <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalRnDEfforts || ""}
-                                            </TableCell>
+                                            </TableCell> */}
                                             {/* <TableCell sx={styles?.currencyCellStyle}>
 
                                                 {row?.totalRnDCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
@@ -486,6 +492,9 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             </TableCell> */}
                                             <TableCell sx={styles?.currencyCellStyle}>
                                                 {row?.totalRnDCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDCosts) : ""}
+                                            </TableCell>
+                                            <TableCell sx={styles?.currencyCellStyle}>
+                                                {row?.totalRnDPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.totalRnDPotential) : ""}
                                             </TableCell>
                                         </TableRow>
                                     );
