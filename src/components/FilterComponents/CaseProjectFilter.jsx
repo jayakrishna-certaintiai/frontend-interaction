@@ -33,6 +33,7 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SpocNameFilters from "../FilterComponents/SpocNameFilters";
 import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
+import { CaseContext } from "../../context/CaseContext";
 // import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 
 const triangleStyle = {
@@ -172,6 +173,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
         triggerProjectClearFilters,
         fetchCaseProjects,
         getProjects,
+        getCaseProjects,
         projects,
     } = useContext(ProjectContext);
     const [company, setCompany] = useState(projectFilterState.company);
@@ -199,6 +201,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     const [showTotalExpense, setShowTotalExpense] = useState(false);
     const [showRnDExpense, setShowRnDExpense] = useState(false);
     const [showRnDPotential, setShowRnDPotential] = useState(false);
+    const { detailedCase, getCaseById } = useContext(CaseContext);
 
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
@@ -206,7 +209,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
         // { label: 'Fiscal year' },
         { label: 'SPOC Name' },
         { label: 'SPOC Email' },
-        // { label: 'Total Efforts' },
+        { label: 'Total Cost' },
         { label: 'R&D Cost' },
         { label: 'R&D Potential' },
     ];
@@ -309,10 +312,12 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
 
     const fetchProjectsList = async () => {
         try {
-            const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
+            const queryParams = new URLSearchParams();
+            if (detailedCase?.caseId) queryParams.append("caseId", detailedCase.caseId);
+            const queryString = queryParams.toString();
+            const url = `${BaseURL}/api/v1/projects/get-projects-filter-values${queryString ? `?${queryString}` : ""}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
-            setCompany(data?.companyIds || []);
             setSpocNameList(data?.spocNames || []);
             setSpocEmailList(data?.spocEmails || []);
         } catch (error) {
@@ -445,7 +450,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             }),
         };
 
-        getProjects(filters);
+        getCaseProjects(filters);
         console.log("appling filters", filters);
 
     };
@@ -513,9 +518,9 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                                             ? showSpocName
                                                                             : field.label === "SPOC Email"
                                                                                 ? showSpocEmail
-                                                                                : field.label === "Total Expense"
+                                                                                : field.label === "Total Cost"
                                                                                     ? showTotalExpense
-                                                                                    : field.label === "R&D Expense"
+                                                                                    : field.label === "R&D Cost"
                                                                                         ? showRnDExpense
                                                                                         : field.label === "R&D Potential"
                                                                                             ? showRnDPotential
@@ -550,7 +555,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                                         setShowSpocEmail(false);
                                                                         setSpocEmail([]);
                                                                     }
-                                                                } else if (field.label === "Total Expense") {
+                                                                } else if (field.label === "Total Cost") {
                                                                     if (e.target.checked) {
                                                                         setShowTotalExpense(true);
                                                                     } else {
@@ -623,7 +628,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                     />
                                                 </Collapse>
                                             )}
-                                            {field.label === 'Total Expense' && (
+                                            {field.label === 'Total Cost' && (
                                                 <Collapse in={showTotalExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
@@ -668,7 +673,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Expense' && (
+                                            {field.label === 'R&D Cost' && (
                                                 <Collapse in={showRnDExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField

@@ -107,8 +107,8 @@ function CaseInfoboxTable({ currencySymbol, currency }) {
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Total Project</TableCell>
                 <TableCell sx={styles.tableHeadCell}>{`Total Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
-                <TableCell sx={styles.tableHeadCell}>{`Average R&D Potential (${(("%")[0]).toUpperCase() + ("%").slice(1)})`}</TableCell>
                 <TableCell sx={styles.tableHeadCell}>{`Total R&D Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Average R&D Potential (${(("%")[0]).toUpperCase() + ("%").slice(1)})`}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -118,11 +118,9 @@ function CaseInfoboxTable({ currencySymbol, currency }) {
                     new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalEfforts) : ""}
                 </TableCell> */}
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalProjects != null ?
-                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalProjects) : ""}
+                  {detailedCase?.totalProjects != null ? (detailedCase.totalProjects) : ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {detailedCase?.totalCosts != null && `${currencySymbol} `}
+                <TableCell sx={styles.tableCell}>{detailedCase?.totalCosts != null && `${currencySymbol} `}
                   {detailedCase?.totalCosts != null ?
                     new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalCosts) : ""}
                 </TableCell>
@@ -131,13 +129,13 @@ function CaseInfoboxTable({ currencySymbol, currency }) {
                     new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalRnDEfforts) : ""}
                 </TableCell> */}
                 <TableCell sx={styles.tableCell}>
-                  {detailedCase?.averageRandDPotential != null ?
-                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.averageRandDPotential) : ""}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
                   {detailedCase?.totalRnDCosts != null && `${currencySymbol} `}
                   {detailedCase?.totalRnDCosts != null ?
                     new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.totalRnDCosts) : ""}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {detailedCase?.averageRandDPotential != null ?
+                    new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(detailedCase.averageRandDPotential) : ""}
                 </TableCell>
               </TableRow>
             </TableBody>

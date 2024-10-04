@@ -12,6 +12,7 @@ export const ProjectProvider = ({ children }) => {
   const { pinnedObject } = usePinnedData();
   const [projects, setProjects] = useState([]);
   const [projectFilterState, setProjectFilterState] = useState({
+    caseId: [],
     companyId: [],
     accountingYear: [],
     accYear: [],
@@ -377,6 +378,86 @@ export const ProjectProvider = ({ children }) => {
     }
   };
 
+  const getCaseProjects = async () => {
+
+    const queryParams = new URLSearchParams();
+
+    if (projectsFilterOptions?.caseId || projectFilterState?.caseId?.length > 0)
+      queryParams.append("caseId", JSON.stringify(projectFilterState?.caseId || projectFilterState?.caseId));
+    if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(projectFilterState?.companyId || projectFilterState?.companyId));
+    if (projectsFilterOptions.spocName || projectFilterState.spocName?.length > 0) {
+      queryParams.append(
+        "spocNames",
+        JSON.stringify(projectsFilterOptions.spocName || projectFilterState.spocName)
+      );
+    }
+
+    if (projectsFilterOptions.spocEmail || projectFilterState.spocEmail?.length > 0) {
+      queryParams.append(
+        "spocEmails",
+        JSON.stringify(projectsFilterOptions.spocEmail || projectFilterState.spocEmail)
+      );
+    }
+    if (projectsFilterOptions.accountingYear || projectFilterState?.accountingYear?.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(projectsFilterOptions.accountingYear || projectFilterState.accountingYear)
+      );
+    // Validate and append min/max values only if the user has interacted with them
+    if (projectsFilterOptions.minTotalExpense != null && projectsFilterOptions.minTotalExpense > 0) {
+      queryParams.append("minTotalExpense", projectsFilterOptions.minTotalExpense);
+    }
+
+    if (projectsFilterOptions.maxTotalExpense != null && projectsFilterOptions.maxTotalExpense < 2000000) {
+      queryParams.append("maxTotalExpense", projectsFilterOptions.maxTotalExpense);
+    }
+
+    if (projectsFilterOptions.minRnDExpense != null && projectsFilterOptions.minRnDExpense > 0) {
+      queryParams.append("minRnDExpense", projectsFilterOptions.minRnDExpense);
+    }
+
+    if (projectsFilterOptions.maxRnDExpense != null && projectsFilterOptions.maxRnDExpense < 2000000) {
+      queryParams.append("maxRnDExpense", projectsFilterOptions.maxRnDExpense);
+    }
+
+    if (projectsFilterOptions.minRnDPotential != null && projectsFilterOptions.minRnDPotential > 0) {
+      queryParams.append("minRnDPotential", projectsFilterOptions.minRnDPotential);
+    }
+
+    if (projectsFilterOptions.maxRnDPotential != null && projectsFilterOptions.maxRnDPotential < 100) {
+      queryParams.append("maxRnDPotential", projectsFilterOptions.maxRnDPotential);
+    }
+
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
+
+    const queryString = queryParams.toString();
+
+    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+      "userid"
+    )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
+    setIsProjectFilterApplied(queryString);
+    try {
+      const response = await axios.get(url, Authorization_header());
+      setProjects(response?.data?.data?.list);
+      setProjectsFilterFields(response?.data?.data?.appliedFilter);
+      setProjectsSortFields(response?.data?.data?.appliedSort);
+      if (projectsFilterOptions?.timesheetId) {
+        setTimesheetProject(response?.data?.data?.list)
+      }
+      setLoading(false)
+    } catch (error) {
+      setLoading(false);
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+      console.error("Failed to fetch Projects:", error);
+    }
+  }
 
   return (
     <ProjectContext.Provider
@@ -384,6 +465,7 @@ export const ProjectProvider = ({ children }) => {
         projects,
         getProjects,
         timesheetProject,
+        getCaseProjects,
         fetchProjects,
         fetchCaseProjects,
         getAccessToken,

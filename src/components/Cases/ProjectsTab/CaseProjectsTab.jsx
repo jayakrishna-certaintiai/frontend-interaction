@@ -212,10 +212,13 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
     setCaseProjects([]);
     try {
       if (company) {
+        const queryParams = new URLSearchParams();
+        if (detailedCase?.caseId) queryParams.append("caseId", detailedCase.caseId);
+        const queryString = queryParams.toString();
         const response = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/projects`, Authorization_header()
+          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
         );
-        setCaseProjects(response?.data?.data);
+        setCaseProjects(response?.data?.data?.list);
         setLoading(false);
         setFetchCompanyProjects(!fetchCompanyProjects);
       } else {
@@ -339,15 +342,15 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
           maxRnDPotential: projectFilterState.rndPotential[1],
         }),
       };
-      getProjects(options);
+      fetchAddedCaseProjects(options);
     } else {
-      getProjects();
+      fetchAddedCaseProjects();
     }
   }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
-      getProjects(filters);
+      fetchAddedCaseProjects(filters);
     } else {
       toast.error("Please select at least one filter.");
     }
@@ -743,10 +746,10 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDEfforts) : ""}
                         </TableCell> */}
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDcosts) : ""}
+                          {row?.rndExpense ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndExpense) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.totalRnDPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDPotential) : ""}
+                          {row?.rndPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndPotential) : ""}
                         </TableCell>
                         {/* <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon

@@ -301,6 +301,7 @@ export const CaseContextProvider = ({ children }) => {
     setSelectedCase(c);
   }
 
+
   return (
     <CaseContext.Provider
       value={{
