@@ -5,6 +5,7 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
+import CaseDetails from "../pages/cases/CasesDetails";
 
 export const ProjectContext = createContext();
 
@@ -34,6 +35,7 @@ export const ProjectProvider = ({ children }) => {
   const [projectsFilterOptions, setProjectsFilterOptions] = useState({});
   const [projectsFilterFields, setProjectsFilterFields] = useState("");
   const [projectsSortFields, setProjectsSortFields] = useState("");
+  const [detailedCase, setDetailedCase] = useState(null);
 
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
 
@@ -382,8 +384,8 @@ export const ProjectProvider = ({ children }) => {
 
     const queryParams = new URLSearchParams();
 
-    if (projectsFilterOptions?.caseId || projectFilterState?.caseId?.length > 0)
-      queryParams.append("caseId", JSON.stringify(projectFilterState?.caseId || projectFilterState?.caseId));
+    // if (projectsFilterOptions?.caseId || projectFilterState?.caseId?.length > 0)
+    //   queryParams.append("caseId", JSON.stringify(projectFilterState?.caseId || projectFilterState?.caseId));
     if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(projectFilterState?.companyId || projectFilterState?.companyId));
     if (projectsFilterOptions.spocName || projectFilterState.spocName?.length > 0) {
@@ -438,7 +440,7 @@ export const ProjectProvider = ({ children }) => {
 
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
       "userid"
-    )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
+    )}/a0ds/get-projects?caseId=${detailedCase.caseId}${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
       const response = await axios.get(url, Authorization_header());

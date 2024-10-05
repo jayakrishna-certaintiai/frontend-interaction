@@ -159,9 +159,7 @@ const styleConstants = {
 
 const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencySymbol, currency }) => {
   const {
-    projects,
-    fetchCaseProjects,
-    getProjects,
+
     projectFilterState,
     setCurrentState,
     currentState,
@@ -171,12 +169,12 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
   } = useContext(ProjectContext);
   const [search, setSearch] = useState("");
   const [filteredProject, setFilteredProject] = useState([]);
-  const [caseProjects, setCaseProjects] = useState(null);
+  const [caseProject, setCaseProjects] = useState(null);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(true);
-  const { detailedCase, getCaseById } = useContext(CaseContext);
+  const { detailedCase, caseProjects } = useContext(CaseContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -205,22 +203,22 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
   };
 
   const fetchAddedCaseProjects = async () => {
-    detailedCase?.caseId && getCaseById(detailedCase?.caseId);
-    setAnchorEl(null);
-    setSelectedIndex(null);
     setLoading(true);
     setCaseProjects([]);
+
     try {
       if (company) {
         const queryParams = new URLSearchParams();
-        if (detailedCase?.caseId) queryParams.append("caseId", detailedCase.caseId);
+        if (detailedCase?.caseId) queryParams.append("caseId", `"${detailedCase.caseId}"`);
         const queryString = queryParams.toString();
+
+        console.log("Request URL: ", `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`);
+
         const response = await axios.get(
           `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
         );
-        setCaseProjects(response?.data?.data?.list);
+        setCaseProjects(response?.data?.data?.list || []);
         setLoading(false);
-        setFetchCompanyProjects(!fetchCompanyProjects);
       } else {
         console.error("CaseId not available in data object");
         setLoading(false);
@@ -478,6 +476,27 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
       setPage(0);
     }
   }, [caseProjects, search]);
+
+  useEffect(() => {
+    if (caseProject) {
+      const searchText = search?.trim();
+      const filteredData = caseProject?.filter(
+        (task) =>
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
+      );
+      setFilteredProject(filteredData);
+      setPage(0);
+    }
+  }, [caseProject, search]);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);

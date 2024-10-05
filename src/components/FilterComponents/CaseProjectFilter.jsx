@@ -176,15 +176,17 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
         getCaseProjects,
         projects,
     } = useContext(ProjectContext);
+    const {
+        caseFilterState, detailedCase, fetchFilterProjectsList,
+    } = useContext(CaseContext);
     const [company, setCompany] = useState(projectFilterState.company);
+    const [caseId, setCaseId] = useState(caseFilterState.caseId);
+    const [caseIdList, setCaseIdList] = useState([]);
     const [currentPageProjects, setCurrentPageProjects] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
     const [showCompany, setShowCompany] = useState(false);
-    const [search, setSearch] = useState("");
     const [project, setProject] = useState(projectFilterState.project);
-    const [projectList, setProjectList] = useState([]);
-    const [showProject, setShowProject] = useState(false);
     const [spocName, setSpocName] = useState(projectFilterState.spocName);
     const [spocNameList, setSpocNameList] = useState([]);
     const [showSpocName, setShowSpocName] = useState(false);
@@ -201,7 +203,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     const [showTotalExpense, setShowTotalExpense] = useState(false);
     const [showRnDExpense, setShowRnDExpense] = useState(false);
     const [showRnDPotential, setShowRnDPotential] = useState(false);
-    const { detailedCase, getCaseById } = useContext(CaseContext);
+    // const { detailedCase, getCaseById, CaseProjectFilters } = useContext(CaseContext);
 
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
@@ -282,7 +284,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     useEffect(() => {
         // Update companyId and company
         const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
-
+        const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
         // Update spocNameId and spocEmailId
         const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
         const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
@@ -298,8 +300,10 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             spocEmail,
             accYearId: [updatedAccountingYearId],
             accYear,
+            caseIds: [updateCaseId],
+            caseId,
         }));
-    }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
+    }, [company, caseId, clientList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
 
 
     // useEffect(() => {
@@ -338,8 +342,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             setSpocEmail([]);
             setProjectFilterState({
                 companyId: [],
-                accountingYear: [],
-                accYear: [],
+                caseId: [],
                 company: [],
                 project: [],
                 spocName: [],
@@ -360,7 +363,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     let projectsOptions;
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
-            projectFilterState.company?.length > 0 ||
+            projectFilterState.caseId?.length > 0 ||
             projectFilterState.spocName?.length > 0 ||
             projectFilterState.spocEmail?.length > 0 ||
             projectFilterState.accountingYear?.length > 0 ||
@@ -369,8 +372,8 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             projectFilterState.rndPotential?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
-                ...(projectFilterState.companyId?.length > 0 && {
-                    companyIds: projectFilterState.companyId,
+                ...(projectFilterState.caseId?.length > 0 && {
+                    caseId: projectFilterState.caseId,
                 }),
                 ...(projectFilterState.spocName?.length > 0 && {
                     spocName: projectFilterState.spocName,
@@ -432,8 +435,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
 
     const applyFilters = () => {
         const filters = {
-            ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
-            ...(accYear?.length > 0 && { accYear }),
+            ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
             ...(spocName?.length > 0 && { spocName }),
             ...(spocEmail?.length > 0 && { spocEmail }),
             ...(projectFilterState.totalefforts && {
@@ -449,8 +451,10 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                 maxRnDPotential: projectFilterState.rndPotential[1],
             }),
         };
+        console.log("caseId", detailedCase);
 
-        getCaseProjects(filters);
+
+        fetchFilterProjectsList(filters);
         console.log("appling filters", filters);
 
     };

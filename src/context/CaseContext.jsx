@@ -27,6 +27,9 @@ export const CaseContextProvider = ({ children }) => {
   const [caseFilterParams, setCasefilterParams] = useState(null);
   const [caseFilterFields, setCaseFilterFields] = useState("");
   const [caseSortFields, setCaseSortFields] = useState("");
+  const [spocNameList, setSpocNameList] = useState([]);
+  const [spocEmailList, setSpocEmailList] = useState([]);
+  const [caseProjects, setCaseProjects] = useState([]);
   // const [caseFilterOptions]
   const [currentState, setCurrentState] = useState(
     pinnedObject?.CASES === 'RV' ? 'Recently Viewed' : 'All Cases'
@@ -63,6 +66,12 @@ export const CaseContextProvider = ({ children }) => {
   useEffect(() => {
     if (clearCaseFilterTrigger) {
       getAllCases();
+    }
+  }, [clearCaseFilterTrigger]);
+
+  useEffect(() => {
+    if (clearCaseFilterTrigger) {
+      fetchFilterProjectsList();
     }
   }, [clearCaseFilterTrigger]);
 
@@ -300,17 +309,70 @@ export const CaseContextProvider = ({ children }) => {
   const handleSelectedCase = (c) => {
     setSelectedCase(c);
   }
+  useEffect(() => {
+  }, [caseProjects]);
 
 
+  const fetchFilterProjectsList = async (filters = {}) => {
+    setCaseFilterState(filters);
+    try {
+
+      const queryParams = new URLSearchParams();
+      // if (filters?.caseId) queryParams.append("caseId", filters.caseId);
+      if (filters.caseId && filters.caseId.length > 0) {
+        queryParams.append("caseId", JSON.stringify(filters.caseId));
+      }
+      // if (filters?.spocName) queryParams.append("caseSpocNames", filters.spocName);
+      if (filters.spocName && filters.spocName.length > 0)
+        queryParams.append("caseSpocNames", JSON.stringify(filters.spocName));
+      // if (filters?.spocEmail) queryParams.append("caseSpocEmails", filters.spocEmail);
+      if (filters.spocEmail && filters.spocEmail.length > 0)
+        queryParams.append("caseSpocEmails", JSON.stringify(filters.spocEmail));
+      if (filters.minTotalExpense != null && filters.minTotalExpense > 0) {
+        queryParams.append("minTotalExpense", filters.minTotalExpense);
+      }
+
+      if (filters.maxTotalExpense != null && filters.maxTotalExpense < 2000000) {
+        queryParams.append("maxTotalExpense", filters.maxTotalExpense);
+      }
+
+      if (filters.minRnDExpense != null && filters.minRnDExpense > 0) {
+        queryParams.append("minRnDExpense", filters.minRnDExpense);
+      }
+
+      if (filters.maxRnDExpense != null && filters.maxRnDExpense < 2000000) {
+        queryParams.append("maxRnDExpense", filters.maxRnDExpense);
+      }
+
+      if (filters.minRnDPotential != null && filters.minRnDPotential > 0) {
+        queryParams.append("minRnDPotential", filters.minRnDPotential);
+      }
+
+      if (filters.maxRnDPotential != null && filters.maxRnDPotential < 100) {
+        queryParams.append("maxRnDPotential", filters.maxRnDPotential);
+      }
+      const queryString = queryParams.toString();
+      const url = `${BaseURL}/api/v1/projects/damy/dammy/get-projects${queryString ? `?${queryString}` : ""}`;
+      const response = await axios.get(url, Authorization_header());
+      setCaseProjects(response?.data?.data?.list || []);
+      setCaseFilterFields(response?.data?.data?.appliedFilter);
+      // setSpocNameList(data?.spocNames || []);
+      // setSpocEmailList(data?.spocEmails || []);
+    } catch (error) {
+      console.error(error);
+    }
+  };
   return (
     <CaseContext.Provider
       value={{
         getAllCases,
         caseFilterState,
+        fetchFilterProjectsList,
         setCaseFilterState,
         isCaseFilterApplied,
         caseData,
         selectedCase,
+        caseProjects,
         handleSelectedCase,
         getCaseById,
         detailedCase,
