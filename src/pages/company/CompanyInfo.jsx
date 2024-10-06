@@ -179,16 +179,15 @@ function CompanyInfo() {
     }
   };
 
-  const fetchCompanyContacts = async (sortField, sortOrder) => {
+  const fetchCompanyContacts = async ({sortField, sortOrder}) => {
+    // console.log("sort params in company contacts:", sortField, sortOrder);
     try {
       const params = {};
 
-      // console.log("sort order, sort field in company info :", sortField)
-
-      if (sortField && sortField?.sortField && sortField?.sortOrder) {
-        console.log(sortField, sortOrder)
-        params.sortField = sortField?.sortField;
-        params.sortOrder = sortField?.sortOrder;
+      if (sortField && sortOrder) {
+   
+        params.sortField = sortField;
+        params.sortOrder = sortOrder;
       };
 
       const payLoad = {
@@ -196,7 +195,7 @@ function CompanyInfo() {
         headers: Authorization_header()?.headers,
       }
 
-      // console.log(payLoad);
+    
 
       const response2 = await axios.get(
         `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-contacts-by-company`,
@@ -211,6 +210,7 @@ function CompanyInfo() {
 
 
   const fetchCompanyProjects = async ({sortField, sortOrder}) => {
+    console.log("company projects sort params :",sortField, sortOrder);
     const params = {};
     if (sortField && sortOrder) {
       params.sortField = sortField;

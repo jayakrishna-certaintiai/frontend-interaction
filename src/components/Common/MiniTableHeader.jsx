@@ -78,7 +78,7 @@ function MiniTableHeader({ tableData, fetchSortParams }) {
   const [sortOrder, setSortOrder] = useState(""); 
 
   useEffect(() => {
-    console.log("sort field, sort Order :", sortField, sortOrder);
+   
     fetchSortParams({ sortField, sortOrder });
   }, [sortField, sortOrder]);
 

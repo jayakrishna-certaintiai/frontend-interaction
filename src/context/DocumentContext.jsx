@@ -46,13 +46,13 @@ export const DocumentProvider = ({ children }) => {
   }
 
   const getDocumentsSortParams = ({ sortField, sortOrder }) => {
-    console.log("sort params in document context :", sortField, sortOrder);
+   
     setSortPrams({ sortField, sortOrder });
   }
 
   useEffect(() => {
     // getDocuments();
-    console.log("the sort params in params :,",sortParams);
+ 
     fetchDocuments(documentFilterOption);
   }, [sortParams])
 
