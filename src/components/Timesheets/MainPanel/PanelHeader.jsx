@@ -9,6 +9,8 @@ const styles = {
     alignItems: "right",
     display: "flex",
     p: 0.5,
+    mt: 1.5,
+    mb: -5,
     justifyContent: "end",
   },
   inputBase: {

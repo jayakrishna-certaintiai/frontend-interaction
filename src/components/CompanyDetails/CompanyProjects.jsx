@@ -156,11 +156,6 @@ function CompanyProjects({
             width: "100%",
             overflowX: "auto",
             maxHeight: "50vh",
-            // scrollbarWidth: "none",
-            // msOverflowStyle: "none",
-            // "&::-webkit-scrollbar": {
-            //   display: "none",
-            // },
           }}
         >
           <Table stickyHeader aria-label="simple table">
