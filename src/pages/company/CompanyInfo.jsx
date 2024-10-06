@@ -77,7 +77,8 @@ function CompanyInfo() {
   const [latestDocumentUpdateTime, setLatestDocumentUpdateTime] =
     useState("Just now");
   const [latestUserUpdateTime, setLatestUserUpdateTime] = useState("Just now");
-  const { documents, fetchDocuments } = useContext(DocumentContext);
+  const { documents, fetchDocuments, getDocumentsSortParams } = useContext(DocumentContext);
+  const isReUpload = useHasAccessToFeature("F018", "P000000002");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const {
     clientFilters,
@@ -178,25 +179,54 @@ function CompanyInfo() {
     }
   };
 
-  const fetchCompanyContacts = async () => {
+  const fetchCompanyContacts = async (sortField, sortOrder) => {
     try {
+      const params = {};
+
+      // console.log("sort order, sort field in company info :", sortField)
+
+      if (sortField && sortField?.sortField && sortField?.sortOrder) {
+        console.log(sortField, sortOrder)
+        params.sortField = sortField?.sortField;
+        params.sortOrder = sortField?.sortOrder;
+      };
+
+      const payLoad = {
+        params: params,
+        headers: Authorization_header()?.headers,
+      }
+
+      // console.log(payLoad);
+
       const response2 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/${companyId}/get-contacts-by-company`, Authorization_header()
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-contacts-by-company`,
+        payLoad
       );
+
       setCompanyContacts(response2?.data?.data);
     } catch (error) {
       console.error(error);
     }
   };
 
-  const fetchCompanyProjects = async () => {
+
+  const fetchCompanyProjects = async ({sortField, sortOrder}) => {
+    const params = {};
+    if (sortField && sortOrder) {
+      params.sortField = sortField;
+      params.sortOrder = sortOrder;
+    }
+
+    const payLoad = {
+      params: params,
+      headers: Authorization_header()?.headers,
+    }
+
     try {
       const response3 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header()
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, payLoad
       );
       setCompanyProjects(response3?.data?.data?.list);
     } catch (error) {
@@ -241,7 +271,6 @@ function CompanyInfo() {
       fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
-      // fetchDocuments();
       fetchDocuments({
         companyIds: [companyId],
         relationId: companyId,
@@ -254,8 +283,6 @@ function CompanyInfo() {
 
   useEffect(() => {
     if (companyId) {
- 
-
       // Check if companyId is not null or undefined
       fetchDocuments({
         companyIds: [companyId],
@@ -519,7 +546,6 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}
@@ -572,6 +598,7 @@ function CompanyInfo() {
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                    getDocumentsSortParams={getDocumentsSortParams}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&
