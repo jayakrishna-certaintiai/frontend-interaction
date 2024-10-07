@@ -35,7 +35,6 @@ export const ProjectProvider = ({ children }) => {
   const [projectsSortFields, setProjectsSortFields] = useState("");
 
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
-
     setSortPrams({
       sortField,
       sortOrder

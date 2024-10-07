@@ -31,7 +31,7 @@ const tableData = {
     "Role",
     "Hourly Rate",
     "Total Hours",
-    "Total Exprense",
+    "Total Expense",
     "R&D Expense",
   ],
   rows: [

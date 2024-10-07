@@ -31,14 +31,21 @@ function TimesheetProject({ timesheetId, search }) {
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
+    const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null })
 
 
     useEffect(() => {
-        let options = {
-            timesheetId: timesheetId
+        const options = {};
+        if (timesheetId) {
+            options.timesheetId = timesheetId;
         }
+        
         fetchProjects(options);
-    }, [timesheetId]);
+    }, [timesheetId, projectSortParams]);
+
+    const getProjectSortParams = ({ sortField, sortOrder }) => {
+        setProjectSortParams({ sortField: sortField, sortOrder: sortOrder })
+    }
 
     const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -60,10 +67,6 @@ function TimesheetProject({ timesheetId, search }) {
         currentData?.push({});
     }
 
-    //   const handleSearch = (input) => {
-    //     setSearch(input);
-    //   };
-
     useEffect(() => {
         if (timesheetProject) {
             const filteredData = timesheetProject?.filter(
@@ -83,8 +86,6 @@ function TimesheetProject({ timesheetId, search }) {
                     task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     formatFyscalYear(task?.accountingYear)?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.companyId?.toString()?.includes(search) ||
-                    // task?.accountingYear?.toString()?.includes(search) ||
-                    // task?.TotalExpense?.toString()?.includes(search) ||
                     task?.RnDExpenseCumulative?.toString()?.includes(search)
             );
             setFilteredRows(filteredData);
@@ -97,7 +98,7 @@ function TimesheetProject({ timesheetId, search }) {
             <div style={{ borderRadius: "20px", overflow: "hidden", padding: "10px", boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.1)" }}>
                 <TableContainer>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                        <TableHeader tableData={tableData} />
+                        <TableHeader tableData={tableData} page="project_details" />
                         {!loading && <ProjectsTableBody
                             data={currentData}
                             currentPage={currentPage}
@@ -117,7 +118,7 @@ function TimesheetProject({ timesheetId, search }) {
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
-                   
+
                     {currentData.length === 0 && (
                         <div
                             style={{

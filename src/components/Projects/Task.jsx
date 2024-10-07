@@ -46,7 +46,6 @@ function Task({
     const [taskSortParams, setTaskSortParams] = useState({sortField:null, sortOrder:null})
 
     const getTaskSortParams = ({sortField, sortOrder}) => {
-        console.log("Projects tasks sort params :", sortField, sortOrder);
         setTaskSortParams({sortField: sortField, sortOrder: sortOrder});
       }
 

@@ -44,22 +44,31 @@ const activeColor = "#404040"; // Darker color for active arrow
 const inactiveColor = "#ccc"; // Lighter color for inactive arrow
 
 function TableHeader({ tableData, tableData2, page }) {
-  const [sortField, setSortField] = useState(null); 
-  const [sortOrder, setSortOrder] = useState(null); 
+  const [sortField, setSortField] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null);
   const { getAccountsSortParams } = useContext(ClientContext);
-  const { getProjectsSortParams } = useContext(ProjectContext);
-  const { getTimeSheetsortParams } = useContext(TimesheetContext);
+  const { getProjectsSortParams, fetchProjects } = useContext(ProjectContext);
+  const { getTimeSheetsortParams, selectedTimeSheetId } = useContext(TimesheetContext);
   const { getCaseSortParams } = useContext(CaseContext);
   const { getEmployeeSortParams } = useContext(ContactContext);
- 
+
 
   useEffect(() => {
-   
     if (page === "accounts") getAccountsSortParams({ sortField, sortOrder });
     if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
     if (page === "timeSheet") getTimeSheetsortParams({ sortField, sortOrder });
     if (page === "cases") getCaseSortParams({ sortField, sortOrder });
     if (page === "contacts") getEmployeeSortParams({ sortField, sortOrder });
+    if (page === "project_details") {
+      // getProjectsSortParams({ sortField, sortOrder });
+      const options = {};
+      if (selectedTimeSheetId) {
+        options.timesheetId = selectedTimeSheetId;
+        options.sortField = sortField;
+        options.sortOrder = sortOrder;
+      }
+      fetchProjects(options);
+    }
   }, [sortField, sortOrder, page]);
 
   const handleColumnClick = (column) => {
@@ -68,7 +77,7 @@ function TableHeader({ tableData, tableData2, page }) {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
         setSortOrder(null);
-        setSortField(null); 
+        setSortField(null);
       } else {
         setSortOrder("asc");
       }
@@ -81,7 +90,7 @@ function TableHeader({ tableData, tableData2, page }) {
   const renderSortIcons = (column) => {
     let upColor = activeColor;  // Default to active color initially
     let downColor = activeColor;  // Default to active color initially
-  
+
     // Check if the current column is being sorted
     if (sortField === column) {
       if (sortOrder === "asc") {
@@ -94,7 +103,7 @@ function TableHeader({ tableData, tableData2, page }) {
         downColor = inactiveColor;
       }
     }
-  
+
     return (
       <>
         <StraightIcon
@@ -114,8 +123,8 @@ function TableHeader({ tableData, tableData2, page }) {
       </>
     );
   };
-  
-  
+
+
 
   return (
     <TableHead>
@@ -130,11 +139,11 @@ function TableHeader({ tableData, tableData2, page }) {
             onClick={() => handleColumnClick(column)}
           >
             {column}
-            
-              <IconButton size="small">
-                {renderSortIcons(column)}
-              </IconButton>
-           
+
+            <IconButton size="small">
+              {renderSortIcons(column)}
+            </IconButton>
+
           </TableCell>
         ))}
         {tableData2?.columns?.map((column, index) => (
@@ -150,11 +159,11 @@ function TableHeader({ tableData, tableData2, page }) {
             onClick={() => handleColumnClick(column)}
           >
             {column}
-            
-              <IconButton size="small">
-                {renderSortIcons(column)}
-              </IconButton>
-           
+
+            <IconButton size="small">
+              {renderSortIcons(column)}
+            </IconButton>
+
           </TableCell>
         ))}
       </TableRow>

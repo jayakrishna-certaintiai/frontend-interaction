@@ -131,29 +131,13 @@ function ProjectsInfo() {
   }, [localStorage?.getItem("keys")])
 
   const getTeamSortParams = ({sortField, sortOrder}) => {
-    console.log("Projects teams sort params :", sortField, sortOrder);
     setTeamsSortParams({sortField: sortField, sortOrder: sortOrder});
   }
-  // const getTechnicalSummarySortParams = ({sortField, sortOrder}) => {
-  //   console.log("Projects technical summary sort params :", sortField, sortOrder);
-  //   setTechnicalSummarySortParams({sortField: sortField, sortOrder: sortOrder});
-  // }
+  
   const getTimeSheetSortParams = ({sortField, sortOrder}) => {
-    console.log("Projects time sheets sort params :", sortField, sortOrder);
     setTimeSheetSortParams({sortField: sortField, sortOrder: sortOrder});
   }
-  // const getTaskSortParams = ({sortField, sortOrder}) => {
-  //   console.log("Projects tasks sort params :", sortField, sortOrder);
-  //   setTaskSortParams({sortField: sortField, sortOrder: sortOrder});
-  // }
-  // const getInteractionSortParams = ({sortField, sortOrder}) => {
-  //   console.log("Projects interactions sort params :", sortField, sortOrder);
-  //   setInteractionSortParams({sortField: sortField, sortOrder: sortOrder});
-  // }
-  // const getDocumentSortParams = ({sortField, sortOrder}) => {
-  //   console.log("Projects documents sort params :", sortField, sortOrder);
-  //   setDocumentSortParams({sortField: sortField, sortOrder: sortOrder});
-  // }
+  
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
