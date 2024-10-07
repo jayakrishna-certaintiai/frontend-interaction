@@ -10,8 +10,8 @@ import SearchIcon from "@mui/icons-material/Search";
 const tableData = {
   columns: [
     "Project Name",
-    "Project ID ",
-    "Total R&D Hours",
+    "Project ID",
+    "Total Hours",
     "Hourly Rate",
     "R&D Expense",
 

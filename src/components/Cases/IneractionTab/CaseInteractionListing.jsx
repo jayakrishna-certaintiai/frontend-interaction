@@ -91,7 +91,6 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     }
 
     const getInteractionSortParams = ({sortField, sortOrder}) => {
-        console.log("Projects interactions sort params :", sortField, sortOrder);
         setInteractionSortParams({sortField: sortField, sortOrder: sortOrder});
       }
 

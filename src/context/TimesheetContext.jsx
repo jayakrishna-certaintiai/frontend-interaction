@@ -30,7 +30,12 @@ export const TimesheetProvider = ({ children }) => {
   const [timeSheetOptions, setTimeSheetOptions] = useState({});
   const [timeSheetFilterFields, setTimeSheetFilterfields] = useState("");
   const [timeSheetSortFields, setTimeSheetSortFields] = useState("");
+  const [selectedTimeSheetId, setSelectedTimeSheetId] = useState("");
   const { logout } = useAuthContext();
+
+  const getSlectedTimeSheetId = (id) => {
+    setSelectedTimeSheetId(id);
+  }
 
   const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
 
@@ -208,7 +213,9 @@ export const TimesheetProvider = ({ children }) => {
         loading,
         getTimeSheetsortParams,
         timeSheetFilterFields,
-        timeSheetSortFields
+        timeSheetSortFields,
+        selectedTimeSheetId,
+        getSlectedTimeSheetId
       }}
     >
       {children}

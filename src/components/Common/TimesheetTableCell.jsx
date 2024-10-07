@@ -1,8 +1,9 @@
 import { TableCell } from "@mui/material";
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+import { TimesheetContext } from "../../context/TimesheetContext";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -23,9 +24,11 @@ const cellLinkStyle = {
 
 const TimesheetTableCell = ({ id, name }) => {
   const navigate = useNavigate();
+  const {getSlectedTimeSheetId} = useContext(TimesheetContext);
 
   const handleClick = (e, id) => {
     e.stopPropagation();
+    getSlectedTimeSheetId(id);
     (async () => {
       await postRecentlyViewed(id, "timesheet");
       navigate(`/timesheets/details?timesheetId=${encodeURIComponent(id)}`);

@@ -52,7 +52,6 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
     const [technicalSummarySortParams, setTechnicalSummarySortParams] = useState({sortField: null, sortOrder: null});
 
     const getTechnicalSummarySortParams = ({sortField, sortOrder}) => {
-        console.log("Projects technical summary sort params :", sortField, sortOrder);
         setTechnicalSummarySortParams({sortField: sortField, sortOrder: sortOrder});
       }
 

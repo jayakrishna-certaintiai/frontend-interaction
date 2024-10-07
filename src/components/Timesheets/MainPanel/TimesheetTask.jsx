@@ -48,6 +48,11 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
     const [isLoading, setisLoading] = useState(false);
     const [timesheetData, setTimesheetData] = useState(null);
     const [filteredRows, setFilteredRows] = useState([]);
+    const [taskSortParams, setTaskSortParams] = useState({sortField: null, sortOrder: null});
+
+    const getTaskSortParams = ({ sortField, sortOrder }) => {
+        setTaskSortParams({sortField, sortOrder});
+    }
 
     const fetchTimesheetDetails = async (timesheetId) => {
         const companyId = data?.companyId;
@@ -55,9 +60,15 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
             "userid"
         )}/${companyId}/${timesheetId}/get-timesheet-details?page=${page}&limit=${itemsPerPage}`;
 
+        const payload = {headers: Authorization_header().headers};
+        if(taskSortParams && taskSortParams?.sortField && taskSortParams?.sortOrder) {
+            const params = {sortField: taskSortParams?.sortField, sortOrder: taskSortParams?.sortOrder};
+            payload.params = params;
+        }
+
         setisLoading(true);
         try {
-            const response = await axios.get(apiUrl, Authorization_header());
+            const response = await axios.get(apiUrl, payload);
 
             setTimesheetData(response?.data?.data?.tasks);
             setTotalPages(response?.data?.data?.totalCount / itemsPerPage);
@@ -72,7 +83,7 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
         if (timesheetId) {
             fetchTimesheetDetails(timesheetId);
         }
-    }, [timesheetId, page, itemsPerPage]);
+    }, [timesheetId, page, itemsPerPage, taskSortParams]);
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -122,7 +133,7 @@ const TimesheetTask = ({ data, timesheetId, searchInput }) => {
       
             <TableContainer sx={{ maxHeight: "60vh", overflow: "auto" }}>
                 <Table stickyHeader aria-label="sticky table">
-                    <PanelTableHeader tableData={tableData} />
+                    <PanelTableHeader tableData={tableData} fetchSortParams={getTaskSortParams} />
                     {!isLoading && <PanelTableBody filledRows={filteredRows} />}
                 </Table>
                 {isLoading && (
