@@ -30,7 +30,7 @@ const styleConstants = {
 }
 
 const tableData = {
-  columns: ["Name", "Role", "Phone", "Email Address"],
+  columns: ["Employee Id","Employee Name", "Employee Title", "Employement Type", "Email Address"],
   rows: [
     {
       id: 1,
@@ -53,10 +53,16 @@ function CompanyContacts({
   const [clientsData, setClientsData] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState("");
+  const [sortField, setSortField] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
 
   const handleSearchInputChange = (event) => {
     setSearch(event?.target?.value);
   }
+
+  useEffect(() => {
+    fetchCompanyContacts({ sortField, sortOrder });
+  }, [sortField, sortOrder])
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -69,6 +75,11 @@ function CompanyContacts({
     ))
     setFilteredRows(filteredData);
   }, [search, data])
+
+  const fetchSortParams = ({ sortField, sortOrder }) => {
+    setSortField(sortField);
+    setSortOrder(sortOrder);
+  };
 
   // const fetchCompanyData = async () => {
   //   try {
@@ -183,9 +194,8 @@ function CompanyContacts({
             maxHeight: "50vh",
           }}
         >
-          
           <Table aria-label="simple table" stickyHeader>
-            <MiniTableHeader tableData={tableData} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
             <CompanyDetailsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>

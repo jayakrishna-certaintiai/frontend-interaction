@@ -355,7 +355,7 @@ function ContactInfoboxHeader({
                     <Typography sx={styles.companyTypography}>
                         {page === "companies" ? "Accounts" : page}{" "}
                         <ChevronRightIcon sx={{ fontSize: "17px" }} />
-                        {console.log("Props received:", { head, page, projectId, comId })}
+                       
                         <span style={styles.appleSpan}>{head1}</span>
                     </Typography>
                     <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
