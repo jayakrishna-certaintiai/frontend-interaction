@@ -30,7 +30,7 @@ const styleConstants = {
 }
 
 const tableData = {
-  columns: ["Name", "Role", "Phone", "Email Address"],
+  columns: ["Employee Id","Employee Name", "Employee Title", "Employement Type", "Email Address"],
   rows: [
     {
       id: 1,

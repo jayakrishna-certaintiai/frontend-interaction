@@ -19,7 +19,7 @@ import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const tableData = {
-  columns: [/*"Document Type",*/ "Document Name", "Status", "Uploaded Date", "Uploaded By"],
+  columns: [/*"Document Type",*/ "Document Name", "Document Type", "Status", "Uploaded Date", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",
@@ -60,14 +60,14 @@ function Documents({
   onProjectDocumentUploadSuccess,
   latestUpdateTime,
   modifiedBy,
-  getDocumentsSortParams
+  
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [documentData, setDocumentData] = useState(null);
   const [search, setSearch] = useState("");
   const [filterRows, setFilterRows] = useState([]);
   const { clientList } = useContext(FilterListContext);
-  const { documents, fetchDocuments } = useContext(DocumentContext);
+  const { documents, fetchDocuments, getDocumentsSortParams } = useContext(DocumentContext);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 

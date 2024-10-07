@@ -46,8 +46,7 @@ export const DocumentProvider = ({ children }) => {
   }
 
   const getDocumentsSortParams = ({ sortField, sortOrder }) => {
-   
-    setSortPrams({ sortField, sortOrder });
+    setSortPrams({ sortField:sortField, sortOrder:sortOrder });
   }
 
   useEffect(() => {
@@ -135,8 +134,6 @@ export const DocumentProvider = ({ children }) => {
   };
 
   const fetchDocuments = async (options = {}) => {
-
-
     setDocumentFilterOption(options);
     const queryParams = new URLSearchParams();
     setIsDocFilterApplied(!!JSON.stringify(options));
@@ -147,7 +144,7 @@ export const DocumentProvider = ({ children }) => {
     }
     else if (options.relatedTo === "projects") {
       queryParams.append("projectIds", JSON.stringify([options.relationId]));
-    } else {
+    }
       // Add other filters for non-client related queries
       if (options.companyId && options.companyId.length > 0)
         queryParams.append("companyIds", JSON.stringify(options.companyId));
@@ -180,10 +177,11 @@ export const DocumentProvider = ({ children }) => {
       }
       options?.sortField?.length && queryParams.append("sortField", options.sortField);
       options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
+
       sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
       sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
       // company && queryParams.append("company", company);
-    }
+    
 
     // Additional filtering conditions can be added here as needed
     if (options.documentId) queryParams.append("documentId", options.documentId);

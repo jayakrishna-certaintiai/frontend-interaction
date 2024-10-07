@@ -77,7 +77,7 @@ function CompanyInfo() {
   const [latestDocumentUpdateTime, setLatestDocumentUpdateTime] =
     useState("Just now");
   const [latestUserUpdateTime, setLatestUserUpdateTime] = useState("Just now");
-  const { documents, fetchDocuments, getDocumentsSortParams } = useContext(DocumentContext);
+  const { documents, fetchDocuments } = useContext(DocumentContext);
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const {
@@ -179,15 +179,14 @@ function CompanyInfo() {
     }
   };
 
-  const fetchCompanyContacts = async ({sortField, sortOrder}) => {
-    // console.log("sort params in company contacts:", sortField, sortOrder);
+  const fetchCompanyContacts = async (sortParams) => {
+
     try {
       const params = {};
 
-      if (sortField && sortOrder) {
-   
-        params.sortField = sortField;
-        params.sortOrder = sortOrder;
+      if (sortParams && sortParams.sortField && sortParams.sortOrder) {
+        params.sortField = sortParams.sortField;
+        params.sortOrder = sortParams.sortOrder;
       };
 
       const payLoad = {
@@ -209,13 +208,14 @@ function CompanyInfo() {
   };
 
 
-  const fetchCompanyProjects = async ({sortField, sortOrder}) => {
-    console.log("company projects sort params :",sortField, sortOrder);
+  const fetchCompanyProjects = async (sortParams) => {
+   
     const params = {};
-    if (sortField && sortOrder) {
-      params.sortField = sortField;
-      params.sortOrder = sortOrder;
-    }
+
+    if (sortParams && sortParams.sortField && sortParams.sortOrder) {
+      params.sortField = sortParams.sortField;
+      params.sortOrder = sortParams.sortOrder;
+    };
 
     const payLoad = {
       params: params,
@@ -602,7 +602,6 @@ function CompanyInfo() {
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
-                    getDocumentsSortParams={getDocumentsSortParams}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&
