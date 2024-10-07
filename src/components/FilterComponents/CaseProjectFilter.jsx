@@ -451,12 +451,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                 maxRnDPotential: projectFilterState.rndPotential[1],
             }),
         };
-        console.log("caseId", detailedCase);
-
-
         fetchFilterProjectsList(filters);
-        console.log("appling filters", filters);
-
     };
 
     return (

@@ -150,7 +150,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 const queryParams = new URLSearchParams();
                 // if (detailedCase?.companyId) queryParams.append("clientId", detailedCase.companyId);
                 // if (detailedCase?.accountingYear) queryParams.append("accountingYear", detailedCase.accountingYear);
-                if (detailedCase?.companyId) queryParams.append("companyId", `"${detailedCase.companyId}"`);
+                if (detailedCase?.companyId) queryParams.append("caseCompanyId", `"${detailedCase.companyId}"`);
                 const queryString = queryParams.toString();
                 const response3 = await axios.get(
                     `${BaseURL}/api/v1/projects/${localStorage.getItem(
