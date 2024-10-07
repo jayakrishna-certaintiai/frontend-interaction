@@ -44,7 +44,7 @@ const tableData = {
   ],
 };
 
-function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
+function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams }) {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
 
@@ -121,7 +121,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime }) {
           }}
         >
           <Table aria-label="simple table" stickyHeader>
-            <MiniTableHeader tableData={tableData} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={getProjectsSortParams} />
             <ContactsProjectsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>

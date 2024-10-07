@@ -55,7 +55,7 @@ const filterIcon = {
   marginRight: "16px",
 };
 
-const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime }) => {
+const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams }) => {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
 
@@ -124,7 +124,7 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime }) => {
           }}
         >
           <Table stickyHeader aria-label="simple table">
-            <MiniTableHeader tableData={tableData} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={getrndSortParams} />
             <ContactsRndTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>

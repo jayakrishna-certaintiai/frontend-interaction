@@ -8,6 +8,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactsSalaryTableBody from "./ContactsSalaryTableBody";
 import SearchIcon from "@mui/icons-material/Search";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
+import MiniTableHeader2 from "../Common/MiniTableHeader2";
 
 const tableData = {
     columns: [
@@ -56,7 +57,7 @@ const styleConstants = {
     },
 }
 
-const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbol }) => {
+const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbol, getWagesSortParams }) => {
     const [search, setSearch] = useState("");
     const [filteredRows, setFilteredRows] = useState([]);
 
@@ -119,7 +120,7 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
                     }}
                 >
                     <Table stickyHeader aria-label="simple table">
-                        <MiniTableHeader tableData={tableData} />
+                        <MiniTableHeader tableData={tableData} fetchSortParams={getWagesSortParams} />
                         <ContactsSalaryTableBody filledRows={data}
                             currency={currency}
                             currencySymbol={currencySymbol}

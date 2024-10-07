@@ -55,6 +55,9 @@ function ContactDetails() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [projectsSortParams, setProjectsSortParams] = useState({ sortField: null, sortOrder: null });
+  const [rndSortParams, setRndSortParams] = useState({ sortField: null, sortOrder: null });
+  const [wagesSortParams, setWagesSortParams] = useState({ sortField: null, sortOrder: null });
   const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
     useState("Just now");
   const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
@@ -77,6 +80,18 @@ function ContactDetails() {
   const { fetchUserDetails } = useContext(FilterListContext);
   const [currencySymbol, setCurrencySymbol] = useState();
   const [currency, setCurrency] = useState();
+
+  const getProjectsSortParams = ({ sortField, sortOrder }) => {
+    setProjectsSortParams({ sortField: sortField, sortOrder: sortOrder });
+  }
+
+  const getrndSortParams = ({ sortField, sortOrder }) => {
+    setRndSortParams({ sortField: sortField, sortOrder: sortOrder });
+  }
+
+  const getWagesSortParams = ({sortField, sortOrder}) => {
+    setWagesSortParams({sortField: sortField, sortOrder: sortOrder});
+  }
 
   const handleSelectedItem = (selectedItemData) => {
     setData(selectedItemData);
@@ -140,19 +155,42 @@ function ContactDetails() {
         );
         setContactDetails(response1.data.data);
 
+        const projectsParams = {};
+        let projectsPayLoad = { headers: Authorization_header()?.headers }
+        if (projectsSortParams && projectsSortParams?.sortField && projectsSortParams?.sortOrder) {
+          projectsParams.sortField = projectsSortParams?.sortField;
+          projectsParams.sortOrder = projectsSortParams?.sortOrder;
+          projectsPayLoad = { ...projectsPayLoad, params: projectsParams };
+        }
         const response2 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, Authorization_header()
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, projectsPayLoad
         );
 
         setContactProjects(response2?.data?.data);
 
+        const wagesParams = {};
+        const wagesPayload = {headers: Authorization_header()?.headers}
+
+        if(wagesSortParams && wagesSortParams?.sortField && wagesSortParams?.sortOrder) {
+          wagesParams.sortField = wagesSortParams?.sortField;
+          wagesParams.sortOrder = wagesSortParams?.sortOrder;
+          wagesPayload.params = wagesParams;
+        }
         const response3 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`, Authorization_header()
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`, wagesPayload
         );
         setContactSalary(response3.data.data);
 
+        const rndExpenseParams = {};
+        const rndPayload = {headers: Authorization_header()?.headers}
+
+        if(rndSortParams && rndSortParams?.sortField && rndSortParams?.sortOrder) {
+          rndExpenseParams.sortField = rndSortParams?.sortField;
+          rndExpenseParams.sortOrder = rndSortParams?.sortOrder;
+          rndPayload.params = rndExpenseParams;
+        }
         const response4 = await axios.get(
-          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`, Authorization_header()
+          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`, rndPayload
         );
         setContactRnd(response4.data.data);
       } else {
@@ -165,7 +203,7 @@ function ContactDetails() {
 
   useEffect(() => {
     fetchData();
-  }, [contactId]);
+  }, [contactId, projectsSortParams, rndSortParams, wagesSortParams]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -399,6 +437,7 @@ function ContactDetails() {
                     data={contactProjects}
                     modifiedBy={latestProjectUpdateTime?.modifiedBy}
                     latestUpdateTime={latestProjectUpdateTime?.difference}
+                    getProjectsSortParams={getProjectsSortParams}
                   />
                 )}
               {useHasAccessToFeature("F036", "P000000003") &&
@@ -407,6 +446,7 @@ function ContactDetails() {
                     data={contactRnd}
                     modifiedBy={contactRnd?.modifiedBy}
                     latestUpdateTime={latestRnDUpdateTime?.difference}
+                    getrndSortParams={getrndSortParams}
                   />
                 )}
               {useHasAccessToFeature("F037", "P000000003") &&
@@ -417,6 +457,7 @@ function ContactDetails() {
                     data={contactSalary}
                     modifiedBy={contactSalary?.modifiedBy}
                     latestUpdateTime={latestSalaryUpdateTime}
+                    getWagesSortParams={getWagesSortParams}
                   />
                 )}
             </Paper>
