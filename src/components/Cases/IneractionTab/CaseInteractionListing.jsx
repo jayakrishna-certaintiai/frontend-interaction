@@ -81,6 +81,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
     const [interactionPurpose, setInteractionPurpose] = useState(null);
     const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
+    const [interactionSortParams, setInteractionSortParams] = useState({sortField: null, sortOrder: null});
     const UpdatePurposeRef = useRef();
     UpdatePurposeRef.current = "Interactions"
 
@@ -88,6 +89,11 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         if (!str) return str; // Check if the string is empty or not
         return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     }
+
+    const getInteractionSortParams = ({sortField, sortOrder}) => {
+        console.log("Projects interactions sort params :", sortField, sortOrder);
+        setInteractionSortParams({sortField: sortField, sortOrder: sortOrder});
+      }
 
 
     const handleSendMail = async ({ interactionIds, sendInteraction }) => {
@@ -160,9 +166,14 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
         } else if (usedfor == 'project') {
             url_suffix = `projectIdentifier=${projectId}`;
         }
-        try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`, Authorization_header());
+        const payload = {headers: Authorization_header().headers};
 
+        if(interactionSortParams && interactionSortParams?.sortField && interactionSortParams?.sortOrder) {
+            const params = {sortField: interactionSortParams?.sortField, sortOrder: interactionSortParams?.sortOrder};
+            payload.params = params;
+        }
+        try {
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`, payload);
             setInteractionData(response?.data?.data);
             setLoader(false);
         } catch (error) {
@@ -173,7 +184,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
 
     useEffect(() => {
         getAllInteractions();
-    }, [caseId, projectId]);
+    }, [caseId, projectId, interactionSortParams]);
 
     useEffect(() => {
         setRowsPerPage(5);
@@ -238,7 +249,7 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                 <Box>
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
-                            <MiniTableHeader tableData={tableData} usedfor={usedfor} />
+                            <MiniTableHeader tableData={tableData} usedfor={usedfor} fetchSortParams={getInteractionSortParams} />
                             {!loader && <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} usedfor={usedfor} />}
                         </Table>
                         {loader && (

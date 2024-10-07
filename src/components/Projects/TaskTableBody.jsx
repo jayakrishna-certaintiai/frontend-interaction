@@ -32,18 +32,6 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
             <TableBody>
                 {filteredProjectTask?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-                        <TableCell sx={cellStyle}>
-                            {formattedDateOnly(row?.taskDate) || ""}
-                        </TableCell>
-                        <TableCell sx={cellStyle}>
-                            {row?.projectId ? (
-                                <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
-                                    <span style={{ color: "#00A398"}}>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectCode}</span>
-                                </Tooltip>
-                            ) : (
-                                ""
-                            )}
-                        </TableCell>
                         <TableCell
                             sx={{
                                 ...cellStyle,
@@ -59,6 +47,10 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
                                 row?.taskDescription || ""
                             )}
                         </TableCell>
+                        <TableCell sx={cellStyle}>
+                            {formattedDateOnly(row?.taskDate) || ""}
+                        </TableCell>
+                        
                         {/* <TableCell sx={cellStyle}>{row?.rndClassification || ""}</TableCell> */}
                         <TableCell sx={currencyCellStyle}>
                             {symbol}{row?.taskHourlyRate
@@ -74,11 +66,7 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
                         <TableCell sx={currencyCellStyle}>
                             {symbol}{row?.RnDExpense ? parseFloat(row?.RnDExpense?.toLocaleString('en-US'))?.toFixed(2) : "0"}
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
-                        <TableCell sx={cellStyle}>
-                            {FormatDatetime(row?.createdTime) || ""}
-                        </TableCell>
-                        <TableCell sx={{...cellStyle,  color: "#00A398"}}>{row?.taskId || ""}</TableCell>
+
                     </TableRow>
                 ))}
             </TableBody>

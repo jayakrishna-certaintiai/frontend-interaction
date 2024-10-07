@@ -8,16 +8,13 @@ import { Authorization_header } from "../../utils/helper/Constant";
 
 const tableData = {
     columns: [
-        "Task Date",
-        "Project ID",
         "Task Description",
+        "Task Date",
         "Hourly Rate",
         "Task Effort(Hrs)",
         "Total Expense",
         "R&D Expense",
-        "Created By",
-        "Created Time",
-        "Task ID",
+       
     ],
     rows: [
         {
@@ -46,14 +43,25 @@ function Task({
     const [error, setError] = useState(null);
     const [totalTask, setTotalTask] = useState(0);
     const [loading, setLoading] = useState(false);
+    const [taskSortParams, setTaskSortParams] = useState({sortField:null, sortOrder:null})
+
+    const getTaskSortParams = ({sortField, sortOrder}) => {
+        console.log("Projects tasks sort params :", sortField, sortOrder);
+        setTaskSortParams({sortField: sortField, sortOrder: sortOrder});
+      }
 
     const projectTask = async () => {
         setLoading(true);
+        const payload = {headers: Authorization_header().headers};
+        if(taskSortParams && taskSortParams?.sortField && taskSortParams?.sortOrder) {
+            const params = {sortField: taskSortParams?.sortField, sortOrder: taskSortParams?.sortOrder};
+            payload.params = params;
+        }
         try {
             const response = await axios.get(
                 `${BaseURL}/api/v1/projects/${localStorage.getItem(
                     "userid"
-                )}/${details?.id}/tasks?page=${page}&limit=${rowsPerPage}`, Authorization_header()
+                )}/${details?.id}/tasks?page=${page}&limit=${rowsPerPage}`, payload
             );
             setTaskData(response?.data?.data?.tasks || []);
             setTotalTask(response?.data?.data?.taskCount)
@@ -66,7 +74,7 @@ function Task({
 
     useEffect(() => {
         projectTask();
-    }, [details?.id, page, rowsPerPage]);
+    }, [details?.id, page, rowsPerPage, taskSortParams]);
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -99,7 +107,7 @@ function Task({
                     }}
                 >
                     <Table stickyHeader aria-label="simple table">
-                        <MiniTableHeader tableData={tableData} />
+                        <MiniTableHeader tableData={tableData} fetchSortParams={getTaskSortParams} />
                         {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} symbol={symbol} />}
                     </Table>
                     {loading && (
