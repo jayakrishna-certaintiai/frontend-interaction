@@ -123,6 +123,12 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const UpdatePurposeRef = useRef();
     const [purpose, setPurpose] = useState("");
     const [selectedSurveyType, setSelectedSurveyType] = useState("");
+    const [surveySortParams, setSurveySortParams] = useState({sortField: null, sortOrder: null});
+
+    const getSurveySortParams = ({sortField, sortOrder}) => {
+        console.log("sortParams :", sortField, ",", sortOrder)
+        setSurveySortParams({sortField: sortField, sortOrder: sortOrder});
+    };
 
     const handleSelectedSurveyType = (value) => {
         setSelectedSurveyType(value);
@@ -188,11 +194,15 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     const fetchSurveyList = async () => {
         setLoading(true);
+        const payload = {headers: Authorization_header().headers};
+        if(surveySortParams && surveySortParams?.sortField && surveySortParams?.sortOrder) {
+            const params = {sortField: surveySortParams?.sortField, sortOrder: surveySortParams?.sortOrder};
+            payload.params = params;
+        }
         try {
             const response = await axios.get(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`, Authorization_header()
+                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`, payload
             );
-
             setCaseSurveysList(response?.data?.data.data);
             setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
             const count = response?.data?.data?.counts;
@@ -208,7 +218,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     useEffect(() => {
         fetchSurveyList();
         fetchAddedCaseProjects();
-    }, [detailedCase?.caseId]);
+    }, [detailedCase?.caseId, surveySortParams ]);
 
     useEffect(() => {
         setSpocUpdateList([...unsentSurveyList, ...caseSurveysList]);
@@ -376,7 +386,7 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 <Box>
                     <TableContainer sx={{ height: 300 }}>
                         <Table stickyHeader aria-label="simple table">
-                            <MiniTableHeader tableData={tableData} />
+                            <MiniTableHeader tableData={tableData} fetchSortParams={getSurveySortParams} />
 
                             <CaseSurveyListing
                                 filledRows={filteredSurvey}
