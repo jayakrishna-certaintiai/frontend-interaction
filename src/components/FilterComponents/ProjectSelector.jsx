@@ -81,7 +81,7 @@ function ProjectSelector({ caseProjectNames = [], caseProjectNamesList = [], set
         }}
       >
         {safeEmployeeRolesList.map((role) => (
-          <MenuItem key={role} value={role}>
+          <MenuItem key={role} value={role} sx={{ fontSize: "0.875rem", paddingLeft: 1 }}>
             {role}
           </MenuItem>
         ))}

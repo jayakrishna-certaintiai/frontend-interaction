@@ -29,6 +29,8 @@ export const CaseContextProvider = ({ children }) => {
   const [caseFilterFields, setCaseFilterFields] = useState("");
   const [caseSortFields, setCaseSortFields] = useState("");
   const [caseProjects, setCaseProjects] = useState([]);
+  const [summaryData, setSummaryData] = useState([]);
+  const [loader, setLoader] = useState(false);
   // const [caseFilterOptions]
   const [currentState, setCurrentState] = useState(
     pinnedObject?.CASES === 'RV' ? 'Recently Viewed' : 'All Cases'
@@ -365,7 +367,7 @@ export const CaseContextProvider = ({ children }) => {
     }
   };
 
-  const fetchSurveyList = async (filters = {}, options = {}) => {
+  const fetchSurveyList = async (filters = {}) => {
     setLoading(true);
     try {
 
@@ -380,30 +382,6 @@ export const CaseContextProvider = ({ children }) => {
         queryParams.append("sentBy", JSON.stringify(filters.sentBy));
       if (filters.sentTo && filters.sentTo?.length > 0)
         queryParams.append("sentTo", JSON.stringify(filters.sentTo));
-      // if (options.sentStartDate || caseFilterState.sentStartDate) {
-      //   queryParams.append(
-      //     "sentStartDate",
-      //     options.sentStartDate || caseFilterState.sentStartDate
-      //   );
-      // }
-      // if (options.sentEndDate || caseFilterState.sentEndDate) {
-      //   queryParams.append(
-      //     "sentEndDate",
-      //     options.sentEndDate || caseFilterState.sentEndDate
-      //   );
-      // }
-      // if (options.responseReceivedStartDate || caseFilterState.responseReceivedStartDate) {
-      //   queryParams.append(
-      //     "responseReceivedStartDate",
-      //     JSON.stringify(options.responseReceivedStartDate || caseFilterState.responseReceivedStartDate)
-      //   );
-      // }
-      // if (options.responseReceivedStartDate || caseFilterState.responseReceivedStartDate) {
-      //   queryParams.append(
-      //     "responseReceivedStartDate",
-      //     JSON.stringify(options.responseReceivedStartDate || caseFilterState.responseReceivedStartDate)
-      //   );
-      // }
       if (filters.sentStartDate && filters.sentStartDate?.length > 0)
         queryParams.append("sentStartDate", (filters.sentStartDate));
       if (filters.sentEndDate && filters.sentEndDate?.length > 0)
@@ -419,8 +397,6 @@ export const CaseContextProvider = ({ children }) => {
 
       setCaseSurveysList(response?.data?.data.data);
       setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
-      // const count = response?.data?.data?.counts;
-      // setCaseSurveyDetails({ totalSurveysSent: count?.totalSurveysSent, totalSurveysNotSent: count?.totalSurveysNotSent, totalResponsesReceived: count?.totalResponsesReceived, totalRemindersSent: count?.totalRemindersSent });
       setLoading(false);
     } catch (error) {
       console.error(error);
@@ -433,6 +409,40 @@ export const CaseContextProvider = ({ children }) => {
     fetchSurveyList();
   }, [detailedCase?.caseId]);
 
+  const getSummaryListing = async (filters = {}) => {
+    // let url_suffix;
+    // if (usedfor == 'case') {
+    //   url_suffix = `caseId=${detailedCase?.caseId}`;
+    // } else if (usedfor == 'project') {
+    //   url_suffix = `projectIdentifier=${detailedCase?.projectId}`;
+    // }
+    // setLoader(true);
+    try {
+      const queryParams = new URLSearchParams();
+      if (filters.caseProjectNames && filters.caseProjectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+      if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
+        queryParams.append("caseId", detailedCase?.caseId);
+      } if (filters.caseProjectCodes && filters.caseProjectCodes?.length > 0)
+        queryParams.append("caseProjectCodes", JSON.stringify(filters.caseProjectCodes));
+      if (filters.createdOnStartDate && filters.createdOnStartDate?.length > 0)
+        queryParams.append("createdOnStartDate", (filters.createdOnStartDate));
+      if (filters.createdOnEndDate && filters.createdOnEndDate?.length > 0)
+        queryParams.append("createdOnEndDate", (filters.createdOnEndDate));
+      const queryString = queryParams.toString();
+      const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${queryString ? `${queryString}` : ""}`, Authorization_header());
+      setSummaryData(response?.data?.data || []);
+      setLoader(false);
+    } catch (error) {
+      setLoader(false);
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    getSummaryListing();
+  }, [detailedCase?.caseId]);
+
 
   return (
     <CaseContext.Provider
@@ -443,6 +453,8 @@ export const CaseContextProvider = ({ children }) => {
         filterCaseSurveysList,
         fetchSurveyList,
         setCaseFilterState,
+        getSummaryListing,
+        summaryData,
         isCaseFilterApplied,
         caseData,
         selectedCase,

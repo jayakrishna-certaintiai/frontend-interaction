@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination, Snackbar, Alert, Tooltip, InputBase, InputAdornment } from '@mui/material'
+import { Box, Button, CircularProgress, InputLabel, Table, TableContainer, TablePagination, Snackbar, Alert, Tooltip, InputBase, InputAdornment, Drawer, Badge } from '@mui/material'
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
 // import { Switch } from '@mui/material';
@@ -12,6 +12,9 @@ import toast from 'react-hot-toast';
 import { Authorization_header } from '../../../utils/helper/Constant';
 import SpocIncludeProjectsModal from '../SpocIncludeProjectsModal';
 import FormatDatetime from '../../../utils/helper/FormatDatetime';
+import { HiFilter } from "react-icons/hi";
+import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
+import SummarySelector from '../../FilterComponents/SummarySelector';
 
 const columns = [
     "Interaction ID",
@@ -69,8 +72,32 @@ const styles = {
     },
 }
 
+const styleConstants = {
+    filterDownloadStyle: {
+        color: "white",
+        borderRadius: "50%",
+        backgroundColor: "#00A398",
+        fontSize: "28px",
+        padding: "5px",
+        marginRight: "16px",
+        cursor: "pointer",
+    },
+    tableContainerStyle: {
+        borderLeft: "1px solid #E4E4E4",
+    },
+};
 
-const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
+const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
+    const {
+
+        caseFilterState,
+        filterCaseSurveysList,
+        setCurrentState,
+        currentState,
+        setCaseFilterState,
+        triggerCaseClearFilters,
+        setIsCaseFilterApplied,
+    } = useContext(CaseContext);
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [search, setSearch] = useState("");
     const [filteredData, setFilteredData] = useState([]);
@@ -82,6 +109,10 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
     const [interactionPurpose, setInteractionPurpose] = useState(null);
     const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
+    const [filterClicked, setFilterClicked] = useState(false);
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+    const [page, setPage] = React.useState(0);
     const UpdatePurposeRef = useRef();
     UpdatePurposeRef.current = "Interactions"
 
@@ -207,11 +238,193 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
     const handleSearch = (value) => {
         setSearch(value);
     };
+
+    const clearFilters = () => {
+        if (page === "project") {
+            setCaseFilterState({
+                companyId: [],
+                spocName: [],
+                spockEmail: [],
+                accountingYear: [],
+                accYear: [],
+                company: [],
+                totalefforts: [0, null],
+                rndExpense: [0, null],
+                rndPotential: [0, null],
+            });
+            onApplyFilters({});
+            triggerCaseClearFilters();
+            setIsCaseFilterApplied(false);
+        }
+    };
+
+    let projectsOptions;
+    useEffect(() => {
+        const shouldFetchWithFiltersProjects =
+            caseFilterState.company?.length > 0 ||
+            caseFilterState.spocName?.length > 0 ||
+            caseFilterState.spocEmail?.length > 0 ||
+            caseFilterState.accountingYear?.length > 0 ||
+            caseFilterState.totalefforts?.length > 0 ||
+            caseFilterState.rndExpense?.length > 0 ||
+            caseFilterState.rndPotential?.length > 0;
+
+        if (shouldFetchWithFiltersProjects) {
+            projectsOptions = {
+                ...(caseFilterState.companyId?.length > 0 && {
+                    companyIds: caseFilterState.companyId,
+                }),
+                ...(caseFilterState.spocName?.length > 0 && {
+                    spocName: caseFilterState.spocName,
+                }),
+                ...(caseFilterState.spocEmail?.length > 0 && {
+                    spocEmail: caseFilterState.spocEmail,
+                }),
+                ...(caseFilterState.accountingYear?.length > 0 && {
+                    accountingYear: caseFilterState.accountingYear,
+                }),
+                ...(caseFilterState.totalefforts && {
+                    minTotalExpense: caseFilterState.totalefforts[0],
+                }),
+                ...(caseFilterState.totalefforts && {
+                    maxTotalExpense: caseFilterState.totalefforts[1],
+                }),
+                ...(caseFilterState.rndExpense && {
+                    minRnDExpense: caseFilterState.rndExpense[0],
+                }),
+                ...(caseFilterState.rndExpense && {
+                    maxRnDExpense: caseFilterState.rndExpense[1],
+                }),
+                ...(caseFilterState.rndPotential && {
+                    minRnDPotential: caseFilterState.rndPotential[0],
+                }),
+                ...(caseFilterState.rndPotential && {
+                    maxRnDPotential: caseFilterState.rndPotential[1],
+                }),
+            };
+        }
+    }, [caseFilterState]);
+
+    const applyFiltersAndFetch = (filters) => {
+        if (areFiltersApplied(appliedFilters)) {
+            getAllInteractions(filters);
+        } else {
+            // toast.error("Please select at least one filter.");
+            getAllInteractions(filters);
+        }
+    };
+
+    const appliedFilters = {
+        company: caseFilterState.company,
+    };
+
+
+    const handleFilterClick = () => {
+        setFilterClicked(!filterClicked);
+        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
+    };
+
+    const handleFilterPanelClose = () => {
+        setFilterPanelOpen(false);
+        setTimeout(() => {
+            setDrawerOpen(false);
+            setFilterClicked(false);  // Reset the table movement after drawer closes
+        }, 0);  // Timeout to match the drawer's closing transition duration
+    };
+
+    const handleFilterClose = () => {
+        setFilterPanelOpen(false);
+    };
+
+    const countActiveFilters = () => {
+        let count = 0;
+        if (Array.isArray(caseFilterState?.caseProjectNames)) {
+            if (caseFilterState.caseProjectNames.some(caseProjectNames => caseProjectNames?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.status)) {
+            if (caseFilterState.status.some(status => status?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.sentBy)) {
+            if (caseFilterState.sentBy.some(sentBy => sentBy?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.sentTo)) {
+            if (caseFilterState.sentTo.some(sentTo => sentTo?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.sentStartDate)) {
+            if (caseFilterState.sentStartDate.some(sentStartDate => sentStartDate?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.responseReceivedStartDate)) {
+            if (caseFilterState.responseReceivedStartDate.some(responseReceivedStartDate => responseReceivedStartDate?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        return count;
+    };
+
+
     return (
         <>
             <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
                 <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.5rem 0.3rem" }}>
+                    <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
+                        {!(page === "alerts") && (
+                            <Badge
+                                badgeContent={countActiveFilters()}
+                                color="error"
+                                overlap="circular"
+                                sx={{
+                                    zIndex: 2,
+                                    marginRight: "0px",
+                                    '& .MuiBadge-badge': {
+                                        minWidth: '10px',
+                                        height: '16px',
+                                        fontSize: '10px',
+                                        paddingLeft: '5',
+                                        transform: 'translate(25%, -25%)',
+                                        backgroundColor: '#FD5707',
+                                    },
+                                }}
+                            >
+                                <HiFilter
+                                    style={styleConstants.filterDownloadStyle}
+                                    onClick={handleFilterClick}
+                                />
+                            </Badge>
+                        )}
+                    </Box>
                     <InputLabel sx={styles.label}>Project Interaction</InputLabel>
+                    <Drawer
+                        anchor="left"
+                        open={drawerOpen}
+                        onClose={handleFilterPanelClose}
+                        sx={{
+                            width: '300px',
+                            flexShrink: 0,
+                        }}
+                        variant="persistent"
+                    >
+                        {filterPanelOpen && (
+                            <SummarySelector
+                                handleClose={handleFilterPanelClose}
+                                open={filterPanelOpen}
+                                page={page}
+                                documentType={documentType}
+                                onApplyFilters={applyFiltersAndFetch}
+                                style={{ position: 'absolute', left: 0 }}
+                            />
+                        )}
+                    </Drawer>
                     <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "30%", alignItems: "right" }} />
                     <Box>
                         <Button
@@ -236,8 +449,21 @@ const CaseInteractionListing = ({ handleShowInteractionListing, handleInteractio
                         </Button>
                     </Box>
                 </Box>
-                <Box>
-                    <TableContainer sx={{ height: 300 }}>
+                <Box
+                    sx={{
+                        flexGrow: 1,
+                        marginLeft: drawerOpen ? '300px' : '0',
+                        px: 2,
+                    }}
+                >
+                    <TableContainer sx={{
+                        maxHeight: "82vh",
+                        overflowY: "auto",
+                        borderTopLeftRadius: "20px",
+                        height: 300,
+                        mt: -1.5,
+                        borderLeft: "1px solid #E4E4E4",
+                    }}>
                         <Table stickyHeader aria-label="simple table">
                             <MiniTableHeader tableData={tableData} usedfor={usedfor} />
                             {!loader && <CaseInteractionListingData handleShowInteractionListing={handleShowInteractionListing} handleInteractionId={handleInteractionId} rowData={filteredData} usedfor={usedfor} />}

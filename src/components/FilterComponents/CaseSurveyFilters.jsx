@@ -742,7 +742,6 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
                                                     </Box>
                                                 </Collapse>
                                             )}
-
                                             {field.label === 'Response Date' && (
                                                 <Collapse in={showResponseDate}>
                                                     <Box display="flex" gap={3}>

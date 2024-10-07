@@ -229,11 +229,18 @@ function CaseDetails() {
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Technical Summary" && (
-                  <TechnicalSummary usedfor={'case'} caseId={detailedCase?.caseId} />
+                  <TechnicalSummary usedfor={'case'}
+                    caseId={detailedCase?.caseId}
+                    onApplyFilters={applyFiltersAndFetch}
+                    appliedFilters={appliedFilters} />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Project Interactions" && (
-                  <Interaction usedfor={'case'} caseId={detailedCase?.caseId} />
+                  <Interaction usedfor={'case'}
+                    caseId={detailedCase?.caseId}
+                    onApplyFilters={applyFiltersAndFetch}
+                    appliedFilters={appliedFilters}
+                  />
                 )}
               {selectedTab === "Surveys" && (
                 showSurveysListing ?
