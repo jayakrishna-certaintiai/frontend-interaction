@@ -3,9 +3,10 @@ import React, { useEffect, useState } from 'react'
 import TechnicalSummaryListing from './TechnicalSummaryListing';
 import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 
-const TechnicalSummary = ({ usedfor, caseId, projectId }) => {
+const TechnicalSummary = ({ usedfor, caseId, projectId, getTechnicalSummarySortParams }) => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
   const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
+  
 
   const handleShowSummaryListing = () => {
 
@@ -23,7 +24,7 @@ const TechnicalSummary = ({ usedfor, caseId, projectId }) => {
   return (
     <>
       <Box>
-        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId} />}
+        {showSummaryListingTab ? <TechnicalSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId} getTechnicalSummarySortParams={getTechnicalSummarySortParams} /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId} />}
       </Box>
     </>
   )

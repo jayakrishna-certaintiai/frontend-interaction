@@ -109,6 +109,8 @@ function ProjectsInfo() {
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setDetailLatestUpdateTime] = useState("Just now");
   const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] = useState("Just now");
+  const [teamsSortParams, setTeamsSortParams] = useState({sortField: null, sortOrder: null});
+  const [timeSheetSortParams, setTimeSheetSortParams] = useState({sortField: null, sortOrder: null});
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -128,6 +130,30 @@ function ProjectsInfo() {
     setSelectedTab(SelectedTab || "Financial");
   }, [localStorage?.getItem("keys")])
 
+  const getTeamSortParams = ({sortField, sortOrder}) => {
+    console.log("Projects teams sort params :", sortField, sortOrder);
+    setTeamsSortParams({sortField: sortField, sortOrder: sortOrder});
+  }
+  // const getTechnicalSummarySortParams = ({sortField, sortOrder}) => {
+  //   console.log("Projects technical summary sort params :", sortField, sortOrder);
+  //   setTechnicalSummarySortParams({sortField: sortField, sortOrder: sortOrder});
+  // }
+  const getTimeSheetSortParams = ({sortField, sortOrder}) => {
+    console.log("Projects time sheets sort params :", sortField, sortOrder);
+    setTimeSheetSortParams({sortField: sortField, sortOrder: sortOrder});
+  }
+  // const getTaskSortParams = ({sortField, sortOrder}) => {
+  //   console.log("Projects tasks sort params :", sortField, sortOrder);
+  //   setTaskSortParams({sortField: sortField, sortOrder: sortOrder});
+  // }
+  // const getInteractionSortParams = ({sortField, sortOrder}) => {
+  //   console.log("Projects interactions sort params :", sortField, sortOrder);
+  //   setInteractionSortParams({sortField: sortField, sortOrder: sortOrder});
+  // }
+  // const getDocumentSortParams = ({sortField, sortOrder}) => {
+  //   console.log("Projects documents sort params :", sortField, sortOrder);
+  //   setDocumentSortParams({sortField: sortField, sortOrder: sortOrder});
+  // }
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -164,14 +190,24 @@ function ProjectsInfo() {
 
   const fetchData = async () => {
     try {
+      const teamPayload = {headers: Authorization_header().headers}
+      const timesheetPayload = {headers: Authorization_header().headers}
 
+      if(teamsSortParams && teamsSortParams?.sortField && teamsSortParams?.sortOrder) {
+        const params = {sortField: teamsSortParams?.sortField, sortOrder: teamsSortParams?.sortOrder}
+        teamPayload.params = params;
+      }
 
+      if(timeSheetSortParams && timeSheetSortParams?.sortField && timeSheetSortParams?.sortOrder) {
+        const params = {sortField: timeSheetSortParams?.sortField, sortOrder: timeSheetSortParams?.sortOrder}
+        timesheetPayload.params = params;
+      }
       if (projectId && companyId) {
         const results = await Promise.allSettled([
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-team-members`, Authorization_header()
+            )}/${companyId}/${projectId}/get-team-members`, teamPayload
           ),
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
@@ -186,7 +222,7 @@ function ProjectsInfo() {
           axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem(
               "userid"
-            )}/${companyId}/${projectId}/get-timesheets-by-project`, Authorization_header()
+            )}/${companyId}/${projectId}/get-timesheets-by-project`, timesheetPayload
           ),
         ]);
 
@@ -211,7 +247,7 @@ function ProjectsInfo() {
   };
   useEffect(() => {
     fetchData();
-  }, [projectId, companyId]);
+  }, [projectId, companyId, teamsSortParams, timeSheetSortParams]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -500,6 +536,7 @@ function ProjectsInfo() {
                     modifiedBy={latestTeamUpdateTime?.modifiedBy}
                     fetchTeamMembers={fetchData}
                     details={details?.overview[0]}
+                    getTeamSortParams={getTeamSortParams}
                   />
                 )}
               {useHasAccessToFeature("F018", "P000000003") &&
@@ -508,6 +545,7 @@ function ProjectsInfo() {
                     data={timesheetData}
                     latestUpdateTime={latestTimesheetUpdateTime?.difference}
                     modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
+                    getTimeSheetSortParams={getTimeSheetSortParams}
                   />
                 )}
               {useHasAccessToFeature("F017", "P000000003") &&
@@ -523,8 +561,7 @@ function ProjectsInfo() {
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Interactions" && (
-                  <Interaction usedfor={'project'} projectId={details?.overview[0]?.id} />
-
+                  <Interaction usedfor={'project'} projectId={details?.overview[0]?.id}  />
                 )}
 
               {useHasAccessToFeature("F021", "P000000003") &&
