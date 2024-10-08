@@ -56,8 +56,9 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects, detailedSelect
                             <Table sx={{ minWidth: 450, width: 450, margin: "auto" }} aria-label="simple table">
                                 <TableHead sx={{ backgroundColor: "rgba(64, 64, 64, 0.1)" }}>
                                     <TableRow>
-                                        <TableCell align="center">Project Name</TableCell>
                                         <TableCell align="center">Project Id</TableCell>
+                                        <TableCell align="center">Project Name</TableCell>
+                                        <TableCell align="center">Project Code</TableCell>
                                     </TableRow>
                                 </TableHead>
                                 <TableBody sx={{ marginLeft: "10%" }}>
@@ -66,9 +67,12 @@ const SurveysMailSendModal = ({ handleSendMail, selectedProjects, detailedSelect
                                             key={row?.projectId}
                                         >
                                             <TableCell align="left" sx={{ ...style.cellStyle, borderLeft: "1px solid #ddd" }}>
-                                                {row?.projectName || ""}
+                                                {row?.projectId || ""}
                                             </TableCell>
-                                            <TableCell align="right" sx={{ ...style.cellStyle }}>{row?.projectCode || 0}</TableCell>
+                                            <TableCell align="right" sx={{ ...style.cellStyle }}>{row?.projectName || 0}</TableCell>
+                                            <TableCell align="left" sx={{ ...style.cellStyle, borderLeft: "1px solid #ddd" }}>
+                                                {row?.projectCode || ""}
+                                            </TableCell>
                                         </TableRow>
                                     ))}
                                 </TableBody>

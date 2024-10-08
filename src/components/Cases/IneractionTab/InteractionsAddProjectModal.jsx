@@ -305,6 +305,15 @@ const InteractionsAddProjectModal = ({ getSelectedInteractions, interactionData 
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
+                                    Project Code
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
                                     Status
                                 </TableCell>
                                 {/* <TableCell
@@ -368,13 +377,16 @@ const InteractionsAddProjectModal = ({ getSelectedInteractions, interactionData 
                                                     />
                                                 </div>
                                             </TableCell>
-                                            <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>{row.interactionsIdentifier}</TableCell>
+                                            <TableCell sx={{ ...styles?.cellStyle, color: "#00A398" }}>{row.interactionsIdentifier}</TableCell>
                                             {/* <ProjectTableCell id={row?.interactionId} name={`${row?.interactionsIdentifier}`} /> */}
-                                            <TableCell sx={styles?.cellStyle}>
-                                                {(row?.projectCode || "")}
+                                            <TableCell sx={{ ...styles?.cellStyle, color: "#00A398" }}>
+                                                {(row?.projectId || "")}
                                             </TableCell>
-                                            <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>
+                                            <TableCell sx={{ ...styles?.cellStyle, color: "#00A398" }}>
                                                 {(row?.projectName || "")}
+                                            </TableCell>
+                                            <TableCell sx={{ ...styles?.cellStyle, color: "#00A398" }}>
+                                                {(row?.projectCode || "")}
                                             </TableCell>
                                             {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.status || "")}

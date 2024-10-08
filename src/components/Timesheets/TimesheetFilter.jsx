@@ -37,6 +37,7 @@ import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 import StatusFilter from "../FilterComponents/StatusFilter";
 import UploadedBy from "../FilterComponents/UploadedBy";
 import InputBox from "../Common/InputBox";
+import { useFormik } from "formik";
 
 const triangleStyle = {
   display: 'inline-block',
@@ -56,7 +57,7 @@ const styles = {
       height: "72.5%",
       display: "flex",
       flexDirection: "column",
-      marginTop: "12.5rem",
+      marginTop: "11.5rem",
       marginLeft: "20px",
       borderBottom: "1px solid #E4E4E4",
       borderTopLeftRadius: "20px",
@@ -77,9 +78,8 @@ const styles = {
     borderBottom: "1px solid #E4E4E4",
     borderTop: "1px solid #E4E4E4",
     px: 2,
-    height: "45px",
+    height: "35px",
     justifyContent: "space-between",
-    backgroundColor: "#ececec",
   },
   title: {
     fontWeight: "500",
@@ -88,7 +88,6 @@ const styles = {
     color: 'black',
     fontSize: '16px',
     position: "sticky",
-    backgroundColor: "#ececec",
   },
   closeButton: {
     color: "#9F9F9F",
@@ -165,7 +164,7 @@ const styles = {
   },
 };
 
-function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTimeSheetSortParams, TimeSheetSort }) {
+function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
   const {
     timesheetFilterState,
     setTimesheetFilterState,
@@ -185,8 +184,11 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
   const [uploadedBy, setUploadedBy] = useState(timesheetFilterState.uploadedBy || []);
   const [uploadedByList, setUploadedByList] = useState([]);
   const [showUploadedBy, setShowUploadedBy] = useState(false);
-  const [uploadedOn, setUploadedOn] = useState(timesheetFilterState.uploadedOn || []);
-  const [uploadedOnList, setUploadedOnList] = useState([]);
+  // const [uploadedOn, setUploadedOn] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  const [showStartDate, setShowStartDate] = useState(false);
+  const [showEndDate, setShowEndDate] = useState(false);
   const [showUploadedOn, setShowUploadedOn] = useState(false);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [showTotalHours, setShowTotalHours] = useState(false);
@@ -195,6 +197,13 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
   const [positiveNumberError, setPositiveNumberError] = useState('');
   const [accountingYearList, setAccountingYearList] = useState([]);
 
+  const addCompanyFormik = useFormik({
+    initialValues: {
+      uploadedOn: "",
+    },
+  });
+
+
   const [searchTerm, setSearchTerm] = useState('');
   const filterFields = [
     { label: 'Account' },
@@ -202,7 +211,9 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
     { label: 'Status' },
     { label: 'Uploaded By' },
     { label: 'Total Hours' },
-    // { label: 'Uploaded On' },
+    // { label: 'Start Date' },
+    // { label: 'End Date' },
+    { label: 'Uploaded On' },
   ];
 
   const handleSearchInputChange = (event) => {
@@ -277,8 +288,10 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
       ],
       uploadedBy,
       accYear,
+      startDate,
+      endDate,
     }));
-  }, [company, status, uploadedBy, accYear]);
+  }, [company, status, uploadedBy, accYear, startDate, endDate]);
 
 
   // useEffect(() => {
@@ -366,6 +379,8 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
     setStatus([]);
     setUploadedBy([]);
     setSearchTerm('');
+    setStartDate('');
+    setEndDate('');
     setTimesheetFilterState({
       ...timesheetFilterState,
       companyId: [],
@@ -375,6 +390,8 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
       status: [],
       UploadedBy: [],
       totalhours: [0, null],
+      startDate: '',
+      endDate: '',
     });
     setPositiveNumberError('');
     setProjectsCountError('');
@@ -389,6 +406,9 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
       ...(accYear?.length > 0 && { accYear }),
       ...(status?.length > 0 && { status }),
       ...(uploadedBy?.length > 0 && { uploadedBy }),
+      // ...(uploadedOn && uploadedOn.length > 0 && { uploadedOn }),
+      ...(startDate && { startDate }),
+      ...(endDate && { endDate }),
       ...(timesheetFilterState.totalhours && {
         minTotalhours: timesheetFilterState.totalhours[0],
       }),
@@ -399,9 +419,15 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
 
     fetchTimesheets(filters);
   };
-  const handleDateChange = (event) => {
-    setUploadedOn(event.target.value);
+
+  const handleDateChange = (dateType) => (event) => {
+    if (dateType === 'startDate') {
+      setStartDate(event.target.value);
+    } else if (dateType === 'endDate') {
+      setEndDate(event.target.value);
+    }
   };
+
   return (
     <Drawer
       anchor="left"
@@ -469,6 +495,10 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
                                           ? showTotalHours
                                           : field.label === "Uploaded On"
                                             ? showUploadedOn
+                                            // : field.label === "Start Date"
+                                            //   ? showUploadedOn
+                                            //   : field.label === "End Date"
+                                            //     ? showUploadedOn
                                             : false
                               }
                               onChange={(e) => {
@@ -510,12 +540,36 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
                                       totalhours: [0, null],
                                     }));
                                   }
-                                } else if (field.label === "Uploaded On") {
-                                  if (e.target.checked) {
-                                    setShowUploadedOn(true);
-                                  } else {
-                                    setShowUploadedOn(false);
-                                    setUploadedOn([]);
+                                }
+                                // else if (field.label === "Uploaded On") {
+                                //   if (e.target.checked) {
+                                //     setShowUploadedOn(true);
+                                //   } else {
+                                //     setShowUploadedOn(false);
+                                //     setUploadedOn([]);
+                                //   }
+                                // }
+                                // else if (field.label === "Start Date") {
+                                //   if (e.target.checked) {
+                                //     setShowStartDate(true);
+                                //   } else {
+                                //     setShowStartDate(false);
+                                //     setStartDate([]);
+                                //   }
+                                // }
+                                // else if (field.label === "End Date") {
+                                //   if (e.target.checked) {
+                                //     setShowEndDate(true);
+                                //   } else {
+                                //     setShowEndDate(false);
+                                //     setEndDate([]);
+                                //   }
+                                // }
+                                else if (field.label === "Uploaded On") {
+                                  setShowUploadedOn(e.target.checked);
+                                  if (!e.target.checked) {
+                                    setStartDate("");
+                                    setEndDate("");
                                   }
                                 }
                               }}
@@ -612,14 +666,59 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters, getTi
                           {/* </Box> */}
                         </Collapse>
                       )}
+                      {/* {field.label === 'Uploaded On' && (
+                        <Collapse in={showUploadedOn}>
+                          <input
+                            type="date"
+                            value={uploadedOn || ""}
+                            onChange={(e) => setUploadedOn(e.target.value)}
+                          />
+                        </Collapse>
+                      )} */}
+                      {/* {field.label === 'Start Date' && (
+                        <Collapse in={showStartDate}>
+                          <input
+                            type="date"
+                            value={startDate || ""}
+                            onChange={handleDateChange('startDate')}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'End Date' && (
+                        <Collapse in={showEndDate}>
+                          <input
+                            type="date"
+                            value={endDate || ""}
+                            onChange={handleDateChange('endDate')}
+                          />
+                        </Collapse>
+                      )} */}
                       {field.label === 'Uploaded On' && (
                         <Collapse in={showUploadedOn}>
-                          <InputBox
-                            name="uploadedOn"
-                            type="date"
-                            value={uploadedOn}
-                            onChange={handleDateChange}
-                          />
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              type="date"
+                              label="Start Date"
+                              value={startDate || ""}
+                              onChange={handleDateChange('startDate')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                            <TextField
+                              type="date"
+                              label="End Date"
+                              value={endDate || ""}
+                              onChange={handleDateChange('endDate')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                          </Box>
                         </Collapse>
                       )}
                     </Box>
