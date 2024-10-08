@@ -6,7 +6,7 @@ import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import toast, { Toaster } from "react-hot-toast";
 import { CaseContext } from '../../../context/CaseContext';
 
-const TechnicalSummary = ({ usedfor, caseId, projectId, onApplyFilters, getTechnicalSummarySortParams }) => {
+const TechnicalSummary = ({ usedfor, caseId, projectId, onApplyFilters }) => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
   const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
   const { caseFilterState, setCaseFilterState, triggerCaseClearFilters,
@@ -85,7 +85,7 @@ const TechnicalSummary = ({ usedfor, caseId, projectId, onApplyFilters, getTechn
           projectId={projectId}
           onApplyFilters={applyFiltersAndFetch}
           appliedFilters={appliedFilters}
-          getTechnicalSummarySortParams={getTechnicalSummarySortParams}
+         
         /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId} />}
       </Box>
     </>

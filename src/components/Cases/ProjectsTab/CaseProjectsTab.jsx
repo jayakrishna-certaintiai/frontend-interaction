@@ -214,7 +214,7 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
     const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
 
     const fetchSortParams = ({ sortField, sortOrder }) => {
-      console.log("sortParams :", sortField, ",", sortOrder)
+
       setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
     }
 
@@ -245,8 +245,6 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
           const queryParams = new URLSearchParams();
           if (detailedCase?.caseId) queryParams.append("caseId", `"${detailedCase.caseId}"`);
           const queryString = queryParams.toString();
-
-          console.log("Request URL: ", `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`);
 
           const response = await axios.get(
             `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`, Authorization_header()

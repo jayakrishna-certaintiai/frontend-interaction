@@ -103,7 +103,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
         }
         setLoader(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${url_suffix}`, Authorization_header());
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${url_suffix}`, payload);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
