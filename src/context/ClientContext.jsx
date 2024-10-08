@@ -231,7 +231,7 @@ export const ClientProvider = ({ children }) => {
   };
 
   const handleSelectedItem = (selectedItemData) => {
-   
+
     setSelectedCompany(selectedItemData);
   };
 

@@ -167,11 +167,15 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                         </TableCell>
                         <ProjectTableCell
                             id={row?.projectId}
-                            name={`${row?.projectCode}`}
+                            name={`${row?.projectId}`}
                         />
                         <ProjectTableCell
                             id={row?.projectId}
                             name={`${row?.projectName}`}
+                        />
+                        <ProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.projectCode}`}
                         />
                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sendDate) || ""}</TableCell>

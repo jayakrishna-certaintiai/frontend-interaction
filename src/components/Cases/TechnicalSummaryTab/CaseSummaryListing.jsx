@@ -44,14 +44,18 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                         </TableCell>}
                         <ProjectTableCell
                             id={row?.projectId}
-                            name={`${row?.projectCode}`}
+                            name={`${row?.projectId}`}
                         />
                         <ProjectTableCell
                             id={row?.projectId}
                             name={`${row?.ProjectName}`}
                         />
+                        <ProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.projectCode}`}
+                        />
                         <TableCell sx={cellStyle}>
-                            
+
                             {row?.Status
                                 ? row?.Status
                                     .toLowerCase()
@@ -59,7 +63,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                                     .trim()
                                 : ""}
                         </TableCell>
-                      
+
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.GeneratedOn) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedBy}</TableCell>
                     </TableRow>

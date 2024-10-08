@@ -1,33 +1,34 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
+import PropTypes from 'prop-types';
 
-function ProjectSelector({ project = [], companyProjects = [], setProject }) {
+function ProjectSelector({ caseProjectNames = [], caseProjectNamesList = [], setCaseProjectNames }) {
   const initialHeight = 30;
   const [selectHeight, setSelectHeight] = useState(initialHeight);
 
-  const companyArray = Array.isArray(project) ? project : [];
+  const safeEmployeeRolesList = Array.isArray(caseProjectNamesList) ? caseProjectNamesList : [];
 
-  const updateHeight = (selectedCompanies) => {
-    const newHeight = selectedCompanies.length > 0
-      ? Math.min(80, initialHeight + selectedCompanies.length * 20)
-      : initialHeight;
-    setSelectHeight(newHeight);
+  const updateHeight = (selectedRoles) => {
+    setSelectHeight(selectedRoles.length > 0 ? Math.min(80, initialHeight + selectedRoles.length * 20) : initialHeight);
   };
 
-  const handleCompanyChange = (event) => {
-    const selectedCompanies = event.target.value || [];
-    setProject(selectedCompanies);
-
-    updateHeight(selectedCompanies);
+  const handleRoleChange = (event) => {
+    const selectedRoles = event.target.value || [];
+    setCaseProjectNames(selectedRoles);
+    updateHeight(selectedRoles);
   };
 
-  const handleDelete = (companyToRemove) => () => {
-    setProject((prev) => {
-      const updated = prev.filter((comp) => comp !== companyToRemove);
+  const handleDelete = (roleToRemove) => () => {
+    setCaseProjectNames((prev) => {
+      const updated = prev.filter((role) => role !== roleToRemove);
       updateHeight(updated);
       return updated;
     });
   };
+
+  useEffect(() => {
+    updateHeight(caseProjectNames);
+  }, [caseProjectNames]);
 
   return (
     <FormControl
@@ -42,8 +43,8 @@ function ProjectSelector({ project = [], companyProjects = [], setProject }) {
     >
       <Select
         multiple
-        value={companyArray}
-        onChange={handleCompanyChange}
+        value={caseProjectNames}
+        onChange={handleRoleChange}
         renderValue={(selected) => (
           <Box
             sx={{
@@ -55,14 +56,12 @@ function ProjectSelector({ project = [], companyProjects = [], setProject }) {
               padding: '0',
             }}
           >
-            {selected.map((project) => (
+            {selected.map((value) => (
               <Chip
-                key={project.projectName}
-                label={project.projectName || 'Unknown'}
-                // onDelete={handleDelete(project)}
-                sx={{
-                  margin: '1.5px',
-                }}
+                key={value}
+                label={value}
+                // onDelete={handleDelete(value)}
+                sx={{ margin: '1.5px' }}
               />
             ))}
           </Box>
@@ -80,24 +79,21 @@ function ProjectSelector({ project = [], companyProjects = [], setProject }) {
             border: 'none',
           },
         }}
-        MenuProps={{
-          PaperProps: {
-            style: {
-              maxHeight: 300,
-              overflowY: 'auto',
-              marginTop: "-10px",
-            },
-          },
-        }}
       >
-        {companyProjects?.map((project) => (
-          <MenuItem key={project.projectName} value={project} sx={{ fontSize: "0.875rem", width: "20px", paddingLeft: 1 }}>
-            {project.projectName}
+        {safeEmployeeRolesList.map((role) => (
+          <MenuItem key={role} value={role} sx={{ fontSize: "0.875rem", paddingLeft: 1 }}>
+            {role}
           </MenuItem>
         ))}
       </Select>
     </FormControl>
   );
 }
+
+ProjectSelector.propTypes = {
+  caseProjectNames: PropTypes.arrayOf(PropTypes.string),
+  caseProjectNamesList: PropTypes.arrayOf(PropTypes.string),
+  setCaseProjectNames: PropTypes.func.isRequired,
+};
 
 export default ProjectSelector;
