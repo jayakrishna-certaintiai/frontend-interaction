@@ -62,7 +62,8 @@ const headerCellStyle = {
   backgroundColor: "#ececec",
   position: "sticky", 
   top: 0, 
-  zIndex: 1, 
+  zIndex: 1,
+  cursor: "pointer",
 };
 
 const headerRowStyle = {

@@ -161,14 +161,14 @@ function Cases(page, documentType = "", onApplyFilters) {
       const filteredData = caseData?.filter(
         (task) => {
           return task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.primaryContactEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.caseId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.caseType?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.countryName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.createdOn?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+            task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.primaryContactEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.caseId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.caseType?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.countryName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.createdOn?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
         }
       );
       setFilteredRows(filteredData);
@@ -289,8 +289,15 @@ function Cases(page, documentType = "", onApplyFilters) {
               clients={clientList}
               handleFetchAllCases={getAllCases}
             />
+            <CustomPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              changePage={handleChangePage}
+              changeItemsPerPage={handleChangeItemsPerPage}
+              minRows={20}
+            />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -371,13 +378,13 @@ function Cases(page, documentType = "", onApplyFilters) {
                   </div>
                 )}
               </TableContainer>
-              <CustomPagination
+              {/* <CustomPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 changePage={handleChangePage}
                 changeItemsPerPage={handleChangeItemsPerPage}
                 minRows={20}
-              />
+              /> */}
             </Box>
           </Paper>
         )}

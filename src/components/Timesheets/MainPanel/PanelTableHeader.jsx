@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { TableCell, TableHead, TableRow, IconButton } from "@mui/material";
 import StraightIcon from '@mui/icons-material/Straight';
 
+
 const headerCellStyle = {
   fontSize: "12px",
   borderRight: "1px solid #ddd",
@@ -14,6 +15,7 @@ const headerCellStyle = {
   position: "sticky",
   top: 0,
   zIndex: 1,
+  cursor: "pointer",
 };
 
 const headerRowStyle = {

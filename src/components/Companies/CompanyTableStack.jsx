@@ -186,7 +186,7 @@ function CompanyTableStack({
     if (data) {
       const filteredData = data?.filter(
         (task) => {
-         
+
           const id = task.companyIdentifier;
           return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -365,8 +365,14 @@ function CompanyTableStack({
           handleClose={handleModalClose}
           getData={getData}
         />
+        <CustomPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+        />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -466,12 +472,12 @@ function CompanyTableStack({
           </TableContainer>
         </Box>
       </Box>
-      <CustomPagination
+      {/* <CustomPagination
         currentPage={currentPage}
         totalPages={totalPages}
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
-      />
+      /> */}
     </>
   );
 }
