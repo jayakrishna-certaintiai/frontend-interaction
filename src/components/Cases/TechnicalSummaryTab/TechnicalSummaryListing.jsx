@@ -49,15 +49,23 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
     const [summaryData, setSummaryData] = useState([]);
     const [loader, setLoader] = useState(false);
+    const [technicalSummarySortParams, setTechnicalSummarySortParams] = useState({sortField: null, sortOrder: null});
 
-
-
+    const getTechnicalSummarySortParams = ({ sortField, sortOrder }) => {
+        setTechnicalSummarySortParams({ sortField: sortField, sortOrder: sortOrder });
+    }
+    
     const getSummaryListing = async () => {
         let url_suffix;
         if (usedfor == 'case') {
             url_suffix = `caseId=${caseId}`;
         } else if (usedfor == 'project') {
             url_suffix = `projectIdentifier=${projectId}`;
+        }
+        const payload = { headers: Authorization_header().headers };
+        if (technicalSummarySortParams && technicalSummarySortParams?.sortField && technicalSummarySortParams?.sortOrder) {
+            const params = { sortField: technicalSummarySortParams?.sortField, sortOrder: technicalSummarySortParams?.sortOrder };
+            payload.params = params;
         }
         setLoader(true);
         try {
@@ -72,7 +80,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
 
     useEffect(() => {
         getSummaryListing();
-    }, [caseId, projectId]);
+    }, [caseId, projectId, technicalSummarySortParams]);
 
     const handleSearch = (value) => {
         setSearch(value);
@@ -123,7 +131,7 @@ const TechnicalSummaryListing = ({ handleShowSummaryListing, getTechnicalSummary
 
             <TableContainer sx={{ height: 300 }}>
                 <Table stickyHeader aria-label="simple table">
-                    <MiniTableHeader tableData={tableData} usedfor={usedfor} />
+                    <MiniTableHeader tableData={tableData} usedfor={usedfor} fetchSortParams={getTechnicalSummarySortParams} />
                     <CaseSummaryListing handleShowSummaryListing={handleShowSummaryListing} getTechnicalSummaryId={getTechnicalSummaryId} rowData={filteredData} usedfor={usedfor} />
                 </Table>
                 {loader && (
