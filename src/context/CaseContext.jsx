@@ -30,6 +30,7 @@ export const CaseContextProvider = ({ children }) => {
   const [caseSortFields, setCaseSortFields] = useState("");
   const [caseProjects, setCaseProjects] = useState([]);
   const [summaryData, setSummaryData] = useState([]);
+  const [interactionFilterData, setInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
   // const [caseFilterOptions]
   const [currentState, setCurrentState] = useState(
@@ -444,6 +445,50 @@ export const CaseContextProvider = ({ children }) => {
   }, [detailedCase?.caseId]);
 
 
+  const getAllInteractions = async (filters = {}) => {
+    // let url_suffix;
+    // if (usedfor == 'case') {
+    //   url_suffix = `caseId=${detailedCase?.caseId}`;
+    // } else if (usedfor == 'project') {
+    //   url_suffix = `projectIdentifier=${detailedCase?.projectId}`;
+    // }
+    // setLoader(true);
+    try {
+      const queryParams = new URLSearchParams();
+      if (filters.caseProjectNames && filters.caseProjectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+      if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
+        queryParams.append("caseId", detailedCase?.caseId);
+      }
+      // if (filters.caseProjectCodes && filters.caseProjectCodes?.length > 0)
+      //   queryParams.append("caseProjectCodes", JSON.stringify(filters.caseProjectCodes));
+      if (filters.status && filters.status?.length > 0)
+        queryParams.append("status", JSON.stringify(filters.status));
+      if (filters.sentTo && filters.sentTo?.length > 0)
+        queryParams.append("sentTo", (filters.sentTo));
+      if (filters.sentStartDate && filters.sentStartDate?.length > 0)
+        queryParams.append("sentStartDate", (filters.sentStartDate));
+      if (filters.sentEndDate && filters.sentEndDate?.length > 0)
+        queryParams.append("sentEndDate", (filters.sentEndDate));
+      if (filters.responseReceivedStartDate && filters.responseReceivedStartDate?.length > 0)
+        queryParams.append("responseReceivedStartDate", (filters.responseReceivedStartDate));
+      if (filters.responseReceivedEndDate && filters.responseReceivedEndDate?.length > 0)
+        queryParams.append("responseReceivedEndDate", (filters.responseReceivedEndDate));
+      const queryString = queryParams.toString();
+      const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/interaction-list?${queryString ? `${queryString}` : ""}`, Authorization_header());
+      setInteractionData(response?.data?.data);
+      setLoader(false);
+    } catch (error) {
+      setLoader(false);
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    getAllInteractions();
+  }, [detailedCase?.caseId]);
+
+
   return (
     <CaseContext.Provider
       value={{
@@ -454,6 +499,8 @@ export const CaseContextProvider = ({ children }) => {
         fetchSurveyList,
         setCaseFilterState,
         getSummaryListing,
+        getAllInteractions,
+        interactionFilterData,
         summaryData,
         isCaseFilterApplied,
         caseData,

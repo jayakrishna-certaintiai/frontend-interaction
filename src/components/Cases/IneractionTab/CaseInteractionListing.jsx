@@ -15,6 +15,7 @@ import FormatDatetime from '../../../utils/helper/FormatDatetime';
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import SummarySelector from '../../FilterComponents/SummarySelector';
+import InteractionFilters from '../../FilterComponents/InteractionFilters';
 
 const columns = [
     "Interaction ID",
@@ -34,19 +35,20 @@ const styles = {
         borderRadius: "20px",
         height: "40px",
         pl: 1,
-        width: "200px",
+        width: "100px",
         border: "1px solid #E4E4E4",
     },
     label: {
         color: "#404040",
         fontSize: "14px",
         fontWeight: 600,
+        ml: "-80px"
     },
     searchIconStyle: {
         color: "#9F9F9F",
         ml: "3px",
         mr: "-3px",
-        width: "20px",
+        width: "10px",
         height: "20px",
     },
     uploadButtonStyle: {
@@ -97,6 +99,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         setCaseFilterState,
         triggerCaseClearFilters,
         setIsCaseFilterApplied,
+        interactionFilterData,
     } = useContext(CaseContext);
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [search, setSearch] = useState("");
@@ -227,6 +230,21 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
     }, [interactionData, search, rowsPerPage, currentPageNumber, interactionData]);
+    useEffect(() => {
+
+        const filtered = interactionFilterData.filter((data) =>
+            data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
+        );
+        const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+        setFilteredData(newData);
+    }, [interactionFilterData, search, rowsPerPage, currentPageNumber, interactionFilterData]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
@@ -415,7 +433,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         variant="persistent"
                     >
                         {filterPanelOpen && (
-                            <SummarySelector
+                            <InteractionFilters
                                 handleClose={handleFilterPanelClose}
                                 open={filterPanelOpen}
                                 page={page}
@@ -425,7 +443,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                             />
                         )}
                     </Drawer>
-                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "30%", alignItems: "right" }} />
+                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "20%", ml: "-245px", mr: -1, alignItems: "right" }} />
                     <Box>
                         <Button
                             variant="contained"
@@ -461,7 +479,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         overflowY: "auto",
                         borderTopLeftRadius: "20px",
                         height: 300,
-                        mt: -1.5,
+                        mt: 0.2,
                         borderLeft: "1px solid #E4E4E4",
                     }}>
                         <Table stickyHeader aria-label="simple table">

@@ -170,7 +170,6 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
     const [showCaseProjectName, setShowCaseProjectName] = useState(false);
     const [caseProjectCodes, setCaseProjectCodes] = useState(caseFilterState.caseProjectCodes || []);
     const [caseProjectCodesList, setCaseProjectCodesList] = useState([]);
-    const [showaseProjectCodes, setShowStatus] = useState(false);
     const [showCaseProjectCodes, setShowCaseProjectCodes] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
@@ -183,6 +182,9 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
     const [dateError, setDateError] = useState("");
     const [responseDateError, setResponseDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
+    const [status, setStatus] = useState(caseFilterState.status || []);
+    const [statusList, setStatusList] = useState([]);
+    const [showStatus, setShowStatus] = useState(false);
 
     const addCompanyFormik = useFormik({
         initialValues: {
@@ -195,6 +197,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
     const filterFields = [
         { label: 'Project Name' },
         { label: 'Project Code' },
+        { label: 'Status' },
         { label: 'Created On' },
     ];
 
@@ -259,6 +262,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
         const updatedCaseProjectNameId = caseProjectNameList?.find((proj) => proj?.caseprojectName === caseProjectNames)?.caseProjectNamesId;
         const updatedCaseProjectCodesId = caseProjectCodesList?.find((proj) => proj?.name === caseProjectCodes)?.caseProjectCodesId;
+        const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
         setCaseFilterState(prev => ({
             ...prev,
             caseprojectNameId: [updatedCaseProjectNameId],
@@ -269,8 +273,10 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             createdOnEndDate,
             caseIds: [updateCaseId],
             caseId,
+            statusId: [updatedStatusId],
+            status,
         }));
-    }, [caseId, caseProjectNames, caseProjectCodes, caseProjectNameList, caseProjectCodesList, createdOnStartDate, createdOnEndDate,]);
+    }, [caseId, caseProjectNames, caseProjectCodes, status, statusList, caseProjectNameList, caseProjectCodesList, createdOnStartDate, createdOnEndDate,]);
 
     const fetchFilterSurveyList = async () => {
         try {
@@ -282,6 +288,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             const data = response?.data?.data || {};
             setCaseProjectNameList(data?.caseProjectNames || []);
             setCaseProjectCodesList(data?.caseProjectCodes || []);
+            setStatusList(data?.status || []);
         } catch (error) {
             console.error(error);
         }
@@ -298,6 +305,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             setCreatedOnEndDate([]);
             setCaseProjectCodes([]);
             setDateError([]);
+            setStatus([]);
             setResponseDateError([]);
             setCaseFilterState({
                 projectId: [],
@@ -306,6 +314,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                 caseProjectCodes: [],
                 sentBy: [],
                 sentTo: [],
+                status: [],
                 createdOnStartDate: [],
                 createdOnEndDate: [],
             });
@@ -315,6 +324,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             setShowResponseDate(false);
             setShowDateError(false);
             setShowCreatedON(false);
+            setShowStatus(false);
 
         }
     }, [clearCaseFilterTrigger]);
@@ -325,6 +335,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
             caseFilterState.caseProjectNames?.length > 0 ||
+            caseFilterState.status?.length > 0 ||
             caseFilterState.caseProjectCodes?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
@@ -337,6 +348,9 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                 ...(caseFilterState.caseProjectNames?.length > 0 && {
                     caseProjectNames: caseFilterState.caseProjectNames,
                 }),
+                ...(caseFilterState.status?.length > 0 && {
+                    status: caseFilterState.status,
+                }),
                 ...(caseFilterState.caseProjectCodes?.length > 0 && {
                     caseProjectCodes: caseFilterState.caseProjectCodes,
                 }),
@@ -348,6 +362,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
         setCaseProjectNames([]);
         setCaseProjectCodes([]);
         setSearchTerm('');
+        setStatus([]);
         setDateError([]);
         setCaseFilterState({
             projectId: [],
@@ -355,6 +370,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             caseProjectCodes: [],
             createdOnStartDate: '',
             createdOnEndDate: '',
+            status: [],
         });
         setPositiveNumberError('');
         setProjectsCountError('');
@@ -372,6 +388,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             ...(caseProjectCodes?.length > 0 && { caseProjectCodes }),
             ...(createdOnStartDate && { createdOnStartDate }),
             ...(createdOnEndDate && { createdOnEndDate }),
+            ...(status?.length > 0 && { status }),
         };
         getSummaryListing(filters);
     };
@@ -434,9 +451,11 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                                                                     ? showCaseProjectName
                                                                     : field.label === "Project Code"
                                                                         ? showCaseProjectCodes
-                                                                        : field.label === "Created On"
-                                                                            ? showCreatedOn
-                                                                            : false
+                                                                        : field.label === "Status"
+                                                                            ? showStatus
+                                                                            : field.label === "Created On"
+                                                                                ? showCreatedOn
+                                                                                : false
                                                             }
                                                             onChange={(e) => {
                                                                 if (field.label === "Project Name") {
@@ -452,6 +471,13 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                                                                     } else {
                                                                         setShowCaseProjectCodes(false);
                                                                         setCaseProjectCodes([]);
+                                                                    }
+                                                                } else if (field.label === "Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowStatus(true);
+                                                                    } else {
+                                                                        setShowStatus(false);
+                                                                        setStatus([]);
                                                                     }
                                                                 }
                                                                 else if (field.label === "Created On") {
@@ -490,6 +516,15 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                                                         caseProjectCodes={caseProjectCodes}
                                                         caseProjectCodesList={caseProjectCodesList}
                                                         setCaseProjectCodes={setCaseProjectCodes}
+                                                    />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Status' && (
+                                                <Collapse in={showStatus}>
+                                                    <StatusFilter
+                                                        status={status}
+                                                        statusList={statusList}
+                                                        setStatus={setStatus}
                                                     />
                                                 </Collapse>
                                             )}

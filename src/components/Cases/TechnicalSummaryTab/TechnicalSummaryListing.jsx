@@ -276,6 +276,11 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                 count += 1;
             }
         }
+        if (Array.isArray(caseFilterState?.status)) {
+            if (caseFilterState.status.some(status => status?.trim() !== "")) {
+                count += 1;
+            }
+        }
         if (Array.isArray(caseFilterState?.createdOnStartDate)) {
             if (caseFilterState.createdOnStartDate.some(createdOnStartDate => createdOnStartDate?.trim() !== "")) {
                 count += 1;
