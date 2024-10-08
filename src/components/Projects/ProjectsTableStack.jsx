@@ -386,24 +386,25 @@ function ProjectsTableStack({ onApplyFilters,
     if (projects) {
       const filteredData = projects?.filter(
         (task) => {
-         
+
           return task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.rndpotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-          task?.accountingYear?.toString()?.includes(search?.toLowerCase());})
+            task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rndpotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task?.accountingYear?.toString()?.includes(search?.toLowerCase());
+        })
 
       setFilteredRows(filteredData);
       setCurrentPageProjects(1);
@@ -644,8 +645,15 @@ function ProjectsTableStack({ onApplyFilters,
           handleClose={handleModalClose}
           fetchProjectData={fetchProjects}
         />
+        <CustomPagination
+          currentPage={currentPageProjects}
+          totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+          minRows={20}
+        />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-99px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -747,13 +755,13 @@ function ProjectsTableStack({ onApplyFilters,
         </Box>
         {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
       </Box>
-      <CustomPagination
+      {/* <CustomPagination
         currentPage={currentPageProjects}
         totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
         minRows={20}
-      />
+      /> */}
       <Toaster />
     </>
   );

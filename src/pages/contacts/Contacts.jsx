@@ -546,8 +546,15 @@ function Contacts(page, documentType = "", onApplyFilters) {
               onAddContact={handleAddContact}
               clients={clientList}
             />
+            <CustomPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              changePage={handleChangePage}
+              changeItemsPerPage={handleChangeItemsPerPage}
+              minRows={20}
+            />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -646,13 +653,13 @@ function Contacts(page, documentType = "", onApplyFilters) {
                   )}
                 </TableContainer>
               )}
-              <CustomPagination
+              {/* <CustomPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 changePage={handleChangePage}
                 changeItemsPerPage={handleChangeItemsPerPage}
                 minRows={20}
-              />
+              /> */}
             </Box>
           </Paper>
         )}

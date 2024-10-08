@@ -282,17 +282,17 @@ function Timesheets(page, documentType = "", onApplyFilters) {
       const filteredData = timesheets?.filter(
         (task) => {
           return task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          // `${task?.month} ${task?.year}`
-          //   ?.toLowerCase()
-          //   ?.includes(search?.toLowerCase())
-          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          formattedDate(task?.uploadedOn)?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+            task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            // `${task?.month} ${task?.year}`
+            //   ?.toLowerCase()
+            //   ?.includes(search?.toLowerCase())
+            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            formattedDate(task?.uploadedOn)?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
         }
       );
       setFilteredRows(filteredData);
@@ -440,8 +440,15 @@ function Timesheets(page, documentType = "", onApplyFilters) {
               type={"upload"}
               clients={clientList}
             />
+            <CustomPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              changePage={handleChangePage}
+              changeItemsPerPage={handleChangeItemsPerPage}
+              minRows={20}
+            />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-79px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -535,13 +542,13 @@ function Timesheets(page, documentType = "", onApplyFilters) {
                   </div>
                 )}
               </TableContainer>
-              <CustomPagination
+              {/* <CustomPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 changePage={handleChangePage}
                 changeItemsPerPage={handleChangeItemsPerPage}
                 minRows={20}
-              />
+              /> */}
             </Box>
           </Paper>
         )}

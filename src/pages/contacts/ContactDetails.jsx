@@ -400,7 +400,7 @@ function ContactDetails() {
                   ? data?.firstName + " " + data?.lastName
                   : ""
               }
-              page={"Employees"}
+              page={"contact"}
               downloadPermission={isDownload}
               data={filteredRows}
               fieldMapping={fieldMapping}
