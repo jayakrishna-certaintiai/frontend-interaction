@@ -161,7 +161,6 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
     const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
 
     const getSurveySortParams = ({ sortField, sortOrder }) => {
-        console.log("sortParams :", sortField, ",", sortOrder)
         setSurveySortParams({ sortField: sortField, sortOrder: sortOrder });
     };
     const [filterClicked, setFilterClicked] = useState(false);

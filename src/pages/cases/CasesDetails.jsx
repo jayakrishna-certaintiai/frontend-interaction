@@ -220,12 +220,7 @@ function CaseDetails() {
               />
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
-                  <CaseProjectsTab
-                    company={detailedCase?.companyId}
-                    onApplyFilters={applyFiltersAndFetch}
-                    appliedFilters={appliedFilters}
-                    currencySymbol={currencySymbol}
-                    currency={currency} />
+                  <CaseProjectsTab company={detailedCase?.companyId} currencySymbol={currencySymbol} currency={currency} />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Technical Summary" && (
