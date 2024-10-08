@@ -26,6 +26,7 @@ import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Authorization_header } from "../../../utils/helper/Constant";
+import MiniTableHeader from "../../Common/MiniTableHeader";
 // import FlagProjectsModal from "../../Common/FlagProjectsModal";
 
 const styles = {
@@ -132,6 +133,32 @@ const styles = {
   },
 };
 
+const tableData = {
+  columns: [
+      "Project Name",
+      "Project ID",
+      "Project Manager",
+      "SPOC Name",
+      "SPOC Email",
+      "Total Efforts(Hrs)",
+      `Total R&D Cost`,
+      "Total R&D Efforts(Hrs)",
+      "Total R&D Cost",
+      "Action"
+  ],
+  rows: [
+      {
+          id: 1,
+          projectId: "",
+          timesheet: "",
+          month: "",
+          rndHours: "",
+          hourlyRate: "",
+          rndExpense: "",
+      },
+  ],
+};
+
 const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   const [search, setSearch] = useState("");
   const [filteredProject, setFilteredProject] = useState([]);
@@ -146,6 +173,12 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
   const [flagModalOpen, setFlagModalOpen] = useState(false);
+  const [projectSortParams, setProjectSortParams] = useState({sortField: null, sortOrder: null});
+
+  const fetchSortParams = ({sortField, sortOrder}) => {
+    console.log("sortParams :", sortField, ",", sortOrder)
+    setProjectSortParams({sortField: sortField, sortOrder: sortOrder});
+  }
 
   const handleFlagModalClose = () => {
     setFlagModalOpen(false);
@@ -223,7 +256,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
-  }, [detailedCase?.caseId]);
+  }, [detailedCase?.caseId, projectSortParams]);
 
 
   useEffect(() => {
@@ -323,7 +356,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
         <Box sx={{ px: 2 }}>
           <TableContainer sx={{ height: 300 }}>
             <Table stickyHeader aria-label="simple table">
-              <TableHead>
+              {/* <TableHead>
                 <TableRow sx={styles?.headerRowStyle}>
                   <TableCell
                     sx={{
@@ -417,7 +450,8 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                     Action
                   </TableCell>
                 </TableRow>
-              </TableHead>
+              </TableHead> */}
+              <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams}/>
               <TableBody>
                 {filteredProject
                   ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
