@@ -158,16 +158,6 @@ const styleConstants = {
   },
 };
 
-const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencySymbol, currency }) => {
-  const {
-
-    projectFilterState,
-    setCurrentState,
-    currentState,
-    setProjectFilterState,
-    triggerProjectClearFilters,
-    setIsProjectFilterApplied,
-  } = useContext(ProjectContext);
   const tableData = {
     columns: [
       "Project Name",
@@ -194,7 +184,7 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
     ],
   };
 
-  const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
+  const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, documentType = "" }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [caseProject, setCaseProjects] = useState(null);
@@ -212,9 +202,16 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
+    const {
+      projectFilterState,
+      setCurrentState,
+      currentState,
+      setProjectFilterState,
+      triggerProjectClearFilters,
+      setIsProjectFilterApplied,
+    } = useContext(ProjectContext);
 
     const fetchSortParams = ({ sortField, sortOrder }) => {
-
       setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
     }
 
@@ -240,6 +237,13 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
       setLoading(true);
       setCaseProjects([]);
 
+      const payload = {headers: Authorization_header().headers};
+
+      if(projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
+        const params = {sortField: projectSortParams?.sortField, sortOrder: projectSortParams?.sortOrder};
+        payload.params = params;
+      }
+
       try {
         if (company) {
           const queryParams = new URLSearchParams();
@@ -247,7 +251,7 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
           const queryString = queryParams.toString();
 
           const response = await axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
+            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`, payload
           );
           setCaseProjects(response?.data?.data?.list || []);
           setLoading(false);
@@ -884,5 +888,5 @@ const CaseProjectsTab = ({ onApplyFilters, documentType = "", company, currencyS
       </>
     );
   };
-}
+
 export default CaseProjectsTab;
