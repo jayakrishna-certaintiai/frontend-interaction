@@ -23,6 +23,7 @@ export const CaseContextProvider = ({ children }) => {
   const { logout } = useAuthContext();
   const { pinnedObject } = usePinnedData();
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+  const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
   const [filterCaseSurveysList, setCaseSurveysList] = useState([]);
   const [unsentSurveyList, setUnsentSurveyList] = useState([]);
   const [caseFilterOptions, setCaseFilterOptions] = useState({});
@@ -52,6 +53,10 @@ export const CaseContextProvider = ({ children }) => {
       sortField,
       sortOrder
     })
+  }
+
+  const fetchSortParams = ({ sortField, sortOrder }) => {
+    setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
 
   const triggerCaseClearFilters = () => {
@@ -317,9 +322,13 @@ export const CaseContextProvider = ({ children }) => {
   useEffect(() => {
   }, [caseProjects]);
 
-
+  const payload = { headers: Authorization_header().headers };
   const fetchFilterProjectsList = async (filters = {}) => {
     setCaseFilterState(filters);
+    if (projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
+      const params = { sortField: projectSortParams?.sortField, sortOrder: projectSortParams?.sortOrder };
+      payload.params = params;
+    }
     try {
 
       const queryParams = new URLSearchParams();
@@ -356,6 +365,12 @@ export const CaseContextProvider = ({ children }) => {
       if (filters.maxRnDPotential != null && filters.maxRnDPotential < 100) {
         queryParams.append("maxRnDPotential", filters.maxRnDPotential);
       }
+      if (sortParams?.sortField && sortParams?.sortOrder) {
+        queryParams.append("sortField", sortParams?.sortField);
+      }
+      if (sortParams?.sortOrder && sortParams?.sortOrder) {
+        queryParams.append("sortOrder", sortParams?.sortOrder);
+      }
       const queryString = queryParams.toString();
       const url = `${BaseURL}/api/v1/projects/damy/dammy/get-projects${queryString ? `?${queryString}` : ""}`;
       const response = await axios.get(url, Authorization_header());
@@ -367,6 +382,10 @@ export const CaseContextProvider = ({ children }) => {
       console.error(error);
     }
   };
+
+  useEffect(() => {
+    fetchFilterProjectsList();
+  }, [detailedCase?.caseId, projectSortParams]);
 
   const fetchSurveyList = async (filters = {}) => {
     setLoading(true);
@@ -422,6 +441,8 @@ export const CaseContextProvider = ({ children }) => {
       const queryParams = new URLSearchParams();
       if (filters.caseProjectNames && filters.caseProjectNames?.length > 0)
         queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+      if (filters.projectCodes && filters.projectCodes?.length > 0)
+        queryParams.append("caseProjectCodes", JSON.stringify(filters.projectCodes));
       if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
         queryParams.append("caseId", detailedCase?.caseId);
       } if (filters.caseProjectCodes && filters.caseProjectCodes?.length > 0)
