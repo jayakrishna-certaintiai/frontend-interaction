@@ -7,6 +7,7 @@ import ProjectsTableBody from "../Projects/ProjectsTableBody";
 import CustomPagination from "../Common/CustomPagination";
 import { ProjectContext } from "../../context/ProjectContext";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
+import MiniTableHeader from "../Common/MiniTableHeader";
 
 const tableData = {
     columns: [
@@ -38,6 +39,10 @@ function TimesheetProject({ timesheetId, search }) {
         const options = {};
         if (timesheetId) {
             options.timesheetId = timesheetId;
+        } 
+        if (projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
+            options.sortField = projectSortParams?.sortField;
+            options.sortOrder = projectSortParams?.sortOrder;
         }
         
         fetchProjects(options);
@@ -98,7 +103,8 @@ function TimesheetProject({ timesheetId, search }) {
             <div style={{ borderRadius: "20px", overflow: "hidden", padding: "10px", boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.1)" }}>
                 <TableContainer>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                        <TableHeader tableData={tableData} page="project_details" />
+                        {/* <TableHeader tableData={tableData} page="project_details" /> */}
+                        <MiniTableHeader tableData={tableData} fetchSortParams={getProjectSortParams} />
                         {!loading && <ProjectsTableBody
                             data={currentData}
                             currentPage={currentPage}
