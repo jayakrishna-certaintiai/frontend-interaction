@@ -29,8 +29,6 @@ const layoutBoxStyle = {
   gap: "20px",
 };
 
-
-
 function Companies() {
   const { pinnedObject } = usePinnedData();
   const [data, setData] = useState(null);

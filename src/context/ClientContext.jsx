@@ -50,9 +50,41 @@ export const ClientProvider = ({ children }) => {
   };
 
   const getAccountsSortParams = ({ sortField, sortOrder }) => {
-
+    switch(sortField)
+    {
+      case "Account Name":
+        sortField = "companyName";
+        break;
+      case "Account ID":
+        sortField = "companyIdentifier";
+        break;
+      case "Total Projects":
+        sortField = "totalProjects";
+        break;
+      case "Billing Country":
+        sortField = "billingCountry";
+        break;
+      case "Auto Send Interaction":
+        sortField = "autoSendInteractions";
+        break;
+      case "Total Expense":
+        sortField = "totalExpense";
+        break;
+      case "Total R&D Expense":
+        sortField = "totalRnDExpense";
+        break;
+      case "Primary Contact":
+        sortField = "primaryContact";
+        break;
+      case "Phone":
+        sortField = "phone";
+        break;
+      case "Email Address":
+        sortField = "email";
+        break;
+    }
+    console.log(sortField);
     setSortPrams({
-
       sortOrder: sortOrder,
       sortField: sortField,
     });
