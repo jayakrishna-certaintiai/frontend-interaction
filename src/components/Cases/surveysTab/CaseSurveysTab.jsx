@@ -253,8 +253,8 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
             const queryParams = new URLSearchParams();
 
             // Apply filters
-            if (filters.caseProjectNames && filters.caseProjectNames.length > 0) {
-                queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+            if (filters.projectNames && filters.projectNames.length > 0) {
+                queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
             }
 
             if (filters.caseId && filters.caseId.length > 0) {
@@ -471,7 +471,7 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.caseProjectNames?.length > 0 ||
+            caseFilterState.projectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.sentBy?.length > 0 ||
             caseFilterState.sentTo?.length > 0 ||
@@ -493,8 +493,8 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.caseProjectNames?.length > 0 && {
-                    caseProjectNames: caseFilterState.caseProjectNames,
+                ...(caseFilterState.projectNames?.length > 0 && {
+                    projectNames: caseFilterState.projectNames,
                 }),
                 ...(caseFilterState.status?.length > 0 && {
                     status: caseFilterState.status,

@@ -382,7 +382,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
                 projectId: [],
                 caseId: [],
                 // project: [],
-                caseProjectNames: [],
+                projectNames: [],
                 status: [],
                 sentBy: [],
                 sentTo: [],
@@ -471,7 +471,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
         setCaseFilterState({
             projectId: [],
             // project: [],
-            caseProjectNames: [],
+            projectNames: [],
             status: [],
             sentBy: [],
             sentTo: [],

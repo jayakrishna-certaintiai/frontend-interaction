@@ -209,8 +209,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         // Add filters to query params
         if (filters.projectNames && filters.projectNames.length > 0)
             queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
-        if (filters?.caseId && filters.caseId.length > 0)
-            queryParams.append("caseId", filters.caseId);
+        // if (filters?.caseId && filters.caseId.length > 0)
+        //     queryParams.append("caseId", filters.caseId);
         if (filters.status && filters.status.length > 0)
             queryParams.append("status", JSON.stringify(filters.status));
         if (filters.sentTo && filters.sentTo.length > 0)

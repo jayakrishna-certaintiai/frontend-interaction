@@ -110,17 +110,17 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
             queryParams.append("sortOrder", technicalSummarySortParams.sortOrder);
         }
 
-        // Add filters if available
-        if (filters.caseId && filters.caseId.length > 0) {
-            queryParams.append("caseId", filters.caseId);
-        }
+        // // Add filters if available
+        // if (filters.caseId && filters.caseId.length > 0) {
+        //     queryParams.append("caseId", filters.caseId);
+        // }
 
         if (filters.projectId && filters.projectId.length > 0) {
             queryParams.append("projectId", filters.projectId);
         }
 
-        if (filters.caseProjectNames && filters.caseProjectNames.length > 0) {
-            queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+        if (filters.projectNames && filters.projectNames.length > 0) {
+            queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
         }
 
         if (filters.status && filters.status.length > 0) {
@@ -230,7 +230,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.caseProjectNames?.length > 0 ||
+            caseFilterState.projectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.projectCodes?.length > 0;
 
@@ -244,8 +244,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.caseProjectNames?.length > 0 && {
-                    caseProjectNames: caseFilterState.caseProjectNames,
+                ...(caseFilterState.projectNames?.length > 0 && {
+                    projectNames: caseFilterState.projectNames,
                 }),
                 ...(caseFilterState.status?.length > 0 && {
                     status: caseFilterState.status,
@@ -295,8 +295,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(caseFilterState?.caseProjectNames)) {
-            if (caseFilterState.caseProjectNames.some(caseProjectNames => caseProjectNames?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.projectNames)) {
+            if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
                 count += 1;
             }
         }
