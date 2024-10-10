@@ -37,7 +37,27 @@ export const ProjectProvider = ({ children }) => {
   const [projectsSortFields, setProjectsSortFields] = useState("");
   const [detailedCase, setDetailedCase] = useState(null);
 
+  // columns: [
+  //   "Project Name",
+  //   "Project ID",
+  //   "Account",
+  //   "Fiscal Year",
+  //   "SPOC Name",
+  //   "SPOC Email",
+  //   "Total Expense",
+  //   "R&D Expense",
+  //   "R&D Potential (%)"
+  // ],
+
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
+    // switch(sortField) 
+    // {
+    //   case "Project Name":
+    //     sortField: "projectName";
+    //     break;
+    //   case ""
+    // }
+
 
     setSortPrams({
       sortField,
