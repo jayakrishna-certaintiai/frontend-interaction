@@ -22,7 +22,7 @@ import ContactFilters from "../../components/Contacts/ContactFilters";
 
 const tableData = {
 
-  columns: ["Name", "Employee ID", "Employement Type", "Employee Role", "Account", "Actions"],
+  columns: ["Name", "Employee ID", "Employement Type", "Employee Title", "Account"],
 
   rows: [
     {

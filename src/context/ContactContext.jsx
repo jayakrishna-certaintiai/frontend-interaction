@@ -43,8 +43,29 @@ export const ContactProvider = ({ children }) => {
     setClearContactFilterCounter((prevCounter) => prevCounter + 1);
   };
 
-  const getEmployeeSortParams = ({ sortField, sortOrder }) => {
+  // columns: ["Name", "Employee ID", "Employement Type", "Employee Title", "Account"],
 
+  const getEmployeeSortParams = ({ sortField, sortOrder }) => {
+    switch(sortField)
+    {
+      case "Name":
+        sortField = "name";
+        break;
+      case "Employee ID":
+        sortField = "employeeId";
+        break;
+      case "Employement Type":
+        sortField = "employementType";
+        break;
+      case "Employee Title":
+        sortField = "employeeTitle";
+        break;
+      case "Account":
+        sortField = "companyName";
+        break;
+      default:
+        sortField = null;
+    }
     setSortPrams({ sortField, sortOrder });
   }
 
