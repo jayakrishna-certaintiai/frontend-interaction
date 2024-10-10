@@ -245,21 +245,70 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
         }
     };
 
-    const fetchSurveyList = async () => {
+    const fetchSurveyList = async (filters = {}) => {
         setLoading(true);
         const payload = { headers: Authorization_header().headers };
-        if (surveySortParams && surveySortParams?.sortField && surveySortParams?.sortOrder) {
-            const params = { sortField: surveySortParams?.sortField, sortOrder: surveySortParams?.sortOrder };
-            payload.params = params;
-        }
+
         try {
-            const response = await axios.get(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`, payload
-            );
-            setCaseSurveysList(response?.data?.data.data);
+            const queryParams = new URLSearchParams();
+
+            // Apply filters
+            if (filters.caseProjectNames && filters.caseProjectNames.length > 0) {
+                queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+            }
+
+            if (filters.caseId && filters.caseId.length > 0) {
+                queryParams.append("caseId", JSON.stringify(filters.caseId));
+            }
+
+            if (filters.status && filters.status.length > 0) {
+                queryParams.append("status", JSON.stringify(filters.status));
+            }
+
+            if (filters.sentBy && filters.sentBy.length > 0) {
+                queryParams.append("sentBy", JSON.stringify(filters.sentBy));
+            }
+
+            if (filters.sentTo && filters.sentTo.length > 0) {
+                queryParams.append("sentTo", JSON.stringify(filters.sentTo));
+            }
+
+            if (filters.sentStartDate && filters.sentStartDate.length > 0) {
+                queryParams.append("sentStartDate", filters.sentStartDate);
+            }
+
+            if (filters.sentEndDate && filters.sentEndDate.length > 0) {
+                queryParams.append("sentEndDate", filters.sentEndDate);
+            }
+
+            if (filters.responseReceivedStartDate && filters.responseReceivedStartDate.length > 0) {
+                queryParams.append("responseReceivedStartDate", JSON.stringify(filters.responseReceivedStartDate));
+            }
+
+            // Apply sorting
+            if (surveySortParams?.sortField) {
+                queryParams.append("sortField", surveySortParams.sortField);
+            }
+
+            if (surveySortParams?.sortOrder) {
+                queryParams.append("sortOrder", surveySortParams.sortOrder);
+            }
+
+            // Construct query string
+            const queryString = queryParams.toString();
+            const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist${queryString ? `?${queryString}` : ""}`;
+
+            // Fetch data
+            const response = await axios.get(url, payload);
+            setCaseSurveysList(response?.data?.data?.data);
             setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
             const count = response?.data?.data?.counts;
-            setCaseSurveyDetails({ totalSurveysSent: count?.totalSurveysSent, totalSurveysNotSent: count?.totalSurveysNotSent, totalResponsesReceived: count?.totalResponsesReceived, totalRemindersSent: count?.totalRemindersSent });
+            setCaseSurveyDetails({
+                totalSurveysSent: count?.totalSurveysSent,
+                totalSurveysNotSent: count?.totalSurveysNotSent,
+                totalResponsesReceived: count?.totalResponsesReceived,
+                totalRemindersSent: count?.totalRemindersSent
+            });
             setLoading(false);
         } catch (error) {
             console.error(error);
@@ -271,7 +320,7 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
     useEffect(() => {
         fetchSurveyList();
         fetchAddedCaseProjects();
-    }, [detailedCase?.caseId, surveySortParams]);
+    }, [detailedCase?.caseId]);
 
     useEffect(() => {
         setSpocUpdateList([...unsentSurveyList, ...caseSurveysList]);
@@ -418,120 +467,57 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
         }
     }, [selectedSurveyType])
 
-    const clearFilters = () => {
-        if (page === "project") {
-            setCaseFilterState({
-                companyId: [],
-                spocName: [],
-                spockEmail: [],
-                accountingYear: [],
-                accYear: [],
-                company: [],
-                totalefforts: [0, null],
-                rndExpense: [0, null],
-                rndPotential: [0, null],
-            });
-            onApplyFilters({});
-            triggerCaseClearFilters();
-            setIsCaseFilterApplied(false);
-        }
-    };
-
-    let projectsOptions;
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
-            caseFilterState.company?.length > 0 ||
-            caseFilterState.spocName?.length > 0 ||
-            caseFilterState.spocEmail?.length > 0 ||
+            caseFilterState.projectId?.length > 0 ||
+            caseFilterState.caseId?.length > 0 ||
+            caseFilterState.caseProjectNames?.length > 0 ||
+            caseFilterState.status?.length > 0 ||
+            caseFilterState.sentBy?.length > 0 ||
+            caseFilterState.sentTo?.length > 0 ||
             caseFilterState.accountingYear?.length > 0 ||
             caseFilterState.totalefforts?.length > 0 ||
             caseFilterState.rndExpense?.length > 0 ||
-            caseFilterState.rndPotential?.length > 0;
+            caseFilterState.rndPotential?.length > 0 ||
+            caseFilterState.sentStartDate?.length > 0 ||
+            caseFilterState.sentEndDate?.length > 0 ||
+            caseFilterState.responseReceivedStartDate?.length > 0 ||
+            caseFilterState.responseReceivedEndDate?.length > 0;
+        let options = {};
 
         if (shouldFetchWithFiltersProjects) {
-            projectsOptions = {
-                ...(caseFilterState.companyId?.length > 0 && {
-                    companyIds: caseFilterState.companyId,
+            options = {
+                ...(caseFilterState.caseId?.length > 0 && {
+                    caseId: caseFilterState.caseId,
                 }),
-                ...(caseFilterState.spocName?.length > 0 && {
-                    spocName: caseFilterState.spocName,
+                ...(caseFilterState.projectId?.length > 0 && {
+                    projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.spocEmail?.length > 0 && {
-                    spocEmail: caseFilterState.spocEmail,
+                ...(caseFilterState.caseProjectNames?.length > 0 && {
+                    caseProjectNames: caseFilterState.caseProjectNames,
                 }),
-                ...(caseFilterState.accountingYear?.length > 0 && {
-                    accountingYear: caseFilterState.accountingYear,
+                ...(caseFilterState.status?.length > 0 && {
+                    status: caseFilterState.status,
                 }),
-                ...(caseFilterState.totalefforts && {
-                    minTotalExpense: caseFilterState.totalefforts[0],
+                ...(caseFilterState.sentBy?.length > 0 && {
+                    sentBy: caseFilterState.sentBy,
                 }),
-                ...(caseFilterState.totalefforts && {
-                    maxTotalExpense: caseFilterState.totalefforts[1],
+                ...(caseFilterState.sentTo?.length > 0 && {
+                    sentTo: caseFilterState.sentTo,
                 }),
-                ...(caseFilterState.rndExpense && {
-                    minRnDExpense: caseFilterState.rndExpense[0],
+                ...(caseFilterState.responseReceivedStartDate?.length > 0 && {
+                    responseReceivedStartDate: caseFilterState.responseReceivedStartDate,
                 }),
-                ...(caseFilterState.rndExpense && {
-                    maxRnDExpense: caseFilterState.rndExpense[1],
-                }),
-                ...(caseFilterState.rndPotential && {
-                    minRnDPotential: caseFilterState.rndPotential[0],
-                }),
-                ...(caseFilterState.rndPotential && {
-                    maxRnDPotential: caseFilterState.rndPotential[1],
+                ...(caseFilterState.responseReceivedEndDate?.length > 0 && {
+                    responseReceivedEndDate: caseFilterState.responseReceivedEndDate,
                 }),
             };
         }
-    }, [caseFilterState]);
 
-    useEffect(() => {
-        const shouldFetchWithFiltersProjects =
-            caseFilterState.companyIds?.length > 0 ||
-            caseFilterState.spocName?.length > 0 ||
-            caseFilterState.spocEmail?.length > 0 ||
-            caseFilterState.accountingYear?.length > 0 ||
-            caseFilterState.totalefforts?.length > 0 ||
-            caseFilterState.rndExpense?.length > 0 ||
-            caseFilterState.rndPotential?.length > 0;
+        // Call the fetch function with both filters and sort params
+        fetchSurveyList(options);
 
-        if (shouldFetchWithFiltersProjects) {
-            let options = {
-                ...(caseFilterState.companyId?.length > 0 && {
-                    client: caseFilterState.companyId,
-                }),
-                ...(caseFilterState.accountingYear?.length > 0 && {
-                    accountingYear: caseFilterState.accountingYear,
-                }),
-                ...(caseFilterState.spocName?.length > 0 && {
-                    spocName: caseFilterState.spocName,
-                }),
-                ...(caseFilterState.spocEmail?.length > 0 && {
-                    spocEmail: caseFilterState.spocEmail,
-                }),
-                ...(caseFilterState.totalefforts && {
-                    minTotalExpense: caseFilterState.totalefforts[0],
-                }),
-                ...(caseFilterState.totalefforts && {
-                    maxTotalExpense: caseFilterState.totalefforts[1],
-                }),
-                ...(caseFilterState.rndExpense && {
-                    minRnDExpense: caseFilterState.rndExpense[0],
-                }),
-                ...(caseFilterState.rndExpense && {
-                    maxRnDExpense: caseFilterState.rndExpense[1],
-                }),
-                ...(caseFilterState.rndPotential && {
-                    minRnDPotential: caseFilterState.rndPotential[0],
-                }),
-                ...(caseFilterState.rndPotential && {
-                    maxRnDPotential: caseFilterState.rndPotential[1],
-                }),
-            };
-            fetchAddedCaseProjects(options);
-        } else {
-            fetchAddedCaseProjects();
-        }
-    }, [currentState]);
+    }, [currentState, surveySortParams]);  // Add surveySortParams as a dependency
 
     const applyFiltersAndFetch = (filters) => {
         if (areFiltersApplied(appliedFilters)) {
@@ -567,8 +553,8 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(caseFilterState?.caseProjectNames)) {
-            if (caseFilterState.caseProjectNames.some(caseProjectNames => caseProjectNames?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.projectNames)) {
+            if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
                 count += 1;
             }
         }

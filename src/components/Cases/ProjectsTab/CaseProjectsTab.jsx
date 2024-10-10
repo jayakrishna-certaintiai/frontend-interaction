@@ -167,7 +167,7 @@ const tableData = {
     "SPOC Email",
     `Total Expense`,
     "R&D Expense",
-    "R&D Potential"
+    "R&D Potential (%)"
   ],
   rows: [
     {
@@ -183,6 +183,7 @@ const tableData = {
 };
 
 const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, documentType = "" }) => {
+  const { fetchFilterProjectsList } = useContext(CaseContext);
   const [search, setSearch] = useState("");
   const [filteredProject, setFilteredProject] = useState([]);
   const [caseProject, setCaseProjects] = useState(null);
@@ -204,9 +205,6 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
     projectFilterState,
     setCurrentState,
     currentState,
-    setProjectFilterState,
-    triggerProjectClearFilters,
-    setIsProjectFilterApplied,
   } = useContext(ProjectContext);
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
@@ -237,48 +235,36 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
 
     const payload = { headers: Authorization_header().headers };
 
-    if (projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
-      const params = { sortField: projectSortParams?.sortField, sortOrder: projectSortParams?.sortOrder };
-      payload.params = params;
-    }
-
     try {
       if (company) {
         const queryParams = new URLSearchParams();
+
         if (detailedCase?.caseId) queryParams.append("caseId", `"${detailedCase.caseId}"`);
-        if (filters.spocName && filters.spocName?.length > 0)
-          queryParams.append("caseSpocNames", JSON.stringify(filters.spocName));
-        // if (filters?.spocEmail) queryParams.append("caseSpocEmails", filters.spocEmail);
-        if (filters.spocEmail && filters.spocEmail?.length > 0)
-          queryParams.append("caseSpocEmails", JSON.stringify(filters.spocEmail));
-        if (filters.minTotalExpense != null && filters.minTotalExpense > 0) {
+        if (filters.projectNames && filters.projectNames.length > 0) {
+          queryParams.append("projectNames", JSON.stringify(filters.projectNames));
+        }
+        if (filters.spocName?.length) queryParams.append("caseSpocNames", JSON.stringify(filters.spocName));
+        if (filters.spocEmail?.length) queryParams.append("caseSpocEmails", JSON.stringify(filters.spocEmail));
+        if (filters.minTotalExpense != null && filters.minTotalExpense > 0)
           queryParams.append("minTotalExpense", filters.minTotalExpense);
-        }
-
-        if (filters.maxTotalExpense != null && filters.maxTotalExpense < 2000000) {
+        if (filters.maxTotalExpense != null && filters.maxTotalExpense < 2000000)
           queryParams.append("maxTotalExpense", filters.maxTotalExpense);
-        }
-
-        if (filters.minRnDExpense != null && filters.minRnDExpense > 0) {
+        if (filters.minRnDExpense != null && filters.minRnDExpense > 0)
           queryParams.append("minRnDExpense", filters.minRnDExpense);
-        }
-
-        if (filters.maxRnDExpense != null && filters.maxRnDExpense < 2000000) {
+        if (filters.maxRnDExpense != null && filters.maxRnDExpense < 2000000)
           queryParams.append("maxRnDExpense", filters.maxRnDExpense);
-        }
-
-        if (filters.minRnDPotential != null && filters.minRnDPotential > 0) {
+        if (filters.minRnDPotential != null && filters.minRnDPotential > 0)
           queryParams.append("minRnDPotential", filters.minRnDPotential);
-        }
-
-        if (filters.maxRnDPotential != null && filters.maxRnDPotential < 100) {
+        if (filters.maxRnDPotential != null && filters.maxRnDPotential < 100)
           queryParams.append("maxRnDPotential", filters.maxRnDPotential);
-        }
-        const queryString = queryParams.toString();
 
-        const response = await axios.get(
-          `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`, payload
-        );
+        if (projectSortParams?.sortField) queryParams.append("sortField", projectSortParams.sortField);
+        if (projectSortParams?.sortOrder) queryParams.append("sortOrder", projectSortParams.sortOrder);
+
+        const queryString = queryParams.toString();
+        const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`;
+
+        const response = await axios.get(url, payload);
         setCaseProjects(response?.data?.data?.list || []);
         setLoading(false);
       } else {
@@ -292,76 +278,10 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
       setCaseProjects([]);
     }
   };
-
-  const clearFilters = () => {
-    if (page === "project") {
-      setProjectFilterState({
-        companyId: [],
-        spocName: [],
-        spockEmail: [],
-        accountingYear: [],
-        accYear: [],
-        company: [],
-        totalefforts: [0, null],
-        rndExpense: [0, null],
-        rndPotential: [0, null],
-      });
-      onApplyFilters({});
-      triggerProjectClearFilters();
-      setIsProjectFilterApplied(false);
-    }
-  };
-
-  let projectsOptions;
-  useEffect(() => {
-    const shouldFetchWithFiltersProjects =
-      projectFilterState.company?.length > 0 ||
-      projectFilterState.spocName?.length > 0 ||
-      projectFilterState.spocEmail?.length > 0 ||
-      projectFilterState.accountingYear?.length > 0 ||
-      projectFilterState.totalefforts?.length > 0 ||
-      projectFilterState.rndExpense?.length > 0 ||
-      projectFilterState.rndPotential?.length > 0;
-
-    if (shouldFetchWithFiltersProjects) {
-      projectsOptions = {
-        ...(projectFilterState.companyId?.length > 0 && {
-          companyIds: projectFilterState.companyId,
-        }),
-        ...(projectFilterState.spocName?.length > 0 && {
-          spocName: projectFilterState.spocName,
-        }),
-        ...(projectFilterState.spocEmail?.length > 0 && {
-          spocEmail: projectFilterState.spocEmail,
-        }),
-        ...(projectFilterState.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState.accountingYear,
-        }),
-        ...(projectFilterState.totalefforts && {
-          minTotalExpense: projectFilterState.totalefforts[0],
-        }),
-        ...(projectFilterState.totalefforts && {
-          maxTotalExpense: projectFilterState.totalefforts[1],
-        }),
-        ...(projectFilterState.rndExpense && {
-          minRnDExpense: projectFilterState.rndExpense[0],
-        }),
-        ...(projectFilterState.rndExpense && {
-          maxRnDExpense: projectFilterState.rndExpense[1],
-        }),
-        ...(projectFilterState.rndPotential && {
-          minRnDPotential: projectFilterState.rndPotential[0],
-        }),
-        ...(projectFilterState.rndPotential && {
-          maxRnDPotential: projectFilterState.rndPotential[1],
-        }),
-      };
-    }
-  }, [projectFilterState]);
-
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
       projectFilterState.companyIds?.length > 0 ||
+      projectFilterState.projectNames?.length > 0 ||
       projectFilterState.spocName?.length > 0 ||
       projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
@@ -369,44 +289,21 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
       projectFilterState.rndExpense?.length > 0 ||
       projectFilterState.rndPotential?.length > 0;
 
-    if (shouldFetchWithFiltersProjects) {
-      let options = {
-        ...(projectFilterState.companyId?.length > 0 && {
-          client: projectFilterState.companyId,
-        }),
-        ...(projectFilterState.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState.accountingYear,
-        }),
-        ...(projectFilterState.spocName?.length > 0 && {
-          spocName: projectFilterState.spocName,
-        }),
-        ...(projectFilterState.spocEmail?.length > 0 && {
-          spocEmail: projectFilterState.spocEmail,
-        }),
-        ...(projectFilterState.totalefforts && {
-          minTotalExpense: projectFilterState.totalefforts[0],
-        }),
-        ...(projectFilterState.totalefforts && {
-          maxTotalExpense: projectFilterState.totalefforts[1],
-        }),
-        ...(projectFilterState.rndExpense && {
-          minRnDExpense: projectFilterState.rndExpense[0],
-        }),
-        ...(projectFilterState.rndExpense && {
-          maxRnDExpense: projectFilterState.rndExpense[1],
-        }),
-        ...(projectFilterState.rndPotential && {
-          minRnDPotential: projectFilterState.rndPotential[0],
-        }),
-        ...(projectFilterState.rndPotential && {
-          maxRnDPotential: projectFilterState.rndPotential[1],
-        }),
-      };
-      fetchAddedCaseProjects(options);
-    } else {
-      fetchAddedCaseProjects();
-    }
-  }, [currentState]);
+    let options = {
+      ...(projectFilterState.companyId?.length > 0 && { client: projectFilterState.companyId }),
+      ...(projectFilterState.projectNames?.length > 0 && { projectNames: projectFilterState.projectNames }),
+      ...(projectFilterState.spocName?.length > 0 && { spocName: projectFilterState.spocName }),
+      ...(projectFilterState.spocEmail?.length > 0 && { spocEmail: projectFilterState.spocEmail }),
+      ...(projectFilterState.totalefforts && { minTotalExpense: projectFilterState.totalefforts[0] }),
+      ...(projectFilterState.totalefforts && { maxTotalExpense: projectFilterState.totalefforts[1] }),
+      ...(projectFilterState.rndExpense && { minRnDExpense: projectFilterState.rndExpense[0] }),
+      ...(projectFilterState.rndExpense && { maxRnDExpense: projectFilterState.rndExpense[1] }),
+      ...(projectFilterState.rndPotential && { minRnDPotential: projectFilterState.rndPotential[0] }),
+      ...(projectFilterState.rndPotential && { maxRnDPotential: projectFilterState.rndPotential[1] }),
+    };
+
+    fetchAddedCaseProjects(options);
+  }, [currentState, projectSortParams]);
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -415,7 +312,6 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
       toast.error("Please select at least one filter.");
     }
   };
-
   const appliedFilters = {
     company: projectFilterState.company,
   };
@@ -450,8 +346,9 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
 
   useEffect(() => {
     setPage(0);
-    fetchAddedCaseProjects();
-  }, [detailedCase?.caseId, projectSortParams]);
+    // fetchAddedCaseProjects();
+    // fetchFilterProjectsList();
+  }, [detailedCase?.caseId]);
 
   const handleFilterClick = () => {
     setFilterClicked(!filterClicked);
@@ -478,7 +375,11 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
     if (projectFilterState?.company?.length > 0) count += 1;
 
     // Count selected accounting years if any
-    if (projectFilterState?.accYear?.length > 0) count += 1;
+    if (Array.isArray(projectFilterState?.projectNames)) {
+      if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        count += 1;
+      }
+    }
 
     // Ensure spocName is an array and count non-empty names
     if (Array.isArray(projectFilterState?.spocName)) {

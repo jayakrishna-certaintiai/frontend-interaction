@@ -615,9 +615,9 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                             {field.label === 'Project Name' && (
                                                 <Collapse in={showCaseProjectName}>
                                                     <ProjectSelector
-                                                        caseProjectNames={caseProjectNames}
-                                                        caseProjectNamesList={caseProjectNameList}
-                                                        setCaseProjectNames={setCaseProjectNames} />
+                                                        projectNames={caseProjectNames}
+                                                        projectNamesList={caseProjectNameList}
+                                                        setProjectNames={setCaseProjectNames} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Project Code' && (

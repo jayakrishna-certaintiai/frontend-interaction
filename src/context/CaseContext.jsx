@@ -38,7 +38,7 @@ export const CaseContextProvider = ({ children }) => {
     pinnedObject?.CASES === 'RV' ? 'Recently Viewed' : 'All Cases'
   );
   const [caseFilterState, setCaseFilterState] = useState({
-    caseProjectNames: [],
+    projectNames: [],
     projectId: [],
     companyId: [],
     company: [],
@@ -322,26 +322,31 @@ export const CaseContextProvider = ({ children }) => {
   useEffect(() => {
   }, [caseProjects]);
 
-  const payload = { headers: Authorization_header().headers };
   const fetchFilterProjectsList = async (filters = {}) => {
     setCaseFilterState(filters);
-    if (projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
-      const params = { sortField: projectSortParams?.sortField, sortOrder: projectSortParams?.sortOrder };
-      payload.params = params;
-    }
-    try {
 
-      const queryParams = new URLSearchParams();
-      // if (filters?.caseId) queryParams.append("caseId", filters.caseId);
-      if (filters.caseId && filters.caseId?.length > 0) {
+    // Initialize the payload and queryParams
+    const payload = { headers: Authorization_header().headers };
+    const queryParams = new URLSearchParams();
+
+    try {
+      // Apply filters
+      if (filters.caseId && filters.caseId.length > 0) {
         queryParams.append("caseId", JSON.stringify(filters.caseId));
       }
-      // if (filters?.spocName) queryParams.append("caseSpocNames", filters.spocName);
-      if (filters.spocName && filters.spocName?.length > 0)
+
+      if (filters.projectNames && filters.projectNames.length > 0) {
+        queryParams.append("projectNames", JSON.stringify(filters.projectNames));
+      }
+
+      if (filters.spocName && filters.spocName.length > 0) {
         queryParams.append("caseSpocNames", JSON.stringify(filters.spocName));
-      // if (filters?.spocEmail) queryParams.append("caseSpocEmails", filters.spocEmail);
-      if (filters.spocEmail && filters.spocEmail?.length > 0)
+      }
+
+      if (filters.spocEmail && filters.spocEmail.length > 0) {
         queryParams.append("caseSpocEmails", JSON.stringify(filters.spocEmail));
+      }
+
       if (filters.minTotalExpense != null && filters.minTotalExpense > 0) {
         queryParams.append("minTotalExpense", filters.minTotalExpense);
       }
@@ -365,19 +370,23 @@ export const CaseContextProvider = ({ children }) => {
       if (filters.maxRnDPotential != null && filters.maxRnDPotential < 100) {
         queryParams.append("maxRnDPotential", filters.maxRnDPotential);
       }
-      if (sortParams?.sortField && sortParams?.sortOrder) {
-        queryParams.append("sortField", sortParams?.sortField);
+
+      // Apply sorting (from projectSortParams)
+      if (projectSortParams?.sortField) {
+        queryParams.append("sortField", projectSortParams.sortField);
       }
-      if (sortParams?.sortOrder && sortParams?.sortOrder) {
-        queryParams.append("sortOrder", sortParams?.sortOrder);
+
+      if (projectSortParams?.sortOrder) {
+        queryParams.append("sortOrder", projectSortParams.sortOrder);
       }
+
       const queryString = queryParams.toString();
       const url = `${BaseURL}/api/v1/projects/damy/dammy/get-projects${queryString ? `?${queryString}` : ""}`;
-      const response = await axios.get(url, Authorization_header());
+
+      // Fetch projects
+      const response = await axios.get(url, payload);
       setCaseProjects(response?.data?.data?.list || []);
       setCaseFilterFields(response?.data?.data?.appliedFilter);
-      // setSpocNameList(data?.spocNames || []);
-      // setSpocEmailList(data?.spocEmails || []);
     } catch (error) {
       console.error(error);
     }
@@ -387,13 +396,14 @@ export const CaseContextProvider = ({ children }) => {
     fetchFilterProjectsList();
   }, [detailedCase?.caseId, projectSortParams]);
 
+
   const fetchSurveyList = async (filters = {}) => {
     setLoading(true);
     try {
 
       const queryParams = new URLSearchParams();
-      if (filters.caseProjectNames && filters.caseProjectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+      if (filters.projectNames && filters.projectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
       if (filters.caseId && filters.caseId?.length > 0) {
         queryParams.append("caseId", JSON.stringify(filters.caseId));
       } if (filters.status && filters.status?.length > 0)
@@ -439,8 +449,8 @@ export const CaseContextProvider = ({ children }) => {
     // setLoader(true);
     try {
       const queryParams = new URLSearchParams();
-      if (filters.caseProjectNames && filters.caseProjectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+      if (filters.projectNames && filters.projectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
       if (filters.projectCodes && filters.projectCodes?.length > 0)
         queryParams.append("caseProjectCodes", JSON.stringify(filters.projectCodes));
       if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
@@ -476,13 +486,11 @@ export const CaseContextProvider = ({ children }) => {
     // setLoader(true);
     try {
       const queryParams = new URLSearchParams();
-      if (filters.caseProjectNames && filters.caseProjectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.caseProjectNames));
+      if (filters.projectNames && filters.projectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
       if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
         queryParams.append("caseId", detailedCase?.caseId);
       }
-      // if (filters.caseProjectCodes && filters.caseProjectCodes?.length > 0)
-      //   queryParams.append("caseProjectCodes", JSON.stringify(filters.caseProjectCodes));
       if (filters.status && filters.status?.length > 0)
         queryParams.append("status", JSON.stringify(filters.status));
       if (filters.sentTo && filters.sentTo?.length > 0)

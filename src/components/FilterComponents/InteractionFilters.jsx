@@ -160,7 +160,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
         detailedCase,
         getAllInteractions,
     } = useContext(CaseContext);
-    const [caseProjectNames, setCaseProjectNames] = useState(caseFilterState.caseProjectNames);
+    const [projectNames, setProjectNames] = useState(caseFilterState.projectNames);
     const [showCreatedOn, setShowCreatedON] = useState(caseFilterState.createdOn);
     const [caseId, setCaseId] = useState(caseFilterState.caseId);
     const [caseIdList, setCaseIdList] = useState([]);
@@ -173,7 +173,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
     const [currentPageProjects, setCurrentPageProjects] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
-    const [caseProjectNameList, setCaseProjectNameList] = useState([]);
+    const [projectNameList, setCaseProjectNameList] = useState([]);
     const [showCaseProjectName, setShowCaseProjectName] = useState(false);
     const [caseProjectCodes, setCaseProjectCodes] = useState(caseFilterState.caseProjectCodes || []);
     const [caseProjectCodesList, setCaseProjectCodesList] = useState([]);
@@ -277,14 +277,14 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
 
     useEffect(() => {
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        const updatedCaseProjectNameId = caseProjectNameList?.find((proj) => proj?.caseprojectName === caseProjectNames)?.caseProjectNamesId;
+        const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === projectNames)?.caseProjectNamesId;
         const updatedCaseProjectCodesId = caseProjectCodesList?.find((proj) => proj?.name === caseProjectCodes)?.caseProjectCodesId;
         const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
         const updatedSentToId = sentToList?.find((proj) => proj?.name === sentTo)?.sentToId;
         setCaseFilterState(prev => ({
             ...prev,
             caseprojectNameId: [updatedCaseProjectNameId],
-            caseProjectNames,
+            projectNames,
             caseProjectCodesId: [updatedCaseProjectCodesId],
             caseProjectCodes,
             statusId: [updatedStatusId],
@@ -298,7 +298,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
             caseIds: [updateCaseId],
             caseId,
         }));
-    }, [caseId, caseProjectNames, status, statusList, sentTo, sentToList, caseProjectCodes, caseProjectNameList, caseProjectCodesList, createdOnStartDate, createdOnEndDate, sentStartDate,
+    }, [caseId, projectNames, status, statusList, sentTo, sentToList, caseProjectCodes, projectNameList, caseProjectCodesList, createdOnStartDate, createdOnEndDate, sentStartDate,
         sentEndDate,
         responseReceivedStartDate,
         responseReceivedEndDate]);
@@ -326,7 +326,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
 
     useEffect(() => {
         if (clearCaseFilterTrigger) {
-            setCaseProjectNames([]);
+            setProjectNames([]);
             setSentStartDate([]);
             setSentEndDate([]);
             setResponseReceivedStartDate([]);
@@ -339,7 +339,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
             setCaseFilterState({
                 projectId: [],
                 caseId: [],
-                caseProjectNames: [],
+                projectNames: [],
                 caseProjectCodes: [],
                 sentTo: [],
                 status: [],
@@ -368,7 +368,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.caseProjectNames?.length > 0 ||
+            caseFilterState.projectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.sentTo?.length > 0 ||
             caseFilterState.caseProjectCodes?.length > 0;
@@ -380,8 +380,8 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.caseProjectNames?.length > 0 && {
-                    caseProjectNames: caseFilterState.caseProjectNames,
+                ...(caseFilterState.projectNames?.length > 0 && {
+                    projectNames: caseFilterState.projectNames,
                 }),
                 ...(caseFilterState.caseProjectCodes?.length > 0 && {
                     caseProjectCodes: caseFilterState.caseProjectCodes,
@@ -397,7 +397,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
     }, [caseFilterState]);
 
     const clearFilters = () => {
-        setCaseProjectNames([]);
+        setProjectNames([]);
         setCaseProjectCodes([]);
         setSearchTerm('');
         setDateError([]);
@@ -407,7 +407,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
         setResponseDateError([]);
         setCaseFilterState({
             projectId: [],
-            caseProjectNames: [],
+            projectNames: [],
             caseProjectCodes: [],
             status: [],
             sentTo: [],
@@ -430,7 +430,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
     const applyFilters = () => {
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
-            ...(caseProjectNames?.length > 0 && { caseProjectNames }),
+            ...(projectNames?.length > 0 && { projectNames }),
             ...(caseProjectCodes?.length > 0 && { caseProjectCodes }),
             ...(status?.length > 0 && { status }),
             ...(sentTo?.length > 0 && { sentTo }),
@@ -530,7 +530,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
                                                                         setShowCaseProjectName(true);
                                                                     } else {
                                                                         setShowCaseProjectName(false);
-                                                                        setCaseProjectNames([]);
+                                                                        setProjectNames([]);
                                                                     }
                                                                 } else if (field.label === "Project Code") {
                                                                     if (e.target.checked) {
@@ -590,9 +590,9 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
                                             {field.label === 'Project Name' && (
                                                 <Collapse in={showCaseProjectName}>
                                                     <ProjectSelector
-                                                        caseProjectNames={caseProjectNames}
-                                                        caseProjectNamesList={caseProjectNameList}
-                                                        setCaseProjectNames={setCaseProjectNames} />
+                                                        projectNames={projectNames}
+                                                        projectNamesList={projectNameList}
+                                                        setProjectNames={setProjectNames} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Project Code' && (

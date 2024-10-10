@@ -159,14 +159,14 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
         detailedCase,
         getSummaryListing,
     } = useContext(CaseContext);
-    const [caseProjectNames, setCaseProjectNames] = useState(caseFilterState.caseProjectNames);
+    const [projectNames, setProjectNames] = useState(caseFilterState.projectNames);
     const [showCreatedOn, setShowCreatedON] = useState(caseFilterState.createdOn);
     const [caseId, setCaseId] = useState(caseFilterState.caseId);
     const [caseIdList, setCaseIdList] = useState([]);
     const [currentPageProjects, setCurrentPageProjects] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
-    const [caseProjectNameList, setCaseProjectNameList] = useState([]);
+    const [projectNameList, setCaseProjectNameList] = useState([]);
     const [showCaseProjectName, setShowCaseProjectName] = useState(false);
     const [projectCodes, setProjectCodes] = useState(caseFilterState.projectCodes || []);
     const [projectCodesList, setCaseProjectCodesList] = useState([]);
@@ -260,13 +260,13 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
 
     useEffect(() => {
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        const updatedCaseProjectNameId = caseProjectNameList?.find((proj) => proj?.caseprojectName === caseProjectNames)?.caseProjectNamesId;
+        const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === projectNames)?.caseProjectNamesId;
         const updatedCaseProjectCodesId = projectCodesList?.find((proj) => proj?.name === projectCodes)?.caseProjectCodesId;
         const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
         setCaseFilterState(prev => ({
             ...prev,
             caseprojectNameId: [updatedCaseProjectNameId],
-            caseProjectNames,
+            projectNames,
             caseProjectCodesId: [updatedCaseProjectCodesId],
             projectCodes,
             createdOnStartDate,
@@ -276,7 +276,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             statusId: [updatedStatusId],
             status,
         }));
-    }, [caseId, caseProjectNames, projectCodes, status, statusList, caseProjectNameList, projectCodesList, createdOnStartDate, createdOnEndDate,]);
+    }, [caseId, projectNames, projectCodes, status, statusList, projectNameList, projectCodesList, createdOnStartDate, createdOnEndDate,]);
 
     const fetchFilterSurveyList = async () => {
         try {
@@ -300,7 +300,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
 
     useEffect(() => {
         if (clearCaseFilterTrigger) {
-            setCaseProjectNames([]);
+            setProjectNames([]);
             setCreatedOnStartDate([]);
             setCreatedOnEndDate([]);
             setProjectCodes([]);
@@ -310,7 +310,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             setCaseFilterState({
                 projectId: [],
                 caseId: [],
-                caseProjectNames: [],
+                projectNames: [],
                 projectCodes: [],
                 sentBy: [],
                 sentTo: [],
@@ -334,7 +334,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.caseProjectNames?.length > 0 ||
+            caseFilterState.projectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.projectCodes?.length > 0;
         if (shouldFetchWithFiltersProjects) {
@@ -345,8 +345,8 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.caseProjectNames?.length > 0 && {
-                    caseProjectNames: caseFilterState.caseProjectNames,
+                ...(caseFilterState.projectNames?.length > 0 && {
+                    projectNames: caseFilterState.projectNames,
                 }),
                 ...(caseFilterState.status?.length > 0 && {
                     status: caseFilterState.status,
@@ -359,14 +359,14 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
     }, [caseFilterState]);
 
     const clearFilters = () => {
-        setCaseProjectNames([]);
+        setProjectNames([]);
         setProjectCodes([]);
         setSearchTerm('');
         setStatus([]);
         setDateError([]);
         setCaseFilterState({
             projectId: [],
-            caseProjectNames: [],
+            projectNames: [],
             caseProjectCodes: [],
             createdOnStartDate: '',
             createdOnEndDate: '',
@@ -384,7 +384,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
     const applyFilters = () => {
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
-            ...(caseProjectNames?.length > 0 && { caseProjectNames }),
+            ...(projectNames?.length > 0 && { projectNames }),
             ...(projectCodes?.length > 0 && { projectCodes }),
             ...(createdOnStartDate && { createdOnStartDate }),
             ...(createdOnEndDate && { createdOnEndDate }),
@@ -463,7 +463,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                                                                         setShowCaseProjectName(true);
                                                                     } else {
                                                                         setShowCaseProjectName(false);
-                                                                        setCaseProjectNames([]);
+                                                                        setProjectNames([]);
                                                                     }
                                                                 } else if (field.label === "Project Code") {
                                                                     if (e.target.checked) {
@@ -505,9 +505,9 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                                             {field.label === 'Project Name' && (
                                                 <Collapse in={showCaseProjectName}>
                                                     <ProjectSelector
-                                                        caseProjectNames={caseProjectNames}
-                                                        caseProjectNamesList={caseProjectNameList}
-                                                        setCaseProjectNames={setCaseProjectNames} />
+                                                        projectNames={projectNames}
+                                                        projectNamesList={projectNameList}
+                                                        setProjectNames={setProjectNames} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Project Code' && (

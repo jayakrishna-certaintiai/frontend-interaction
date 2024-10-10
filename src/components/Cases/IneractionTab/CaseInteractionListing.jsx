@@ -192,33 +192,65 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     const handleShowSendInteractions = () => {
         setShowSendInteractions(!showSendInteractions);
     }
-    const getAllInteractions = async () => {
+    const getAllInteractions = async (filters = {}) => {
         setLoader(true);
-        let url_suffix;
-        if (usedfor == 'case') {
+
+        // Define URL suffix for either case or project
+        let url_suffix = '';
+        if (usedfor === 'case') {
             url_suffix = `caseId=${caseId}`;
-        } else if (usedfor == 'project') {
+        } else if (usedfor === 'project') {
             url_suffix = `projectIdentifier=${projectId}`;
         }
-        const payload = { headers: Authorization_header().headers };
 
-        if (interactionSortParams && interactionSortParams?.sortField && interactionSortParams?.sortOrder) {
-            const params = { sortField: interactionSortParams?.sortField, sortOrder: interactionSortParams?.sortOrder };
-            payload.params = params;
-        }
+        // Initialize query parameters
+        const queryParams = new URLSearchParams();
+
+        // Add filters to query params
+        if (filters.projectNames && filters.projectNames.length > 0)
+            queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+        if (filters?.caseId && filters.caseId.length > 0)
+            queryParams.append("caseId", filters.caseId);
+        if (filters.status && filters.status.length > 0)
+            queryParams.append("status", JSON.stringify(filters.status));
+        if (filters.sentTo && filters.sentTo.length > 0)
+            queryParams.append("sentTo", filters.sentTo);
+        if (filters.sentStartDate && filters.sentStartDate.length > 0)
+            queryParams.append("sentStartDate", filters.sentStartDate);
+        if (filters.sentEndDate && filters.sentEndDate.length > 0)
+            queryParams.append("sentEndDate", filters.sentEndDate);
+        if (filters.responseReceivedStartDate && filters.responseReceivedStartDate.length > 0)
+            queryParams.append("responseReceivedStartDate", filters.responseReceivedStartDate);
+        if (filters.responseReceivedEndDate && filters.responseReceivedEndDate.length > 0)
+            queryParams.append("responseReceivedEndDate", filters.responseReceivedEndDate);
+
+        // Add sorting parameters to query params if available
+        if (interactionSortParams?.sortField)
+            queryParams.append("sortField", interactionSortParams.sortField);
+        if (interactionSortParams?.sortOrder)
+            queryParams.append("sortOrder", interactionSortParams.sortOrder);
+
+        // Convert query params to a string
+        const queryString = queryParams.toString();
+
+        // Build the final URL
+        const url = `${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}${queryString ? `&${queryString}` : ""}`;
+
+        const payload = { headers: Authorization_header().headers };
+        setLoader(true);
+
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}`, payload);
+            const response = await axios.get(url, payload);
             setInteractionData(response?.data?.data);
             setLoader(false);
         } catch (error) {
             setLoader(false);
-            console.error("error :", error);
+            console.error("Error:", error);
         }
     };
-
     useEffect(() => {
         getAllInteractions();
-    }, [caseId, projectId, interactionSortParams]);
+    }, [caseId, projectId]);
 
     useEffect(() => {
         setRowsPerPage(5);
@@ -285,53 +317,42 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
             setIsCaseFilterApplied(false);
         }
     };
-
-    let projectsOptions;
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
-            caseFilterState.company?.length > 0 ||
-            caseFilterState.spocName?.length > 0 ||
-            caseFilterState.spocEmail?.length > 0 ||
-            caseFilterState.accountingYear?.length > 0 ||
-            caseFilterState.totalefforts?.length > 0 ||
-            caseFilterState.rndExpense?.length > 0 ||
-            caseFilterState.rndPotential?.length > 0;
+            caseFilterState.projectId?.length > 0 ||
+            caseFilterState.caseId?.length > 0 ||
+            caseFilterState.projectNames?.length > 0 ||
+            caseFilterState.status?.length > 0 ||
+            caseFilterState.sentTo?.length > 0 ||
+            caseFilterState.caseProjectCodes?.length > 0;
+
+        let options = {};
 
         if (shouldFetchWithFiltersProjects) {
-            projectsOptions = {
-                ...(caseFilterState.companyId?.length > 0 && {
-                    companyIds: caseFilterState.companyId,
+            options = {
+                ...(caseFilterState.caseId?.length > 0 && {
+                    caseId: caseFilterState.caseId,
                 }),
-                ...(caseFilterState.spocName?.length > 0 && {
-                    spocName: caseFilterState.spocName,
+                ...(caseFilterState.projectId?.length > 0 && {
+                    projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.spocEmail?.length > 0 && {
-                    spocEmail: caseFilterState.spocEmail,
+                ...(caseFilterState.projectNames?.length > 0 && {
+                    projectNames: caseFilterState.projectNames,
                 }),
-                ...(caseFilterState.accountingYear?.length > 0 && {
-                    accountingYear: caseFilterState.accountingYear,
+                ...(caseFilterState.caseProjectCodes?.length > 0 && {
+                    caseProjectCodes: caseFilterState.caseProjectCodes,
                 }),
-                ...(caseFilterState.totalefforts && {
-                    minTotalExpense: caseFilterState.totalefforts[0],
+                ...(caseFilterState.status?.length > 0 && {
+                    status: caseFilterState.status,
                 }),
-                ...(caseFilterState.totalefforts && {
-                    maxTotalExpense: caseFilterState.totalefforts[1],
-                }),
-                ...(caseFilterState.rndExpense && {
-                    minRnDExpense: caseFilterState.rndExpense[0],
-                }),
-                ...(caseFilterState.rndExpense && {
-                    maxRnDExpense: caseFilterState.rndExpense[1],
-                }),
-                ...(caseFilterState.rndPotential && {
-                    minRnDPotential: caseFilterState.rndPotential[0],
-                }),
-                ...(caseFilterState.rndPotential && {
-                    maxRnDPotential: caseFilterState.rndPotential[1],
+                ...(caseFilterState.sentTo?.length > 0 && {
+                    sentTo: caseFilterState.sentTo,
                 }),
             };
         }
-    }, [caseFilterState]);
+        getAllInteractions(options);
+
+    }, [caseFilterState, interactionSortParams]);
 
     const applyFiltersAndFetch = (filters) => {
         if (areFiltersApplied(appliedFilters)) {
@@ -367,8 +388,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(caseFilterState?.caseProjectNames)) {
-            if (caseFilterState.caseProjectNames.some(caseProjectNames => caseProjectNames?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.projectNames)) {
+            if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
                 count += 1;
             }
         }
