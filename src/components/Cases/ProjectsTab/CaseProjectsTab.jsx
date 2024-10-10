@@ -158,513 +158,440 @@ const styleConstants = {
   },
 };
 
-  const tableData = {
-    columns: [
-      "Project Name",
-      "Project ID",
-      "Project Manager",
-      "SPOC Name",
-      "SPOC Email",
-      "Total Efforts(Hrs)",
-      `Total R&D Cost`,
-      "Total R&D Efforts(Hrs)",
-      "Total R&D Cost",
-      "Action"
-    ],
-    rows: [
-      {
-        id: 1,
-        projectId: "",
-        timesheet: "",
-        month: "",
-        rndHours: "",
-        hourlyRate: "",
-        rndExpense: "",
-      },
-    ],
+const tableData = {
+  columns: [
+    "Project ID",
+    "Project Name",
+    "Project Code",
+    "SPOC Name",
+    "SPOC Email",
+    `Total Expense`,
+    "R&D Expense",
+    "R&D Potential (%)"
+  ],
+  rows: [
+    {
+      id: 1,
+      projectId: "",
+      timesheet: "",
+      month: "",
+      rndHours: "",
+      hourlyRate: "",
+      rndExpense: "",
+    },
+  ],
+};
+
+const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, documentType = "" }) => {
+  const { fetchFilterProjectsList } = useContext(CaseContext);
+  const [search, setSearch] = useState("");
+  const [filteredProject, setFilteredProject] = useState([]);
+  const [caseProject, setCaseProjects] = useState(null);
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(5);
+  const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(true);
+  const { detailedCase, caseProjects } = useContext(CaseContext);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
+  const [flagModalOpen, setFlagModalOpen] = useState(false);
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
+  const {
+    projectFilterState,
+    setCurrentState,
+    currentState,
+  } = useContext(ProjectContext);
+
+  const fetchSortParams = ({ sortField, sortOrder }) => {
+    setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
+  }
+
+  const handleFlagModalClose = () => {
+    setFlagModalOpen(false);
   };
 
-  const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, documentType = "" }) => {
-    const [search, setSearch] = useState("");
-    const [filteredProject, setFilteredProject] = useState([]);
-    const [caseProject, setCaseProjects] = useState(null);
-    const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
-    const [loading, setLoading] = useState(false);
-    const [open, setOpen] = useState(true);
-    const { detailedCase, caseProjects } = useContext(CaseContext);
-    const [anchorEl, setAnchorEl] = useState(null);
-    const [selectedIndex, setSelectedIndex] = useState(null);
-    const [modalOpen, setModalOpen] = useState(false);
-    const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
-    const [flagModalOpen, setFlagModalOpen] = useState(false);
-    const [filterClicked, setFilterClicked] = useState(false);
-    const [drawerOpen, setDrawerOpen] = useState(false);
-    const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-    const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
-    const {
-      projectFilterState,
-      setCurrentState,
-      currentState,
-      setProjectFilterState,
-      triggerProjectClearFilters,
-      setIsProjectFilterApplied,
-    } = useContext(ProjectContext);
+  const handleFlagModalOpen = () => {
+    setFlagModalOpen(true);
+  }
 
-    const fetchSortParams = ({ sortField, sortOrder }) => {
-      setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
-    }
+  const handleSubmenuClick = (event, index) => {
+    setAnchorEl(event.currentTarget);
+    setSelectedIndex(index);
+  };
 
-    const handleFlagModalClose = () => {
-      setFlagModalOpen(false);
-    };
+  const handleAnchorClose = () => {
+    setAnchorEl(null);
+    setSelectedIndex(null);
+  };
 
-    const handleFlagModalOpen = () => {
-      setFlagModalOpen(true);
-    }
+  const fetchAddedCaseProjects = async (filters = {}) => {
+    setLoading(true);
+    setCaseProjects([]);
 
-    const handleSubmenuClick = (event, index) => {
-      setAnchorEl(event.currentTarget);
-      setSelectedIndex(index);
-    };
+    const payload = { headers: Authorization_header().headers };
 
-    const handleAnchorClose = () => {
-      setAnchorEl(null);
-      setSelectedIndex(null);
-    };
+    try {
+      if (company) {
+        const queryParams = new URLSearchParams();
 
-    const fetchAddedCaseProjects = async () => {
-      setLoading(true);
-      setCaseProjects([]);
-
-      const payload = {headers: Authorization_header().headers};
-
-      if(projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
-        const params = {sortField: projectSortParams?.sortField, sortOrder: projectSortParams?.sortOrder};
-        payload.params = params;
-      }
-
-      try {
-        if (company) {
-          const queryParams = new URLSearchParams();
-          if (detailedCase?.caseId) queryParams.append("caseId", `"${detailedCase.caseId}"`);
-          const queryString = queryParams.toString();
-
-          const response = await axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`, payload
-          );
-          setCaseProjects(response?.data?.data?.list || []);
-          setLoading(false);
-        } else {
-          console.error("CaseId not available in data object");
-          setLoading(false);
-          setCaseProjects([]);
+        if (detailedCase?.caseId) queryParams.append("caseId", `"${detailedCase.caseId}"`);
+        if (filters.projectNames && filters.projectNames.length > 0) {
+          queryParams.append("projectNames", JSON.stringify(filters.projectNames));
         }
-      } catch (error) {
-        console.error(error);
+        if (filters.spocName?.length) queryParams.append("caseSpocNames", JSON.stringify(filters.spocName));
+        if (filters.spocEmail?.length) queryParams.append("caseSpocEmails", JSON.stringify(filters.spocEmail));
+        if (filters.minTotalExpense != null && filters.minTotalExpense > 0)
+          queryParams.append("minTotalExpense", filters.minTotalExpense);
+        if (filters.maxTotalExpense != null && filters.maxTotalExpense < 2000000)
+          queryParams.append("maxTotalExpense", filters.maxTotalExpense);
+        if (filters.minRnDExpense != null && filters.minRnDExpense > 0)
+          queryParams.append("minRnDExpense", filters.minRnDExpense);
+        if (filters.maxRnDExpense != null && filters.maxRnDExpense < 2000000)
+          queryParams.append("maxRnDExpense", filters.maxRnDExpense);
+        if (filters.minRnDPotential != null && filters.minRnDPotential > 0)
+          queryParams.append("minRnDPotential", filters.minRnDPotential);
+        if (filters.maxRnDPotential != null && filters.maxRnDPotential < 100)
+          queryParams.append("maxRnDPotential", filters.maxRnDPotential);
+
+        if (projectSortParams?.sortField) queryParams.append("sortField", projectSortParams.sortField);
+        if (projectSortParams?.sortOrder) queryParams.append("sortOrder", projectSortParams.sortOrder);
+
+        const queryString = queryParams.toString();
+        const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`;
+
+        const response = await axios.get(url, payload);
+        setCaseProjects(response?.data?.data?.list || []);
+        setLoading(false);
+      } else {
+        console.error("CaseId not available in data object");
         setLoading(false);
         setCaseProjects([]);
       }
+    } catch (error) {
+      console.error(error);
+      setLoading(false);
+      setCaseProjects([]);
+    }
+  };
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState.companyIds?.length > 0 ||
+      projectFilterState.projectNames?.length > 0 ||
+      projectFilterState.spocName?.length > 0 ||
+      projectFilterState.spocEmail?.length > 0 ||
+      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.totalefforts?.length > 0 ||
+      projectFilterState.rndExpense?.length > 0 ||
+      projectFilterState.rndPotential?.length > 0;
+
+    let options = {
+      ...(projectFilterState.companyId?.length > 0 && { client: projectFilterState.companyId }),
+      ...(projectFilterState.projectNames?.length > 0 && { projectNames: projectFilterState.projectNames }),
+      ...(projectFilterState.spocName?.length > 0 && { spocName: projectFilterState.spocName }),
+      ...(projectFilterState.spocEmail?.length > 0 && { spocEmail: projectFilterState.spocEmail }),
+      ...(projectFilterState.totalefforts && { minTotalExpense: projectFilterState.totalefforts[0] }),
+      ...(projectFilterState.totalefforts && { maxTotalExpense: projectFilterState.totalefforts[1] }),
+      ...(projectFilterState.rndExpense && { minRnDExpense: projectFilterState.rndExpense[0] }),
+      ...(projectFilterState.rndExpense && { maxRnDExpense: projectFilterState.rndExpense[1] }),
+      ...(projectFilterState.rndPotential && { minRnDPotential: projectFilterState.rndPotential[0] }),
+      ...(projectFilterState.rndPotential && { maxRnDPotential: projectFilterState.rndPotential[1] }),
     };
 
-    const clearFilters = () => {
-      if (page === "project") {
-        setProjectFilterState({
-          companyId: [],
-          spocName: [],
-          spockEmail: [],
-          accountingYear: [],
-          accYear: [],
-          company: [],
-          totalefforts: [0, null],
-          rndExpense: [0, null],
-          rndPotential: [0, null],
-        });
-        onApplyFilters({});
-        triggerProjectClearFilters();
-        setIsProjectFilterApplied(false);
-      }
-    };
+    fetchAddedCaseProjects(options);
+  }, [currentState, projectSortParams]);
 
-    let projectsOptions;
-    useEffect(() => {
-      const shouldFetchWithFiltersProjects =
-        projectFilterState.company?.length > 0 ||
-        projectFilterState.spocName?.length > 0 ||
-        projectFilterState.spocEmail?.length > 0 ||
-        projectFilterState.accountingYear?.length > 0 ||
-        projectFilterState.totalefforts?.length > 0 ||
-        projectFilterState.rndExpense?.length > 0 ||
-        projectFilterState.rndPotential?.length > 0;
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchAddedCaseProjects(filters);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
+  const appliedFilters = {
+    company: projectFilterState.company,
+  };
+  const handleRemoveProject = async (projectId) => {
+    try {
+      const response = await axios.put(
+        `${BaseURL}/api/v1/case/${localStorage.getItem(
+          "userid"
+        )}/projects/${projectId}/remove`, {}, Authorization_header()
+      );
+      if (response?.data?.success) fetchAddedCaseProjects();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
-      if (shouldFetchWithFiltersProjects) {
-        projectsOptions = {
-          ...(projectFilterState.companyId?.length > 0 && {
-            companyIds: projectFilterState.companyId,
-          }),
-          ...(projectFilterState.spocName?.length > 0 && {
-            spocName: projectFilterState.spocName,
-          }),
-          ...(projectFilterState.spocEmail?.length > 0 && {
-            spocEmail: projectFilterState.spocEmail,
-          }),
-          ...(projectFilterState.accountingYear?.length > 0 && {
-            accountingYear: projectFilterState.accountingYear,
-          }),
-          ...(projectFilterState.totalefforts && {
-            minTotalExpense: projectFilterState.totalefforts[0],
-          }),
-          ...(projectFilterState.totalefforts && {
-            maxTotalExpense: projectFilterState.totalefforts[1],
-          }),
-          ...(projectFilterState.rndExpense && {
-            minRnDExpense: projectFilterState.rndExpense[0],
-          }),
-          ...(projectFilterState.rndExpense && {
-            maxRnDExpense: projectFilterState.rndExpense[1],
-          }),
-          ...(projectFilterState.rndPotential && {
-            minRnDPotential: projectFilterState.rndPotential[0],
-          }),
-          ...(projectFilterState.rndPotential && {
-            maxRnDPotential: projectFilterState.rndPotential[1],
-          }),
-        };
-      }
-    }, [projectFilterState]);
-
-    useEffect(() => {
-      const shouldFetchWithFiltersProjects =
-        projectFilterState.companyIds?.length > 0 ||
-        projectFilterState.spocName?.length > 0 ||
-        projectFilterState.spocEmail?.length > 0 ||
-        projectFilterState.accountingYear?.length > 0 ||
-        projectFilterState.totalefforts?.length > 0 ||
-        projectFilterState.rndExpense?.length > 0 ||
-        projectFilterState.rndPotential?.length > 0;
-
-      if (shouldFetchWithFiltersProjects) {
-        let options = {
-          ...(projectFilterState.companyId?.length > 0 && {
-            client: projectFilterState.companyId,
-          }),
-          ...(projectFilterState.accountingYear?.length > 0 && {
-            accountingYear: projectFilterState.accountingYear,
-          }),
-          ...(projectFilterState.spocName?.length > 0 && {
-            spocName: projectFilterState.spocName,
-          }),
-          ...(projectFilterState.spocEmail?.length > 0 && {
-            spocEmail: projectFilterState.spocEmail,
-          }),
-          ...(projectFilterState.totalefforts && {
-            minTotalExpense: projectFilterState.totalefforts[0],
-          }),
-          ...(projectFilterState.totalefforts && {
-            maxTotalExpense: projectFilterState.totalefforts[1],
-          }),
-          ...(projectFilterState.rndExpense && {
-            minRnDExpense: projectFilterState.rndExpense[0],
-          }),
-          ...(projectFilterState.rndExpense && {
-            maxRnDExpense: projectFilterState.rndExpense[1],
-          }),
-          ...(projectFilterState.rndPotential && {
-            minRnDPotential: projectFilterState.rndPotential[0],
-          }),
-          ...(projectFilterState.rndPotential && {
-            maxRnDPotential: projectFilterState.rndPotential[1],
-          }),
-        };
-        fetchAddedCaseProjects(options);
-      } else {
-        fetchAddedCaseProjects();
-      }
-    }, [currentState]);
-
-    const applyFiltersAndFetch = (filters) => {
-      if (areFiltersApplied(appliedFilters)) {
-        fetchAddedCaseProjects(filters);
-      } else {
-        toast.error("Please select at least one filter.");
-      }
-    };
-
-    const appliedFilters = {
-      company: projectFilterState.company,
-    };
-    const handleRemoveProject = async (projectId) => {
-      try {
-        const response = await axios.put(
-          `${BaseURL}/api/v1/case/${localStorage.getItem(
-            "userid"
-          )}/projects/${projectId}/remove`, {}, Authorization_header()
-        );
-        if (response?.data?.success) fetchAddedCaseProjects();
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    const handleFlagProject = async (projectId, caseFlag) => {
-      try {
-        const response = await axios.post(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseFlag`,
-          {
-            projectId: projectId,
-            caseId: detailedCase?.caseId,
-            caseFlag: !caseFlag,
-          }, Authorization_header()
-        );
-        fetchAddedCaseProjects();
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    useEffect(() => {
-      setPage(0);
+  const handleFlagProject = async (projectId, caseFlag) => {
+    try {
+      const response = await axios.post(
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/caseFlag`,
+        {
+          projectId: projectId,
+          caseId: detailedCase?.caseId,
+          caseFlag: !caseFlag,
+        }, Authorization_header()
+      );
       fetchAddedCaseProjects();
-    }, [detailedCase?.caseId, projectSortParams]);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
-    const handleFilterClick = () => {
-      setFilterClicked(!filterClicked);
-      setDrawerOpen(!drawerOpen);
-      setFilterPanelOpen(!filterPanelOpen);
-    };
+  useEffect(() => {
+    setPage(0);
+    // fetchAddedCaseProjects();
+    // fetchFilterProjectsList();
+  }, [detailedCase?.caseId]);
 
-    const handleFilterPanelClose = () => {
-      setFilterPanelOpen(false);
-      setTimeout(() => {
-        setDrawerOpen(false);
-        setFilterClicked(false);  // Reset the table movement after drawer closes
-      }, 0);  // Timeout to match the drawer's closing transition duration
-    };
+  const handleFilterClick = () => {
+    setFilterClicked(!filterClicked);
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
 
-    const handleFilterClose = () => {
-      setFilterPanelOpen(false);
-    };
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setTimeout(() => {
+      setDrawerOpen(false);
+      setFilterClicked(false);  // Reset the table movement after drawer closes
+    }, 0);  // Timeout to match the drawer's closing transition duration
+  };
 
-    const countActiveFilters = () => {
-      let count = 0;
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
 
-      // Count selected companies if any
-      if (projectFilterState?.company?.length > 0) count += 1;
+  const countActiveFilters = () => {
+    let count = 0;
 
-      // Count selected accounting years if any
-      if (projectFilterState?.accYear?.length > 0) count += 1;
+    // Count selected companies if any
+    if (projectFilterState?.company?.length > 0) count += 1;
 
-      // Ensure spocName is an array and count non-empty names
-      if (Array.isArray(projectFilterState?.spocName)) {
-        if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
-          count += 1;
-        }
+    // Count selected accounting years if any
+    if (Array.isArray(projectFilterState?.projectNames)) {
+      if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        count += 1;
       }
+    }
 
-      // Ensure spocEmail is an array and count non-empty emails
-      if (Array.isArray(projectFilterState?.spocEmail)) {
-        if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
-          count += 1;
-        }
+    // Ensure spocName is an array and count non-empty names
+    if (Array.isArray(projectFilterState?.spocName)) {
+      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        count += 1;
       }
+    }
 
-      // Count total expenses greater than 0
-      if (Array.isArray(projectFilterState?.totalefforts)) {
-        if (projectFilterState.totalefforts.some(expense => expense > 0)) {
-          count += 1;
-        }
+    // Ensure spocEmail is an array and count non-empty emails
+    if (Array.isArray(projectFilterState?.spocEmail)) {
+      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        count += 1;
       }
+    }
 
-      // Count rnd expenses greater than 0
-      if (Array.isArray(projectFilterState?.rndExpense)) {
-        if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-          count += 1;
-        }
+    // Count total expenses greater than 0
+    if (Array.isArray(projectFilterState?.totalefforts)) {
+      if (projectFilterState.totalefforts.some(expense => expense > 0)) {
+        count += 1;
       }
+    }
 
-      // Count rnd potential greater than 0
-      if (Array.isArray(projectFilterState?.rndPotential)) {
-        if (projectFilterState.rndPotential.some(potential => potential > 0)) {
-          count += 1;
-        }
+    // Count rnd expenses greater than 0
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        count += 1;
       }
+    }
 
-      return count;
-    };
-
-    useEffect(() => {
-      if (caseProjects) {
-        const searchText = search?.trim();
-        const filteredData = caseProjects?.filter(
-          (task) =>
-            task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
-            task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
-            task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
-            task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
-        );
-        setFilteredProject(filteredData);
-        setPage(0);
+    // Count rnd potential greater than 0
+    if (Array.isArray(projectFilterState?.rndPotential)) {
+      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        count += 1;
       }
-    }, [caseProjects, search]);
+    }
 
-    useEffect(() => {
-      if (caseProject) {
-        const searchText = search?.trim();
-        const filteredData = caseProject?.filter(
-          (task) =>
-            task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
-            task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
-            task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
-            task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
-        );
-        setFilteredProject(filteredData);
-        setPage(0);
-      }
-    }, [caseProject, search]);
+    return count;
+  };
 
-    const handleChangePage = (event, newPage) => {
-      setPage(newPage);
-    };
-
-    const handleChangeRowsPerPage = (event) => {
-      setRowsPerPage(parseInt(event.target.value, 10));
+  useEffect(() => {
+    if (caseProjects) {
+      const searchText = search?.trim();
+      const filteredData = caseProjects?.filter(
+        (task) =>
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
+      );
+      setFilteredProject(filteredData);
       setPage(0);
-    };
+    }
+  }, [caseProjects, search]);
 
-    const handleModalClose = () => {
-      setOpen(!open);
-    };
+  useEffect(() => {
+    if (caseProject) {
+      const searchText = search?.trim();
+      const filteredData = caseProject?.filter(
+        (task) =>
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
+      );
+      setFilteredProject(filteredData);
+      setPage(0);
+    }
+  }, [caseProject, search]);
 
-    const handleModalClose1 = () => {
-      setModalOpen(false);
-    };
-    return (
-      <>
-        <CaseAddProjectModal
-          open={open}
-          company={company}
-          handleClose={handleModalClose}
-          fetchAddedCaseProjects={fetchAddedCaseProjects}
-          fetchCompanyProjects={fetchCompanyProjects}
-          currencySymbol={currencySymbol}
-          currency={currency}
-        />
-        <Paper
-          sx={{ ...styles.paperStyle, ...(!open ? { display: "none" } : {}) }}
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+
+  const handleModalClose = () => {
+    setOpen(!open);
+  };
+
+  const handleModalClose1 = () => {
+    setModalOpen(false);
+  };
+  return (
+    <>
+      <CaseAddProjectModal
+        open={open}
+        company={company}
+        handleClose={handleModalClose}
+        fetchAddedCaseProjects={fetchAddedCaseProjects}
+        fetchCompanyProjects={fetchCompanyProjects}
+        currencySymbol={currencySymbol}
+        currency={currency}
+      />
+      <Paper
+        sx={{ ...styles.paperStyle, ...(!open ? { display: "none" } : {}) }}
+      >
+        <Box
+          sx={{
+            px: 2,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            margin: "0.3rem 0.3rem",
+          }}
         >
-          <Box
-            sx={{
-              px: 2,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              margin: "0.3rem 0.3rem",
-            }}
-          >
-            <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
-                {!(page === "alerts") && (
-                  <Badge
-                    badgeContent={countActiveFilters()}
-                    color="error"
-                    overlap="circular"
-                    sx={{
-                      zIndex: 2,
-                      marginRight: "0px",
-                      '& .MuiBadge-badge': {
-                        minWidth: '10px',
-                        height: '16px',
-                        fontSize: '10px',
-                        paddingLeft: '5',
-                        transform: 'translate(25%, -25%)',
-                        backgroundColor: '#FD5707',
-                      },
-                    }}
-                  >
-                    <HiFilter
-                      style={styleConstants.filterDownloadStyle}
-                      onClick={handleFilterClick}
-                    />
-                  </Badge>
-                )}
-              </Box>
-              <InputLabel sx={styles.label}>Case Projects</InputLabel>
-              <Drawer
-                anchor="left"
-                open={drawerOpen}
-                onClose={handleFilterPanelClose}
-                sx={{
-                  width: '300px',
-                  flexShrink: 0,
-                }}
-                variant="persistent"
-              >
-                {filterPanelOpen && (
-                  <CaseProjectFilters
-                    handleClose={handleFilterPanelClose}
-                    open={filterPanelOpen}
-                    page={page}
-                    documentType={documentType}
-                    onApplyFilters={applyFiltersAndFetch}
-                    style={{ position: 'absolute', left: 0 }}
+          <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+            <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
+              {!(page === "alerts") && (
+                <Badge
+                  badgeContent={countActiveFilters()}
+                  color="error"
+                  overlap="circular"
+                  sx={{
+                    zIndex: 2,
+                    marginRight: "0px",
+                    '& .MuiBadge-badge': {
+                      minWidth: '10px',
+                      height: '16px',
+                      fontSize: '10px',
+                      paddingLeft: '5',
+                      transform: 'translate(25%, -25%)',
+                      backgroundColor: '#FD5707',
+                    },
+                  }}
+                >
+                  <HiFilter
+                    style={styleConstants.filterDownloadStyle}
+                    onClick={handleFilterClick}
                   />
-                )}
-              </Drawer>
+                </Badge>
+              )}
             </Box>
-            <InputBase
-              type="text"
-              value={search}
-              placeholder="Search..."
-              onChange={(e) => setSearch(e.target.value)}
-              startAdornment={
-                <InputAdornment position="start">
-                  <SearchIcon sx={styles.searchIconStyle} />
-                </InputAdornment>
-              }
+            <InputLabel sx={styles.label}>Case Projects</InputLabel>
+            <Drawer
+              anchor="left"
+              open={drawerOpen}
+              onClose={handleFilterPanelClose}
               sx={{
-                ...styles.inputBase,
-                width: "30%",
-                alignItems: "right",
-                mr: -32,
+                width: '300px',
+                flexShrink: 0,
               }}
-            />
-            <Box sx={{ display: "flex", gap: "2rem" }}>
-              <Button
-                variant="contained"
-                sx={styles.uploadButtonStyle}
-                onClick={() => handleModalClose()}
-              >
-                + Projects
-              </Button>
-            </Box>
+              variant="persistent"
+            >
+              {filterPanelOpen && (
+                <CaseProjectFilters
+                  handleClose={handleFilterPanelClose}
+                  open={filterPanelOpen}
+                  page={page}
+                  documentType={documentType}
+                  onApplyFilters={applyFiltersAndFetch}
+                  style={{ position: 'absolute', left: 0 }}
+                />
+              )}
+            </Drawer>
           </Box>
-          <Box
+          <InputBase
+            type="text"
+            value={search}
+            placeholder="Search..."
+            onChange={(e) => setSearch(e.target.value)}
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styles.searchIconStyle} />
+              </InputAdornment>
+            }
             sx={{
-              flexGrow: 1,
-              marginLeft: drawerOpen ? '300px' : '0',
-              px: 2,
+              ...styles.inputBase,
+              width: "30%",
+              alignItems: "right",
+              mr: -32,
             }}
-          >
-            <TableContainer sx={{
-              maxHeight: "82vh",
-              overflowY: "auto",
-              borderTopLeftRadius: "20px",
-              height: 300,
-            }}>
-              <Table stickyHeader aria-label="simple table">
-                {/* <TableHead>
+          />
+          <Box sx={{ display: "flex", gap: "2rem" }}>
+            <Button
+              variant="contained"
+              sx={styles.uploadButtonStyle}
+              onClick={() => handleModalClose()}
+            >
+              + Projects
+            </Button>
+          </Box>
+        </Box>
+        <Box
+          sx={{
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '300px' : '0',
+            px: 2,
+          }}
+        >
+          <TableContainer sx={{
+            maxHeight: "82vh",
+            overflowY: "auto",
+            borderTopLeftRadius: "20px",
+            height: 300,
+          }}>
+            <Table stickyHeader aria-label="simple table">
+              {/* <TableHead>
                 <TableRow sx={styles?.headerRowStyle}>
                   <TableCell
                     sx={{
@@ -759,55 +686,55 @@ const styleConstants = {
                   </TableCell>
                 </TableRow>
               </TableHead> */}
-                <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
-                <TableBody>
-                  {filteredProject
-                    ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    ?.map((row, rowIndex) => {
-                      return (
-                        <TableRow
-                          hover
-                          tabIndex={-1}
-                          key={row?.projectId + row?.FirstName}
-                          sx={{
-                            cursor: "pointer",
-                            backgroundColor: row?.flag ? "#F4C4AE" : "",
-                          }}
-                        >
-                          <ProjectTableCell
-                            id={row?.projectId}
-                            name={`${row?.projectId || ""}`}
-                          />
-                          <ProjectTableCell
-                            id={row?.projectId}
-                            name={`${row?.projectName}`}
-                          />
-                          <ProjectTableCell
-                            id={row?.projectId}
-                            name={`${row?.projectCode || ""}`}
-                          />
-                          <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                            {(row?.spocName || "")}
-                          </TableCell>
-                          <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                            {(row?.spocEmail || "")}
-                          </TableCell>
-                          {/* <TableCell sx={styles?.cellStyle}>
+              <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
+              <TableBody>
+                {filteredProject
+                  ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                  ?.map((row, rowIndex) => {
+                    return (
+                      <TableRow
+                        hover
+                        tabIndex={-1}
+                        key={row?.projectId + row?.FirstName}
+                        sx={{
+                          cursor: "pointer",
+                          backgroundColor: row?.flag ? "#F4C4AE" : "",
+                        }}
+                      >
+                        <ProjectTableCell
+                          id={row?.projectId}
+                          name={`${row?.projectId || ""}`}
+                        />
+                        <ProjectTableCell
+                          id={row?.projectId}
+                          name={`${row?.projectName}`}
+                        />
+                        <ProjectTableCell
+                          id={row?.projectId}
+                          name={`${row?.projectCode || ""}`}
+                        />
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {(row?.spocName || "")}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {(row?.spocEmail || "")}
+                        </TableCell>
+                        {/* <TableCell sx={styles?.cellStyle}>
                           {row?.totalefforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalefforts) : ""}
                         </TableCell> */}
-                          <TableCell sx={styles?.cellCurrencyStyle}>
-                            {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts) : ""}
-                          </TableCell>
-                          {/* <TableCell sx={styles?.cellStyle}>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts) : ""}
+                        </TableCell>
+                        {/* <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDEfforts) : ""}
                         </TableCell> */}
-                          <TableCell sx={styles?.cellCurrencyStyle}>
-                            {row?.rndExpense ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndExpense) : ""}
-                          </TableCell>
-                          <TableCell sx={styles?.cellCurrencyStyle}>
-                            {row?.rndPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndPotential) : ""}
-                          </TableCell>
-                          {/* <TableCell sx={styles?.cellStyle}>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.rndExpense ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndExpense) : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.rndPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndPotential) : ""}
+                        </TableCell>
+                        {/* <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon
                             sx={{
                               color: "#9F9F9F",
@@ -842,51 +769,51 @@ const styleConstants = {
                             </MenuItem>
                           </Menu>
                         </TableCell> */}
-                        </TableRow>
-                      );
-                    })}
-                </TableBody>
-              </Table>
-              {loading && (
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    marginTop: "50px",
-                    minHeight: "380px",
-                  }}
-                >
-                  <CircularProgress sx={{ color: "#00A398" }} />
-                </div>
-              )}
-              {filteredProject.length === 0 && (
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    marginTop: "50px",
-                    minHeight: "380px",
-                  }}
-                >
-                  No projects found.
-                </div>
-              )}
-            </TableContainer>
-            <TablePagination
-              rowsPerPageOptions={[5, 10, 25]}
-              component="div"
-              count={filteredProject?.length}
-              rowsPerPage={rowsPerPage}
-              page={page}
-              onPageChange={handleChangePage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-            />
-          </Box>
-          {/* <FlagProjectsModal open={flagModalOpen} handleClose={handleFlagModalClose} /> */}
-          <Toaster />
-        </Paper>
-      </>
-    );
-  };
+                      </TableRow>
+                    );
+                  })}
+              </TableBody>
+            </Table>
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+            {filteredProject.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No projects found.
+              </div>
+            )}
+          </TableContainer>
+          <TablePagination
+            rowsPerPageOptions={[5, 10, 25]}
+            component="div"
+            count={filteredProject?.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
+        </Box>
+        {/* <FlagProjectsModal open={flagModalOpen} handleClose={handleFlagModalClose} /> */}
+        <Toaster />
+      </Paper>
+    </>
+  );
+};
 
 export default CaseProjectsTab;

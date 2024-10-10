@@ -2,11 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
 import PropTypes from 'prop-types';
 
-function ProjectSelector({ caseProjectNames = [], caseProjectNamesList = [], setCaseProjectNames }) {
+function ProjectSelector({ projectNames = [], projectNamesList = [], setProjectNames }) {
   const initialHeight = 30;
   const [selectHeight, setSelectHeight] = useState(initialHeight);
 
-  const safeEmployeeRolesList = Array.isArray(caseProjectNamesList) ? caseProjectNamesList : [];
+  const safeEmployeeRolesList = Array.isArray(projectNamesList) ? projectNamesList : [];
 
   const updateHeight = (selectedRoles) => {
     setSelectHeight(selectedRoles.length > 0 ? Math.min(80, initialHeight + selectedRoles.length * 20) : initialHeight);
@@ -14,12 +14,12 @@ function ProjectSelector({ caseProjectNames = [], caseProjectNamesList = [], set
 
   const handleRoleChange = (event) => {
     const selectedRoles = event.target.value || [];
-    setCaseProjectNames(selectedRoles);
+    setProjectNames(selectedRoles);
     updateHeight(selectedRoles);
   };
 
   const handleDelete = (roleToRemove) => () => {
-    setCaseProjectNames((prev) => {
+    setProjectNames((prev) => {
       const updated = prev.filter((role) => role !== roleToRemove);
       updateHeight(updated);
       return updated;
@@ -27,8 +27,8 @@ function ProjectSelector({ caseProjectNames = [], caseProjectNamesList = [], set
   };
 
   useEffect(() => {
-    updateHeight(caseProjectNames);
-  }, [caseProjectNames]);
+    updateHeight(projectNames);
+  }, [projectNames]);
 
   return (
     <FormControl
@@ -43,7 +43,7 @@ function ProjectSelector({ caseProjectNames = [], caseProjectNamesList = [], set
     >
       <Select
         multiple
-        value={caseProjectNames}
+        value={projectNames}
         onChange={handleRoleChange}
         renderValue={(selected) => (
           <Box
@@ -91,9 +91,9 @@ function ProjectSelector({ caseProjectNames = [], caseProjectNamesList = [], set
 }
 
 ProjectSelector.propTypes = {
-  caseProjectNames: PropTypes.arrayOf(PropTypes.string),
-  caseProjectNamesList: PropTypes.arrayOf(PropTypes.string),
-  setCaseProjectNames: PropTypes.func.isRequired,
+  projectNames: PropTypes.arrayOf(PropTypes.string),
+  projectNamesList: PropTypes.arrayOf(PropTypes.string),
+  setProjectNames: PropTypes.func.isRequired,
 };
 
 export default ProjectSelector;

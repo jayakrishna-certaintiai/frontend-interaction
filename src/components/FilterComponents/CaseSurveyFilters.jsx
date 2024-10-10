@@ -184,13 +184,13 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
         fetchFilterProjectsList,
     } = useContext(CaseContext);
     // const [project, setProject] = useState(caseFilterState.project);
-    const [caseProjectNames, setCaseProjectNames] = useState(caseFilterState.caseProjectNames);
+    const [projectNames, setProjectNames] = useState(caseFilterState.projectNames);
     const [caseId, setCaseId] = useState(caseFilterState.caseId);
     const [caseIdList, setCaseIdList] = useState([]);
     const [currentPageProjects, setCurrentPageProjects] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
-    const [caseProjectNameList, setCaseProjectNameList] = useState([]);
+    const [projectNameList, setCaseProjectNameList] = useState([]);
     const [showCaseProjectName, setShowCaseProjectName] = useState(false);
     const [status, setStatus] = useState(caseFilterState.status || []);
     const [statusList, setStatusList] = useState([]);
@@ -308,14 +308,14 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
 
     useEffect(() => {
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        const updatedCaseProjectNameId = caseProjectNameList?.find((proj) => proj?.caseprojectName === caseProjectNames)?.caseProjectNamesId;
+        const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === projectNames)?.caseProjectNamesId;
         const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
         const updatedSentById = sentByList?.find((proj) => proj?.name === sentBy)?.sentById;
         const updatedSentToId = sentToList?.find((proj) => proj?.name === sentTo)?.sentToId;
         setCaseFilterState(prev => ({
             ...prev,
             caseprojectNameId: [updatedCaseProjectNameId],
-            caseProjectNames,
+            projectNames,
             statusId: [updatedStatusId],
             status,
             sentById: [updatedSentById],
@@ -329,7 +329,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
             caseIds: [updateCaseId],
             caseId,
         }));
-    }, [caseId, clientList, caseProjectNames, status, sentBy, sentByList, sentTo, sentToList, caseProjectNameList, statusList, sentStartDate,
+    }, [caseId, clientList, projectNames, status, sentBy, sentByList, sentTo, sentToList, projectNameList, statusList, sentStartDate,
         sentEndDate,
         responseReceivedStartDate,
         responseReceivedEndDate,]);
@@ -368,7 +368,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
     useEffect(() => {
         if (clearCaseFilterTrigger) {
             // setProject([]);
-            setCaseProjectNames([]);
+            setProjectNames([]);
             setSentStartDate([]);
             setSentEndDate([]);
             setResponseReceivedStartDate([]);
@@ -382,7 +382,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
                 projectId: [],
                 caseId: [],
                 // project: [],
-                caseProjectNames: [],
+                projectNames: [],
                 status: [],
                 sentBy: [],
                 sentTo: [],
@@ -414,14 +414,14 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.caseProjectNames?.length > 0 ||
+            caseFilterState.projectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.sentBy?.length > 0 ||
             caseFilterState.sentTo?.length > 0 ||
-            caseFilterState.accountingYear?.length > 0 ||
-            caseFilterState.totalefforts?.length > 0 ||
-            caseFilterState.rndExpense?.length > 0 ||
-            caseFilterState.rndPotential?.length > 0;
+            caseFilterState.sentStartDate?.length > 0 ||
+            caseFilterState.sentEndDate?.length > 0 ||
+            caseFilterState.responseReceivedStartDate?.length > 0 ||
+            caseFilterState.responseReceivedEndDate?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
                 ...(caseFilterState.caseId?.length > 0 && {
@@ -430,8 +430,8 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.caseProjectNames?.length > 0 && {
-                    caseProjectNames: caseFilterState.caseProjectNames,
+                ...(caseFilterState.projectNames?.length > 0 && {
+                    projectNames: caseFilterState.projectNames,
                 }),
                 ...(caseFilterState.status?.length > 0 && {
                     status: caseFilterState.status,
@@ -442,6 +442,18 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
                 ...(caseFilterState.sentTo?.length > 0 && {
                     sentTo: caseFilterState.sentTo,
                 }),
+                ...(caseFilterState.sentStartDate?.length > 0 && {
+                    sentStartDate: caseFilterState.sentStartDate,
+                }),
+                ...(caseFilterState.sentEndDate?.length > 0 && {
+                    sentEndDate: caseFilterState.sentEndDate,
+                }),
+                ...(caseFilterState.responseReceivedStartDate?.length > 0 && {
+                    responseReceivedStartDate: caseFilterState.responseReceivedStartDate,
+                }),
+                ...(caseFilterState.responseReceivedEndDate?.length > 0 && {
+                    responseReceivedEndDate: caseFilterState.responseReceivedEndDate,
+                }),
             };
         }
     }, [caseFilterState]);
@@ -449,7 +461,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
     const clearFilters = () => {
         // setStartDate('');
         // setEndDate('');
-        setCaseProjectNames([]);
+        setProjectNames([]);
         setStatus([]);
         setSentBy([]);
         setSentTo([]);
@@ -459,7 +471,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
         setCaseFilterState({
             projectId: [],
             // project: [],
-            caseProjectNames: [],
+            projectNames: [],
             status: [],
             sentBy: [],
             sentTo: [],
@@ -480,7 +492,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
     const applyFilters = () => {
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
-            ...(caseProjectNames?.length > 0 && { caseProjectNames }),
+            ...(projectNames?.length > 0 && { projectNames }),
             ...(status?.length > 0 && { status }),
             ...(sentBy?.length > 0 && { sentBy }),
             ...(sentTo?.length > 0 && { sentTo }),
@@ -611,7 +623,7 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
                                                                         setShowCaseProjectName(true);
                                                                     } else {
                                                                         setShowCaseProjectName(false);
-                                                                        setCaseProjectNames([]);
+                                                                        setProjectNames([]);
                                                                     }
                                                                 } else if (field.label === "Status") {
                                                                     if (e.target.checked) {
@@ -669,9 +681,9 @@ function CaseSurveyFilters({ open, handleClose, projectData, page, onApplyFilter
                                             {field.label === 'Project Name' && (
                                                 <Collapse in={showCaseProjectName}>
                                                     <ProjectSelector
-                                                        caseProjectNames={caseProjectNames}
-                                                        caseProjectNamesList={caseProjectNameList}
-                                                        setCaseProjectNames={setCaseProjectNames} />
+                                                        projectNames={projectNames}
+                                                        projectNamesList={projectNameList}
+                                                        setProjectNames={setProjectNames} />
                                                 </Collapse>
                                             )}
                                             {/* {field.label === 'Project Name' && (

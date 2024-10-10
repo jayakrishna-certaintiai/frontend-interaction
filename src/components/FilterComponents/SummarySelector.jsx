@@ -159,17 +159,17 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
         detailedCase,
         getSummaryListing,
     } = useContext(CaseContext);
-    const [caseProjectNames, setCaseProjectNames] = useState(caseFilterState.caseProjectNames);
+    const [projectNames, setProjectNames] = useState(caseFilterState.projectNames);
     const [showCreatedOn, setShowCreatedON] = useState(caseFilterState.createdOn);
     const [caseId, setCaseId] = useState(caseFilterState.caseId);
     const [caseIdList, setCaseIdList] = useState([]);
     const [currentPageProjects, setCurrentPageProjects] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
-    const [caseProjectNameList, setCaseProjectNameList] = useState([]);
+    const [projectNameList, setCaseProjectNameList] = useState([]);
     const [showCaseProjectName, setShowCaseProjectName] = useState(false);
-    const [caseProjectCodes, setCaseProjectCodes] = useState(caseFilterState.caseProjectCodes || []);
-    const [caseProjectCodesList, setCaseProjectCodesList] = useState([]);
+    const [projectCodes, setProjectCodes] = useState(caseFilterState.projectCodes || []);
+    const [projectCodesList, setCaseProjectCodesList] = useState([]);
     const [showCaseProjectCodes, setShowCaseProjectCodes] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
@@ -260,15 +260,15 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
 
     useEffect(() => {
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        const updatedCaseProjectNameId = caseProjectNameList?.find((proj) => proj?.caseprojectName === caseProjectNames)?.caseProjectNamesId;
-        const updatedCaseProjectCodesId = caseProjectCodesList?.find((proj) => proj?.name === caseProjectCodes)?.caseProjectCodesId;
+        const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === projectNames)?.caseProjectNamesId;
+        const updatedCaseProjectCodesId = projectCodesList?.find((proj) => proj?.name === projectCodes)?.caseProjectCodesId;
         const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
         setCaseFilterState(prev => ({
             ...prev,
             caseprojectNameId: [updatedCaseProjectNameId],
-            caseProjectNames,
+            projectNames,
             caseProjectCodesId: [updatedCaseProjectCodesId],
-            caseProjectCodes,
+            projectCodes,
             createdOnStartDate,
             createdOnEndDate,
             caseIds: [updateCaseId],
@@ -276,7 +276,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             statusId: [updatedStatusId],
             status,
         }));
-    }, [caseId, caseProjectNames, caseProjectCodes, status, statusList, caseProjectNameList, caseProjectCodesList, createdOnStartDate, createdOnEndDate,]);
+    }, [caseId, projectNames, projectCodes, status, statusList, projectNameList, projectCodesList, createdOnStartDate, createdOnEndDate,]);
 
     const fetchFilterSurveyList = async () => {
         try {
@@ -300,18 +300,18 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
 
     useEffect(() => {
         if (clearCaseFilterTrigger) {
-            setCaseProjectNames([]);
+            setProjectNames([]);
             setCreatedOnStartDate([]);
             setCreatedOnEndDate([]);
-            setCaseProjectCodes([]);
+            setProjectCodes([]);
             setDateError([]);
             setStatus([]);
             setResponseDateError([]);
             setCaseFilterState({
                 projectId: [],
                 caseId: [],
-                caseProjectNames: [],
-                caseProjectCodes: [],
+                projectNames: [],
+                projectCodes: [],
                 sentBy: [],
                 sentTo: [],
                 status: [],
@@ -334,9 +334,9 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.caseProjectNames?.length > 0 ||
+            caseFilterState.projectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
-            caseFilterState.caseProjectCodes?.length > 0;
+            caseFilterState.projectCodes?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
                 ...(caseFilterState.caseId?.length > 0 && {
@@ -345,28 +345,28 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.caseProjectNames?.length > 0 && {
-                    caseProjectNames: caseFilterState.caseProjectNames,
+                ...(caseFilterState.projectNames?.length > 0 && {
+                    projectNames: caseFilterState.projectNames,
                 }),
                 ...(caseFilterState.status?.length > 0 && {
                     status: caseFilterState.status,
                 }),
-                ...(caseFilterState.caseProjectCodes?.length > 0 && {
-                    caseProjectCodes: caseFilterState.caseProjectCodes,
+                ...(caseFilterState.projectCodes?.length > 0 && {
+                    projectCodes: caseFilterState.projectCodes,
                 }),
             };
         }
     }, [caseFilterState]);
 
     const clearFilters = () => {
-        setCaseProjectNames([]);
-        setCaseProjectCodes([]);
+        setProjectNames([]);
+        setProjectCodes([]);
         setSearchTerm('');
         setStatus([]);
         setDateError([]);
         setCaseFilterState({
             projectId: [],
-            caseProjectNames: [],
+            projectNames: [],
             caseProjectCodes: [],
             createdOnStartDate: '',
             createdOnEndDate: '',
@@ -384,8 +384,8 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
     const applyFilters = () => {
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
-            ...(caseProjectNames?.length > 0 && { caseProjectNames }),
-            ...(caseProjectCodes?.length > 0 && { caseProjectCodes }),
+            ...(projectNames?.length > 0 && { projectNames }),
+            ...(projectCodes?.length > 0 && { projectCodes }),
             ...(createdOnStartDate && { createdOnStartDate }),
             ...(createdOnEndDate && { createdOnEndDate }),
             ...(status?.length > 0 && { status }),
@@ -463,14 +463,14 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                                                                         setShowCaseProjectName(true);
                                                                     } else {
                                                                         setShowCaseProjectName(false);
-                                                                        setCaseProjectNames([]);
+                                                                        setProjectNames([]);
                                                                     }
                                                                 } else if (field.label === "Project Code") {
                                                                     if (e.target.checked) {
                                                                         setShowCaseProjectCodes(true);
                                                                     } else {
                                                                         setShowCaseProjectCodes(false);
-                                                                        setCaseProjectCodes([]);
+                                                                        setProjectCodes([]);
                                                                     }
                                                                 } else if (field.label === "Status") {
                                                                     if (e.target.checked) {
@@ -505,17 +505,17 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
                                             {field.label === 'Project Name' && (
                                                 <Collapse in={showCaseProjectName}>
                                                     <ProjectSelector
-                                                        caseProjectNames={caseProjectNames}
-                                                        caseProjectNamesList={caseProjectNameList}
-                                                        setCaseProjectNames={setCaseProjectNames} />
+                                                        projectNames={projectNames}
+                                                        projectNamesList={projectNameList}
+                                                        setProjectNames={setProjectNames} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Project Code' && (
                                                 <Collapse in={showCaseProjectCodes}>
                                                     <ProjectCodeSelect
-                                                        caseProjectCodes={caseProjectCodes}
-                                                        caseProjectCodesList={caseProjectCodesList}
-                                                        setCaseProjectCodes={setCaseProjectCodes}
+                                                        projectCodes={projectCodes}
+                                                        projectCodesList={projectCodesList}
+                                                        setProjectCodes={setProjectCodes}
                                                     />
                                                 </Collapse>
                                             )}

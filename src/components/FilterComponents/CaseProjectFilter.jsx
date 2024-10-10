@@ -34,6 +34,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import SpocNameFilters from "../FilterComponents/SpocNameFilters";
 import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 import { CaseContext } from "../../context/CaseContext";
+import ProjectSelector from "./ProjectSelector";
 // import PortfolioSelector from "../FilterComponents/PortfolioSelector";
 
 const triangleStyle = {
@@ -186,7 +187,9 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
     const [showCompany, setShowCompany] = useState(false);
-    const [project, setProject] = useState(projectFilterState.project);
+    const [projectNames, setProjectNames] = useState(projectFilterState.projectNames);
+    const [projectNamesList, setProjectNamesList] = useState([]);
+    const [showCaseProjectName, setShowCaseProjectName] = useState(false);
     const [spocName, setSpocName] = useState(projectFilterState.spocName);
     const [spocNameList, setSpocNameList] = useState([]);
     const [showSpocName, setShowSpocName] = useState(false);
@@ -208,11 +211,11 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
         // { label: 'Account' },
-        // { label: 'Fiscal year' },
+        { label: 'Project Name' },
         { label: 'SPOC Name' },
         { label: 'SPOC Email' },
-        { label: 'Total Cost' },
-        { label: 'R&D Cost' },
+        { label: 'Total Expense' },
+        { label: 'R&D Expense' },
         { label: 'R&D Potential' },
     ];
 
@@ -286,6 +289,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
         const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
         // Update spocNameId and spocEmailId
+        const updatedProjectNamesId = projectNamesList?.find((proj) => proj?.caseprojectName === projectNames)?.projectNamesId;
         const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
         const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
         const updatedAccountingYearId = accountingYearList?.find((proj) => proj?.name === accYear)?.accYearId;
@@ -294,6 +298,8 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             ...prev,
             companyId: updatedCompanyId,
             company,
+            projectNamesId: [updatedProjectNamesId],
+            projectNames,
             spocNameId: [updatedSpocNameId],
             spocName,
             spocEmailId: [updatedSpocEmailId],
@@ -303,7 +309,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             caseIds: [updateCaseId],
             caseId,
         }));
-    }, [company, caseId, clientList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
+    }, [company, caseId, clientList, projectNames, projectNamesList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
 
 
     // useEffect(() => {
@@ -322,6 +328,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             const url = `${BaseURL}/api/v1/projects/get-projects-filter-values${queryString ? `?${queryString}` : ""}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
+            setProjectNamesList(data?.projectNames || []);
             setSpocNameList(data?.spocNames || []);
             setSpocEmailList(data?.spocEmails || []);
         } catch (error) {
@@ -336,7 +343,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     useEffect(() => {
         if (clearProjectFilterTrigger) {
             setCompany([]);
-            setProject([]);
+            setProjectNames([]);
             setAccYear([]);
             setSpocName([]);
             setSpocEmail([]);
@@ -344,7 +351,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                 companyId: [],
                 caseId: [],
                 company: [],
-                project: [],
+                projectNames: [],
                 spocName: [],
                 spocEmail: [],
                 totalefforts: [0, null],
@@ -357,6 +364,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             setShowTotalExpense(false);
             setShowRnDExpense(false);
             setShowRnDPotential(false)
+            setShowCaseProjectName(false);
         }
     }, [clearProjectFilterTrigger]);
 
@@ -366,7 +374,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             projectFilterState.caseId?.length > 0 ||
             projectFilterState.spocName?.length > 0 ||
             projectFilterState.spocEmail?.length > 0 ||
-            projectFilterState.accountingYear?.length > 0 ||
+            projectFilterState.projectNames?.length > 0 ||
             projectFilterState.totalefforts?.length > 0 ||
             projectFilterState.rndExpense?.length > 0 ||
             projectFilterState.rndPotential?.length > 0;
@@ -381,8 +389,8 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                 ...(projectFilterState.spocEmail?.length > 0 && {
                     spocEmail: projectFilterState.spocEmail,
                 }),
-                ...(projectFilterState.accountingYear?.length > 0 && {
-                    accountingYear: projectFilterState.accountingYear,
+                ...(projectFilterState.projectNames?.length > 0 && {
+                    projectNames: projectFilterState.projectNames,
                 }),
                 ...(projectFilterState.totalefforts && {
                     minTotalExpense: projectFilterState.totalefforts[0],
@@ -412,13 +420,14 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
         setSpocName([]);
         setSpocEmail([]);
         setSearchTerm('');
+        setProjectNames([]);
         setProjectFilterState({
             companyId: [],
             portfolioId: [],
             accountingYear: [],
             accYear: [],
             company: [],
-            project: [],
+            projectNames: [],
             spocName: [],
             spocEmail: [],
             totalefforts: [0, null],
@@ -430,12 +439,12 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
         onApplyFilters({});
         triggerProjectClearFilters();
         setIsProjectFilterApplied(false);
-        setShowAccountingYear(false);
     };
 
     const applyFilters = () => {
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
+            ...(projectNames?.length > 0 && { projectNames }),
             ...(spocName?.length > 0 && { spocName }),
             ...(spocEmail?.length > 0 && { spocEmail }),
             ...(projectFilterState.totalefforts && {
@@ -511,15 +520,15 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                             checked={
                                                                 field.label === "Account"
                                                                     ? showCompany
-                                                                    : field.label === "Fiscal year"
-                                                                        ? showAccountingYear
+                                                                    : field.label === "Project Name"
+                                                                        ? showCaseProjectName
                                                                         : field.label === "SPOC Name"
                                                                             ? showSpocName
                                                                             : field.label === "SPOC Email"
                                                                                 ? showSpocEmail
-                                                                                : field.label === "Total Cost"
+                                                                                : field.label === "Total Expense"
                                                                                     ? showTotalExpense
-                                                                                    : field.label === "R&D Cost"
+                                                                                    : field.label === "R&D Expense"
                                                                                         ? showRnDExpense
                                                                                         : field.label === "R&D Potential"
                                                                                             ? showRnDPotential
@@ -533,12 +542,12 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                                         setShowCompany(false);
                                                                         setCompany([]);
                                                                     }
-                                                                } else if (field.label === "Fiscal year") {
+                                                                } else if (field.label === "Project Name") {
                                                                     if (e.target.checked) {
-                                                                        setShowAccountingYear(true);
+                                                                        setShowCaseProjectName(true);
                                                                     } else {
-                                                                        setShowAccountingYear(false);
-                                                                        setAccYear([]);
+                                                                        setShowCaseProjectName(false);
+                                                                        setProjectNames([]);
                                                                     }
                                                                 } else if (field.label === "SPOC Name") {
                                                                     if (e.target.checked) {
@@ -554,7 +563,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                                         setShowSpocEmail(false);
                                                                         setSpocEmail([]);
                                                                     }
-                                                                } else if (field.label === "Total Cost") {
+                                                                } else if (field.label === "Total Expense") {
                                                                     if (e.target.checked) {
                                                                         setShowTotalExpense(true);
                                                                     } else {
@@ -604,9 +613,12 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                     <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
                                                 </Collapse>
                                             )}
-                                            {field.label === 'Fiscal year' && (
-                                                <Collapse in={showAccountingYear}>
-                                                    <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+                                            {field.label === 'Project Name' && (
+                                                <Collapse in={showCaseProjectName}>
+                                                    <ProjectSelector
+                                                        projectNames={projectNames}
+                                                        projectNamesList={projectNamesList}
+                                                        setProjectNames={setProjectNames} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'SPOC Name' && (
@@ -627,7 +639,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                     />
                                                 </Collapse>
                                             )}
-                                            {field.label === 'Total Cost' && (
+                                            {field.label === 'Total Expense' && (
                                                 <Collapse in={showTotalExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
@@ -672,7 +684,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Cost' && (
+                                            {field.label === 'R&D Expense' && (
                                                 <Collapse in={showRnDExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
