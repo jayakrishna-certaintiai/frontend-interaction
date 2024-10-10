@@ -19,7 +19,7 @@ import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const tableData = {
-  columns: [/*"Document Type",*/ "Document Name", "Status", "Uploaded Date", "Uploaded By"],
+  columns: [/*"Document Type",*/ "Document Name", "Document Type", "Status", "Uploaded Date", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",
@@ -60,13 +60,16 @@ function Documents({
   onProjectDocumentUploadSuccess,
   latestUpdateTime,
   modifiedBy,
+  
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [documentData, setDocumentData] = useState(null);
   const [search, setSearch] = useState("");
   const [filterRows, setFilterRows] = useState([]);
   const { clientList } = useContext(FilterListContext);
-  const { documents, fetchDocuments } = useContext(DocumentContext);
+  const { documents, fetchDocuments, getDocumentsSortParams } = useContext(DocumentContext);
+  const [sortField, setSortField] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
 
   useEffect(() => {
     // Ensure comId and projId are not null or undefined
@@ -76,6 +79,8 @@ function Documents({
       fetchDocuments({ companyIds, relatedTo: "projects", relationId });
     }
   }, [comId, projId]);
+
+  
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -213,7 +218,7 @@ function Documents({
       <Box>
         <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
           <Table stickyHeader aria-label="simple table">
-            <MiniTableHeader tableData={tableData} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={getDocumentsSortParams} />
             <DocumentTableBody filledRows={filterRows} />
           </Table>
         </TableContainer>

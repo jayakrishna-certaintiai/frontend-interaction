@@ -17,6 +17,9 @@ export const TimesheetProvider = ({ children }) => {
     accountingYear: [],
     accYear: "",
     totalhours: [0, null],
+    // uploadedOn: "",
+    startDate: "",
+    endDate: "",
   });
   const [clearTimesheetFilterTrigger, setClearTimesheetFilterTrigger] =
     useState(false);
@@ -30,7 +33,12 @@ export const TimesheetProvider = ({ children }) => {
   const [timeSheetOptions, setTimeSheetOptions] = useState({});
   const [timeSheetFilterFields, setTimeSheetFilterfields] = useState("");
   const [timeSheetSortFields, setTimeSheetSortFields] = useState("");
+  const [selectedTimeSheetId, setSelectedTimeSheetId] = useState("");
   const { logout } = useAuthContext();
+
+  const getSlectedTimeSheetId = (id) => {
+    setSelectedTimeSheetId(id);
+  }
 
   const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
 
@@ -103,6 +111,11 @@ export const TimesheetProvider = ({ children }) => {
         "UploadedBy",
         JSON.stringify(timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy)
       );
+    if (timeSheetOptions.uploadedOn || timesheetFilterState.uploadedOn?.length > 0)
+      queryParams.append(
+        "uploadedOn",
+        JSON.stringify(timeSheetOptions.uploadedOn || timesheetFilterState.uploadedOn)
+      );
     if (timeSheetOptions.minTotalhours != null && timeSheetOptions.minTotalhours > 0) {
       queryParams.append("minTotalhours", timeSheetOptions.minTotalhours);
     }
@@ -159,6 +172,24 @@ export const TimesheetProvider = ({ children }) => {
         "uploadedBy",
         JSON.stringify(options.uploadedBy || timesheetFilterState.uploadedBy)
       );
+    // if (options.uploadedOn || timesheetFilterState.uploadedOn) {
+    //   queryParams.append(
+    //     "uploadedOn",
+    //     JSON.stringify(options.uploadedOn || timesheetFilterState.uploadedOn)
+    //   );
+    // }
+    if (options.startDate || timesheetFilterState.startDate) {
+      queryParams.append(
+        "startDate",
+        JSON.stringify(options.startDate || timesheetFilterState.startDate)
+      );
+    }
+    if (options.endDate || timesheetFilterState.endDate) {
+      queryParams.append(
+        "endDate",
+        JSON.stringify(options.endDate || timesheetFilterState.endDate)
+      );
+    }
     if (options.minTotalhours != null && options.minTotalhours > 0) {
       queryParams.append("minTotalhours", options.minTotalhours);
     }
@@ -208,7 +239,9 @@ export const TimesheetProvider = ({ children }) => {
         loading,
         getTimeSheetsortParams,
         timeSheetFilterFields,
-        timeSheetSortFields
+        timeSheetSortFields,
+        selectedTimeSheetId,
+        getSlectedTimeSheetId
       }}
     >
       {children}

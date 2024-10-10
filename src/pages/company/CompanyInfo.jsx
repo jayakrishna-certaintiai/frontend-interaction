@@ -179,25 +179,54 @@ function CompanyInfo() {
     }
   };
 
-  const fetchCompanyContacts = async () => {
+  const fetchCompanyContacts = async (sortParams) => {
+
     try {
+      const params = {};
+
+      if (sortParams && sortParams.sortField && sortParams.sortOrder) {
+        params.sortField = sortParams.sortField;
+        params.sortOrder = sortParams.sortOrder;
+      };
+
+      const payLoad = {
+        params: params,
+        headers: Authorization_header()?.headers,
+      }
+
+    
+
       const response2 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/${companyId}/get-contacts-by-company`, Authorization_header()
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-contacts-by-company`,
+        payLoad
       );
+
       setCompanyContacts(response2?.data?.data);
     } catch (error) {
       console.error(error);
     }
   };
 
-  const fetchCompanyProjects = async () => {
+
+  const fetchCompanyProjects = async (sortParams) => {
+   
+    const params = {};
+
+    if (sortParams && sortParams.sortField && sortParams.sortOrder) {
+      params.sortField = sortParams.sortField;
+      params.sortOrder = sortParams.sortOrder;
+    };
+
+    const payLoad = {
+      params: params,
+      headers: Authorization_header()?.headers,
+    }
+
     try {
       const response3 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header()
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, payLoad
       );
       setCompanyProjects(response3?.data?.data?.list);
     } catch (error) {
@@ -242,7 +271,6 @@ function CompanyInfo() {
       fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
-      // fetchDocuments();
       fetchDocuments({
         companyIds: [companyId],
         relationId: companyId,
@@ -255,8 +283,6 @@ function CompanyInfo() {
 
   useEffect(() => {
     if (companyId) {
-
-
       // Check if companyId is not null or undefined
       fetchDocuments({
         companyIds: [companyId],
@@ -524,7 +550,6 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}

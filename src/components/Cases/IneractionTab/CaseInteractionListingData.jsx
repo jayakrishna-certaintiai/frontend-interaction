@@ -39,8 +39,9 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         {usedfor == 'case' && <TableCell sx={cellStyle}>
                             <NavigationWithId route={`/projects/info?projectId=${row.projectId}&tabName=Interactions`}><OpenInNewIcon style={iconStyle} /></NavigationWithId>
                         </TableCell>}
-                        <ProjectTableCell id={row.projectId} name={row?.projectCode} tabName={""} />
+                        <ProjectTableCell id={row.projectId} name={row?.projectId} tabName={""} />
                         <ProjectTableCell id={row.projectId} name={row?.projectName || ""} />
+                        <ProjectTableCell id={row.projectId} name={row?.projectCode} tabName={""} />
                         <TableCell sx={cellStyle}>
 
                             {row?.status

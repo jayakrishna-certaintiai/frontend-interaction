@@ -31,6 +31,7 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
+            <TimesheetTableCell name={row?.originalFileName} id={row?.originalFileName} />
             <TableCell sx={cellStyle}>
               {row?.timesheetMonth && row?.timesheetYear
                 ? row?.timesheetMonth?.substring(0, 3) +
@@ -47,7 +48,6 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
             >
               {row?.status || ""}
             </TableCell>
-            <TimesheetTableCell name={row?.originalFileName} id={row?.originalFileName} />
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>

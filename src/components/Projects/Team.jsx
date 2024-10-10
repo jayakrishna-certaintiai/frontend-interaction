@@ -31,7 +31,7 @@ const tableData = {
     "Role",
     "Hourly Rate",
     "Total Hours",
-    "R&D Hours",
+    "Total Expense",
     "R&D Expense",
   ],
   rows: [
@@ -56,7 +56,8 @@ function Team({
   modifiedBy,
   fetchTeamMembers,
   details,
-  symbol
+  symbol,
+  getTeamSortParams
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -174,7 +175,7 @@ function Team({
           }}
         >
           <Table stickyHeader aria-label="simple table">
-            <MiniTableHeader tableData={tableData} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={getTeamSortParams} />
             <TeamTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} symbol={symbol} />
           </Table>
         </TableContainer>

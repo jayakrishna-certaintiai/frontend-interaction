@@ -61,6 +61,8 @@ function CompanyProjects({
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [sortField, setSortField] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -81,8 +83,17 @@ function CompanyProjects({
     setSearch(event?.target?.value);
   }
 
+  useEffect(() => {
+    fetchCompanyProjects({ sortField, sortOrder });
+  }, [sortField, sortOrder])
+
   const handleModalClose = () => {
     setModalOpen(false);
+  };
+
+  const fetchSortParams = ({ sortField, sortOrder }) => {
+    setSortField(sortField);
+    setSortOrder(sortOrder);
   };
 
   return (
@@ -148,7 +159,7 @@ function CompanyProjects({
           }}
         >
           <Table stickyHeader aria-label="simple table">
-            <MiniTableHeader tableData={tableData} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
             <CompanyProjectsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>

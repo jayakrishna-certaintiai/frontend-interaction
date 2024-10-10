@@ -84,13 +84,13 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             {/* <TableCell sx={cellStyle}>{row?.employeeWages || ""}</TableCell> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             {/* <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell> */}
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {isEdit && row?.companyId && (
                 <IconButton onClick={(e) => handleClick(e)} sx={{ padding: 0 }}>
                   <MoreVertIcon sx={{ color: "#9F9F9F" }} />
                 </IconButton>
               )}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

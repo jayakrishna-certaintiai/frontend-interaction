@@ -27,9 +27,9 @@ const styleConstants = {
 const tableData = {
   columns: [
     // "",
+    "Timesheet",
     "Month",
     "Status",
-    "Timesheet",
     "Uploaded On",
     "Total Hours"
     // "Workbench ID",
@@ -90,7 +90,7 @@ const tableData = {
   ],
 };
 
-function Timesheet({ data, latestUpdateTime, modifiedBy }) {
+function Timesheet({ data, latestUpdateTime, modifiedBy, getTimeSheetSortParams }) {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [filteredProjectTimeheet, setFilteredProjectTimeheet] = useState([]);
@@ -167,7 +167,7 @@ function Timesheet({ data, latestUpdateTime, modifiedBy }) {
           }}
         >
           <Table stickyHeader aria-label="simple table">
-            <PanelTableHeader tableData={tableData} />
+            <PanelTableHeader tableData={tableData} fetchSortParams={getTimeSheetSortParams} />
             <MiniTimesheetTableBody filledRows={filteredProjectTimeheet} rowsPerPage={rowsPerPage} />
           </Table>
         </TableContainer>
