@@ -150,7 +150,7 @@ const styles = {
     },
 };
 
-function InteractionFilters({ open, handleClose, projectData, page, onApplyFilters }) {
+function InteractionFilters({ open, handleClose, onApplyFilters }) {
     const {
         caseFilterState,
         setCaseFilterState,
@@ -160,7 +160,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
         detailedCase,
         getAllInteractions,
     } = useContext(CaseContext);
-    const [projectNames, setProjectNames] = useState(caseFilterState.projectNames);
+    const [interactionProjectNames, setProjectNames] = useState(caseFilterState.interactionProjectNames);
     const [showCreatedOn, setShowCreatedON] = useState(caseFilterState.createdOn);
     const [caseId, setCaseId] = useState(caseFilterState.caseId);
     const [caseIdList, setCaseIdList] = useState([]);
@@ -177,12 +177,10 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
     const [showCaseProjectName, setShowCaseProjectName] = useState(false);
     const [caseProjectCodes, setCaseProjectCodes] = useState(caseFilterState.caseProjectCodes || []);
     const [caseProjectCodesList, setCaseProjectCodesList] = useState([]);
-    // const [showaseProjectCodes, setShowStatus] = useState(false);
     const [showCaseProjectCodes, setShowCaseProjectCodes] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
-    // const { detailedCase, getCaseById, CaseProjectFilters } = useContext(CaseContext);
     const [showSentDate, setShowSentDate] = useState(false);
     const [showResponseDate, setShowResponseDate] = useState(false);
     const [createdOnStartDate, setCreatedOnStartDate] = useState('');
@@ -198,15 +196,6 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
     const [showSentEndDate, setShowSentEndDate] = useState(false);
     const [showResponseReceivedEndDate, setShowResponseReceivedEndDate] = useState(false);
     const [showResponseReceivedStartDate, setShowResponseReceivedStartDate] = useState(false);
-
-    const addCompanyFormik = useFormik({
-        initialValues: {
-            sentStartDate: "",
-            sentEndDate: "",
-            responseReceivedStartDate: "",
-            responseReceivedEndDate: "",
-        },
-    });
 
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
@@ -230,42 +219,6 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
             document.body.style.overflow = "auto";
         }
     }, [open]);
-    const handleFilterChange = ({ field, scale }) => (event, newValue) => {
-        const value = newValue ?? event.target.value;
-
-        if (value < 0) {
-            setPositiveNumberError("Only positive num.");
-        } else {
-            setPositiveNumberError("");
-        }
-        setCaseFilterState((prev) => {
-            if (scale === "min" || scale === "max") {
-                const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
-                updatedField[scale === "min" ? 0 : 1] = value;
-
-                // Validation for min and max
-                const minValue = parseFloat(updatedField[0]);
-                const maxValue = parseFloat(updatedField[1]);
-
-                if (minValue && maxValue && minValue > maxValue) {
-                    setProjectsCountError("Max should be greater than Min");
-                } else {
-                    setProjectsCountError('');
-                }
-
-                return {
-                    ...prev,
-                    [field]: updatedField
-                };
-            } else {
-                return {
-                    ...prev,
-                    [field]: value
-                };
-            }
-        });
-
-    };
     const currentData = filteredRows?.slice(
         (currentPageProjects - 1) * itemsPerPage,
         currentPageProjects * itemsPerPage
@@ -277,14 +230,14 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
 
     useEffect(() => {
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === projectNames)?.caseProjectNamesId;
+        const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === interactionProjectNames)?.caseProjectNamesId;
         const updatedCaseProjectCodesId = caseProjectCodesList?.find((proj) => proj?.name === caseProjectCodes)?.caseProjectCodesId;
         const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
         const updatedSentToId = sentToList?.find((proj) => proj?.name === sentTo)?.sentToId;
         setCaseFilterState(prev => ({
             ...prev,
             caseprojectNameId: [updatedCaseProjectNameId],
-            projectNames,
+            interactionProjectNames,
             caseProjectCodesId: [updatedCaseProjectCodesId],
             caseProjectCodes,
             statusId: [updatedStatusId],
@@ -298,7 +251,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
             caseIds: [updateCaseId],
             caseId,
         }));
-    }, [caseId, projectNames, status, statusList, sentTo, sentToList, caseProjectCodes, projectNameList, caseProjectCodesList, createdOnStartDate, createdOnEndDate, sentStartDate,
+    }, [caseId, interactionProjectNames, status, statusList, sentTo, sentToList, caseProjectCodes, projectNameList, caseProjectCodesList, createdOnStartDate, createdOnEndDate, sentStartDate,
         sentEndDate,
         responseReceivedStartDate,
         responseReceivedEndDate]);
@@ -339,7 +292,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
             setCaseFilterState({
                 projectId: [],
                 caseId: [],
-                projectNames: [],
+                interactionProjectNames: [],
                 caseProjectCodes: [],
                 sentTo: [],
                 status: [],
@@ -356,7 +309,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
             setShowSentStartDate(false);
             setShowResponseReceivedEndDate(false);
             setShowSentEndDate(false);
-            setShowResponseReceivedEndDate(false);
+            setShowResponseReceivedStartDate(false);
             setShowStatus(false);
             setShowSentTo(false);
 
@@ -368,7 +321,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.projectNames?.length > 0 ||
+            caseFilterState.interactionProjectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.sentTo?.length > 0 ||
             caseFilterState.caseProjectCodes?.length > 0;
@@ -380,8 +333,8 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.projectNames?.length > 0 && {
-                    projectNames: caseFilterState.projectNames,
+                ...(caseFilterState.interactionProjectNames?.length > 0 && {
+                    interactionProjectNames: caseFilterState.interactionProjectNames,
                 }),
                 ...(caseFilterState.caseProjectCodes?.length > 0 && {
                     caseProjectCodes: caseFilterState.caseProjectCodes,
@@ -407,7 +360,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
         setResponseDateError([]);
         setCaseFilterState({
             projectId: [],
-            projectNames: [],
+            interactionProjectNames: [],
             caseProjectCodes: [],
             status: [],
             sentTo: [],
@@ -430,7 +383,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
     const applyFilters = () => {
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
-            ...(projectNames?.length > 0 && { projectNames }),
+            ...(interactionProjectNames?.length > 0 && { interactionProjectNames }),
             ...(caseProjectCodes?.length > 0 && { caseProjectCodes }),
             ...(status?.length > 0 && { status }),
             ...(sentTo?.length > 0 && { sentTo }),
@@ -590,7 +543,7 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
                                             {field.label === 'Project Name' && (
                                                 <Collapse in={showCaseProjectName}>
                                                     <ProjectSelector
-                                                        projectNames={projectNames}
+                                                        projectNames={interactionProjectNames}
                                                         projectNamesList={projectNameList}
                                                         setProjectNames={setProjectNames} />
                                                 </Collapse>
@@ -648,8 +601,6 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
                                                             InputProps={{
                                                                 sx: styles.textField,
                                                             }}
-                                                        // error={!!dateError}
-                                                        // helperText={dateError}
                                                         />
                                                     </Box>
                                                 </Collapse>
@@ -680,8 +631,6 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
                                                             InputProps={{
                                                                 sx: styles.textField,
                                                             }}
-                                                        // error={!!responseDateError}
-                                                        // helperText={responseDateError}
                                                         />
                                                     </Box>
                                                 </Collapse>
@@ -698,11 +647,6 @@ function InteractionFilters({ open, handleClose, projectData, page, onApplyFilte
                         color={styles.clearButton.color}
                         onClick={clearFilters}
                     />
-                    {/* <ActionButton
-              label="Cancel"
-              color="#9F9F9F"
-              onClick={handleClose}
-            /> */}
                     <ActionButton
                         label="Apply"
                         color={styles.applyButton.color}

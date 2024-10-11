@@ -93,9 +93,6 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     const {
 
         caseFilterState,
-        filterCaseSurveysList,
-        setCurrentState,
-        currentState,
         setCaseFilterState,
         triggerCaseClearFilters,
         setIsCaseFilterApplied,
@@ -121,7 +118,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     UpdatePurposeRef.current = "Interactions"
 
     function capitalizeFirstLetter(str) {
-        if (!str) return str; // Check if the string is empty or not
+        if (!str) return str;
         return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     }
 
@@ -194,23 +191,24 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     }
     const getAllInteractions = async (filters = {}) => {
         setLoader(true);
-
-        // Define URL suffix for either case or project
         let url_suffix = '';
         if (usedfor === 'case') {
             url_suffix = `caseId=${caseId}`;
         } else if (usedfor === 'project') {
             url_suffix = `projectIdentifier=${projectId}`;
         }
-
-        // Initialize query parameters
         const queryParams = new URLSearchParams();
 
-        // Add filters to query params
-        if (filters.projectNames && filters.projectNames.length > 0)
-            queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
-        // if (filters?.caseId && filters.caseId.length > 0)
-        //     queryParams.append("caseId", filters.caseId);
+        if (interactionSortParams?.sortField) {
+            queryParams.append("sortField", interactionSortParams.sortField);
+        }
+
+        if (interactionSortParams?.sortOrder) {
+            queryParams.append("sortOrder", interactionSortParams.sortOrder);
+        }
+
+        if (filters.interactionProjectNames && filters.interactionProjectNames.length > 0)
+            queryParams.append("caseProjectNames", JSON.stringify(filters.interactionProjectNames));
         if (filters.status && filters.status.length > 0)
             queryParams.append("status", JSON.stringify(filters.status));
         if (filters.sentTo && filters.sentTo.length > 0)
@@ -224,16 +222,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         if (filters.responseReceivedEndDate && filters.responseReceivedEndDate.length > 0)
             queryParams.append("responseReceivedEndDate", filters.responseReceivedEndDate);
 
-        // Add sorting parameters to query params if available
-        if (interactionSortParams?.sortField)
-            queryParams.append("sortField", interactionSortParams.sortField);
-        if (interactionSortParams?.sortOrder)
-            queryParams.append("sortOrder", interactionSortParams.sortOrder);
-
-        // Convert query params to a string
         const queryString = queryParams.toString();
-
-        // Build the final URL
         const url = `${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}${queryString ? `&${queryString}` : ""}`;
 
         const payload = { headers: Authorization_header().headers };
@@ -241,7 +230,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
         try {
             const response = await axios.get(url, payload);
-            setInteractionData(response?.data?.data);
+            setInteractionData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
             setLoader(false);
@@ -321,7 +310,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.projectNames?.length > 0 ||
+            caseFilterState.interactionProjectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.sentTo?.length > 0 ||
             caseFilterState.caseProjectCodes?.length > 0;
@@ -336,8 +325,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.projectNames?.length > 0 && {
-                    projectNames: caseFilterState.projectNames,
+                ...(caseFilterState.interactionProjectNames?.length > 0 && {
+                    interactionProjectNames: caseFilterState.interactionProjectNames,
                 }),
                 ...(caseFilterState.caseProjectCodes?.length > 0 && {
                     caseProjectCodes: caseFilterState.caseProjectCodes,
@@ -378,8 +367,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         setFilterPanelOpen(false);
         setTimeout(() => {
             setDrawerOpen(false);
-            setFilterClicked(false);  // Reset the table movement after drawer closes
-        }, 0);  // Timeout to match the drawer's closing transition duration
+            setFilterClicked(false);
+        }, 0);
     };
 
     const handleFilterClose = () => {
@@ -388,8 +377,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(caseFilterState?.projectNames)) {
-            if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.interactionProjectNames)) {
+            if (caseFilterState.interactionProjectNames.some(interactionProjectNames => interactionProjectNames?.trim() !== "")) {
                 count += 1;
             }
         }

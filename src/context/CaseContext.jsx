@@ -402,8 +402,8 @@ export const CaseContextProvider = ({ children }) => {
     try {
 
       const queryParams = new URLSearchParams();
-      if (filters.projectNames && filters.projectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+      if (filters.surveyProjectNames && filters.surveyProjectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.surveyProjectNames));
       if (filters.caseId && filters.caseId?.length > 0) {
         queryParams.append("caseId", JSON.stringify(filters.caseId));
       } if (filters.status && filters.status?.length > 0)
@@ -449,8 +449,8 @@ export const CaseContextProvider = ({ children }) => {
     // setLoader(true);
     try {
       const queryParams = new URLSearchParams();
-      if (filters.projectNames && filters.projectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+      if (filters.summaryProjectNames && filters.summaryProjectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.summaryProjectNames));
       if (filters.projectCodes && filters.projectCodes?.length > 0)
         queryParams.append("caseProjectCodes", JSON.stringify(filters.projectCodes));
       if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
@@ -486,8 +486,8 @@ export const CaseContextProvider = ({ children }) => {
     // setLoader(true);
     try {
       const queryParams = new URLSearchParams();
-      if (filters.projectNames && filters.projectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+      if (filters.interactionProjectNames && filters.interactionProjectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.interactionProjectNames));
       if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
         queryParams.append("caseId", detailedCase?.caseId);
       }

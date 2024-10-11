@@ -66,8 +66,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
     const {
 
         caseFilterState,
-        filterCaseSurveysList,
-        setCurrentState,
         currentState,
         setCaseFilterState,
         triggerCaseClearFilters,
@@ -98,10 +96,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
             url_suffix = `projectIdentifier=${projectId}`;
         }
 
-        // Construct the URL query parameters
         const queryParams = new URLSearchParams();
 
-        // Add sorting parameters if available
         if (technicalSummarySortParams?.sortField) {
             queryParams.append("sortField", technicalSummarySortParams.sortField);
         }
@@ -110,17 +106,12 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
             queryParams.append("sortOrder", technicalSummarySortParams.sortOrder);
         }
 
-        // // Add filters if available
-        // if (filters.caseId && filters.caseId.length > 0) {
-        //     queryParams.append("caseId", filters.caseId);
-        // }
-
         if (filters.projectId && filters.projectId.length > 0) {
             queryParams.append("projectId", filters.projectId);
         }
 
-        if (filters.projectNames && filters.projectNames.length > 0) {
-            queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+        if (filters.summaryProjectNames && filters.summaryProjectNames.length > 0) {
+            queryParams.append("caseProjectNames", JSON.stringify(filters.summaryProjectNames));
         }
 
         if (filters.status && filters.status.length > 0) {
@@ -230,7 +221,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.projectNames?.length > 0 ||
+            caseFilterState.summaryProjectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.projectCodes?.length > 0;
 
@@ -244,8 +235,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.projectNames?.length > 0 && {
-                    projectNames: caseFilterState.projectNames,
+                ...(caseFilterState.summaryProjectNames?.length > 0 && {
+                    summaryProjectNames: caseFilterState.summaryProjectNames,
                 }),
                 ...(caseFilterState.status?.length > 0 && {
                     status: caseFilterState.status,
@@ -255,17 +246,14 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                 }),
             };
         }
-
-        // Call the fetch function with both filters and sort params
         getSummaryListing(options);
 
-    }, [currentState, technicalSummarySortParams]); // Add technicalSummarySortParams as a dependency
+    }, [currentState, technicalSummarySortParams]);
 
     const applyFiltersAndFetch = (filters) => {
         if (areFiltersApplied(appliedFilters)) {
             getSummaryListing(filters);
         } else {
-            // toast.error("Please select at least one filter.");
             getSummaryListing(filters);
         }
     };
@@ -285,8 +273,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
         setFilterPanelOpen(false);
         setTimeout(() => {
             setDrawerOpen(false);
-            setFilterClicked(false);  // Reset the table movement after drawer closes
-        }, 0);  // Timeout to match the drawer's closing transition duration
+            setFilterClicked(false);
+        }, 0);
     };
 
     const handleFilterClose = () => {
@@ -295,8 +283,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(caseFilterState?.projectNames)) {
-            if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.summaryProjectNames)) {
+            if (caseFilterState.summaryProjectNames.some(summaryProjectNames => summaryProjectNames?.trim() !== "")) {
                 count += 1;
             }
         }
@@ -320,10 +308,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                 count += 1;
             }
         }
-        // if (caseFilterState?.sentStartDate && caseFilterState?.sentStartDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.sentEndDate && caseFilterState?.sentEndDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.responseReceivedStartDate && caseFilterState?.responseReceivedStartDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.responseReceivedEndDate && caseFilterState?.responseReceivedEndDate?.trim() !== "") count += 1;
         return count;
     };
 

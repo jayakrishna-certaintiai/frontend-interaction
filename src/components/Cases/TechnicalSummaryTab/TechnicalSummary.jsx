@@ -43,39 +43,6 @@ const TechnicalSummary = ({ usedfor, caseId, projectId, onApplyFilters }) => {
     company: caseFilterState.company,
   };
 
-  const clearFilters = () => {
-    if (page === "project") {
-      setCaseFilterState({
-        companyId: [],
-        spocName: [],
-        spockEmail: [],
-        accountingYear: [],
-        accYear: [],
-        company: [],
-        totalefforts: [0, null],
-        rndExpense: [0, null],
-        rndPotential: [0, null],
-      });
-      onApplyFilters({});
-      triggerCaseClearFilters();
-      setIsCaseFilterApplied(false);
-    }
-  };
-
-  const handleFilterClick = () => {
-    setFilterClicked(!filterClicked);
-    setDrawerOpen(!drawerOpen);
-    setFilterPanelOpen(!filterPanelOpen);
-  };
-
-  const handleFilterPanelClose = () => {
-    setFilterPanelOpen(false);
-    setTimeout(() => {
-      setDrawerOpen(false);
-      setFilterClicked(false);  // Reset the table movement after drawer closes
-    }, 0);  // Timeout to match the drawer's closing transition duration
-  };
-
   return (
     <>
       <Box>
@@ -85,7 +52,7 @@ const TechnicalSummary = ({ usedfor, caseId, projectId, onApplyFilters }) => {
           projectId={projectId}
           onApplyFilters={applyFiltersAndFetch}
           appliedFilters={appliedFilters}
-         
+
         /> : <TechnicalSummaryDetail handleShowSummaryListing={handleShowSummaryListing} TechnicalSummaryId={TechnicalSummaryId} usedfor={usedfor} caseId={caseId} projectId={projectId} />}
       </Box>
     </>

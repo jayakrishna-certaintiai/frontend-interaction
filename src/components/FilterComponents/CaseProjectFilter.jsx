@@ -165,17 +165,13 @@ const styles = {
     },
 };
 
-function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilters, getProjectSortParams, projectSort }) {
+function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const {
         projectFilterState,
         setProjectFilterState,
         clearProjectFilterTrigger,
         setIsProjectFilterApplied,
         triggerProjectClearFilters,
-        fetchCaseProjects,
-        getProjects,
-        getCaseProjects,
-        projects,
     } = useContext(ProjectContext);
     const {
         caseFilterState, detailedCase, fetchFilterProjectsList,
@@ -206,11 +202,8 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     const [showTotalExpense, setShowTotalExpense] = useState(false);
     const [showRnDExpense, setShowRnDExpense] = useState(false);
     const [showRnDPotential, setShowRnDPotential] = useState(false);
-    // const { detailedCase, getCaseById, CaseProjectFilters } = useContext(CaseContext);
-
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
-        // { label: 'Account' },
         { label: 'Project Name' },
         { label: 'SPOC Name' },
         { label: 'SPOC Email' },
@@ -244,7 +237,6 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                 const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
                 updatedField[scale === "min" ? 0 : 1] = value;
 
-                // Validation for min and max
                 const minValue = parseFloat(updatedField[0]);
                 const maxValue = parseFloat(updatedField[1]);
 
@@ -281,14 +273,12 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
     );
 
     while (currentData?.length < itemsPerPage) {
-        currentData?.push({}); // Push an empty object or a placeholder object
+        currentData?.push({});
     }
 
     useEffect(() => {
-        // Update companyId and company
         const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        // Update spocNameId and spocEmailId
         const updatedProjectNamesId = projectNamesList?.find((proj) => proj?.caseprojectName === projectNames)?.projectNamesId;
         const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
         const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
@@ -310,15 +300,6 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             caseId,
         }));
     }, [company, caseId, clientList, projectNames, projectNamesList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
-
-
-    // useEffect(() => {
-    //   setProjectFilterState({
-    //     ...projectFilterState,
-    //     accountingYear: accYear === "" ? [] : [accYear],
-    //     accYear: accYear,
-    //   });
-    // }, [accYear]);
 
     const fetchProjectsList = async () => {
         try {
@@ -368,7 +349,6 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
         }
     }, [clearProjectFilterTrigger]);
 
-    let projectsOptions;
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
             projectFilterState.caseId?.length > 0 ||
@@ -474,7 +454,6 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
             <Box sx={styles.drawerContainer}>
                 <Box sx={styles.header}>
                     <Typography sx={styles.title}>
-                        {/* {page === "company" ? "Account" : page} */}
                         Project Filter
                     </Typography>
                     {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
@@ -658,7 +637,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                             error={!!positiveNumberError}
                                                             helperText={positiveNumberError || ""}
                                                             FormHelperTextProps={{
-                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
                                                             sx={{ padding: '0px' }}
                                                         />
@@ -743,7 +722,7 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                                                             error={!!positiveNumberError}
                                                             helperText={positiveNumberError || ""}
                                                             FormHelperTextProps={{
-                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
                                                             sx={{ padding: '0px' }}
                                                         />
@@ -779,11 +758,6 @@ function CaseProjectFilters({ open, handleClose, clientData, page, onApplyFilter
                         color={styles.clearButton.color}
                         onClick={clearFilters}
                     />
-                    {/* <ActionButton
-              label="Cancel"
-              color="#9F9F9F"
-              onClick={handleClose}
-            /> */}
                     <ActionButton
                         label="Apply"
                         color={styles.applyButton.color}

@@ -26,16 +26,14 @@ import toast, { Toaster } from "react-hot-toast";
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
-  const { detailedCase, getCaseOnLanding, getCaseById, selectedCase, handleSelectedCase } = useContext(CaseContext);
+  const { detailedCase, getCaseOnLanding, getCaseById, handleSelectedCase } = useContext(CaseContext);
   const [data, setData] = useState(null);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [selectedTab, setSelectedTab] = useState("Details");
   const [showSurveysListing, setShowSurveysListing] = React.useState("true");
   const [selectedSurveyId, setSelectedSurveyId] = React.useState(null);
   const [selectedSummaryId, setSelectedSummaryId] = React.useState(null);
-  const { projects, fetchCaseProjects, getProjects, projectFilterState, setIsProjectFilterApplied, currentState,
-    setCurrentState,
-    loading } = useContext(ProjectContext);
+  const { getProjects, projectFilterState } = useContext(ProjectContext);
 
   const handleSelectedSummaryId = (id) => {
     setSelectedSummaryId(id);
@@ -66,7 +64,7 @@ function CaseDetails() {
     if (caseId) {
       getCaseById(caseId).then((caseData) => {
         if (caseData) {
-          handleSelectedCase(caseData); // Set the selected case
+          handleSelectedCase(caseData);
         }
       });
     }
