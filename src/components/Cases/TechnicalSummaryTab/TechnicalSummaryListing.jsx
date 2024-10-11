@@ -10,9 +10,7 @@ import { Authorization_header } from '../../../utils/helper/Constant';
 import FormatDatetime from '../../../utils/helper/FormatDatetime';
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
-import CaseSurveyFilters from '../../FilterComponents/CaseSurveyFilters';
 import SummarySelector from '../../FilterComponents/SummarySelector';
-import ProjectsFilters from '../../Projects/ProjectsFilters';
 import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
 import { ProjectContext } from '../../../context/ProjectContext';
 
@@ -40,6 +38,7 @@ const styles = {
         color: "#404040",
         fontSize: "14px",
         fontWeight: 600,
+        marginLeft: -13,
     },
     searchIconStyle: {
         color: "#9F9F9F",
@@ -86,9 +85,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     const [filterClicked, setFilterClicked] = useState(false);
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-    console.log("tecgh", projectId);
-
-
     const getTechnicalSummarySortParams = ({ sortField, sortOrder }) => {
         setTechnicalSummarySortParams({ sortField: sortField, sortOrder: sortOrder });
     }
@@ -216,8 +212,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     const tableData = {
         columns: filteredColumns
     };
-
-
     const clearFilters = () => {
         if (page === "project") {
             setCaseFilterState({

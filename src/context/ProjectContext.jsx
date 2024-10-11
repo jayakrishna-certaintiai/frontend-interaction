@@ -37,6 +37,7 @@ export const ProjectProvider = ({ children }) => {
   const [projectsSortFields, setProjectsSortFields] = useState("");
   const [detailedCase, setDetailedCase] = useState(null);
   const [projectSummaryData, setSummaryData] = useState([]);
+  const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
   const [projectId, setProjectId] = useState("");
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
@@ -303,13 +304,6 @@ export const ProjectProvider = ({ children }) => {
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-    // if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
-    //   queryParams.append(
-    //     "fiscalYears",
-    //     JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
-    //   );
-    // }
-
     if (options.spocName || projectFilterState.spocName?.length > 0) {
       queryParams.append(
         "spocNames",
@@ -339,10 +333,6 @@ export const ProjectProvider = ({ children }) => {
     if (options.maxRnDExpense != null && options.maxRnDExpense) {
       queryParams.append("maxRnDExpense", options.maxRnDExpense);
     }
-
-    // if (options.minRnDPotential != null) {
-    //   queryParams.append("minRnDPotential", options.minRnDPotential);
-    // }
 
     if (options.maxRnDPotential != null) {
       queryParams.append("maxRnDPotential", options.maxRnDPotential);
@@ -395,8 +385,6 @@ export const ProjectProvider = ({ children }) => {
 
     const queryParams = new URLSearchParams();
 
-    // if (projectsFilterOptions?.caseId || projectFilterState?.caseId?.length > 0)
-    //   queryParams.append("caseId", JSON.stringify(projectFilterState?.caseId || projectFilterState?.caseId));
     if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(projectFilterState?.companyId || projectFilterState?.companyId));
     if (projectsFilterOptions.spocName || projectFilterState.spocName?.length > 0) {
@@ -417,7 +405,6 @@ export const ProjectProvider = ({ children }) => {
         "fiscalYears",
         JSON.stringify(projectsFilterOptions.accountingYear || projectFilterState.accountingYear)
       );
-    // Validate and append min/max values only if the user has interacted with them
     if (projectsFilterOptions.minTotalExpense != null && projectsFilterOptions.minTotalExpense > 0) {
       queryParams.append("minTotalExpense", projectsFilterOptions.minTotalExpense);
     }
@@ -594,6 +581,37 @@ export const ProjectProvider = ({ children }) => {
     }
   }, [detailedCase?.caseId, detailedCase?.projectId]);
 
+  const getInteractionListing = async (filters = {}) => {
+    try {
+      const queryParams = new URLSearchParams();
+      if (filters.status && filters.status?.length > 0)
+        queryParams.append("status", JSON.stringify(filters.status));
+      if (filters.sentTo && filters.sentTo?.length > 0)
+        queryParams.append("sentTo", (filters.sentTo));
+      if (filters.sentStartDate && filters.sentStartDate?.length > 0)
+        queryParams.append("sentStartDate", (filters.sentStartDate));
+      if (filters.sentEndDate && filters.sentEndDate?.length > 0)
+        queryParams.append("sentEndDate", (filters.sentEndDate));
+      if (filters.responseReceivedStartDate && filters.responseReceivedStartDate?.length > 0)
+        queryParams.append("responseReceivedStartDate", (filters.responseReceivedStartDate));
+      if (filters.responseReceivedEndDate && filters.responseReceivedEndDate?.length > 0)
+        queryParams.append("responseReceivedEndDate", (filters.responseReceivedEndDate));
+      const queryString = queryParams.toString();
+      const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/interaction-list?projectIdentifier=${filters?.projectId}${queryString ? `&${queryString}` : ""}`, Authorization_header());
+      setProjectInteractionData(response?.data?.data || []);
+      setLoader(false);
+    } catch (error) {
+      setLoader(false);
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (detailedCase?.caseId || detailedCase?.projectId) {
+      getInteractionListing();
+    }
+  }, [detailedCase?.caseId, detailedCase?.projectId]);
+
 
   return (
     <ProjectContext.Provider
@@ -602,6 +620,8 @@ export const ProjectProvider = ({ children }) => {
         getProjects,
         projectSummaryData,
         getSummaryListing,
+        projectInteractionData,
+        getInteractionListing,
         timesheetProject,
         getCaseProjects,
         fetchProjects,

@@ -149,7 +149,7 @@ const styles = {
     },
 };
 
-function SummarySelector({ open, handleClose, projectData, page, onApplyFilters }) {
+function SummarySelector({ open, handleClose, onApplyFilters }) {
     const {
         caseFilterState,
         setCaseFilterState,
@@ -183,12 +183,6 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
     const [responseDateError, setResponseDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
 
-    const addCompanyFormik = useFormik({
-        initialValues: {
-            createdOnStartDate: "",
-            createdOnEndDate: "",
-        },
-    });
 
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
@@ -221,8 +215,6 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             if (scale === "min" || scale === "max") {
                 const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
                 updatedField[scale === "min" ? 0 : 1] = value;
-
-                // Validation for min and max
                 const minValue = parseFloat(updatedField[0]);
                 const maxValue = parseFloat(updatedField[1]);
 
@@ -312,6 +304,7 @@ function SummarySelector({ open, handleClose, projectData, page, onApplyFilters 
             setShowCaseProjectName(false);
             setShowCaseProjectCodes(false);
             setShowResponseDate(false);
+            setShowSentDate(false);
             setShowDateError(false);
             setShowCreatedON(false);
 

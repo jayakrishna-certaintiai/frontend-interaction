@@ -16,6 +16,9 @@ import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import SummarySelector from '../../FilterComponents/SummarySelector';
 import InteractionFilters from '../../FilterComponents/InteractionFilters';
+import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
+import ProjectinteractionFilter from '../../FilterComponents/ProjectInteractionFilter';
+import { ProjectContext } from '../../../context/ProjectContext';
 
 const columns = [
     "Interaction ID",
@@ -42,7 +45,7 @@ const styles = {
         color: "#404040",
         fontSize: "14px",
         fontWeight: 600,
-        ml: "-80px"
+        ml: "-160px"
     },
     searchIconStyle: {
         color: "#9F9F9F",
@@ -98,6 +101,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         setIsCaseFilterApplied,
         interactionFilterData,
     } = useContext(CaseContext);
+    const { projectInteractionData } = useContext(ProjectContext);
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [search, setSearch] = useState("");
     const [filteredData, setFilteredData] = useState([]);
@@ -246,8 +250,9 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         setCurrentPageNumber(0);
 
     }, [])
-    useEffect(() => {
 
+    // for landing listing data
+    useEffect(() => {
         const filtered = interactionData.filter((data) =>
             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
@@ -261,8 +266,9 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
     }, [interactionData, search, rowsPerPage, currentPageNumber, interactionData]);
-    useEffect(() => {
 
+    //for filter case intertaction data
+    useEffect(() => {
         const filtered = interactionFilterData.filter((data) =>
             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
@@ -276,6 +282,22 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
     }, [interactionFilterData, search, rowsPerPage, currentPageNumber, interactionFilterData]);
+
+    //for project filter interaction data
+    useEffect(() => {
+        const filtered = projectInteractionData.filter((data) =>
+            data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
+        );
+        const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+        setFilteredData(newData);
+    }, [projectInteractionData, search, rowsPerPage, currentPageNumber, projectInteractionData]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
@@ -453,35 +475,50 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         variant="persistent"
                     >
                         {filterPanelOpen && (
-                            <InteractionFilters
-                                handleClose={handleFilterPanelClose}
-                                open={filterPanelOpen}
-                                page={page}
-                                documentType={documentType}
-                                onApplyFilters={applyFiltersAndFetch}
-                                style={{ position: 'absolute', left: 0 }}
-                            />
+                            <>
+                                {usedfor === 'case' ? (
+                                    <InteractionFilters
+                                        handleClose={handleFilterPanelClose}
+                                        open={filterPanelOpen}
+                                        page={page}
+                                        documentType={documentType}
+                                        onApplyFilters={applyFiltersAndFetch}
+                                        style={{ position: 'absolute', left: 0 }}
+                                    />
+                                ) : (
+                                    <ProjectinteractionFilter
+                                        handleClose={handleFilterPanelClose}
+                                        projectId={projectId}
+                                        usedfor={usedfor}
+                                        open={filterPanelOpen}
+                                        page={page}
+                                        documentType={documentType}
+                                        onApplyFilters={applyFiltersAndFetch}
+                                        style={{ position: 'absolute', left: 0 }}
+                                    />
+                                )}
+                            </>
                         )}
                     </Drawer>
-                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "20%", ml: "-245px", mr: -1, alignItems: "right" }} />
+                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "20%", ml: "-500px", mr: -1, alignItems: "right" }} />
                     <Box>
                         <Button
                             variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            sx={{ ...styles.uploadButtonStyle, mx: "-1.5px", }}
                             onClick={handleOpen}
                         >
                             Update SPOC
                         </Button>
                         <Button
                             variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            sx={{ ...styles.uploadButtonStyle, mx: "8px" }}
                             onClick={() => handleSendInteractionsClick("")}
                         >
                             Send Interactions
                         </Button>
                         <Button
                             variant="contained"
-                            sx={styles.uploadButtonStyle}
+                            sx={{ ...styles.uploadButtonStyle, mx: "90px", ml: -0.5 }}
                             onClick={handleSendReminderClick} >
                             Send Reminder
                         </Button>
@@ -541,7 +578,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         onRowsPerPageChange={handleRowsPerPageChange}
                     />
                 </Box>
-            </Box>
+            </Box >
             {/* <Snackbar
                 open={openSnackbar}
                 autoHideDuration={3000}
@@ -552,7 +589,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                 </Alert>
             </Snackbar> */}
 
-            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
+            < SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
             <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} interactionPurpose={interactionPurpose} />
         </>
     )

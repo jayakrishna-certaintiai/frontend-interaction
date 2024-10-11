@@ -161,7 +161,6 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
         getAllInteractions,
     } = useContext(CaseContext);
     const [interactionProjectNames, setProjectNames] = useState(caseFilterState.interactionProjectNames);
-    const [showCreatedOn, setShowCreatedON] = useState(caseFilterState.createdOn);
     const [caseId, setCaseId] = useState(caseFilterState.caseId);
     const [caseIdList, setCaseIdList] = useState([]);
     const [status, setStatus] = useState(caseFilterState.status || []);
@@ -183,8 +182,6 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
     const [positiveNumberError, setPositiveNumberError] = useState('');
     const [showSentDate, setShowSentDate] = useState(false);
     const [showResponseDate, setShowResponseDate] = useState(false);
-    const [createdOnStartDate, setCreatedOnStartDate] = useState('');
-    const [createdOnEndDate, setCreatedOnEndDate] = useState('');
     const [dateError, setDateError] = useState("");
     const [responseDateError, setResponseDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
@@ -251,7 +248,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
             caseIds: [updateCaseId],
             caseId,
         }));
-    }, [caseId, interactionProjectNames, status, statusList, sentTo, sentToList, caseProjectCodes, projectNameList, caseProjectCodesList, createdOnStartDate, createdOnEndDate, sentStartDate,
+    }, [caseId, interactionProjectNames, status, statusList, sentTo, sentToList, caseProjectCodes, projectNameList, caseProjectCodesList, sentStartDate,
         sentEndDate,
         responseReceivedStartDate,
         responseReceivedEndDate]);
@@ -375,9 +372,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
         triggerCaseClearFilters();
         setIsCaseFilterApplied(false);
         setShowDateError(false);
-        setShowCreatedON(false);
         setShowStatus(false);
-        setShowDateError(false);
     };
 
     const applyFilters = () => {

@@ -36,7 +36,7 @@ const styles = {
             height: "37%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "25rem",
+            marginTop: "21.5rem",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
@@ -64,7 +64,7 @@ const styles = {
     title: {
         fontWeight: "500",
         textTransform: "capitalize",
-        marginRight: '-2px',
+        marginRight: '-10px',
         color: 'black',
         fontSize: '16px',
         position: "sticky",
@@ -152,8 +152,6 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
         clearProjectFilterTrigger,
         setIsProjectFilterApplied,
         triggerProjectClearFilters,
-        projects,
-        detailedCase,
         getSummaryListing,
     } = useContext(ProjectContext);
     const [createdOn, setCreatedOn] = useState(projectFilterState.createdOn);
@@ -166,7 +164,6 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
-    // const { detailedCase, getCaseById, CaseProjectFilters } = useContext(CaseContext);
     const [createdOnStartDate, setCreatedOnStartDate] = useState('');
     const [createdOnEndDate, setCreatedOnEndDate] = useState('');
     const [dateError, setDateError] = useState("");
@@ -176,28 +173,11 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
     const [statusList, setStatusList] = useState([]);
     const [showStatus, setShowStatus] = useState(false);
 
-    console.log("sdfghjkiugytrf", projectId);
-
-
-    const addCompanyFormik = useFormik({
-        initialValues: {
-            createdOnStartDate: "",
-            createdOnEndDate: "",
-        },
-    });
-
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
-        // { label: 'Project Name' },
-        // { label: 'Project Code' },
         { label: 'Status' },
         { label: 'Created On' },
     ];
-
-    const handleSearchInputChange = (event) => {
-        const value = event.target.value.toLowerCase();
-        setSearchTerm(value);
-    };
 
     useEffect(() => {
         if (open) {
@@ -206,42 +186,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
             document.body.style.overflow = "auto";
         }
     }, [open]);
-    const handleFilterChange = ({ field, scale }) => (event, newValue) => {
-        const value = newValue ?? event.target.value;
 
-        if (value < 0) {
-            setPositiveNumberError("Only positive num.");
-        } else {
-            setPositiveNumberError("");
-        }
-        setProjectFilterState((prev) => {
-            if (scale === "min" || scale === "max") {
-                const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
-                updatedField[scale === "min" ? 0 : 1] = value;
-
-                // Validation for min and max
-                const minValue = parseFloat(updatedField[0]);
-                const maxValue = parseFloat(updatedField[1]);
-
-                if (minValue && maxValue && minValue > maxValue) {
-                    setProjectsCountError("Max should be greater than Min");
-                } else {
-                    setProjectsCountError('');
-                }
-
-                return {
-                    ...prev,
-                    [field]: updatedField
-                };
-            } else {
-                return {
-                    ...prev,
-                    [field]: value
-                };
-            }
-        });
-
-    };
     const currentData = filteredRows?.slice(
         (currentPageProjects - 1) * itemsPerPage,
         currentPageProjects * itemsPerPage
@@ -267,9 +212,6 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
 
     const fetchFilterSummaryList = async () => {
         try {
-            const queryParams = new URLSearchParams();
-            // if (projects?.projectId) queryParams.append("projectIdentifier",projectId);
-            // const queryString = queryParams.toString();
             const url = `${BaseURL}/api/v1/projects/get-summary-filter-values?projectIdentifier=${projectId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
@@ -482,8 +424,6 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
                                                             InputProps={{
                                                                 sx: styles.textField,
                                                             }}
-                                                        // error={!!dateError}
-                                                        // helperText={dateError}
                                                         />
                                                     </Box>
                                                 </Collapse>
@@ -500,11 +440,6 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
                         color={styles.clearButton.color}
                         onClick={clearFilters}
                     />
-                    {/* <ActionButton
-              label="Cancel"
-              color="#9F9F9F"
-              onClick={handleClose}
-            /> */}
                     <ActionButton
                         label="Apply"
                         color={styles.applyButton.color}

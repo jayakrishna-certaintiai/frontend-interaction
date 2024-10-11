@@ -1,20 +1,15 @@
-import { Box, Paper } from '@mui/material';
+import { Box } from '@mui/material';
 import React, { useContext, useEffect, useState } from 'react'
 import TechnicalSummaryListing from './TechnicalSummaryListing';
 import TechnicalSummaryDetail from './TechnicalSummaryDetail';
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 import { CaseContext } from '../../../context/CaseContext';
 
-const TechnicalSummary = ({ usedfor, caseId, projectId, onApplyFilters }) => {
+const TechnicalSummary = ({ usedfor, caseId, projectId }) => {
   const [showSummaryListingTab, setShowSummaryListingPage] = useState(true);
   const [TechnicalSummaryId, setTechnicalSummaryId] = useState("");
-  const { caseFilterState, setCaseFilterState, triggerCaseClearFilters,
-    setIsCaseFilterApplied } = useContext(CaseContext);
-  const [page, setPage] = React.useState(0);
-  const [filterClicked, setFilterClicked] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const { caseFilterState } = useContext(CaseContext);
 
 
   const handleShowSummaryListing = () => {
