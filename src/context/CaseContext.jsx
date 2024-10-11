@@ -324,13 +324,10 @@ export const CaseContextProvider = ({ children }) => {
 
   const fetchFilterProjectsList = async (filters = {}) => {
     setCaseFilterState(filters);
-
-    // Initialize the payload and queryParams
-    const payload = { headers: Authorization_header().headers };
+    // const payload = { headers: Authorization_header().headers };
     const queryParams = new URLSearchParams();
 
     try {
-      // Apply filters
       if (filters.caseId && filters.caseId.length > 0) {
         queryParams.append("caseId", JSON.stringify(filters.caseId));
       }
@@ -384,7 +381,7 @@ export const CaseContextProvider = ({ children }) => {
       const url = `${BaseURL}/api/v1/projects/damy/dammy/get-projects${queryString ? `?${queryString}` : ""}`;
 
       // Fetch projects
-      const response = await axios.get(url, payload);
+      const response = await axios.get(url, Authorization_header());
       setCaseProjects(response?.data?.data?.list || []);
       setCaseFilterFields(response?.data?.data?.appliedFilter);
     } catch (error) {
