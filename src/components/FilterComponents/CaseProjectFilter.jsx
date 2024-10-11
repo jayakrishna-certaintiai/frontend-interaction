@@ -359,7 +359,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
             projectFilterState.rndExpense?.length > 0 ||
             projectFilterState.rndPotential?.length > 0;
         if (shouldFetchWithFiltersProjects) {
-            projectsOptions = {
+            let projectsOptions = {
                 ...(projectFilterState.caseId?.length > 0 && {
                     caseId: projectFilterState.caseId,
                 }),

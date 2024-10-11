@@ -36,19 +36,9 @@ export const ProjectProvider = ({ children }) => {
   const [projectsFilterFields, setProjectsFilterFields] = useState("");
   const [projectsSortFields, setProjectsSortFields] = useState("");
   const [detailedCase, setDetailedCase] = useState(null);
-
-  // columns: [
-  //   "Project Name",
-  //   "Project ID",
-  //   "Account",
-  //   "Fiscal Year",
-  //   "SPOC Name",
-  //   "SPOC Email",
-  //   "Total Expense",
-  //   "R&D Expense",
-  //   "R&D Potential (%)"
-  // ],
-
+  const [projectSummaryData, setSummaryData] = useState([]);
+  const [loader, setLoader] = useState(false);
+  const [projectId, setProjectId] = useState("");
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
     // switch(sortField) 
     // {
@@ -579,11 +569,39 @@ export const ProjectProvider = ({ children }) => {
     }
   };
 
+  const getSummaryListing = async (filters = {}) => {
+    try {
+      const queryParams = new URLSearchParams();
+      if (filters.status && filters.status?.length > 0)
+        queryParams.append("status", JSON.stringify(filters.status));
+      if (filters.createdOnStartDate && filters.createdOnStartDate?.length > 0)
+        queryParams.append("createdOnStartDate", (filters.createdOnStartDate));
+      if (filters.createdOnEndDate && filters.createdOnEndDate?.length > 0)
+        queryParams.append("createdOnEndDate", (filters.createdOnEndDate));
+      const queryString = queryParams.toString();
+      const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?projectIdentifier=${filters?.projectId}${queryString ? `&${queryString}` : ""}`, Authorization_header());
+      setSummaryData(response?.data?.data || []);
+      setLoader(false);
+    } catch (error) {
+      setLoader(false);
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (detailedCase?.caseId || detailedCase?.projectId) {
+      getSummaryListing();
+    }
+  }, [detailedCase?.caseId, detailedCase?.projectId]);
+
+
   return (
     <ProjectContext.Provider
       value={{
         projects,
         getProjects,
+        projectSummaryData,
+        getSummaryListing,
         timesheetProject,
         getCaseProjects,
         fetchProjects,
