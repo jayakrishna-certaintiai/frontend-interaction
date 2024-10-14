@@ -1,5 +1,6 @@
 
 import { Box, Paper } from "@mui/material";
+import qs from 'qs';
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
@@ -67,6 +68,7 @@ function CompanyInfo() {
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [callFetchContacts, setCallFetchContacts] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
     useState("Just now");
@@ -80,6 +82,8 @@ function CompanyInfo() {
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
   const [shouldRefetch, setShouldRefetch] = useState(false);
+  const [employeeFilterState, setEmployeeFilterState] = useState({});
+  const [employeeSortState, setEmployeeSortState] = useState({});
   const {
     clientFilters,
     setIsClientFilterApplied,
@@ -94,9 +98,26 @@ function CompanyInfo() {
   });
   const { fetchUserDetails } = useContext(FilterListContext);
 
+  useEffect(() => {
+    fetchCompanyContacts();
+  }, [callFetchContacts])
+
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
+
+  const getEmployeeFilterState = (options) => {
+    console.log("filter options in company info tab", options);
+    setEmployeeFilterState(options);
+  }
+
+  const callFetchFunction = () => {
+    setCallFetchContacts(true);
+  }
+
+  const getEmployeeSortState = (options) => {
+    setEmployeeSortState(options);
+  }
 
   const handleSelectedItem = (selectedItemData) => {
     setData(selectedItemData);
@@ -179,37 +200,48 @@ function CompanyInfo() {
     }
   };
 
-  const fetchCompanyContacts = async (sortParams) => {
+  const fetchCompanyContacts = async () => {
+    const params = new URLSearchParams();
+    console.log("employeeEfilterState in fetchCompanyContacts function :",employeeFilterState?.params);
+    if (employeeFilterState?.params?.companyIds) params.append("companyIds",JSON.stringify(employeeFilterState?.params?.companyIds));
+    if (employeeFilterState?.params?.emails) params.append("emails",JSON.stringify(employeeFilterState?.params?.emails));
+    if (employeeFilterState?.params?.employementTypes) params.append("employementTypes", JSON.stringify(employeeFilterState?.params?.employementTypes));
+    if (employeeFilterState?.params?.employeeTitles) params.append("employeeTitles",JSON.stringify(employeeFilterState?.params?.employeeTitles));
+    if (employeeFilterState?.params?.employeeNames) params.append("employeeNames",JSON.stringify(employeeFilterState?.params?.employeeNames));
 
     try {
-      const params = {};
 
-      if (sortParams && sortParams.sortField && sortParams.sortOrder) {
-        params.sortField = sortParams.sortField;
-        params.sortOrder = sortParams.sortOrder;
-      };
+      if(companyId) {
+        const idArr = [companyId];
+        params.companyIds = JSON.stringify(idArr);
+      }
+
+      if (employeeSortState && employeeSortState?.sortField && employeeSortState?.sortOrder) {
+        params.append('sortField', employeeSortState?.sortField);
+        params.append('sortOrder', employeeSortState?.sortOrder);
+      }
+
+      console.log("The params to be appended :", params);
+      
+      const urlWithParams = `${BaseURL}/api/v1/contacts/temp/temp/get-contacts?companyIds=[${JSON.stringify(companyId)}]&${params.toString()}`;
 
       const payLoad = {
-        params: params,
         headers: Authorization_header()?.headers,
       }
 
-    
+      const response2 = await axios.get(urlWithParams, payLoad);
+      // console.log(response2?.data?.data?.list)
 
-      const response2 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-contacts-by-company`,
-        payLoad
-      );
-
-      setCompanyContacts(response2?.data?.data);
+      setCompanyContacts(response2?.data?.data?.list);
     } catch (error) {
       console.error(error);
     }
+    setCallFetchContacts(false);
   };
 
 
   const fetchCompanyProjects = async (sortParams) => {
-   
+
     const params = {};
 
     if (sortParams && sortParams.sortField && sortParams.sortOrder) {
@@ -221,6 +253,8 @@ function CompanyInfo() {
       params: params,
       headers: Authorization_header()?.headers,
     }
+
+    console.log("The payload :", payLoad)
 
     try {
       const response3 = await axios.get(
@@ -579,7 +613,10 @@ function CompanyInfo() {
                     latestUpdateTime={latestContactUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-                    fetchCompanyContacts={fetchCompanyContacts}
+                    // fetchCompanyContacts={fetchCompanyContacts}
+                    getEmployeeFilterState={getEmployeeFilterState}
+                    getEmployeeSortState={getEmployeeSortState}
+                    callFetchFunction={callFetchFunction}
                   />
                 )}
               {useHasAccessToFeature("F008", "P000000003") &&

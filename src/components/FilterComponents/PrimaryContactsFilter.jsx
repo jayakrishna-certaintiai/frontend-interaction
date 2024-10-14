@@ -6,14 +6,14 @@ function PrimaryContactsFilter({ primaryContacts = [], primaryContactsList, setP
     const initialHeight = 30;
     const [selectHeight, setSelectHeight] = useState(initialHeight);
 
-    const updateHeight = (selectedEmails) => {
-        setSelectHeight(selectedEmails.length > 0 ? Math.min(80, initialHeight + selectedEmails.length * 20) : initialHeight);
+    const updateHeight = (selectedContacts) => {
+        setSelectHeight(selectedContacts.length > 0 ? Math.max(20, initialHeight + selectedContacts.length * 20) : initialHeight);
     };
 
-    const handleEmailChange = (event) => {
-        const selectedEmails = event.target.value || [];
-        setPrimaryContacts(selectedEmails);
-        updateHeight(selectedEmails);
+    const handleContactChange = (event) => {
+        const selectedContacts = event.target.value || [];
+        setPrimaryContacts(selectedContacts);
+        updateHeight(selectedContacts);
     };
 
     const handleDelete = (primaryToRemove) => () => {
@@ -38,7 +38,7 @@ function PrimaryContactsFilter({ primaryContacts = [], primaryContactsList, setP
             <Select
                 multiple
                 value={primaryContacts || []}
-                onChange={handleEmailChange}
+                onChange={handleContactChange}
                 renderValue={(selected) => {
                     if (!Array?.isArray(selected)) {
                         selected = [];
@@ -58,8 +58,6 @@ function PrimaryContactsFilter({ primaryContacts = [], primaryContactsList, setP
                                 <Chip
                                     key={primaryContact}
                                     label={primaryContact}
-                                    // onDelete={handleDelete(primaryContact)}
-                                    // deleteIcon={<CancelIcon />}
                                     sx={{
                                         margin: '1.5px',
                                     }}
