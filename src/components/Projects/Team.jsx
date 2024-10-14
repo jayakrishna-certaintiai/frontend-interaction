@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer, TablePagination, Drawer, Badge, InputLabel } from "@mui/material";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer, TablePagination, Drawer, Badge } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
@@ -10,10 +10,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { ProjectContext } from "../../context/ProjectContext";
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import CaseProjectFilters from "../FilterComponents/CaseProjectFilter";
-import toast, { Toaster } from "react-hot-toast";
 import Teamfilters from "../FilterComponents/Teamfilters";
-import { logDOM } from "@testing-library/react";
 
 const styleConstants = {
   inputStyle: {
@@ -71,7 +68,6 @@ const tableData = {
 };
 
 function Team({
-  data,
   teamData,
   projectId,
   fetchTeamData,
@@ -324,7 +320,7 @@ function Team({
         <TablePagination
           rowsPerPageOptions={[10, 25, 50, 100]}
           component="div"
-          count={data?.length}
+          count={teamData?.length}
           rowsPerPage={rowsPerPage}
           page={page}
           onPageChange={handleChangePage}

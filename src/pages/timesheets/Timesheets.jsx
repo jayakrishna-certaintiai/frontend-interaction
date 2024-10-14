@@ -223,22 +223,6 @@ function Timesheets(page, documentType = "", onApplyFilters) {
     }
   }, [currentState, Authorization_header]);
 
-  const clearFilters = () => {
-    if (page === "timesheets") {
-      setTimesheetFilterState({
-        companyId: [],
-        status: [],
-        uploadedBy: [],
-        accountingYear: [],
-        accYear: [],
-        company: [],
-        totalhours: [0, null],
-      });
-      onApplyFilters({});
-      triggerTimesheetClearFilters();
-      setIsTimesheetFilterApplied(false);
-    }
-  };
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(

@@ -239,7 +239,7 @@ function ProjectsInfo() {
   };
 
   // Fetch Timesheet Data Function
-  const fetchTimesheetData = async () => {
+  const fetchTimesheetData = async (filters = {}) => {
     try {
       const timesheetPayload = { headers: Authorization_header().headers };
 
@@ -250,12 +250,38 @@ function ProjectsInfo() {
         };
       }
 
-      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+      const queryParams = new URLSearchParams();
+      if (filters?.status?.length > 0) {
+        queryParams.append("status", JSON.stringify(filters.status));
+      }
+      if (filters.startUploadedOn || projectFilterState.startUploadedOn) {
+        queryParams.append(
+          "startUploadedOn",
+          (filters.startUploadedOn || projectFilterState.startUploadedOn)
+        );
+      }
+      if (filters.endUploadedOn || projectFilterState.endUploadedOn) {
+        queryParams.append(
+          "endUploadedOn",
+          (filters.endUploadedOn || projectFilterState.endUploadedOn)
+        );
+      }
+      if (filters.minTotalhours != null && filters.minTotalhours > 0) {
+        queryParams.append("minTotalhours", filters.minTotalhours);
+      }
+      if (filters.maxTotalhours != null && filters.maxTotalhours < 100000) {
+        queryParams.append("maxTotalhours", filters.maxTotalhours);
+      }
+
+      const queryString = queryParams.toString();
+
+      const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
         "userid"
-      )}/${companyId}/${projectId}/get-timesheets-by-project`;
+        // )}/${companyId}/${projectId}/get-timesheets-by-project?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
+      )}/${companyId}/timesheet-logs?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
 
       const response = await axios.get(url, timesheetPayload);
-      return response.data?.data;
+      setTimesheetData(response?.data?.data?.list);
     } catch (error) {
       console.error("Error fetching timesheet data:", error);
       return null;
@@ -288,7 +314,7 @@ function ProjectsInfo() {
           break;
         case "Timesheets":
           const timesheetData = await fetchTimesheetData(projectId, companyId, timeSheetSortParams);
-          setTimesheetData(timesheetData);
+          // setTimesheetData(timesheetData);
           break;
         default:
           console.error("Invalid tab selected");
@@ -585,7 +611,7 @@ function ProjectsInfo() {
                   <Team
                     projectId={projectId}
                     symbol={symbol}
-                    data={teamData}
+                    // data={teamData}
                     teamData={teamData}
                     latestUpdateTime={latestTeamUpdateTime?.difference}
                     modifiedBy={latestTeamUpdateTime?.modifiedBy}
@@ -597,7 +623,9 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Timesheets" && (
                   <Timesheet
-                    data={timesheetData}
+                    timesheetData={timesheetData}
+                    fetchTimesheetData={fetchTimesheetData}
+                    projectId={projectId}
                     latestUpdateTime={latestTimesheetUpdateTime?.difference}
                     modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
                     getTimeSheetSortParams={getTimeSheetSortParams}

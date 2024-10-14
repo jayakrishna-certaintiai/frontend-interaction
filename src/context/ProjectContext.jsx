@@ -21,6 +21,7 @@ export const ProjectProvider = ({ children }) => {
     totalExpense: [0, null],
     rndExpense: [0, null],
     rndPotential: [0, null],
+    totalhours: [0, null],
   });
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] = useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
@@ -66,6 +67,7 @@ export const ProjectProvider = ({ children }) => {
       totalExpense: [0, null],
       rndExpense: [0, null],
       rndPotential: [0, null],
+      totalhours: [0, null],
     });
     setClearProjectFilterTrigger((prev) => !prev);
   };
