@@ -321,7 +321,8 @@ function ProjectsTableStack({ onApplyFilters,
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
     } else {
-      toast.error("Please select at least one filter.");
+      // toast.error("Please select at least one filter.");
+      fetchProjects(filters);
     }
   };
 

@@ -152,10 +152,6 @@ const styleConstants = {
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
   },
-  overlay: {
-  },
-  containerDimmed: {
-  },
 };
 
 const tableData = {
@@ -304,7 +300,8 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
     if (areFiltersApplied(appliedFilters)) {
       fetchAddedCaseProjects(filters);
     } else {
-      toast.error("Please select at least one filter.");
+      // toast.error("Please select at least one filter.");
+      fetchAddedCaseProjects(filters);
     }
   };
   const appliedFilters = {

@@ -109,8 +109,8 @@ function ProjectsInfo() {
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setDetailLatestUpdateTime] = useState("Just now");
   const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] = useState("Just now");
-  const [teamsSortParams, setTeamsSortParams] = useState({sortField: null, sortOrder: null});
-  const [timeSheetSortParams, setTimeSheetSortParams] = useState({sortField: null, sortOrder: null});
+  const [teamsSortParams, setTeamsSortParams] = useState({ sortField: null, sortOrder: null });
+  const [timeSheetSortParams, setTimeSheetSortParams] = useState({ sortField: null, sortOrder: null });
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -130,14 +130,14 @@ function ProjectsInfo() {
     setSelectedTab(SelectedTab || "Financial");
   }, [localStorage?.getItem("keys")])
 
-  const getTeamSortParams = ({sortField, sortOrder}) => {
-    setTeamsSortParams({sortField: sortField, sortOrder: sortOrder});
+  const getTeamSortParams = ({ sortField, sortOrder }) => {
+    setTeamsSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
-  
-  const getTimeSheetSortParams = ({sortField, sortOrder}) => {
-    setTimeSheetSortParams({sortField: sortField, sortOrder: sortOrder});
+
+  const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
+    setTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
-  
+
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
@@ -172,66 +172,133 @@ function ProjectsInfo() {
     setShouldRefetch(false);
   }, [projectId, shouldRefetch]);
 
-  const fetchData = async () => {
+  // Fetch Team Data Function
+  const fetchTeamData = async (filters = {}) => {
     try {
-      const teamPayload = {headers: Authorization_header().headers}
-      const timesheetPayload = {headers: Authorization_header().headers}
+      const teamPayload = { headers: Authorization_header().headers };
 
-      if(teamsSortParams && teamsSortParams?.sortField && teamsSortParams?.sortOrder) {
-        const params = {sortField: teamsSortParams?.sortField, sortOrder: teamsSortParams?.sortOrder}
-        teamPayload.params = params;
+      if (teamsSortParams?.sortField && teamsSortParams?.sortOrder) {
+        teamPayload.params = {
+          sortField: teamsSortParams.sortField,
+          sortOrder: teamsSortParams.sortOrder,
+        };
       }
 
-      if(timeSheetSortParams && timeSheetSortParams?.sortField && timeSheetSortParams?.sortOrder) {
-        const params = {sortField: timeSheetSortParams?.sortField, sortOrder: timeSheetSortParams?.sortOrder}
-        timesheetPayload.params = params;
+      const queryParams = new URLSearchParams();
+      if (filters?.names?.length > 0) {
+        queryParams.append("names", JSON.stringify(filters.names));
       }
-      if (projectId && companyId) {
-        const results = await Promise.allSettled([
-          axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-team-members`, teamPayload
-          ),
-          axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-project-financials`, Authorization_header()
-          ),
-          axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/project-details`, Authorization_header()
-          ),
-          axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-timesheets-by-project`, timesheetPayload
-          ),
-        ]);
+      if (filters?.projectRoles?.length > 0) {
+        queryParams.append("projectRoles", JSON.stringify(filters.projectRoles));
+      }
 
-        const [response1, response2, response3, response4, response5] = results?.map(
-          (result) => (result?.status === "fulfilled" ? result?.value : null)
-        );
-        setTeamData(response1?.data?.data);
-        setFinancialData(response2?.data?.data);
-        const totalExpenseNumbers = response2?.data?.data?.TotalExpense?.map(expense => parseInt(expense, 10)) || [0];
-        setTotalExpense(totalExpenseNumbers);
-        const projectRnDExpenseNumbers = response2?.data?.data?.projectRnDExpense?.map(expense => parseInt(expense, 10)) || [0];
-        setRndExpense(projectRnDExpenseNumbers);
-        setDate(response2?.data?.data?.projectDate);
-        setDetails(response3?.data?.data);
-        setTimesheetData(response4?.data?.data);
-      } else {
-        console.error("projectId not available in data object");
-      }
+      const queryString = queryParams.toString();
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/${projectId}/get-team-members?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
+
+      const response = await axios.get(url, teamPayload);
+      setTeamData(response?.data?.data);
+
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching team data:", error);
+      return null;
+    }
+  };
+
+  // Fetch Financial Data Function
+  const fetchFinancialData = async () => {
+    try {
+      const headers = Authorization_header().headers;
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/${projectId}/get-project-financials`;
+
+      const response = await axios.get(url, { headers });
+      return response.data?.data;
+    } catch (error) {
+      console.error("Error fetching financial data:", error);
+      return null;
+    }
+  };
+
+  // Fetch Project Details Data Function
+  const fetchProjectDetails = async () => {
+    try {
+      const headers = Authorization_header().headers;
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/${projectId}/project-details`;
+
+      const response = await axios.get(url, { headers });
+      return response.data?.data;
+    } catch (error) {
+      console.error("Error fetching project details:", error);
+      return null;
+    }
+  };
+
+  // Fetch Timesheet Data Function
+  const fetchTimesheetData = async () => {
+    try {
+      const timesheetPayload = { headers: Authorization_header().headers };
+
+      if (timeSheetSortParams?.sortField && timeSheetSortParams?.sortOrder) {
+        timesheetPayload.params = {
+          sortField: timeSheetSortParams.sortField,
+          sortOrder: timeSheetSortParams.sortOrder,
+        };
+      }
+
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/${projectId}/get-timesheets-by-project`;
+
+      const response = await axios.get(url, timesheetPayload);
+      return response.data?.data;
+    } catch (error) {
+      console.error("Error fetching timesheet data:", error);
+      return null;
+    }
+  };
+
+  const handleApiCalls = async (filters = {}) => {
+    if (projectId && companyId) {
+      switch (selectedTab) {
+        case "Team":
+          const teamData = await fetchTeamData(projectId, companyId, teamsSortParams, filters);
+          // setTeamData(teamData);
+          break;
+        case "Financial":
+          try {
+            const [financialData, projectDetails] = await Promise.all([
+              fetchFinancialData(projectId, companyId),
+              fetchProjectDetails(projectId, companyId),
+            ]);
+
+            setFinancialData(financialData);
+            setDetails(projectDetails);
+          } catch (error) {
+            console.error("Error fetching financial or project details:", error);
+          }
+          break;
+        case "Details":
+          const projectDetails = await fetchProjectDetails(projectId, companyId);
+          setDetails(projectDetails);
+          break;
+        case "Timesheets":
+          const timesheetData = await fetchTimesheetData(projectId, companyId, timeSheetSortParams);
+          setTimesheetData(timesheetData);
+          break;
+        default:
+          console.error("Invalid tab selected");
+          break;
+      }
     }
   };
   useEffect(() => {
-    fetchData();
-  }, [projectId, companyId, teamsSortParams, timeSheetSortParams]);
+    handleApiCalls();
+  }, [selectedTab, projectId, companyId, teamsSortParams, timeSheetSortParams]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -288,7 +355,8 @@ function ProjectsInfo() {
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
     } else {
-      toast.error("Please select at least one filter.");
+      // toast.error("Please select at least one filter.");
+      fetchProjects(filters);
     }
   };
 
@@ -499,6 +567,7 @@ function ProjectsInfo() {
                     date={date}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
+                    fetchData={fetchProjectDetails}
                   />
                 )}
               {useHasAccessToFeature("F015", "P000000003") &&
@@ -507,18 +576,20 @@ function ProjectsInfo() {
                     data={details?.overview[0]}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
-                    fetchData={fetchData}
+                    fetchData={fetchProjectDetails}
                     milestones={details?.milestones}
                   />
                 )}
               {useHasAccessToFeature("F017", "P000000003") &&
                 selectedTab === "Team" && (
                   <Team
+                    projectId={projectId}
                     symbol={symbol}
                     data={teamData}
+                    teamData={teamData}
                     latestUpdateTime={latestTeamUpdateTime?.difference}
                     modifiedBy={latestTeamUpdateTime?.modifiedBy}
-                    fetchTeamMembers={fetchData}
+                    fetchTeamData={fetchTeamData}
                     details={details?.overview[0]}
                     getTeamSortParams={getTeamSortParams}
                   />
@@ -541,11 +612,11 @@ function ProjectsInfo() {
                 )}
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Technical Summary" && (
-                  <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id} />
+                  <TechnicalSummary usedfor={'project'} projectId={projectId} />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Interactions" && (
-                  <Interaction usedfor={'project'} projectId={details?.overview[0]?.id}  />
+                  <Interaction usedfor={'project'} projectId={projectId} />
                 )}
 
               {useHasAccessToFeature("F021", "P000000003") &&

@@ -277,8 +277,6 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
     const fetchFilterInteractionList = async () => {
         try {
             const queryParams = new URLSearchParams();
-            // if (projects?.projectId) queryParams.append("projectIdentifier",projectId);
-            // const queryString = queryParams.toString();
             const url = `${BaseURL}/api/v1/projects/get-interaction-filter-values?projectIdentifier=${projectId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};

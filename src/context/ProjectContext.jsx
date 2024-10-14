@@ -5,7 +5,6 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
-import CaseDetails from "../pages/cases/CasesDetails";
 
 export const ProjectContext = createContext();
 
@@ -39,7 +38,6 @@ export const ProjectProvider = ({ children }) => {
   const [projectSummaryData, setSummaryData] = useState([]);
   const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
-  const [projectId, setProjectId] = useState("");
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
     // switch(sortField) 
     // {
@@ -145,7 +143,6 @@ export const ProjectProvider = ({ children }) => {
         "fiscalYears",
         JSON.stringify(projectsFilterOptions.accountingYear || projectFilterState.accountingYear)
       );
-    // Validate and append min/max values only if the user has interacted with them
     if (projectsFilterOptions.minTotalExpense != null && projectsFilterOptions.minTotalExpense > 0) {
       queryParams.append("minTotalExpense", projectsFilterOptions.minTotalExpense);
     }
@@ -207,14 +204,6 @@ export const ProjectProvider = ({ children }) => {
 
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
-
-    // if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
-    //   queryParams.append(
-    //     "fiscalYears",
-    //     JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
-    //   );
-    // }
-
     if (options.spocName || projectFilterState.spocName?.length > 0) {
       queryParams.append(
         "spocNames",
@@ -458,10 +447,6 @@ export const ProjectProvider = ({ children }) => {
       console.error("Failed to fetch Projects:", error);
     }
   };
-
-  console.log("projectsFilterOptions", projectsFilterOptions);
-
-
   const fetchTimesheetProjects = async (options = {}) => {
     setProjectFilterState(options);
     setLoading(true);
@@ -605,13 +590,6 @@ export const ProjectProvider = ({ children }) => {
       console.error(error);
     }
   };
-
-  useEffect(() => {
-    if (detailedCase?.caseId || detailedCase?.projectId) {
-      getInteractionListing();
-    }
-  }, [detailedCase?.caseId, detailedCase?.projectId]);
-
 
   return (
     <ProjectContext.Provider
