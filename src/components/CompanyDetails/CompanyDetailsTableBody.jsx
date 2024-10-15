@@ -1,6 +1,6 @@
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { TableBody, TableCell, TableRow } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ContactTableCell from "../Common/ContactTableCell";
 
 const cellStyle = {
@@ -19,18 +19,27 @@ const cellLinkStyle = {
   py: 0.5,
 };
 
-function CompanyDetailsTableBody({ filledRows }) {
-  const rows =
-    filledRows?.length > 10
-      ? filledRows
-      : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+function CompanyDetailsTableBody({ filledRows = [] }) {
+  const [rows, setRows] = useState([]);
+
+  useEffect(() => {
+    const rowms =
+      filledRows?.length > 10
+        ? filledRows
+        : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
+    setRows(rowms);
+    console.log("The rows to show:", rowms);
+    return (() => {
+      setRows([]);
+    })
+  }, [filledRows]);
   return (
     <>
       <TableBody>
-        {rows?.map((row, rowIndex) => (
+        {/* {console.log("The rows to display on the table :", filledRows)} */}
+        { Array.isArray(filledRows) && filledRows?.map((row, rowIndex) => (
           <TableRow key={row?.companyId}>
-           
-         
+            {console.log(row)}
             <ContactTableCell
               id={row?.contactId}
               name={row?.employeeId}

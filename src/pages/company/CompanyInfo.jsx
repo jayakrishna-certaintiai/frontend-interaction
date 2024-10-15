@@ -203,7 +203,7 @@ function CompanyInfo() {
   const fetchCompanyContacts = async () => {
     const params = new URLSearchParams();
     console.log("employeeEfilterState in fetchCompanyContacts function :",employeeFilterState?.params);
-    if (employeeFilterState?.params?.companyIds) params.append("companyIds",JSON.stringify(employeeFilterState?.params?.companyIds));
+    if (employeeFilterState?.params?.companyIds) params.append("employeeIds",JSON.stringify(employeeFilterState?.params?.companyIds));
     if (employeeFilterState?.params?.emails) params.append("emails",JSON.stringify(employeeFilterState?.params?.emails));
     if (employeeFilterState?.params?.employementTypes) params.append("employementTypes", JSON.stringify(employeeFilterState?.params?.employementTypes));
     if (employeeFilterState?.params?.employeeTitles) params.append("employeeTitles",JSON.stringify(employeeFilterState?.params?.employeeTitles));
@@ -230,7 +230,7 @@ function CompanyInfo() {
       }
 
       const response2 = await axios.get(urlWithParams, payLoad);
-      // console.log(response2?.data?.data?.list)
+      console.log(response2?.data?.data?.list)
 
       setCompanyContacts(response2?.data?.data?.list);
     } catch (error) {

@@ -117,6 +117,7 @@ function CompanyContacts({
     setSelectedEmployeeId([]);
     setSelectedEmployeeTitle([]);
     setSelectedEmployementType([]);
+    callFetchFunction();
   };
 
   const applyFilters = () => {
@@ -277,6 +278,7 @@ function CompanyContacts({
         >
           <Table aria-label="simple table" stickyHeader>
             <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
+            {console.log("The filled rows", filteredRows)}
             <CompanyDetailsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>
