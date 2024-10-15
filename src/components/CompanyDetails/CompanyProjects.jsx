@@ -1,5 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Button, Drawer, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import MiniTableHeader from "../Common/MiniTableHeader";
@@ -8,6 +8,7 @@ import ProjectModal from "../Projects/ProjectModal";
 import CompanyProjectsTableBody from "./CompanyProjectsTableBody";
 import SearchIcon from "@mui/icons-material/Search";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
+import { HiFilter } from "react-icons/hi";
 
 const styleConstants = {
   inputStyle: {
@@ -23,6 +24,22 @@ const styleConstants = {
     mr: "-3px",
     width: "20px",
     height: "20px",
+  },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+  },
+  overlay: {
+  },
+  containerDimmed: {
   },
 }
 
@@ -63,6 +80,9 @@ function CompanyProjects({
   const [filteredRows, setFilteredRows] = useState([]);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [filterParams, setFilterParams] = useState([]);
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -83,6 +103,11 @@ function CompanyProjects({
     setSearch(event?.target?.value);
   }
 
+  const handleFilterClick = () => {
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  }
+
   useEffect(() => {
     fetchCompanyProjects({ sortField, sortOrder });
   }, [sortField, sortOrder])
@@ -96,6 +121,29 @@ function CompanyProjects({
     setSortOrder(sortOrder);
   };
 
+  const getFilterParams = (params) => {
+    console.log("the params in ",params);
+    setFilterParams(params);
+  }
+
+  const handleFilterClose = () => {
+    setDrawerOpen(false);
+    setFilterPanelOpen(false);
+  }
+
+  const applyFilters = () => {
+    callFetchFunction();
+  }
+
+  const clearFilters = () => {
+    // setSelectedContactNames([]);
+    // setSelectedEmployeeEmail([]);
+    // setSelectedEmployeeId([]);
+    // setSelectedEmployeeTitle([]);
+    // setSelectedEmployementType([]);
+    callFetchFunction();
+  };
+
   return (
     <>
       <Box
@@ -107,10 +155,15 @@ function CompanyProjects({
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2
+
+          {/* <UpdationDetails2
             items={data?.length}
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
+          /> */}
+          <HiFilter
+            style={styleConstants.filterDownloadStyle}
+            onClick={handleFilterClick}
           />
           <InputBase
             type="text"
@@ -150,6 +203,15 @@ function CompanyProjects({
           />
         </Box>
       </Box>
+      <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+        sx={{
+          width: '300px',
+          flexShrink: 0,
+        }}
+        variant="persistent"
+      >
+        { filterPanelOpen && <CompanyContactFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedContactNames={setSelectedContactNames} setSelectedEmployeeId={setSelectedEmployeeId} setSelectedEmployeeEmail={setSelectedEmployeeEmail} setSelectedEmployementType={setSelectedEmployementType} setSelectedEmployeeTitle={setSelectedEmployeeTitle} selectedContactNames={selectedContactNames} selectedEmployeeId={selectedEmployeeId} selectedEmployeeEmail={selectedEmployeeEmail} selectedEmployeeTitle={selectedEmployeeTitle} selectedEmployementType={selectedEmployementType} applyFilters={applyFilters} clearFilters={clearFilters} />}
+      </Drawer>
       <Box>
         <TableContainer
           sx={{

@@ -84,6 +84,9 @@ function CompanyInfo() {
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const [employeeFilterState, setEmployeeFilterState] = useState({});
   const [employeeSortState, setEmployeeSortState] = useState({});
+  const [projectFilterState, setProjectFilterState] = useState({});
+  const [projectSortState, setProjectSortState] = useState({});
+  const [shouldProjectFetch, setShouldProjectFetch] = useState(false);
   const {
     clientFilters,
     setIsClientFilterApplied,
@@ -97,6 +100,12 @@ function CompanyInfo() {
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
+
+  useEffect(() => {
+    if(shouldProjectFetch) {
+      console.log("Fetch projects");
+    }
+  }, [shouldProjectFetch])
 
   useEffect(() => {
     fetchCompanyContacts();

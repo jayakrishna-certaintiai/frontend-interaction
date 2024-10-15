@@ -36,7 +36,6 @@ function CompanyDetailsTableBody({ filledRows = [] }) {
   return (
     <>
       <TableBody>
-        {/* {console.log("The rows to display on the table :", filledRows)} */}
         { Array.isArray(filledRows) && filledRows?.map((row, rowIndex) => (
           <TableRow key={row?.companyId}>
             {console.log(row)}
