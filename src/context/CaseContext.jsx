@@ -419,7 +419,7 @@ export const CaseContextProvider = ({ children }) => {
         queryParams.append("responseReceivedStartDate", JSON.stringify(filters.responseReceivedStartDate));
       const queryString = queryParams.toString();
       const response = await axios.get(
-        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist${queryString ? `?${queryString}` : ""}`, Authorization_header()
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/surveylist${queryString ? `?${queryString}` : ""}`, Authorization_header()
       );
 
       setCaseSurveysList(response?.data?.data.data);

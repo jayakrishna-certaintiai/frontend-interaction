@@ -7,6 +7,7 @@ import FormatDatetime, {
 const cellStyle = {
     whiteSpace: "nowrap",
     borderRight: "1px solid #ddd",
+    borderLeft: "1px solid #ddd",
     textAlign: "center",
     py: 1.5,
     fontSize: "12px",
@@ -50,7 +51,9 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
                         <TableCell sx={cellStyle}>
                             {formattedDateOnly(row?.taskDate) || ""}
                         </TableCell>
-                        
+                        <TableCell sx={cellStyle}>
+                            {row?.name}
+                        </TableCell>
                         {/* <TableCell sx={cellStyle}>{row?.rndClassification || ""}</TableCell> */}
                         <TableCell sx={currencyCellStyle}>
                             {symbol}{row?.taskHourlyRate

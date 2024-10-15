@@ -178,9 +178,9 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
     } = useContext(ProjectContext);
     const [company, setCompany] = useState(projectFilterState.company);
     const [showCompany, setShowCompany] = useState(false);
-    const [caseProjectNames, setCaseProjectNames] = useState(projectFilterState.caseProjectNames);
-    const [caseProjectNameList, setCaseProjectNameList] = useState([]);
-    const [showCaseProjectName, setShowCaseProjectName] = useState(false);
+    const [projectNames, setProjectNames] = useState(projectFilterState.projectNames);
+    const [projectNameList, setProjectNameList] = useState([]);
+    const [showProjectName, setShowProjectName] = useState(false);
     const [projectCodes, setProjectCodes] = useState(projectFilterState.projectCodes);
     const [projectCodesList, setProjectCodesList] = useState([]);
     const [showProjectCodes, setShowProjectCodes] = useState(false);
@@ -275,7 +275,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
 
         // Update spocNameId and spocEmailId
-        const updatedCaseProjectNameId = caseProjectNameList?.find((proj) => proj?.caseprojectName === caseProjectNames)?.caseProjectNamesId;
+        const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === projectNames)?.caseProjectNamesId;
         const updatedProjectCodeId = projectCodesList?.find((proj) => proj?.projectCodes === projectCodes)?.ProjectCodesId;
         const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
         const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
@@ -286,7 +286,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
             companyId: updatedCompanyId,
             company,
             caseprojectNameId: [updatedCaseProjectNameId],
-            caseProjectNames,
+            projectNames,
             ProjectCodesId: [updatedProjectCodeId],
             projectCodes,
             spocNameId: [updatedSpocNameId],
@@ -296,7 +296,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
             accYearId: [updatedAccountingYearId],
             accYear,
         }));
-    }, [company, clientList, spocName, spocEmail, projectCodes, projectCodesList, caseProjectNames, caseProjectNameList, spocNameList, spocEmailList, accYear]);
+    }, [company, clientList, spocName, spocEmail, projectCodes, projectCodesList, projectNames, projectNameList, spocNameList, spocEmailList, accYear]);
 
 
     // useEffect(() => {
@@ -316,7 +316,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
             setProjectCodesList(data?.projectCodes || []);
-            setCaseProjectNameList(data?.projectNames || []);
+            setProjectNameList(data?.projectNames || []);
             setSpocNameList(data?.spocNames || []);
             setSpocEmailList(data?.spocEmails || []);
         } catch (error) {
@@ -332,7 +332,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         if (clearProjectFilterTrigger) {
             // fetchTimesheetProjects();
             setCompany([]);
-            setCaseProjectNames([]);
+            setProjectNames([]);
             setProjectCodes([]);
             setSpocName([]);
             setSpocEmail([]);
@@ -340,7 +340,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                 ...projectFilterState,
                 companyId: [],
                 accountingYear: [],
-                caseProjectNames: [],
+                projectNames: [],
                 company: [],
                 projectCodes: [],
                 spocName: [],
@@ -355,7 +355,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
             setShowTotalExpense(false);
             setShowRnDExpense(false);
             setShowRnDPotential(false);
-            setShowCaseProjectName(false);
+            setShowProjectName(false);
             setShowProjectCodes(false);
         }
     }, [clearProjectFilterTrigger]);
@@ -364,7 +364,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
             projectFilterState.company?.length > 0 ||
-            projectFilterState.caseProjectNames?.length > 0 ||
+            projectFilterState.projectNames?.length > 0 ||
             projectFilterState.spocName?.length > 0 ||
             projectFilterState.spocEmail?.length > 0 ||
             projectFilterState.projectCodes?.length > 0 ||
@@ -379,8 +379,8 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                 ...(projectFilterState.spocName?.length > 0 && {
                     spocName: projectFilterState.spocName,
                 }),
-                ...(projectFilterState.caseProjectNames?.length > 0 && {
-                    caseProjectNames: projectFilterState.caseProjectNames,
+                ...(projectFilterState.projectNames?.length > 0 && {
+                    projectNames: projectFilterState.projectNames,
                 }),
                 ...(projectFilterState.spocEmail?.length > 0 && {
                     spocEmail: projectFilterState.spocEmail,
@@ -411,14 +411,14 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
     }, [projectFilterState]);
 
     const clearFilters = () => {
-        setCaseProjectNames([]);
+        setProjectNames([]);
         setProjectCodes([]);
         setSpocName([]);
         setSpocEmail([]);
         setSearchTerm('');
         setProjectFilterState({
             companyId: [],
-            caseProjectNames: [],
+            projectNames: [],
             projectCodes: [],
             company: [],
             project: [],
@@ -440,7 +440,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         const filters = {
             ...(company?.length > 0 && { companyId: company.map(c => c.companyId) }),
             ...(timesheetId?.length > 0 && { timesheetId }),
-            ...(caseProjectNames?.length > 0 && { caseProjectNames }),
+            ...(projectNames?.length > 0 && { projectNames }),
             ...(projectCodes?.length > 0 && { projectCodes }),
             ...(spocName?.length > 0 && { spocName }),
             ...(spocEmail?.length > 0 && { spocEmail }),
@@ -523,7 +523,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                         <Checkbox
                                                             checked={
                                                                 field.label === "Project Name"
-                                                                    ? showCaseProjectName
+                                                                    ? showProjectName
                                                                     : field.label === "Project Code"
                                                                         ? showProjectCodes
                                                                         : field.label === "SPOC Name"
@@ -541,10 +541,10 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                             onChange={(e) => {
                                                                 if (field.label === "Project Name") {
                                                                     if (e.target.checked) {
-                                                                        setShowCaseProjectName(true);
+                                                                        setShowProjectName(true);
                                                                     } else {
-                                                                        setShowCaseProjectName(false);
-                                                                        setCaseProjectNames([]);
+                                                                        setShowProjectName(false);
+                                                                        setProjectNames([]);
                                                                     }
                                                                 } else if (field.label === "Project Code") {
                                                                     if (e.target.checked) {
@@ -613,11 +613,11 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                 label={field.label}
                                             />
                                             {field.label === 'Project Name' && (
-                                                <Collapse in={showCaseProjectName}>
+                                                <Collapse in={showProjectName}>
                                                     <ProjectSelector
-                                                        projectNames={caseProjectNames}
-                                                        projectNamesList={caseProjectNameList}
-                                                        setProjectNames={setCaseProjectNames} />
+                                                        projectNames={projectNames}
+                                                        projectNamesList={projectNameList}
+                                                        setProjectNames={setProjectNames} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Project Code' && (
