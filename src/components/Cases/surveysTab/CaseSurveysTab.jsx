@@ -126,21 +126,16 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
+const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const {
 
         caseFilterState,
         filterCaseSurveysList,
-        setCurrentState,
         currentState,
-        setCaseFilterState,
-        triggerCaseClearFilters,
-        setIsCaseFilterApplied,
     } = useContext(CaseContext);
     const [filteredSurvey, setFilteredSurvey] = React.useState([]);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [page, setPage] = React.useState(0);
-    const [open, setOpen] = React.useState(true);
     const [interactionOpen, setinteractionOpen] = React.useState(false);
     const [selectedEmail, setSelectedEmail] = React.useState("");
     const [openSurveyMailModal, setOpenSurveyMailModal] = React.useState(false);
@@ -251,10 +246,8 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
 
         try {
             const queryParams = new URLSearchParams();
-
-            // Apply filters
-            if (filters.projectNames && filters.projectNames.length > 0) {
-                queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+            if (filters.surveyProjectNames && filters.surveyProjectNames.length > 0) {
+                queryParams.append("caseProjectNames", JSON.stringify(filters.surveyProjectNames));
             }
 
             if (filters.caseId && filters.caseId.length > 0) {
@@ -284,8 +277,6 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
             if (filters.responseReceivedStartDate && filters.responseReceivedStartDate.length > 0) {
                 queryParams.append("responseReceivedStartDate", JSON.stringify(filters.responseReceivedStartDate));
             }
-
-            // Apply sorting
             if (surveySortParams?.sortField) {
                 queryParams.append("sortField", surveySortParams.sortField);
             }
@@ -293,12 +284,9 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
             if (surveySortParams?.sortOrder) {
                 queryParams.append("sortOrder", surveySortParams.sortOrder);
             }
-
-            // Construct query string
             const queryString = queryParams.toString();
             const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist${queryString ? `?${queryString}` : ""}`;
 
-            // Fetch data
             const response = await axios.get(url, payload);
             setCaseSurveysList(response?.data?.data?.data);
             setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
@@ -319,7 +307,7 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
 
     useEffect(() => {
         fetchSurveyList();
-        fetchAddedCaseProjects();
+        // fetchAddedCaseProjects();
     }, [detailedCase?.caseId]);
 
     useEffect(() => {
@@ -471,7 +459,7 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
         const shouldFetchWithFiltersProjects =
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
-            caseFilterState.projectNames?.length > 0 ||
+            caseFilterState.surveyProjectNames?.length > 0 ||
             caseFilterState.status?.length > 0 ||
             caseFilterState.sentBy?.length > 0 ||
             caseFilterState.sentTo?.length > 0 ||
@@ -493,8 +481,8 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
                 }),
-                ...(caseFilterState.projectNames?.length > 0 && {
-                    projectNames: caseFilterState.projectNames,
+                ...(caseFilterState.surveyProjectNames?.length > 0 && {
+                    surveyProjectNames: caseFilterState.surveyProjectNames,
                 }),
                 ...(caseFilterState.status?.length > 0 && {
                     status: caseFilterState.status,
@@ -513,11 +501,9 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
                 }),
             };
         }
-
-        // Call the fetch function with both filters and sort params
         fetchSurveyList(options);
 
-    }, [currentState, surveySortParams]);  // Add surveySortParams as a dependency
+    }, [currentState, surveySortParams]);
 
     const applyFiltersAndFetch = (filters) => {
         if (areFiltersApplied(appliedFilters)) {
@@ -543,8 +529,8 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
         setFilterPanelOpen(false);
         setTimeout(() => {
             setDrawerOpen(false);
-            setFilterClicked(false);  // Reset the table movement after drawer closes
-        }, 0);  // Timeout to match the drawer's closing transition duration
+            setFilterClicked(false);
+        }, 0);
     };
 
     const handleFilterClose = () => {
@@ -553,8 +539,8 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(caseFilterState?.projectNames)) {
-            if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.surveyProjectNames)) {
+            if (caseFilterState.surveyProjectNames.some(surveyProjectNames => surveyProjectNames?.trim() !== "")) {
                 count += 1;
             }
         }
@@ -583,10 +569,6 @@ const CaseSurvrysTab = ({ onApplyFilters, documentType = "", handleShowSurveyDet
                 count += 1;
             }
         }
-        // if (caseFilterState?.sentStartDate && caseFilterState?.sentStartDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.sentEndDate && caseFilterState?.sentEndDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.responseReceivedStartDate && caseFilterState?.responseReceivedStartDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.responseReceivedEndDate && caseFilterState?.responseReceivedEndDate?.trim() !== "") count += 1;
         return count;
     };
 

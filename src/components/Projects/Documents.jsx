@@ -1,5 +1,5 @@
 
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer, Drawer, Badge } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -17,6 +17,11 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import SearchIcon from "@mui/icons-material/Search";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
+import Teamfilters from "../FilterComponents/Teamfilters";
+import { HiFilter } from "react-icons/hi";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import { ProjectContext } from "../../context/ProjectContext";
+import ProjectDocFilter from "../FilterComponents/ProjectDocFilter";
 
 const tableData = {
   columns: [/*"Document Type",*/ "Document Name", "Document Type", "Status", "Uploaded Date", "Uploaded By"],
@@ -36,7 +41,8 @@ const styleConstants = {
     width: "30%",
     height: "40px",
     border: "1px solid #9F9F9F",
-    mr: 2,
+    mr: 5,
+    ml: 50
   },
   searchIconStyle: {
     color: "#9F9F9F",
@@ -44,6 +50,18 @@ const styleConstants = {
     mr: "-3px",
     width: "20px",
     height: "20px",
+  },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
   },
 }
 
@@ -58,18 +76,22 @@ function Documents({
   projName,
   onClientDocumentUploadSuccess,
   onProjectDocumentUploadSuccess,
-  latestUpdateTime,
+  fetchDocuments,
   modifiedBy,
-  
+
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [documentData, setDocumentData] = useState(null);
   const [search, setSearch] = useState("");
   const [filterRows, setFilterRows] = useState([]);
   const { clientList } = useContext(FilterListContext);
-  const { documents, fetchDocuments, getDocumentsSortParams } = useContext(DocumentContext);
+  const { documents, getDocumentsSortParams } = useContext(DocumentContext);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const { projectFilterState } = useContext(ProjectContext);
 
   useEffect(() => {
     // Ensure comId and projId are not null or undefined
@@ -80,14 +102,14 @@ function Documents({
     }
   }, [comId, projId]);
 
-  
+
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
       task?.documentName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       formattedDate(task?.createdTime)?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.createdBy?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
+      task?.createdBy?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
       // task?.spocName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       // task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
@@ -162,61 +184,186 @@ function Documents({
     }
   };
 
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+    } else {
+      // toast.error("Please select at least one filter.");
+    }
+  };
+
+  const appliedFilters = {
+    company: projectFilterState.company,
+  };
+  const handleFilterClick = () => {
+    setFilterClicked(!filterClicked);
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setTimeout(() => {
+      setDrawerOpen(false);
+      setFilterClicked(false);
+    }, 0);
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
+
+  const countActiveFilters = () => {
+    let count = 0;
+    if (projectFilterState?.company?.length > 0) count += 1;
+
+    if (Array.isArray(projectFilterState?.projectNames)) {
+      if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.spocName)) {
+      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.spocEmail)) {
+      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.totalefforts)) {
+      if (projectFilterState.totalefforts.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.rndPotential)) {
+      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        count += 1;
+      }
+    }
+
+    return count;
+  };
+
   return (
     <>
       <Box sx={{ borderTop: "1px solid #E4E4E4", p: 1, display: "flex", flexDirection: "column" }}>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2
-            items={data?.length}
-            latestUpdateTime={latestUpdateTime}
-            modifiedBy={modifiedBy}
-          />
-          <InputBase
-            type="text"
-            placeholder="Search..."
-            onChange={handleSearchInputChange}
-            startAdornment={
-              <InputAdornment position="start">
-                <SearchIcon sx={styleConstants.searchIconStyle} />
-              </InputAdornment>
-            }
-            sx={styleConstants.inputStyle}
-          />
-          {useHasAccessToFeature("F021", "P000000002") && (
-            <Button
-              sx={{
-                textTransform: "capitalize",
-                borderRadius: "20px",
-                backgroundColor: "#00A398",
-                color: "white",
-                mr: 2,
-                "&:hover": {
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+              <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
+                {!(page === "alerts") && (
+                  <Badge
+                    badgeContent={countActiveFilters()}
+                    color="error"
+                    overlap="circular"
+                    sx={{
+                      zIndex: 2,
+                      marginRight: "0px",
+                      '& .MuiBadge-badge': {
+                        minWidth: '10px',
+                        height: '16px',
+                        fontSize: '10px',
+                        paddingLeft: '5',
+                        transform: 'translate(25%, -25%)',
+                        backgroundColor: '#FD5707',
+                      },
+                    }}
+                  >
+                    <HiFilter
+                      style={styleConstants.filterDownloadStyle}
+                      onClick={handleFilterClick}
+                    />
+                  </Badge>
+                )}
+              </Box>
+              <Drawer
+                anchor="left"
+                open={drawerOpen}
+                onClose={handleFilterPanelClose}
+                sx={{
+                  width: '300px',
+                  flexShrink: 0,
+                }}
+                variant="persistent"
+              >
+                {filterPanelOpen && (
+                  <ProjectDocFilter
+                    handleClose={handleFilterPanelClose}
+                    open={filterPanelOpen}
+                    page={page}
+                    fetchDocuments={fetchDocuments}
+                    onApplyFilters={applyFiltersAndFetch}
+                    appliedFilters={appliedFilters}
+                    style={{ position: 'absolute', left: 0 }}
+                    projectId={projId}
+                  />
+                )}
+              </Drawer>
+            </Box>
+            <InputBase
+              type="text"
+              placeholder="Search..."
+              onChange={handleSearchInputChange}
+              startAdornment={
+                <InputAdornment position="start">
+                  <SearchIcon sx={styleConstants.searchIconStyle} />
+                </InputAdornment>
+              }
+              sx={styleConstants.inputStyle}
+            />
+            {useHasAccessToFeature("F021", "P000000002") && (
+              <Button
+                sx={{
+                  textTransform: "capitalize",
+                  borderRadius: "20px",
                   backgroundColor: "#00A398",
-                },
-              }}
-              onClick={handleUploadClick}
-            >
-              <GoUpload style={{ fontSize: "17px", marginRight: "3px" }} />
-              Upload
-            </Button>
-          )}
+                  color: "white",
+                  mr: 2,
+                  "&:hover": {
+                    backgroundColor: "#00A398",
+                  },
+                }}
+                onClick={handleUploadClick}
+              >
+                <GoUpload style={{ fontSize: "17px", marginRight: "3px", width: "50px" }} />
+                Upload
+              </Button>
+            )}
+          </Box>
+          <DocumentsModal
+            open={modalOpen}
+            handleClose={handleModalClose}
+            type={"upload"}
+            clients={clientList}
+            docType={documentType}
+            handleSubmit={handleFormSubmit}
+            page={page}
+            comId={comId}
+            comName={comName}
+            projId={projId}
+            projName={projName}
+          />
         </Box>
-        <DocumentsModal
-          open={modalOpen}
-          handleClose={handleModalClose}
-          type={"upload"}
-          clients={clientList}
-          docType={documentType}
-          handleSubmit={handleFormSubmit}
-          page={page}
-          comId={comId}
-          comName={comName}
-          projId={projId}
-          projName={projName}
-        />
       </Box>
-      <Box>
-        <TableContainer sx={{ width: "100%", overflowX: "auto", maxHeight: "50vh" }}>
+      <Box
+        sx={{
+          flexGrow: 1,
+          marginLeft: drawerOpen ? '300px' : '0',
+          px: 2,
+        }}
+      >
+        <TableContainer sx={{ width: "100%", overflowX: "auto", borderTopLeftRadius: "20px", maxHeight: "50vh" }}>
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} fetchSortParams={getDocumentsSortParams} />
             <DocumentTableBody filledRows={filterRows} />

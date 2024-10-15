@@ -197,13 +197,6 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
   const [positiveNumberError, setPositiveNumberError] = useState('');
   const [accountingYearList, setAccountingYearList] = useState([]);
 
-  const addCompanyFormik = useFormik({
-    initialValues: {
-      uploadedOn: "",
-    },
-  });
-
-
   const [searchTerm, setSearchTerm] = useState('');
   const filterFields = [
     { label: 'Account' },

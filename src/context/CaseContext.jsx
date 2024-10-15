@@ -30,7 +30,7 @@ export const CaseContextProvider = ({ children }) => {
   const [caseFilterFields, setCaseFilterFields] = useState("");
   const [caseSortFields, setCaseSortFields] = useState("");
   const [caseProjects, setCaseProjects] = useState([]);
-  const [summaryData, setSummaryData] = useState([]);
+  const [caseSummaryData, setSummaryData] = useState([]);
   const [interactionFilterData, setInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
   // const [caseFilterOptions]
@@ -324,13 +324,10 @@ export const CaseContextProvider = ({ children }) => {
 
   const fetchFilterProjectsList = async (filters = {}) => {
     setCaseFilterState(filters);
-
-    // Initialize the payload and queryParams
-    const payload = { headers: Authorization_header().headers };
+    // const payload = { headers: Authorization_header().headers };
     const queryParams = new URLSearchParams();
 
     try {
-      // Apply filters
       if (filters.caseId && filters.caseId.length > 0) {
         queryParams.append("caseId", JSON.stringify(filters.caseId));
       }
@@ -384,7 +381,7 @@ export const CaseContextProvider = ({ children }) => {
       const url = `${BaseURL}/api/v1/projects/damy/dammy/get-projects${queryString ? `?${queryString}` : ""}`;
 
       // Fetch projects
-      const response = await axios.get(url, payload);
+      const response = await axios.get(url, Authorization_header());
       setCaseProjects(response?.data?.data?.list || []);
       setCaseFilterFields(response?.data?.data?.appliedFilter);
     } catch (error) {
@@ -402,8 +399,8 @@ export const CaseContextProvider = ({ children }) => {
     try {
 
       const queryParams = new URLSearchParams();
-      if (filters.projectNames && filters.projectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+      if (filters.surveyProjectNames && filters.surveyProjectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.surveyProjectNames));
       if (filters.caseId && filters.caseId?.length > 0) {
         queryParams.append("caseId", JSON.stringify(filters.caseId));
       } if (filters.status && filters.status?.length > 0)
@@ -422,7 +419,7 @@ export const CaseContextProvider = ({ children }) => {
         queryParams.append("responseReceivedStartDate", JSON.stringify(filters.responseReceivedStartDate));
       const queryString = queryParams.toString();
       const response = await axios.get(
-        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist${queryString ? `?${queryString}` : ""}`, Authorization_header()
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/surveylist${queryString ? `?${queryString}` : ""}`, Authorization_header()
       );
 
       setCaseSurveysList(response?.data?.data.data);
@@ -449,8 +446,8 @@ export const CaseContextProvider = ({ children }) => {
     // setLoader(true);
     try {
       const queryParams = new URLSearchParams();
-      if (filters.projectNames && filters.projectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+      if (filters.summaryProjectNames && filters.summaryProjectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.summaryProjectNames));
       if (filters.projectCodes && filters.projectCodes?.length > 0)
         queryParams.append("caseProjectCodes", JSON.stringify(filters.projectCodes));
       if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
@@ -486,8 +483,8 @@ export const CaseContextProvider = ({ children }) => {
     // setLoader(true);
     try {
       const queryParams = new URLSearchParams();
-      if (filters.projectNames && filters.projectNames?.length > 0)
-        queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
+      if (filters.interactionProjectNames && filters.interactionProjectNames?.length > 0)
+        queryParams.append("caseProjectNames", JSON.stringify(filters.interactionProjectNames));
       if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
         queryParams.append("caseId", detailedCase?.caseId);
       }
@@ -530,7 +527,7 @@ export const CaseContextProvider = ({ children }) => {
         getSummaryListing,
         getAllInteractions,
         interactionFilterData,
-        summaryData,
+        caseSummaryData,
         isCaseFilterApplied,
         caseData,
         selectedCase,

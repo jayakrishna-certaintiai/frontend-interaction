@@ -22,6 +22,7 @@ export const ProjectProvider = ({ children }) => {
     totalExpense: [0, null],
     rndExpense: [0, null],
     rndPotential: [0, null],
+    totalhours: [0, null],
   });
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] = useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
@@ -36,28 +37,11 @@ export const ProjectProvider = ({ children }) => {
   const [projectsFilterFields, setProjectsFilterFields] = useState("");
   const [projectsSortFields, setProjectsSortFields] = useState("");
   const [detailedCase, setDetailedCase] = useState(null);
-
-  // columns: [
-  //   "Project Name",
-  //   "Project ID",
-  //   "Account",
-  //   "Fiscal Year",
-  //   "SPOC Name",
-  //   "SPOC Email",
-  //   "Total Expense",
-  //   "R&D Expense",
-  //   "R&D Potential (%)"
-  // ],
+  const [projectSummaryData, setSummaryData] = useState([]);
+  const [projectInteractionData, setProjectInteractionData] = useState([]);
+  const [loader, setLoader] = useState(false);
 
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
-    // switch(sortField) 
-    // {
-    //   case "Project Name":
-    //     sortField: "projectName";
-    //     break;
-    //   case ""
-    // }
-
 
     setSortPrams({
       sortField,
@@ -77,6 +61,7 @@ export const ProjectProvider = ({ children }) => {
       totalExpense: [0, null],
       rndExpense: [0, null],
       rndPotential: [0, null],
+      totalhours: [0, null],
     });
     setClearProjectFilterTrigger((prev) => !prev);
   };
@@ -579,12 +564,67 @@ export const ProjectProvider = ({ children }) => {
     }
   };
 
+  const getSummaryListing = async (filters = {}) => {
+    try {
+      const queryParams = new URLSearchParams();
+      if (filters.status && filters.status?.length > 0)
+        queryParams.append("status", JSON.stringify(filters.status));
+      if (filters.createdOnStartDate && filters.createdOnStartDate?.length > 0)
+        queryParams.append("createdOnStartDate", (filters.createdOnStartDate));
+      if (filters.createdOnEndDate && filters.createdOnEndDate?.length > 0)
+        queryParams.append("createdOnEndDate", (filters.createdOnEndDate));
+      const queryString = queryParams.toString();
+      const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?projectIdentifier=${filters?.projectId}${queryString ? `&${queryString}` : ""}`, Authorization_header());
+      setSummaryData(response?.data?.data || []);
+      setLoader(false);
+    } catch (error) {
+      setLoader(false);
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (detailedCase?.caseId || detailedCase?.projectId) {
+      getSummaryListing();
+    }
+  }, [detailedCase?.caseId, detailedCase?.projectId]);
+
+  const getInteractionListing = async (filters = {}) => {
+    try {
+      const queryParams = new URLSearchParams();
+      if (filters.status && filters.status?.length > 0)
+        queryParams.append("status", JSON.stringify(filters.status));
+      if (filters.sentTo && filters.sentTo?.length > 0)
+        queryParams.append("sentTo", (filters.sentTo));
+      if (filters.sentStartDate && filters.sentStartDate?.length > 0)
+        queryParams.append("sentStartDate", (filters.sentStartDate));
+      if (filters.sentEndDate && filters.sentEndDate?.length > 0)
+        queryParams.append("sentEndDate", (filters.sentEndDate));
+      if (filters.responseReceivedStartDate && filters.responseReceivedStartDate?.length > 0)
+        queryParams.append("responseReceivedStartDate", (filters.responseReceivedStartDate));
+      if (filters.responseReceivedEndDate && filters.responseReceivedEndDate?.length > 0)
+        queryParams.append("responseReceivedEndDate", (filters.responseReceivedEndDate));
+      const queryString = queryParams.toString();
+      const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/interaction-list?projectIdentifier=${filters?.projectId}${queryString ? `&${queryString}` : ""}`, Authorization_header());
+      setProjectInteractionData(response?.data?.data || []);
+      setLoader(false);
+    } catch (error) {
+      setLoader(false);
+      console.error(error);
+    }
+  };
+
+
   return (
     <ProjectContext.Provider
       value={{
         projects,
         getProjects,
         timesheetProject,
+        projectSummaryData,
+        getSummaryListing,
+        projectInteractionData,
+        getInteractionListing,
         getCaseProjects,
         fetchProjects,
         fetchTimesheetProjects,

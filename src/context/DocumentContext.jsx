@@ -46,12 +46,12 @@ export const DocumentProvider = ({ children }) => {
   }
 
   const getDocumentsSortParams = ({ sortField, sortOrder }) => {
-    setSortPrams({ sortField:sortField, sortOrder:sortOrder });
+    setSortPrams({ sortField: sortField, sortOrder: sortOrder });
   }
 
   useEffect(() => {
     // getDocuments();
- 
+
     fetchDocuments(documentFilterOption);
   }, [sortParams])
 
@@ -145,43 +145,43 @@ export const DocumentProvider = ({ children }) => {
     else if (options.relatedTo === "projects") {
       queryParams.append("projectIds", JSON.stringify([options.relationId]));
     }
-      // Add other filters for non-client related queries
-      if (options.companyId && options.companyId.length > 0)
-        queryParams.append("companyIds", JSON.stringify(options.companyId));
+    // Add other filters for non-client related queries
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-      if (options.projectId && options.projectId.length > 0)
-        queryParams.append("projectIds", JSON.stringify(options.projectId));
+    if (options.projectId && options.projectId.length > 0)
+      queryParams.append("projectIds", JSON.stringify(options.projectId));
 
-      if (options.documentType || options.documentType?.length > 0)
-        queryParams.append(
-          "documentType",
-          JSON.stringify(options.documentType)
-        );
-      if (options.status || options.status?.length > 0)
-        queryParams.append(
-          "status",
-          JSON.stringify(options.status)
-        );
-      if (options.uploadedBy || options.uploadedBy?.length > 0)
-        queryParams.append(
-          "uploadedBy",
-          JSON.stringify(options.uploadedBy)
-        );
-      if (options.minRnDPotential != null) {
-        queryParams.append("minRnDPotential", options.minRnDPotential);
-      }
+    if (options.documentType || options.documentType?.length > 0)
+      queryParams.append(
+        "documentType",
+        JSON.stringify(options.documentType)
+      );
+    if (options.status || options.status?.length > 0)
+      queryParams.append(
+        "status",
+        JSON.stringify(options.status)
+      );
+    if (options.uploadedBy || options.uploadedBy?.length > 0)
+      queryParams.append(
+        "uploadedBy",
+        JSON.stringify(options.uploadedBy)
+      );
+    if (options.minRnDPotential != null) {
+      queryParams.append("minRnDPotential", options.minRnDPotential);
+    }
 
-      if (options.maxRnDPotential != null) {
-        queryParams.append("maxRnDPotential", options.maxRnDPotential);
+    if (options.maxRnDPotential != null) {
+      queryParams.append("maxRnDPotential", options.maxRnDPotential);
 
-      }
-      options?.sortField?.length && queryParams.append("sortField", options.sortField);
-      options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
+    }
+    options?.sortField?.length && queryParams.append("sortField", options.sortField);
+    options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
 
-      sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
-      sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
-      // company && queryParams.append("company", company);
-    
+    sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
+    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
+    // company && queryParams.append("company", company);
+
 
     // Additional filtering conditions can be added here as needed
     if (options.documentId) queryParams.append("documentId", options.documentId);
@@ -203,7 +203,6 @@ export const DocumentProvider = ({ children }) => {
     try {
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
-
       setDocuments(response?.data?.data?.list);
       setDocumentFilterFields(response?.data?.data?.appliedFilter);
       setDocumentSortFields(response?.data?.data?.appliedSort);
