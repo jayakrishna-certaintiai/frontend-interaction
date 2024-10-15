@@ -63,8 +63,43 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
 
 
     useEffect(() => {
+        const shouldFetchWithFiltersProjects =
+            projectFilterState.projectNames?.length > 0 ||
+            projectFilterState.projectCodes?.length > 0 ||
+            projectFilterState.spocName?.length > 0 ||
+            projectFilterState.spocEmail?.length > 0 ||
+            projectFilterState.rndPotential?.length > 0 ||
+            projectFilterState.totalExpense?.length > 0 ||
+            projectFilterState.rndExpense?.length > 0;
+
         let options = {
-            timesheetId: timesheetId
+            timesheetId: timesheetId,
+        };
+        if (shouldFetchWithFiltersProjects) {
+            options = {
+                ...options,
+                ...(projectFilterState.projectNames?.length > 0 && {
+                    projectNames: projectFilterState.projectNames,
+                }),
+                ...(projectFilterState.projectCodes?.length > 0 && {
+                    projectCodes: projectFilterState.projectCodes,
+                }),
+                ...(projectFilterState.spocName?.length > 0 && {
+                    spocName: projectFilterState.spocName,
+                }),
+                ...(projectFilterState.spocEmail?.length > 0 && {
+                    spocEmail: projectFilterState.spocEmail,
+                }),
+                ...(projectFilterState.rndPotential?.length > 0 && {
+                    rndPotential: projectFilterState.rndPotential,
+                }),
+                ...(projectFilterState.totalExpense?.length > 0 && {
+                    totalExpense: projectFilterState.totalExpense,
+                }),
+                ...(projectFilterState.rndExpense?.length > 0 && {
+                    rndExpense: projectFilterState.rndExpense,
+                }),
+            };
         }
         if (projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
             options.sortField = projectSortParams?.sortField;
@@ -72,12 +107,44 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
         }
 
         fetchTimesheetProjects(options);
+
     }, [timesheetId, projectSortParams]);
 
     const getProjectSortParams = ({ sortField, sortOrder }) => {
-        setProjectSortParams({ sortField: sortField, sortOrder: sortOrder })
-    }
-
+        switch (sortField) {
+            case "Project Name":
+                sortField = "projectName";
+                break;
+            case "Project ID":
+                sortField = "projectCode";
+                break;
+            case "Account":
+                sortField = "companyName";
+                break;
+            case "Fiscal Year":
+                sortField = "accountingYear";
+                break;
+            case "SPOC Name":
+                sortField = "spocName";
+                break;
+            case "SPOC Email":
+                sortField = "spocEmail";
+                break;
+            case "Total Expense":
+                sortField = "TotalExpense";
+                break;
+            case "R&D Expense":
+                sortField = "rndExpense";
+                break;
+            case "R&D Potential (%)":
+                sortField = "rndPotential";
+                break;
+            default:
+                sortField = null;
+        }
+        // Set both sortField and sortOrder for fetching projects
+        setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
+    };
     const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
     const handleChangePage = (newPage) => {
@@ -156,55 +223,6 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
         }
     }, [projects, search]);
 
-    useEffect(() => {
-        const shouldFetchWithFiltersProjects =
-            projectFilterState.companyIds?.length > 0 ||
-            projectFilterState.spocName?.length > 0 ||
-            projectFilterState.spocEmail?.length > 0 ||
-            projectFilterState.projectNames?.length > 0 ||
-            projectFilterState.totalExpense?.length > 0 ||
-            projectFilterState.rndExpense?.length > 0 ||
-            projectFilterState.rndPotential?.length > 0;
-
-        if (shouldFetchWithFiltersProjects) {
-            let options = {
-                ...(projectFilterState.companyId?.length > 0 && {
-                    client: projectFilterState.companyId,
-                }),
-                ...(projectFilterState.projectNames?.length > 0 && {
-                    projectNames: projectFilterState.projectNames,
-                }),
-                ...(projectFilterState.spocName?.length > 0 && {
-                    spocName: projectFilterState.spocName,
-                }),
-                ...(projectFilterState.spocEmail?.length > 0 && {
-                    spocEmail: projectFilterState.spocEmail,
-                }),
-                ...(projectFilterState.totalExpense && {
-                    minTotalExpense: projectFilterState.totalExpense[0],
-                }),
-                ...(projectFilterState.totalExpense && {
-                    maxTotalExpense: projectFilterState.totalExpense[1],
-                }),
-                ...(projectFilterState.rndExpense && {
-                    minRnDExpense: projectFilterState.rndExpense[0],
-                }),
-                ...(projectFilterState.rndExpense && {
-                    maxRnDExpense: projectFilterState.rndExpense[1],
-                }),
-                ...(projectFilterState.rndPotential && {
-                    minRnDPotential: projectFilterState.rndPotential[0],
-                }),
-                ...(projectFilterState.rndPotential && {
-                    maxRnDPotential: projectFilterState.rndPotential[1],
-                }),
-            };
-            // fetchProjects(options);
-        } else {
-            // fetchProjects();
-        }
-    }, [currentState]);
-
     const handleFilterClick = () => {
         setFilterClicked(!filterClicked);
         setDrawerOpen(!drawerOpen);
@@ -225,47 +243,47 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(projectFilterState?.projectNames)) {
-            if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.projectNames)) {
+        //     if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.projectCodes)) {
-            if (projectFilterState.projectCodes.some(projectCodes => projectCodes?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.projectCodes)) {
+        //     if (projectFilterState.projectCodes.some(projectCodes => projectCodes?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.spocName)) {
-            if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.spocName)) {
+        //     if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.spocEmail)) {
-            if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.spocEmail)) {
+        //     if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.totalExpense)) {
-            if (projectFilterState.totalExpense.some(expense => expense > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.totalExpense)) {
+        //     if (projectFilterState.totalExpense.some(expense => expense > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.rndExpense)) {
-            if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.rndExpense)) {
+        //     if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.rndPotential)) {
-            if (projectFilterState.rndPotential.some(potential => potential > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.rndPotential)) {
+        //     if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
         return count;
     };

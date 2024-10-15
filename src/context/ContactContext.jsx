@@ -36,7 +36,7 @@ export const ContactProvider = ({ children }) => {
   const { logout } = useAuthContext();
 
   useEffect(() => {
-    getContactData();
+    fetchContactData();
   }, [sortParams]);
 
   const triggerContactClearFilters = () => {
@@ -46,8 +46,7 @@ export const ContactProvider = ({ children }) => {
   // columns: ["Name", "Employee ID", "Employement Type", "Employee Title", "Account"],
 
   const getEmployeeSortParams = ({ sortField, sortOrder }) => {
-    switch(sortField)
-    {
+    switch (sortField) {
       case "Name":
         sortField = "name";
         break;
@@ -83,6 +82,7 @@ export const ContactProvider = ({ children }) => {
     if (contactFilterOptions.phones && contactFilterOptions.phones.length > 0)
       queryParams.append("phones", JSON.stringify(contactFilterOptions.phones));
     currentState === "Recently Viewed" && queryParams.append("recentlyViewed", true);
+
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);
@@ -127,8 +127,10 @@ export const ContactProvider = ({ children }) => {
 
     if (options.phones && options.phones.length > 0)
       queryParams.append("phones", JSON.stringify(options.phones));
-    sortParams?.sortField && queryParams.append("sortField", sortParams?.sortField);
-    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams?.sortOrder);
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
 
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);

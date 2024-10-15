@@ -5,7 +5,6 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
-import CaseDetails from "../pages/cases/CasesDetails";
 
 export const ProjectContext = createContext();
 
@@ -27,6 +26,7 @@ export const ProjectProvider = ({ children }) => {
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] = useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+  const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
   const [currentState, setCurrentState] = useState(
     pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
   );
@@ -40,14 +40,58 @@ export const ProjectProvider = ({ children }) => {
   const [projectSummaryData, setSummaryData] = useState([]);
   const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
-
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
+    // switch(sortField) 
+    // {
+    //   case "Project Name":
+    //     sortField: "projectName";
+    //     break;
+    //   case ""
+    // }
+
 
     setSortPrams({
       sortField,
       sortOrder
     })
   }
+
+
+  const getProjectSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Project Name":
+        sortField = "projectName";
+        break;
+      case "Project ID":
+        sortField = "projectCode";
+        break;
+      case "Account":
+        sortField = "companyName";
+        break;
+      case "Fiscal Year":
+        sortField = "accountingYear";
+        break;
+      case "SPOC Name":
+        sortField = "spocName";
+        break;
+      case "SPOC Email":
+        sortField = "spocEmail";
+        break;
+      case "Total Expense":
+        sortField = "TotalExpense";
+        break;
+      case "R&D Expense":
+        sortField = "rndExpense";
+        break;
+      case "R&D Potential (%)":
+        sortField = "rndPotential";
+        break;
+      default:
+        sortField = null;
+    }
+    setProjectSortParams({ sortField: sortField, sortOrder: sortOrder })
+  }
+
 
   const triggerProjectClearFilters = () => {
     setProjectFilterState({
@@ -139,7 +183,6 @@ export const ProjectProvider = ({ children }) => {
         "fiscalYears",
         JSON.stringify(projectsFilterOptions.accountingYear || projectFilterState.accountingYear)
       );
-    // Validate and append min/max values only if the user has interacted with them
     if (projectsFilterOptions.minTotalExpense != null && projectsFilterOptions.minTotalExpense > 0) {
       queryParams.append("minTotalExpense", projectsFilterOptions.minTotalExpense);
     }
@@ -201,14 +244,6 @@ export const ProjectProvider = ({ children }) => {
 
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
-
-    // if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
-    //   queryParams.append(
-    //     "fiscalYears",
-    //     JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
-    //   );
-    // }
-
     if (options.spocName || projectFilterState.spocName?.length > 0) {
       queryParams.append(
         "spocNames",
@@ -298,13 +333,6 @@ export const ProjectProvider = ({ children }) => {
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-    // if (options.accountingYear || projectFilterState.accountingYear?.length > 0) {
-    //   queryParams.append(
-    //     "fiscalYears",
-    //     JSON.stringify(options.accountingYear || projectFilterState.accountingYear)
-    //   );
-    // }
-
     if (options.spocName || projectFilterState.spocName?.length > 0) {
       queryParams.append(
         "spocNames",
@@ -334,10 +362,6 @@ export const ProjectProvider = ({ children }) => {
     if (options.maxRnDExpense != null && options.maxRnDExpense) {
       queryParams.append("maxRnDExpense", options.maxRnDExpense);
     }
-
-    // if (options.minRnDPotential != null) {
-    //   queryParams.append("minRnDPotential", options.minRnDPotential);
-    // }
 
     if (options.maxRnDPotential != null) {
       queryParams.append("maxRnDPotential", options.maxRnDPotential);
@@ -390,8 +414,6 @@ export const ProjectProvider = ({ children }) => {
 
     const queryParams = new URLSearchParams();
 
-    // if (projectsFilterOptions?.caseId || projectFilterState?.caseId?.length > 0)
-    //   queryParams.append("caseId", JSON.stringify(projectFilterState?.caseId || projectFilterState?.caseId));
     if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(projectFilterState?.companyId || projectFilterState?.companyId));
     if (projectsFilterOptions.spocName || projectFilterState.spocName?.length > 0) {
@@ -412,7 +434,6 @@ export const ProjectProvider = ({ children }) => {
         "fiscalYears",
         JSON.stringify(projectsFilterOptions.accountingYear || projectFilterState.accountingYear)
       );
-    // Validate and append min/max values only if the user has interacted with them
     if (projectsFilterOptions.minTotalExpense != null && projectsFilterOptions.minTotalExpense > 0) {
       queryParams.append("minTotalExpense", projectsFilterOptions.minTotalExpense);
     }
@@ -466,97 +487,83 @@ export const ProjectProvider = ({ children }) => {
       console.error("Failed to fetch Projects:", error);
     }
   };
-
-  console.log("projectsFilterOptions", projectsFilterOptions);
-
-
   const fetchTimesheetProjects = async (options = {}) => {
     setProjectFilterState(options);
     setLoading(true);
+
     const queryParams = new URLSearchParams();
 
-    if (options.companyId && options.companyId?.length > 0)
+    // Add filters to the query
+    if (options.companyId && options.companyId.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-    if (options.projectNames && options.projectNames?.length > 0)
+    if (options.projectNames && options.projectNames.length > 0)
       queryParams.append("projectNames", JSON.stringify(options.projectNames));
 
-    if (options.projectCodes && options.projectCodes?.length > 0)
+    if (options.projectCodes && options.projectCodes.length > 0)
       queryParams.append("projectCodes", JSON.stringify(options.projectCodes));
 
-    if (options.spocName || projectFilterState.spocName?.length > 0) {
-      queryParams.append(
-        "spocNames",
-        JSON.stringify(options.spocName || projectFilterState.spocName)
-      );
-    }
+    if (options.spocName || projectFilterState.spocName?.length > 0)
+      queryParams.append("spocNames", JSON.stringify(options.spocName || projectFilterState.spocName));
 
-    if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
-      queryParams.append(
-        "spocEmails",
-        JSON.stringify(options.spocEmail || projectFilterState.spocEmail)
-      );
-    }
+    if (options.spocEmail || projectFilterState.spocEmail?.length > 0)
+      queryParams.append("spocEmails", JSON.stringify(options.spocEmail || projectFilterState.spocEmail));
 
-    if (options.minTotalExpense != null && options.minTotalExpense > 0) {
+    if (options.minTotalExpense != null && options.minTotalExpense > 0)
       queryParams.append("minTotalExpense", options.minTotalExpense);
-    }
 
-    if (options.maxTotalExpense != null && options.maxTotalExpense) {
+    if (options.maxTotalExpense != null && options.maxTotalExpense)
       queryParams.append("maxTotalExpense", options.maxTotalExpense);
-    }
 
-    if (options.minRnDExpense != null && options.minRnDExpense > 0) {
+    if (options.minRnDExpense != null && options.minRnDExpense > 0)
       queryParams.append("minRnDExpense", options.minRnDExpense);
-    }
 
-    if (options.maxRnDExpense != null && options.maxRnDExpense) {
+    if (options.maxRnDExpense != null && options.maxRnDExpense)
       queryParams.append("maxRnDExpense", options.maxRnDExpense);
-    }
 
-    // if (options.minRnDPotential != null) {
-    //   queryParams.append("minRnDPotential", options.minRnDPotential);
-    // }
+    // Uncomment these lines if the R&D potential fields are used
+    // if (options.minRnDPotential != null)
+    //     queryParams.append("minRnDPotential", options.minRnDPotential);
 
-    // if (options.maxRnDPotential != null) {
-    //   queryParams.append("maxRnDPotential", options.maxRnDPotential);
-    // }
+    // if (options.maxRnDPotential != null)
+    //     queryParams.append("maxRnDPotential", options.maxRnDPotential);
+
+    // Add sorting parameters to the query, avoiding duplication
     if (options?.sortField != null && options?.sortField) {
-      queryParams.append("sortField", options.sortField)
+      queryParams.set("sortField", options.sortField); // Use set to avoid duplicating the parameter
     }
+
     if (options?.sortOrder != null && options?.sortOrder) {
-      queryParams.append("sortOrder", options.sortOrder)
-    }
-    // if (options?.timesheetId !== null && options?.timesheetId) {
-    //   queryParams.append("timesheetId", (options.timesheetId));
-    // }
-
-    if (sortParams?.sortField && sortParams?.sortOrder) {
-      queryParams.append("sortField", sortParams?.sortField);
-      queryParams.append("sortOrder", sortParams.sortOrder);
+      queryParams.set("sortOrder", options.sortOrder); // Use set to avoid duplicating the parameter
     }
 
-
+    // Construct the full URL with query parameters
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
       "userid"
     )}/a0ds/get-projects?timesheetId=${options?.timesheetId}${queryString ? `&${queryString}` : ""}`;
+
+    // Store the applied filter in the state
     setIsProjectFilterApplied(queryString);
+
+    // Perform the request
     try {
       const response = await axios.get(url, Authorization_header());
+
+      // Update the state with response data
       setProjects(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
       setProjectsSortFields(response?.data?.data?.appliedSort);
+
+      // Update timesheet-specific projects if available
       if (options?.timesheetId) {
         setTimesheetProject(response?.data?.data?.list);
       }
       setLoading(false);
     } catch (error) {
       setLoading(false);
-      if (
-        error?.response?.data?.logout === true ||
-        error?.response?.data?.message === "session timed out"
-      ) {
+      // Handle session expiration and other errors
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
         toast.error("Session expired, you need to login again");
         logout();
       }
@@ -614,17 +621,16 @@ export const ProjectProvider = ({ children }) => {
     }
   };
 
-
   return (
     <ProjectContext.Provider
       value={{
         projects,
         getProjects,
-        timesheetProject,
         projectSummaryData,
         getSummaryListing,
         projectInteractionData,
         getInteractionListing,
+        timesheetProject,
         getCaseProjects,
         fetchProjects,
         fetchTimesheetProjects,

@@ -65,14 +65,7 @@ const styleConstants = {
 };
 
 const TimesheetTask = ({ timesheetId, searchInput }) => {
-    const {
-        projects,
-        timesheetProject,
-        projectFilterState,
-        fetchTimesheetProjects,
-        currentState,
-        loading,
-    } = useContext(ProjectContext);
+    const { projectFilterState, currentState } = useContext(ProjectContext);
     const [page, setPage] = useState(0);
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [totalPages, setTotalPages] = useState(1);
@@ -87,6 +80,37 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
 
 
     const getTaskSortParams = ({ sortField, sortOrder }) => {
+        switch (sortField) {
+            case "Project ID":
+                sortField = "projectCode";
+                break;
+            case "Project Name":
+                sortField = "projectName";
+                break;
+            case "Task Description":
+                sortField = "taskDescription";
+                break;
+            case "Task Date":
+                sortField = "taskDate";
+                break;
+            case "Employee":
+                sortField = "name";
+                break;
+            case "Hourly Rate":
+                sortField = "taskHourlyRate";
+                break;
+            case "Task Effort(Hrs)":
+                sortField = "taskEffort";
+                break;
+            case "Total Expense":
+                sortField = "taskTotalExpense";
+                break;
+            case "R&D Expense":
+                sortField = "RnDExpense";
+                break;
+            default:
+                sortField = null;
+        }
         setTaskSortParams({ sortField, sortOrder });
     }
 
@@ -119,17 +143,11 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
             if (filters?.projectNames?.length > 0) {
                 queryParams.append("projectNames", JSON.stringify(filters.projectNames));
             }
-            if (filters.startUploadedOn || projectFilterState.startUploadedOn) {
-                queryParams.append(
-                    "startTaskDate",
-                    (filters.startUploadedOn || projectFilterState.startUploadedOn)
-                );
+            if (filters.startUploadedOn?.length > 0) {
+                queryParams.append("startTaskDate", (filters.startUploadedOn));
             }
-            if (filters.endUploadedOn || projectFilterState.endUploadedOn) {
-                queryParams.append(
-                    "endTaskDate",
-                    (filters.endUploadedOn || projectFilterState.endUploadedOn)
-                );
+            if (filters.endUploadedOn?.length > 0) {
+                queryParams.append("endTaskDate", (filters.endUploadedOn));
             }
             if (filters.minHourlyRate != null && filters.minHourlyRate > 0) {
                 queryParams.append("minHourlyRate", filters.minHourlyRate);
@@ -152,6 +170,10 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
             if (filters.maxRnDExpense != null && filters.maxRnDExpense) {
                 queryParams.append("maxRnDExpense", filters.maxRnDExpense);
             }
+            if (taskSortParams?.sortField && taskSortParams?.sortOrder) {
+                queryParams.append("sortField", taskSortParams?.sortField);
+                queryParams.append("sortOrder", taskSortParams?.sortOrder);
+            }
 
             const queryString = queryParams.toString();
 
@@ -173,7 +195,47 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
         if (timesheetId) {
             fetchTimesheetDetails(timesheetId);
         }
-    }, [timesheetId, page, itemsPerPage, taskSortParams]);
+    }, [timesheetId, page, itemsPerPage]);
+
+    useEffect(() => {
+        const shouldFetchWithFiltersProjects =
+            projectFilterState.names?.length > 0 ||
+            projectFilterState.projectNames?.length > 0 ||
+            projectFilterState.startUploadedOn?.length > 0 ||
+            projectFilterState.endUploadedOn?.length > 0 ||
+            projectFilterState.taskHourlyRate?.length > 0 ||
+            projectFilterState.totalExpense?.length > 0 ||
+            projectFilterState.rndExpense?.length > 0;
+        let options = {};
+
+        if (shouldFetchWithFiltersProjects) {
+            options = {
+                ...(projectFilterState.names?.length > 0 && {
+                    names: projectFilterState.names,
+                }),
+                ...(projectFilterState.projectNames?.length > 0 && {
+                    projectNames: projectFilterState.projectNames,
+                }),
+                ...(projectFilterState.startUploadedOn?.length > 0 && {
+                    startUploadedOn: projectFilterState.startUploadedOn,
+                }),
+                ...(projectFilterState.endUploadedOn?.length > 0 && {
+                    endUploadedOn: projectFilterState.endUploadedOn,
+                }),
+                ...(projectFilterState.taskHourlyRate?.length > 0 && {
+                    taskHourlyRate: projectFilterState.taskHourlyRate,
+                }),
+                ...(projectFilterState.totalExpense?.length > 0 && {
+                    totalExpense: projectFilterState.totalExpense,
+                }),
+                ...(projectFilterState.rndExpense?.length > 0 && {
+                    rndExpense: projectFilterState.rndExpense,
+                }),
+            };
+        }
+        fetchTimesheetDetails(options);
+
+    }, [currentState, taskSortParams]);
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -248,47 +310,47 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(projectFilterState?.projectNames)) {
-            if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.projectNames)) {
+        //     if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.projectCodes)) {
-            if (projectFilterState.projectCodes.some(projectCodes => projectCodes?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.projectCodes)) {
+        //     if (projectFilterState.projectCodes.some(projectCodes => projectCodes?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.spocName)) {
-            if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.spocName)) {
+        //     if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.spocEmail)) {
-            if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.spocEmail)) {
+        //     if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.totalExpense)) {
-            if (projectFilterState.totalExpense.some(expense => expense > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.totalExpense)) {
+        //     if (projectFilterState.totalExpense.some(expense => expense > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.rndExpense)) {
-            if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.rndExpense)) {
+        //     if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.rndPotential)) {
-            if (projectFilterState.rndPotential.some(potential => potential > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.rndPotential)) {
+        //     if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
         return count;
     };

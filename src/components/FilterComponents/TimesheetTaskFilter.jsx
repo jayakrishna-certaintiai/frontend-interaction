@@ -37,7 +37,7 @@ const triangleStyle = {
 const styles = {
     drawerPaper: {
         "& .MuiDrawer-paper": {
-            height: "50%",
+            height: "40%",
             display: "flex",
             flexDirection: "column",
             marginTop: "26rem",
@@ -187,11 +187,6 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
         { label: 'Total Expense' },
         { label: 'R&D Expense' },
     ];
-
-    const handleSearchInputChange = (event) => {
-        const value = event.target.value.toLowerCase();
-        setSearchTerm(value);
-    };
 
     useEffect(() => {
         if (open) {
@@ -360,8 +355,7 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
         const value = newValue ?? event.target.value;
 
         setProjectFilterState((prev) => {
-            // Ensure 'taskHourlyRate' is an array before modifying it
-            const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [0, null];  // Initialize as array
+            const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [0, null];
             updatedField[scale === "min" ? 0 : 1] = value;
 
             const minValue = parseFloat(updatedField[0]);
