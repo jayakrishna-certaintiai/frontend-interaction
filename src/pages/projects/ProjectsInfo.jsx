@@ -157,6 +157,22 @@ function ProjectsInfo() {
   }
 
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Timesheet":
+        sortField = "name";
+        break;
+      case "Status":
+        sortField = "status";
+        break;
+      case "Uploaded On":
+        sortField = "uploadedOn";
+        break;
+      case "Total Hours":
+        sortField = "totalhours";
+        break;
+      default:
+        sortField = null;
+    }
     setTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
 
@@ -333,7 +349,7 @@ function ProjectsInfo() {
     if (projectId && companyId) {
       switch (selectedTab) {
         case "Team":
-          const teamData = await fetchTeamData(filters); // Passing filters
+          const teamData = await fetchTeamData(filters);
           break;
         case "Financial":
           try {
@@ -352,7 +368,7 @@ function ProjectsInfo() {
           setDetails(projectDetails);
           break;
         case "Timesheets":
-          const timesheetData = await fetchTimesheetData(projectId, companyId, filters); // Passing filters
+          const timesheetData = await fetchTimesheetData(filters);
           break;
         default:
           console.error("Invalid tab selected");
@@ -433,26 +449,34 @@ function ProjectsInfo() {
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState?.companyId?.length > 0 ||
-      projectFilterState?.portfolioId?.length > 0 ||
-      projectFilterState?.accountingYear?.length > 0;
+      projectFilterState?.status?.length > 0 ||
+      projectFilterState?.minTotalhours?.length > 0 ||
+      projectFilterState?.maxTotalhours?.length > 0 ||
+      projectFilterState?.startUploadedOn?.length > 0 ||
+      projectFilterState?.endUploadedOn?.length > 0;
     if (shouldFetchWithFiltersProjects) {
       let filters = {
-        ...(projectFilterState?.companyId?.length > 0 && {
-          companyId: projectFilterState?.companyId,
+        ...(projectFilterState?.status?.length > 0 && {
+          status: projectFilterState?.status,
         }),
-        ...(projectFilterState?.portfolioId?.length > 0 && {
-          portfolioId: projectFilterState?.portfolioId,
+        ...(projectFilterState?.startUploadedOn?.length > 0 && {
+          startUploadedOn: projectFilterState?.startUploadedOn,
         }),
-        ...(projectFilterState?.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState?.accountingYear,
+        ...(projectFilterState?.endUploadedOn?.length > 0 && {
+          endUploadedOn: projectFilterState?.endUploadedOn,
+        }),
+        ...(projectFilterState?.minTotalhours?.length > 0 && {
+          minTotalhours: projectFilterState?.minTotalhours,
+        }),
+        ...(projectFilterState?.maxTotalhours?.length > 0 && {
+          maxTotalhours: projectFilterState?.maxTotalhours,
         }),
       };
-      fetchProjects(filters);
+      fetchTimesheetData(filters);
     } else {
-      fetchProjects();
+      // fetchTimesheetData();
     }
-  }, [currentState]);
+  }, [currentState, timeSheetSortParams]);
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
       projectFilterState?.names?.length > 0 ||
