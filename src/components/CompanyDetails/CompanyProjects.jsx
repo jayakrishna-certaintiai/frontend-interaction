@@ -9,6 +9,7 @@ import CompanyProjectsTableBody from "./CompanyProjectsTableBody";
 import SearchIcon from "@mui/icons-material/Search";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 import { HiFilter } from "react-icons/hi";
+import CompanyProjectFilterModal from "../CompanyFilterComponents/CompanyProjectFilterModal";
 
 const styleConstants = {
   inputStyle: {
@@ -74,6 +75,9 @@ function CompanyProjects({
   modifiedBy,
   comId,
   fetchCompanyProjects,
+  callFetchFunction,
+  getProjectsFilterState,
+  getProjectsSortState
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -82,6 +86,13 @@ function CompanyProjects({
   const [sortOrder, setSortOrder] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [selectedProjectNames, setSelectedProjectNames] = useState([]);
+  const [selectedProjectId, setSetelectedProjectId] = useState([]);
+  const [selectedFiscalYear, setSelectedFiscalYear] = useState({});
+  const [selectedSpocName, setSelectedSpocName] = useState({});
+  const [selectedTotalExpense, setSelectedTotalExpense] = useState({min: "", max: ""});
+  const [selectedRnDExpense, setSelectedRnDExpense] = useState({min: "", max: ""});
+  const [selectedRnDPotential, setSelectedRnDPotential] = useState({min: "", max: ""});
   const [filterParams, setFilterParams] = useState([]);
 
   useEffect(() => {
@@ -106,10 +117,17 @@ function CompanyProjects({
   const handleFilterClick = () => {
     setDrawerOpen(!drawerOpen);
     setFilterPanelOpen(!filterPanelOpen);
-  }
+  };
 
   useEffect(() => {
-    fetchCompanyProjects({ sortField, sortOrder });
+    console.log(filterParams);
+    getProjectsFilterState(filterParams);
+  }, [filterParams]);
+
+  useEffect(() => {
+    // fetchCompanyProjects({ sortField, sortOrder });
+    getProjectsSortState({sortField: sortField, sortOrder: sortOrder});
+    callFetchFunction();
   }, [sortField, sortOrder])
 
   const handleModalClose = () => {
@@ -136,11 +154,12 @@ function CompanyProjects({
   }
 
   const clearFilters = () => {
-    // setSelectedContactNames([]);
-    // setSelectedEmployeeEmail([]);
-    // setSelectedEmployeeId([]);
-    // setSelectedEmployeeTitle([]);
-    // setSelectedEmployementType([]);
+    setSelectedProjectNames([]);
+    setSelectedRnDExpense({min: "", max: ""});
+    setSelectedTotalExpense({min: "", max: ""});
+    setSelectedRnDPotential({min: "", max: ""});
+    setSelectedSpocName([]);
+    setSetelectedProjectId([]);
     callFetchFunction();
   };
 
@@ -210,7 +229,8 @@ function CompanyProjects({
         }}
         variant="persistent"
       >
-        { filterPanelOpen && <CompanyContactFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedContactNames={setSelectedContactNames} setSelectedEmployeeId={setSelectedEmployeeId} setSelectedEmployeeEmail={setSelectedEmployeeEmail} setSelectedEmployementType={setSelectedEmployementType} setSelectedEmployeeTitle={setSelectedEmployeeTitle} selectedContactNames={selectedContactNames} selectedEmployeeId={selectedEmployeeId} selectedEmployeeEmail={selectedEmployeeEmail} selectedEmployeeTitle={selectedEmployeeTitle} selectedEmployementType={selectedEmployementType} applyFilters={applyFilters} clearFilters={clearFilters} />}
+        
+        { filterPanelOpen && <CompanyProjectFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedProjectNames={setSelectedProjectNames} setSetelectedProjectId={setSetelectedProjectId} setSelectedFiscalYear={setSelectedFiscalYear} setSelectedSpocName={setSelectedSpocName} setSelectedTotalExpense={setSelectedTotalExpense} setSelectedRnDExpense={setSelectedRnDExpense} setSelectedRnDPotential={setSelectedRnDPotential} selectedProjectNames={selectedProjectNames} selectedProjectId={selectedProjectId} selectedFiscalYear={selectedFiscalYear} selectedSpocName={selectedSpocName} selectedTotalExpense={selectedTotalExpense} selectedRnDExpense={selectedRnDExpense} selectedRnDPotential={selectedRnDPotential} applyFilters={applyFilters} clearFilters={clearFilters} />}
       </Drawer>
       <Box>
         <TableContainer

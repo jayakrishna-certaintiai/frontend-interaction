@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
-import CancelIcon from '@mui/icons-material/Cancel';
 
 function PrimaryContactsFilter({ primaryContacts = [], primaryContactsList, setPrimaryContacts }) {
     const initialHeight = 30;
@@ -37,10 +36,10 @@ function PrimaryContactsFilter({ primaryContacts = [], primaryContactsList, setP
         >
             <Select
                 multiple
-                value={primaryContacts || []}
+                value={Array.isArray(primaryContacts) ? primaryContacts : []}  
                 onChange={handleContactChange}
                 renderValue={(selected) => {
-                    if (!Array?.isArray(selected)) {
+                    if (!Array.isArray(selected)) {  // Ensure the render value handles only arrays
                         selected = [];
                     }
                     return (

@@ -69,6 +69,7 @@ function CompanyInfo() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [callFetchContacts, setCallFetchContacts] = useState(false);
+  const [callFetchProjects, setCallFetchProjects] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
     useState("Just now");
@@ -116,7 +117,7 @@ function CompanyInfo() {
   };
 
   const getEmployeeFilterState = (options) => {
-    console.log("filter options in company info tab", options);
+    
     setEmployeeFilterState(options);
   }
 
@@ -124,8 +125,22 @@ function CompanyInfo() {
     setCallFetchContacts(true);
   }
 
+  const callFetchProjectsFunction = () => {
+    setCallFetchProjects(true);
+  }
+
   const getEmployeeSortState = (options) => {
     setEmployeeSortState(options);
+  }
+
+  const getProjectsFilterState = (options) => {
+    console.log("filter options in company info tab", options);
+    setProjectFilterState(options);
+  }
+
+  const getProjectsSortState = (options) => {
+    console.log("Sort options in company info tab", options);
+    setProjectSortState(options);
   }
 
   const handleSelectedItem = (selectedItemData) => {
@@ -636,6 +651,9 @@ function CompanyInfo() {
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
                     fetchCompanyProjects={fetchCompanyProjects}
+                    callFetchFunction={callFetchProjectsFunction}
+                    getProjectsFilterState={getProjectsFilterState}
+                    getProjectsSortState={getProjectsSortState}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&
