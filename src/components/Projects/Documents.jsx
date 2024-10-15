@@ -173,7 +173,6 @@ function Documents({
       });
 
       setDocumentData(response?.data?.data);
-      // Refetch documents with updated companyIds and relationId
       fetchDocuments({ companyIds: [formData.companyId], relatedTo: "projects", relationId: formData.relationId });
       handleModalClose();
       toast.dismiss();

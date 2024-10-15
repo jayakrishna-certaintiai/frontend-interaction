@@ -46,6 +46,25 @@ export const DocumentProvider = ({ children }) => {
   }
 
   const getDocumentsSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Document Name":
+        sortField = "documentName";
+        break;
+      case "Document Type":
+        sortField = "documentType";
+        break;
+      case "Status":
+        sortField = "aistatus";
+        break;
+      case "Uploaded Date":
+        sortField = "createdTime";
+        break;
+      case "Uploaded By":
+        sortField = "createdBy";
+        break;
+      default:
+        sortField = null;
+    }
     setSortPrams({ sortField: sortField, sortOrder: sortOrder });
   }
 

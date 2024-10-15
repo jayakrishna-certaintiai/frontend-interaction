@@ -571,6 +571,7 @@ export const ProjectProvider = ({ children }) => {
     }
   };
 
+
   const getSummaryListing = async (filters = {}) => {
     try {
       const queryParams = new URLSearchParams();
@@ -580,6 +581,8 @@ export const ProjectProvider = ({ children }) => {
         queryParams.append("createdOnStartDate", (filters.createdOnStartDate));
       if (filters.createdOnEndDate && filters.createdOnEndDate?.length > 0)
         queryParams.append("createdOnEndDate", (filters.createdOnEndDate));
+      // if (filters.projectId && filters.projectId?.length > 0)
+      //   queryParams.append("projectIdentifier", (filters.projectId));
       const queryString = queryParams.toString();
       const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?projectIdentifier=${filters?.projectId}${queryString ? `&${queryString}` : ""}`, Authorization_header());
       setSummaryData(response?.data?.data || []);
@@ -591,10 +594,8 @@ export const ProjectProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    if (detailedCase?.caseId || detailedCase?.projectId) {
-      getSummaryListing();
-    }
-  }, [detailedCase?.caseId, detailedCase?.projectId]);
+    getSummaryListing();
+  }, [detailedCase?.projectId]);
 
   const getInteractionListing = async (filters = {}) => {
     try {

@@ -153,6 +153,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
         setIsProjectFilterApplied,
         triggerProjectClearFilters,
         getSummaryListing,
+        getProjectSummaryListing
     } = useContext(ProjectContext);
     const [createdOn, setCreatedOn] = useState(projectFilterState.createdOn);
     const [showCreatedOn, setShowCreatedOn] = useState(false);

@@ -351,27 +351,14 @@ function ProjectsInfoboxHeader({
             </Box>
             <Box sx={styles.flexBox}>
                 <Box sx={styles.paddingLeftBox}>
-                    <Typography sx={styles.companyTypography}>
-                        {page === "companies" ? "Accounts" : page}{" "}
-                        <ChevronRightIcon sx={{ fontSize: "17px" }} />
-                        <span style={styles.appleSpan}>{head1}</span>
-                    </Typography>
                     <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
+                        {/* {page === "companies" ? "Accounts" : page}{" "} */}
+                        {/* <ChevronRightIcon sx={{ fontSize: "17px" }} /> */}
+                        <span style={styles.appleSpan}>{head1} - </span>
                         {projectId && (
-                            <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+                            <span style={{ ...styles.optionalIdentifierStyle }}>{projectId} - </span>
                         )}
                         {head}
-                        {/* <ThemeProvider theme={theme}>
-
-              {page === "companies" && (
-                <Tooltip
-                  title="Portfolio"
-                  onClick={() => RedirectToPortfolio(data)}
-                >
-                  <BusinessCenterIcon sx={styles.lanIcon} />
-                </Tooltip>
-              )}
-            </ThemeProvider> */}
                     </Typography>
                 </Box>
                 <Box sx={styles.buttonGroup}>
@@ -428,7 +415,7 @@ function ProjectsInfoboxHeader({
                     {/* {downloadPermission && <GoDownload style={styles.goDownloadIcon} />} */}
                 </Box>
                 <Toaster />
-            </Box>
+            </Box >
         </>
     );
 }

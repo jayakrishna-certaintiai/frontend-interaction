@@ -84,9 +84,40 @@ function Task({
     const [filterClicked, setFilterClicked] = useState(false);
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-    const { projectFilterState } = useContext(ProjectContext);
+    const { projectFilterState, currentState } = useContext(ProjectContext);
 
     const getTaskSortParams = ({ sortField, sortOrder }) => {
+        switch (sortField) {
+            case "Project ID":
+                sortField = "projectCode";
+                break;
+            case "Project Name":
+                sortField = "projectName";
+                break;
+            case "Task Description":
+                sortField = "taskDescription";
+                break;
+            case "Task Date":
+                sortField = "taskDate";
+                break;
+            case "Employee":
+                sortField = "name";
+                break;
+            case "Hourly Rate":
+                sortField = "taskHourlyRate";
+                break;
+            case "Task Effort(Hrs)":
+                sortField = "taskEffort";
+                break;
+            case "Total Expense":
+                sortField = "taskTotalExpense";
+                break;
+            case "R&D Expense":
+                sortField = "RnDExpense";
+                break;
+            default:
+                sortField = null;
+        }
         setTaskSortParams({ sortField: sortField, sortOrder: sortOrder });
     }
 
@@ -156,6 +187,53 @@ function Task({
     useEffect(() => {
         projectTask();
     }, [details?.id, page, rowsPerPage, taskSortParams]);
+
+    useEffect(() => {
+        const shouldFetchWithFiltersProjects =
+            projectFilterState?.names?.length > 0 ||
+            projectFilterState?.startUploadedOn?.length > 0 ||
+            projectFilterState?.endUploadedOn?.length > 0 ||
+            projectFilterState?.minHourlyRate?.length > 0 ||
+            projectFilterState?.maxHourlyRate?.length > 0 ||
+            projectFilterState?.minTotalExpense?.length > 0 ||
+            projectFilterState?.maxTotalExpense?.length > 0 ||
+            projectFilterState?.minRnDExpense?.length > 0 ||
+            projectFilterState?.maxRnDExpense?.length > 0;
+        if (shouldFetchWithFiltersProjects) {
+            let filters = {
+                ...(projectFilterState?.names?.length > 0 && {
+                    names: projectFilterState?.names,
+                }),
+                ...(projectFilterState?.startUploadedOn?.length > 0 && {
+                    startUploadedOn: projectFilterState?.startUploadedOn,
+                }),
+                ...(projectFilterState?.endUploadedOn?.length > 0 && {
+                    endUploadedOn: projectFilterState?.endUploadedOn,
+                }),
+                ...(projectFilterState?.minHourlyRate?.length > 0 && {
+                    minHourlyRate: projectFilterState?.minHourlyRate,
+                }),
+                ...(projectFilterState?.maxHourlyRate?.length > 0 && {
+                    maxHourlyRate: projectFilterState?.maxHourlyRate,
+                }),
+                ...(projectFilterState?.minTotalExpense?.length > 0 && {
+                    minTotalExpense: projectFilterState?.minTotalExpense,
+                }),
+                ...(projectFilterState?.maxTotalExpense?.length > 0 && {
+                    maxTotalExpense: projectFilterState?.maxTotalExpense,
+                }),
+                ...(projectFilterState?.minRnDExpense?.length > 0 && {
+                    minRnDExpense: projectFilterState?.minRnDExpense,
+                }),
+                ...(projectFilterState?.maxRnDExpense?.length > 0 && {
+                    maxRnDExpense: projectFilterState?.maxRnDExpense,
+                }),
+            };
+            projectTask(filters);
+        } else {
+            // projectTask();
+        }
+    }, [currentState, taskSortParams]);
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);

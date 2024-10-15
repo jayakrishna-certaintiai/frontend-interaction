@@ -101,7 +101,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         setIsCaseFilterApplied,
         interactionFilterData,
     } = useContext(CaseContext);
-    const { projectInteractionData } = useContext(ProjectContext);
+    const { projectInteractionData, projectFilterState } = useContext(ProjectContext);
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [search, setSearch] = useState("");
     const [filteredData, setFilteredData] = useState([]);
@@ -127,6 +127,40 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     }
 
     const getInteractionSortParams = ({ sortField, sortOrder }) => {
+        switch (sortField) {
+            case "Interaction ID":
+                sortField = "interactionsIdentifier";
+                break;
+            case "Interaction History":
+                sortField = "projectId";
+                break;
+            case "Project ID":
+                sortField = "projectId";
+                break;
+            case "Project Name":
+                sortField = "projectName";
+                break;
+            case "Project Code":
+                sortField = "projectCode";
+                break;
+            case "Status":
+                sortField = "status";
+                break;
+            case "Sent Date":
+                sortField = "sentDate";
+                break;
+            case "Response Date":
+                sortField = "responseDate";
+                break;
+            case "Sent To":
+                sortField = "sentTo";
+                break;
+            case "External link":
+                sortField = "externalLink";
+                break;
+            default:
+                sortField = null;
+        }
         setInteractionSortParams({ sortField: sortField, sortOrder: sortOrder });
     }
 
@@ -329,41 +363,79 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         }
     };
     useEffect(() => {
-        const shouldFetchWithFiltersProjects =
-            caseFilterState.projectId?.length > 0 ||
-            caseFilterState.caseId?.length > 0 ||
-            caseFilterState.interactionProjectNames?.length > 0 ||
-            caseFilterState.status?.length > 0 ||
-            caseFilterState.sentTo?.length > 0 ||
-            caseFilterState.caseProjectCodes?.length > 0;
+        if (usedfor === 'case') {
+            const shouldFetchWithFiltersProjects =
+                caseFilterState.projectId?.length > 0 ||
+                caseFilterState.caseId?.length > 0 ||
+                caseFilterState.interactionProjectNames?.length > 0 ||
+                caseFilterState.status?.length > 0 ||
+                caseFilterState.sentTo?.length > 0 ||
+                caseFilterState.caseProjectCodes?.length > 0;
 
-        let options = {};
+            let options = {};
 
-        if (shouldFetchWithFiltersProjects) {
-            options = {
-                ...(caseFilterState.caseId?.length > 0 && {
-                    caseId: caseFilterState.caseId,
-                }),
-                ...(caseFilterState.projectId?.length > 0 && {
-                    projectId: caseFilterState.projectId,
-                }),
-                ...(caseFilterState.interactionProjectNames?.length > 0 && {
-                    interactionProjectNames: caseFilterState.interactionProjectNames,
-                }),
-                ...(caseFilterState.caseProjectCodes?.length > 0 && {
-                    caseProjectCodes: caseFilterState.caseProjectCodes,
-                }),
-                ...(caseFilterState.status?.length > 0 && {
-                    status: caseFilterState.status,
-                }),
-                ...(caseFilterState.sentTo?.length > 0 && {
-                    sentTo: caseFilterState.sentTo,
-                }),
-            };
+            if (shouldFetchWithFiltersProjects) {
+                options = {
+                    ...(caseFilterState.caseId?.length > 0 && {
+                        caseId: caseFilterState.caseId,
+                    }),
+                    ...(caseFilterState.projectId?.length > 0 && {
+                        projectId: caseFilterState.projectId,
+                    }),
+                    ...(caseFilterState.interactionProjectNames?.length > 0 && {
+                        interactionProjectNames: caseFilterState.interactionProjectNames,
+                    }),
+                    ...(caseFilterState.caseProjectCodes?.length > 0 && {
+                        caseProjectCodes: caseFilterState.caseProjectCodes,
+                    }),
+                    ...(caseFilterState.status?.length > 0 && {
+                        status: caseFilterState.status,
+                    }),
+                    ...(caseFilterState.sentTo?.length > 0 && {
+                        sentTo: caseFilterState.sentTo,
+                    }),
+                };
+            }
+            getAllInteractions(options);
         }
-        getAllInteractions(options);
 
     }, [caseFilterState, interactionSortParams]);
+
+
+    useEffect(() => {
+        if (usedfor === 'project') {
+            const shouldFetchWithFiltersProjects =
+                projectFilterState.projectId?.length > 0 ||
+                projectFilterState.interactionProjectNames?.length > 0 ||
+                projectFilterState.status?.length > 0 ||
+                projectFilterState.sentTo?.length > 0 ||
+                projectFilterState.caseProjectCodes?.length > 0;
+
+            let options = {};
+
+            if (shouldFetchWithFiltersProjects) {
+                options = {
+                    ...(projectFilterState.projectId?.length > 0 && {
+                        projectId: projectFilterState.projectId,
+                    }),
+                    ...(projectFilterState.interactionProjectNames?.length > 0 && {
+                        interactionProjectNames: projectFilterState.interactionProjectNames,
+                    }),
+                    ...(projectFilterState.caseProjectCodes?.length > 0 && {
+                        caseProjectCodes: projectFilterState.caseProjectCodes,
+                    }),
+                    ...(projectFilterState.status?.length > 0 && {
+                        status: projectFilterState.status,
+                    }),
+                    ...(projectFilterState.sentTo?.length > 0 && {
+                        sentTo: projectFilterState.sentTo,
+                    }),
+                };
+            }
+            getAllInteractions(options);
+        }
+
+    }, [projectFilterState, interactionSortParams]);
 
     const applyFiltersAndFetch = (filters) => {
         if (areFiltersApplied(appliedFilters)) {

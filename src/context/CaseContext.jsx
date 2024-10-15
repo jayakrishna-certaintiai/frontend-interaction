@@ -437,13 +437,6 @@ export const CaseContextProvider = ({ children }) => {
   }, [detailedCase?.caseId]);
 
   const getSummaryListing = async (filters = {}) => {
-    // let url_suffix;
-    // if (usedfor == 'case') {
-    //   url_suffix = `caseId=${detailedCase?.caseId}`;
-    // } else if (usedfor == 'project') {
-    //   url_suffix = `projectIdentifier=${detailedCase?.projectId}`;
-    // }
-    // setLoader(true);
     try {
       const queryParams = new URLSearchParams();
       if (filters.summaryProjectNames && filters.summaryProjectNames?.length > 0)

@@ -34,6 +34,8 @@ const styles = {
     fontSize: "25px",
     fontWeight: 600,
     color: "#FD5707",
+    mt: -2,
+    mb: -0.1
   },
   lanIcon: {
     borderRadius: "50%",
@@ -256,11 +258,11 @@ function TimesheetInfoboxHeader({
       </Box>
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
-          <Typography sx={styles.companyTypography}>
-            Timesheets &gt;
-            <span style={styles.appleSpan}>{head1}</span>
+          <Typography sx={styles.appleIncTypography}>
+            <span style={styles.appleSpan}>{head1} -  </span>
+            <span sx={{ ...styles.appleIncTypography, color: "#FD5707", mr: 8 }}>{head}</span>
           </Typography>
-          <Typography sx={styles.appleIncTypography}>{head}</Typography>
+          {/* <Typography sx={styles.appleIncTypography}>{head}</Typography> */}
         </Box>
         <Box sx={styles.buttonGroup}>
 
