@@ -86,6 +86,34 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const getTechnicalSummarySortParams = ({ sortField, sortOrder }) => {
+        switch (sortField) {
+            case "Technical Summary ID":
+                sortField = "TechnicalSummaryId";
+                break;
+            case "Summary History":
+                sortField = "projectId";
+                break;
+            case "Project ID":
+                sortField = "projectId";
+                break;
+            case "Project Name":
+                sortField = "ProjectName";
+                break;
+            case "Project Code":
+                sortField = "projectCode";
+                break;
+            case "Status":
+                sortField = "Status";
+                break;
+            case "Created On":
+                sortField = "GeneratedOn";
+                break;
+            case "Created By":
+                sortField = "GeneratedBy";
+                break;
+            default:
+                sortField = null;
+        }
         setTechnicalSummarySortParams({ sortField: sortField, sortOrder: sortOrder });
     }
 
@@ -139,7 +167,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
 
     useEffect(() => {
         getSummaryListing();
-    }, [caseId, projectId]);
+    }, [caseId, projectId, technicalSummarySortParams]);
 
     const handleSearch = (value) => {
         setSearch(value);
@@ -260,7 +288,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                 }),
             };
         }
-        // getSummaryListing(options);
+        getSummaryListing(options);
 
     }, [currentState, technicalSummarySortParams]);
 
