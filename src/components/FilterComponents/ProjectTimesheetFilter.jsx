@@ -351,7 +351,7 @@ function ProjectTimesheetFilter({ open, handleClose, projectId, onApplyFilters, 
             <Box sx={styles.drawerContainer}>
                 <Box sx={styles.header}>
                     <Typography sx={styles.title}>
-                        Team Member Filter
+                        Project Timesheet Filter
                     </Typography>
                 </Box>
                 <Box sx={styles.accordion}>

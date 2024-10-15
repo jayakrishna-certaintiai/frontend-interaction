@@ -325,7 +325,7 @@ function ProjectDocFilter({ open, handleClose, projectId, page, onApplyFilters, 
             <Box sx={styles.drawerContainer}>
                 <Box sx={styles.header}>
                     <Typography sx={styles.title}>
-                        Team Member Filter
+                        Project Document Filter
                     </Typography>
                 </Box>
                 <Box sx={styles.accordion}>

@@ -48,15 +48,10 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
     const {
         projects,
         timesheetProject,
-        fetchProjects,
         projectFilterState,
         fetchTimesheetProjects,
-        setCurrentState,
         currentState,
         loading,
-        setProjectFilterState,
-        triggerProjectClearFilters,
-        setIsProjectFilterApplied,
     } = useContext(ProjectContext);
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
