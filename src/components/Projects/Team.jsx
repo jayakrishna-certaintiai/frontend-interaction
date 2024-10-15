@@ -184,11 +184,11 @@ function Team({
       }
     }
 
-    if (Array.isArray(projectFilterState?.rndExpense)) {
-      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-        count += 1;
-      }
-    }
+    // if (Array.isArray(projectFilterState?.rndExpense)) {
+    //   if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+    //     count += 1;
+    //   }
+    // }
 
     if (Array.isArray(projectFilterState?.rndPotential)) {
       if (projectFilterState.rndPotential.some(potential => potential > 0)) {

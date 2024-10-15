@@ -191,7 +191,29 @@ function ProjectsInfo() {
       if (filters?.projectRoles?.length > 0) {
         queryParams.append("projectRoles", JSON.stringify(filters.projectRoles));
       }
+      if (filters.minTotalExpense != null && filters.minTotalExpense > 0) {
+        queryParams.append("minTotalExpense", filters.minTotalExpense);
+      }
 
+      if (filters.maxTotalExpense != null && filters.maxTotalExpense) {
+        queryParams.append("maxTotalExpense", filters.maxTotalExpense);
+      }
+
+      if (filters.minRnDExpense != null && filters.minRnDExpense > 0) {
+        queryParams.append("minRnDExpense", filters.minRnDExpense);
+      }
+
+      if (filters.maxRnDExpense != null && filters.maxRnDExpense) {
+        queryParams.append("maxRnDExpense", filters.maxRnDExpense);
+      }
+
+      if (filters.minTotalHourlyrate != null) {
+        queryParams.append("minTotalHourlyrate", filters.minTotalHourlyrate);
+      }
+
+      if (filters.maxTotalHourlyrate != null) {
+        queryParams.append("maxTotalHourlyrate", filters.maxTotalHourlyrate);
+      }
       const queryString = queryParams.toString();
       const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
         "userid"
@@ -398,7 +420,7 @@ function ProjectsInfo() {
       projectFilterState?.portfolioId?.length > 0 ||
       projectFilterState?.accountingYear?.length > 0;
     if (shouldFetchWithFiltersProjects) {
-      let options = {
+      let filters = {
         ...(projectFilterState?.companyId?.length > 0 && {
           companyId: projectFilterState?.companyId,
         }),
@@ -409,7 +431,7 @@ function ProjectsInfo() {
           accountingYear: projectFilterState?.accountingYear,
         }),
       };
-      fetchProjects(options);
+      fetchProjects(filters);
     } else {
       fetchProjects();
     }
@@ -636,6 +658,7 @@ function ProjectsInfo() {
                   <Task
                     details={details?.overview[0]}
                     symbol={symbol}
+                    projectId={projectId}
                   />
                 )}
               {useHasAccessToFeature("F018", "P000000003") &&
@@ -659,6 +682,7 @@ function ProjectsInfo() {
                     comName={selectedProject?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                    fetchDocuments={fetchDocuments}
                   />
                 )}
 

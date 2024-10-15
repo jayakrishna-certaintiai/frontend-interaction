@@ -6,6 +6,7 @@ import { formattedDate } from "../../utils/helper/FormatDatetime";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   textAlign: "center",
   py: 2,
   fontSize: "12px",

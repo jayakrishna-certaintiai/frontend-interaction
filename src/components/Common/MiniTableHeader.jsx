@@ -30,7 +30,7 @@
 //   useEffect(() =>{
 //     fetchSortParams({sortField, sortOrder})
 //   }, [sortField, sortOrder])
-  
+
 //   return (
 //     <>
 //       <TableHead>
@@ -60,8 +60,8 @@ const headerCellStyle = {
   py: 1,
   textAlign: "center",
   backgroundColor: "#ececec",
-  position: "sticky", 
-  top: 0, 
+  position: "sticky",
+  top: 0,
   zIndex: 1,
   cursor: "pointer",
 };
@@ -71,12 +71,12 @@ const headerRowStyle = {
 };
 
 // Define colors
-const activeColor = "#404040"; 
-const inactiveColor = "#ccc"; 
+const activeColor = "#404040";
+const inactiveColor = "#ccc";
 
 function MiniTableHeader({ tableData, fetchSortParams }) {
-  const [sortField, setSortField] = useState(""); 
-  const [sortOrder, setSortOrder] = useState(""); 
+  const [sortField, setSortField] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
 
   useEffect(() => {
     fetchSortParams({ sortField, sortOrder });
@@ -87,8 +87,8 @@ function MiniTableHeader({ tableData, fetchSortParams }) {
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
-        setSortOrder(""); 
-        setSortField(""); 
+        setSortOrder("");
+        setSortField("");
       } else {
         setSortOrder("asc");
       }
@@ -99,8 +99,8 @@ function MiniTableHeader({ tableData, fetchSortParams }) {
   };
 
   const renderSortIcons = (column) => {
-    let upColor = activeColor; 
-    let downColor = activeColor; 
+    let upColor = activeColor;
+    let downColor = activeColor;
 
     // Check if the current column is being sorted
     if (sortField === column) {
@@ -141,7 +141,7 @@ function MiniTableHeader({ tableData, fetchSortParams }) {
             <TableCell
               key={index}
               sx={index !== 0 ? headerCellStyle : { ...headerCellStyle, textAlign: "left", paddingLeft: "1rem", borderLeft: "1px solid #ddd" }}
-              onClick={() => handleColumnClick(column)} 
+              onClick={() => handleColumnClick(column)}
             >
               {column}
               <IconButton size="small">
