@@ -40,7 +40,7 @@ const styles = {
             height: "40%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "26rem",
+            marginTop: "25rem",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
