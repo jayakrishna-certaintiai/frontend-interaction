@@ -16,6 +16,9 @@ import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import SummarySelector from '../../FilterComponents/SummarySelector';
 import InteractionFilters from '../../FilterComponents/InteractionFilters';
+import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
+import ProjectinteractionFilter from '../../FilterComponents/ProjectInteractionFilter';
+import { ProjectContext } from '../../../context/ProjectContext';
 
 const columns = [
     "Interaction ID",
@@ -42,7 +45,7 @@ const styles = {
         color: "#404040",
         fontSize: "14px",
         fontWeight: 600,
-        ml: "-80px"
+        ml: "-160px"
     },
     searchIconStyle: {
         color: "#9F9F9F",
@@ -93,14 +96,12 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     const {
 
         caseFilterState,
-        filterCaseSurveysList,
-        setCurrentState,
-        currentState,
         setCaseFilterState,
         triggerCaseClearFilters,
         setIsCaseFilterApplied,
         interactionFilterData,
     } = useContext(CaseContext);
+    const { projectInteractionData, projectFilterState } = useContext(ProjectContext);
     const [rowsPerPage, setRowsPerPage] = useState(5)
     const [search, setSearch] = useState("");
     const [filteredData, setFilteredData] = useState([]);
@@ -121,11 +122,45 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     UpdatePurposeRef.current = "Interactions"
 
     function capitalizeFirstLetter(str) {
-        if (!str) return str; // Check if the string is empty or not
+        if (!str) return str;
         return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     }
 
     const getInteractionSortParams = ({ sortField, sortOrder }) => {
+        switch (sortField) {
+            case "Interaction ID":
+                sortField = "interactionsIdentifier";
+                break;
+            case "Interaction History":
+                sortField = "projectId";
+                break;
+            case "Project ID":
+                sortField = "projectId";
+                break;
+            case "Project Name":
+                sortField = "projectName";
+                break;
+            case "Project Code":
+                sortField = "projectCode";
+                break;
+            case "Status":
+                sortField = "status";
+                break;
+            case "Sent Date":
+                sortField = "sentDate";
+                break;
+            case "Response Date":
+                sortField = "responseDate";
+                break;
+            case "Sent To":
+                sortField = "sentTo";
+                break;
+            case "External link":
+                sortField = "externalLink";
+                break;
+            default:
+                sortField = null;
+        }
         setInteractionSortParams({ sortField: sortField, sortOrder: sortOrder });
     }
 
@@ -194,27 +229,28 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     }
     const getAllInteractions = async (filters = {}) => {
         setLoader(true);
-
-        // Define URL suffix for either case or project
         let url_suffix = '';
         if (usedfor === 'case') {
             url_suffix = `caseId=${caseId}`;
         } else if (usedfor === 'project') {
             url_suffix = `projectIdentifier=${projectId}`;
         }
-
-        // Initialize query parameters
         const queryParams = new URLSearchParams();
 
-        // Add filters to query params
-        if (filters.projectNames && filters.projectNames.length > 0)
-            queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
-        // if (filters?.caseId && filters.caseId.length > 0)
-        //     queryParams.append("caseId", filters.caseId);
-        if (filters.status && filters.status.length > 0)
-            queryParams.append("status", JSON.stringify(filters.status));
+        if (interactionSortParams?.sortField) {
+            queryParams.append("sortField", interactionSortParams.sortField);
+        }
+
+        if (interactionSortParams?.sortOrder) {
+            queryParams.append("sortOrder", interactionSortParams.sortOrder);
+        }
+
+        if (filters.interactionProjectNames && filters.interactionProjectNames.length > 0)
+            queryParams.append("caseProjectNames", JSON.stringify(filters.interactionProjectNames));
+        if (filters.interactionStatus && filters.interactionStatus.length > 0)
+            queryParams.append("interactionStatus", JSON.stringify(filters.interactionStatus));
         if (filters.sentTo && filters.sentTo.length > 0)
-            queryParams.append("sentTo", filters.sentTo);
+            queryParams.append("sentToEmails", JSON.stringify(filters.sentTo));
         if (filters.sentStartDate && filters.sentStartDate.length > 0)
             queryParams.append("sentStartDate", filters.sentStartDate);
         if (filters.sentEndDate && filters.sentEndDate.length > 0)
@@ -224,16 +260,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         if (filters.responseReceivedEndDate && filters.responseReceivedEndDate.length > 0)
             queryParams.append("responseReceivedEndDate", filters.responseReceivedEndDate);
 
-        // Add sorting parameters to query params if available
-        if (interactionSortParams?.sortField)
-            queryParams.append("sortField", interactionSortParams.sortField);
-        if (interactionSortParams?.sortOrder)
-            queryParams.append("sortOrder", interactionSortParams.sortOrder);
-
-        // Convert query params to a string
         const queryString = queryParams.toString();
-
-        // Build the final URL
         const url = `${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/interaction-list?${url_suffix}${queryString ? `&${queryString}` : ""}`;
 
         const payload = { headers: Authorization_header().headers };
@@ -241,7 +268,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
         try {
             const response = await axios.get(url, payload);
-            setInteractionData(response?.data?.data);
+            setInteractionData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
             setLoader(false);
@@ -257,8 +284,9 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         setCurrentPageNumber(0);
 
     }, [])
-    useEffect(() => {
 
+    // for landing listing data
+    useEffect(() => {
         const filtered = interactionData.filter((data) =>
             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
@@ -272,8 +300,9 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
     }, [interactionData, search, rowsPerPage, currentPageNumber, interactionData]);
-    useEffect(() => {
 
+    //for filter case intertaction data
+    useEffect(() => {
         const filtered = interactionFilterData.filter((data) =>
             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
@@ -287,6 +316,22 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
     }, [interactionFilterData, search, rowsPerPage, currentPageNumber, interactionFilterData]);
+
+    //for project filter interaction data
+    useEffect(() => {
+        const filtered = projectInteractionData.filter((data) =>
+            data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
+        );
+        const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+        setFilteredData(newData);
+    }, [projectInteractionData, search, rowsPerPage, currentPageNumber, projectInteractionData]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
@@ -318,41 +363,68 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         }
     };
     useEffect(() => {
-        const shouldFetchWithFiltersProjects =
-            caseFilterState.projectId?.length > 0 ||
-            caseFilterState.caseId?.length > 0 ||
-            caseFilterState.projectNames?.length > 0 ||
-            caseFilterState.status?.length > 0 ||
-            caseFilterState.sentTo?.length > 0 ||
-            caseFilterState.caseProjectCodes?.length > 0;
+        if (usedfor === 'case') {
+            const shouldFetchWithFiltersProjects =
+                caseFilterState.projectId?.length > 0 ||
+                caseFilterState.caseId?.length > 0 ||
+                caseFilterState.interactionProjectNames?.length > 0 ||
+                caseFilterState.interactionStatus?.length > 0 ||
+                caseFilterState.sentTo?.length > 0 ||
+                caseFilterState.caseProjectCodes?.length > 0;
 
-        let options = {};
+            let options = {};
 
-        if (shouldFetchWithFiltersProjects) {
-            options = {
-                ...(caseFilterState.caseId?.length > 0 && {
-                    caseId: caseFilterState.caseId,
-                }),
-                ...(caseFilterState.projectId?.length > 0 && {
-                    projectId: caseFilterState.projectId,
-                }),
-                ...(caseFilterState.projectNames?.length > 0 && {
-                    projectNames: caseFilterState.projectNames,
-                }),
-                ...(caseFilterState.caseProjectCodes?.length > 0 && {
-                    caseProjectCodes: caseFilterState.caseProjectCodes,
-                }),
-                ...(caseFilterState.status?.length > 0 && {
-                    status: caseFilterState.status,
-                }),
-                ...(caseFilterState.sentTo?.length > 0 && {
-                    sentTo: caseFilterState.sentTo,
-                }),
-            };
+            if (shouldFetchWithFiltersProjects) {
+                options = {
+                    ...(caseFilterState.caseId?.length > 0 && {
+                        caseId: caseFilterState.caseId,
+                    }),
+                    ...(caseFilterState.projectId?.length > 0 && {
+                        projectId: caseFilterState.projectId,
+                    }),
+                    ...(caseFilterState.interactionProjectNames?.length > 0 && {
+                        interactionProjectNames: caseFilterState.interactionProjectNames,
+                    }),
+                    ...(caseFilterState.caseProjectCodes?.length > 0 && {
+                        caseProjectCodes: caseFilterState.caseProjectCodes,
+                    }),
+                    ...(caseFilterState.interactionStatus?.length > 0 && {
+                        interactionStatus: caseFilterState.interactionStatus,
+                    }),
+                    ...(caseFilterState.sentTo?.length > 0 && {
+                        sentTo: caseFilterState.sentTo,
+                    }),
+                };
+            }
+            getAllInteractions(options);
         }
-        getAllInteractions(options);
 
     }, [caseFilterState, interactionSortParams]);
+
+
+    useEffect(() => {
+        if (usedfor === 'project') {
+            const shouldFetchWithFiltersProjects =
+                projectFilterState.interactionStatus?.length > 0 ||
+                projectFilterState.sentTo?.length > 0 ||
+                projectFilterState.sentDate?.length > 0;
+
+            let options = {};
+
+            if (shouldFetchWithFiltersProjects) {
+                options = {
+                    ...(projectFilterState.interactionStatus?.length > 0 && {
+                        interactionStatus: projectFilterState.interactionStatus,
+                    }),
+                    ...(projectFilterState.sentTo?.length > 0 && {
+                        sentTo: projectFilterState.sentTo,
+                    }),
+                };
+            }
+            getAllInteractions(options);
+        }
+
+    }, [projectFilterState, interactionSortParams]);
 
     const applyFiltersAndFetch = (filters) => {
         if (areFiltersApplied(appliedFilters)) {
@@ -378,8 +450,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         setFilterPanelOpen(false);
         setTimeout(() => {
             setDrawerOpen(false);
-            setFilterClicked(false);  // Reset the table movement after drawer closes
-        }, 0);  // Timeout to match the drawer's closing transition duration
+            setFilterClicked(false);
+        }, 0);
     };
 
     const handleFilterClose = () => {
@@ -388,13 +460,13 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(caseFilterState?.projectNames)) {
-            if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.interactionProjectNames)) {
+            if (caseFilterState.interactionProjectNames.some(interactionProjectNames => interactionProjectNames?.trim() !== "")) {
                 count += 1;
             }
         }
-        if (Array.isArray(caseFilterState?.status)) {
-            if (caseFilterState.status.some(status => status?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.interactionStatus)) {
+            if (caseFilterState.interactionStatus.some(interactionStatus => interactionStatus?.trim() !== "")) {
                 count += 1;
             }
         }
@@ -464,35 +536,50 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         variant="persistent"
                     >
                         {filterPanelOpen && (
-                            <InteractionFilters
-                                handleClose={handleFilterPanelClose}
-                                open={filterPanelOpen}
-                                page={page}
-                                documentType={documentType}
-                                onApplyFilters={applyFiltersAndFetch}
-                                style={{ position: 'absolute', left: 0 }}
-                            />
+                            <>
+                                {usedfor === 'case' ? (
+                                    <InteractionFilters
+                                        handleClose={handleFilterPanelClose}
+                                        open={filterPanelOpen}
+                                        page={page}
+                                        documentType={documentType}
+                                        onApplyFilters={applyFiltersAndFetch}
+                                        style={{ position: 'absolute', left: 0 }}
+                                    />
+                                ) : (
+                                    <ProjectinteractionFilter
+                                        handleClose={handleFilterPanelClose}
+                                        projectId={projectId}
+                                        usedfor={usedfor}
+                                        open={filterPanelOpen}
+                                        page={page}
+                                        documentType={documentType}
+                                        onApplyFilters={applyFiltersAndFetch}
+                                        style={{ position: 'absolute', left: 0 }}
+                                    />
+                                )}
+                            </>
                         )}
                     </Drawer>
-                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "20%", ml: "-245px", mr: -1, alignItems: "right" }} />
+                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "20%", ml: "-500px", mr: -1, alignItems: "right" }} />
                     <Box>
                         <Button
                             variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            sx={{ ...styles.uploadButtonStyle, mx: "-1.5px", }}
                             onClick={handleOpen}
                         >
                             Update SPOC
                         </Button>
                         <Button
                             variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "10px" }}
+                            sx={{ ...styles.uploadButtonStyle, mx: "8px" }}
                             onClick={() => handleSendInteractionsClick("")}
                         >
                             Send Interactions
                         </Button>
                         <Button
                             variant="contained"
-                            sx={styles.uploadButtonStyle}
+                            sx={{ ...styles.uploadButtonStyle, mx: "90px", ml: -0.5 }}
                             onClick={handleSendReminderClick} >
                             Send Reminder
                         </Button>
@@ -552,7 +639,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         onRowsPerPageChange={handleRowsPerPageChange}
                     />
                 </Box>
-            </Box>
+            </Box >
             {/* <Snackbar
                 open={openSnackbar}
                 autoHideDuration={3000}
@@ -563,7 +650,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                 </Alert>
             </Snackbar> */}
 
-            <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
+            < SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
             <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} interactionPurpose={interactionPurpose} />
         </>
     )

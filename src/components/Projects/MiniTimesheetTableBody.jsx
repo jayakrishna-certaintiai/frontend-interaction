@@ -32,13 +32,13 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TimesheetTableCell name={row?.originalFileName} id={row?.originalFileName} />
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row?.timesheetMonth && row?.timesheetYear
                 ? row?.timesheetMonth?.substring(0, 3) +
                 " " +
                 row?.timesheetYear
                 : ""}
-            </TableCell>
+            </TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
@@ -51,7 +51,7 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.totalHours.toLocaleString('en-US') || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.totalhours?.toLocaleString('en-US') || ""}</TableCell>
           </TableRow>
         ))}
       </TableBody>

@@ -152,10 +152,6 @@ const styleConstants = {
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
   },
-  overlay: {
-  },
-  containerDimmed: {
-  },
 };
 
 const tableData = {
@@ -182,8 +178,7 @@ const tableData = {
   ],
 };
 
-const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, documentType = "" }) => {
-  const { fetchFilterProjectsList } = useContext(CaseContext);
+const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" }) => {
   const [search, setSearch] = useState("");
   const [filteredProject, setFilteredProject] = useState([]);
   const [caseProject, setCaseProjects] = useState(null);
@@ -201,11 +196,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
-  const {
-    projectFilterState,
-    setCurrentState,
-    currentState,
-  } = useContext(ProjectContext);
+  const { projectFilterState, currentState, } = useContext(ProjectContext);
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
     setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
@@ -309,7 +300,8 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
     if (areFiltersApplied(appliedFilters)) {
       fetchAddedCaseProjects(filters);
     } else {
-      toast.error("Please select at least one filter.");
+      // toast.error("Please select at least one filter.");
+      fetchAddedCaseProjects(filters);
     }
   };
   const appliedFilters = {
@@ -360,8 +352,8 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
     setFilterPanelOpen(false);
     setTimeout(() => {
       setDrawerOpen(false);
-      setFilterClicked(false);  // Reset the table movement after drawer closes
-    }, 0);  // Timeout to match the drawer's closing transition duration
+      setFilterClicked(false);
+    }, 0);
   };
 
   const handleFilterClose = () => {
@@ -370,46 +362,38 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, onApplyFilters, do
 
   const countActiveFilters = () => {
     let count = 0;
-
-    // Count selected companies if any
     if (projectFilterState?.company?.length > 0) count += 1;
 
-    // Count selected accounting years if any
     if (Array.isArray(projectFilterState?.projectNames)) {
       if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
         count += 1;
       }
     }
 
-    // Ensure spocName is an array and count non-empty names
     if (Array.isArray(projectFilterState?.spocName)) {
       if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
         count += 1;
       }
     }
 
-    // Ensure spocEmail is an array and count non-empty emails
     if (Array.isArray(projectFilterState?.spocEmail)) {
       if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
         count += 1;
       }
     }
 
-    // Count total expenses greater than 0
     if (Array.isArray(projectFilterState?.totalefforts)) {
       if (projectFilterState.totalefforts.some(expense => expense > 0)) {
         count += 1;
       }
     }
 
-    // Count rnd expenses greater than 0
     if (Array.isArray(projectFilterState?.rndExpense)) {
       if (projectFilterState.rndExpense.some(expense => expense > 0)) {
         count += 1;
       }
     }
 
-    // Count rnd potential greater than 0
     if (Array.isArray(projectFilterState?.rndPotential)) {
       if (projectFilterState.rndPotential.some(potential => potential > 0)) {
         count += 1;

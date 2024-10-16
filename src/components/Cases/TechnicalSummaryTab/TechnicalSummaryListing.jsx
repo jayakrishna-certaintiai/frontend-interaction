@@ -10,8 +10,9 @@ import { Authorization_header } from '../../../utils/helper/Constant';
 import FormatDatetime from '../../../utils/helper/FormatDatetime';
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
-import CaseSurveyFilters from '../../FilterComponents/CaseSurveyFilters';
 import SummarySelector from '../../FilterComponents/SummarySelector';
+import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
+import { ProjectContext } from '../../../context/ProjectContext';
 
 
 const columns = [
@@ -37,6 +38,7 @@ const styles = {
         color: "#404040",
         fontSize: "14px",
         fontWeight: 600,
+        marginLeft: -13,
     },
     searchIconStyle: {
         color: "#9F9F9F",
@@ -62,18 +64,17 @@ const styleConstants = {
     },
 };
 
-const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShowSummaryListing, getTechnicalSummaryId, usedfor, caseId, projectId }) => {
+const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", handleShowSummaryListing, getTechnicalSummaryId, usedfor, caseId, projectId }) => {
     const {
 
         caseFilterState,
-        filterCaseSurveysList,
-        setCurrentState,
         currentState,
         setCaseFilterState,
         triggerCaseClearFilters,
         setIsCaseFilterApplied,
-        summaryData,
+        caseSummaryData,
     } = useContext(CaseContext);
+    const { projectSummaryData, projectFilterState } = useContext(ProjectContext);
     const [search, setSearch] = useState("");
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [filteredData, setFilteredData] = useState([]);
@@ -84,9 +85,35 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
     const [filterClicked, setFilterClicked] = useState(false);
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-    const [page, setPage] = React.useState(0);
-
     const getTechnicalSummarySortParams = ({ sortField, sortOrder }) => {
+        switch (sortField) {
+            case "Technical Summary ID":
+                sortField = "TechnicalSummaryId";
+                break;
+            case "Summary History":
+                sortField = "projectId";
+                break;
+            case "Project ID":
+                sortField = "projectId";
+                break;
+            case "Project Name":
+                sortField = "ProjectName";
+                break;
+            case "Project Code":
+                sortField = "projectCode";
+                break;
+            case "Status":
+                sortField = "Status";
+                break;
+            case "Created On":
+                sortField = "GeneratedOn";
+                break;
+            case "Created By":
+                sortField = "GeneratedBy";
+                break;
+            default:
+                sortField = null;
+        }
         setTechnicalSummarySortParams({ sortField: sortField, sortOrder: sortOrder });
     }
 
@@ -98,38 +125,32 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
             url_suffix = `projectIdentifier=${projectId}`;
         }
 
-        // Construct the URL query parameters
         const queryParams = new URLSearchParams();
-
-        // Add sorting parameters if available
         if (technicalSummarySortParams?.sortField) {
             queryParams.append("sortField", technicalSummarySortParams.sortField);
         }
-
         if (technicalSummarySortParams?.sortOrder) {
             queryParams.append("sortOrder", technicalSummarySortParams.sortOrder);
         }
 
-        // // Add filters if available
-        // if (filters.caseId && filters.caseId.length > 0) {
-        //     queryParams.append("caseId", filters.caseId);
-        // }
-
-        if (filters.projectId && filters.projectId.length > 0) {
-            queryParams.append("projectId", filters.projectId);
-        }
-
-        if (filters.projectNames && filters.projectNames.length > 0) {
-            queryParams.append("caseProjectNames", JSON.stringify(filters.projectNames));
-        }
-
-        if (filters.status && filters.status.length > 0) {
-            queryParams.append("status", JSON.stringify(filters.status));
-        }
-
         if (filters.projectCodes && filters.projectCodes.length > 0) {
-            queryParams.append("projectCodes", JSON.stringify(filters.projectCodes));
+            queryParams.append("projectCodes", filters.projectCodes);
         }
+        if (filters.projectCodes && filters.projectCodes.length > 0) {
+            queryParams.append("projectCodes", filters.projectCodes);
+        }
+
+        if (filters.summaryProjectNames && filters.summaryProjectNames.length > 0) {
+            queryParams.append("caseProjectNames", JSON.stringify(filters.summaryProjectNames));
+        }
+
+        if (filters.summaryStatus && filters.summaryStatus.length > 0) {
+            queryParams.append("summaryStatus", JSON.stringify(filters.summaryStatus));
+        }
+        if (filters.createdOnStartDate && filters.createdOnStartDate?.length > 0)
+            queryParams.append("createdOnStartDate", (filters.createdOnStartDate));
+        if (filters.createdOnEndDate && filters.createdOnEndDate?.length > 0)
+            queryParams.append("createdOnEndDate", (filters.createdOnEndDate));
 
         const queryString = queryParams.toString();
         const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?${url_suffix}${queryString ? `&${queryString}` : ""}`;
@@ -173,7 +194,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
     }, [summaryDatas, search, rowsPerPage, currentPageNumber]);
 
     useEffect(() => {
-        const filtered = summaryData.filter((data) =>
+        const filtered = caseSummaryData.filter((data) =>
             data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
@@ -187,7 +208,24 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
         );
         const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
         setFilteredData(newData);
-    }, [summaryData, search, rowsPerPage, currentPageNumber]);
+    }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
+
+    useEffect(() => {
+        const filtered = projectSummaryData.filter((data) =>
+            data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.summaryStatus?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
+            data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.GeneratedBy?.toLowerCase().includes(search.toLowerCase()) ||
+            FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
+            data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
+        );
+        const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+        setFilteredData(newData);
+    }, [projectSummaryData, search, rowsPerPage, currentPageNumber]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
@@ -205,8 +243,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
     const tableData = {
         columns: filteredColumns
     };
-
-
     const clearFilters = () => {
         if (page === "project") {
             setCaseFilterState({
@@ -227,45 +263,84 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
     };
 
     useEffect(() => {
-        const shouldFetchWithFiltersProjects =
-            caseFilterState.projectId?.length > 0 ||
-            caseFilterState.caseId?.length > 0 ||
-            caseFilterState.projectNames?.length > 0 ||
-            caseFilterState.status?.length > 0 ||
-            caseFilterState.projectCodes?.length > 0;
+        if (usedfor === 'case') {
+            const shouldFetchWithFiltersProjects =
+                caseFilterState.projectId?.length > 0 ||
+                caseFilterState.caseId?.length > 0 ||
+                caseFilterState.summaryProjectNames?.length > 0 ||
+                caseFilterState.summaryStatus?.length > 0 ||
+                caseFilterState.createdOnStartDate?.length > 0 ||
+                caseFilterState.createdOnEndDate?.length > 0 ||
+                caseFilterState.projectCodes?.length > 0;
 
-        let options = {};
+            let options = {};
 
-        if (shouldFetchWithFiltersProjects) {
-            options = {
-                ...(caseFilterState.caseId?.length > 0 && {
-                    caseId: caseFilterState.caseId,
-                }),
-                ...(caseFilterState.projectId?.length > 0 && {
-                    projectId: caseFilterState.projectId,
-                }),
-                ...(caseFilterState.projectNames?.length > 0 && {
-                    projectNames: caseFilterState.projectNames,
-                }),
-                ...(caseFilterState.status?.length > 0 && {
-                    status: caseFilterState.status,
-                }),
-                ...(caseFilterState.projectCodes?.length > 0 && {
-                    projectCodes: caseFilterState.projectCodes,
-                }),
-            };
+            if (shouldFetchWithFiltersProjects) {
+                options = {
+                    ...(caseFilterState.caseId?.length > 0 && {
+                        caseId: caseFilterState.caseId,
+                    }),
+                    ...(caseFilterState.projectId?.length > 0 && {
+                        projectId: caseFilterState.projectId,
+                    }),
+                    ...(caseFilterState.summaryProjectNames?.length > 0 && {
+                        summaryProjectNames: caseFilterState.summaryProjectNames,
+                    }),
+                    ...(caseFilterState.createdOnStartDate?.length > 0 && {
+                        createdOnStartDate: caseFilterState.createdOnStartDate,
+                    }),
+                    ...(caseFilterState.createdOnEndDate?.length > 0 && {
+                        createdOnEndDate: caseFilterState.createdOnEndDate,
+                    }),
+                    ...(caseFilterState.summaryStatus?.length > 0 && {
+                        summaryStatus: caseFilterState.summaryStatus,
+                    }),
+                    ...(caseFilterState.projectCodes?.length > 0 && {
+                        projectCodes: caseFilterState.projectCodes,
+                    }),
+                };
+            }
+            getSummaryListing(options);
         }
 
-        // Call the fetch function with both filters and sort params
-        getSummaryListing(options);
+    }, [currentState, caseId, technicalSummarySortParams, caseFilterState]);
 
-    }, [currentState, technicalSummarySortParams]); // Add technicalSummarySortParams as a dependency
+    useEffect(() => {
+        if (usedfor === 'project') {
+            const shouldFetchWithFiltersProjects =
+                projectFilterState.projectId?.length > 0 ||
+                projectFilterState.summaryStatus?.length > 0 ||
+                projectFilterState.createdOnStartDate?.length > 0 ||
+                projectFilterState.createdOnEndDate?.length > 0;
+
+            let options = {};
+
+            if (shouldFetchWithFiltersProjects) {
+                options = {
+                    ...(projectFilterState.projectId?.length > 0 && {
+                        projectId: projectFilterState.projectId,
+                    }),
+                    ...(projectFilterState.createdOnStartDate?.length > 0 && {
+                        createdOnStartDate: projectFilterState.createdOnStartDate,
+                    }),
+                    ...(projectFilterState.createdOnEndDate?.length > 0 && {
+                        createdOnEndDate: projectFilterState.createdOnEndDate,
+                    }),
+                    ...(projectFilterState.summaryStatus?.length > 0 && {
+                        summaryStatus: projectFilterState.summaryStatus,
+                    }),
+                };
+            }
+            getSummaryListing(options);
+        }
+
+    }, [currentState, projectId, technicalSummarySortParams, projectFilterState]);
+
 
     const applyFiltersAndFetch = (filters) => {
         if (areFiltersApplied(appliedFilters)) {
             getSummaryListing(filters);
         } else {
-            // toast.error("Please select at least one filter.");
             getSummaryListing(filters);
         }
     };
@@ -285,8 +360,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
         setFilterPanelOpen(false);
         setTimeout(() => {
             setDrawerOpen(false);
-            setFilterClicked(false);  // Reset the table movement after drawer closes
-        }, 0);  // Timeout to match the drawer's closing transition duration
+            setFilterClicked(false);
+        }, 0);
     };
 
     const handleFilterClose = () => {
@@ -295,6 +370,16 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
 
     const countActiveFilters = () => {
         let count = 0;
+        if (Array.isArray(caseFilterState?.summaryProjectNames)) {
+            if (caseFilterState.summaryProjectNames.some(summaryProjectNames => summaryProjectNames?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.projectCodes)) {
+            if (caseFilterState.projectCodes.some(projectCodes => projectCodes?.trim() !== "")) {
+                count += 1;
+            }
+        }
         if (Array.isArray(caseFilterState?.projectNames)) {
             if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
                 count += 1;
@@ -305,11 +390,12 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                 count += 1;
             }
         }
-        if (Array.isArray(caseFilterState?.status)) {
-            if (caseFilterState.status.some(status => status?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.summaryStatus)) {
+            if (caseFilterState.summaryStatus.some(status => status?.value?.trim() !== "")) {
                 count += 1;
             }
         }
+
         if (Array.isArray(caseFilterState?.createdOnStartDate)) {
             if (caseFilterState.createdOnStartDate.some(createdOnStartDate => createdOnStartDate?.trim() !== "")) {
                 count += 1;
@@ -320,10 +406,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                 count += 1;
             }
         }
-        // if (caseFilterState?.sentStartDate && caseFilterState?.sentStartDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.sentEndDate && caseFilterState?.sentEndDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.responseReceivedStartDate && caseFilterState?.responseReceivedStartDate?.trim() !== "") count += 1;
-        // if (caseFilterState?.responseReceivedEndDate && caseFilterState?.responseReceivedEndDate?.trim() !== "") count += 1;
         return count;
     };
 
@@ -370,14 +452,30 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                         variant="persistent"
                     >
                         {filterPanelOpen && (
-                            <SummarySelector
-                                handleClose={handleFilterPanelClose}
-                                open={filterPanelOpen}
-                                page={page}
-                                documentType={documentType}
-                                onApplyFilters={applyFiltersAndFetch}
-                                style={{ position: 'absolute', left: 0 }}
-                            />
+                            <>
+                                {usedfor === 'case' ? (
+                                    <SummarySelector
+                                        handleClose={handleFilterPanelClose}
+                                        usedfor={usedfor}
+                                        open={filterPanelOpen}
+                                        page={page}
+                                        documentType={documentType}
+                                        onApplyFilters={applyFiltersAndFetch}
+                                        style={{ position: 'absolute', left: 0 }}
+                                    />
+                                ) : (
+                                    <ProjectSummaryFilter
+                                        handleClose={handleFilterPanelClose}
+                                        projectId={projectId}
+                                        usedfor={usedfor}
+                                        open={filterPanelOpen}
+                                        page={page}
+                                        documentType={documentType}
+                                        onApplyFilters={applyFiltersAndFetch}
+                                        style={{ position: 'absolute', left: 0 }}
+                                    />
+                                )}
+                            </>
                         )}
                     </Drawer>
                     <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} />
@@ -418,7 +516,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, documentType = "", handleShow
                 <TablePagination
                     rowsPerPageOptions={[5, 10, 25]}
                     component="div"
-                    count={summaryData.length}
+                    count={summaryDatas.length}
                     rowsPerPage={rowsPerPage}
                     page={currentPageNumber}
                     onPageChange={handlePageChange}

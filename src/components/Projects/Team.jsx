@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer, TablePagination } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer, TablePagination, Drawer, Badge } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
@@ -7,14 +7,19 @@ import MiniTableHeader from "../Common/MiniTableHeader";
 import TeamTableBody from "./TeamTableBody";
 import TeamModal from "./Team/TeamModal";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
+import { ProjectContext } from "../../context/ProjectContext";
+import { HiFilter } from "react-icons/hi";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import Teamfilters from "../FilterComponents/Teamfilters";
 
 const styleConstants = {
   inputStyle: {
     borderRadius: "20px",
-    width: "30%",
+    width: "20%",
     height: "40px",
     border: "1px solid #9F9F9F",
-    mr: 2,
+    mr: -100,
+    ml: "62%"
   },
   searchIconStyle: {
     color: "#9F9F9F",
@@ -23,12 +28,34 @@ const styleConstants = {
     width: "20px",
     height: "20px",
   },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+  },
+};
+
+const styles = {
+  inputBase: {
+    borderRadius: "20px",
+    height: "40px",
+    border: "1px solid #E4E4E4",
+    pl: 1,
+    width: "200px",
+  },
 }
 
 const tableData = {
   columns: [
     "Name",
-    "Role",
+    "Project Role",
     "Hourly Rate",
     "Total Hours",
     "Total Expense",
@@ -51,13 +78,12 @@ const tableData = {
 };
 
 function Team({
-  data,
-  latestUpdateTime,
-  modifiedBy,
-  fetchTeamMembers,
+  teamData,
+  projectId,
+  fetchTeamData,
   details,
   symbol,
-  getTeamSortParams
+  getTeamSortParams,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -65,9 +91,16 @@ function Team({
   const [filteredProjectTeam, setFilteredProjectTeam] = useState([]);
   const [search, setSearch] = useState("");
   const [filteredRow, setFilteredRows] = useState([]);
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  // const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
+  const { projectFilterState } = useContext(ProjectContext);
 
+
+  //update data after filter applied
   useEffect(() => {
-    const filteredData = data?.filter(task => (
+    const filteredData = teamData?.filter(task => (
       task?.contactFirstName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.contactLastName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.contactTitle?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
@@ -76,13 +109,9 @@ function Team({
       task?.rndHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.rndCost?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
-      // task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      // task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
-      // formatFyscalYear(task?.accountingYear)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
     ))
     setFilteredRows(filteredData);
-  }, [search, data])
+  }, [search, teamData])
 
   const handleSearchInputChange = (event) => {
     setSearch(event?.target?.value);
@@ -110,6 +139,67 @@ function Team({
     }
   }, [filteredRow, page, rowsPerPage]);
 
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+    } else {
+      // toast.error("Please select at least one filter.");
+    }
+  };
+  const appliedFilters = {
+    company: projectFilterState.company,
+  };
+  const handleFilterClick = () => {
+    setFilterClicked(!filterClicked);
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setTimeout(() => {
+      setDrawerOpen(false);
+      setFilterClicked(false);
+    }, 0);
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
+
+  const countActiveFilters = () => {
+    let count = 0;
+    if (Array.isArray(projectFilterState?.names)) {
+      if (projectFilterState.names.some(names => names?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.projectRoles)) {
+      if (projectFilterState.projectRoles.some(projectRoles => projectRoles?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.totalExpense)) {
+      if (projectFilterState.totalExpense.some(totalExpense => totalExpense > 0)) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(rndExpense => rndExpense > 0)) {
+        count += 1;
+      }
+    }
+    if (Array.isArray(projectFilterState?.totalHourlyrate)) {
+      if (projectFilterState.totalHourlyrate.some(totalHourlyrate => totalHourlyrate > 0)) {
+        count += 1;
+      }
+    }
+
+    return count;
+  };
+
   return (
     <>
       <Box
@@ -121,12 +211,58 @@ function Team({
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2
-            items={data?.length}
-            latestUpdateTime={latestUpdateTime}
-            modifiedBy={modifiedBy}
-          />
+          <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+            <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
+              {!(page === "alerts") && (
+                <Badge
+                  badgeContent={countActiveFilters()}
+                  color="error"
+                  overlap="circular"
+                  sx={{
+                    zIndex: 2,
+                    marginRight: "0px",
+                    '& .MuiBadge-badge': {
+                      minWidth: '10px',
+                      height: '16px',
+                      fontSize: '10px',
+                      paddingLeft: '5',
+                      transform: 'translate(25%, -25%)',
+                      backgroundColor: '#FD5707',
+                    },
+                  }}
+                >
+                  <HiFilter
+                    style={styleConstants.filterDownloadStyle}
+                    onClick={handleFilterClick}
+                  />
+                </Badge>
+              )}
+            </Box>
+            <Drawer
+              anchor="left"
+              open={drawerOpen}
+              onClose={handleFilterPanelClose}
+              sx={{
+                width: '300px',
+                flexShrink: 0,
 
+              }}
+              variant="persistent"
+            >
+              {filterPanelOpen && (
+                <Teamfilters
+                  handleClose={handleFilterPanelClose}
+                  open={filterPanelOpen}
+                  page={page}
+                  fetchTeamData={fetchTeamData}
+                  onApplyFilters={applyFiltersAndFetch}
+                  appliedFilters={appliedFilters}
+                  style={{ position: 'absolute', left: 0, marginTop: 10 }}
+                  projectId={projectId}
+                />
+              )}
+            </Drawer>
+          </Box>
           <InputBase
             type="text"
             placeholder="Search..."
@@ -136,7 +272,13 @@ function Team({
                 <SearchIcon sx={styleConstants.searchIconStyle} />
               </InputAdornment>
             }
-            sx={styleConstants.inputStyle}
+            // sx={styleConstants.inputStyle}
+            sx={{
+              ...styles.inputBase,
+              width: "30%",
+              alignItems: "right",
+              mr: -32,
+            }}
           />
 
           {useHasAccessToFeature("F017", "P000000007") && (
@@ -158,22 +300,26 @@ function Team({
             </Button>
           )}
           <TeamModal
-            fetchTeamMembers={fetchTeamMembers}
+            fetchTeamData={fetchTeamData}
             open={modalOpen}
             handleClose={handleModalClose}
             details={details}
           />
         </Box>
       </Box>
-      <Box>
-        <TableContainer
-          sx={{
-            width: "100%",
-            overflowX: "auto",
-            // maxHeight: "50vh",
-            height: 300
-          }}
-        >
+      <Box
+        sx={{
+          flexGrow: 1,
+          marginLeft: drawerOpen ? '300px' : '0',
+          px: 2,
+        }}
+      >
+        <TableContainer sx={{
+          maxHeight: "82vh",
+          overflowY: "auto",
+          borderTopLeftRadius: "20px",
+          height: 300,
+        }}>
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} fetchSortParams={getTeamSortParams} />
             <TeamTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} symbol={symbol} />
@@ -182,7 +328,7 @@ function Team({
         <TablePagination
           rowsPerPageOptions={[10, 25, 50, 100]}
           component="div"
-          count={data?.length}
+          count={teamData?.length}
           rowsPerPage={rowsPerPage}
           page={page}
           onPageChange={handleChangePage}

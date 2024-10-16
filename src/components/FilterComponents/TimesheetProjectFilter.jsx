@@ -53,11 +53,10 @@ const triangleStyle = {
 const styles = {
     drawerPaper: {
         "& .MuiDrawer-paper": {
-            // borderRadius: "20px",
             height: "42.5%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "19.9rem",
+            marginTop: "17rem",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
@@ -166,35 +165,28 @@ const styles = {
     },
 };
 
-function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFilters, getProjectSortParams, timesheetId }) {
+function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId }) {
     const {
         projectFilterState,
         setProjectFilterState,
         clearProjectFilterTrigger,
-        setIsProjectFilterApplied,
         triggerProjectClearFilters,
         fetchTimesheetProjects,
-        projectsFilterOptions
     } = useContext(ProjectContext);
     const [company, setCompany] = useState(projectFilterState.company);
     const [showCompany, setShowCompany] = useState(false);
-    const [caseProjectNames, setCaseProjectNames] = useState(projectFilterState.caseProjectNames);
-    const [caseProjectNameList, setCaseProjectNameList] = useState([]);
-    const [showCaseProjectName, setShowCaseProjectName] = useState(false);
+    const [projectNames, setProjectNames] = useState(projectFilterState.projectNames);
+    const [projectNameList, setProjectNameList] = useState([]);
+    const [showProjectName, setShowProjectName] = useState(false);
     const [projectCodes, setProjectCodes] = useState(projectFilterState.projectCodes);
     const [projectCodesList, setProjectCodesList] = useState([]);
     const [showProjectCodes, setShowProjectCodes] = useState(false);
-    const [projectList, setProjectList] = useState([]);
-    const [showProject, setShowProject] = useState(false);
     const [spocName, setSpocName] = useState(projectFilterState.spocName);
     const [spocNameList, setSpocNameList] = useState([]);
     const [showSpocName, setShowSpocName] = useState(false);
     const [spocEmail, setSpocEmail] = useState(projectFilterState.spocEmail);
     const [spocEmailList, setSpocEmailList] = useState([]);
     const [showSpocEmail, setShowSpocEmail] = useState(false);
-    const [accYear, setAccYear] = useState(projectFilterState.accYear);
-    const [accountingYearList, setAccountingYearList] = useState([]);
-    const [showAccountingYear, setShowAccountingYear] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
@@ -213,12 +205,6 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         { label: 'R&D Expense' },
         { label: 'R&D Potential' },
     ];
-
-    const handleSearchInputChange = (event) => {
-        const value = event.target.value.toLowerCase();
-        setSearchTerm(value);
-    };
-
     useEffect(() => {
         if (open) {
             document.body.style.overflow = "hidden";
@@ -239,7 +225,6 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                 const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
                 updatedField[scale === "min" ? 0 : 1] = value;
 
-                // Validation for min and max
                 const minValue = parseFloat(updatedField[0]);
                 const maxValue = parseFloat(updatedField[1]);
 
@@ -262,61 +247,34 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         });
 
     };
-    // const handleFilterChange = (field) => (event, newValue) => {
-    //   const value = newValue ?? event?.target?.value;
-    //   setProjectFilterState({
-    //     ...projectFilterState,
-    //     [field]: value,
-    //   });
-    // };
-
     useEffect(() => {
-        // Update companyId and company
         const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
-
-        // Update spocNameId and spocEmailId
-        const updatedCaseProjectNameId = caseProjectNameList?.find((proj) => proj?.caseprojectName === caseProjectNames)?.caseProjectNamesId;
+        const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === projectNames)?.caseProjectNamesId;
         const updatedProjectCodeId = projectCodesList?.find((proj) => proj?.projectCodes === projectCodes)?.ProjectCodesId;
         const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
         const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
-        const updatedAccountingYearId = accountingYearList?.find((proj) => proj?.name === accYear)?.accYearId;
 
         setProjectFilterState(prev => ({
             ...prev,
             companyId: updatedCompanyId,
             company,
             caseprojectNameId: [updatedCaseProjectNameId],
-            caseProjectNames,
+            projectNames,
             ProjectCodesId: [updatedProjectCodeId],
             projectCodes,
             spocNameId: [updatedSpocNameId],
             spocName,
             spocEmailId: [updatedSpocEmailId],
             spocEmail,
-            accYearId: [updatedAccountingYearId],
-            accYear,
         }));
-    }, [company, clientList, spocName, spocEmail, projectCodes, projectCodesList, caseProjectNames, caseProjectNameList, spocNameList, spocEmailList, accYear]);
-
-
-    // useEffect(() => {
-    //   setProjectFilterState({
-    //     ...projectFilterState,
-    //     accountingYear: accYear === "" ? [] : [accYear],
-    //     accYear: accYear,
-    //   });
-    // }, [accYear]);
-
+    }, [company, clientList, spocName, spocEmail, projectCodes, projectCodesList, projectNames, projectNameList, spocNameList, spocEmailList]);
     const fetchProjectsList = async () => {
         try {
-            // const queryParams = new URLSearchParams();
-            // if (timesheetFilterState?.timesheetId) queryParams.append("timesheetId", timesheetFilterState.timesheetId);
-            // const queryString = queryParams.toString();
             const url = `${BaseURL}/api/v1/projects/get-projects-filter-values?timesheetId=${timesheetId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
             setProjectCodesList(data?.projectCodes || []);
-            setCaseProjectNameList(data?.projectNames || []);
+            setProjectNameList(data?.projectNames || []);
             setSpocNameList(data?.spocNames || []);
             setSpocEmailList(data?.spocEmails || []);
         } catch (error) {
@@ -332,7 +290,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         if (clearProjectFilterTrigger) {
             // fetchTimesheetProjects();
             setCompany([]);
-            setCaseProjectNames([]);
+            setProjectNames([]);
             setProjectCodes([]);
             setSpocName([]);
             setSpocEmail([]);
@@ -340,7 +298,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                 ...projectFilterState,
                 companyId: [],
                 accountingYear: [],
-                caseProjectNames: [],
+                projectNames: [],
                 company: [],
                 projectCodes: [],
                 spocName: [],
@@ -355,7 +313,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
             setShowTotalExpense(false);
             setShowRnDExpense(false);
             setShowRnDPotential(false);
-            setShowCaseProjectName(false);
+            setShowProjectName(false);
             setShowProjectCodes(false);
         }
     }, [clearProjectFilterTrigger]);
@@ -364,7 +322,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
             projectFilterState.company?.length > 0 ||
-            projectFilterState.caseProjectNames?.length > 0 ||
+            projectFilterState.projectNames?.length > 0 ||
             projectFilterState.spocName?.length > 0 ||
             projectFilterState.spocEmail?.length > 0 ||
             projectFilterState.projectCodes?.length > 0 ||
@@ -379,8 +337,8 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                 ...(projectFilterState.spocName?.length > 0 && {
                     spocName: projectFilterState.spocName,
                 }),
-                ...(projectFilterState.caseProjectNames?.length > 0 && {
-                    caseProjectNames: projectFilterState.caseProjectNames,
+                ...(projectFilterState.projectNames?.length > 0 && {
+                    projectNames: projectFilterState.projectNames,
                 }),
                 ...(projectFilterState.spocEmail?.length > 0 && {
                     spocEmail: projectFilterState.spocEmail,
@@ -411,14 +369,14 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
     }, [projectFilterState]);
 
     const clearFilters = () => {
-        setCaseProjectNames([]);
+        setProjectNames([]);
         setProjectCodes([]);
         setSpocName([]);
         setSpocEmail([]);
         setSearchTerm('');
         setProjectFilterState({
             companyId: [],
-            caseProjectNames: [],
+            projectNames: [],
             projectCodes: [],
             company: [],
             project: [],
@@ -440,7 +398,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         const filters = {
             ...(company?.length > 0 && { companyId: company.map(c => c.companyId) }),
             ...(timesheetId?.length > 0 && { timesheetId }),
-            ...(caseProjectNames?.length > 0 && { caseProjectNames }),
+            ...(projectNames?.length > 0 && { projectNames }),
             ...(projectCodes?.length > 0 && { projectCodes }),
             ...(spocName?.length > 0 && { spocName }),
             ...(spocEmail?.length > 0 && { spocEmail }),
@@ -478,27 +436,9 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
             <Box sx={styles.drawerContainer}>
                 <Box sx={styles.header}>
                     <Typography sx={styles.title}>
-                        {/* {page === "company" ? "Account" : page} */}
                         Project Filter
                     </Typography>
-                    {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
-            <CancelIcon />
-          </IconButton> */}
                 </Box>
-                {/* <Box>
-                    <InputBase
-                        type="text"
-                        placeholder="Search Field Here..."
-                        startAdornment={
-                            <InputAdornment position="start">
-                                <SearchIcon />
-                            </InputAdornment>
-                        }
-                        value={searchTerm}
-                        onChange={handleSearchInputChange}
-                        sx={styles.inputStyle}
-                    />
-                </Box> */}
                 <Box sx={styles.accordion}>
                     <Accordion
                         sx={{
@@ -523,7 +463,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                         <Checkbox
                                                             checked={
                                                                 field.label === "Project Name"
-                                                                    ? showCaseProjectName
+                                                                    ? showProjectName
                                                                     : field.label === "Project Code"
                                                                         ? showProjectCodes
                                                                         : field.label === "SPOC Name"
@@ -541,10 +481,10 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                             onChange={(e) => {
                                                                 if (field.label === "Project Name") {
                                                                     if (e.target.checked) {
-                                                                        setShowCaseProjectName(true);
+                                                                        setShowProjectName(true);
                                                                     } else {
-                                                                        setShowCaseProjectName(false);
-                                                                        setCaseProjectNames([]);
+                                                                        setShowProjectName(false);
+                                                                        setProjectNames([]);
                                                                     }
                                                                 } else if (field.label === "Project Code") {
                                                                     if (e.target.checked) {
@@ -613,11 +553,11 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                 label={field.label}
                                             />
                                             {field.label === 'Project Name' && (
-                                                <Collapse in={showCaseProjectName}>
+                                                <Collapse in={showProjectName}>
                                                     <ProjectSelector
-                                                        projectNames={caseProjectNames}
-                                                        projectNamesList={caseProjectNameList}
-                                                        setProjectNames={setCaseProjectNames} />
+                                                        projectNames={projectNames}
+                                                        projectNamesList={projectNameList}
+                                                        setProjectNames={setProjectNames} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Project Code' && (
