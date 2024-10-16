@@ -239,9 +239,10 @@ function CompanyProjects({
       <Box >
         <TableContainer
           sx={{
-            width: "100%",
+            width: drawerOpen ? "calc(100% - 280px)": "100%",
             overflowX: "auto",
             maxHeight: "50vh",
+            // maxWidth: "100vw - 280px",
             flexGrow: 1,
             marginLeft: drawerOpen ? '280px' : '0',
             px: 2,
