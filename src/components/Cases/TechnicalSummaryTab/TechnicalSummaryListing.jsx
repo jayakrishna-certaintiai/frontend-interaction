@@ -215,7 +215,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
             data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.Status?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
+            data?.summaryStatus?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
             data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
             data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
             data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
@@ -391,10 +391,11 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             }
         }
         if (Array.isArray(caseFilterState?.summaryStatus)) {
-            if (caseFilterState.summaryStatus.some(summaryStatus => summaryStatus?.trim() !== "")) {
+            if (caseFilterState.summaryStatus.some(status => status?.value?.trim() !== "")) {
                 count += 1;
             }
         }
+
         if (Array.isArray(caseFilterState?.createdOnStartDate)) {
             if (caseFilterState.createdOnStartDate.some(createdOnStartDate => createdOnStartDate?.trim() !== "")) {
                 count += 1;

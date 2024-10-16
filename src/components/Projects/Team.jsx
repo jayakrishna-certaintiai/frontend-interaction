@@ -158,40 +158,31 @@ function Team({
 
   const countActiveFilters = () => {
     let count = 0;
-    if (projectFilterState?.company?.length > 0) count += 1;
-
-    if (Array.isArray(projectFilterState?.projectNames)) {
-      if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.names)) {
+      if (projectFilterState.names.some(names => names?.trim() !== "")) {
         count += 1;
       }
     }
 
-    if (Array.isArray(projectFilterState?.spocName)) {
-      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.projectRoles)) {
+      if (projectFilterState.projectRoles.some(projectRoles => projectRoles?.trim() !== "")) {
         count += 1;
       }
     }
 
-    if (Array.isArray(projectFilterState?.spocEmail)) {
-      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.totalExpense)) {
+      if (projectFilterState.totalExpense.some(totalExpense => totalExpense > 0)) {
         count += 1;
       }
     }
 
-    if (Array.isArray(projectFilterState?.totalefforts)) {
-      if (projectFilterState.totalefforts.some(expense => expense > 0)) {
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(rndExpense => rndExpense > 0)) {
         count += 1;
       }
     }
-
-    // if (Array.isArray(projectFilterState?.rndExpense)) {
-    //   if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-    //     count += 1;
-    //   }
-    // }
-
-    if (Array.isArray(projectFilterState?.rndPotential)) {
-      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+    if (Array.isArray(projectFilterState?.totalHourlyrate)) {
+      if (projectFilterState.totalHourlyrate.some(totalHourlyrate => totalHourlyrate > 0)) {
         count += 1;
       }
     }

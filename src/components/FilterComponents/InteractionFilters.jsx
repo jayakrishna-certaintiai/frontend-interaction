@@ -198,7 +198,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
     const filterFields = [
         { label: 'Project Name' },
         // { label: 'Project Code' },
-        { label: 'Status' },
+        // { label: 'Status' },
         { label: 'Sent To' },
         { label: 'Sent Date' },
         { label: 'Response Date' },
@@ -555,7 +555,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
                                             {field.label === 'Status' && (
                                                 <Collapse in={showStatus}>
                                                     <StatusFilter
-                                                        interactionStatus={interactionStatus}
+                                                        status={interactionStatus}
                                                         statusList={statusList}
                                                         setStatus={setStatus}
                                                     />

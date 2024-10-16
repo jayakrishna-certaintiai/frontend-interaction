@@ -393,7 +393,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
                                             {field.label === 'Status' && (
                                                 <Collapse in={showStatus}>
                                                     <StatusFilter
-                                                        summaryStatus={summaryStatus}
+                                                        status={summaryStatus}
                                                         statusList={statusList}
                                                         setStatus={setStatus}
                                                     />

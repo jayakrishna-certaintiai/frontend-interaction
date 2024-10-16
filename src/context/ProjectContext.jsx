@@ -575,8 +575,8 @@ export const ProjectProvider = ({ children }) => {
   const getSummaryListing = async (filters = {}) => {
     try {
       const queryParams = new URLSearchParams();
-      if (filters.status && filters.status?.length > 0)
-        queryParams.append("status", JSON.stringify(filters.status));
+      if (filters.summaryStatus && filters.summaryStatus?.length > 0)
+        queryParams.append("summaryStatus", JSON.stringify(filters.summaryStatus));
       if (filters.createdOnStartDate && filters.createdOnStartDate?.length > 0)
         queryParams.append("createdOnStartDate", (filters.createdOnStartDate));
       if (filters.createdOnEndDate && filters.createdOnEndDate?.length > 0)
