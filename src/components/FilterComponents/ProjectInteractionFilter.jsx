@@ -155,8 +155,6 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
         triggerProjectClearFilters,
         getInteractionListing,
     } = useContext(ProjectContext);
-    const [createdOn, setCreatedOn] = useState(projectFilterState.createdOn);
-    const [showCreatedOn, setShowCreatedOn] = useState(false);
     const [sentTo, setSentTo] = useState(projectFilterState.sentTo || []);
     const [sentToList, setSentToList] = useState([]);
     const [showSentTo, setShowSentTo] = useState(false);
@@ -512,7 +510,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
                                             {field.label === 'Status' && (
                                                 <Collapse in={showStatus}>
                                                     <StatusFilter
-                                                        interactionStatus={interactionStatus}
+                                                        status={interactionStatus}
                                                         statusList={statusList}
                                                         setStatus={setStatus}
                                                     />
