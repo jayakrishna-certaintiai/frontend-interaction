@@ -13,10 +13,10 @@ import TimesheetProjectFilter from "../FilterComponents/TimesheetProjectFilter";
 
 const tableData = {
     columns: [
-        "Project Name",
         "Project ID",
-        "Account",
-        "Fiscal Year",
+        "Project Name",
+        // "Account",
+        // "Fiscal Year",
         "SPOC Name",
         "SPOC Email",
         "Total Expense",
