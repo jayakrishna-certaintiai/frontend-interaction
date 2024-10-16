@@ -247,8 +247,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
         if (filters.interactionProjectNames && filters.interactionProjectNames.length > 0)
             queryParams.append("caseProjectNames", JSON.stringify(filters.interactionProjectNames));
-        if (filters.status && filters.status.length > 0)
-            queryParams.append("status", JSON.stringify(filters.status));
+        if (filters.interactionStatus && filters.interactionStatus.length > 0)
+            queryParams.append("interactionStatus", JSON.stringify(filters.interactionStatus));
         if (filters.sentTo && filters.sentTo.length > 0)
             queryParams.append("sentTo", filters.sentTo);
         if (filters.sentStartDate && filters.sentStartDate.length > 0)
@@ -368,7 +368,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                 caseFilterState.projectId?.length > 0 ||
                 caseFilterState.caseId?.length > 0 ||
                 caseFilterState.interactionProjectNames?.length > 0 ||
-                caseFilterState.status?.length > 0 ||
+                caseFilterState.interactionStatus?.length > 0 ||
                 caseFilterState.sentTo?.length > 0 ||
                 caseFilterState.caseProjectCodes?.length > 0;
 
@@ -388,8 +388,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                     ...(caseFilterState.caseProjectCodes?.length > 0 && {
                         caseProjectCodes: caseFilterState.caseProjectCodes,
                     }),
-                    ...(caseFilterState.status?.length > 0 && {
-                        status: caseFilterState.status,
+                    ...(caseFilterState.interactionStatus?.length > 0 && {
+                        interactionStatus: caseFilterState.interactionStatus,
                     }),
                     ...(caseFilterState.sentTo?.length > 0 && {
                         sentTo: caseFilterState.sentTo,
@@ -407,7 +407,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
             const shouldFetchWithFiltersProjects =
                 projectFilterState.projectId?.length > 0 ||
                 projectFilterState.interactionProjectNames?.length > 0 ||
-                projectFilterState.status?.length > 0 ||
+                projectFilterState.interactionStatus?.length > 0 ||
                 projectFilterState.sentTo?.length > 0 ||
                 projectFilterState.caseProjectCodes?.length > 0;
 
@@ -424,8 +424,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                     ...(projectFilterState.caseProjectCodes?.length > 0 && {
                         caseProjectCodes: projectFilterState.caseProjectCodes,
                     }),
-                    ...(projectFilterState.status?.length > 0 && {
-                        status: projectFilterState.status,
+                    ...(projectFilterState.interactionStatus?.length > 0 && {
+                        interactionStatus: projectFilterState.interactionStatus,
                     }),
                     ...(projectFilterState.sentTo?.length > 0 && {
                         sentTo: projectFilterState.sentTo,
@@ -476,8 +476,8 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                 count += 1;
             }
         }
-        if (Array.isArray(caseFilterState?.status)) {
-            if (caseFilterState.status.some(status => status?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.interactionStatus)) {
+            if (caseFilterState.interactionStatus.some(interactionStatus => interactionStatus?.trim() !== "")) {
                 count += 1;
             }
         }

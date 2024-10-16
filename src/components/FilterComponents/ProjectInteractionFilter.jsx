@@ -171,7 +171,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
     const [dateError, setDateError] = useState("");
     const [responseDateError, setResponseDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
-    const [status, setStatus] = useState(projectFilterState.status || []);
+    const [interactionStatus, setStatus] = useState(projectFilterState.interactionStatus || []);
     const [statusList, setStatusList] = useState([]);
     const [showStatus, setShowStatus] = useState(false);
     const [showSentDate, setShowSentDate] = useState(false);
@@ -254,14 +254,14 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
 
     useEffect(() => {
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
+        const updatedStatusId = statusList?.find((proj) => proj?.name === interactionStatus)?.statusId;
         const updatedSentToId = sentToList?.find((proj) => proj?.name === sentTo)?.sentToId;
         setProjectFilterState(prev => ({
             ...prev,
             caseIds: [updateCaseId],
             caseId,
             statusId: [updatedStatusId],
-            status,
+            interactionStatus,
             sentToId: [updatedSentToId],
             sentTo,
             sentStartDate,
@@ -269,7 +269,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
             responseReceivedStartDate,
             responseReceivedEndDate,
         }));
-    }, [caseId, status, statusList, sentTo, sentToList, sentStartDate,
+    }, [caseId, interactionStatus, statusList, sentTo, sentToList, sentStartDate,
         sentEndDate,
         responseReceivedStartDate,
         responseReceivedEndDate]);
@@ -280,7 +280,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
             const url = `${BaseURL}/api/v1/projects/get-interaction-filter-values?projectIdentifier=${projectId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
-            setStatusList(data?.status || []);
+            setStatusList(data?.interactionStatus || []);
             setSentToList(data?.sentToEmails || []);
         } catch (error) {
             console.error(error);
@@ -306,7 +306,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
                 caseId: [],
                 sentBy: [],
                 sentTo: [],
-                status: [],
+                interactionStatus: [],
                 sentStartDate: [],
                 sentEndDate: [],
                 responseReceivedStartDate: [],
@@ -330,7 +330,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
             projectFilterState.projectId?.length > 0 ||
             projectFilterState.caseId?.length > 0 ||
             projectFilterState.sentTo?.length > 0 ||
-            projectFilterState.status?.length > 0;
+            projectFilterState.interactionStatus?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
                 ...(projectFilterState.caseId?.length > 0 && {
@@ -339,8 +339,8 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
                 ...(projectFilterState.projectId?.length > 0 && {
                     projectId: projectFilterState.projectId,
                 }),
-                ...(projectFilterState.status?.length > 0 && {
-                    status: projectFilterState.status,
+                ...(projectFilterState.interactionStatus?.length > 0 && {
+                    interactionStatus: projectFilterState.interactionStatus,
                 }),
                 ...(projectFilterState.sentTo?.length > 0 && {
                     sentTo: projectFilterState.sentTo,
@@ -357,7 +357,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
         setResponseDateError([]);
         setProjectFilterState({
             projectId: [],
-            status: [],
+            interactionStatus: [],
             sentTo: [],
             sentStartDate: '',
             sentEndDate: '',
@@ -375,7 +375,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
     const applyFilters = () => {
         const filters = {
             ...(projectId && { projectId }),
-            ...(status?.length > 0 && { status }),
+            ...(interactionStatus?.length > 0 && { interactionStatus }),
             ...(sentTo?.length > 0 && { sentTo }),
             ...(sentStartDate && { sentStartDate }),
             ...(sentEndDate && { sentEndDate }),
@@ -512,7 +512,7 @@ function ProjectinteractionFilter({ open, handleClose, projectId, page, onApplyF
                                             {field.label === 'Status' && (
                                                 <Collapse in={showStatus}>
                                                     <StatusFilter
-                                                        status={status}
+                                                        interactionStatus={interactionStatus}
                                                         statusList={statusList}
                                                         setStatus={setStatus}
                                                     />

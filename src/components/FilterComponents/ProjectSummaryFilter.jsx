@@ -170,7 +170,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
     const [dateError, setDateError] = useState("");
     const [responseDateError, setResponseDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
-    const [status, setStatus] = useState(projectFilterState.status || []);
+    const [summaryStatus, setStatus] = useState(projectFilterState.summaryStatus || []);
     const [statusList, setStatusList] = useState([]);
     const [showStatus, setShowStatus] = useState(false);
 
@@ -199,7 +199,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
 
     useEffect(() => {
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
+        const updatedStatusId = statusList?.find((proj) => proj?.name === summaryStatus)?.statusId;
         setProjectFilterState(prev => ({
             ...prev,
             createdOnStartDate,
@@ -207,16 +207,16 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
             caseIds: [updateCaseId],
             caseId,
             statusId: [updatedStatusId],
-            status,
+            summaryStatus,
         }));
-    }, [caseId, status, statusList, createdOnStartDate, createdOnEndDate,]);
+    }, [caseId, summaryStatus, statusList, createdOnStartDate, createdOnEndDate,]);
 
     const fetchFilterSummaryList = async () => {
         try {
             const url = `${BaseURL}/api/v1/projects/get-summary-filter-values?projectIdentifier=${projectId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
-            setStatusList(data?.status || []);
+            setStatusList(data?.summaryStatus || []);
         } catch (error) {
             console.error(error);
         }
@@ -238,7 +238,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
                 caseId: [],
                 sentBy: [],
                 sentTo: [],
-                status: [],
+                summaryStatus: [],
                 createdOnStartDate: [],
                 createdOnEndDate: [],
             });
@@ -254,7 +254,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
         const shouldFetchWithFiltersProjects =
             projectFilterState.projectId?.length > 0 ||
             projectFilterState.caseId?.length > 0 ||
-            projectFilterState.status?.length > 0;
+            projectFilterState.summaryStatus?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
                 ...(projectFilterState.caseId?.length > 0 && {
@@ -263,8 +263,8 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
                 ...(projectFilterState.projectId?.length > 0 && {
                     projectId: projectFilterState.projectId,
                 }),
-                ...(projectFilterState.status?.length > 0 && {
-                    status: projectFilterState.status,
+                ...(projectFilterState.summaryStatus?.length > 0 && {
+                    summaryStatus: projectFilterState.summaryStatus,
                 }),
             };
         }
@@ -278,7 +278,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
             projectId: [],
             createdOnStartDate: '',
             createdOnEndDate: '',
-            status: [],
+            summaryStatus: [],
         });
         setPositiveNumberError('');
         setProjectsCountError('');
@@ -294,7 +294,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
             ...(projectId && { projectId }),
             ...(createdOnStartDate && { createdOnStartDate }),
             ...(createdOnEndDate && { createdOnEndDate }),
-            ...(status?.length > 0 && { status }),
+            ...(summaryStatus?.length > 0 && { summaryStatus }),
         };
         getSummaryListing(filters);
     };
@@ -393,7 +393,7 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
                                             {field.label === 'Status' && (
                                                 <Collapse in={showStatus}>
                                                     <StatusFilter
-                                                        status={status}
+                                                        summaryStatus={summaryStatus}
                                                         statusList={statusList}
                                                         setStatus={setStatus}
                                                     />

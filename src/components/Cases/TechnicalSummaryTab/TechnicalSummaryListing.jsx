@@ -144,8 +144,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             queryParams.append("caseProjectNames", JSON.stringify(filters.summaryProjectNames));
         }
 
-        if (filters.status && filters.status.length > 0) {
-            queryParams.append("status", JSON.stringify(filters.status));
+        if (filters.summaryStatus && filters.summaryStatus.length > 0) {
+            queryParams.append("summaryStatus", JSON.stringify(filters.summaryStatus));
         }
         if (filters.createdOnStartDate && filters.createdOnStartDate?.length > 0)
             queryParams.append("createdOnStartDate", (filters.createdOnStartDate));
@@ -268,7 +268,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                 caseFilterState.projectId?.length > 0 ||
                 caseFilterState.caseId?.length > 0 ||
                 caseFilterState.summaryProjectNames?.length > 0 ||
-                caseFilterState.status?.length > 0 ||
+                caseFilterState.summaryStatus?.length > 0 ||
                 caseFilterState.createdOnStartDate?.length > 0 ||
                 caseFilterState.createdOnEndDate?.length > 0 ||
                 caseFilterState.projectCodes?.length > 0;
@@ -292,8 +292,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     ...(caseFilterState.createdOnEndDate?.length > 0 && {
                         createdOnEndDate: caseFilterState.createdOnEndDate,
                     }),
-                    ...(caseFilterState.status?.length > 0 && {
-                        status: caseFilterState.status,
+                    ...(caseFilterState.summaryStatus?.length > 0 && {
+                        summaryStatus: caseFilterState.summaryStatus,
                     }),
                     ...(caseFilterState.projectCodes?.length > 0 && {
                         projectCodes: caseFilterState.projectCodes,
@@ -309,7 +309,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         if (usedfor === 'project') {
             const shouldFetchWithFiltersProjects =
                 projectFilterState.projectId?.length > 0 ||
-                projectFilterState.status?.length > 0 ||
+                projectFilterState.summaryStatus?.length > 0 ||
                 projectFilterState.createdOnStartDate?.length > 0 ||
                 projectFilterState.createdOnEndDate?.length > 0;
 
@@ -326,8 +326,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     ...(projectFilterState.createdOnEndDate?.length > 0 && {
                         createdOnEndDate: projectFilterState.createdOnEndDate,
                     }),
-                    ...(projectFilterState.status?.length > 0 && {
-                        status: projectFilterState.status,
+                    ...(projectFilterState.summaryStatus?.length > 0 && {
+                        summaryStatus: projectFilterState.summaryStatus,
                     }),
                 };
             }
@@ -370,41 +370,41 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
 
     const countActiveFilters = () => {
         let count = 0;
-        // if (Array.isArray(caseFilterState?.summaryProjectNames)) {
-        //     if (caseFilterState.summaryProjectNames.some(summaryProjectNames => summaryProjectNames?.trim() !== "")) {
-        //         count += 1;
-        //     }
-        // }
-        // if (Array.isArray(caseFilterState?.caseProjectCodes)) {
-        //     if (caseFilterState.caseProjectCodes.some(caseProjectCodes => caseProjectCodes?.trim() !== "")) {
-        //         count += 1;
-        //     }
-        // }
-        // if (Array.isArray(caseFilterState?.projectNames)) {
-        //     if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
-        //         count += 1;
-        //     }
-        // }
-        // if (Array.isArray(caseFilterState?.caseProjectCodes)) {
-        //     if (caseFilterState.caseProjectCodes.some(caseProjectCodes => caseProjectCodes?.trim() !== "")) {
-        //         count += 1;
-        //     }
-        // }
-        if (Array.isArray(caseFilterState?.status)) {
-            if (caseFilterState.status.some(status => status?.trim() !== "")) {
+        if (Array.isArray(caseFilterState?.summaryProjectNames)) {
+            if (caseFilterState.summaryProjectNames.some(summaryProjectNames => summaryProjectNames?.trim() !== "")) {
                 count += 1;
             }
         }
-        // if (Array.isArray(caseFilterState?.createdOnStartDate)) {
-        //     if (caseFilterState.createdOnStartDate.some(createdOnStartDate => createdOnStartDate?.trim() !== "")) {
-        //         count += 1;
-        //     }
-        // }
-        // if (Array.isArray(caseFilterState?.createdOnEndDate)) {
-        //     if (caseFilterState.createdOnEndDate.some(createdOnEndDate => createdOnEndDate?.trim() !== "")) {
-        //         count += 1;
-        //     }
-        // }
+        if (Array.isArray(caseFilterState?.projectCodes)) {
+            if (caseFilterState.projectCodes.some(projectCodes => projectCodes?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.projectNames)) {
+            if (caseFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.caseProjectCodes)) {
+            if (caseFilterState.caseProjectCodes.some(caseProjectCodes => caseProjectCodes?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.summaryStatus)) {
+            if (caseFilterState.summaryStatus.some(summaryStatus => summaryStatus?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.createdOnStartDate)) {
+            if (caseFilterState.createdOnStartDate.some(createdOnStartDate => createdOnStartDate?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.createdOnEndDate)) {
+            if (caseFilterState.createdOnEndDate.some(createdOnEndDate => createdOnEndDate?.trim() !== "")) {
+                count += 1;
+            }
+        }
         return count;
     };
 

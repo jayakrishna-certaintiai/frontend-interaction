@@ -317,7 +317,6 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
             caseFilterState.projectNames?.length > 0 ||
-            caseFilterState.status?.length > 0 ||
             caseFilterState.projectCodes?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
