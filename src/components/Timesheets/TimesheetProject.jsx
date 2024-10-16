@@ -65,6 +65,7 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
             projectFilterState.projectNames?.length > 0 ||
+            projectFilterState.timesheetId?.length > 0 ||
             projectFilterState.projectCodes?.length > 0 ||
             projectFilterState.spocName?.length > 0 ||
             projectFilterState.spocEmail?.length > 0 ||
@@ -80,6 +81,9 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
                 ...options,
                 ...(projectFilterState.projectNames?.length > 0 && {
                     projectNames: projectFilterState.projectNames,
+                }),
+                ...(projectFilterState.timesheetId?.length > 0 && {
+                    timesheetId: projectFilterState.timesheetId,
                 }),
                 ...(projectFilterState.projectCodes?.length > 0 && {
                     projectCodes: projectFilterState.projectCodes,
@@ -108,7 +112,7 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
 
         fetchTimesheetProjects(options);
 
-    }, [timesheetId, projectSortParams]);
+    }, [projectSortParams]);
 
     const getProjectSortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
