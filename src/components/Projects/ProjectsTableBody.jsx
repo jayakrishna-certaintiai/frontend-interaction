@@ -56,10 +56,10 @@ const ProjectsTableBody = ({ data }) => {
 
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-            {/* <CompanyTableCell id={row?.companyId} name={row?.companyName} />
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
               {row?.accountingYear ? formatFyscalYear(row?.accountingYear) : ""}
-            </TableCell> */}
+            </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.spocName || ""}
             </TableCell>
