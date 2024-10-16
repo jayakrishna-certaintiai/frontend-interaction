@@ -42,6 +42,16 @@ const styleConstants = {
   },
 };
 
+const styles = {
+  inputBase: {
+    borderRadius: "20px",
+    height: "40px",
+    border: "1px solid #E4E4E4",
+    pl: 1,
+    width: "200px",
+  },
+}
+
 const tableData = {
   columns: [
     "Name",
@@ -244,6 +254,7 @@ function Team({
               sx={{
                 width: '300px',
                 flexShrink: 0,
+
               }}
               variant="persistent"
             >
@@ -255,7 +266,7 @@ function Team({
                   fetchTeamData={fetchTeamData}
                   onApplyFilters={applyFiltersAndFetch}
                   appliedFilters={appliedFilters}
-                  style={{ position: 'absolute', left: 0 }}
+                  style={{ position: 'absolute', left: 0, marginTop: 10 }}
                   projectId={projectId}
                 />
               )}
@@ -270,7 +281,13 @@ function Team({
                 <SearchIcon sx={styleConstants.searchIconStyle} />
               </InputAdornment>
             }
-            sx={styleConstants.inputStyle}
+            // sx={styleConstants.inputStyle}
+            sx={{
+              ...styles.inputBase,
+              width: "30%",
+              alignItems: "right",
+              mr: -32,
+            }}
           />
 
           {useHasAccessToFeature("F017", "P000000007") && (

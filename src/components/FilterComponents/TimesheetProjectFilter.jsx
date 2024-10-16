@@ -56,7 +56,7 @@ const styles = {
             height: "42.5%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "19.9rem",
+            marginTop: "17rem",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
