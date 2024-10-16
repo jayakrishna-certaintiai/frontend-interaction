@@ -87,7 +87,7 @@ function CompanyInfo() {
   const [employeeSortState, setEmployeeSortState] = useState({});
   const [projectFilterState, setProjectFilterState] = useState({});
   const [projectSortState, setProjectSortState] = useState({});
-  const [shouldProjectFetch, setShouldProjectFetch] = useState(false);
+  // const [shouldProjectFetch, setShouldProjectFetch] = useState(false);
   const {
     clientFilters,
     setIsClientFilterApplied,
@@ -102,11 +102,19 @@ function CompanyInfo() {
   });
   const { fetchUserDetails } = useContext(FilterListContext);
 
+  // useEffect(() => {
+  //   if(shouldProjectFetch) {
+  //     console.log("Fetch projects");
+  //   }
+  // }, [shouldProjectFetch])
+
   useEffect(() => {
-    if(shouldProjectFetch) {
-      console.log("Fetch projects");
+    console.log("The fetch call functions")
+    if (callFetchProjects) {
+      console.log("The call fetch projects :", callFetchProjects);
     }
-  }, [shouldProjectFetch])
+    fetchCompanyProjects();
+  }, [callFetchProjects])
 
   useEffect(() => {
     fetchCompanyContacts();
@@ -122,10 +130,12 @@ function CompanyInfo() {
   }
 
   const callFetchFunction = () => {
+    
     setCallFetchContacts(true);
   }
 
   const callFetchProjectsFunction = () => {
+    console.log("The call fetch project function");
     setCallFetchProjects(true);
   }
 
@@ -226,7 +236,7 @@ function CompanyInfo() {
 
   const fetchCompanyContacts = async () => {
     const params = new URLSearchParams();
-    console.log("employeeEfilterState in fetchCompanyContacts function :",employeeFilterState?.params);
+
     if (employeeFilterState?.params?.companyIds) params.append("employeeIds",JSON.stringify(employeeFilterState?.params?.companyIds));
     if (employeeFilterState?.params?.emails) params.append("emails",JSON.stringify(employeeFilterState?.params?.emails));
     if (employeeFilterState?.params?.employementTypes) params.append("employementTypes", JSON.stringify(employeeFilterState?.params?.employementTypes));
@@ -244,8 +254,6 @@ function CompanyInfo() {
         params.append('sortField', employeeSortState?.sortField);
         params.append('sortOrder', employeeSortState?.sortOrder);
       }
-
-      console.log("The params to be appended :", params);
       
       const urlWithParams = `${BaseURL}/api/v1/contacts/temp/temp/get-contacts?companyIds=[${JSON.stringify(companyId)}]&${params.toString()}`;
 
@@ -254,7 +262,6 @@ function CompanyInfo() {
       }
 
       const response2 = await axios.get(urlWithParams, payLoad);
-      console.log(response2?.data?.data?.list)
 
       setCompanyContacts(response2?.data?.data?.list);
     } catch (error) {
@@ -264,14 +271,30 @@ function CompanyInfo() {
   };
 
 
-  const fetchCompanyProjects = async (sortParams) => {
+  const fetchCompanyProjects = async () => {
+
+    console.log("The fetch company projects sort params :", projectSortState);
 
     const params = {};
 
-    if (sortParams && sortParams.sortField && sortParams.sortOrder) {
-      params.sortField = sortParams.sortField;
-      params.sortOrder = sortParams.sortOrder;
+    console.log("the project filter state :",projectFilterState);
+
+    if (projectSortState && projectSortState?.sortField && projectSortState?.sortOrder) {
+      params.sortField = projectSortState?.sortField;
+      params.sortOrder = projectSortState?.sortOrder;
     };
+
+    if (projectFilterState && projectFilterState?.params?.projectIds) params.projectIds = JSON.stringify(projectFilterState?.params?.projectIds);
+    if (projectFilterState && projectFilterState?.params?.projectNames) params.projectName = JSON.stringify(projectFilterState?.params?.projectNames);
+    if (projectFilterState && projectFilterState?.params?.spocNames) params.spocName = JSON.stringify(projectFilterState?.params?.spocNames);
+    if (projectFilterState && projectFilterState?.params?.minTotalExpense) params.minTotalExpense = projectFilterState?.params?.minTotalExpense;
+    if (projectFilterState && projectFilterState?.params?.maxTotalExpense) params.maxTotalExpense = projectFilterState?.params?.maxTotalExpense;
+    if (projectFilterState && projectFilterState?.params?.minRnDExpense) params.minRnDExpense = projectFilterState?.params?.minRnDExpense;
+    if (projectFilterState && projectFilterState?.params?.maxRnDExpense) params.maxRnDExpense = projectFilterState?.params?.maxRnDExpense;
+    if (projectFilterState && projectFilterState?.params?.minRnDPotential) params.minRnDPotential = projectFilterState?.params?.minRnDPotential;
+    if (projectFilterState && projectFilterState?.params?.maxRnDPotential) params.maxRnDPotential = projectFilterState?.params?.maxRnDPotential;
+
+    console.log("the params :",params);
 
     const payLoad = {
       params: params,
@@ -290,6 +313,7 @@ function CompanyInfo() {
     } catch (error) {
       console.error(error);
     }
+    setCallFetchProjects(false);
   };
   const fetchCompanyHighlights = async () => {
     try {
@@ -650,7 +674,7 @@ function CompanyInfo() {
                     latestUpdateTime={latestProjectUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-                    fetchCompanyProjects={fetchCompanyProjects}
+                    // fetchCompanyProjects={fetchCompanyProjects}
                     callFetchFunction={callFetchProjectsFunction}
                     getProjectsFilterState={getProjectsFilterState}
                     getProjectsSortState={getProjectsSortState}

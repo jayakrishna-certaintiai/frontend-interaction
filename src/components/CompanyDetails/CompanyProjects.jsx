@@ -120,12 +120,10 @@ function CompanyProjects({
   };
 
   useEffect(() => {
-    console.log(filterParams);
     getProjectsFilterState(filterParams);
   }, [filterParams]);
 
   useEffect(() => {
-    // fetchCompanyProjects({ sortField, sortOrder });
     getProjectsSortState({sortField: sortField, sortOrder: sortOrder});
     callFetchFunction();
   }, [sortField, sortOrder])
@@ -135,12 +133,18 @@ function CompanyProjects({
   };
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
-    setSortField(sortField);
+    if (sortField === "Project Name") setSortField("projectName");
+    if (sortField === "Project ID") setSortField("projectCode");
+    if (sortField === "Fiscal Year") setSortField("fiscalYear");
+    if (sortField === "SPOC Name") setSortField("spocName");
+    if (sortField === "Total Expense") setSortField("totalExpense");
+    if (sortField === "R&D Expense") setSortField("RnDExpense");
+    if (sortField === "R&D Potential (%)") setSortField("RnDPotential");
     setSortOrder(sortOrder);
   };
 
   const getFilterParams = (params) => {
-    console.log("the params in ",params);
+    console.log("the params in company Projects jsx tab :",params);
     setFilterParams(params);
   }
 
@@ -150,6 +154,7 @@ function CompanyProjects({
   }
 
   const applyFilters = () => {
+    console.log("apply filter button");
     callFetchFunction();
   }
 
@@ -229,15 +234,20 @@ function CompanyProjects({
         }}
         variant="persistent"
       >
-        
         { filterPanelOpen && <CompanyProjectFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedProjectNames={setSelectedProjectNames} setSetelectedProjectId={setSetelectedProjectId} setSelectedFiscalYear={setSelectedFiscalYear} setSelectedSpocName={setSelectedSpocName} setSelectedTotalExpense={setSelectedTotalExpense} setSelectedRnDExpense={setSelectedRnDExpense} setSelectedRnDPotential={setSelectedRnDPotential} selectedProjectNames={selectedProjectNames} selectedProjectId={selectedProjectId} selectedFiscalYear={selectedFiscalYear} selectedSpocName={selectedSpocName} selectedTotalExpense={selectedTotalExpense} selectedRnDExpense={selectedRnDExpense} selectedRnDPotential={selectedRnDPotential} applyFilters={applyFilters} clearFilters={clearFilters} />}
       </Drawer>
-      <Box>
+      <Box >
         <TableContainer
           sx={{
             width: "100%",
             overflowX: "auto",
             maxHeight: "50vh",
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '280px' : '0',
+            px: 2,
+            borderTopLeftRadius: drawerOpen ? "20px": "0",
+            borderTopRightRadius: drawerOpen ? "20px": "0",
+            overflow: "hidden",
           }}
         >
           <Table stickyHeader aria-label="simple table">

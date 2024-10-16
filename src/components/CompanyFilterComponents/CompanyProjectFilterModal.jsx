@@ -146,24 +146,21 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
     const [showRnDPotential, setShowRnDPotential] = useState(false);
     const [showRnDExpense, setShowRnDExpense] = useState(false);
     const [positiveNumberError, setPositiveNumberError] = useState('');
+    const [rndPositiveNumberError, setRndPositiveNumberError] = useState('');
+    const [rndPotentialPositiveNumberError, setRndPotentialPositiveNumberError] = useState('');
 
     const getProjectsFilterFields = async () => {
         const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
         const payload = { headers: Authorization_header().headers, params: { companyId: companyId } };
         const response = await axios.get(url, payload);
-        console.log("The response is :", response?.data?.data);
         setFilterFields(response?.data?.data);
     };
-
-    useEffect(() => {
-        console.log("the filter fields :", filterFields);
-    }, [filterFields])
 
     const handleFilterChange = ({ field, scale, value }) => {
         if (field === "totalExpense") {
             const numericValue = Number(value);
             let errorMessage = "";
-    
+
             if (numericValue < 0) {
                 errorMessage = "The input value should be positive";
             } else {
@@ -171,22 +168,72 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                     if (selectedTotalExpense?.min && numericValue <= selectedTotalExpense.min) {
                         errorMessage = "The max value of Total Expense should be greater than the min value of Total Expense";
                     } else {
-                        setSelectedTotalExpense({ ...selectedTotalExpense, max: numericValue });
+                        errorMessage = "";
                     }
+                    setSelectedTotalExpense({ ...selectedTotalExpense, max: numericValue });
                 } else if (scale === "min") {
                     if (selectedTotalExpense?.max && numericValue >= selectedTotalExpense.max) {
                         errorMessage = "The min value of Total Expense should be less than the max value of Total Expense";
                     } else {
-                        setSelectedTotalExpense({ ...selectedTotalExpense, min: numericValue });
+                        errorMessage = "";
                     }
+                    setSelectedTotalExpense({ ...selectedTotalExpense, min: numericValue });
                 }
             }
-    
+
             setPositiveNumberError(errorMessage);
+        } else if (field === "rndExpense") {
+            const numericValue = Number(value);
+            let errorMessage = "";
+
+            if (numericValue < 0) {
+                errorMessage = "The input value should be positive";
+            } else {
+                if (scale === "max") {
+                    if (selectedRnDExpense?.min && numericValue <= selectedRnDExpense.min) {
+                        errorMessage = "The max value of RnD Expense should be greater than the min value of RnD Expense";
+                    } else {
+                        errorMessage = "";
+                    }
+                    setSelectedRnDExpense({...selectedRnDExpense, max: numericValue});
+                } else if (scale === "min") {
+                    if (selectedRnDExpense?.max && numericValue >= selectedRnDExpense.max) {
+                        errorMessage = "The min value of RnD Expense should be less than the max value of RnD Expense"
+                    } else {
+                        errorMessage = "";
+                    }
+                    setSelectedRnDExpense({...selectedRnDExpense, min: numericValue});
+                }
+            }
+            setRndPositiveNumberError(errorMessage);
+        } else if (field === "rndPotential") {
+            const numericValue = Number(value);
+            let errorMessage = "";
+
+            if (numericValue < 0) {
+                errorMessage = "The input value should be positive";
+            } else {
+                if (scale === "max") {
+                    if (selectedRnDPotential?.min && numericValue <= selectedRnDPotential.min) {
+                        errorMessage = "The max value of RnD Potential should be greater than the min value of RnD Potential";
+                    } else {
+                        errorMessage = "";
+                    }
+                    setSelectedRnDPotential({...selectedRnDPotential, max: numericValue});
+                } else if (scale === "min") {
+                    if (selectedRnDExpense?.max && numericValue >= selectedRnDExpense.max) {
+                        errorMessage = "The min value of RnD Potential should be less than the max value of RnD Potential"
+                    } else {
+                        errorMessage = "";
+                    }
+                    setSelectedRnDPotential({...selectedRnDPotential, min: numericValue});
+                }
+            }
+            setRndPotentialPositiveNumberError(errorMessage);
         }
     };
-    
-    
+
+
 
     useEffect(() => {
         const params = {};
@@ -209,7 +256,6 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
         } if (selectedRnDPotential?.max) {
             params.maxRnDPotential = selectedRnDPotential?.max;
         }
-        console.log(params);
         getFilterParams({ params });
     }, [selectedProjectNames, selectedProjectId, selectedFiscalYear, selectedSpocName, selectedTotalExpense, selectedRnDExpense, selectedRnDPotential])
 
@@ -217,15 +263,9 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
         getProjectsFilterFields();
     }, [])
     useEffect(() => {
-        console.log(Object.keys(filterFields))
         setFilterFieldName(Object.values(filterFields));
     }, [filterFields])
-    // const clearFilters = () => {
-    //     console.log("filters cleared");
-    // }
-    // const applyFilters = () => {
-    //     console.log("Filters applied");
-    // }
+    
     return (
         <Drawer anchor="left" open={open} onClose={handleClose} variant="persistent" sx={styles.drawerPaper}>
             <Box sx={styles.drawerContainer}>
@@ -279,15 +319,15 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                             }
                                                 label={field}
                                             />
-                                            {console.log("The filter fields line 273 :", filterFields)}
+                                            
                                             {field === "Project Names" && (
                                                 <Collapse in={showProjectNames}>
-                                                    { filterFields && filterFields?.projectNames && Array.isArray(filterFields?.projectNames) && <PrimaryContactsFilter primaryContactsList={filterFields?.projectNames} primaryContacts={selectedProjectNames} setPrimaryContacts={setSelectedProjectNames} />}
+                                                    {filterFields && filterFields?.projectNames && Array.isArray(filterFields?.projectNames) && <PrimaryContactsFilter primaryContactsList={filterFields?.projectNames} primaryContacts={selectedProjectNames} setPrimaryContacts={setSelectedProjectNames} />}
                                                 </Collapse>
                                             )}
                                             {field === "Project ID" && (
                                                 <Collapse in={showProjectId}>
-                                                    { filterFields && filterFields?.projectCodes && Array.isArray(filterFields?.projectCodes) && <PrimaryContactsFilter primaryContactsList={filterFields?.projectCodes} primaryContacts={selectedProjectId} setPrimaryContacts={setSetelectedProjectId} />}
+                                                    {filterFields && filterFields?.projectCodes && Array.isArray(filterFields?.projectCodes) && <PrimaryContactsFilter primaryContactsList={filterFields?.projectCodes} primaryContacts={selectedProjectId} setPrimaryContacts={setSetelectedProjectId} />}
                                                 </Collapse>
                                             )}
 
@@ -311,11 +351,13 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                             {field === "R&D Expense" && (
                                                 <Collapse in={showRnDExpense}>
                                                     {/* <PrimaryContactsFilter primaryContactsList={filterFields?.emails} primaryContacts={selectedEmployeeEmail} setPrimaryContacts={setSelectedEmployeeEmail} /> */}
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={selectedRnDExpense?.min} maxValue={selectedRnDExpense?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndPositiveNumberError} field={"rndExpense"} />
                                                 </Collapse>
                                             )}
                                             {field === "R&D Potential" && (
                                                 <Collapse in={showRnDPotential}>
                                                     {/* <PrimaryContactsFilter primaryContactsList={filterFields?.emails} primaryContacts={selectedEmployeeEmail} setPrimaryContacts={setSelectedEmployeeEmail} /> */}
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={selectedRnDPotential?.min} maxValue={selectedRnDPotential?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndPotentialPositiveNumberError} field={"rndPotential"} />
                                                 </Collapse>
                                             )}
                                         </Box>
