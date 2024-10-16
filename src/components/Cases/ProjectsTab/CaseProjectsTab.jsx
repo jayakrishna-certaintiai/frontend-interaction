@@ -199,6 +199,37 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   const { projectFilterState, currentState, } = useContext(ProjectContext);
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Project Name":
+        sortField = "projectName";
+        break;
+      case "Project ID":
+        sortField = "projectId";
+        break;
+      case "Project Code":
+        sortField = "projectCode";
+        break;
+      case "Fiscal Year":
+        sortField = "accountingYear";
+        break;
+      case "SPOC Name":
+        sortField = "spocName";
+        break;
+      case "SPOC Email":
+        sortField = "spocEmail";
+        break;
+      case "Total Expense":
+        sortField = "TotalExpense";
+        break;
+      case "R&D Expense":
+        sortField = "rndExpense";
+        break;
+      case "R&D Potential (%)":
+        sortField = "rndPotential";
+        break;
+      default:
+        sortField = null;
+    }
     setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
 
