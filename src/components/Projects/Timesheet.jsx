@@ -42,18 +42,11 @@ const styleConstants = {
 
 const tableData = {
   columns: [
-    // "",
     "Timesheet",
-    // "Month",
     "Status",
     // "Uploaded By",
     "Uploaded On",
     "Total Hours"
-    // "Workbench ID",
-    // "R&D Hours",
-    // "R&D Expense",
-    // "Uncertain Hours",
-    // "Reconciled Hours",
   ],
   rows: [
     {

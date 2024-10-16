@@ -3,7 +3,7 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import TableHeader from "../Common/TableHeader";
-import ProjectsTableBody from "../Projects/ProjectsTableBody";
+import TimesheetProjectTableBody from "../Timesheets/MainPanel/TimesheetProjectTableBody";
 import CustomPagination from "../Common/CustomPagination";
 import { ProjectContext } from "../../context/ProjectContext";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
@@ -360,7 +360,7 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         {/* <TableHeader tableData={tableData} page="project_details" /> */}
                         <MiniTableHeader tableData={tableData} fetchSortParams={getProjectSortParams} />
-                        {!loading && <ProjectsTableBody
+                        {!loading && <TimesheetProjectTableBody
                             data={currentData}
                             currentPage={currentPage}
                             itemsPerPage={itemsPerPage}

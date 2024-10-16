@@ -24,7 +24,7 @@ import { ProjectContext } from "../../context/ProjectContext";
 import ProjectDocFilter from "../FilterComponents/ProjectDocFilter";
 
 const tableData = {
-  columns: [/*"Document Type",*/ "Document Name", "Document Type", "Status", "Uploaded Date", "Uploaded By"],
+  columns: [/*"Document Type",*/ "Document Name", "Category", "Status", "Uploaded On", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",

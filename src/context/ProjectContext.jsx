@@ -40,24 +40,24 @@ export const ProjectProvider = ({ children }) => {
   const [projectSummaryData, setSummaryData] = useState([]);
   const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
+  // const getProjectsSortParams = ({ sortField, sortOrder }) => {
+  //   // switch(sortField) 
+  //   // {
+  //   //   case "Project Name":
+  //   //     sortField: "projectName";
+  //   //     break;
+  //   //   case ""
+  //   // }
+
+
+  //   setSortPrams({
+  //     sortField,
+  //     sortOrder
+  //   })
+  // }
+
+
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
-    // switch(sortField) 
-    // {
-    //   case "Project Name":
-    //     sortField: "projectName";
-    //     break;
-    //   case ""
-    // }
-
-
-    setSortPrams({
-      sortField,
-      sortOrder
-    })
-  }
-
-
-  const getProjectSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Project Name":
         sortField = "projectName";
@@ -89,7 +89,7 @@ export const ProjectProvider = ({ children }) => {
       default:
         sortField = null;
     }
-    setProjectSortParams({ sortField: sortField, sortOrder: sortOrder })
+    setSortPrams({ sortField: sortField, sortOrder: sortOrder })
   }
 
 
@@ -638,6 +638,7 @@ export const ProjectProvider = ({ children }) => {
         fetchCaseProjects,
         getAccessToken,
         ProjectSort,
+        // getProjectSortParams,
         projectFilterState,
         setProjectFilterState,
         triggerProjectClearFilters,

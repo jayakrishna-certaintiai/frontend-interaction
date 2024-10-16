@@ -54,12 +54,12 @@ const ProjectsTableBody = ({ data }) => {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
 
-            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-            {/* <CompanyTableCell id={row?.companyId} name={row?.companyName} />
+            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
               {row?.accountingYear ? formatFyscalYear(row?.accountingYear) : ""}
-            </TableCell> */}
+            </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.spocName || ""}
             </TableCell>

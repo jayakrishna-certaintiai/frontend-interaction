@@ -50,13 +50,22 @@ export const DocumentProvider = ({ children }) => {
       case "Document Name":
         sortField = "documentName";
         break;
-      case "Document Type":
+      case "Account":
+        sortField = "companyName";
+        break;
+      case "Category":
         sortField = "documentType";
+        break;
+      case "R&D Potential (%)":
+        sortField = "rd_score";
         break;
       case "Status":
         sortField = "aistatus";
         break;
-      case "Uploaded Date":
+      case "Project Name":
+        sortField = "projectName";
+        break;
+      case "Uploaded On":
         sortField = "createdTime";
         break;
       case "Uploaded By":
@@ -171,7 +180,7 @@ export const DocumentProvider = ({ children }) => {
     if (options.projectId && options.projectId.length > 0)
       queryParams.append("projectIds", JSON.stringify(options.projectId));
 
-    if (options.documentType || options.documentType?.length > 0)
+    if (options.documentType && options.documentType?.length > 0)
       queryParams.append(
         "documentType",
         JSON.stringify(options.documentType)
@@ -194,14 +203,10 @@ export const DocumentProvider = ({ children }) => {
       queryParams.append("maxRnDPotential", options.maxRnDPotential);
 
     }
-    options?.sortField?.length && queryParams.append("sortField", options.sortField);
-    options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
-
-    sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
-    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
-    // company && queryParams.append("company", company);
-
-
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
     // Additional filtering conditions can be added here as needed
     if (options.documentId) queryParams.append("documentId", options.documentId);
     if (options.relatedTo && options.relatedTo !== "clients") queryParams.append("relatedTo", options.relatedTo);
