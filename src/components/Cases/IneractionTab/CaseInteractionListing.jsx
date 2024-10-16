@@ -250,7 +250,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         if (filters.interactionStatus && filters.interactionStatus.length > 0)
             queryParams.append("interactionStatus", JSON.stringify(filters.interactionStatus));
         if (filters.sentTo && filters.sentTo.length > 0)
-            queryParams.append("sentTo", filters.sentTo);
+            queryParams.append("sentToEmails", JSON.stringify(filters.sentTo));
         if (filters.sentStartDate && filters.sentStartDate.length > 0)
             queryParams.append("sentStartDate", filters.sentStartDate);
         if (filters.sentEndDate && filters.sentEndDate.length > 0)
@@ -405,25 +405,14 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     useEffect(() => {
         if (usedfor === 'project') {
             const shouldFetchWithFiltersProjects =
-                projectFilterState.projectId?.length > 0 ||
-                projectFilterState.interactionProjectNames?.length > 0 ||
                 projectFilterState.interactionStatus?.length > 0 ||
                 projectFilterState.sentTo?.length > 0 ||
-                projectFilterState.caseProjectCodes?.length > 0;
+                projectFilterState.sentDate?.length > 0;
 
             let options = {};
 
             if (shouldFetchWithFiltersProjects) {
                 options = {
-                    ...(projectFilterState.projectId?.length > 0 && {
-                        projectId: projectFilterState.projectId,
-                    }),
-                    ...(projectFilterState.interactionProjectNames?.length > 0 && {
-                        interactionProjectNames: projectFilterState.interactionProjectNames,
-                    }),
-                    ...(projectFilterState.caseProjectCodes?.length > 0 && {
-                        caseProjectCodes: projectFilterState.caseProjectCodes,
-                    }),
                     ...(projectFilterState.interactionStatus?.length > 0 && {
                         interactionStatus: projectFilterState.interactionStatus,
                     }),
