@@ -166,15 +166,13 @@ const styles = {
     },
 };
 
-function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFilters, getProjectSortParams, timesheetId }) {
+function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId }) {
     const {
         projectFilterState,
         setProjectFilterState,
         clearProjectFilterTrigger,
-        setIsProjectFilterApplied,
         triggerProjectClearFilters,
         fetchTimesheetProjects,
-        projectsFilterOptions
     } = useContext(ProjectContext);
     const [company, setCompany] = useState(projectFilterState.company);
     const [showCompany, setShowCompany] = useState(false);
@@ -184,20 +182,19 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
     const [projectCodes, setProjectCodes] = useState(projectFilterState.projectCodes);
     const [projectCodesList, setProjectCodesList] = useState([]);
     const [showProjectCodes, setShowProjectCodes] = useState(false);
-    const [projectList, setProjectList] = useState([]);
-    const [showProject, setShowProject] = useState(false);
     const [spocName, setSpocName] = useState(projectFilterState.spocName);
     const [spocNameList, setSpocNameList] = useState([]);
     const [showSpocName, setShowSpocName] = useState(false);
     const [spocEmail, setSpocEmail] = useState(projectFilterState.spocEmail);
     const [spocEmailList, setSpocEmailList] = useState([]);
     const [showSpocEmail, setShowSpocEmail] = useState(false);
-    const [accYear, setAccYear] = useState(projectFilterState.accYear);
-    const [accountingYearList, setAccountingYearList] = useState([]);
-    const [showAccountingYear, setShowAccountingYear] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
+    const [projectsCountError2, setProjectsCountError2] = useState('');
+    const [projectsCountError3, setProjectsCountError3] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
+    const [positiveNumberError2, setPositiveNumberError2] = useState('');
+    const [positiveNumberError3, setPositiveNumberError3] = useState('');
     const { clientList } = useContext(FilterListContext);
     const [showTotalExpense, setShowTotalExpense] = useState(false);
     const [showRnDExpense, setShowRnDExpense] = useState(false);
@@ -229,11 +226,6 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
     const handleFilterChange = ({ field, scale }) => (event, newValue) => {
         const value = newValue ?? event.target.value;
 
-        if (value < 0) {
-            setPositiveNumberError("Only positive num.");
-        } else {
-            setPositiveNumberError("");
-        }
         setProjectFilterState((prev) => {
             if (scale === "min" || scale === "max") {
                 const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
@@ -243,10 +235,44 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                 const minValue = parseFloat(updatedField[0]);
                 const maxValue = parseFloat(updatedField[1]);
 
-                if (minValue && maxValue && minValue > maxValue) {
-                    setProjectsCountError("Max should be greater than Min");
-                } else {
+                // Reset error states initially
+                if (field === "totalExpense") {
                     setProjectsCountError('');
+                    setPositiveNumberError('');
+                }
+                if (field === "rndExpense") {
+                    setProjectsCountError2('');
+                    setPositiveNumberError2('');
+                }
+                if (field === "rndPotential") {
+                    setProjectsCountError3('');
+                    setPositiveNumberError3('');
+                }
+
+                // Check for negative values first
+                if (value < 0) {
+                    if (field === "totalExpense") {
+                        setPositiveNumberError("Only positive num");
+                    }
+                    if (field === "rndExpense") {
+                        setPositiveNumberError2("Only positive num");
+                    }
+                    if (field === "rndPotential") {
+                        setPositiveNumberError3("Only positive num");
+                    }
+                } else {
+                    // Only check min/max validation if both values are non-negative
+                    if (minValue && maxValue && minValue > maxValue) {
+                        if (field === "totalExpense") {
+                            setProjectsCountError("Max should be greater than Min");
+                        }
+                        if (field === "rndExpense") {
+                            setProjectsCountError2("Max should be greater than Min");
+                        }
+                        if (field === "rndPotential") {
+                            setProjectsCountError3("Max should be greater than Min");
+                        }
+                    }
                 }
 
                 return {
@@ -260,16 +286,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                 };
             }
         });
-
     };
-    // const handleFilterChange = (field) => (event, newValue) => {
-    //   const value = newValue ?? event?.target?.value;
-    //   setProjectFilterState({
-    //     ...projectFilterState,
-    //     [field]: value,
-    //   });
-    // };
-
     useEffect(() => {
         // Update companyId and company
         const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
@@ -279,8 +296,6 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         const updatedProjectCodeId = projectCodesList?.find((proj) => proj?.projectCodes === projectCodes)?.ProjectCodesId;
         const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
         const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
-        const updatedAccountingYearId = accountingYearList?.find((proj) => proj?.name === accYear)?.accYearId;
-
         setProjectFilterState(prev => ({
             ...prev,
             companyId: updatedCompanyId,
@@ -293,25 +308,10 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
             spocName,
             spocEmailId: [updatedSpocEmailId],
             spocEmail,
-            accYearId: [updatedAccountingYearId],
-            accYear,
         }));
-    }, [company, clientList, spocName, spocEmail, projectCodes, projectCodesList, projectNames, projectNameList, spocNameList, spocEmailList, accYear]);
-
-
-    // useEffect(() => {
-    //   setProjectFilterState({
-    //     ...projectFilterState,
-    //     accountingYear: accYear === "" ? [] : [accYear],
-    //     accYear: accYear,
-    //   });
-    // }, [accYear]);
-
+    }, [company, clientList, spocName, spocEmail, projectCodes, projectCodesList, projectNames, projectNameList, spocNameList, spocEmailList]);
     const fetchProjectsList = async () => {
         try {
-            // const queryParams = new URLSearchParams();
-            // if (timesheetFilterState?.timesheetId) queryParams.append("timesheetId", timesheetFilterState.timesheetId);
-            // const queryString = queryParams.toString();
             const url = `${BaseURL}/api/v1/projects/get-projects-filter-values?timesheetId=${timesheetId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
@@ -330,7 +330,6 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
 
     useEffect(() => {
         if (clearProjectFilterTrigger) {
-            // fetchTimesheetProjects();
             setCompany([]);
             setProjectNames([]);
             setProjectCodes([]);
@@ -433,7 +432,6 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
         onApplyFilters({});
         triggerProjectClearFilters();
         fetchTimesheetProjects({ timesheetId });
-        // setIsProjectFilterApplied(false);
     };
 
     const applyFilters = () => {
@@ -478,27 +476,9 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
             <Box sx={styles.drawerContainer}>
                 <Box sx={styles.header}>
                     <Typography sx={styles.title}>
-                        {/* {page === "company" ? "Account" : page} */}
                         Project Filter
                     </Typography>
-                    {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
-            <CancelIcon />
-          </IconButton> */}
                 </Box>
-                {/* <Box>
-                    <InputBase
-                        type="text"
-                        placeholder="Search Field Here..."
-                        startAdornment={
-                            <InputAdornment position="start">
-                                <SearchIcon />
-                            </InputAdornment>
-                        }
-                        value={searchTerm}
-                        onChange={handleSearchInputChange}
-                        sx={styles.inputStyle}
-                    />
-                </Box> */}
                 <Box sx={styles.accordion}>
                     <Accordion
                         sx={{
@@ -665,7 +645,7 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                             error={!!positiveNumberError}
                                                             helperText={positiveNumberError || ""}
                                                             FormHelperTextProps={{
-                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
                                                             sx={{ padding: '0px' }}
                                                         />
@@ -707,8 +687,8 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                             InputLabelProps={{
                                                                 style: { width: '100%', marginTop: "-10px" },
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError2}
+                                                            helperText={positiveNumberError2 || ""}
                                                             FormHelperTextProps={{
                                                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
@@ -727,9 +707,9 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError && (
+                                                    {projectsCountError2 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError2}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
@@ -747,10 +727,10 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                             InputProps={{
                                                                 sx: styles.textField,
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError3}
+                                                            helperText={positiveNumberError3 || ""}
                                                             FormHelperTextProps={{
-                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
                                                             sx={{ padding: '0px' }}
                                                         />
@@ -767,9 +747,9 @@ function TimesheetProjectFilter({ open, handleClose, clientData, page, onApplyFi
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError && (
+                                                    {projectsCountError3 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError3}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
