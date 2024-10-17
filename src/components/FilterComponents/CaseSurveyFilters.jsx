@@ -204,8 +204,6 @@ function CaseSurveyFilters({ open, handleClose, onApplyFilters }) {
     const [sentToList, setSentToList] = useState([]);
     const [showSentTo, setShowSentTo] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
-    const [projectsCountError, setProjectsCountError] = useState('');
-    const [positiveNumberError, setPositiveNumberError] = useState('');
     const { clientList } = useContext(FilterListContext);
     const [showSentDate, setShowSentDate] = useState(false);
     const [showResponseDate, setShowResponseDate] = useState(false);
@@ -418,8 +416,6 @@ function CaseSurveyFilters({ open, handleClose, onApplyFilters }) {
             responseReceivedStartDate: '',
             responseReceivedEndDate: '',
         });
-        setPositiveNumberError('');
-        setProjectsCountError('');
         onApplyFilters({});
         triggerCaseClearFilters();
         setIsCaseFilterApplied(false);
