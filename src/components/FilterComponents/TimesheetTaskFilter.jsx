@@ -162,10 +162,17 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
     const [filteredRows, setFilteredRows] = useState([]);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
+    const [projectsCountError2, setProjectsCountError2] = useState('');
+    const [projectsCountError3, setProjectsCountError3] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
+    const [positiveNumberError2, setPositiveNumberError2] = useState('');
+    const [positiveNumberError3, setPositiveNumberError3] = useState('');
     const [dateError, setDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
     const [projectNames, setProjectNames] = useState(projectFilterState.projectNames || []);
+    const [taskHourlyRate, setTaskHourlyRate] = useState(projectFilterState.taskHourlyRate || []);
+    const [totalExpense, setTotalExpense] = useState(projectFilterState.totalExpense || []);
+    const [rndExpense, setRndExpense] = useState(projectFilterState.rndExpense || []);
     const [projectNamesList, setProjectNamesList] = useState([]);
     const [showProjectNames, setShowProjectNames] = useState(false);
     const [names, setNames] = useState(projectFilterState.names || []);
@@ -255,6 +262,10 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
             setShowTotalExpense(false);
             setShowRnDExpense(false);
             setShowProjectNames(false);
+            setTaskHourlyRate(false);
+            setTotalExpense(false);
+            setRndExpense(false);
+
 
         }
     }, [clearProjectFilterTrigger]);
@@ -320,6 +331,10 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
         });
         setPositiveNumberError('');
         setProjectsCountError('');
+        setPositiveNumberError2('');
+        setProjectsCountError2('');
+        setPositiveNumberError3('');
+        setProjectsCountError3('');
         fetchTimesheetDetails();
         onApplyFilters({});
         triggerProjectClearFilters();
@@ -355,22 +370,64 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
         const value = newValue ?? event.target.value;
 
         setProjectFilterState((prev) => {
-            const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [0, null];
-            updatedField[scale === "min" ? 0 : 1] = value;
+            if (scale === "min" || scale === "max") {
+                const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
+                updatedField[scale === "min" ? 0 : 1] = value;
 
-            const minValue = parseFloat(updatedField[0]);
-            const maxValue = parseFloat(updatedField[1]);
+                // Validation for min and max
+                const minValue = parseFloat(updatedField[0]);
+                const maxValue = parseFloat(updatedField[1]);
 
-            if (minValue && maxValue && minValue > maxValue) {
-                setProjectsCountError("Max should be greater than Min");
+                // Reset error states initially
+                if (field === "totalExpense") {
+                    setProjectsCountError('');
+                    setPositiveNumberError('');
+                }
+                if (field === "rndExpense") {
+                    setProjectsCountError2('');
+                    setPositiveNumberError2('');
+                }
+                if (field === "taskHourlyRate") {
+                    setProjectsCountError3('');
+                    setPositiveNumberError3('');
+                }
+
+                // Check for negative values first
+                if (value < 0) {
+                    if (field === "totalExpense") {
+                        setPositiveNumberError("Only positive num");
+                    }
+                    if (field === "rndExpense") {
+                        setPositiveNumberError2("Only positive num");
+                    }
+                    if (field === "taskHourlyRate") {
+                        setPositiveNumberError3("Only positive num");
+                    }
+                } else {
+                    // Only check min/max validation if both values are non-negative
+                    if (minValue && maxValue && minValue > maxValue) {
+                        if (field === "totalExpense") {
+                            setProjectsCountError("Max should be greater than Min");
+                        }
+                        if (field === "rndExpense") {
+                            setProjectsCountError2("Max should be greater than Min");
+                        }
+                        if (field === "taskHourlyRate") {
+                            setProjectsCountError3("Max should be greater than Min");
+                        }
+                    }
+                }
+
+                return {
+                    ...prev,
+                    [field]: updatedField
+                };
             } else {
-                setProjectsCountError('');
+                return {
+                    ...prev,
+                    [field]: value
+                };
             }
-
-            return {
-                ...prev,
-                [field]: updatedField
-            };
         });
     };
 
@@ -537,8 +594,8 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
                                                             InputLabelProps={{
                                                                 style: { width: '100%', marginTop: "-10px" },
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError3}
+                                                            helperText={positiveNumberError3 || ""}
                                                             FormHelperTextProps={{
                                                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
@@ -558,9 +615,9 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
                                                         />
                                                     </Box>
 
-                                                    {projectsCountError && (
+                                                    {projectsCountError3 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError3}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
@@ -612,7 +669,7 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
                                                             error={!!positiveNumberError}
                                                             helperText={positiveNumberError || ""}
                                                             FormHelperTextProps={{
-                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
                                                             sx={{ padding: '0px' }}
                                                         />
@@ -654,8 +711,8 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
                                                             InputLabelProps={{
                                                                 style: { width: '100%', marginTop: "-10px" },
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError2}
+                                                            helperText={positiveNumberError2 || ""}
                                                             FormHelperTextProps={{
                                                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
@@ -674,9 +731,9 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError && (
+                                                    {projectsCountError2 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError2}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
