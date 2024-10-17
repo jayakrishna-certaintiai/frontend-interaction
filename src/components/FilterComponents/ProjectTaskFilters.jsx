@@ -160,13 +160,17 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+    const [taskHourlyRate, setTaskHourlyRate] = useState(projectFilterState.taskHourlyRate);
+    const [totalExpense, setTotalExpense] = useState(projectFilterState.totalExpense);
+    const [rndExpense, setRndExpense] = useState(projectFilterState.rndExpense);
     const [projectsCountError, setProjectsCountError] = useState('');
+    const [projectsCountError2, setProjectsCountError2] = useState('');
+    const [projectsCountError3, setProjectsCountError3] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
+    const [positiveNumberError2, setPositiveNumberError2] = useState('');
+    const [positiveNumberError3, setPositiveNumberError3] = useState('');
     const [dateError, setDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
-    const [status, setStatus] = useState(projectFilterState.status || []);
-    const [statusList, setStatusList] = useState([]);
-    const [showStatus, setShowStatus] = useState(false);
     const [names, setNames] = useState(projectFilterState.names || []);
     const [namesList, setNamesList] = useState([]);
     const [showNames, setShowNames] = useState(false);
@@ -222,7 +226,6 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
             const url = `${BaseURL}/api/v1/timesheets/get-timesheettasks-filter-values?projectId=${projectId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
-            setStatusList(data?.status || []);
             setNamesList(data?.names || []);
         } catch (error) {
             console.error(error);
@@ -236,7 +239,6 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
     useEffect(() => {
         if (clearProjectFilterTrigger) {
             setDateError([]);
-            setStatus([]);
             setNames([]);
             setProjectFilterState({
                 projectId: [],
@@ -253,6 +255,9 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
             setShowTotalHours(false);
             setShowTotalExpense(false);
             setShowRnDExpense(false);
+            setTaskHourlyRate(false);
+            setTotalExpense(false);
+            setRndExpense(false);
 
         }
     }, [clearProjectFilterTrigger]);
@@ -312,6 +317,10 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
         });
         setPositiveNumberError('');
         setProjectsCountError('');
+        setPositiveNumberError2('');
+        setProjectsCountError2('');
+        setPositiveNumberError3('');
+        setProjectsCountError3('');
         projectTask();
         onApplyFilters({});
         triggerProjectClearFilters();
@@ -346,23 +355,64 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
         const value = newValue ?? event.target.value;
 
         setProjectFilterState((prev) => {
-            // Ensure 'taskHourlyRate' is an array before modifying it
-            const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [0, null];  // Initialize as array
-            updatedField[scale === "min" ? 0 : 1] = value;
+            if (scale === "min" || scale === "max") {
+                const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
+                updatedField[scale === "min" ? 0 : 1] = value;
 
-            const minValue = parseFloat(updatedField[0]);
-            const maxValue = parseFloat(updatedField[1]);
+                // Validation for min and max
+                const minValue = parseFloat(updatedField[0]);
+                const maxValue = parseFloat(updatedField[1]);
 
-            if (minValue && maxValue && minValue > maxValue) {
-                setProjectsCountError("Max should be greater than Min");
+                // Reset error states initially
+                if (field === "taskHourlyRate") {
+                    setProjectsCountError('');
+                    setPositiveNumberError('');
+                }
+                if (field === "totalExpense") {
+                    setProjectsCountError2('');
+                    setPositiveNumberError2('');
+                }
+                if (field === "rndExpense") {
+                    setProjectsCountError3('');
+                    setPositiveNumberError3('');
+                }
+
+                // Check for negative values first
+                if (value < 0) {
+                    if (field === "taskHourlyRate") {
+                        setPositiveNumberError("Only positive num");
+                    }
+                    if (field === "totalExpense") {
+                        setPositiveNumberError2("Only positive num");
+                    }
+                    if (field === "rndExpense") {
+                        setPositiveNumberError3("Only positive num");
+                    }
+                } else {
+                    // Only check min/max validation if both values are non-negative
+                    if (minValue && maxValue && minValue > maxValue) {
+                        if (field === "taskHourlyRate") {
+                            setProjectsCountError("Max should be greater than Min");
+                        }
+                        if (field === "totalExpense") {
+                            setProjectsCountError2("Max should be greater than Min");
+                        }
+                        if (field === "rndExpense") {
+                            setProjectsCountError3("Max should be greater than Min");
+                        }
+                    }
+                }
+
+                return {
+                    ...prev,
+                    [field]: updatedField
+                };
             } else {
-                setProjectsCountError('');
+                return {
+                    ...prev,
+                    [field]: value
+                };
             }
-
-            return {
-                ...prev,
-                [field]: updatedField
-            };
         });
     };
 
@@ -583,8 +633,8 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
                                                             InputLabelProps={{
                                                                 style: { width: '100%', marginTop: "-10px" },
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError2}
+                                                            helperText={positiveNumberError2 || ""}
                                                             FormHelperTextProps={{
                                                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
                                                             }}
@@ -604,9 +654,9 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
                                                         />
                                                     </Box>
 
-                                                    {projectsCountError && (
+                                                    {projectsCountError2 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError2}
                                                         </Typography>
                                                     )}
                                                     {/* </Box> */}
@@ -628,8 +678,8 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
                                                             InputLabelProps={{
                                                                 style: { width: '100%', marginTop: "-10px" },
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError3}
+                                                            helperText={positiveNumberError3 || ""}
                                                             FormHelperTextProps={{
                                                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
@@ -648,9 +698,9 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError && (
+                                                    {projectsCountError3 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError3}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
