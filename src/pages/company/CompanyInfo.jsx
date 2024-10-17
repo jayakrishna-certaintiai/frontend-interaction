@@ -690,6 +690,7 @@ function CompanyInfo() {
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                    fetchDocuments={fetchDocuments}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&

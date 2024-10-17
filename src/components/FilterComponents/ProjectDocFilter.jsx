@@ -150,7 +150,7 @@ const styles = {
     },
 };
 
-function ProjectDocFilter({ open, handleClose, projectId, page, onApplyFilters, fetchDocuments }) {
+function ProjectDocFilter({ open, handleClose, projectId, page, onApplyFilters, fetchDocuments, companyId }) {
     const {
         projectFilterState,
         setProjectFilterState,
@@ -311,6 +311,7 @@ function ProjectDocFilter({ open, handleClose, projectId, page, onApplyFilters, 
             ...(status?.length > 0 && { status }),
             ...(uploadedBy?.length > 0 && { uploadedBy }),
         };
+        filters.companyId = [companyId];
         fetchDocuments(filters);
     };
 
@@ -325,7 +326,7 @@ function ProjectDocFilter({ open, handleClose, projectId, page, onApplyFilters, 
             <Box sx={styles.drawerContainer}>
                 <Box sx={styles.header}>
                     <Typography sx={styles.title}>
-                        Team Member Filter
+                        Project Document Filter
                     </Typography>
                 </Box>
                 <Box sx={styles.accordion}>

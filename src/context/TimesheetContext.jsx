@@ -42,6 +42,31 @@ export const TimesheetProvider = ({ children }) => {
 
   const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
 
+    switch (sortField) {
+      case "Timesheet Name":
+        sortField = "originalFileName";
+        break;
+      case "Fiscal Year":
+        sortField = "accountingYear";
+        break;
+      case "Account":
+        sortField = "companyName";
+        break;
+      case "Status":
+        sortField = "status";
+        break;
+      case "Uploaded On":
+        sortField = "uploadedOn";
+        break;
+      case "Uploaded By":
+        sortField = "uploadedBy";
+        break;
+      case "Total Hours":
+        sortField = "totalhours";
+        break;
+      default:
+        sortField = null;
+    }
     setSortParams({
       sortField: sortField,
       sortOrder: sortOrder,

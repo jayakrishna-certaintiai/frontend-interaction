@@ -20,6 +20,7 @@ import { ProjectContext } from "../../context/ProjectContext";
 import SentToFilters from "./SentToFilters";
 import TeamMemberSelector from "./TeamMemberSelector";
 import ProjectRolesSelector from "./ProjectRolesSelector";
+import zIndex from "@mui/material/styles/zIndex";
 
 const triangleStyle = {
     display: 'inline-block',
@@ -39,7 +40,7 @@ const styles = {
             height: "37%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "20rem",
+            marginTop: "340px",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
@@ -63,6 +64,11 @@ const styles = {
         height: "45px",
         justifyContent: "space-between",
         backgroundColor: "#ececec",
+        position: "sticky",
+        backgroundColor: "#ececec",
+        px: 0.5,
+        py: 1,
+        zIndex: 1,
     },
     title: {
         fontWeight: "500",
@@ -72,6 +78,9 @@ const styles = {
         fontSize: '16px',
         position: "sticky",
         backgroundColor: "#ececec",
+        px: 0.5,
+        py: 1,
+        zIndex: 1,
     },
     closeButton: {
         color: "#9F9F9F",
