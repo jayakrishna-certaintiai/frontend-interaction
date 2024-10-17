@@ -160,13 +160,18 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
     const [projectRolesList, setProjectRolesList] = useState([]);
     const [showProjectRoles, setShowProjectRoles] = useState(false);
     const [totalHourlyrate, setTotalHourlyRate] = useState(projectFilterState.totalHourlyrate);
-    const [caseIdList, setCaseIdList] = useState([]);
+    const [totalExpense, setTotalExpense] = useState(projectFilterState.totalExpense);
+    const [rndExpense, setRndExpense] = useState(projectFilterState.rndExpense);
     const [currentPageProjects, setCurrentPageProjects] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
+    const [projectsCountError2, setProjectsCountError2] = useState('');
+    const [projectsCountError3, setProjectsCountError3] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
+    const [positiveNumberError2, setPositiveNumberError2] = useState('');
+    const [positiveNumberError3, setPositiveNumberError3] = useState('');
     const [dateError, setDateError] = useState("");
     const [responseDateError, setResponseDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
@@ -203,11 +208,6 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
     const handleFilterChange = ({ field, scale }) => (event, newValue) => {
         const value = newValue ?? event.target.value;
 
-        if (value < 0) {
-            setPositiveNumberError("Only positive num.");
-        } else {
-            setPositiveNumberError("");
-        }
         setProjectFilterState((prev) => {
             if (scale === "min" || scale === "max") {
                 const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
@@ -217,10 +217,44 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                 const minValue = parseFloat(updatedField[0]);
                 const maxValue = parseFloat(updatedField[1]);
 
-                if (minValue && maxValue && minValue > maxValue) {
-                    setProjectsCountError("Max should be greater than Min");
-                } else {
+                // Reset error states initially
+                if (field === "totalExpense") {
                     setProjectsCountError('');
+                    setPositiveNumberError('');
+                }
+                if (field === "rndExpense") {
+                    setProjectsCountError2('');
+                    setPositiveNumberError2('');
+                }
+                if (field === "totalHourlyrate") {
+                    setProjectsCountError3('');
+                    setPositiveNumberError3('');
+                }
+
+                // Check for negative values first
+                if (value < 0) {
+                    if (field === "totalExpense") {
+                        setPositiveNumberError("Only positive num");
+                    }
+                    if (field === "rndExpense") {
+                        setPositiveNumberError2("Only positive num");
+                    }
+                    if (field === "totalHourlyrate") {
+                        setPositiveNumberError3("Only positive num");
+                    }
+                } else {
+                    // Only check min/max validation if both values are non-negative
+                    if (minValue && maxValue && minValue > maxValue) {
+                        if (field === "totalExpense") {
+                            setProjectsCountError("Max should be greater than Min");
+                        }
+                        if (field === "rndExpense") {
+                            setProjectsCountError2("Max should be greater than Min");
+                        }
+                        if (field === "totalHourlyrate") {
+                            setProjectsCountError3("Max should be greater than Min");
+                        }
+                    }
                 }
 
                 return {
@@ -234,7 +268,6 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                 };
             }
         });
-
     };
 
     const currentData = filteredRows?.slice(
@@ -294,7 +327,10 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
             setShowProjectRoles(false);
             setShowTotalExpense(false);
             setShowRnDExpense(false);
+            setShowTotalHourlyRate(false);
             setTotalHourlyRate(false);
+            setTotalExpense(false);
+            setRndExpense(false);
 
         }
     }, [clearProjectFilterTrigger]);
@@ -357,7 +393,11 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
             totalHourlyrate: [0, null],
         });
         setPositiveNumberError('');
+        setPositiveNumberError2('');
+        setPositiveNumberError3('');
         setProjectsCountError('');
+        setProjectsCountError2('');
+        setProjectsCountError3('');
         fetchTeamData();
         onApplyFilters({});
         triggerProjectClearFilters();
@@ -530,10 +570,17 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                             InputLabelProps={{
                                                                 style: { width: '100%', marginTop: "-10px" },
                                                             }}
+                                                            // error={!!positiveNumberError}
+                                                            // helperText={positiveNumberError || ""}
+                                                            // FormHelperTextProps={{
+                                                            //     sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                                                            // }} error={!!positiveNumberError || !!totalExpenseError}
                                                             error={!!positiveNumberError}
                                                             helperText={positiveNumberError || ""}
                                                             FormHelperTextProps={{
-                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                                sx: {
+                                                                    textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red'
+                                                                }
                                                             }}
                                                             sx={{ padding: '0px' }}
                                                         />
@@ -575,10 +622,12 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                             InputLabelProps={{
                                                                 style: { width: '100%', marginTop: "-10px" },
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError2}
+                                                            helperText={positiveNumberError2 || ""}
                                                             FormHelperTextProps={{
-                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                                                                sx: {
+                                                                    textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red'
+                                                                }
                                                             }}
                                                             sx={{ padding: '0px' }}
                                                         />
@@ -595,9 +644,9 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError && (
+                                                    {projectsCountError2 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError2}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
@@ -615,10 +664,12 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                             InputProps={{
                                                                 sx: styles.textField,
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError3}
+                                                            helperText={positiveNumberError3 || ""}
                                                             FormHelperTextProps={{
-                                                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                                                sx: {
+                                                                    textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red'
+                                                                }
                                                             }}
                                                             sx={{ padding: '0px' }}
                                                         />
@@ -635,9 +686,9 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError && (
+                                                    {projectsCountError3 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError3}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
