@@ -156,6 +156,43 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
     const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
 
     const getSurveySortParams = ({ sortField, sortOrder }) => {
+        switch (sortField) {
+            case "Project Name":
+                sortField = "projectName";
+                break;
+            case "Project ID":
+                sortField = "projectId";
+                break;
+            case "Project Code":
+                sortField = "projectCode";
+                break;
+            case "Survey ID":
+                sortField = "surveyCode";
+                break;
+            case "Status":
+                sortField = "status";
+                break;
+            case "Sent Date":
+                sortField = "sentDate";
+                break;
+            case "Response Date":
+                sortField = "responseDate";
+                break;
+            case "Age(Days)":
+                sortField = "age";
+                break;
+            case "Sent By":
+                sortField = "sentBy";
+                break;
+            case "Sent To":
+                sortField = "sentTo";
+                break;
+            case "External Link":
+                sortField = "privateUrl";
+                break;
+            default:
+                sortField = null;
+        }
         setSurveySortParams({ sortField: sortField, sortOrder: sortOrder });
     };
     const [filterClicked, setFilterClicked] = useState(false);

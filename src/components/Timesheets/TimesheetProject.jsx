@@ -3,7 +3,7 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import TableHeader from "../Common/TableHeader";
-import ProjectsTableBody from "../Projects/ProjectsTableBody";
+import TimesheetProjectTableBody from "../Timesheets/MainPanel/TimesheetProjectTableBody";
 import CustomPagination from "../Common/CustomPagination";
 import { ProjectContext } from "../../context/ProjectContext";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
@@ -13,10 +13,10 @@ import TimesheetProjectFilter from "../FilterComponents/TimesheetProjectFilter";
 
 const tableData = {
     columns: [
-        "Project Name",
         "Project ID",
-        "Account",
-        "Fiscal Year",
+        "Project Name",
+        // "Account",
+        // "Fiscal Year",
         "SPOC Name",
         "SPOC Email",
         "Total Expense",
@@ -48,15 +48,10 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
     const {
         projects,
         timesheetProject,
-        fetchProjects,
         projectFilterState,
         fetchTimesheetProjects,
-        setCurrentState,
         currentState,
         loading,
-        setProjectFilterState,
-        triggerProjectClearFilters,
-        setIsProjectFilterApplied,
     } = useContext(ProjectContext);
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -66,23 +61,146 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
 
-
     useEffect(() => {
-        let options = {
-            timesheetId: timesheetId
-        }
-        if (projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
-            options.sortField = projectSortParams?.sortField;
-            options.sortOrder = projectSortParams?.sortOrder;
-        }
+        if (timesheetId) {
+            const shouldFetchWithFiltersProjects =
+                projectFilterState.projectNames?.length > 0 ||
+                projectFilterState.timesheetId?.length > 0 ||
+                projectFilterState.projectCodes?.length > 0 ||
+                projectFilterState.spocName?.length > 0 ||
+                projectFilterState.spocEmail?.length > 0 ||
+                projectFilterState.rndPotential?.length > 0 ||
+                projectFilterState.totalExpense?.length > 0 ||
+                projectFilterState.rndExpense?.length > 0;
 
-        fetchTimesheetProjects(options);
-    }, [timesheetId, projectSortParams]);
+            let options = {
+                timesheetId: timesheetId,
+            };
+            if (shouldFetchWithFiltersProjects) {
+                options = {
+                    ...options,
+                    // timesheetId: timesheetId,
+                    ...(projectFilterState.projectNames?.length > 0 && {
+                        projectNames: projectFilterState.projectNames,
+                    }),
+                    ...(projectFilterState.timesheetId?.length > 0 && {
+                        timesheetId: projectFilterState.timesheetId,
+                    }),
+                    ...(projectFilterState.projectCodes?.length > 0 && {
+                        projectCodes: projectFilterState.projectCodes,
+                    }),
+                    ...(projectFilterState.spocName?.length > 0 && {
+                        spocName: projectFilterState.spocName,
+                    }),
+                    ...(projectFilterState.spocEmail?.length > 0 && {
+                        spocEmail: projectFilterState.spocEmail,
+                    }),
+                    ...(projectFilterState.rndPotential?.length > 0 && {
+                        rndPotential: projectFilterState.rndPotential,
+                    }),
+                    ...(projectFilterState.totalExpense?.length > 0 && {
+                        totalExpense: projectFilterState.totalExpense,
+                    }),
+                    ...(projectFilterState.rndExpense?.length > 0 && {
+                        rndExpense: projectFilterState.rndExpense,
+                    }),
+                };
+            }
+            if (projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
+                options.sortField = projectSortParams?.sortField;
+                options.sortOrder = projectSortParams?.sortOrder;
+            }
+            fetchTimesheetProjects(options);
+        }
+    }, [timesheetId, page, itemsPerPage, projectSortParams]);
+    // useEffect(() => {
+    //     const shouldFetchWithFiltersProjects =
+    //         projectFilterState.projectNames?.length > 0 ||
+    //         projectFilterState.timesheetId?.length > 0 ||
+    //         projectFilterState.projectCodes?.length > 0 ||
+    //         projectFilterState.spocName?.length > 0 ||
+    //         projectFilterState.spocEmail?.length > 0 ||
+    //         projectFilterState.rndPotential?.length > 0 ||
+    //         projectFilterState.totalExpense?.length > 0 ||
+    //         projectFilterState.rndExpense?.length > 0;
+
+    //     let options = {
+    //         timesheetId: timesheetId,
+    //     };
+    //     if (shouldFetchWithFiltersProjects) {
+    //         options = {
+    //             ...options,
+    //             // timesheetId: timesheetId,
+    //             ...(projectFilterState.projectNames?.length > 0 && {
+    //                 projectNames: projectFilterState.projectNames,
+    //             }),
+    //             ...(projectFilterState.timesheetId?.length > 0 && {
+    //                 timesheetId: projectFilterState.timesheetId,
+    //             }),
+    //             ...(projectFilterState.projectCodes?.length > 0 && {
+    //                 projectCodes: projectFilterState.projectCodes,
+    //             }),
+    //             ...(projectFilterState.spocName?.length > 0 && {
+    //                 spocName: projectFilterState.spocName,
+    //             }),
+    //             ...(projectFilterState.spocEmail?.length > 0 && {
+    //                 spocEmail: projectFilterState.spocEmail,
+    //             }),
+    //             ...(projectFilterState.rndPotential?.length > 0 && {
+    //                 rndPotential: projectFilterState.rndPotential,
+    //             }),
+    //             ...(projectFilterState.totalExpense?.length > 0 && {
+    //                 totalExpense: projectFilterState.totalExpense,
+    //             }),
+    //             ...(projectFilterState.rndExpense?.length > 0 && {
+    //                 rndExpense: projectFilterState.rndExpense,
+    //             }),
+    //         };
+    //     }
+    //     if (projectSortParams && projectSortParams?.sortField && projectSortParams?.sortOrder) {
+    //         options.sortField = projectSortParams?.sortField;
+    //         options.sortOrder = projectSortParams?.sortOrder;
+    //     }
+
+    //     // fetchTimesheetProjects(options);
+
+    // }, [currentState, projectSortParams]);
 
     const getProjectSortParams = ({ sortField, sortOrder }) => {
-        setProjectSortParams({ sortField: sortField, sortOrder: sortOrder })
-    }
-
+        switch (sortField) {
+            case "Project Name":
+                sortField = "projectName";
+                break;
+            case "Project ID":
+                sortField = "projectCode";
+                break;
+            case "Account":
+                sortField = "companyName";
+                break;
+            case "Fiscal Year":
+                sortField = "accountingYear";
+                break;
+            case "SPOC Name":
+                sortField = "spocName";
+                break;
+            case "SPOC Email":
+                sortField = "spocEmail";
+                break;
+            case "Total Expense":
+                sortField = "TotalExpense";
+                break;
+            case "R&D Expense":
+                sortField = "rndExpense";
+                break;
+            case "R&D Potential (%)":
+                sortField = "rndPotential";
+                break;
+            default:
+                sortField = null;
+        }
+        // Set both sortField and sortOrder for fetching projects
+        setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
+    };
     const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
     const handleChangePage = (newPage) => {
@@ -161,55 +279,6 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
         }
     }, [projects, search]);
 
-    useEffect(() => {
-        const shouldFetchWithFiltersProjects =
-            projectFilterState.companyIds?.length > 0 ||
-            projectFilterState.spocName?.length > 0 ||
-            projectFilterState.spocEmail?.length > 0 ||
-            projectFilterState.projectNames?.length > 0 ||
-            projectFilterState.totalExpense?.length > 0 ||
-            projectFilterState.rndExpense?.length > 0 ||
-            projectFilterState.rndPotential?.length > 0;
-
-        if (shouldFetchWithFiltersProjects) {
-            let options = {
-                ...(projectFilterState.companyId?.length > 0 && {
-                    client: projectFilterState.companyId,
-                }),
-                ...(projectFilterState.projectNames?.length > 0 && {
-                    projectNames: projectFilterState.projectNames,
-                }),
-                ...(projectFilterState.spocName?.length > 0 && {
-                    spocName: projectFilterState.spocName,
-                }),
-                ...(projectFilterState.spocEmail?.length > 0 && {
-                    spocEmail: projectFilterState.spocEmail,
-                }),
-                ...(projectFilterState.totalExpense && {
-                    minTotalExpense: projectFilterState.totalExpense[0],
-                }),
-                ...(projectFilterState.totalExpense && {
-                    maxTotalExpense: projectFilterState.totalExpense[1],
-                }),
-                ...(projectFilterState.rndExpense && {
-                    minRnDExpense: projectFilterState.rndExpense[0],
-                }),
-                ...(projectFilterState.rndExpense && {
-                    maxRnDExpense: projectFilterState.rndExpense[1],
-                }),
-                ...(projectFilterState.rndPotential && {
-                    minRnDPotential: projectFilterState.rndPotential[0],
-                }),
-                ...(projectFilterState.rndPotential && {
-                    maxRnDPotential: projectFilterState.rndPotential[1],
-                }),
-            };
-            // fetchProjects(options);
-        } else {
-            // fetchProjects();
-        }
-    }, [currentState]);
-
     const handleFilterClick = () => {
         setFilterClicked(!filterClicked);
         setDrawerOpen(!drawerOpen);
@@ -230,47 +299,47 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
 
     const countActiveFilters = () => {
         let count = 0;
-        if (Array.isArray(projectFilterState?.projectNames)) {
-            if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.projectNames)) {
+        //     if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.projectCodes)) {
-            if (projectFilterState.projectCodes.some(projectCodes => projectCodes?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.projectCodes)) {
+        //     if (projectFilterState.projectCodes.some(projectCodes => projectCodes?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.spocName)) {
-            if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.spocName)) {
+        //     if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.spocEmail)) {
-            if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.spocEmail)) {
+        //     if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.totalExpense)) {
-            if (projectFilterState.totalExpense.some(expense => expense > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.totalExpense)) {
+        //     if (projectFilterState.totalExpense.some(expense => expense > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.rndExpense)) {
-            if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.rndExpense)) {
+        //     if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
-        if (Array.isArray(projectFilterState?.rndPotential)) {
-            if (projectFilterState.rndPotential.some(potential => potential > 0)) {
-                count += 1;
-            }
-        }
+        // if (Array.isArray(projectFilterState?.rndPotential)) {
+        //     if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        //         count += 1;
+        //     }
+        // }
 
         return count;
     };
@@ -347,7 +416,7 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         {/* <TableHeader tableData={tableData} page="project_details" /> */}
                         <MiniTableHeader tableData={tableData} fetchSortParams={getProjectSortParams} />
-                        {!loading && <ProjectsTableBody
+                        {!loading && <TimesheetProjectTableBody
                             data={currentData}
                             currentPage={currentPage}
                             itemsPerPage={itemsPerPage}

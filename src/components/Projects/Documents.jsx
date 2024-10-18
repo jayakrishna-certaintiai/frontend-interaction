@@ -24,7 +24,7 @@ import { ProjectContext } from "../../context/ProjectContext";
 import ProjectDocFilter from "../FilterComponents/ProjectDocFilter";
 
 const tableData = {
-  columns: [/*"Document Type",*/ "Document Name", "Document Type", "Status", "Uploaded Date", "Uploaded By"],
+  columns: [/*"Document Type",*/ "Document Name", "Category", "Status", "Uploaded On", "Uploaded By"],
   rows: [
     {
       name: "Attachment 01",
@@ -173,7 +173,6 @@ function Documents({
       });
 
       setDocumentData(response?.data?.data);
-      // Refetch documents with updated companyIds and relationId
       fetchDocuments({ companyIds: [formData.companyId], relatedTo: "projects", relationId: formData.relationId });
       handleModalClose();
       toast.dismiss();
@@ -214,44 +213,23 @@ function Documents({
 
   const countActiveFilters = () => {
     let count = 0;
-    if (projectFilterState?.company?.length > 0) count += 1;
-
-    if (Array.isArray(projectFilterState?.projectNames)) {
-      if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.documentType)) {
+      if (projectFilterState.documentType.some(documentType => documentType?.trim() !== "")) {
         count += 1;
       }
     }
 
-    if (Array.isArray(projectFilterState?.spocName)) {
-      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.status)) {
+      if (projectFilterState.status.some(status => status?.trim() !== "")) {
         count += 1;
       }
     }
 
-    if (Array.isArray(projectFilterState?.spocEmail)) {
-      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.uploadedBy)) {
+      if (projectFilterState.uploadedBy.some(uploadedBy => uploadedBy?.trim() !== "")) {
         count += 1;
       }
     }
-
-    if (Array.isArray(projectFilterState?.totalefforts)) {
-      if (projectFilterState.totalefforts.some(expense => expense > 0)) {
-        count += 1;
-      }
-    }
-
-    if (Array.isArray(projectFilterState?.rndExpense)) {
-      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-        count += 1;
-      }
-    }
-
-    if (Array.isArray(projectFilterState?.rndPotential)) {
-      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
-        count += 1;
-      }
-    }
-
     return count;
   };
 
@@ -307,6 +285,7 @@ function Documents({
                     appliedFilters={appliedFilters}
                     style={{ position: 'absolute', left: 0 }}
                     projectId={projId}
+                    companyId={comId}
                   />
                 )}
               </Drawer>

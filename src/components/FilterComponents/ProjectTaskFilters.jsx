@@ -385,7 +385,7 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
             <Box sx={styles.drawerContainer}>
                 <Box sx={styles.header}>
                     <Typography sx={styles.title}>
-                        Team Member Filter
+                        Project Task Filter
                     </Typography>
                 </Box>
                 <Box sx={styles.accordion}>

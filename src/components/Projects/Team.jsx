@@ -42,6 +42,16 @@ const styleConstants = {
   },
 };
 
+const styles = {
+  inputBase: {
+    borderRadius: "20px",
+    height: "40px",
+    border: "1px solid #E4E4E4",
+    pl: 1,
+    width: "200px",
+  },
+}
+
 const tableData = {
   columns: [
     "Name",
@@ -158,40 +168,31 @@ function Team({
 
   const countActiveFilters = () => {
     let count = 0;
-    if (projectFilterState?.company?.length > 0) count += 1;
-
-    if (Array.isArray(projectFilterState?.projectNames)) {
-      if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.names)) {
+      if (projectFilterState.names.some(names => names?.trim() !== "")) {
         count += 1;
       }
     }
 
-    if (Array.isArray(projectFilterState?.spocName)) {
-      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.projectRoles)) {
+      if (projectFilterState.projectRoles.some(projectRoles => projectRoles?.trim() !== "")) {
         count += 1;
       }
     }
 
-    if (Array.isArray(projectFilterState?.spocEmail)) {
-      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+    if (Array.isArray(projectFilterState?.totalExpense)) {
+      if (projectFilterState.totalExpense.some(totalExpense => totalExpense > 0)) {
         count += 1;
       }
     }
 
-    if (Array.isArray(projectFilterState?.totalefforts)) {
-      if (projectFilterState.totalefforts.some(expense => expense > 0)) {
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(rndExpense => rndExpense > 0)) {
         count += 1;
       }
     }
-
-    // if (Array.isArray(projectFilterState?.rndExpense)) {
-    //   if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-    //     count += 1;
-    //   }
-    // }
-
-    if (Array.isArray(projectFilterState?.rndPotential)) {
-      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+    if (Array.isArray(projectFilterState?.totalHourlyrate)) {
+      if (projectFilterState.totalHourlyrate.some(totalHourlyrate => totalHourlyrate > 0)) {
         count += 1;
       }
     }
@@ -244,6 +245,7 @@ function Team({
               sx={{
                 width: '300px',
                 flexShrink: 0,
+
               }}
               variant="persistent"
             >
@@ -255,7 +257,7 @@ function Team({
                   fetchTeamData={fetchTeamData}
                   onApplyFilters={applyFiltersAndFetch}
                   appliedFilters={appliedFilters}
-                  style={{ position: 'absolute', left: 0 }}
+                  style={{ position: 'absolute', left: 0, marginTop: 10 }}
                   projectId={projectId}
                 />
               )}
@@ -270,7 +272,13 @@ function Team({
                 <SearchIcon sx={styleConstants.searchIconStyle} />
               </InputAdornment>
             }
-            sx={styleConstants.inputStyle}
+            // sx={styleConstants.inputStyle}
+            sx={{
+              ...styles.inputBase,
+              width: "30%",
+              alignItems: "right",
+              mr: -32,
+            }}
           />
 
           {useHasAccessToFeature("F017", "P000000007") && (

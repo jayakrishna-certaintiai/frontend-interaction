@@ -317,7 +317,7 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
             caseFilterState.projectNames?.length > 0 ||
-            caseFilterState.status?.length > 0 ||
+            caseFilterState.summaryStatus?.length > 0 ||
             caseFilterState.projectCodes?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
@@ -326,6 +326,9 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
                 }),
                 ...(caseFilterState.projectId?.length > 0 && {
                     projectId: caseFilterState.projectId,
+                }),
+                ...(caseFilterState.summaryStatus?.length > 0 && {
+                    summaryStatus: caseFilterState.summaryStatus,
                 }),
                 ...(caseFilterState.summaryProjectNames?.length > 0 && {
                     summaryProjectNames: caseFilterState.summaryProjectNames,

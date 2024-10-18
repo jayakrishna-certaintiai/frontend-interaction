@@ -437,13 +437,6 @@ export const CaseContextProvider = ({ children }) => {
   }, [detailedCase?.caseId]);
 
   const getSummaryListing = async (filters = {}) => {
-    // let url_suffix;
-    // if (usedfor == 'case') {
-    //   url_suffix = `caseId=${detailedCase?.caseId}`;
-    // } else if (usedfor == 'project') {
-    //   url_suffix = `projectIdentifier=${detailedCase?.projectId}`;
-    // }
-    // setLoader(true);
     try {
       const queryParams = new URLSearchParams();
       if (filters.summaryProjectNames && filters.summaryProjectNames?.length > 0)
@@ -488,10 +481,10 @@ export const CaseContextProvider = ({ children }) => {
       if (detailedCase?.caseId && detailedCase?.caseId?.length > 0) {
         queryParams.append("caseId", detailedCase?.caseId);
       }
-      if (filters.status && filters.status?.length > 0)
-        queryParams.append("status", JSON.stringify(filters.status));
+      if (filters.interactionStatus && filters.interactionStatus?.length > 0)
+        queryParams.append("interactionStatus", JSON.stringify(filters.interactionStatus));
       if (filters.sentTo && filters.sentTo?.length > 0)
-        queryParams.append("sentTo", (filters.sentTo));
+        queryParams.append("sentToEmails", JSON.stringify(filters.sentTo));
       if (filters.sentStartDate && filters.sentStartDate?.length > 0)
         queryParams.append("sentStartDate", (filters.sentStartDate));
       if (filters.sentEndDate && filters.sentEndDate?.length > 0)

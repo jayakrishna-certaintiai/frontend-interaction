@@ -163,7 +163,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
     const [interactionProjectNames, setProjectNames] = useState(caseFilterState.interactionProjectNames);
     const [caseId, setCaseId] = useState(caseFilterState.caseId);
     const [caseIdList, setCaseIdList] = useState([]);
-    const [status, setStatus] = useState(caseFilterState.status || []);
+    const [interactionStatus, setStatus] = useState(caseFilterState.interactionStatus || []);
     const [statusList, setStatusList] = useState([]);
     const [showStatus, setShowStatus] = useState(false);
     const [sentTo, setSentTo] = useState(caseFilterState.sentTo || []);
@@ -198,7 +198,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
     const filterFields = [
         { label: 'Project Name' },
         // { label: 'Project Code' },
-        { label: 'Status' },
+        // { label: 'Status' },
         { label: 'Sent To' },
         { label: 'Sent Date' },
         { label: 'Response Date' },
@@ -229,7 +229,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
         const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
         const updatedCaseProjectNameId = projectNameList?.find((proj) => proj?.caseprojectName === interactionProjectNames)?.caseProjectNamesId;
         const updatedCaseProjectCodesId = caseProjectCodesList?.find((proj) => proj?.name === caseProjectCodes)?.caseProjectCodesId;
-        const updatedStatusId = statusList?.find((proj) => proj?.name === status)?.statusId;
+        const updatedStatusId = statusList?.find((proj) => proj?.name === interactionStatus)?.statusId;
         const updatedSentToId = sentToList?.find((proj) => proj?.name === sentTo)?.sentToId;
         setCaseFilterState(prev => ({
             ...prev,
@@ -238,7 +238,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
             caseProjectCodesId: [updatedCaseProjectCodesId],
             caseProjectCodes,
             statusId: [updatedStatusId],
-            status,
+            interactionStatus,
             sentToId: [updatedSentToId],
             sentTo,
             sentStartDate,
@@ -248,7 +248,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
             caseIds: [updateCaseId],
             caseId,
         }));
-    }, [caseId, interactionProjectNames, status, statusList, sentTo, sentToList, caseProjectCodes, projectNameList, caseProjectCodesList, sentStartDate,
+    }, [caseId, interactionProjectNames, interactionStatus, statusList, sentTo, sentToList, caseProjectCodes, projectNameList, caseProjectCodesList, sentStartDate,
         sentEndDate,
         responseReceivedStartDate,
         responseReceivedEndDate]);
@@ -263,7 +263,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
             const data = response?.data?.data || {};
             setCaseProjectNameList(data?.caseProjectNames || []);
             setCaseProjectCodesList(data?.caseProjectCodes || []);
-            setStatusList(data?.status || []);
+            setStatusList(data?.interactionStatus || []);
             setSentToList(data?.sentToEmails || []);
         } catch (error) {
             console.error(error);
@@ -292,7 +292,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
                 interactionProjectNames: [],
                 caseProjectCodes: [],
                 sentTo: [],
-                status: [],
+                interactionStatus: [],
                 sentStartDate: [],
                 sentEndDate: [],
                 responseReceivedStartDate: [],
@@ -319,7 +319,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
             caseFilterState.projectId?.length > 0 ||
             caseFilterState.caseId?.length > 0 ||
             caseFilterState.interactionProjectNames?.length > 0 ||
-            caseFilterState.status?.length > 0 ||
+            caseFilterState.interactionStatus?.length > 0 ||
             caseFilterState.sentTo?.length > 0 ||
             caseFilterState.caseProjectCodes?.length > 0;
         if (shouldFetchWithFiltersProjects) {
@@ -336,8 +336,8 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
                 ...(caseFilterState.caseProjectCodes?.length > 0 && {
                     caseProjectCodes: caseFilterState.caseProjectCodes,
                 }),
-                ...(caseFilterState.status?.length > 0 && {
-                    status: caseFilterState.status,
+                ...(caseFilterState.interactionStatus?.length > 0 && {
+                    interactionStatus: caseFilterState.interactionStatus,
                 }),
                 ...(caseFilterState.sentTo?.length > 0 && {
                     sentTo: caseFilterState.sentTo,
@@ -359,7 +359,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
             projectId: [],
             interactionProjectNames: [],
             caseProjectCodes: [],
-            status: [],
+            interactionStatus: [],
             sentTo: [],
             sentStartDate: '',
             sentEndDate: '',
@@ -380,7 +380,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
             ...(interactionProjectNames?.length > 0 && { interactionProjectNames }),
             ...(caseProjectCodes?.length > 0 && { caseProjectCodes }),
-            ...(status?.length > 0 && { status }),
+            ...(interactionStatus?.length > 0 && { interactionStatus }),
             ...(sentTo?.length > 0 && { sentTo }),
             ...(sentStartDate && { sentStartDate }),
             ...(sentEndDate && { sentEndDate }),
@@ -555,7 +555,7 @@ function InteractionFilters({ open, handleClose, onApplyFilters }) {
                                             {field.label === 'Status' && (
                                                 <Collapse in={showStatus}>
                                                     <StatusFilter
-                                                        status={status}
+                                                        status={interactionStatus}
                                                         statusList={statusList}
                                                         setStatus={setStatus}
                                                     />

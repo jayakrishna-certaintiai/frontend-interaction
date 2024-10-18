@@ -131,10 +131,48 @@ function ProjectsInfo() {
   }, [localStorage?.getItem("keys")])
 
   const getTeamSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Name":
+        sortField = "name";
+        break;
+      case "Project Role":
+        sortField = "projectRole";
+        break;
+      case "Hourly Rate":
+        sortField = "hourlyRate";
+        break;
+      case "Total Hours":
+        sortField = "totalHours";
+        break;
+      case "Total Expense":
+        sortField = "totalExpense";
+        break;
+      case "R&D Expense":
+        sortField = "rndCost";
+        break;
+      default:
+        sortField = null;
+    }
     setTeamsSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
 
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Timesheet":
+        sortField = "name";
+        break;
+      case "Status":
+        sortField = "status";
+        break;
+      case "Uploaded On":
+        sortField = "uploadedOn";
+        break;
+      case "Total Hours":
+        sortField = "totalhours";
+        break;
+      default:
+        sortField = null;
+    }
     setTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
 
@@ -176,15 +214,17 @@ function ProjectsInfo() {
   const fetchTeamData = async (filters = {}) => {
     try {
       const teamPayload = { headers: Authorization_header().headers };
+      const queryParams = new URLSearchParams();
 
-      if (teamsSortParams?.sortField && teamsSortParams?.sortOrder) {
-        teamPayload.params = {
-          sortField: teamsSortParams.sortField,
-          sortOrder: teamsSortParams.sortOrder,
-        };
+      // Add sorting parameters if present
+      if (teamsSortParams?.sortField) {
+        queryParams.append("sortField", teamsSortParams.sortField);
+      }
+      if (teamsSortParams?.sortOrder) {
+        queryParams.append("sortOrder", teamsSortParams.sortOrder);
       }
 
-      const queryParams = new URLSearchParams();
+      // Add filters if present
       if (filters?.names?.length > 0) {
         queryParams.append("names", JSON.stringify(filters.names));
       }
@@ -194,26 +234,22 @@ function ProjectsInfo() {
       if (filters.minTotalExpense != null && filters.minTotalExpense > 0) {
         queryParams.append("minTotalExpense", filters.minTotalExpense);
       }
-
       if (filters.maxTotalExpense != null && filters.maxTotalExpense) {
         queryParams.append("maxTotalExpense", filters.maxTotalExpense);
       }
-
       if (filters.minRnDExpense != null && filters.minRnDExpense > 0) {
         queryParams.append("minRnDExpense", filters.minRnDExpense);
       }
-
       if (filters.maxRnDExpense != null && filters.maxRnDExpense) {
         queryParams.append("maxRnDExpense", filters.maxRnDExpense);
       }
-
       if (filters.minTotalHourlyrate != null) {
         queryParams.append("minTotalHourlyrate", filters.minTotalHourlyrate);
       }
-
       if (filters.maxTotalHourlyrate != null) {
         queryParams.append("maxTotalHourlyrate", filters.maxTotalHourlyrate);
       }
+
       const queryString = queryParams.toString();
       const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
         "userid"
@@ -221,7 +257,6 @@ function ProjectsInfo() {
 
       const response = await axios.get(url, teamPayload);
       setTeamData(response?.data?.data);
-
     } catch (error) {
       console.error("Error fetching team data:", error);
       return null;
@@ -314,8 +349,7 @@ function ProjectsInfo() {
     if (projectId && companyId) {
       switch (selectedTab) {
         case "Team":
-          const teamData = await fetchTeamData(projectId, companyId, teamsSortParams, filters);
-          // setTeamData(teamData);
+          const teamData = await fetchTeamData(filters);
           break;
         case "Financial":
           try {
@@ -323,7 +357,6 @@ function ProjectsInfo() {
               fetchFinancialData(projectId, companyId),
               fetchProjectDetails(projectId, companyId),
             ]);
-
             setFinancialData(financialData);
             setDetails(projectDetails);
           } catch (error) {
@@ -335,8 +368,7 @@ function ProjectsInfo() {
           setDetails(projectDetails);
           break;
         case "Timesheets":
-          const timesheetData = await fetchTimesheetData(projectId, companyId, timeSheetSortParams);
-          // setTimesheetData(timesheetData);
+          const timesheetData = await fetchTimesheetData(filters);
           break;
         default:
           console.error("Invalid tab selected");
@@ -344,6 +376,7 @@ function ProjectsInfo() {
       }
     }
   };
+
   useEffect(() => {
     handleApiCalls();
   }, [selectedTab, projectId, companyId, teamsSortParams, timeSheetSortParams]);
@@ -416,26 +449,77 @@ function ProjectsInfo() {
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState?.companyId?.length > 0 ||
-      projectFilterState?.portfolioId?.length > 0 ||
-      projectFilterState?.accountingYear?.length > 0;
+      projectFilterState?.status?.length > 0 ||
+      projectFilterState?.minTotalhours?.length > 0 ||
+      projectFilterState?.maxTotalhours?.length > 0 ||
+      projectFilterState?.startUploadedOn?.length > 0 ||
+      projectFilterState?.endUploadedOn?.length > 0;
     if (shouldFetchWithFiltersProjects) {
       let filters = {
-        ...(projectFilterState?.companyId?.length > 0 && {
-          companyId: projectFilterState?.companyId,
+        ...(projectFilterState?.status?.length > 0 && {
+          status: projectFilterState?.status,
         }),
-        ...(projectFilterState?.portfolioId?.length > 0 && {
-          portfolioId: projectFilterState?.portfolioId,
+        ...(projectFilterState?.startUploadedOn?.length > 0 && {
+          startUploadedOn: projectFilterState?.startUploadedOn,
         }),
-        ...(projectFilterState?.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState?.accountingYear,
+        ...(projectFilterState?.endUploadedOn?.length > 0 && {
+          endUploadedOn: projectFilterState?.endUploadedOn,
+        }),
+        ...(projectFilterState?.minTotalhours?.length > 0 && {
+          minTotalhours: projectFilterState?.minTotalhours,
+        }),
+        ...(projectFilterState?.maxTotalhours?.length > 0 && {
+          maxTotalhours: projectFilterState?.maxTotalhours,
         }),
       };
-      fetchProjects(filters);
+      fetchTimesheetData(filters);
     } else {
-      fetchProjects();
+      // fetchTimesheetData();
     }
-  }, [currentState]);
+  }, [currentState, timeSheetSortParams]);
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState?.names?.length > 0 ||
+      projectFilterState?.projectRoles?.length > 0 ||
+      projectFilterState?.minTotalExpense?.length > 0 ||
+      projectFilterState?.maxTotalExpense?.length > 0 ||
+      projectFilterState?.minRnDExpense?.length > 0 ||
+      projectFilterState?.maxRnDExpense?.length > 0 ||
+      projectFilterState?.minTotalHourlyrate?.length > 0 ||
+      projectFilterState?.maxTotalHourlyrate?.length > 0;
+    if (shouldFetchWithFiltersProjects) {
+      let filters = {
+        ...(projectFilterState?.names?.length > 0 && {
+          names: projectFilterState?.names,
+        }),
+        ...(projectFilterState?.projectRoles?.length > 0 && {
+          projectRoles: projectFilterState?.projectRoles,
+        }),
+        ...(projectFilterState?.minTotalExpense?.length > 0 && {
+          minTotalExpense: projectFilterState?.minTotalExpense,
+        }),
+        ...(projectFilterState?.maxTotalExpense?.length > 0 && {
+          maxTotalExpense: projectFilterState?.maxTotalExpense,
+        }),
+        ...(projectFilterState?.minRnDExpense?.length > 0 && {
+          minRnDExpense: projectFilterState?.minRnDExpense,
+        }),
+        ...(projectFilterState?.maxRnDExpense?.length > 0 && {
+          maxRnDExpense: projectFilterState?.maxRnDExpense,
+        }),
+        ...(projectFilterState?.minTotalHourlyrate?.length > 0 && {
+          minTotalHourlyrate: projectFilterState?.minTotalHourlyrate,
+        }),
+        ...(projectFilterState?.maxTotalHourlyrate?.length > 0 && {
+          maxTotalHourlyrate: projectFilterState?.maxTotalHourlyrate,
+        }),
+
+      };
+      fetchTeamData(filters);
+    } else {
+      // fetchTeamData();
+    }
+  }, [currentState, teamsSortParams]);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
