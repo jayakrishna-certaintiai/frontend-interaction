@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Box, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Drawer, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import { HiFilter } from "react-icons/hi";
 import ContactsRndTableBody from "./ContactsRndTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import SearchIcon from "@mui/icons-material/Search";
+import ContactRnDFilterModal from "../ContactFilterComponents/ContactRnDFilterModal";
 
 const tableData = {
   columns: [
@@ -44,6 +45,22 @@ const styleConstants = {
     width: "20px",
     height: "20px",
   },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+  },
+  overlay: {
+  },
+  containerDimmed: {
+  },
 }
 
 const filterIcon = {
@@ -55,13 +72,35 @@ const filterIcon = {
   marginRight: "16px",
 };
 
-const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams }) => {
+const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, contactId, callRnd, getRndFilterParams }) => {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [selectedProjectNames, setSelectedProjectNames] = useState([]);
+  const [selectedProjectId, setSelectedProjectId] = useState([]);
+  const [selectedRnDExpense, setSelectedRnDExpense] = useState({ min: "", max: "" });
+  const [selectedHourlyRate, setSelectedHourlyRate] = useState({ min: "", max: "" });
+  const [selectedTotalHours, setSelectedTotalHours] = useState({ min: "", max: "" });
+  const [filterParams, setFilterParams] = useState([]);
+  const [sortParams, setSortParams] = useState({});
+
+  const fetchSortParams = (sortParams) => {
+    setSortParams(sortParams);
+  };
+
+  useEffect(() => {
+    getrndSortParams(sortParams);
+    callRnd();
+  }, [sortParams])
 
   const handleSearchInputChange = (event) => {
     setSearch(event?.target?.value);
-  }
+  };
+
+  useEffect(() => {
+    getRndFilterParams(filterParams);
+  }, [filterParams])
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -72,12 +111,41 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams })
       task?.totalRndHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.hourlyRate?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
+      task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
       // task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
       // formatFyscalYear(task?.accountingYear)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
     ))
     setFilteredRows(filteredData);
   }, [search, data])
+
+  const clearFilters = () => {
+    setSelectedProjectNames([]);
+    setSelectedProjectId([]);
+    setSelectedRnDExpense({ min: "", max: "" });
+    setSelectedHourlyRate({ min: "", max: "" });
+    setSelectedTotalHours({ min: "", max: "" });
+    callRnd();
+  }
+
+  const applyFilters = () => {
+    callRnd();
+  }
+
+  const handleFilterClick = () => {
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const getFilterParams = (params) => {
+    console.log("the params in company Projects jsx tab :", params);
+    setFilterParams(params);
+  }
+
+  const handleFilterClose = () => {
+    setDrawerOpen(false);
+    setFilterPanelOpen(false);
+  }
+
   return (
     <>
       <Box
@@ -89,6 +157,10 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams })
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <HiFilter
+            style={styleConstants.filterDownloadStyle}
+            onClick={handleFilterClick}
+          />
           <UpdationDetails2
             items={data?.length}
             latestUpdateTime={latestUpdateTime}
@@ -105,26 +177,33 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams })
             }
             sx={styleConstants.inputStyle}
           />
-          {/* {useHasAccessToFeature("F036", "P000000009") && (
-            <HiFilter style={filterIcon} />
-          )} */}
         </Box>
       </Box>
+      <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+        sx={{
+          width: '300px',
+          flexShrink: 0,
+        }}
+        variant="persistent"
+      >
+        {filterPanelOpen && <ContactRnDFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} contactId={contactId} getFilterParams={getFilterParams} selectedProjectNames={selectedProjectNames} setSelectedProjectNames={setSelectedProjectNames} selectedProjectId={selectedProjectId} setSetelectedProjectId={setSelectedProjectId} selectedRnDExpense={selectedRnDExpense} setSelectedRnDExpense={setSelectedRnDExpense} selectedHourlyRate={selectedHourlyRate} setSelectedHourlyRate={setSelectedHourlyRate} selectedTotalHours={selectedTotalHours} setSelectedTotalHours={setSelectedTotalHours} applyFilters={applyFilters} clearFilters={clearFilters} />}
+      </Drawer>
       <Box>
         <TableContainer
           sx={{
-            width: "100%",
+            width: drawerOpen ? "calc(100% - 280px)" : "100%",
             maxHeight: "50vh",
             overflowX: "auto",
-            // scrollbarWidth: "none",
-            // msOverflowStyle: "none",
-            // "&::-webkit-scrollbar": {
-            //   display: "none",
-            // },
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '280px' : '0',
+            // px: drawerOpen ? 2 : 0,
+            borderTopLeftRadius: drawerOpen ? "20px" : "0",
+            // borderTopRightRadius: drawerOpen ? "20px" : "0",
+            overflow: "hidden",
           }}
         >
           <Table stickyHeader aria-label="simple table">
-            <MiniTableHeader tableData={tableData} fetchSortParams={getrndSortParams} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
             <ContactsRndTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>

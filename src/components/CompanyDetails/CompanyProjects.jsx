@@ -90,9 +90,9 @@ function CompanyProjects({
   const [selectedProjectId, setSetelectedProjectId] = useState([]);
   const [selectedFiscalYear, setSelectedFiscalYear] = useState({});
   const [selectedSpocName, setSelectedSpocName] = useState({});
-  const [selectedTotalExpense, setSelectedTotalExpense] = useState({min: "", max: ""});
-  const [selectedRnDExpense, setSelectedRnDExpense] = useState({min: "", max: ""});
-  const [selectedRnDPotential, setSelectedRnDPotential] = useState({min: "", max: ""});
+  const [selectedTotalExpense, setSelectedTotalExpense] = useState({ min: "", max: "" });
+  const [selectedRnDExpense, setSelectedRnDExpense] = useState({ min: "", max: "" });
+  const [selectedRnDPotential, setSelectedRnDPotential] = useState({ min: "", max: "" });
   const [filterParams, setFilterParams] = useState([]);
 
   useEffect(() => {
@@ -124,7 +124,7 @@ function CompanyProjects({
   }, [filterParams]);
 
   useEffect(() => {
-    getProjectsSortState({sortField: sortField, sortOrder: sortOrder});
+    getProjectsSortState({ sortField: sortField, sortOrder: sortOrder });
     callFetchFunction();
   }, [sortField, sortOrder])
 
@@ -144,7 +144,7 @@ function CompanyProjects({
   };
 
   const getFilterParams = (params) => {
-    console.log("the params in company Projects jsx tab :",params);
+    console.log("the params in company Projects jsx tab :", params);
     setFilterParams(params);
   }
 
@@ -160,9 +160,9 @@ function CompanyProjects({
 
   const clearFilters = () => {
     setSelectedProjectNames([]);
-    setSelectedRnDExpense({min: "", max: ""});
-    setSelectedTotalExpense({min: "", max: ""});
-    setSelectedRnDPotential({min: "", max: ""});
+    setSelectedRnDExpense({ min: "", max: "" });
+    setSelectedTotalExpense({ min: "", max: "" });
+    setSelectedRnDPotential({ min: "", max: "" });
     setSelectedSpocName([]);
     setSetelectedProjectId([]);
     callFetchFunction();
@@ -234,20 +234,20 @@ function CompanyProjects({
         }}
         variant="persistent"
       >
-        { filterPanelOpen && <CompanyProjectFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedProjectNames={setSelectedProjectNames} setSetelectedProjectId={setSetelectedProjectId} setSelectedFiscalYear={setSelectedFiscalYear} setSelectedSpocName={setSelectedSpocName} setSelectedTotalExpense={setSelectedTotalExpense} setSelectedRnDExpense={setSelectedRnDExpense} setSelectedRnDPotential={setSelectedRnDPotential} selectedProjectNames={selectedProjectNames} selectedProjectId={selectedProjectId} selectedFiscalYear={selectedFiscalYear} selectedSpocName={selectedSpocName} selectedTotalExpense={selectedTotalExpense} selectedRnDExpense={selectedRnDExpense} selectedRnDPotential={selectedRnDPotential} applyFilters={applyFilters} clearFilters={clearFilters} />}
+        {filterPanelOpen && <CompanyProjectFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedProjectNames={setSelectedProjectNames} setSetelectedProjectId={setSetelectedProjectId} setSelectedFiscalYear={setSelectedFiscalYear} setSelectedSpocName={setSelectedSpocName} setSelectedTotalExpense={setSelectedTotalExpense} setSelectedRnDExpense={setSelectedRnDExpense} setSelectedRnDPotential={setSelectedRnDPotential} selectedProjectNames={selectedProjectNames} selectedProjectId={selectedProjectId} selectedFiscalYear={selectedFiscalYear} selectedSpocName={selectedSpocName} selectedTotalExpense={selectedTotalExpense} selectedRnDExpense={selectedRnDExpense} selectedRnDPotential={selectedRnDPotential} applyFilters={applyFilters} clearFilters={clearFilters} />}
       </Drawer>
       <Box >
         <TableContainer
           sx={{
-            width: drawerOpen ? "calc(100% - 280px)": "100%",
+            width: drawerOpen ? "calc(100% - 280px)" : "100%",
             overflowX: "auto",
             maxHeight: "50vh",
             // maxWidth: "100vw - 280px",
             flexGrow: 1,
             marginLeft: drawerOpen ? '280px' : '0',
             px: 2,
-            borderTopLeftRadius: drawerOpen ? "20px": "0",
-            borderTopRightRadius: drawerOpen ? "20px": "0",
+            borderTopLeftRadius: drawerOpen ? "20px" : "0",
+            borderTopRightRadius: drawerOpen ? "20px" : "0",
             overflow: "hidden",
           }}
         >

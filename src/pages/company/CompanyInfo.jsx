@@ -87,6 +87,8 @@ function CompanyInfo() {
   const [employeeSortState, setEmployeeSortState] = useState({});
   const [projectFilterState, setProjectFilterState] = useState({});
   const [projectSortState, setProjectSortState] = useState({});
+  
+
   // const [shouldProjectFetch, setShouldProjectFetch] = useState(false);
   const {
     clientFilters,
@@ -101,12 +103,6 @@ function CompanyInfo() {
     "Recently Viewed": false,
   });
   const { fetchUserDetails } = useContext(FilterListContext);
-
-  // useEffect(() => {
-  //   if(shouldProjectFetch) {
-  //     console.log("Fetch projects");
-  //   }
-  // }, [shouldProjectFetch])
 
   useEffect(() => {
     console.log("The fetch call functions")
@@ -130,7 +126,6 @@ function CompanyInfo() {
   }
 
   const callFetchFunction = () => {
-    
     setCallFetchContacts(true);
   }
 
@@ -180,7 +175,6 @@ function CompanyInfo() {
     MaximumProjects: clientFilters.NoOfProjects ? clientFilters.NoOfProjects[1] : undefined,
     BillingAddress: clientFilters.location,
   };
-
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {

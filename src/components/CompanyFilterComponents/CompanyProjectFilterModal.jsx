@@ -134,13 +134,12 @@ const styles = {
 
 const employeeFilterFields = ["Project Names", "Project ID", "SPOC Name", "Total Expense", "R&D Expense", "R&D Potential"];
 
-const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterParams, setSelectedProjectNames, setSetelectedProjectId, setSelectedFiscalYear, setSelectedSpocName, setSelectedTotalExpense, setSelectedRnDExpense, setSelectedRnDPotential, selectedProjectNames, selectedProjectId, selectedFiscalYear, selectedSpocName, selectedTotalExpense, selectedRnDExpense, selectedRnDPotential, applyFilters, clearFilters }) => {
+const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterParams, setSelectedProjectNames, setSetelectedProjectId, setSelectedSpocName, setSelectedTotalExpense, setSelectedRnDExpense, setSelectedRnDPotential, selectedProjectNames, selectedProjectId, selectedFiscalYear, selectedSpocName, selectedTotalExpense, selectedRnDExpense, selectedRnDPotential, applyFilters, clearFilters }) => {
     const [filterFields, setFilterFields] = useState([]);
     const [filterFieldNames, setFilterFieldName] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [showProjectNames, setShowProjectNames] = useState(false);
     const [showProjectId, setShowProjectId] = useState(false);
-    const [showFiscalYear, setShowFiscalYear] = useState(false);
     const [showSPOCName, setShowSPOCName] = useState(false);
     const [showTotalExpense, setShowTotalExpense] = useState(false);
     const [showRnDPotential, setShowRnDPotential] = useState(false);
@@ -260,9 +259,6 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
     }, [selectedProjectNames, selectedProjectId, selectedFiscalYear, selectedSpocName, selectedTotalExpense, selectedRnDExpense, selectedRnDPotential])
 
     useEffect(() => {
-        getProjectsFilterFields();
-    }, [])
-    useEffect(() => {
         setFilterFieldName(Object.values(filterFields));
     }, [filterFields])
     
@@ -278,7 +274,7 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                     <Accordion expanded={false} sx={{ height: "100%", overflow: 'auto', backgroundColor: 'transparent', '&:hover': { backgroundColor: "#FFFFFF" }, boxShadow: "none", borderRadius: "20px" }}>
                         <AccordionDetails sx={styles.accordionDetails}>
                             <Box>
-                                {employeeFilterFields.filter(field => field.toLowerCase().includes(searchTerm))
+                                {employeeFilterFields.filter(field => field.toLowerCase().includes(searchTerm.toLowerCase()))
                                     .map((field, index) => (
                                         <Box key={index}>
                                             <FormControlLabel control={
@@ -291,7 +287,7 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                                                         field === "R&D Potential" ? showRnDPotential : false
                                                 }
                                                     onChange={(e) => {
-
+                                                        console.log("The field :",field);
                                                         if (field === "Project Names") {
                                                             setShowProjectNames(e.target.checked);
                                                         } else if (field === "Project ID") {
@@ -330,12 +326,6 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                                     {filterFields && filterFields?.projectCodes && Array.isArray(filterFields?.projectCodes) && <PrimaryContactsFilter primaryContactsList={filterFields?.projectCodes} primaryContacts={selectedProjectId} setPrimaryContacts={setSetelectedProjectId} />}
                                                 </Collapse>
                                             )}
-
-                                            {/* {field === "Fiscal Year" && (
-                                                <Collapse in={showFiscalYear}>
-                                                    <PrimaryContactsFilter primaryContactsList={filterFields?.fiscalYear} primaryContacts={sele} setPrimaryContacts = { setSelectedEmployementType } />
-                                                </Collapse>
-                                    )}  */}
                                             {field === "SPOC Name" && (
                                                 <Collapse in={showSPOCName}>
                                                     {filterFields && filterFields?.spocNames && Array?.isArray(filterFields?.spocNames) && <PrimaryContactsFilter primaryContactsList={filterFields?.spocNames} primaryContacts={selectedSpocName} setPrimaryContacts={setSelectedSpocName} />}

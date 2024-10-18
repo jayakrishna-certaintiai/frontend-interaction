@@ -381,15 +381,6 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
                 return bools.length;
             })
             setFilteredSurvey(filteredData);
-            // } else if (caseSurveysList && selectedSurveyType) {
-            //     const filteredData = caseSurveysList?.filter((task) => {
-            //         const values = Object.values(task);
-            //         const bools = values?.filter((value) => {
-            //             return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(selectedSurveyType?.toLocaleLowerCase()));
-            //         });
-            //         return bools.length;
-            //     })
-            //     setFilteredSurvey(filteredData);
         }
     }, [search])
     useEffect(() => {
@@ -404,15 +395,6 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
                 return bools.length;
             })
             setFilteredSurvey(filteredData);
-            // } else if (filterCaseSurveysList && selectedSurveyType) {
-            //     const filteredData = filterCaseSurveysList?.filter((task) => {
-            //         const values = Object.values(task);
-            //         const bools = values?.filter((value) => {
-            //             return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(selectedSurveyType?.toLocaleLowerCase()));
-            //         });
-            //         return bools.length;
-            //     })
-            //     setFilteredSurvey(filteredData);
         }
     }, [search])
 
@@ -426,7 +408,6 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
                     let values = [];
                     values.push(task.status);
                     const bools = values?.filter((value) => {
-                        // return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(selectedSurveyType?.toLocaleLowerCase()));
                         return (value?.toLocaleString()?.trim()?.toString()?.toLowerCase() === (selectedSurveyType?.toLocaleLowerCase()));
                     });
                     return bools.length;
@@ -509,7 +490,6 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
         if (areFiltersApplied(appliedFilters)) {
             fetchSurveyList(filters);
         } else {
-            // toast.error("Please select at least one filter.");
             fetchSurveyList(filters);
         }
     };

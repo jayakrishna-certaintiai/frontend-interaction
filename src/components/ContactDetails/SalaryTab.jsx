@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Drawer, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import { HiFilter } from "react-icons/hi";
@@ -9,6 +9,7 @@ import ContactsSalaryTableBody from "./ContactsSalaryTableBody";
 import SearchIcon from "@mui/icons-material/Search";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import MiniTableHeader2 from "../Common/MiniTableHeader2";
+import ContactWagesFilterModal from "../ContactFilterComponents/ContactWagesFilterModal";
 
 const tableData = {
     columns: [
@@ -16,7 +17,6 @@ const tableData = {
         "Hourly Rate",
         "Start Date",
         "End Date",
-
     ],
     rows: [
         {
@@ -55,11 +55,74 @@ const styleConstants = {
         width: "20px",
         height: "20px",
     },
+    filterDownloadStyle: {
+        color: "white",
+        borderRadius: "50%",
+        backgroundColor: "#00A398",
+        fontSize: "28px",
+        padding: "5px",
+        marginRight: "16px",
+        cursor: "pointer",
+    },
+    tableContainerStyle: {
+        borderLeft: "1px solid #E4E4E4",
+    },
+    overlay: {
+    },
+    containerDimmed: {
+    },
 }
 
-const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbol, getWagesSortParams }) => {
+const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbol, getWagesSortParams, getWagesFilterParams, callWages, contactId }) => {
     const [search, setSearch] = useState("");
     const [filteredRows, setFilteredRows] = useState([]);
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+    const [annualSalary, setAnnualSalary] = useState({ min: "", max: "" });
+    const [hourlyRate, setHourlyRate] = useState({ min: "", max: "" });
+    const [startDate, setStartDate] = useState({ min: null, max: null });
+    const [endDate, setEndDate] = useState({ min: null, max: null });
+    const [filterParams, setFilterParams] = useState([]);
+    const [sortParams, setSortParams] = useState({});
+
+    const fetchSortParams = (sortParams) => {
+        setSortParams(sortParams);
+    };
+
+    useEffect(() => {
+        getWagesSortParams(sortParams);
+        callWages();
+    }, [sortParams]);
+
+    useEffect(() => {
+        getWagesFilterParams(filterParams);
+    }, [filterParams])
+
+    function applyFilter() {
+        callWages();
+    }
+
+    const handleFilterClick = () => {
+        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
+    };
+
+    function clearFilter() {
+        setAnnualSalary({ min: "", max: "" });
+        setHourlyRate({ min: "", max: "" });
+        setStartDate({ min: null, max: null });
+        setEndDate({ min: null, max: null });
+        callWages();
+    }
+
+    const getFilterParams = (params) => {
+        setFilterParams(params);
+    }
+
+    const handleFilterClose = () => {
+        setDrawerOpen(false);
+        setFilterPanelOpen(false);
+    }
 
     const handleSearchInputChange = (event) => {
         setSearch(event?.target?.value);
@@ -70,7 +133,7 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
             task?.annualRate?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
             task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
             formattedDate(task?.startDate).split(" ")[0]?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-            formattedDate(task?.endDate).split(" ")[0]?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) 
+            formattedDate(task?.endDate).split(" ")[0]?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase())
             // task?.projectRole?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
             // task?.totalRndHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
             // task?.hourlyRate?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
@@ -93,6 +156,10 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
                 }}
             >
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                    <HiFilter
+                        style={styleConstants.filterDownloadStyle}
+                        onClick={handleFilterClick}
+                    />
                     <UpdationDetails2
                         items={data?.length}
                         latestUpdateTime={latestUpdateTime}
@@ -111,16 +178,28 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
                     />
                 </Box>
             </Box>
+            <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+                sx={{
+                    width: '300px',
+                    flexShrink: 0,
+                }}
+                variant="persistent"
+            >
+                {filterPanelOpen && <ContactWagesFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} contactId={contactId} getFilterParams={getFilterParams} annualSalary={annualSalary} setAnnualSalary={setAnnualSalary} hourlyRate={hourlyRate} setHourlyRate={setHourlyRate} startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate}  applyFilters={applyFilter} clearFilters={clearFilter} />}
+            </Drawer>
             <Box>
                 <TableContainer
                     sx={{
-                        width: "100%",
+                        width: drawerOpen ? "calc(100% - 280px)" : "100%",
                         maxHeight: "50vh",
                         overflowX: "auto",
+                        marginLeft: drawerOpen ? '280px' : '0',
+                        borderTopLeftRadius: drawerOpen ? "20px" : "0",
+                        overflow: "hidden",
                     }}
                 >
                     <Table stickyHeader aria-label="simple table">
-                        <MiniTableHeader tableData={tableData} fetchSortParams={getWagesSortParams} />
+                        <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
                         <ContactsSalaryTableBody filledRows={data}
                             currency={currency}
                             currencySymbol={currencySymbol}
