@@ -108,14 +108,14 @@ function Documents(page, onApplyFilters) {
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);  // Only manage the drawer's open/close state here
+    setDrawerOpen(!drawerOpen);
     if (!drawerOpen) {
-      setFilterPanelOpen(true);  // Ensure the filter panel is opened when the drawer is opened
+      setFilterPanelOpen(true);
     }
   };
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
-    setDrawerOpen(false);  // Always close the drawer when the filter panel is closed
+    setDrawerOpen(false);
   };
   const handleFilterClose = () => {
     setFilterPanelOpen(false);

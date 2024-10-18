@@ -257,7 +257,7 @@ function Team({
                   fetchTeamData={fetchTeamData}
                   onApplyFilters={applyFiltersAndFetch}
                   appliedFilters={appliedFilters}
-                  style={{ position: 'absolute', left: 0, marginTop: 10 }}
+                  style={{ position: 'fixed', left: 0, marginTop: 10 }}
                   projectId={projectId}
                 />
               )}
