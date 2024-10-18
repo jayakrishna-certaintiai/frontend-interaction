@@ -337,7 +337,7 @@ function ProjectsTableStack({ onApplyFilters,
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
     // setMinRows(items)
-    setCurrentPageProjects(1); // Reset to first page when items per page changes
+    setCurrentPageProjects(1);
   };
 
   const currentData = filteredRows?.slice(
@@ -346,7 +346,7 @@ function ProjectsTableStack({ onApplyFilters,
   );
 
   while (currentData?.length < itemsPerPage) {
-    currentData?.push({}); // Push an empty object or a placeholder object
+    currentData?.push({});
   }
 
   const handleUploadClick = () => {

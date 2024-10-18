@@ -49,6 +49,7 @@ function CompanyTableBody({ filledRows }) {
   const [currentToggleState, setCurrentToggleState] = useState(false);
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
+  const [companyProjects, setCompanyProjects] = useState(null);
 
   function formatCurrency(amount, locale, currency) {
     // Create a new Intl.NumberFormat instance
@@ -72,6 +73,7 @@ function CompanyTableBody({ filledRows }) {
     const initialToggleStates = {};
     filledRows.forEach(row => {
       initialToggleStates[row?.companyId] = row?.autoSendInteractions === 1;
+
     });
     setToggleStates(initialToggleStates);
   }, [filledRows]);
@@ -118,6 +120,34 @@ function CompanyTableBody({ filledRows }) {
   const handleSnackbarClose = () => {
     setSnackbarOpen(false);
   };
+
+
+  const fetchCompanyProjects = async (sortParams = {}, companyId) => {
+
+    const params = {};
+
+    if (sortParams && sortParams.sortField && sortParams.sortOrder) {
+      params.sortField = sortParams.sortField;
+      params.sortOrder = sortParams.sortOrder;
+    }
+
+    const payLoad = {
+      params: params,
+      headers: Authorization_header()?.headers,
+    };
+
+    try {
+      const response3 = await axios.get(
+        `${BaseURL}/api/v1/projects/${localStorage.getItem(
+          "userid"
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, payLoad
+      );
+      setCompanyProjects(response3?.data?.data?.list);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <>
       <TableBody>
@@ -126,8 +156,12 @@ function CompanyTableBody({ filledRows }) {
             <CompanyTableCell id={row?.companyId} name={row?.companyName} sCase={row} />
             <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
-              <Link to="/projects">
-                <span style={{ color: "#00A398", textDecoration: "underline", cursor: "pointer" }}>{row?.projectsCount || ""}</span>
+              <Link to={`/projects?companyId=${row.companyId}`}>
+                <span
+                  style={{ color: "#00A398", textDecoration: "underline", cursor: "pointer" }}
+                >
+                  {row?.projectsCount || ""}
+                </span>
               </Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>

@@ -644,7 +644,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               error={!!positiveNumberError}
                               helperText={positiveNumberError || ""}
                               FormHelperTextProps={{
-                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
                               sx={{ padding: '0px' }}
                             />
@@ -729,7 +729,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               error={!!positiveNumberError3}
                               helperText={positiveNumberError3 || ""}
                               FormHelperTextProps={{
-                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
                               sx={{ padding: '0px' }}
                             />

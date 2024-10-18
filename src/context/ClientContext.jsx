@@ -50,8 +50,7 @@ export const ClientProvider = ({ children }) => {
   };
 
   const getAccountsSortParams = ({ sortField, sortOrder }) => {
-    switch(sortField)
-    {
+    switch (sortField) {
       case "Account Name":
         sortField = "companyName";
         break;
@@ -83,7 +82,6 @@ export const ClientProvider = ({ children }) => {
         sortField = "email";
         break;
     }
-    console.log(sortField);
     setSortPrams({
       sortOrder: sortOrder,
       sortField: sortField,

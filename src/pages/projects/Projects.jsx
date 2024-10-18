@@ -7,6 +7,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import toast, { Toaster } from "react-hot-toast";
+import { useLocation } from 'react-router-dom';
 import {
   DiffBwDays,
   createObjectFromArray,
@@ -36,6 +37,7 @@ const layoutBoxStyle = {
 };
 
 function Projects() {
+  const location = useLocation();
   const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied, currentState,
     setCurrentState,
     loading } = useContext(ProjectContext);
@@ -49,54 +51,6 @@ function Projects() {
   const [labelObj, setLabelObj] = useState(null);
   const { fetchProjectsSheets, projectsSheets } = useContext(SheetsContext);
   const [selectedTab, setSelectedTab] = useState("");
-  // const [sheets, setSheets] = useState("");
-
-  // let projectsOptions;
-  // useEffect(() => {
-  //   const shouldFetchWithFiltersProjects =
-  //     projectFilterState.companyId?.length > 0 ||
-  //     projectFilterState.portfolioId?.length > 0 ||
-  //     projectFilterState.accountingYear?.length > 0 ||
-  //     projectFilterState.totalExpense?.length > 0 ||
-  //     projectFilterState.rndExpense?.length > 0 ||
-  //     projectFilterState.rndPotential?.length > 0;
-
-  //   if (shouldFetchWithFiltersProjects) {
-  //     projectsOptions = {
-  //       ...(projectFilterState.companyId?.length > 0 && {
-  //         companyId: projectFilterState.companyId,
-  //       }),
-  //       ...(projectFilterState.portfolioId?.length > 0 && {
-  //         portfolioId: projectFilterState.portfolioId,
-  //       }),
-  //       ...(projectFilterState.accountingYear?.length > 0 && {
-  //         accountingYear: projectFilterState.accountingYear,
-  //       }),
-  //       ...(projectFilterState.totalExpense && {
-  //         minTotalExpense: projectFilterState.totalExpense[0],
-  //       }),
-  //       ...(projectFilterState.totalExpense && {
-  //         maxTotalExpense: projectFilterState.totalExpense[1],
-  //       }),
-  //       ...(projectFilterState.rndExpense && {
-  //         minRnDExpense: projectFilterState.rndExpense[0],
-  //       }),
-  //       ...(projectFilterState.rndExpense && {
-  //         maxRnDExpense: projectFilterState.rndExpense[1],
-  //       }),
-  //       ...(projectFilterState.rndPotential && {
-  //         minRnDPotential: projectFilterState.rndPotential[0],
-  //       }),
-  //       ...(projectFilterState.rndPotential && {
-  //         maxRnDPotential: projectFilterState.rndPotential[1],
-  //       }),
-  //     };
-  //     fetchProjects(projectsOptions);
-  //   }
-  //   else {
-  //     fetchProjects();
-  //   }
-  // }, [projectFilterState, currentState, Authorization_header]);
 
   const fetchProjectKPIData = async () => {
     try {
@@ -160,9 +114,19 @@ function Projects() {
   useEffect(() => {
     if (selectedTab === "Uploaded Sheets") {
       fetchProjectsSheets();
+
     } else if (selectedTab === "All Projects") {
-      fetchProjects();
+      const queryParams = new URLSearchParams(location.search);
+      const companyId = queryParams.get('companyId');
+
+      const options = { companyId: [companyId] }
+      if (companyId) {
+        fetchProjects(options);
+      } else {
+        fetchProjects();
+      }
     }
+
   }, [Authorization_header, selectedTab])
 
   useEffect(() => {
