@@ -243,7 +243,7 @@ function CompanyProjects({
             // maxWidth: "100vw - 280px",
             flexGrow: 1,
             marginLeft: drawerOpen ? '280px' : '0',
-            px: 2,
+            // px: 2,
             borderTopLeftRadius: drawerOpen ? "20px" : "0",
             borderTopRightRadius: drawerOpen ? "20px" : "0",
             overflow: "hidden",
