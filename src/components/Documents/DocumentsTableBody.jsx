@@ -1,5 +1,5 @@
 
-import { TableBody, TableCell, TableRow } from "@mui/material";
+import { TableBody, TableCell, TableRow, Tooltip } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
 import CompanyTableCell from "../Common/CompanyTableCell";
+import CloudDownloadOutlinedIcon from '@mui/icons-material/CloudDownloadOutlined';
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -17,6 +18,7 @@ const cellStyle = {
   fontSize: "13px",
   py: 0,
   height: "40px",
+  overflowX: "auto",
 };
 
 const cellStyle1 = {
@@ -34,29 +36,53 @@ const cellLinkStyle = {
   textDecoration: "underline",
   cursor: "pointer",
 };
-
+const scrollableTextStyle = {
+  display: "inline-block",
+  maxWidth: "230px",
+  whiteSpace: "nowrap",
+  textOverflow: "ellipsis",
+  overflowX: "hidden",
+};
 async function downloadDocument(documentName) {
+  function getAccessToken() {
+    const tokens = localStorage.getItem('tokens');
+    const token_obj = JSON.parse(tokens);
+    return token_obj?.accessToken || '';
+  }
   try {
-    const response = await axios.get(`${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`, Authorization_header(), {
-      responseType: 'blob',
-    });
-    //URL for the blob
-    const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
-    const link = document.createElement('a');
-    link.href = blobUrl;
-    link.download = documentName;
-    document.body.appendChild(link);
-    link.click();
-    window.URL.revokeObjectURL(blobUrl);
-    link.remove();
+    const response = await axios.get(
+      `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`,
+      {
+        headers: {
+          Authorization: `Bearer ${getAccessToken()}`,
+        },
+        responseType: 'blob',
+      }
+    );
+
+    if (response.data) {
+      const blob = new Blob([response.data], { type: response.headers['content-type'] });
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = documentName;
+      document.body.appendChild(link);
+      link.click();
+      window.URL.revokeObjectURL(blobUrl);
+      link.remove();
+    } else {
+      console.error('File download failed: No data in response');
+    }
   } catch (error) {
     console.error('Error downloading file:', error.message);
   }
 }
 function DocumentsTableBody({ data }) {
   const [newData, setNewData] = useState(null)
+  const [download, setDownload] = useState(false);
   const isDownload = useHasAccessToFeature("F029", "P000000006");
   const handleDocumentDownload = async (documentName) => {
+    setDownload(true);
     await downloadDocument(documentName);
   }
 
@@ -71,9 +97,14 @@ function DocumentsTableBody({ data }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             {isDownload ? (
-              <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
+              <TableCell className="document-table-cell" sx={{ ...cellLinkStyle, textAlign: "left" }}>
+                {row?.documentName && (<Tooltip title={download ? "download!" : "Download"}><CloudDownloadOutlinedIcon
+                  sx={{ cursor: 'pointer', marginRight: '8px', marginBottom: "-6px" }}
+                  onClick={() => handleDocumentDownload(row?.blobName)}
+                /></Tooltip>
+                )}
                 <a
-                  onClick={() => handleDocumentDownload(row?.originalDocumentName)}
+                  onClick={() => handleDocumentDownload(row?.blobName)}
                   style={{ color: "#00A398" }}
                   title={row?.documentName}
                 >
@@ -82,6 +113,11 @@ function DocumentsTableBody({ data }) {
                       ? `${row?.documentName.substring(0, 30)}...`
                       : row?.documentName}
                   </span>
+                  {/* <span
+                    style={scrollableTextStyle}
+                  >
+                    {row?.documentName || ""}
+                  </span> */}
                 </a>
               </TableCell>
             ) : (
@@ -89,6 +125,7 @@ function DocumentsTableBody({ data }) {
                 {row?.documentName.length > 30
                   ? `${row?.documentName.substring(0, 30)}...`
                   : row?.documentName}
+                {/* {row?.documentName || ""} */}
               </TableCell>
             )}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />

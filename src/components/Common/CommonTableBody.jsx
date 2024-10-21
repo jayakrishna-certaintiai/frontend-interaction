@@ -10,7 +10,7 @@ const styles = {
     borderLeft: "1px solid #ddd",
     textAlign: "left",
     fontSize: "13px",
-    py: 1,
+    py: 1.5,
   }
 };
 

@@ -20,7 +20,7 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
+function TimesheetTableBody({ data }) {
   return (
     <>
       <TableBody>
@@ -47,9 +47,6 @@ function TimesheetTableBody({ data, currentPage, itemsPerPage }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.uploadedOn) || ""}
             </TableCell>
-            {/* <TableCell sx={{ ...cellLinkStyle, color: "#00A398" }}>
-              <Link >{row?.uploadedBy || ""}</Link>
-            </TableCell> */}
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
               <Link>
                 <span style={{ color: "#FD5707", cursor: "pointer" }}>{row?.uploadedBy || ""}</span>
