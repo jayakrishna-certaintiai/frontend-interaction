@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
@@ -18,6 +18,7 @@ import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { HiFilter } from "react-icons/hi";
 import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
 import ContactFilters from "../../components/Contacts/ContactFilters";
+import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const tableData = {
   columns: [
@@ -100,19 +101,20 @@ function Timesheets(page, documentType = "", onApplyFilters) {
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+
   const [pinStates, setPinStates] = useState({
     "All Timesheets": false,
     "Recently Viewed": false,
   });
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);  // Only manage the drawer's open/close state here
+    setDrawerOpen(!drawerOpen);
     if (!drawerOpen) {
-      setFilterPanelOpen(true);  // Ensure the filter panel is opened when the drawer is opened
+      setFilterPanelOpen(true);
     }
   };
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
-    setDrawerOpen(false);  // Always close the drawer when the filter panel is closed
+    setDrawerOpen(false);
   };
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
@@ -149,11 +151,11 @@ function Timesheets(page, documentType = "", onApplyFilters) {
   const appliedFilters = {};
 
   if (timesheetFilterState.company) {
-    appliedFilters.Clients = timesheetFilterState.company;
+    appliedFilters.company = timesheetFilterState.company;
   }
 
   if (timesheetFilterState.accYear) {
-    appliedFilters.AccountingYear = timesheetFilterState.accYear;
+    appliedFilters.accYear = timesheetFilterState.accYear;
   }
 
   if (timesheetFilterState.totalhours && timesheetFilterState.totalhours[0] !== undefined) {
@@ -203,7 +205,7 @@ function Timesheets(page, documentType = "", onApplyFilters) {
     if (shouldFetchWithFiltersTimesheet) {
       let timesheetOptions = {
         ...(timesheetFilterState.companyId.length > 0 && {
-          client: timesheetFilterState.companyId,
+          company: timesheetFilterState.companyId,
         }),
         ...(timesheetFilterState.accountingYear.length > 0 && {
           accountingYear: timesheetFilterState.accountingYear,
@@ -221,22 +223,6 @@ function Timesheets(page, documentType = "", onApplyFilters) {
     }
   }, [currentState, Authorization_header]);
 
-  const clearFilters = () => {
-    if (page === "timesheets") {
-      setTimesheetFilterState({
-        companyId: [],
-        status: [],
-        uploadedBy: [],
-        accountingYear: [],
-        accYear: "",
-        company: "",
-        totalhours: [0, null],
-      });
-      onApplyFilters({});
-      triggerTimesheetClearFilters();
-      setIsTimesheetFilterApplied(false);
-    }
-  };
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
@@ -278,16 +264,20 @@ function Timesheets(page, documentType = "", onApplyFilters) {
   useEffect(() => {
     if (timesheets) {
       const filteredData = timesheets?.filter(
-        (task) =>
-          task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          // `${task?.month} ${task?.year}`
-          //   ?.toLowerCase()
-          //   ?.includes(search?.toLowerCase())
-          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+        (task) => {
+          return task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            // `${task?.month} ${task?.year}`
+            //   ?.toLowerCase()
+            //   ?.includes(search?.toLowerCase())
+            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            formattedDate(task?.uploadedOn)?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
@@ -372,6 +362,18 @@ function Timesheets(page, documentType = "", onApplyFilters) {
     }
   }, [pinStates]);
 
+  const countActiveFilters = () => {
+    let count = 0;
+
+    if (timesheetFilterState?.company?.length > 0 && timesheetFilterState.company[0] !== "ALL") count += 1;
+    if (timesheetFilterState?.accYear?.length > 0) count += 1;
+    if (timesheetFilterState?.uploadedBy?.length > 0) count += 1;
+    if (timesheetFilterState?.accountingYear?.length > 0) count += 1;
+    if (timesheetFilterState?.status?.some(phone => phone !== "")) count += 1;
+    if (timesheetFilterState?.totalhours?.some(count => count > 0)) count += 1;
+    return count;
+  };
+
   return (
     <>
       <Box
@@ -422,18 +424,38 @@ function Timesheets(page, documentType = "", onApplyFilters) {
               type={"upload"}
               clients={clientList}
             />
+            <CustomPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              changePage={handleChangePage}
+              changeItemsPerPage={handleChangeItemsPerPage}
+              minRows={20}
+            />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
-                  <HiFilter
-                    style={{
-                      ...styleConstants.filterDownloadStyle,
-                      marginTop: "-80px",
+                  <Badge
+                    badgeContent={countActiveFilters()}
+                    color="error"
+                    overlap="circular"
+                    sx={{
                       zIndex: 2,
-                      marginRight: "-10px"
+                      marginRight: "0px",
+                      '& .MuiBadge-badge': {
+                        minWidth: '10px',
+                        height: '16px',
+                        fontSize: '10px',
+                        paddingLeft: '5',
+                        transform: 'translate(25%, -25%)',
+                        backgroundColor: '#FD5707',
+                      },
                     }}
-                    onClick={handleFilterClick}
-                  />
+                  >
+                    <HiFilter
+                      style={styleConstants.filterDownloadStyle}
+                      onClick={handleFilterClick}
+                    />
+                  </Badge>
                 )}
               </Box>
               <Drawer
@@ -504,13 +526,13 @@ function Timesheets(page, documentType = "", onApplyFilters) {
                   </div>
                 )}
               </TableContainer>
-              <CustomPagination
+              {/* <CustomPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 changePage={handleChangePage}
                 changeItemsPerPage={handleChangeItemsPerPage}
                 minRows={20}
-              />
+              /> */}
             </Box>
           </Paper>
         )}

@@ -43,7 +43,7 @@ const styles = {
       height: "72.5%",
       display: "flex",
       flexDirection: "column",
-      marginTop: "11.5rem",
+      marginTop: "12.5rem",
       marginLeft: "20px",
       borderBottom: "1px solid #E4E4E4",
       borderTopLeftRadius: "20px",
@@ -64,8 +64,9 @@ const styles = {
     borderBottom: "1px solid #E4E4E4",
     borderTop: "1px solid #E4E4E4",
     px: 2,
-    height: "35px",
+    height: "45px",
     justifyContent: "space-between",
+    backgroundColor: "#ececec",
   },
   title: {
     fontWeight: "500",
@@ -73,6 +74,7 @@ const styles = {
     marginRight: '-2px',
     color: 'black',
     fontSize: '16px',
+    backgroundColor: "#ececec",
   },
   closeButton: {
     color: "#9F9F9F",
@@ -203,19 +205,19 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
     }));
   }, [company, employeeTitles, employeeRolesList, phones, phonesList, clientList, setContactFilterState]);
   useEffect(() => {
-   
+
   }, [contactFilterState])
 
 
-  useEffect(() => {
-    setContactFilterState(({
-      ...contactFilterState,
-      employeeTitles: [],
-      companyId: company,
-      company: [],
-      phones: [],
-    }));
-  }, [employeeTitles, company, phones]);
+  // useEffect(() => {
+  //   setContactFilterState(({
+  //     ...contactFilterState,
+  //     employeeTitles: [],
+  //     companyId: company,
+  //     company: [],
+  //     phones: [],
+  //   }));
+  // }, [employeeTitles, company, phones]);
 
   const fetchData = async () => {
     try {
@@ -359,13 +361,28 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
                                       ? showPhones
                                       : false
                               }
-                              onChange={() => {
+                              onChange={(e) => {
                                 if (field.label === "Account") {
-                                  setShowCompany((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowCompany(true);
+                                  } else {
+                                    setShowCompany(false);
+                                    setCompany([]);
+                                  }
                                 } else if (field.label === "Employee Title") {
-                                  setShowEmployeeTitles((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowEmployeeTitles(true);
+                                  } else {
+                                    setShowEmployeeTitles(false);
+                                    setEmployeeTitle([]);
+                                  }
                                 } else if (field.label === "Employee Contact") {
-                                  setShowPhones((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowPhones(true);
+                                  } else {
+                                    setShowPhones(false);
+                                    setPhones([]);
+                                  }
                                 }
                               }}
                               sx={{

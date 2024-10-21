@@ -1,6 +1,5 @@
-/******************************************************Company_Employees***************************************************************************/
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, Table, TableContainer } from "@mui/material";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -11,9 +10,27 @@ import ContactModal from "../Contacts/ContactModal";
 import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { Authorization_header } from "../../utils/helper/Constant";
+import SearchIcon from "@mui/icons-material/Search";
+
+const styleConstants = {
+  inputStyle: {
+    borderRadius: "20px",
+    width: "30%",
+    height: "40px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIconStyle: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+}
 
 const tableData = {
-  columns: ["Name", "Role", "Phone", "Email Address"],
+  columns: ["Employee Id","Employee Name", "Employee Title", "Employement Type", "Email Address"],
   rows: [
     {
       id: 1,
@@ -34,6 +51,35 @@ function CompanyContacts({
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState("");
+  const [sortField, setSortField] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
+
+  const handleSearchInputChange = (event) => {
+    setSearch(event?.target?.value);
+  }
+
+  useEffect(() => {
+    fetchCompanyContacts({ sortField, sortOrder });
+  }, [sortField, sortOrder])
+
+  useEffect(() => {
+    const filteredData = data?.filter(task => (
+      task?.firstName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.lastName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      (task?.firstName + " " + task?.lastName)?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.employeeTitle?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.phone?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.email?.toString().toLowerCase().includes(search?.toString().toLowerCase())
+    ))
+    setFilteredRows(filteredData);
+  }, [search, data])
+
+  const fetchSortParams = ({ sortField, sortOrder }) => {
+    setSortField(sortField);
+    setSortOrder(sortOrder);
+  };
 
   // const fetchCompanyData = async () => {
   //   try {
@@ -100,23 +146,37 @@ function CompanyContacts({
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
+
           {useHasAccessToFeature("F011", "P000000007") && (
-            <Button
-              sx={{
-                textTransform: "capitalize",
-                borderRadius: "20px",
-                backgroundColor: "#00A398",
-                color: "white",
-                mr: 2,
-                "&:hover": {
+            <>
+              <InputBase
+                type="text"
+                placeholder="Search..."
+                onChange={handleSearchInputChange}
+                startAdornment={
+                  <InputAdornment position="start">
+                    <SearchIcon sx={styleConstants.searchIconStyle} />
+                  </InputAdornment>
+                }
+                sx={styleConstants.inputStyle}
+              />
+              <Button
+                sx={{
+                  textTransform: "capitalize",
+                  borderRadius: "20px",
                   backgroundColor: "#00A398",
-                },
-              }}
-              onClick={() => setModalOpen(!modalOpen)}
-            >
-              <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-              New Employee
-            </Button>
+                  color: "white",
+                  mr: 2,
+                  "&:hover": {
+                    backgroundColor: "#00A398",
+                  },
+                }}
+                onClick={() => setModalOpen(!modalOpen)}
+              >
+                <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
+                New Employee
+              </Button>
+            </>
           )}
           <ContactModal
             open={modalOpen}
@@ -135,8 +195,8 @@ function CompanyContacts({
           }}
         >
           <Table aria-label="simple table" stickyHeader>
-            <MiniTableHeader tableData={tableData} />
-            <CompanyDetailsTableBody filledRows={data} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
+            <CompanyDetailsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>
       </Box>

@@ -4,7 +4,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { Box, Button, Tooltip, Typography } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useMemo, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { GoDownload } from "react-icons/go";
 import { BaseURL } from "../../constants/Baseurl";
@@ -12,7 +12,7 @@ import { PortfolioContext } from "../../context/PortfolioContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import NewInteractionModal from "./NewInteractionModal";
 import { Authorization_header } from "../../utils/helper/Constant";
 // import NewInteractionModal from "../Activity/NewInteractionModal";
@@ -47,8 +47,13 @@ const styles = {
     textTransform: "capitalize",
   },
   appleSpan: {
-    fontSize: "13px",
+    fontSize: "17px",
     color: "#00A398",
+  },
+  appleSpan2: {
+    fontSize: "20px",
+    color: "#FD5707",
+    padding: 10,
   },
   appleIncTypography: {
     display: "flex",
@@ -72,7 +77,7 @@ const styles = {
   buttonGroup: {
     display: "flex",
     alignItems: "center",
-    mt: -3,
+    mt: -0,
     p: 1,
   },
   buttonStyle: {
@@ -97,10 +102,30 @@ const styles = {
     color: "#FD5707",
     marginRight: "5px",
   },
+
+  itemBox: (isSelected) => ({
+    // display: "flex",
+    // flexDirection: "column",
+    // p: 1,
+    // backgroundColor: isSelected ? "rgba(0, 163, 152, 0.1)" : "white",
+    // borderBottom: "1px solid #E4E4E4",
+    // cursor: "pointer",
+  }),
+  companyTypography: {
+    fontWeight: 600,
+  },
+  detailBox: {
+    justifyContent: "space-between",
+    display: "flex",
+  },
+  detailText: {
+    fontSize: "13px",
+  },
 };
 
 function InfoboxHeader({
   head,
+  head1,
   page,
   projectId,
   comId,
@@ -108,6 +133,7 @@ function InfoboxHeader({
   relatedTo,
   relationName,
   relationId,
+  data, fieldMapping, onItemSelected
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
@@ -216,21 +242,64 @@ function InfoboxHeader({
     navigate(`/portfolios`);
   };
 
+  const [searchParams] = useSearchParams();
+  const companyId = searchParams.get("companyId");
+
+  // Calculate the initial index with useMemo
+  const initialIndex = useMemo(() => {
+    return data?.findIndex((item) => item?.companyId === companyId) ?? 0;
+  }, [data, companyId]);
+
+  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+
+  useEffect(() => {
+    setSelectedIndex(initialIndex);
+  }, [initialIndex]);
+
+  const handleSelect = (index) => {
+    setSelectedIndex(index);
+  };
+
+  useEffect(() => {
+    if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
+      onItemSelected(data[selectedIndex]);
+    }
+  }, [selectedIndex, onItemSelected, data]);
+
   return (
     <>
+      {data?.map((item, index) => (
+        <Box
+          sx={styles.itemBox(selectedIndex === index)}
+          key={index}
+          onClick={() => handleSelect(index)}
+        >
+          {/* <Typography sx={styles.companyTypography}>
+            {item[fieldMapping.Field0] || ""}
+          </Typography>
+          <Box sx={styles.detailBox}>
+            <span style={styles.detailText}>
+              {item[fieldMapping.Field1] || ""}
+            </span>
+            <span style={styles.detailText}>
+              {item[fieldMapping.Field2] || ""}
+            </span>
+          </Box> */}
+        </Box>
+      ))}
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
             {page === "companies" ? "Accounts" : page}{" "}
             <ChevronRightIcon sx={{ fontSize: "17px" }} />
-            <span style={styles.appleSpan}>{head}</span>
-          </Typography>
-          <Typography sx={{ ...styles.appleIncTypography, color: "#00A398" }}>
-            {projectId && (
-              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
-            )}
-            {head}
-            {/* <ThemeProvider theme={theme}>
+            <span style={styles.appleSpan}>{head} {" "}-</span>
+
+            <span style={styles.appleSpan2}>
+              {projectId && (
+                <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+              )}
+              {head1}
+              {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
                 <Tooltip
@@ -241,7 +310,25 @@ function InfoboxHeader({
                 </Tooltip>
               )}
             </ThemeProvider> */}
+            </span>
           </Typography>
+          {/* <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
+            {projectId && (
+              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+            )}
+            {head1}
+            <ThemeProvider theme={theme}>
+
+              {page === "companies" && (
+                <Tooltip
+                  title="Portfolio"
+                  onClick={() => RedirectToPortfolio(data)}
+                >
+                  <BusinessCenterIcon sx={styles.lanIcon} />
+                </Tooltip>
+              )}
+            </ThemeProvider>
+          </Typography> */}
         </Box>
         <Box sx={styles.buttonGroup}>
           {/* {page === "projects" && (

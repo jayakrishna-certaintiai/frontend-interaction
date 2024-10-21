@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
 import { Box, Checkbox, CircularProgress, InputAdornment, InputBase, InputLabel, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow } from '@mui/material';
+import ProjectTableCell from '../Common/ProjectTableCell';
 
 const styles = {
     flexBoxItem: {
@@ -136,12 +137,20 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
     useEffect(() => {
         if (projects) {
             const trimmedSearch = search.trim();
-        
+
             const filteredData = projects.filter((task) =>
                 task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.Code?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.interactionsIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.surveyCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task?.projectName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.spocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.projectCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.sendTo?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.oldSpocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.previousSpocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.previousSpocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
+                task.oldSpocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
                 task.spocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
             setFilteredProjects(filteredData)
@@ -217,7 +226,25 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    {updatePurpose.slice(0, -1)} Name
+                                    Project Id
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Project Name
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Project Code
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -300,7 +327,9 @@ const SpocSelectProjectModal = ({ projects, handleSelectProjects, handleSelectAl
                                         <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>
                                             {(newRow?.Code || "")}
                                         </TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", color: "#00A398", }}>{(newRow?.projectId || "")}</TableCell>
                                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", color: "#00A398", }}>{(newRow?.projectName || "")}</TableCell>
+                                        <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
                                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>{newRow?.spocName}</TableCell>
                                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", color: "#FD5707" }}>{newRow?.spocEmail}</TableCell>
                                         <TableCell sx={styles?.cellStyle}>{(newRow?.previousSpocName || "")}</TableCell>

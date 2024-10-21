@@ -29,8 +29,6 @@ const layoutBoxStyle = {
   gap: "20px",
 };
 
-
-
 function Companies() {
   const { pinnedObject } = usePinnedData();
   const [data, setData] = useState(null);
@@ -54,19 +52,19 @@ function Companies() {
 
   useEffect(() => {
     const shouldFetchWithFiltersClient =
-      clientFilters.billingCountry.length > 0 ||
-      clientFilters.emails.length > 0 ||
-      clientFilters.phones.length > 0;
+      clientFilters.billingCountry?.length > 0 ||
+      clientFilters.emails?.length > 0 ||
+      clientFilters.phones?.length > 0;
 
     if (shouldFetchWithFiltersClient) {
       let clientOptions = {
-        ...(clientFilters.billingCountry.length > 0 && {
+        ...(clientFilters.billingCountry?.length > 0 && {
           billingCountry: clientFilters.billingCountry,
         }),
-        ...(clientFilters.emails.length > 0 && {
+        ...(clientFilters.emails?.length > 0 && {
           emails: clientFilters.emails,
         }),
-        ...(clientFilters.phones.length > 0 && {
+        ...(clientFilters.phones?.length > 0 && {
           phones: clientFilters.phones,
         }),
         ...(clientFilters.projectsCount && {

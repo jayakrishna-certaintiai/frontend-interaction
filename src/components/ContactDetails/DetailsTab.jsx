@@ -23,6 +23,7 @@ const styles = {
     margin: "auto",
     maxWidth: "90%",
     width: 700,
+    height: 500,
   },
   titleStyle: {
     borderBottom: "1px solid #E4E4E4",
@@ -59,7 +60,8 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     borderBottom: "1px solid #E4E4E4",
-    width: "80%"
+    width: "80%",
+    height: 300
   },
   flexBoxItem: {
     display: "flex",

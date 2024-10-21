@@ -3,7 +3,7 @@ import {
   Paper,
 } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import CaseInfoboxHeader from "../../components/Cases/CasesInfoboxHeader";
 import CaseInfoboxTable from "../../components/Cases/CasesInfoboxTable";
@@ -18,16 +18,23 @@ import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction"
 import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
+import { use } from "marked";
+import { useLocation } from "react-router-dom";
+import { ProjectContext } from "../../context/ProjectContext";
+import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
+import toast, { Toaster } from "react-hot-toast";
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
-  const { detailedCase, getCaseOnLanding } = useContext(CaseContext);
+  const { detailedCase, getCaseOnLanding, getCaseById, handleSelectedCase } = useContext(CaseContext);
   const [data, setData] = useState(null);
   const { fetchUserDetails } = useContext(FilterListContext);
   const [selectedTab, setSelectedTab] = useState("Details");
   const [showSurveysListing, setShowSurveysListing] = React.useState("true");
   const [selectedSurveyId, setSelectedSurveyId] = React.useState(null);
   const [selectedSummaryId, setSelectedSummaryId] = React.useState(null);
+  const { getProjects, projectFilterState } = useContext(ProjectContext);
+
   const handleSelectedSummaryId = (id) => {
     setSelectedSummaryId(id);
   }
@@ -41,6 +48,7 @@ function CaseDetails() {
   });
   const [currencySymbol, setCurrencySymbol] = useState();
   const [currency, setCurrency] = useState();
+  const location = useLocation();
 
   const arr = [
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
@@ -48,6 +56,19 @@ function CaseDetails() {
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Project Interactions", isAuth: useHasAccessToFeature("F035", "P000000003") },
   ];
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const caseId = params.get("caseId");
+
+    if (caseId) {
+      getCaseById(caseId).then((caseData) => {
+        if (caseData) {
+          handleSelectedCase(caseData);
+        }
+      });
+    }
+  }, [location.search]);
 
   useEffect(() => {
     setSelectedTab("Projects");
@@ -130,10 +151,33 @@ function CaseDetails() {
     }
   }, [pinStates]);
 
+  const appliedFilters = {
+    Clients: projectFilterState.company,
+    Projects: projectFilterState.project,
+    AccountingYear: projectFilterState.accYear,
+    SpocName: projectFilterState.spocName,
+    SpocEmail: projectFilterState.SpocEmail,
+    MinTotalExpense: projectFilterState.totalefforts ? projectFilterState.totalefforts[0] : null,
+    MaxTotalExpense: projectFilterState.totalefforts ? projectFilterState.totalefforts[1] : null,
+    MinRnDExpense: projectFilterState.rndExpense ? projectFilterState.rndExpense[0] : null,
+    MaxRnDExpense: projectFilterState.rndExpense ? projectFilterState.rndExpense[1] : null,
+    MinRnDPotential: projectFilterState.rndPotential ? projectFilterState.rndPotential[0] : null,
+    MaxRnDPotential: projectFilterState.rndPotential ? projectFilterState.rndPotential[1] : null,
+  };
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      getProjects(filters);
+    } else {
+      toast.error("Please select at least one filter.");
+    }
+  };
+
+
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1 }}
       >
         <Box
           sx={{
@@ -147,7 +191,7 @@ function CaseDetails() {
             sx={{
               boxShadow: "0px 3px 6px #0000001F",
               borderRadius: "20px",
-              mb: 1,
+              mb: 0,
             }}
           >
             <CaseInfoboxHeader
@@ -158,7 +202,7 @@ function CaseDetails() {
             />
             <CaseInfoboxTable info={data} currencySymbol={currencySymbol} currency={currency} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: 2 }}>
+          <Box sx={{ display: "flex", gap: "20px", mb: 1, mt: 1 }}>
             <Paper
               sx={{
                 borderRadius: "20px",
@@ -175,28 +219,33 @@ function CaseDetails() {
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Projects" && (
                   <CaseProjectsTab company={detailedCase?.companyId} currencySymbol={currencySymbol} currency={currency} />
-
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Technical Summary" && (
-                  <TechnicalSummary usedfor={'case'} caseId={detailedCase?.caseId} />
+                  <TechnicalSummary usedfor={'case'}
+                    caseId={detailedCase?.caseId}
+                    onApplyFilters={applyFiltersAndFetch}
+                    appliedFilters={appliedFilters} />
                 )}
               {useHasAccessToFeature("F035", "P000000003") &&
                 selectedTab === "Project Interactions" && (
-                  <Interaction usedfor={'case'} caseId={detailedCase?.caseId} />
+                  <Interaction usedfor={'case'}
+                    caseId={detailedCase?.caseId}
+                    onApplyFilters={applyFiltersAndFetch}
+                    appliedFilters={appliedFilters}
+                  />
                 )}
               {selectedTab === "Surveys" && (
                 showSurveysListing ?
                   <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
                   <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
               )}
-
             </Paper>
           </Box>
         </Box>
       </Box>
-         
-     
+
+
     </>
   );
 }

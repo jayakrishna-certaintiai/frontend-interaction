@@ -21,6 +21,7 @@ import MainPanelHeader from "../../components/Common/MainPanelHeader";
 import TimesheetProject from "../../components/Timesheets/TimesheetProject";
 import TimesheetTask from "../../components/Timesheets/MainPanel/TimesheetTask";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import { ProjectContext } from "../../context/ProjectContext";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -37,6 +38,8 @@ function TimesheetDetails() {
     setCurrentState,
     currentState,
   } = useContext(TimesheetContext);
+  const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied,
+    loading } = useContext(ProjectContext);
   const [Tsdata, setTsData] = useState(null);
   const [data, setData] = useState(null);
   const [searchInput, setSearchInput] = useState("");
@@ -58,6 +61,8 @@ function TimesheetDetails() {
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
+
+
 
   useEffect(() => {
     const fetchData = async () => {
@@ -139,16 +144,27 @@ function TimesheetDetails() {
     appliedFilters.Clients = timesheetFilterState.company;
   }
 
-  if (timesheetFilterState.monthName) {
-    appliedFilters.Month = timesheetFilterState.monthName;
+  if (timesheetFilterState.timesheetId) {
+    appliedFilters.timesheetId = timesheetFilterState.timesheetId;
+  }
+  if (timesheetFilterState.projectNames) {
+    appliedFilters.projectNames = timesheetFilterState.projectNames;
+  }
+  if (timesheetFilterState.projectCodes) {
+    appliedFilters.projectCodes = timesheetFilterState.projectCodes;
+  }
+  if (timesheetFilterState.spocName) {
+    appliedFilters.spocName = timesheetFilterState.spocName;
+  }
+  if (timesheetFilterState.spocEmail) {
+    appliedFilters.spocEmail = timesheetFilterState.spocEmail;
+  }
+  if (timesheetFilterState.totalExpense && timesheetFilterState.totalExpense[0] < 0) {
+    appliedFilters.minTotalExpense = timesheetFilterState.totalExpense[0];
   }
 
-  if (timesheetFilterState.nonRnDHours && timesheetFilterState.nonRnDHours[0] < 0) {
-    appliedFilters.MinimumNonRnDHours = timesheetFilterState.nonRnDHours[0];
-  }
-
-  if (timesheetFilterState.nonRnDHours && timesheetFilterState.nonRnDHours[1] > 2000000) {
-    appliedFilters.MaximumNonRnDHours = timesheetFilterState.nonRnDHours[1];
+  if (timesheetFilterState.totalExpense && timesheetFilterState.totalExpense[1] > 2000000) {
+    appliedFilters.maxTotalExpense = timesheetFilterState.totalExpense[1];
   }
 
   if (timesheetFilterState.rnDHours && timesheetFilterState.rnDHours[0] < 0) {
@@ -174,9 +190,6 @@ function TimesheetDetails() {
   if (timesheetFilterState.reconciledHours && timesheetFilterState.reconciledHours[1] > 2000000) {
     appliedFilters.MaximumReconciledHours = timesheetFilterState.reconciledHours[1];
   }
-
-
-
   useEffect(() => {
     setCurrentState(
       pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
@@ -185,13 +198,13 @@ function TimesheetDetails() {
 
   useEffect(() => {
     const shouldFetchWithFiltersTimesheet =
-      timesheetFilterState.companyId.length > 0;
+      timesheetFilterState.companyId?.length > 0;
     if (shouldFetchWithFiltersTimesheet) {
       let timesheetOptions = {
-        ...(timesheetFilterState.companyId.length > 0 && {
+        ...(timesheetFilterState.companyId?.length > 0 && {
           client: timesheetFilterState.companyId,
         }),
-        ...(timesheetFilterState.month.length > 0 && {
+        ...(timesheetFilterState.month?.length > 0 && {
           month: timesheetFilterState.month,
         }),
         ...(timesheetFilterState.nonRnDHours && {
@@ -318,9 +331,9 @@ function TimesheetDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1.5 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             boxShadow: "0px 3px 6px #0000001F",
             display: "flex",
@@ -362,11 +375,11 @@ function TimesheetDetails() {
               page={"timesheet"}
             />
           </Box>
-        </Paper>
+        </Paper> */}
 
         <Box
           sx={{
-            width: "77%",
+            width: "110%",
             display: "flex",
             flexDirection: "column",
             overflowX: "hidden",
@@ -380,52 +393,60 @@ function TimesheetDetails() {
             }}
           >
             <TimesheetInfoboxHeader
-              head={data?.timesheetIdentifier}
-              data={data}
+              head1={data?.timesheetIdentifier}
+              head={data?.originalFileName}
               downloadPermission={isDownload}
               uploadPermission={isReUpload}
+              data={filteredData}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              page={"timesheet"}
             />
             <TimesheetInfoboxTable info={data} />
           </Paper>
-          <Paper
-            sx={{
-              boxShadow: "0px 3px 6px #0000001F",
-              borderRadius: "20px 20px 3px 3px",
-              mb: 3,
-            }}
-          >
-            <PanelHeader
-              data={data}
-              onSearchInput={handleSearchInput}
-              searchPermission={isSearchTask}
-            />
-            <MainPanelHeader
-              arr={arr}
-              first={arr?.[0]?.name}
-              onSelectedChange={handleSelectedTab}
-              selectedTab={selectedTab}
-            />
-            {useHasAccessToFeature("F024", "P000000008") &&
-              selectedTab === "Projects" && (
-                <>
-                  <TimesheetProject
-                    timesheetId={data?.timesheetId}
-                    search={searchInput}
-                  />
-                </>
-              )}
-            {useHasAccessToFeature("F024", "P000000008") &&
-              selectedTab === "Tasks" && (
-                <>
-                  <TimesheetTask
-                    data={data}
-                    timesheetId={data?.timesheetId}
-                    searchInput={searchInput}
-                    timesheets={timesheets}
-                  />
-                </>
-              )}
-          </Paper>
+          <Box sx={{ display: "flex", gap: "10px", mt: -1.5 }}>
+            <Paper
+              sx={{
+                borderRadius: "20px",
+                width: "100%",
+                boxShadow: "0px 3px 6px #0000001F",
+              }}
+            >
+              <PanelHeader
+                data={data}
+                onSearchInput={handleSearchInput}
+                searchPermission={isSearchTask}
+              />
+              <MainPanelHeader
+                arr={arr}
+                first={arr?.[0]?.name}
+                onSelectedChange={handleSelectedTab}
+                selectedTab={selectedTab}
+              />
+              {useHasAccessToFeature("F024", "P000000008") &&
+                selectedTab === "Projects" && (
+                  <>
+                    <TimesheetProject
+                      timesheetId={data?.timesheetId}
+                      search={searchInput}
+                      onApplyFilters={applyFiltersAndFetch}
+                      appliedFilters={appliedFilters}
+                    />
+                  </>
+                )}
+              {useHasAccessToFeature("F024", "P000000008") &&
+                selectedTab === "Tasks" && (
+                  <>
+                    <TimesheetTask
+                      data={data}
+                      timesheetId={data?.timesheetId}
+                      searchInput={searchInput}
+                      timesheets={timesheets}
+                    />
+                  </>
+                )}
+            </Paper>
+          </Box>
         </Box>
       </Box>
     </>

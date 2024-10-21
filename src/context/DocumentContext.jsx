@@ -46,11 +46,40 @@ export const DocumentProvider = ({ children }) => {
   }
 
   const getDocumentsSortParams = ({ sortField, sortOrder }) => {
-    setSortPrams({ sortField, sortOrder });
+    switch (sortField) {
+      case "Document Name":
+        sortField = "documentName";
+        break;
+      case "Account":
+        sortField = "companyName";
+        break;
+      case "Category":
+        sortField = "documentType";
+        break;
+      case "R&D Potential (%)":
+        sortField = "rd_score";
+        break;
+      case "Status":
+        sortField = "aistatus";
+        break;
+      case "Project Name":
+        sortField = "projectName";
+        break;
+      case "Uploaded On":
+        sortField = "createdTime";
+        break;
+      case "Uploaded By":
+        sortField = "createdBy";
+        break;
+      default:
+        sortField = null;
+    }
+    setSortPrams({ sortField: sortField, sortOrder: sortOrder });
   }
 
   useEffect(() => {
     // getDocuments();
+
     fetchDocuments(documentFilterOption);
   }, [sortParams])
 
@@ -133,8 +162,6 @@ export const DocumentProvider = ({ children }) => {
   };
 
   const fetchDocuments = async (options = {}) => {
-
-
     setDocumentFilterOption(options);
     const queryParams = new URLSearchParams();
     setIsDocFilterApplied(!!JSON.stringify(options));
@@ -145,44 +172,41 @@ export const DocumentProvider = ({ children }) => {
     }
     else if (options.relatedTo === "projects") {
       queryParams.append("projectIds", JSON.stringify([options.relationId]));
-    } else {
-      // Add other filters for non-client related queries
-      if (options.companyId && options.companyId.length > 0)
-        queryParams.append("companyIds", JSON.stringify(options.companyId));
+    }
+    // Add other filters for non-client related queries
+    if (options.companyId && options.companyId.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-      if (options.projectId && options.projectId.length > 0)
-        queryParams.append("projectIds", JSON.stringify(options.projectId));
+    if (options.projectId && options.projectId.length > 0)
+      queryParams.append("projectIds", JSON.stringify(options.projectId));
 
-      if (options.documentType || options.documentType?.length > 0)
-        queryParams.append(
-          "documentType",
-          JSON.stringify(options.documentType)
-        );
-      if (options.status || options.status?.length > 0)
-        queryParams.append(
-          "status",
-          JSON.stringify(options.status)
-        );
-      if (options.uploadedBy || options.uploadedBy?.length > 0)
-        queryParams.append(
-          "uploadedBy",
-          JSON.stringify(options.uploadedBy)
-        );
-      if (options.minRnDPotential != null) {
-        queryParams.append("minRnDPotential", options.minRnDPotential);
-      }
-
-      if (options.maxRnDPotential != null) {
-        queryParams.append("maxRnDPotential", options.maxRnDPotential);
-
-      }
-      options?.sortField?.length && queryParams.append("sortField", options.sortField);
-      options?.sortOrder?.length && queryParams.append("sortOrder", options.sortOrder);
-      sortParams?.sortField && queryParams.append("sortField", sortParams.sortField);
-      sortParams?.sortOrder && queryParams.append("sortOrder", sortParams.sortOrder);
-      // company && queryParams.append("company", company);
+    if (options.documentType && options.documentType?.length > 0)
+      queryParams.append(
+        "documentType",
+        JSON.stringify(options.documentType)
+      );
+    if (options.status || options.status?.length > 0)
+      queryParams.append(
+        "status",
+        JSON.stringify(options.status)
+      );
+    if (options.uploadedBy || options.uploadedBy?.length > 0)
+      queryParams.append(
+        "uploadedBy",
+        JSON.stringify(options.uploadedBy)
+      );
+    if (options.minRnDPotential != null) {
+      queryParams.append("minRnDPotential", options.minRnDPotential);
     }
 
+    if (options.maxRnDPotential != null) {
+      queryParams.append("maxRnDPotential", options.maxRnDPotential);
+
+    }
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
     // Additional filtering conditions can be added here as needed
     if (options.documentId) queryParams.append("documentId", options.documentId);
     if (options.relatedTo && options.relatedTo !== "clients") queryParams.append("relatedTo", options.relatedTo);
@@ -203,7 +227,6 @@ export const DocumentProvider = ({ children }) => {
     try {
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
-
       setDocuments(response?.data?.data?.list);
       setDocumentFilterFields(response?.data?.data?.appliedFilter);
       setDocumentSortFields(response?.data?.data?.appliedSort);

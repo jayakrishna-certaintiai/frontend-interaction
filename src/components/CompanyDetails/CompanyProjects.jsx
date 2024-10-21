@@ -1,11 +1,30 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, Table, TableContainer } from "@mui/material";
-import React, { useState } from "react";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import ProjectModal from "../Projects/ProjectModal";
 import CompanyProjectsTableBody from "./CompanyProjectsTableBody";
+import SearchIcon from "@mui/icons-material/Search";
+import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
+
+const styleConstants = {
+  inputStyle: {
+    borderRadius: "20px",
+    width: "30%",
+    height: "40px",
+    border: "1px solid #9F9F9F",
+    mr: 2,
+  },
+  searchIconStyle: {
+    color: "#9F9F9F",
+    ml: "3px",
+    mr: "-3px",
+    width: "20px",
+    height: "20px",
+  },
+}
 
 const tableData = {
   columns: [
@@ -40,9 +59,41 @@ function CompanyProjects({
   fetchCompanyProjects,
 }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [filteredRows, setFilteredRows] = useState([]);
+  const [sortField, setSortField] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
+
+  useEffect(() => {
+    const filteredData = data?.filter(task => (
+      task?.projectName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.projectId?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.phone?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.spocName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      formatFyscalYear(task?.accountingYear)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
+    ))
+    setFilteredRows(filteredData);
+  }, [search, data])
+
+  const handleSearchInputChange = (event) => {
+    setSearch(event?.target?.value);
+  }
+
+  useEffect(() => {
+    fetchCompanyProjects({ sortField, sortOrder });
+  }, [sortField, sortOrder])
 
   const handleModalClose = () => {
     setModalOpen(false);
+  };
+
+  const fetchSortParams = ({ sortField, sortOrder }) => {
+    setSortField(sortField);
+    setSortOrder(sortOrder);
   };
 
   return (
@@ -61,7 +112,19 @@ function CompanyProjects({
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
           />
+          <InputBase
+            type="text"
+            placeholder="Search..."
+            onChange={handleSearchInputChange}
+            startAdornment={
+              <InputAdornment position="start">
+                <SearchIcon sx={styleConstants.searchIconStyle} />
+              </InputAdornment>
+            }
+            sx={styleConstants.inputStyle}
+          />
           {useHasAccessToFeature("F013", "P000000007") && (
+
             <Button
               sx={{
                 textTransform: "capitalize",
@@ -93,16 +156,13 @@ function CompanyProjects({
             width: "100%",
             overflowX: "auto",
             maxHeight: "50vh",
-            // scrollbarWidth: "none",
-            // msOverflowStyle: "none",
-            // "&::-webkit-scrollbar": {
-            //   display: "none",
-            // },
           }}
         >
           <Table stickyHeader aria-label="simple table">
-            <MiniTableHeader tableData={tableData} />
-            <CompanyProjectsTableBody filledRows={data} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
+            <CompanyProjectsTableBody filledRows={filteredRows}
+              fetchCompanyProjects={fetchCompanyProjects}
+            />
           </Table>
         </TableContainer>
       </Box>

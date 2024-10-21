@@ -54,7 +54,7 @@ const styles = {
       height: "72.5%",
       display: "flex",
       flexDirection: "column",
-      marginTop: "12.6rem",
+      marginTop: "13.9rem",
       marginLeft: "20px",
       borderBottom: "1px solid #E4E4E4",
       borderTopLeftRadius: "20px",
@@ -75,8 +75,9 @@ const styles = {
     borderBottom: "1px solid #E4E4E4",
     borderTop: "1px solid #E4E4E4",
     px: 2,
-    height: "35px",
+    height: "45px",
     justifyContent: "space-between",
+    backgroundColor: "#ececec",
   },
   title: {
     fontWeight: "500",
@@ -85,6 +86,7 @@ const styles = {
     color: 'black',
     fontSize: '16px',
     position: "sticky",
+    backgroundColor: "#ececec",
   },
   closeButton: {
     color: "#9F9F9F",
@@ -186,7 +188,11 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const [projectsCountError, setProjectsCountError] = useState('');
+  const [projectsCountError2, setProjectsCountError2] = useState('');
+  const [projectsCountError3, setProjectsCountError3] = useState('');
   const [positiveNumberError, setPositiveNumberError] = useState('');
+  const [positiveNumberError2, setPositiveNumberError2] = useState('');
+  const [positiveNumberError3, setPositiveNumberError3] = useState('');
   const { clientList } = useContext(FilterListContext);
   const [showTotalExpense, setShowTotalExpense] = useState(false);
   const [showRnDExpense, setShowRnDExpense] = useState(false);
@@ -218,11 +224,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   const handleFilterChange = ({ field, scale }) => (event, newValue) => {
     const value = newValue ?? event.target.value;
 
-    if (value < 0) {
-      setPositiveNumberError("Only positive num.");
-    } else {
-      setPositiveNumberError("");
-    }
     setProjectFilterState((prev) => {
       if (scale === "min" || scale === "max") {
         const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
@@ -232,10 +233,44 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
         const minValue = parseFloat(updatedField[0]);
         const maxValue = parseFloat(updatedField[1]);
 
-        if (minValue && maxValue && minValue > maxValue) {
-          setProjectsCountError("Max should be greater than Min");
-        } else {
+        // Reset error states initially
+        if (field === "totalExpense") {
           setProjectsCountError('');
+          setPositiveNumberError('');
+        }
+        if (field === "rndExpense") {
+          setProjectsCountError2('');
+          setPositiveNumberError2('');
+        }
+        if (field === "rndPotential") {
+          setProjectsCountError3('');
+          setPositiveNumberError3('');
+        }
+
+        // Check for negative values first
+        if (value < 0) {
+          if (field === "totalExpense") {
+            setPositiveNumberError("Only positive num");
+          }
+          if (field === "rndExpense") {
+            setPositiveNumberError2("Only positive num");
+          }
+          if (field === "rndPotential") {
+            setPositiveNumberError3("Only positive num");
+          }
+        } else {
+          // Only check min/max validation if both values are non-negative
+          if (minValue && maxValue && minValue > maxValue) {
+            if (field === "totalExpense") {
+              setProjectsCountError("Max should be greater than Min");
+            }
+            if (field === "rndExpense") {
+              setProjectsCountError2("Max should be greater than Min");
+            }
+            if (field === "rndPotential") {
+              setProjectsCountError3("Max should be greater than Min");
+            }
+          }
         }
 
         return {
@@ -249,77 +284,30 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
         };
       }
     });
-
   };
-  // const handleFilterChange = (field) => (event, newValue) => {
-  //   const value = newValue ?? event?.target?.value;
-  //   setProjectFilterState({
-  //     ...projectFilterState,
-  //     [field]: value,
-  //   });
-  // };
-
-
   useEffect(() => {
+    // Update companyId and company
+    const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
+
+    // Update spocNameId and spocEmailId
+    const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
+    const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
+    const updatedAccountingYearId = accountingYearList?.find((proj) => proj?.name === accYear)?.accYearId;
+
     setProjectFilterState(prev => ({
       ...prev,
-      companyId: Array.isArray(company) ? company.map(c => c.companyId) : undefined,
+      companyId: updatedCompanyId,
       company,
+      spocNameId: [updatedSpocNameId],
+      spocName,
+      spocEmailId: [updatedSpocEmailId],
+      spocEmail,
+      accYearId: [updatedAccountingYearId],
+      accYear,
     }));
-  }, [company, clientList]);
-
-  useEffect(() => {
-
-  }, [projectFilterState])
-
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      spocNameId: [
-        spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId,
-      ],
-      spocName: spocName,
-    });
-  }, [company, spocName]);
-
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      spocEmailId: [
-        spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId,
-      ],
-      spocEmail: spocEmail,
-    });
-  }, [company, spocEmail]);
-
-  useEffect(() => {
-    setProjectFilterState({
-      ...projectFilterState,
-      companyId: [],
-      company: [],
-      accountingYear: accYear === "" ? [] : [accYear],
-      accYear: accYear,
-      spocEmail: [],
-      spocName: [],
-    });
-  }, [accYear, spocName, spocEmail]);
+  }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
 
   const fetchProjectsList = async () => {
-    // let url;
-    // if (projectFilterState.companyId?.length > 0) {
-    //   url = `${BaseURL}/api/v1/project/get-projects-filter-values?companyIds=${JSON.stringify(
-    //     projectFilterState.companyId
-    //   )}`;
-    // } else {
-    //   url = `${BaseURL}/api/v1/project/get-projects-filter-values`;
-    // }
-
-    // try {
-    //   const response = await axios.get(url);
-    //   // setEmailList(response?.data?.data);
-    // } catch (error) {
-    //   console.error(error);
-    // }
     try {
       const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
       const response = await axios.get(url, Authorization_header());
@@ -336,12 +324,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     fetchProjectsList();
   }, [projectFilterState.companyIds]);
 
-  // useEffect(() => {
-  //   setProjectFilterState({
-  //     ...projectFilterState,
-  //     sortOrder: sortOrder,
-  //   })
-  // }, [sortOrder]);
   useEffect(() => {
     if (clearProjectFilterTrigger) {
       setCompany([]);
@@ -436,7 +418,11 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       rndPotential: [0, null],
     });
     setPositiveNumberError('');
+    setPositiveNumberError2('');
+    setPositiveNumberError3('');
     setProjectsCountError('');
+    setProjectsCountError2('');
+    setProjectsCountError3('');
     onApplyFilters({});
     triggerProjectClearFilters();
     setIsProjectFilterApplied(false);
@@ -537,21 +523,65 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                                               ? showRnDPotential
                                               : false
                               }
-                              onChange={() => {
+                              onChange={(e) => {
                                 if (field.label === "Account") {
-                                  setShowCompany((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowCompany(true);
+                                  } else {
+                                    setShowCompany(false);
+                                    setCompany([]);
+                                  }
                                 } else if (field.label === "Fiscal year") {
-                                  setShowAccountingYear((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowAccountingYear(true);
+                                  } else {
+                                    setShowAccountingYear(false);
+                                    setAccYear([]);
+                                  }
                                 } else if (field.label === "SPOC Name") {
-                                  setShowSpocName((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowSpocName(true);
+                                  } else {
+                                    setShowSpocName(false);
+                                    setSpocName([]);
+                                  }
                                 } else if (field.label === "SPOC Email") {
-                                  setShowSpocEmail((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowSpocEmail(true);
+                                  } else {
+                                    setShowSpocEmail(false);
+                                    setSpocEmail([]);
+                                  }
                                 } else if (field.label === "Total Expense") {
-                                  setShowTotalExpense((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowTotalExpense(true);
+                                  } else {
+                                    setShowTotalExpense(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      totalExpense: [0, null],
+                                    }));
+                                  }
                                 } else if (field.label === "R&D Expense") {
-                                  setShowRnDExpense((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowRnDExpense(true);
+                                  } else {
+                                    setShowRnDExpense(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      rndExpense: [0, null],
+                                    }));
+                                  }
                                 } else if (field.label === "R&D Potential") {
-                                  setShowRnDPotential((prev) => !prev);
+                                  if (e.target.checked) {
+                                    setShowRnDPotential(true);
+                                  } else {
+                                    setShowRnDPotential(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      rndPotential: [0, null],
+                                    }));
+                                  }
                                 }
                               }}
                               sx={{
@@ -614,7 +644,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               error={!!positiveNumberError}
                               helperText={positiveNumberError || ""}
                               FormHelperTextProps={{
-                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
                               sx={{ padding: '0px' }}
                             />
@@ -656,8 +686,8 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               InputLabelProps={{
                                 style: { width: '100%', marginTop: "-10px" },
                               }}
-                              error={!!positiveNumberError}
-                              helperText={positiveNumberError || ""}
+                              error={!!positiveNumberError2}
+                              helperText={positiveNumberError2 || ""}
                               FormHelperTextProps={{
                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
@@ -676,9 +706,9 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               }}
                             />
                           </Box>
-                          {projectsCountError && (
+                          {projectsCountError2 && (
                             <Typography color="error" variant="body2">
-                              {projectsCountError}
+                              {projectsCountError2}
                             </Typography>
                           )}
                         </Collapse>
@@ -696,10 +726,10 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               InputProps={{
                                 sx: styles.textField,
                               }}
-                              error={!!positiveNumberError}
-                              helperText={positiveNumberError || ""}
+                              error={!!positiveNumberError3}
+                              helperText={positiveNumberError3 || ""}
                               FormHelperTextProps={{
-                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
                               sx={{ padding: '0px' }}
                             />
@@ -716,9 +746,9 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               }}
                             />
                           </Box>
-                          {projectsCountError && (
+                          {projectsCountError3 && (
                             <Typography color="error" variant="body2">
-                              {projectsCountError}
+                              {projectsCountError3}
                             </Typography>
                           )}
                         </Collapse>

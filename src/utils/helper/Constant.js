@@ -8,6 +8,7 @@ const token_obj = JSON.parse(tokens);
 function Authorization_header(){
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);
+  
     return (
         { headers: { Authorization: `Bearer ${token_obj.accessToken}` } }
     )
@@ -21,3 +22,28 @@ const Check_Authorised = (message) => {
 }
 
 export { Authorization_header,token_obj, Check_Authorised};
+
+// function Authorization_header() {
+//     const tokens = localStorage.getItem('tokens');
+    
+//     // Check if tokens exist
+//     if (!tokens) {
+//         console.error("No tokens found in localStorage");
+//         return {};
+//     }
+
+//     try {
+//         const token_obj = JSON.parse(tokens);
+        
+//         // Check if the token object and accessToken are valid
+//         if (token_obj && token_obj.accessToken) {
+//             return { headers: { Authorization: `Bearer ${token_obj.accessToken}` } };
+//         } else {
+//             console.error("Invalid token structure or missing accessToken");
+//             return {};
+//         }
+//     } catch (error) {
+//         console.error("Error parsing tokens from localStorage", error);
+//         return {};
+//     }
+// }

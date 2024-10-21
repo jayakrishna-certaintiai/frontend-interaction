@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -11,7 +11,7 @@ import CompanyTableBody from "./CompanyTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { token_obj } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import { HiFilter } from "react-icons/hi";
 import AccountFilters from "./AccountFilters";
 
@@ -53,7 +53,6 @@ const tableData = {
     },
   ],
 };
-const opacityValue = -1;  // Set opacity value here
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -67,20 +66,7 @@ const styleConstants = {
   },
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
-    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
-  },
-  overlay: {
-    // position: 'fixed',
-    // top: 0,
-    // left: 0,
-    // width: '100%',
-    // height: '100%',
-    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
-    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
-  },
-  containerDimmed: {
-    // opacity: -10.5,  // Adjust opacity as needed
-    // transition: 'opacity 0s ease-in-out',  // Smooth transition
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
   },
 };
 
@@ -109,7 +95,7 @@ function CompanyTableStack({
     "All Accounts": false,
     "Recently Viewed": false,
   });
-  const { fetchUserDetails } = useContext(FilterListContext);
+  const { fetchUserDetails, fetchClientList } = useContext(FilterListContext);
 
   const clearFilters = () => {
     if (page === "company") {
@@ -200,16 +186,21 @@ function CompanyTableStack({
     if (data) {
       const filteredData = data?.filter(
         (task) => {
+
           const id = task.companyIdentifier;
           return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
             (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            (task?.projectsCount + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.primaryContact
               ?.toLowerCase()
               ?.includes(search?.toLowerCase()) ||
-            task?.phone?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase())
+            (task?.phone + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            (task?.totalProjectCost + "")?.toLowerCase()?.includes((search)?.toLowerCase()) ||
+            (task?.totalRnDCost + "")?.toLowerCase()?.includes((search)?.toLowerCase())
         }
       );
       setFilteredRows(filteredData);
@@ -220,6 +211,13 @@ function CompanyTableStack({
   const handleSelectedHeaderItem = (item) => {
     // setCurrentState(item);
   };
+
+  useEffect(() => {
+    fetchClientList();
+    // setCurrentState(
+    //   pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
+    // );
+  }, [Authorization_header]);
 
   useEffect(() => {
     const updatedPinStates = {
@@ -312,6 +310,28 @@ function CompanyTableStack({
     setFilterPanelOpen(false);
   };
 
+  const countActiveFilters = (sendInteractions) => {
+    let count = 0;
+
+    if (clientFilters?.company?.length > 0 && clientFilters.company[0] !== "ALL") count += 1;
+    if (clientFilters?.sendInteractions?.length > 0) count += 1;
+    if (clientFilters?.billingCountry?.length > 0) count += 1;
+    if (clientFilters?.phones?.some(phone => phone !== "")) count += 1;
+    if (clientFilters?.primaryContacts?.some(contact => contact !== "")) count += 1;
+    if (clientFilters?.projectsCount?.some(count => count > 0)) count += 1;
+    if (clientFilters?.totalProjectCost?.some(cost => cost > 0)) count += 1;
+    if (clientFilters?.totalRnDCost?.some(cost => cost > 0)) count += 1;
+    if (clientFilters?.emails?.some(email => email !== "")) count += 1;
+    if (sendInteractions === 1) {
+      count += 1;
+    }
+
+    return count;
+  };
+
+
+
+
   return (
     <>
       {/* Overlay for the filter modal */}
@@ -345,18 +365,37 @@ function CompanyTableStack({
           handleClose={handleModalClose}
           getData={getData}
         />
+        <CustomPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+        />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
-              <HiFilter
-                style={{
-                  ...styleConstants.filterDownloadStyle,
-                  marginTop: "-80px", // Adjust this value to give it more margin on top
+              <Badge
+                badgeContent={countActiveFilters()}
+                color="error"
+                overlap="circular"
+                sx={{
                   zIndex: 2,
-                  marginRight: "-10px"
+                  marginRight: "0px",
+                  '& .MuiBadge-badge': {
+                    minWidth: '10px',
+                    height: '16px',
+                    fontSize: '10px',
+                    paddingLeft: '5',
+                    transform: 'translate(25%, -25%)',
+                    backgroundColor: '#FD5707',
+                  },
                 }}
-                onClick={handleFilterClick}
-              />
+              >
+                <HiFilter
+                  style={styleConstants.filterDownloadStyle}
+                  onClick={handleFilterClick}
+                />
+              </Badge>
             )}
           </Box>
           <Drawer
@@ -433,12 +472,12 @@ function CompanyTableStack({
           </TableContainer>
         </Box>
       </Box>
-      <CustomPagination
+      {/* <CustomPagination
         currentPage={currentPage}
         totalPages={totalPages}
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
-      />
+      /> */}
     </>
   );
 }

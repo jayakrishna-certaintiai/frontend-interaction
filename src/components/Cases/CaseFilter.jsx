@@ -51,7 +51,7 @@ const styles = {
             height: "72.5%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "11.5rem",
+            marginTop: "12.5rem",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
@@ -72,8 +72,9 @@ const styles = {
         borderBottom: "1px solid #E4E4E4",
         borderTop: "1px solid #E4E4E4",
         px: 2,
-        height: "35px",
+        height: "45px",
         justifyContent: "space-between",
+        backgroundColor: "#ececec",
     },
     title: {
         fontWeight: "500",
@@ -82,6 +83,7 @@ const styles = {
         color: 'black',
         fontSize: '16px',
         position: "sticky",
+        backgroundColor: "#ececec",
     },
     closeButton: {
         color: "#9F9F9F",
@@ -292,7 +294,6 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
             const url = `${BaseURL}/api/v1/case/get-cases-filter-values`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
-           
             setCompany(data?.companyIds || []);
             setCountryNameList(data?.countryName || []);
             setCaseOwnersList(data?.caseOwners || []);
@@ -320,17 +321,9 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
             setShowCompany(false);
             setShowCountryName(false);
             setShowCaseOwners(false);
+            setIsCaseFilterApplied(false);
         }
     }, [clearCaseFilterTrigger]);
-    useEffect(() => {
-        setCaseFilterState({
-            ...caseFilterState,
-            companyId: [],
-            company: [],
-            countryName: [],
-            caseOwners: [],
-        });
-    }, [company]);
 
     const handleAccordionChange = (event, isExpanded) => {
         setIsExpanded(isExpanded);
@@ -438,13 +431,28 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
                                                                             ? showCaseOwners
                                                                             : false
                                                             }
-                                                            onChange={() => {
+                                                            onChange={(e) => {
                                                                 if (field.label === "Account") {
-                                                                    setShowCompany((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCompany(true);
+                                                                    } else {
+                                                                        setShowCompany(false);
+                                                                        setCompany([]);
+                                                                    }
                                                                 } else if (field.label === "Country Name") {
-                                                                    setShowCountryName((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCountryName(true);
+                                                                    } else {
+                                                                        setShowCountryName(false);
+                                                                        setCountryName([]);
+                                                                    }
                                                                 } else if (field.label === "Case Owners") {
-                                                                    setShowCaseOwners((prev) => !prev);
+                                                                    if (e.target.checked) {
+                                                                        setShowCaseOwners(true);
+                                                                    } else {
+                                                                        setShowCaseOwners(false);
+                                                                        setCaseOwners([]);
+                                                                    }
                                                                 }
                                                             }}
                                                             sx={{

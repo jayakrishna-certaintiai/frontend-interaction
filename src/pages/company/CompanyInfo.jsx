@@ -78,6 +78,7 @@ function CompanyInfo() {
     useState("Just now");
   const [latestUserUpdateTime, setLatestUserUpdateTime] = useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
+  const isReUpload = useHasAccessToFeature("F018", "P000000002");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const {
     clientFilters,
@@ -178,25 +179,54 @@ function CompanyInfo() {
     }
   };
 
-  const fetchCompanyContacts = async () => {
+  const fetchCompanyContacts = async (sortParams) => {
+
     try {
+      const params = {};
+
+      if (sortParams && sortParams.sortField && sortParams.sortOrder) {
+        params.sortField = sortParams.sortField;
+        params.sortOrder = sortParams.sortOrder;
+      };
+
+      const payLoad = {
+        params: params,
+        headers: Authorization_header()?.headers,
+      }
+
+    
+
       const response2 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/${companyId}/get-contacts-by-company`, Authorization_header()
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-contacts-by-company`,
+        payLoad
       );
+
       setCompanyContacts(response2?.data?.data);
     } catch (error) {
       console.error(error);
     }
   };
 
-  const fetchCompanyProjects = async () => {
+
+  const fetchCompanyProjects = async (sortParams) => {
+   
+    const params = {};
+
+    if (sortParams && sortParams.sortField && sortParams.sortOrder) {
+      params.sortField = sortParams.sortField;
+      params.sortOrder = sortParams.sortOrder;
+    };
+
+    const payLoad = {
+      params: params,
+      headers: Authorization_header()?.headers,
+    }
+
     try {
       const response3 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header()
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, payLoad
       );
       setCompanyProjects(response3?.data?.data?.list);
     } catch (error) {
@@ -241,7 +271,6 @@ function CompanyInfo() {
       fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
-      // fetchDocuments();
       fetchDocuments({
         companyIds: [companyId],
         relationId: companyId,
@@ -254,8 +283,6 @@ function CompanyInfo() {
 
   useEffect(() => {
     if (companyId) {
- 
-
       // Check if companyId is not null or undefined
       fetchDocuments({
         companyIds: [companyId],
@@ -447,9 +474,9 @@ function CompanyInfo() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             display: "flex",
             width: "23%",
@@ -460,8 +487,8 @@ function CompanyInfo() {
             overflowY: "hidden",
             boxShadow: "0px 3px 6px #0000001F",
           }}
-        >
-          <SearchboxHeader
+        > */}
+        {/* <SearchboxHeader
             type={
               pinnedObject?.CLNT === "ALL" ? "All Accounts" : "Recently Viewed"
             }
@@ -475,16 +502,16 @@ function CompanyInfo() {
             onSelectedItem={handleSelectedHeaderItem}
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
+          /> */}
+        {/* <Box sx={{ overflowY: "auto" }}>
+          <CompanySearchboxBody
+            data={filteredRows}
+            fieldMapping={fieldMapping}
+            onItemSelected={handleSelectedItem}
           />
-          <Box sx={{ overflowY: "auto" }}>
-            <CompanySearchboxBody
-              data={filteredRows}
-              fieldMapping={fieldMapping}
-              onItemSelected={handleSelectedItem}
-            />
-          </Box>
-        </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
+        </Box> */}
+        {/* </Paper> */}
+        <Box sx={{ width: "110%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -493,16 +520,20 @@ function CompanyInfo() {
             }}
           >
             <InfoboxHeader
-              head={data?.companyName}
-              data={data}
+              head={companyDetails?.companyCode}
+              head1={data?.companyName}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              downloadPermission={isDownload}
+              uploadPermission={isReUpload}
               page={"companies"}
               comId={companyId}
               fetchCompanyContacts={fetchCompanyContacts}
-              downloadPermission={isDownload}
             />
             <CompanyInfoboxTable info={data} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px" }}>
+          <Box sx={{ display: "flex", gap: "10px", mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",
@@ -519,7 +550,6 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}
@@ -572,6 +602,7 @@ function CompanyInfo() {
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                    fetchDocuments={fetchDocuments}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&

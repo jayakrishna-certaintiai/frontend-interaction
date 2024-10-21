@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { GoDownload, GoUpload } from "react-icons/go";
 import { Typography, Box, Button } from "@mui/material";
 // import ConstructionIcon from "@mui/icons-material/Construction";
@@ -7,6 +7,9 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import toast from "react-hot-toast";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { CaseContext } from "../../context/CaseContext";
+import { color } from "highcharts";
 
 const styles = {
   flexBox: {
@@ -22,7 +25,7 @@ const styles = {
     fontSize: "15px",
   },
   appleSpan: {
-    fontSize: "15px",
+    fontSize: "17px",
     color: "#00A398",
   },
   appleIncTypography: {
@@ -30,6 +33,9 @@ const styles = {
     alignItems: "center",
     fontSize: "25px",
     fontWeight: 600,
+    color: "#FD5707",
+    mt: -2,
+    mb: -0.1
   },
   lanIcon: {
     borderRadius: "50%",
@@ -65,16 +71,123 @@ const styles = {
     padding: "5px",
     marginRight: "16px",
   },
+  itemBox: (isSelected) => ({
+    display: "flex",
+    flexDirection: "column",
+    padding: "3px",
+    // backgroundColor: isSelected ? "rgba(0, 163, 152, 0.1)" : "white",
+    // borderBottom: "1px solid #E4E4E4",
+    // cursor: "pointer",
+  }),
+  projectTypography: {
+    fontWeight: 600,
+    fontSize: "15px",
+  },
+  detailBox: {
+    justifyContent: "space-between",
+    display: "flex",
+  },
+  detailText: {
+    fontSize: "15px",
+  },
+
 };
 
 function TimesheetInfoboxHeader({
   head,
+  head1,
   data,
   downloadPermission = true,
   uploadPermission = true,
+  fieldMapping, onItemSelected, page
 }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { handleSelectedCase } = React.useContext(CaseContext);
+  const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]);
+
+  const itemRefs = useRef([]); // Use ref to track list items
+
+  const handleSelect = (index) => {
+    const idKey =
+      page === "workbench"
+        ? "reconcileId"
+        : page === "activity"
+          ? "interactionID"
+          : page === "cases"
+            ? "caseId"
+            : `${page}Id`;
+    const selectedId = data?.[index]?.[idKey];
+    const newSearchParams = new URLSearchParams(searchParams);
+    newSearchParams.set(page + "Id", selectedId);
+    navigate(`?${newSearchParams.toString()}`, { replace: true });
+    setSelectedIndex(index);
+    const sCase = data.filter((item, i) => i === index);
+    handleSelectedCase(sCase[0]);
+  };
+
+  const initialIndex = useMemo(() => {
+    if (!data || data.length === 0) return -1;
+    const idKey =
+      page === "workbench"
+        ? "reconcileId"
+        : page === "activity"
+          ? "interactionID"
+          : page === "cases"
+            ? "caseId"
+            : `${page}Id`;
+    if (specificId) {
+      return data.findIndex((item) => item?.[idKey] === specificId);
+    }
+    return 0;
+  }, [data, specificId, page]);
+
+  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+
+  useEffect(() => {
+    setSelectedIndex(initialIndex);
+  }, [initialIndex]);
+
+  useEffect(() => {
+    if (data && data.length > 0) {
+      if (specificId) {
+        const idKey =
+          page === "workbench"
+            ? "reconcileId"
+            : page === "activity"
+              ? "interactionID"
+              : page === "cases"
+                ? "caseId"
+                : `${page}Id`;
+        const newIndex = data.findIndex((item) => item[idKey] === specificId);
+        setSelectedIndex(newIndex >= 0 ? newIndex : 0);
+      } else {
+        setSelectedIndex(0);
+      }
+    }
+  }, [data, specificId, page]);
+
+  useEffect(() => {
+    if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
+      onItemSelected(data[selectedIndex]);
+    }
+  }, [selectedIndex, data, onItemSelected]);
+
+  useEffect(() => {
+    if (selectedIndex >= 0 && itemRefs.current[selectedIndex]) {
+      itemRefs.current[selectedIndex].scrollIntoView({
+        behavior: "smooth",
+        block: "start", // Positions the selected item at the top of the container
+      });
+    }
+  }, [selectedIndex]);
+
+  // Prevent scroll event from bubbling up
+  const handleContainerScroll = (event) => {
+    event.stopPropagation();
+  };
   const openModal = () => {
     setIsModalOpen(true);
   };
@@ -120,7 +233,7 @@ function TimesheetInfoboxHeader({
       if (true) {
         api = `${BaseURL}/api/v1/timesheets/${data?.timesheetId}/trigger-ai`;
       }
-      const response = await axios.post(api,{}, Authorization_header());
+      const response = await axios.post(api, {}, Authorization_header());
       response && setLoading(false);
       !loading && toast.success(response?.data?.message);
     } catch (err) {
@@ -132,13 +245,24 @@ function TimesheetInfoboxHeader({
 
   return (
     <>
+      <Box sx={styles.containerBox} onScroll={handleContainerScroll}>
+        {data?.map((item, index) => (
+          <Box
+            ref={(el) => (itemRefs.current[index] = el)}
+            sx={styles.itemBox(selectedIndex === index)}
+            key={index}
+            onClick={() => handleSelect(index)}
+          >
+          </Box>
+        ))}
+      </Box>
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
-          <Typography sx={styles.companyTypography}>
-            Timesheets &gt;
-            <span style={styles.appleSpan}>{head}</span>
+          <Typography sx={styles.appleIncTypography}>
+            <span style={styles.appleSpan}>{head1} -  </span>
+            <span sx={{ ...styles.appleIncTypography, color: "#FD5707", mr: 8 }}>{head}</span>
           </Typography>
-          <Typography sx={styles.appleIncTypography}>{head}</Typography>
+          {/* <Typography sx={styles.appleIncTypography}>{head}</Typography> */}
         </Box>
         <Box sx={styles.buttonGroup}>
 

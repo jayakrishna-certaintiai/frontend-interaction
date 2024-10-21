@@ -157,7 +157,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
     useEffect(() => {
         handleAllReminderSurveys(filteredProject);
     }, [filteredProject])
-    
+
     const handleSurveySelectAllClick = (e) => {
         if (e.target.checked) {
             const newSelected = filteredProject
@@ -251,8 +251,13 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(trimSearch?.toLowerCase()) ||
                     task?.projectId?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.projectCode?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.projectManager?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocName?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.totalefforts?.toString()?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.totalCosts?.toString()?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.totalRnDEfforts?.toString()?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
+                    task?.totalRnDcosts?.toString()?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase()) ||
                     task?.spocEmail?.toLowerCase()?.toString()?.includes(trimSearch?.toLowerCase())
             );
             setFilteredProject(filteredData);
@@ -379,15 +384,6 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Name
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
                                     Project Id
                                 </TableCell>
                                 <TableCell
@@ -397,7 +393,16 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Manager
+                                    Project Name
+                                </TableCell>
+                                <TableCell
+                                    sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "left",
+                                        backgroundColor: "#ECECEC",
+                                    }}
+                                >
+                                    Project Code
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -417,7 +422,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                 >
                                     SPOC Email
                                 </TableCell>
-                                <TableCell
+                                {/* <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
                                         textAlign: "left",
@@ -425,7 +430,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                     }}
                                 >
                                     Total Efforts(Hrs)
-                                </TableCell>
+                                </TableCell> */}
                                 <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
@@ -435,7 +440,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                 >
                                     Total Cost
                                 </TableCell>
-                                <TableCell
+                                {/* <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
                                         textAlign: "left",
@@ -443,7 +448,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                     }}
                                 >
                                     Total R&D Efforts(Hrs)
-                                </TableCell>
+                                </TableCell> */}
                                 <TableCell
                                     sx={{
                                         ...styles?.cellStyle,
@@ -490,26 +495,27 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
                                                     />
                                                 </div>
                                             </TableCell>
+                                            <ProjectTableCell id={row?.projectId} name={`${row?.projectId}`} />
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                             <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
-                                            <TableCell sx={styles?.cellStyle}>
+                                            {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.projectManager || "")}
-                                            </TableCell>
+                                            </TableCell> */}
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.spocName || "")}
                                             </TableCell>
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.spocEmail || "")}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            {/* <TableCell sx={styles?.cellStyle}>
                                                 {row?.totalefforts ? `${(new Intl.NumberFormat('en-US').format(row?.totalefforts))}` : ""}
-                                            </TableCell>
+                                            </TableCell> */}
                                             <TableCell sx={styles?.currencyCellStyle}>
                                                 {(row?.totalCosts ? `${String.fromCharCode(parseInt(detailedCase?.currencySymbol, 16))}${new Intl.NumberFormat('en-US').format(row?.totalCosts)}` : "")}
                                             </TableCell>
-                                            <TableCell sx={styles?.cellStyle}>
+                                            {/* <TableCell sx={styles?.cellStyle}>
                                                 {(row?.totalRnDEfforts ? new Intl.NumberFormat('en-US').format(row?.totalRnDEfforts) : "")}
-                                            </TableCell>
+                                            </TableCell> */}
                                             <TableCell sx={styles?.cellStyle}>
                                                 {(row?.totalRnDcosts ? `${String.fromCharCode(parseInt(detailedCase?.currencySymbol, 16))}${new Intl.NumberFormat('en-US').format(row?.totalRnDcosts)}` : "")}
                                             </TableCell>

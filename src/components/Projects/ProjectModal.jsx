@@ -184,7 +184,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
         //     "userid"
         //   )}/get-portfolios`, Authorization_header()
         // );
- 
+
         setContacts(response?.data?.data?.list);
         // setPortfolios(response1?.data?.data);
       } catch (error) {
@@ -475,7 +475,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
           <Box sx={styles.flexBox}>
             <Typography
               sx={{ fontWeight: 600, px: 2 }}
-              onClick={() => toggleVisibility("contact")}
+              onClick={() => toggleVisibility("Employees")}
             >
               <ExpandMoreIcon
                 sx={{

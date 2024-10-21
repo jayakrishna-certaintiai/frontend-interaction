@@ -26,6 +26,7 @@ import {
 } from "../../utils/helper/UpdateTimeDifference";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SalaryTab from "../../components/ContactDetails/SalaryTab";
+import ContactInfoboxHeader from "../../components/Common/ContactInfoboxHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -54,6 +55,9 @@ function ContactDetails() {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
+  const [projectsSortParams, setProjectsSortParams] = useState({ sortField: null, sortOrder: null });
+  const [rndSortParams, setRndSortParams] = useState({ sortField: null, sortOrder: null });
+  const [wagesSortParams, setWagesSortParams] = useState({ sortField: null, sortOrder: null });
   const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
     useState("Just now");
   const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
@@ -76,6 +80,18 @@ function ContactDetails() {
   const { fetchUserDetails } = useContext(FilterListContext);
   const [currencySymbol, setCurrencySymbol] = useState();
   const [currency, setCurrency] = useState();
+
+  const getProjectsSortParams = ({ sortField, sortOrder }) => {
+    setProjectsSortParams({ sortField: sortField, sortOrder: sortOrder });
+  }
+
+  const getrndSortParams = ({ sortField, sortOrder }) => {
+    setRndSortParams({ sortField: sortField, sortOrder: sortOrder });
+  }
+
+  const getWagesSortParams = ({sortField, sortOrder}) => {
+    setWagesSortParams({sortField: sortField, sortOrder: sortOrder});
+  }
 
   const handleSelectedItem = (selectedItemData) => {
     setData(selectedItemData);
@@ -139,19 +155,42 @@ function ContactDetails() {
         );
         setContactDetails(response1.data.data);
 
+        const projectsParams = {};
+        let projectsPayLoad = { headers: Authorization_header()?.headers }
+        if (projectsSortParams && projectsSortParams?.sortField && projectsSortParams?.sortOrder) {
+          projectsParams.sortField = projectsSortParams?.sortField;
+          projectsParams.sortOrder = projectsSortParams?.sortOrder;
+          projectsPayLoad = { ...projectsPayLoad, params: projectsParams };
+        }
         const response2 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, Authorization_header()
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-projects`, projectsPayLoad
         );
-   
+
         setContactProjects(response2?.data?.data);
 
+        const wagesParams = {};
+        const wagesPayload = {headers: Authorization_header()?.headers}
+
+        if(wagesSortParams && wagesSortParams?.sortField && wagesSortParams?.sortOrder) {
+          wagesParams.sortField = wagesSortParams?.sortField;
+          wagesParams.sortOrder = wagesSortParams?.sortOrder;
+          wagesPayload.params = wagesParams;
+        }
         const response3 = await axios.get(
-          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`, Authorization_header()
+          `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-salary`, wagesPayload
         );
         setContactSalary(response3.data.data);
 
+        const rndExpenseParams = {};
+        const rndPayload = {headers: Authorization_header()?.headers}
+
+        if(rndSortParams && rndSortParams?.sortField && rndSortParams?.sortOrder) {
+          rndExpenseParams.sortField = rndSortParams?.sortField;
+          rndExpenseParams.sortOrder = rndSortParams?.sortOrder;
+          rndPayload.params = rndExpenseParams;
+        }
         const response4 = await axios.get(
-          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`, Authorization_header()
+          `${BaseURL}/api/v1/contacts/user/company/${contactId}/get-rnd-expense-by-contact`, rndPayload
         );
         setContactRnd(response4.data.data);
       } else {
@@ -164,7 +203,7 @@ function ContactDetails() {
 
   useEffect(() => {
     fetchData();
-  }, [contactId]);
+  }, [contactId, projectsSortParams, rndSortParams, wagesSortParams]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -216,7 +255,7 @@ function ContactDetails() {
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
-    const pageName = "contact";
+    const pageName = "Employees";
     const relationId = contactId;
 
     updateAlertCriteria(pageName, relationId);
@@ -308,9 +347,9 @@ function ContactDetails() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1.5 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             display: "flex",
             width: "23%",
@@ -330,7 +369,7 @@ function ContactDetails() {
             onSearch={handleSearch}
             latestUpdateTime={latestUpdateTime}
             items={["All Employees", "Recently Viewed"]}
-            page="contact"
+            page="Employees"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F033", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
@@ -342,11 +381,11 @@ function ContactDetails() {
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-              page={"contact"}
+              page={"Employees"}
             />
           </Box>
-        </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
+        </Paper> */}
+        <Box sx={{ width: "110%", display: "flex", flexDirection: "column" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -354,18 +393,22 @@ function ContactDetails() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <InfoboxHeader
+            <ContactInfoboxHeader
+              head1={data?.employeeId}
               head={
                 data?.firstName && data?.lastName
                   ? data?.firstName + " " + data?.lastName
                   : ""
               }
-              page={"Employees"}
+              page={"contact"}
               downloadPermission={isDownload}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
             />
             <ContactInfoboxTable data={data} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px", mb: 2 }}>
+          <Box sx={{ display: "flex", gap: "20px", mb: 2, mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",
@@ -394,6 +437,7 @@ function ContactDetails() {
                     data={contactProjects}
                     modifiedBy={latestProjectUpdateTime?.modifiedBy}
                     latestUpdateTime={latestProjectUpdateTime?.difference}
+                    getProjectsSortParams={getProjectsSortParams}
                   />
                 )}
               {useHasAccessToFeature("F036", "P000000003") &&
@@ -402,6 +446,7 @@ function ContactDetails() {
                     data={contactRnd}
                     modifiedBy={contactRnd?.modifiedBy}
                     latestUpdateTime={latestRnDUpdateTime?.difference}
+                    getrndSortParams={getrndSortParams}
                   />
                 )}
               {useHasAccessToFeature("F037", "P000000003") &&
@@ -412,6 +457,7 @@ function ContactDetails() {
                     data={contactSalary}
                     modifiedBy={contactSalary?.modifiedBy}
                     latestUpdateTime={latestSalaryUpdateTime}
+                    getWagesSortParams={getWagesSortParams}
                   />
                 )}
             </Paper>
