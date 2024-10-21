@@ -155,6 +155,10 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
         setFilterFields(response?.data?.data);
     };
 
+    useEffect(() => {
+        getProjectsFilterFields();
+    }, [])
+
     const handleFilterChange = ({ field, scale, value }) => {
         if (field === "totalExpense") {
             const numericValue = Number(value);
