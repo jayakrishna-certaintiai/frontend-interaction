@@ -107,6 +107,7 @@ const tableData = {
         "Status",
         "Sent Date",
         "Response Date",
+        "Reminder Sent Date",
         "Age(Days)",
         "Sent By",
         "Sent To",
