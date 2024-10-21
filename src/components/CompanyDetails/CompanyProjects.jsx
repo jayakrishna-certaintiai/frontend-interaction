@@ -1,5 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Button, Drawer, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import MiniTableHeader from "../Common/MiniTableHeader";
@@ -8,6 +8,8 @@ import ProjectModal from "../Projects/ProjectModal";
 import CompanyProjectsTableBody from "./CompanyProjectsTableBody";
 import SearchIcon from "@mui/icons-material/Search";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
+import { HiFilter } from "react-icons/hi";
+import CompanyProjectFilterModal from "../CompanyFilterComponents/CompanyProjectFilterModal";
 
 const styleConstants = {
   inputStyle: {
@@ -23,6 +25,22 @@ const styleConstants = {
     mr: "-3px",
     width: "20px",
     height: "20px",
+  },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+  },
+  overlay: {
+  },
+  containerDimmed: {
   },
 }
 
@@ -57,12 +75,25 @@ function CompanyProjects({
   modifiedBy,
   comId,
   fetchCompanyProjects,
+  callFetchFunction,
+  getProjectsFilterState,
+  getProjectsSortState
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [selectedProjectNames, setSelectedProjectNames] = useState([]);
+  const [selectedProjectId, setSetelectedProjectId] = useState([]);
+  const [selectedFiscalYear, setSelectedFiscalYear] = useState({});
+  const [selectedSpocName, setSelectedSpocName] = useState({});
+  const [selectedTotalExpense, setSelectedTotalExpense] = useState({ min: "", max: "" });
+  const [selectedRnDExpense, setSelectedRnDExpense] = useState({ min: "", max: "" });
+  const [selectedRnDPotential, setSelectedRnDPotential] = useState({ min: "", max: "" });
+  const [filterParams, setFilterParams] = useState([]);
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -83,8 +114,18 @@ function CompanyProjects({
     setSearch(event?.target?.value);
   }
 
+  const handleFilterClick = () => {
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
   useEffect(() => {
-    fetchCompanyProjects({ sortField, sortOrder });
+    getProjectsFilterState(filterParams);
+  }, [filterParams]);
+
+  useEffect(() => {
+    getProjectsSortState({ sortField: sortField, sortOrder: sortOrder });
+    callFetchFunction();
   }, [sortField, sortOrder])
 
   const handleModalClose = () => {
@@ -92,8 +133,37 @@ function CompanyProjects({
   };
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
-    setSortField(sortField);
+    if (sortField === "Project Name") setSortField("projectName");
+    if (sortField === "Project ID") setSortField("projectCode");
+    if (sortField === "Fiscal Year") setSortField("fiscalYear");
+    if (sortField === "SPOC Name") setSortField("spocName");
+    if (sortField === "Total Expense") setSortField("totalExpense");
+    if (sortField === "R&D Expense") setSortField("RnDExpense");
+    if (sortField === "R&D Potential (%)") setSortField("RnDPotential");
     setSortOrder(sortOrder);
+  };
+
+  const getFilterParams = (params) => {
+    setFilterParams(params);
+  }
+
+  const handleFilterClose = () => {
+    setDrawerOpen(false);
+    setFilterPanelOpen(false);
+  }
+
+  const applyFilters = () => {
+    callFetchFunction();
+  }
+
+  const clearFilters = () => {
+    setSelectedProjectNames([]);
+    setSelectedRnDExpense({ min: "", max: "" });
+    setSelectedTotalExpense({ min: "", max: "" });
+    setSelectedRnDPotential({ min: "", max: "" });
+    setSelectedSpocName([]);
+    setSetelectedProjectId([]);
+    callFetchFunction();
   };
 
   return (
@@ -107,10 +177,15 @@ function CompanyProjects({
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <UpdationDetails2
+
+          {/* <UpdationDetails2
             items={data?.length}
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
+          /> */}
+          <HiFilter
+            style={styleConstants.filterDownloadStyle}
+            onClick={handleFilterClick}
           />
           <InputBase
             type="text"
@@ -150,12 +225,28 @@ function CompanyProjects({
           />
         </Box>
       </Box>
-      <Box>
+      <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+        sx={{
+          width: '300px',
+          flexShrink: 0,
+        }}
+        variant="persistent"
+      >
+        {filterPanelOpen && <CompanyProjectFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedProjectNames={setSelectedProjectNames} setSetelectedProjectId={setSetelectedProjectId} setSelectedFiscalYear={setSelectedFiscalYear} setSelectedSpocName={setSelectedSpocName} setSelectedTotalExpense={setSelectedTotalExpense} setSelectedRnDExpense={setSelectedRnDExpense} setSelectedRnDPotential={setSelectedRnDPotential} selectedProjectNames={selectedProjectNames} selectedProjectId={selectedProjectId} selectedFiscalYear={selectedFiscalYear} selectedSpocName={selectedSpocName} selectedTotalExpense={selectedTotalExpense} selectedRnDExpense={selectedRnDExpense} selectedRnDPotential={selectedRnDPotential} applyFilters={applyFilters} clearFilters={clearFilters} />}
+      </Drawer>
+      <Box >
         <TableContainer
           sx={{
-            width: "100%",
+            width: drawerOpen ? "calc(100% - 280px)" : "100%",
             overflowX: "auto",
             maxHeight: "50vh",
+            // maxWidth: "100vw - 280px",
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '280px' : '0',
+            px: 2,
+            borderTopLeftRadius: drawerOpen ? "20px" : "0",
+            borderTopRightRadius: drawerOpen ? "20px" : "0",
+            overflow: "hidden",
           }}
         >
           <Table stickyHeader aria-label="simple table">
