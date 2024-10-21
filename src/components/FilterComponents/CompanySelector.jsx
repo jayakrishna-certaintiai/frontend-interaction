@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
+import { AiOutlineClose } from 'react-icons/ai';
 
 function CompanySelector({ company = [], clientList = [], setCompany }) {
   const initialHeight = 30;
@@ -17,7 +18,6 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
   const handleCompanyChange = (event) => {
     const selectedCompanies = event.target.value || [];
     setCompany(selectedCompanies);
-  
     updateHeight(selectedCompanies);
   };
 
@@ -59,7 +59,8 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
               <Chip
                 key={company.companyName}
                 label={company.companyName || 'Unknown'}
-                // onDelete={handleDelete(company)}
+                onDelete={handleDelete(company)}
+                deleteIcon={<AiOutlineClose />}
                 sx={{
                   margin: '1.5px',
                 }}

@@ -98,7 +98,7 @@ function DocumentsTableBody({ data }) {
           <TableRow key={rowIndex}>
             {isDownload ? (
               <TableCell className="document-table-cell" sx={{ ...cellLinkStyle, textAlign: "left" }}>
-                {row?.documentName && (<Tooltip title={download ? "download!" : "Download"}><CloudDownloadOutlinedIcon
+                {row?.documentName && (<Tooltip title={download ? "Downloaded!" : "Download"}><CloudDownloadOutlinedIcon
                   sx={{ cursor: 'pointer', marginRight: '8px', marginBottom: "-6px" }}
                   onClick={() => handleDocumentDownload(row?.blobName)}
                 /></Tooltip>

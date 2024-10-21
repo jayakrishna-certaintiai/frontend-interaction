@@ -19,6 +19,7 @@ import InteractionFilters from '../../FilterComponents/InteractionFilters';
 import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
 import ProjectinteractionFilter from '../../FilterComponents/ProjectInteractionFilter';
 import { ProjectContext } from '../../../context/ProjectContext';
+import { Send, Update } from '@mui/icons-material';
 
 const columns = [
     "Interaction ID",
@@ -60,6 +61,8 @@ const styles = {
         textTransform: "capitalize",
         backgroundColor: "#00A398",
         "&:hover": { backgroundColor: "#00A398" },
+        width: "8.1em",
+        height: "2.3em"
     },
     buttonStyle: {
         mr: 1,
@@ -563,27 +566,36 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         )}
                     </Drawer>
                     <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "20%", ml: "-500px", mr: -1, alignItems: "right" }} />
-                    <Box>
-                        <Button
-                            variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "-1.5px", }}
-                            onClick={handleOpen}
-                        >
-                            Update SPOC
-                        </Button>
-                        <Button
-                            variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "8px" }}
-                            onClick={() => handleSendInteractionsClick("")}
-                        >
-                            Send Interactions
-                        </Button>
-                        <Button
-                            variant="contained"
-                            sx={{ ...styles.uploadButtonStyle, mx: "90px", ml: -0.5 }}
-                            onClick={handleSendReminderClick} >
-                            Send Reminder
-                        </Button>
+                    <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
+                        <Tooltip title="Update SPOC">
+                            <Button
+                                variant="contained"
+                                sx={{ ...styles.uploadButtonStyle, }}
+                                onClick={handleOpen}
+                            >
+                                <Update sx={{ mr: 0.2, height: 16 }} />
+                                SPOC
+                            </Button>
+                        </Tooltip>
+                        <Tooltip title="Send Interaction">
+                            <Button
+                                variant="contained"
+                                sx={{ ...styles.uploadButtonStyle, }}
+                                onClick={() => handleSendInteractionsClick("")}
+                            >
+                                <Send sx={{ mr: 0.2, height: 16 }} />
+                                Interactions
+                            </Button>
+                        </Tooltip>
+                        <Tooltip title="Send Reminder+">
+                            <Button
+                                variant="contained"
+                                sx={{ ...styles.uploadButtonStyle, }}
+                                onClick={handleSendReminderClick} >
+                                <Send sx={{ mr: 0.2, height: 16 }} />
+                                Reminder
+                            </Button>
+                        </Tooltip>
                     </Box>
                 </Box>
                 <Box

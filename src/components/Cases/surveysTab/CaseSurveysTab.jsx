@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
-import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination, Drawer, Badge } from "@mui/material";
+import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination, Drawer, Badge, Tooltip } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
 import CaseSurveyListing from "./CaseSurveyListing";
 import CaseAddSurveysModal from "../CaseAddSurveysModal";
@@ -18,6 +18,11 @@ import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import CaseProjectFilters from "../../FilterComponents/CaseProjectFilter";
 import { ProjectContext } from "../../../context/ProjectContext";
 import CaseSurveyFilters from "../../FilterComponents/CaseSurveyFilters";
+import { GoUpload } from "react-icons/go";
+import ModalForm from "../../Timesheets/ModalForm";
+import { TimesheetContext } from "../../../context/TimesheetContext";
+import UploadModalForm from "./UploadModalForm";
+import { Send, Update, UploadFile } from "@mui/icons-material";
 
 
 const styles = {
@@ -40,6 +45,7 @@ const styles = {
         fontSize: "14px",
         fontWeight: 600,
         flexGrow: 1,
+        mr: "-250px"
     },
     buttonStyle: {
         mr: 1,
@@ -65,6 +71,22 @@ const styles = {
         textTransform: "capitalize",
         backgroundColor: "#00A398",
         "&:hover": { backgroundColor: "#00A398" },
+        width: "7.1em",
+        height: "2.3em"
+    },
+    uploadButtonStyle1: {
+        backgroundColor: "#00A398",
+        "&:hover": { backgroundColor: "#00A398" },
+        minWidth: 'auto',
+        padding: '0',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: "#00A398",
+        "&:hover": { backgroundColor: "#00A398" },
+        height: "2.2em",
+        width: "2.2em",
+        marginTop: "1px"
     },
     surveysMailModal: {
         position: 'absolute',
@@ -76,7 +98,8 @@ const styles = {
         border: '2px solid #000',
         boxShadow: 24,
         p: 4,
-    }
+    },
+    iconStyle: { fontSize: "17px", marginRight: "3px" },
 };
 
 const styleConstants = {
@@ -155,6 +178,9 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
     const [purpose, setPurpose] = useState("");
     const [selectedSurveyType, setSelectedSurveyType] = useState("");
     const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
+    const [modalOpen, setModalOpen] = useState(false);
+    const [timesheetData, setTimesheetData] = useState(null);
+    const { fetchTimesheets } = useContext(TimesheetContext);
 
     const getSurveySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
@@ -610,6 +636,48 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
         return count;
     };
 
+    const handleFormSubmit = async (formData) => {
+        const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem(
+            "userid"
+        )}/A01/survey-upload`;
+
+        const data = new FormData();
+        data.append("caseId", formData.caseId);
+
+        formData?.files?.forEach((file) => {
+            data.append(`files`, file);
+        });
+
+        toast.loading("Uploading survey...");
+        try {
+            const tokens = localStorage.getItem('tokens');
+            const token_obj = JSON.parse(tokens);
+
+            const response = await axios.post(apiUrl, data, {
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                    'Authorization': `Bearer ${token_obj?.accessToken}`
+                },
+            });
+
+            setCaseSurveysList(response?.data?.data?.data);
+            setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
+            toast.success(response?.data?.message || "The files have been uploaded successfully and are currently in the processing queue.");
+        } catch (error) {
+            console.error("er", error);
+            toast.dismiss();
+            toast.error(error?.response?.data?.message || "Failed to upload survey.");
+        }
+    };
+
+    const handleSurveyUploadClick = (val) => {
+        setModalOpen(true);
+    };
+
+    const handleModalClose = () => {
+        setModalOpen(false);
+    };
+
     return (
         <>
 
@@ -688,35 +756,57 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
                             sx={{
                                 ...styles.inputBase,
                                 width: "25%",
-                                alignItems: "right",
-                                // mr: -2,
+                                alignItems: "left",
+                                mr: 20,
+                                paddingRight: "60px"
                             }}
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
-                            <Button
-                                variant="contained"
-                                sx={styles.uploadButtonStyle}
-                                onClick={handleSpocShow}
-                            // setSelectedEmail={selectedEmail}
-                            >
-                                Update SPOC
-                            </Button>
-                            <Button
-                                variant="contained"
-                                sx={styles.uploadButtonStyle}
-                                onClick={() => handleUploadClick("Survey")}
-                            // setSelectedEmail={selectedEmail}
-                            >
-                                Send Surveys
-                            </Button>
-                            <Button
-                                variant="contained"
-                                sx={styles.uploadButtonStyle}
-                                onClick={() => handleUploadClick("Reminder")}
-                            // setSelectedEmail={selectedEmail}
-                            >
-                                Send Reminder
-                            </Button>
+                            <Tooltip title="Upload Survey">
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle1}
+                                    onClick={handleSurveyUploadClick}
+                                // setSelectedEmail={selectedEmail}
+                                >
+                                    <UploadFile />
+                                    {/* <GoUpload style={styles.iconStyle} />
+                                Upload */}
+                                </Button>
+                            </Tooltip>
+                            <Tooltip title="Update SPOC">
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle}
+                                    onClick={handleSpocShow}
+                                // setSelectedEmail={selectedEmail}
+                                >
+                                    <Update sx={{ mr: 0.2, height: 16 }} />
+                                    SPOC
+                                </Button>
+                            </Tooltip>
+                            <Tooltip title="Send Survey">
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle}
+                                    onClick={() => handleUploadClick("Survey")}
+                                // setSelectedEmail={selectedEmail}
+                                >
+                                    <Send sx={{ mr: 0.2, height: 16 }} />
+                                    Surveys
+                                </Button>
+                            </Tooltip>
+                            <Tooltip title="Send Reminder">
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle}
+                                    onClick={() => handleUploadClick("Reminder")}
+                                // setSelectedEmail={selectedEmail}
+                                >
+                                    <Send sx={{ mr: 0.2, height: 16 }} />
+                                    Reminder
+                                </Button>
+                            </Tooltip>
                         </Box>
                     </Box>
 
@@ -792,6 +882,13 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
                     />
                 </Box>
             </Box>
+            <UploadModalForm
+                open={modalOpen}
+                handleClose={handleModalClose}
+                handleSubmit={handleFormSubmit}
+                type={"upload"}
+                caseId={detailedCase?.caseId}
+            />
             <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleSpocClose} updatePurpose={UpdatePurposeRef.current} projects={spocUpdateList} postUpdate={fetchSurveyList} />
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} purpose={purpose} fetchSurveyList={fetchSurveyList} caseSurveysList={caseSurveysList} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
