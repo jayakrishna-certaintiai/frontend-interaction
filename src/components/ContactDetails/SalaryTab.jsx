@@ -90,7 +90,11 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
     };
 
     useEffect(() => {
-        getWagesSortParams(sortParams);
+        if (sortParams?.sortField === "Annual Salary") getWagesSortParams({...sortParams, sortField: "annualRate"});
+        else if (sortParams?.sortField === "Hourly Rate") getWagesSortParams({...sortParams, sortField: "hourlyRate"});
+        else if (sortParams?.sortField === "Start Date") getWagesSortParams({...sortParams, sortField: "startDate"});
+        else if (sortParams?.sortField === "End Date") getWagesSortParams({...sortParams, sortField: "endDate"});
+        else getWagesSortParams({});
         callWages();
     }, [sortParams]);
 
@@ -130,7 +134,10 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
         setHourlyRate({ min: "", max: "" });
         setStartDate({ min: null, max: null });
         setEndDate({ min: null, max: null });
-        callWages();
+        setTimeout(() => {
+            callWages();
+        }, 0)
+        
     }
 
     const getFilterParams = (params) => {
@@ -152,13 +159,6 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
             task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
             formattedDate(task?.startDate).split(" ")[0]?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
             formattedDate(task?.endDate).split(" ")[0]?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase())
-            // task?.projectRole?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-            // task?.totalRndHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-            // task?.hourlyRate?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-            // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-            // task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
-            // task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
-            // formatFyscalYear(task?.accountingYear)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
         ))
         setFilteredRows(filteredData);
     }, [search, data])

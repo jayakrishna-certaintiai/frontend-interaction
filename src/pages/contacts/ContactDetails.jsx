@@ -103,7 +103,7 @@ function ContactDetails() {
     setProjectsFilterState(params);
   }
 
-  const getRndFilterParams = ({ params }) => {
+  const getRndFilterParams = ( params ) => {
     setRndFilterState(params);
   }
 
@@ -253,6 +253,7 @@ function ContactDetails() {
         setCallFetchRnd(false);
       }
     } catch (error) {
+      setCallFetchRnd(false);
       console.error(error);
     }
   }
@@ -291,6 +292,7 @@ function ContactDetails() {
       }
       setCallFetchWages(false);
     } catch (error) {
+      setCallFetchWages(false);
       console.error(error);
     }
   }
