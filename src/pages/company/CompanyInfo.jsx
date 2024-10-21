@@ -265,8 +265,8 @@ function CompanyInfo() {
       params.sortOrder = projectSortState?.sortOrder;
     };
 
-    if (projectFilterState && projectFilterState?.params?.projectIds) params.projectIds = JSON.stringify(projectFilterState?.params?.projectIds);
-    if (projectFilterState && projectFilterState?.params?.projectNames) params.projectName = JSON.stringify(projectFilterState?.params?.projectNames);
+    if (projectFilterState && projectFilterState?.params?.projectIds) params.projectCodes = JSON.stringify(projectFilterState?.params?.projectIds);
+    if (projectFilterState && projectFilterState?.params?.projectNames) params.projectNames = JSON.stringify(projectFilterState?.params?.projectNames);
     if (projectFilterState && projectFilterState?.params?.spocNames) params.spocName = JSON.stringify(projectFilterState?.params?.spocNames);
     if (projectFilterState && projectFilterState?.params?.minTotalExpense) params.minTotalExpense = projectFilterState?.params?.minTotalExpense;
     if (projectFilterState && projectFilterState?.params?.maxTotalExpense) params.maxTotalExpense = projectFilterState?.params?.maxTotalExpense;
