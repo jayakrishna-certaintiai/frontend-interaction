@@ -590,7 +590,6 @@ function CompanyInfo() {
               comId={companyId}
               fetchCompanyContacts={fetchCompanyContacts}
             />
-            {console.log(companyDetails)}
             <CompanyInfoboxTable info={companyDetails} />
           </Paper>
           <Box sx={{ display: "flex", gap: "10px", mt: -1.5 }}>
