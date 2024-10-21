@@ -238,7 +238,7 @@ function ContactDetails() {
           rndExpenseParams.sortOrder = rndSortParams?.sortOrder;
         }
         if (rndFilterState?.projectNames) rndExpenseParams.projectNames = JSON.stringify(rndFilterState?.projectNames);
-        if (rndFilterState?.projectIds) rndExpenseParams.projectIds = JSON.stringify(rndFilterState?.projectIds);
+        if (rndFilterState?.projectIds) rndExpenseParams.projectCodes = JSON.stringify(rndFilterState?.projectIds);
         if (rndFilterState?.minTotalHours) rndExpenseParams.minTotalHours = rndFilterState?.minTotalHours;
         if (rndFilterState?.maxTotalHours) rndExpenseParams.maxTotalHours = rndFilterState?.maxTotalHours;
         if (rndFilterState?.minHourlyRate) rndExpenseParams.minHourlyRate = rndFilterState?.minHourlyRate;
