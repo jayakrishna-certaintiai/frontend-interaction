@@ -285,6 +285,7 @@ function Documents({
                     appliedFilters={appliedFilters}
                     style={{ position: 'absolute', left: 0 }}
                     projectId={projId}
+                    companyId={comId}
                   />
                 )}
               </Drawer>

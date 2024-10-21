@@ -1,5 +1,6 @@
 
 import { Box, Paper } from "@mui/material";
+import qs from 'qs';
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
@@ -67,6 +68,8 @@ function CompanyInfo() {
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [callFetchContacts, setCallFetchContacts] = useState(false);
+  const [callFetchProjects, setCallFetchProjects] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
     useState("Just now");
@@ -80,6 +83,13 @@ function CompanyInfo() {
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
   const [shouldRefetch, setShouldRefetch] = useState(false);
+  const [employeeFilterState, setEmployeeFilterState] = useState({});
+  const [employeeSortState, setEmployeeSortState] = useState({});
+  const [projectFilterState, setProjectFilterState] = useState({});
+  const [projectSortState, setProjectSortState] = useState({});
+  
+
+  // const [shouldProjectFetch, setShouldProjectFetch] = useState(false);
   const {
     clientFilters,
     setIsClientFilterApplied,
@@ -94,9 +104,42 @@ function CompanyInfo() {
   });
   const { fetchUserDetails } = useContext(FilterListContext);
 
+  useEffect(() => {
+    fetchCompanyProjects();
+  }, [callFetchProjects])
+
+  useEffect(() => {
+    fetchCompanyContacts();
+  }, [callFetchContacts])
+
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
+
+  const getEmployeeFilterState = (options) => {
+    
+    setEmployeeFilterState(options);
+  }
+
+  const callFetchFunction = () => {
+    setCallFetchContacts(true);
+  }
+
+  const callFetchProjectsFunction = () => {
+    setCallFetchProjects(true);
+  }
+
+  const getEmployeeSortState = (options) => {
+    setEmployeeSortState(options);
+  }
+
+  const getProjectsFilterState = (options) => {
+    setProjectFilterState(options);
+  }
+
+  const getProjectsSortState = (options) => {
+    setProjectSortState(options);
+  }
 
   const handleSelectedItem = (selectedItemData) => {
     setData(selectedItemData);
@@ -125,7 +168,6 @@ function CompanyInfo() {
     MaximumProjects: clientFilters.NoOfProjects ? clientFilters.NoOfProjects[1] : undefined,
     BillingAddress: clientFilters.location,
   };
-
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -179,43 +221,59 @@ function CompanyInfo() {
     }
   };
 
-  const fetchCompanyContacts = async (sortParams) => {
+  const fetchCompanyContacts = async () => {
+    const params = new URLSearchParams();
+
+    if (employeeFilterState?.params?.companyIds) params.append("employeeIds",JSON.stringify(employeeFilterState?.params?.companyIds));
+    if (employeeFilterState?.params?.emails) params.append("emails",JSON.stringify(employeeFilterState?.params?.emails));
+    if (employeeFilterState?.params?.employementTypes) params.append("employementTypes", JSON.stringify(employeeFilterState?.params?.employementTypes));
+    if (employeeFilterState?.params?.employeeTitles) params.append("employeeTitles",JSON.stringify(employeeFilterState?.params?.employeeTitles));
+    if (employeeFilterState?.params?.employeeNames) params.append("employeeNames",JSON.stringify(employeeFilterState?.params?.employeeNames));
 
     try {
-      const params = {};
 
-      if (sortParams && sortParams.sortField && sortParams.sortOrder) {
-        params.sortField = sortParams.sortField;
-        params.sortOrder = sortParams.sortOrder;
-      };
+      if(companyId) {
+        const idArr = [companyId];
+        params.companyIds = JSON.stringify(idArr);
+      }
+
+      if (employeeSortState && employeeSortState?.sortField && employeeSortState?.sortOrder) {
+        params.append('sortField', employeeSortState?.sortField);
+        params.append('sortOrder', employeeSortState?.sortOrder);
+      }
+      
+      const urlWithParams = `${BaseURL}/api/v1/contacts/temp/temp/get-contacts?companyIds=[${JSON.stringify(companyId)}]&${params.toString()}`;
 
       const payLoad = {
-        params: params,
         headers: Authorization_header()?.headers,
       }
 
-    
+      const response2 = await axios.get(urlWithParams, payLoad);
 
-      const response2 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/${companyId}/get-contacts-by-company`,
-        payLoad
-      );
-
-      setCompanyContacts(response2?.data?.data);
+      setCompanyContacts(response2?.data?.data?.list);
     } catch (error) {
       console.error(error);
     }
+    setCallFetchContacts(false);
   };
 
 
-  const fetchCompanyProjects = async (sortParams) => {
-   
+  const fetchCompanyProjects = async () => {
     const params = {};
-
-    if (sortParams && sortParams.sortField && sortParams.sortOrder) {
-      params.sortField = sortParams.sortField;
-      params.sortOrder = sortParams.sortOrder;
+    if (projectSortState && projectSortState?.sortField && projectSortState?.sortOrder) {
+      params.sortField = projectSortState?.sortField;
+      params.sortOrder = projectSortState?.sortOrder;
     };
+
+    if (projectFilterState && projectFilterState?.params?.projectIds) params.projectIds = JSON.stringify(projectFilterState?.params?.projectIds);
+    if (projectFilterState && projectFilterState?.params?.projectNames) params.projectName = JSON.stringify(projectFilterState?.params?.projectNames);
+    if (projectFilterState && projectFilterState?.params?.spocNames) params.spocName = JSON.stringify(projectFilterState?.params?.spocNames);
+    if (projectFilterState && projectFilterState?.params?.minTotalExpense) params.minTotalExpense = projectFilterState?.params?.minTotalExpense;
+    if (projectFilterState && projectFilterState?.params?.maxTotalExpense) params.maxTotalExpense = projectFilterState?.params?.maxTotalExpense;
+    if (projectFilterState && projectFilterState?.params?.minRnDExpense) params.minRnDExpense = projectFilterState?.params?.minRnDExpense;
+    if (projectFilterState && projectFilterState?.params?.maxRnDExpense) params.maxRnDExpense = projectFilterState?.params?.maxRnDExpense;
+    if (projectFilterState && projectFilterState?.params?.minRnDPotential) params.minRnDPotential = projectFilterState?.params?.minRnDPotential;
+    if (projectFilterState && projectFilterState?.params?.maxRnDPotential) params.maxRnDPotential = projectFilterState?.params?.maxRnDPotential;
 
     const payLoad = {
       params: params,
@@ -232,6 +290,7 @@ function CompanyInfo() {
     } catch (error) {
       console.error(error);
     }
+    setCallFetchProjects(false);
   };
   const fetchCompanyHighlights = async () => {
     try {
@@ -579,7 +638,10 @@ function CompanyInfo() {
                     latestUpdateTime={latestContactUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-                    fetchCompanyContacts={fetchCompanyContacts}
+                    // fetchCompanyContacts={fetchCompanyContacts}
+                    getEmployeeFilterState={getEmployeeFilterState}
+                    getEmployeeSortState={getEmployeeSortState}
+                    callFetchFunction={callFetchFunction}
                   />
                 )}
               {useHasAccessToFeature("F008", "P000000003") &&
@@ -589,7 +651,10 @@ function CompanyInfo() {
                     latestUpdateTime={latestProjectUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-                    fetchCompanyProjects={fetchCompanyProjects}
+                    // fetchCompanyProjects={fetchCompanyProjects}
+                    callFetchFunction={callFetchProjectsFunction}
+                    getProjectsFilterState={getProjectsFilterState}
+                    getProjectsSortState={getProjectsSortState}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&
@@ -602,6 +667,7 @@ function CompanyInfo() {
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                    fetchDocuments={fetchDocuments}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&

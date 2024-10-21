@@ -76,6 +76,7 @@ const inactiveColor = "#ccc";
 
 function MiniTableHeader({ tableData, fetchSortParams }) {
   const [sortField, setSortField] = useState("");
+  // const [newSortField, setNewSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 
   useEffect(() => {
