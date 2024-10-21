@@ -90,7 +90,12 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
   };
 
   useEffect(() => {
-    getrndSortParams(sortParams);
+    if (sortParams?.sortField === "Project Name")  getrndSortParams({...sortParams, sortField: "projectName"});
+    else if (sortParams?.sortField === "Project ID") getrndSortParams({...sortParams, sortField: "projectId"});
+    else if (sortParams?.sortField === "Total Hours") getrndSortParams({...sortParams, sortField: "totalHours"});
+    else if (sortParams?.sortField === "Hourly Rate") getrndSortParams({...sortParams, sortField: "hourlyRate"});
+    else if (sortParams?.sortField === "R&D Expense") getrndSortParams({...sortParams, sortField: "rndExpense"});
+    else getrndSortParams({});
     callRnd();
   }, [sortParams])
 
@@ -99,8 +104,17 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
   };
 
   useEffect(() => {
-    getRndFilterParams(filterParams);
-  }, [filterParams])
+    const params = {};
+    if (selectedProjectNames?.length) params.projectNames = selectedProjectNames;
+    if (selectedProjectId?.length) params.projectIds = selectedProjectId;
+    if (selectedRnDExpense?.min) params.minRnDExpense = selectedRnDExpense?.min;
+    if (selectedRnDExpense?.max) params.maxRnDExpense = selectedRnDExpense?.max;
+    if (selectedHourlyRate?.min) params.minHourlyRate = selectedHourlyRate?.min;
+    if (selectedHourlyRate?.max) params.maxHourlyRate = selectedHourlyRate?.max;
+    if (selectedTotalHours?.min) params.minTotalHours = selectedTotalHours?.min;
+    if (selectedTotalHours?.max) params.maxTotalHours = selectedTotalHours?.max;
+    getRndFilterParams(params);
+  }, [selectedProjectNames, selectedProjectId, selectedRnDExpense, selectedHourlyRate, selectedTotalHours, ])
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -124,7 +138,9 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
     setSelectedRnDExpense({ min: "", max: "" });
     setSelectedHourlyRate({ min: "", max: "" });
     setSelectedTotalHours({ min: "", max: "" });
-    callRnd();
+    setTimeout(() => {
+      callRnd();
+    }, 0);
   }
 
   const applyFilters = () => {
