@@ -28,7 +28,7 @@ function CompanyDetailsTableBody({ filledRows = [] }) {
         ? filledRows
         : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
     setRows(rowms);
-    console.log("The rows to show:", rowms);
+   
     return (() => {
       setRows([]);
     })
@@ -38,7 +38,7 @@ function CompanyDetailsTableBody({ filledRows = [] }) {
       <TableBody>
         { Array.isArray(filledRows) && filledRows?.map((row, rowIndex) => (
           <TableRow key={row?.companyId}>
-            {console.log(row)}
+           
             <ContactTableCell
               id={row?.contactId}
               name={row?.employeeId}

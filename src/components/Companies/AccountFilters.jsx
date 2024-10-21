@@ -691,8 +691,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                                         billingCountryList={billingCountryList}
                                                         setBillingCountry={setBillingCountry}
                                                     />
-                                                    {console.log("billing country :", billingCountry)}
-                                                    {console.log("billing country list :", billingCountryList)}
+                                                    
                                                 </Collapse>
                                             )}
                                             {field.label === 'Email Address' && (
@@ -720,8 +719,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                                         primaryContactsList={primaryContactsList}
                                                         setPrimaryContacts={setPrimaryContacts}
                                                     />
-                                                    {console.log("primary contacts :",primaryContacts)}
-                                                    {console.log("primary contact list :", primaryContactsList)}
+                                                   
                                                 </Collapse>
                                             )}
                                             {field.label === 'No. Of Projects' && (

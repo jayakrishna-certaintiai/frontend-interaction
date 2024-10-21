@@ -105,10 +105,6 @@ function CompanyInfo() {
   const { fetchUserDetails } = useContext(FilterListContext);
 
   useEffect(() => {
-    console.log("The fetch call functions")
-    if (callFetchProjects) {
-      console.log("The call fetch projects :", callFetchProjects);
-    }
     fetchCompanyProjects();
   }, [callFetchProjects])
 
@@ -130,7 +126,6 @@ function CompanyInfo() {
   }
 
   const callFetchProjectsFunction = () => {
-    console.log("The call fetch project function");
     setCallFetchProjects(true);
   }
 
@@ -139,12 +134,10 @@ function CompanyInfo() {
   }
 
   const getProjectsFilterState = (options) => {
-    console.log("filter options in company info tab", options);
     setProjectFilterState(options);
   }
 
   const getProjectsSortState = (options) => {
-    console.log("Sort options in company info tab", options);
     setProjectSortState(options);
   }
 
@@ -266,13 +259,7 @@ function CompanyInfo() {
 
 
   const fetchCompanyProjects = async () => {
-
-    console.log("The fetch company projects sort params :", projectSortState);
-
     const params = {};
-
-    console.log("the project filter state :",projectFilterState);
-
     if (projectSortState && projectSortState?.sortField && projectSortState?.sortOrder) {
       params.sortField = projectSortState?.sortField;
       params.sortOrder = projectSortState?.sortOrder;
@@ -288,14 +275,10 @@ function CompanyInfo() {
     if (projectFilterState && projectFilterState?.params?.minRnDPotential) params.minRnDPotential = projectFilterState?.params?.minRnDPotential;
     if (projectFilterState && projectFilterState?.params?.maxRnDPotential) params.maxRnDPotential = projectFilterState?.params?.maxRnDPotential;
 
-    console.log("the params :",params);
-
     const payLoad = {
       params: params,
       headers: Authorization_header()?.headers,
     }
-
-    console.log("The payload :", payLoad)
 
     try {
       const response3 = await axios.get(

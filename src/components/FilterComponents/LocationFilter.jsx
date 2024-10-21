@@ -34,8 +34,6 @@ function LocationFilter({ billingCountry = [], billingCountryList, setBillingCou
       }}
       fullWidth
     >
-      {console.log("billing country :", billingCountry)}
-      {console.log("billing country list :", billingCountryList)}
       <Select
         multiple
         value={billingCountry || []}

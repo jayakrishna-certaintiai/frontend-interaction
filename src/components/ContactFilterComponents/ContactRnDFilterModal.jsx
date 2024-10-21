@@ -157,7 +157,6 @@ const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, 
     }, []);
 
     useEffect(() => {
-        console.log(filterFields);
     }, [filterFields])
 
     useEffect(() => {

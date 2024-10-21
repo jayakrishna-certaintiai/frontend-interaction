@@ -107,7 +107,7 @@ function CompanyContacts({
   }, [sortField, sortOrder]);
 
   useEffect(() => {
-    console.log(filterParams);
+    
     getEmployeeFilterState(filterParams);
   }, [filterParams])
 
@@ -125,7 +125,7 @@ function CompanyContacts({
   }
 
   const getFilterParams = (params) => {
-    console.log("the params in ",params);
+   
     setFilterParams(params);
   }
 
@@ -278,7 +278,7 @@ function CompanyContacts({
         >
           <Table aria-label="simple table" stickyHeader>
             <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
-            {console.log("The filled rows", filteredRows)}
+           
             <CompanyDetailsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>

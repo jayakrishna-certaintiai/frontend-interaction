@@ -175,8 +175,6 @@ function Task({
             );
             setTaskData(response?.data?.data?.tasks || []);
             setTotalTask(response?.data?.data?.totalCount);
-            console.log("totaltask", taskData);
-
             setLoading(false);
         } catch (error) {
             setLoading(false);

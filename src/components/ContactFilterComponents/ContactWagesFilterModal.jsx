@@ -156,31 +156,27 @@ const ContactWagesFilterModal = ({ open, handleClose, contactId, getFilterParams
         getWagesFilterFields();
     }, []);
 
-    useEffect(() => {
-        console.log(filterFields);
-    }, [filterFields]);
-
-    useEffect(() => {
-        const params = {};
-        if (annualSalary?.min) {
-            params.minAnnualSalary = annualSalary?.min;
-        } if (annualSalary?.max) {
-            params.maxAnnualSalary = annualSalary?.max;
-        } if (hourlyRate?.min) {
-            params.minHourlyRate = hourlyRate?.min;
-        } if (hourlyRate?.max) {
-            params.maxHourlyRate = hourlyRate?.max;
-        } if (startDate?.min) {
-            params.minStartDate = startDate?.min;
-        } if (startDate?.max) {
-            params.maxStartDate = startDate?.max;
-        } if (endDate?.min) {
-            params.minEndDate = endDate?.min;
-        } if (endDate?.max) {
-            params.maxEndDate = endDate?.max;
-        }
-        getFilterParams({ params });
-    }, [annualSalary, hourlyRate, startDate, endDate]);
+    // useEffect(() => {
+    //     const params = {};
+    //     if (annualSalary?.min) {
+    //         params.minAnnualSalary = annualSalary?.min;
+    //     } if (annualSalary?.max) {
+    //         params.maxAnnualSalary = annualSalary?.max;
+    //     } if (hourlyRate?.min) {
+    //         params.minHourlyRate = hourlyRate?.min;
+    //     } if (hourlyRate?.max) {
+    //         params.maxHourlyRate = hourlyRate?.max;
+    //     } if (startDate?.min) {
+    //         params.minStartDate = startDate?.min;
+    //     } if (startDate?.max) {
+    //         params.maxStartDate = startDate?.max;
+    //     } if (endDate?.min) {
+    //         params.minEndDate = endDate?.min;
+    //     } if (endDate?.max) {
+    //         params.maxEndDate = endDate?.max;
+    //     }
+    //     getFilterParams({ params });
+    // }, [annualSalary, hourlyRate, startDate, endDate]);
 
     const handleFilterChange = ({ field, scale, value }) => {
         if (field === "AnnualSalary") {
@@ -282,62 +278,87 @@ const ContactWagesFilterModal = ({ open, handleClose, contactId, getFilterParams
         }
     };
 
-    const handleDateChange = (type) => (event) => {
-        const value = event.target.value; // Date selected by the user
-        const selectedDate = new Date(value); // Convert to Date object
-    
-        // Helper function to check if date is valid
+    const handleDateChange = (type, range) => (event) => {
+        const value = event.target.value;
+
+        // Local date validation to ensure valid format
         const isValidDate = (date) => !isNaN(Date.parse(date));
-    
-        // General validation for both startDate and endDate ranges
-        if (!isValidDate(value)) {
-            setStartDateError("Invalid date format");
-            setEndDateError("Invalid date format");
-            return;
-        }
-    
+
         if (type === "startDate") {
-            // Check if the selected date respects the min and max for startDate
-            if (startDate.min && selectedDate < new Date(startDate.min)) {
-                setStartDateError(`Start date cannot be earlier than ${startDate.min}`);
+            // Check if the value is a valid date
+            if (!isValidDate(value)) {
+                setStartDateError("Invalid start date");
                 return;
             }
-            if (startDate.max && selectedDate > new Date(startDate.max)) {
-                setStartDateError(`Start date cannot be later than ${startDate.max}`);
+
+            // Validate against startDate's min and max
+            if (range === "max") {
+                if (startDate.min && new Date(value) < new Date(startDate.min)) {
+                    setStartDateError(`Start date cannot be earlier than ${startDate.min}`);
+                    return;
+                } else {
+                    setStartDateError("");
+                }
+                setStartDate({ ...startDate, max: value });
+            }
+
+            if (range === "min") {
+                if (startDate.max && new Date(value) > new Date(startDate.max)) {
+                    setStartDateError(`Start date cannot be later than ${startDate.max}`);
+                    return;
+                } else {
+                    setStartDateError("");
+                }
+                setStartDate({ ...startDate, min: value });
+            }
+
+            // Validate against endDate to ensure startDate is not later than endDate
+            // if (endDate. && new Date(value) > new Date(endDate.value)) {
+            //     setStartDateError("Start date cannot be later than End date");
+            // } else {
+            //     setStartDateError(""); // Clear error if valid
+            //     // setStartDateError({ ...startDate, value }); // Set the valid start date
+            //     setStartDate({ ...startDate, min: value })
+            // }
+        }
+
+        if (type === "endDate") {
+            // Check if the value is a valid date
+            if (!isValidDate(value)) {
+                setEndDateError("Invalid end date");
                 return;
             }
-    
-            // Ensure that the startDate does not exceed the endDate (if an endDate is selected)
-            if (endDate.value && selectedDate > new Date(endDate.value)) {
-                setStartDateError("Start date cannot be later than the end date");
-                return;
+
+            // Validate against endDate's min and max
+            if (range === "max") {
+                if (endDate.min && new Date(value) < new Date(endDate.min)) {
+                    setEndDateError(`End date cannot be earlier than ${endDate.min}`);
+                    return;
+                } else {
+                    setEndDateError("");
+                }
+                setEndDate({...endDate, max: value});
             }
-    
-            setStartDateError(""); // Clear any errors if validation passes
-            setStartDateError({ ...startDate, value }); // Update startDate
-    
-        } else if (type === "endDate") {
-            // Check if the selected date respects the min and max for endDate
-            if (endDate.min && selectedDate < new Date(endDate.min)) {
-                setEndDateError(`End date cannot be earlier than ${endDate.min}`);
-                return;
+
+            if (range === "min") {
+                if (endDate.max && new Date(value) > new Date(endDate.max)) {
+                    setEndDateError(`End date cannot be later than ${endDate.max}`);
+                    return;
+                } else {
+                    setEndDateError("");
+                }
+                setEndDate({...endDate, min: value});
             }
-            if (endDate.max && selectedDate > new Date(endDate.max)) {
-                setEndDateError(`End date cannot be later than ${endDate.max}`);
-                return;
-            }
-    
-            // Ensure that the endDate is not earlier than the startDate (if a startDate is selected)
-            if (startDate.value && selectedDate < new Date(startDate.value)) {
-                setEndDateError("End date cannot be earlier than the start date");
-                return;
-            }
-    
-            setEndDateError(""); // Clear any errors if validation passes
-            setEndDate({ ...endDate, value }); // Update endDate
+
+            // Validate against startDate to ensure endDate is not earlier than startDate
+            // if (startDate.value && new Date(value) < new Date(startDate.value)) {
+            //     setEndDateError("End date cannot be earlier than Start date");
+            // } else {
+            //     setEndDateError(""); // Clear error if valid
+            //     // setEndDateError({ ...endDate, value }); // Set the valid end date
+            // }
         }
     };
-    
 
     return (
         <Drawer anchor="left" open={open} onClose={handleClose} variant="persistent" sx={styles.drawerPaper}>
@@ -359,7 +380,7 @@ const ContactWagesFilterModal = ({ open, handleClose, contactId, getFilterParams
                                                     field === "Annual Salary" ? showAnnualSalary :
                                                         field === "Hourly Rate" ? showHourlyRate :
                                                             field === "Start Date" ? showStartDate :
-                                                                    field === "End Date" ? showEndDate : false
+                                                                field === "End Date" ? showEndDate : false
                                                 }
                                                     onChange={(e) => {
                                                         if (field === "Annual Salary") {
@@ -370,7 +391,7 @@ const ContactWagesFilterModal = ({ open, handleClose, contactId, getFilterParams
                                                             setShowStartDate(e.target.checked);
                                                         } else if (field === "End Date") {
                                                             setShowEndDate(e.target.checked);
-                                                        } 
+                                                        }
                                                     }}
                                                     sx={{
                                                         "&.Mui-checked": {
@@ -397,12 +418,12 @@ const ContactWagesFilterModal = ({ open, handleClose, contactId, getFilterParams
                                             )}
                                             {field === "Start Date" && (
                                                 <Collapse in={showStartDate}>
-                                                     <DateFilterComponent sentStartDate={startDate?.min} sentEndDate={startDate?.max} handleDateChange={handleDateChange} startLabel="start date" endLabel="end date" dateError={startDateError} />
+                                                    <DateFilterComponent sentStartDate={startDate?.min} sentEndDate={startDate?.max} handleDateChange={handleDateChange} startLabel="startDate" endLabel="startDate" dateError={startDateError} />
                                                 </Collapse>
                                             )}
                                             {field === "End Date" && (
                                                 <Collapse in={showEndDate}>
-                                                     <DateFilterComponent sentStartDate={endDate?.min} sentEndDate={endDate?.max} handleDateChange={handleDateChange} startLabel="start date" endLabel="end date" dateError={endDateError} />
+                                                    <DateFilterComponent sentStartDate={endDate?.min} sentEndDate={endDate?.max} handleDateChange={handleDateChange} startLabel="endDate" endLabel="endDate" dateError={endDateError} />
                                                 </Collapse>
                                             )}
                                         </Box>

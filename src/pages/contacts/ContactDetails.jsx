@@ -107,7 +107,7 @@ function ContactDetails() {
     setRndFilterState(params);
   }
 
-  const getWagesFilterParams = ({ params }) => {
+  const getWagesFilterParams = ( params ) => {
     setWagesFilterState(params);
   }
 
@@ -274,7 +274,14 @@ function ContactDetails() {
           wagesParams.sortOrder = wagesSortParams?.sortOrder;
         }
 
-
+        if (wagesFilterState?.minAnnualSalary) wagesParams.minAnnualSalary = wagesFilterState?.minAnnualSalary;
+        if (wagesFilterState?.maxAnnualSalary) wagesParams.maxAnnualSalary = wagesFilterState?.maxAnnualSalary;
+        if (wagesFilterState?.minHourlyRate) wagesParams.minHourlyRate = wagesFilterState?.minHourlyRate;
+        if (wagesFilterState?.maxHourlyRate) wagesParams.maxHourlyRate = wagesFilterState?.maxHourlyRate;
+        if (wagesFilterState?.minStartDate) wagesParams.minStartDate = wagesFilterState?.minStartDate;
+        if (wagesFilterState?.maxStartDate) wagesParams.maxStartDate = wagesFilterState?.maxStartDate;
+        if (wagesFilterState?.minEndDate) wagesParams.minEndDate = wagesFilterState?.minEndDate;
+        if (wagesFilterState?.maxEndDate) wagesParams.maxEndDate = wagesFilterState?.maxEndDate;
 
         wagesPayload.params = wagesParams;
         const response3 = await axios.get(
@@ -282,6 +289,7 @@ function ContactDetails() {
         );
         setContactSalary(response3.data.data);
       }
+      setCallFetchWages(false);
     } catch (error) {
       console.error(error);
     }

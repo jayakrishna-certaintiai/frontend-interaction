@@ -144,7 +144,6 @@ function CompanyProjects({
   };
 
   const getFilterParams = (params) => {
-    console.log("the params in company Projects jsx tab :", params);
     setFilterParams(params);
   }
 
@@ -154,7 +153,6 @@ function CompanyProjects({
   }
 
   const applyFilters = () => {
-    console.log("apply filter button");
     callFetchFunction();
   }
 

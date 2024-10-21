@@ -107,7 +107,6 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
   };
 
   const getFilterParams = (params) => {
-    console.log("the params in company Projects jsx tab :", params);
     setFilterParams(params);
   }
 

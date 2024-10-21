@@ -16,9 +16,9 @@ const DateFilterComponent = ({sentStartDate, sentEndDate, handleDateChange, star
         <Box display="flex" gap={3}>
             <TextField
                 type="date"
-                label={startLabel}
+                label={"start date"}
                 value={sentStartDate || ""}
-                onChange={handleDateChange("startDate")}
+                onChange={handleDateChange(startLabel, "min")}
                 fullWidth
                 InputLabelProps={{ shrink: true }}
                 InputProps={{
@@ -29,9 +29,9 @@ const DateFilterComponent = ({sentStartDate, sentEndDate, handleDateChange, star
             />
             <TextField
                 type="date"
-                label={endLabel}
+                label="end date"
                 value={sentEndDate || ""}
-                onChange={handleDateChange("endDate")}
+                onChange={handleDateChange(endLabel, "max")}
                 fullWidth
                 InputLabelProps={{ shrink: true }}
                 InputProps={{

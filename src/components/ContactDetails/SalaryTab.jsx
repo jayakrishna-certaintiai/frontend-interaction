@@ -95,8 +95,26 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
     }, [sortParams]);
 
     useEffect(() => {
-        getWagesFilterParams(filterParams);
-    }, [filterParams])
+        const params = {};
+        if (hourlyRate?.min) {
+            params.minHourlyRate = hourlyRate?.min;
+        } if (hourlyRate?.max) {
+            params.maxHourlyRate = hourlyRate?.max;
+        } if (annualSalary?.min) {
+            params.minAnnualSalary = annualSalary?.min;
+        } if (annualSalary?.max) {
+            params.maxAnnualSalary = annualSalary?.max;
+        } if (startDate?.min) {
+            params.minStartDate = startDate?.min;
+        } if (startDate?.max) {
+            params.maxStartDate = startDate?.max;
+        } if (endDate?.min) {
+            params.minEndDate = endDate?.min;
+        } if (endDate?.max) {
+            params.maxEndDate = endDate?.max;
+        }
+        getWagesFilterParams(params);
+    }, [hourlyRate, annualSalary, startDate, endDate])
 
     function applyFilter() {
         callWages();

@@ -83,7 +83,6 @@ export const ClientProvider = ({ children }) => {
         sortField = "email";
         break;
     }
-    console.log(sortField);
     setSortPrams({
       sortOrder: sortOrder,
       sortField: sortField,

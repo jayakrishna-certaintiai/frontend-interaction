@@ -137,7 +137,6 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
   };
 
   const getFilterParams = (params) => {
-    console.log("the params in company Projects jsx tab :", params);
     setFilterParams(params);
   }
 

@@ -164,7 +164,6 @@ const CompanyContactFilterModal = ({ open, handleClose, companyId, getFilterPara
         } if (selectedEmployementType.length) {
             params.employementTypes = selectedEmployementType;
         }
-        console.log(params);
         getFilterParams({params});
     }, [selectedContactNames, selectedEmployeeId, selectedEmployeeEmail, selectedEmployeeTitle, selectedEmployementType])
 
@@ -172,15 +171,9 @@ const CompanyContactFilterModal = ({ open, handleClose, companyId, getFilterPara
         getContactsFilterFields();
     }, [])
     useEffect(() => {
-        console.log(Object.keys(filterFields))
         setFilterFieldName(Object.values(filterFields));
     }, [filterFields])
-    // const clearFilters = () => {
-    //     console.log("filters cleared");
-    // }
-    // const applyFilters = () => {
-    //     console.log("Filters applied");
-    // }
+   
     return (
         <Drawer anchor="left" open={open} onClose={handleClose} variant="persistent" sx={styles.drawerPaper}>
             <Box sx={styles.drawerContainer}>

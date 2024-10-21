@@ -287,7 +287,6 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                                                         field === "R&D Potential" ? showRnDPotential : false
                                                 }
                                                     onChange={(e) => {
-                                                        console.log("The field :",field);
                                                         if (field === "Project Names") {
                                                             setShowProjectNames(e.target.checked);
                                                         } else if (field === "Project ID") {

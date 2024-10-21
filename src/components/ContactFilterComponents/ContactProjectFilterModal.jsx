@@ -152,10 +152,6 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
     };
 
     useEffect(() => {
-        console.log("The filter fields :", filterFields);
-    }, [filterFields])
-
-    useEffect(() => {
         const params = {};
         if (selectedProjectNames.length) {
             params.projectNames = selectedProjectNames;
