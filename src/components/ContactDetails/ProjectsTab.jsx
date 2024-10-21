@@ -43,7 +43,7 @@ const styleConstants = {
 }
 
 const tableData = {
-  columns: ["Project Name", "Project ID", "Role", "Employee Title"],
+  columns: ["Project ID", "Project Name", "Role", "Employee Title"],
   rows: [
     {
       id: 1,

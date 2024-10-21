@@ -10,12 +10,11 @@ import ContactRnDFilterModal from "../ContactFilterComponents/ContactRnDFilterMo
 
 const tableData = {
   columns: [
-    "Project Name",
     "Project ID",
+    "Project Name",
     "Total Hours",
     "Hourly Rate",
     "R&D Expense",
-
   ],
   rows: [
     {
