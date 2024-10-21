@@ -124,7 +124,9 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
     setSelectedProjectId([]);
     setSelectedProjectNames([]);
     setSelectedRole([]);
-    callProjects();
+    setTimeout(() => {
+      callProjects();
+    }, 0)
   }
 
   const handleSearchInputChange = (event) => {
