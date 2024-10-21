@@ -46,9 +46,9 @@ const styleConstants = {
 
 const tableData = {
   columns: [
-    "Project Name",
     "Project ID",
-    "Fiscal Year",
+    "Project Name",
+    // "Fiscal Year",
     "SPOC Name",
     "Total Expense",
     "R&D Expense",

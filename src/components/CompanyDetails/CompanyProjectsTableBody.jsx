@@ -42,12 +42,12 @@ function CompanyProjectsTableBody({ filledRows }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
+            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             {/* <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell> */}
-            <TableCell sx={cellStyle}>
+            {/* <TableCell sx={cellStyle}>
               {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${row?.accountingYear.slice(-2)}` : ""}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={cellStyle}>
               {row?.spocName || ""}
             </TableCell>
