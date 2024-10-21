@@ -41,6 +41,14 @@ jobs:
         echo "IMAGE_TAG_SUFFIX=$IMAGE_TAG_SUFFIX"
         echo "DOMAIN=$DOMAIN"
         echo "REPO_NAME=$REPO_NAME"
+
+        echo "REACT_APP_AZURE_TENANT_NAME=${{ vars.LOWER_AZURE_TENANT_NAME }}" >> .env
+        echo "REACT_APP_AZURE_POLICY_NAME=${{ vars.LOWER_AZURE_POLICY_NAME }}" >> .env
+        echo "REACT_AZURE_CLIENT_ID=${{ vars.LOWER_AZURE_CLIENT_ID }}" >> .env
+        echo "REACT_APP_AZURE_REDIRECT_URI=${{ vars.LOWER_AZURE_REDIRECT_URI }}" >> .env
+        echo "REACT_APP_AZURE_SCOPE=${{ vars.LOWER_AZURE_SCOPE }}" >> .env
+        echo "REACT_APP_AZURE_NONCE=${{ vars.LOWER_AZURE_NONCE }}" >> .env
+        echo "REACT_APP_AZURE_RESPONSE_TYPE=${{ vars.LOWER_AZURE_RESPONSE_TYPE }}" >> .env
     
         echo "Deploying $SERVICE_NAME to development environment with DOMAIN=$DOMAIN, REPO=${{ github.repository }}, BRANCH=$BRANCH_NAME"
     
