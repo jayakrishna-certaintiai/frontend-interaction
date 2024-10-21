@@ -68,7 +68,7 @@ function CompanyInfo() {
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [callFetchContacts, setCallFetchContacts] = useState(false);
+  const [callFetchContacts, setCallFetchContacts] = useState(true);
   const [callFetchProjects, setCallFetchProjects] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
@@ -87,7 +87,7 @@ function CompanyInfo() {
   const [employeeSortState, setEmployeeSortState] = useState({});
   const [projectFilterState, setProjectFilterState] = useState({});
   const [projectSortState, setProjectSortState] = useState({});
-  
+
 
   // const [shouldProjectFetch, setShouldProjectFetch] = useState(false);
   const {
@@ -105,11 +105,15 @@ function CompanyInfo() {
   const { fetchUserDetails } = useContext(FilterListContext);
 
   useEffect(() => {
-    fetchCompanyProjects();
+    if (callFetchProjects) {
+      fetchCompanyProjects();
+    }
   }, [callFetchProjects])
 
   useEffect(() => {
-    fetchCompanyContacts();
+    if (callFetchContacts) {
+      fetchCompanyContacts();
+    }
   }, [callFetchContacts])
 
   const handleSelectedTab = (tab) => {
@@ -117,7 +121,7 @@ function CompanyInfo() {
   };
 
   const getEmployeeFilterState = (options) => {
-    
+
     setEmployeeFilterState(options);
   }
 
@@ -224,15 +228,15 @@ function CompanyInfo() {
   const fetchCompanyContacts = async () => {
     const params = new URLSearchParams();
 
-    if (employeeFilterState?.params?.companyIds) params.append("employeeIds",JSON.stringify(employeeFilterState?.params?.companyIds));
-    if (employeeFilterState?.params?.emails) params.append("emails",JSON.stringify(employeeFilterState?.params?.emails));
+    if (employeeFilterState?.params?.companyIds) params.append("employeeIds", JSON.stringify(employeeFilterState?.params?.companyIds));
+    if (employeeFilterState?.params?.emails) params.append("emails", JSON.stringify(employeeFilterState?.params?.emails));
     if (employeeFilterState?.params?.employementTypes) params.append("employementTypes", JSON.stringify(employeeFilterState?.params?.employementTypes));
-    if (employeeFilterState?.params?.employeeTitles) params.append("employeeTitles",JSON.stringify(employeeFilterState?.params?.employeeTitles));
-    if (employeeFilterState?.params?.employeeNames) params.append("employeeNames",JSON.stringify(employeeFilterState?.params?.employeeNames));
+    if (employeeFilterState?.params?.employeeTitles) params.append("employeeTitles", JSON.stringify(employeeFilterState?.params?.employeeTitles));
+    if (employeeFilterState?.params?.employeeNames) params.append("employeeNames", JSON.stringify(employeeFilterState?.params?.employeeNames));
 
     try {
 
-      if(companyId) {
+      if (companyId) {
         const idArr = [companyId];
         params.companyIds = JSON.stringify(idArr);
       }
@@ -241,7 +245,7 @@ function CompanyInfo() {
         params.append('sortField', employeeSortState?.sortField);
         params.append('sortOrder', employeeSortState?.sortOrder);
       }
-      
+
       const urlWithParams = `${BaseURL}/api/v1/contacts/temp/temp/get-contacts?companyIds=[${JSON.stringify(companyId)}]&${params.toString()}`;
 
       const payLoad = {
@@ -251,10 +255,11 @@ function CompanyInfo() {
       const response2 = await axios.get(urlWithParams, payLoad);
 
       setCompanyContacts(response2?.data?.data?.list);
+      setCallFetchContacts(false);
     } catch (error) {
       console.error(error);
+      setCallFetchContacts(false);
     }
-    setCallFetchContacts(false);
   };
 
 
@@ -287,8 +292,10 @@ function CompanyInfo() {
         )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, payLoad
       );
       setCompanyProjects(response3?.data?.data?.list);
+      setCallFetchProjects(false);
     } catch (error) {
       console.error(error);
+      setCallFetchProjects(false);
     }
     setCallFetchProjects(false);
   };
