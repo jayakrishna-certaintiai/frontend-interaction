@@ -1,5 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Button, Drawer, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -11,6 +11,8 @@ import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SearchIcon from "@mui/icons-material/Search";
+import { HiFilter } from "react-icons/hi";
+import CompanyContactFilterModal from "../CompanyFilterComponents/CompanyContactFilterModal";
 
 const styleConstants = {
   inputStyle: {
@@ -27,10 +29,26 @@ const styleConstants = {
     width: "20px",
     height: "20px",
   },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+  },
+  overlay: {
+  },
+  containerDimmed: {
+  },
 }
 
 const tableData = {
-  columns: ["Employee Id","Employee Name", "Employee Title", "Employement Type", "Email Address"],
+  columns: ["Employee Id", "Name", "Employee Title", "Employement Type", "Email Address"],
   rows: [
     {
       id: 1,
@@ -47,7 +65,10 @@ function CompanyContacts({
   latestUpdateTime,
   modifiedBy,
   comId,
-  fetchCompanyContacts,
+  callFetchFunction,
+  getEmployeeFilterState,
+  getEmployeeSortState,
+  
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
@@ -55,14 +76,76 @@ function CompanyContacts({
   const [filteredRows, setFilteredRows] = useState("");
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [selectedContactNames, setSelectedContactNames] = useState([]);
+  const [selectedEmployeeId, setSelectedEmployeeId] = useState([]);
+  const [selectedEmployeeEmail, setSelectedEmployeeEmail] = useState([]);
+  const [selectedEmployeeTitle, setSelectedEmployeeTitle] = useState([]);
+  const [selectedEmployementType, setSelectedEmployementType] = useState([]);
+  const [filterParams, setFilterParams] = useState([]);
+
+  useEffect(() => {
+    switch(sortField) {
+      case "Name":
+        getEmployeeSortState({sortField: "name", sortOrder: sortOrder});
+        break;
+      case "Employee Id":
+        getEmployeeSortState({sortField: "employeeId", sortOrder: sortOrder});
+        break;
+      case "Employee Title":
+        getEmployeeSortState({sortField: "employeeTitle", sortOrder: sortOrder});
+        break;
+      case "Employement Type":
+        getEmployeeSortState({sortField: "employementType", sortOrder: sortOrder});
+        break;
+      case "Email Address":
+        getEmployeeSortState({sortField: "email", sortOrder: sortOrder});
+      default:
+        getEmployeeSortState({sortField: "", sortOrder: ""});
+    }
+    callFetchFunction();
+  }, [sortField, sortOrder]);
+
+  useEffect(() => {
+    
+    getEmployeeFilterState(filterParams);
+  }, [filterParams])
+
+  const clearFilters = () => {
+    setSelectedContactNames([]);
+    setSelectedEmployeeEmail([]);
+    setSelectedEmployeeId([]);
+    setSelectedEmployeeTitle([]);
+    setSelectedEmployementType([]);
+    setTimeout(() => {
+      callFetchFunction();
+    }, 0)
+    
+  };
+
+  const applyFilters = () => {
+    callFetchFunction();
+  }
+
+  const getFilterParams = (params) => {
+   
+    setFilterParams(params);
+  }
 
   const handleSearchInputChange = (event) => {
     setSearch(event?.target?.value);
   }
 
-  useEffect(() => {
-    fetchCompanyContacts({ sortField, sortOrder });
-  }, [sortField, sortOrder])
+  const handleFilterClick = () => {
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  }
+
+  const handleFilterClose = () => {
+    setDrawerOpen(false);
+    setFilterPanelOpen(false);
+  }
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -77,26 +160,10 @@ function CompanyContacts({
   }, [search, data])
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
+    
     setSortField(sortField);
     setSortOrder(sortOrder);
   };
-
-  // const fetchCompanyData = async () => {
-  //   try {
-  //     const response1 = await axios.get(
-  //       `${BaseURL}/api/v1/company/${localStorage.getItem(
-  //         "userid"
-  //       )}/get-company-list`
-  //     );
-  //     setClientsData(response1.data.data);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   fetchCompanyData();
-  // }, []);
 
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
@@ -120,7 +187,7 @@ function CompanyContacts({
           error.response?.data?.error?.message || "Failed to add Employee.",
       })
       .then(() => {
-        fetchCompanyContacts();
+        callFetchFunction();
       })
       .catch((error) => {
         console.error("Employee addition failed:", error);
@@ -140,7 +207,12 @@ function CompanyContacts({
           flexDirection: "column",
         }}
       >
+
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <HiFilter
+            style={styleConstants.filterDownloadStyle}
+            onClick={handleFilterClick}
+          />
           <UpdationDetails2
             items={data?.length}
             latestUpdateTime={latestUpdateTime}
@@ -186,12 +258,27 @@ function CompanyContacts({
           />
         </Box>
       </Box>
+      <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+        sx={{
+          width: '300px',
+          flexShrink: 0,
+        }}
+        variant="persistent"
+      >
+        { filterPanelOpen && <CompanyContactFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedContactNames={setSelectedContactNames} setSelectedEmployeeId={setSelectedEmployeeId} setSelectedEmployeeEmail={setSelectedEmployeeEmail} setSelectedEmployementType={setSelectedEmployementType} setSelectedEmployeeTitle={setSelectedEmployeeTitle} selectedContactNames={selectedContactNames} selectedEmployeeId={selectedEmployeeId} selectedEmployeeEmail={selectedEmployeeEmail} selectedEmployeeTitle={selectedEmployeeTitle} selectedEmployementType={selectedEmployementType} applyFilters={applyFilters} clearFilters={clearFilters} />}
+      </Drawer>
       <Box>
         <TableContainer
           sx={{
-            width: "100%",
+            width: drawerOpen ? "calc(100% - 280px)": "100%",
             overflowX: "auto",
             maxHeight: "50vh",
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '280px' : '0',
+            // px: 2,
+            borderTopLeftRadius: drawerOpen ? "20px": "0",
+            borderTopRightRadius: drawerOpen ? "20px": "0",
+            overflow: "hidden",
           }}
         >
           <Table aria-label="simple table" stickyHeader>

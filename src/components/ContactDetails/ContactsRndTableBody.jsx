@@ -68,7 +68,7 @@ const ContactsRndTableBody = ({ filledRows = [] }) => {
             {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlignLast: "left" }}>{row?.projectName || ""}</TableCell> */}
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
-            <TableCell sx={cellStyle}>{row?.totalRndHours || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.totalHours || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.hourlyRate || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.rndExpense || ""}</TableCell>
           </TableRow>

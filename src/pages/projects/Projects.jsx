@@ -105,8 +105,6 @@ function Projects() {
       toast.error("Please select at least one filter.");
     }
   };
-
-
   const getSelectedTab = (tabName) => {
     setSelectedTab(tabName);
   }

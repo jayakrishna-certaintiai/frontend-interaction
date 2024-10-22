@@ -24,8 +24,8 @@ import ProjectsFilters from "./ProjectsFilters";
 
 const tableData = {
   columns: [
-    "Project Name",
     "Project ID",
+    "Project Name",
     "Account",
     "Fiscal Year",
     "SPOC Name",
@@ -387,7 +387,6 @@ function ProjectsTableStack({ onApplyFilters,
     if (projects) {
       const filteredData = projects?.filter(
         (task) => {
-
           return task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -595,11 +594,10 @@ function ProjectsTableStack({ onApplyFilters,
   return (
     <>
       {drawerOpen && <div style={styleConstants.overlay} />}
-
       <Box
         sx={{
-          opacity: drawerOpen ? 15 : 1,  // Dim the background when the drawer is open
-          transition: 'opacity 0.3s ease-in-out',  // Smooth transition
+          opacity: drawerOpen ? 15 : 1,
+          transition: 'opacity 0.3s ease-in-out',
         }}
       >
         <Box>

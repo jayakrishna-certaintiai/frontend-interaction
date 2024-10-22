@@ -17,8 +17,8 @@ import AccountFilters from "./AccountFilters";
 
 const tableData = {
   columns: [
-    "Account Name",
     "Account ID",
+    "Account Name",
     "Total Projects",
     "Billing Country",
     "Auto Send Interaction",

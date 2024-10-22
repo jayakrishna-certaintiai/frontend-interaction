@@ -41,7 +41,6 @@ jobs:
         echo "IMAGE_TAG_SUFFIX=$IMAGE_TAG_SUFFIX"
         echo "DOMAIN=$DOMAIN"
         echo "REPO_NAME=$REPO_NAME"
-    
         echo "Deploying $SERVICE_NAME to development environment with DOMAIN=$DOMAIN, REPO=${{ github.repository }}, BRANCH=$BRANCH_NAME"
     
         ssh -o StrictHostKeyChecking=no root@$DOMAIN << EOF
@@ -49,7 +48,7 @@ jobs:
           # Check if the repo exists in /app
           if [ ! -d "/app/$REPO_NAME" ]; then
             cd /app/
-            git clone git@github.com:certainti-ai/certainti.ai-product-be.git
+            git clone git@github.com:certainti-ai/certainti.ai-product-fe.git
           fi
     
           # Navigate to the repository directory
@@ -74,6 +73,15 @@ jobs:
           echo "REACT_APP_Base_URL=https://platform-dev.certainti.ai" >> .env
           echo "HTTPS=true" >> .env
           echo "PORT=8080" >> .env
+
+          echo "REACT_APP_AZURE_TENANT_NAME=${{ vars.LOWER_AZURE_TENANT_NAME }}" >> .env
+          echo "REACT_APP_AZURE_POLICY_NAME=${{ vars.LOWER_AZURE_POLICY_NAME }}" >> .env
+          echo "REACT_APP_AZURE_CLIENT_ID=${{ vars.LOWER_AZURE_CLIENT_ID }}" >> .env
+          echo "REACT_APP_AZURE_REDIRECT_URI=${{ vars.LOWER_AZURE_REDIRECT_URI }}" >> .env
+          echo "REACT_APP_AZURE_SCOPE=${{ vars.LOWER_AZURE_SCOPE }}" >> .env
+          echo "REACT_APP_AZURE_NONCE=${{ vars.LOWER_AZURE_NONCE }}" >> .env
+          echo "REACT_APP_AZURE_RESPONSE_TYPE=${{ vars.LOWER_AZURE_RESPONSE_TYPE }}" >> .env
+    
 
           # Modify nginx configuration
           sed -i 's/{{DOMAIN}}/$DOMAIN/g' nginx.conf
