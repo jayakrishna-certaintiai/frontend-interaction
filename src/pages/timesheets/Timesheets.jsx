@@ -22,6 +22,7 @@ import { formattedDate } from "../../utils/helper/FormatDatetime";
 
 const tableData = {
   columns: [
+    // "",
     "Timesheet Name",
     "Fiscal Year",
     "Account",
@@ -77,15 +78,12 @@ const styleConstants = {
     // transition: 'opacity 0s ease-in-out',  // Smooth transition
   },
 };
-function Timesheets(page, documentType = "", onApplyFilters) {
+function Timesheets(page, documentType = "") {
   const { pinnedObject } = usePinnedData();
   const {
     timesheets,
     fetchTimesheets,
     timesheetFilterState,
-    setTimesheetFilterState,
-    setIsTimesheetFilterApplied,
-    triggerTimesheetClearFilters,
     currentState,
     setCurrentState,
     loading
@@ -98,7 +96,6 @@ function Timesheets(page, documentType = "", onApplyFilters) {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
@@ -115,9 +112,6 @@ function Timesheets(page, documentType = "", onApplyFilters) {
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
     setDrawerOpen(false);
-  };
-  const handleFilterClose = () => {
-    setFilterPanelOpen(false);
   };
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 

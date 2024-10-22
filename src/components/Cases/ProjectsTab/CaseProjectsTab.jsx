@@ -34,6 +34,7 @@ import MiniTableHeader from "../../Common/MiniTableHeader";
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import CaseProjectFilters from "../../FilterComponents/CaseProjectFilter";
+import DataProjectTableCell from "../../Common/DataProjectTableCell";
 
 const styles = {
   flexBoxItem: {
@@ -288,6 +289,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
 
         const response = await axios.get(url, payload);
         setCaseProjects(response?.data?.data?.list || []);
+        setFetchCompanyProjects(!fetchCompanyProjects);
         setLoading(false);
       } else {
         console.error("CaseId not available in data object");
@@ -369,7 +371,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
 
   useEffect(() => {
     setPage(0);
-    // fetchAddedCaseProjects();
+    fetchAddedCaseProjects();
     // fetchFilterProjectsList();
   }, [detailedCase?.caseId]);
 
@@ -716,7 +718,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           backgroundColor: row?.flag ? "#F4C4AE" : "",
                         }}
                       >
-                        <ProjectTableCell
+                        <DataProjectTableCell
                           id={row?.projectId}
                           name={`${row?.projectId || ""}`}
                         />
@@ -724,7 +726,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           id={row?.projectId}
                           name={`${row?.projectName}`}
                         />
-                        <ProjectTableCell
+                        <DataProjectTableCell
                           id={row?.projectId}
                           name={`${row?.projectCode || ""}`}
                         />

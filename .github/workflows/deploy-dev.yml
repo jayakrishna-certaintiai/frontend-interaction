@@ -41,8 +41,6 @@ jobs:
         echo "IMAGE_TAG_SUFFIX=$IMAGE_TAG_SUFFIX"
         echo "DOMAIN=$DOMAIN"
         echo "REPO_NAME=$REPO_NAME"
-
-      
         echo "Deploying $SERVICE_NAME to development environment with DOMAIN=$DOMAIN, REPO=${{ github.repository }}, BRANCH=$BRANCH_NAME"
     
         ssh -o StrictHostKeyChecking=no root@$DOMAIN << EOF

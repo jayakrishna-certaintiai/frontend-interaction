@@ -145,7 +145,7 @@ const styles = {
     },
 };
 
-function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilters }) {
+function ProjectSummaryFilter({ open, handleClose, projectId, onApplyFilters }) {
     const {
         projectFilterState,
         setProjectFilterState,
@@ -153,7 +153,6 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
         setIsProjectFilterApplied,
         triggerProjectClearFilters,
         getSummaryListing,
-        getProjectSummaryListing
     } = useContext(ProjectContext);
     const [createdOn, setCreatedOn] = useState(projectFilterState.createdOn);
     const [showCreatedOn, setShowCreatedOn] = useState(false);
@@ -163,8 +162,6 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
-    const [projectsCountError, setProjectsCountError] = useState('');
-    const [positiveNumberError, setPositiveNumberError] = useState('');
     const [createdOnStartDate, setCreatedOnStartDate] = useState('');
     const [createdOnEndDate, setCreatedOnEndDate] = useState('');
     const [dateError, setDateError] = useState("");
@@ -280,8 +277,6 @@ function ProjectSummaryFilter({ open, handleClose, projectId, page, onApplyFilte
             createdOnEndDate: '',
             summaryStatus: [],
         });
-        setPositiveNumberError('');
-        setProjectsCountError('');
         onApplyFilters({});
         triggerProjectClearFilters();
         setIsProjectFilterApplied(false);

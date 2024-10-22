@@ -254,7 +254,9 @@ function CompanyProjects({
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
-            <CompanyProjectsTableBody filledRows={filteredRows} />
+            <CompanyProjectsTableBody filledRows={filteredRows}
+              fetchCompanyProjects={fetchCompanyProjects}
+            />
           </Table>
         </TableContainer>
       </Box>

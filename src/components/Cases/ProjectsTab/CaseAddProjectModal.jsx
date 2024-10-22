@@ -151,6 +151,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 // if (detailedCase?.companyId) queryParams.append("clientId", detailedCase.companyId);
                 // if (detailedCase?.accountingYear) queryParams.append("accountingYear", detailedCase.accountingYear);
                 if (detailedCase?.companyId) queryParams.append("caseCompanyId", `"${detailedCase.companyId}"`);
+                // if (detailedCase?.caseId) queryParams.append("caseId", detailedCase.caseId);
                 const queryString = queryParams.toString();
                 const response3 = await axios.get(
                     `${BaseURL}/api/v1/projects/${localStorage.getItem(
@@ -179,9 +180,9 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
         fetchData();
     }, [fetchCompanyProjects]);
 
-    // useEffect(() => {
-    //     fetchData();
-    // }, []);
+    useEffect(() => {
+        fetchData();
+    }, []);
 
     const handleAddProjectModal = () => {
         setSelected([]);
