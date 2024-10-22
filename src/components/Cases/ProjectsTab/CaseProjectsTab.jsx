@@ -289,6 +289,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
 
         const response = await axios.get(url, payload);
         setCaseProjects(response?.data?.data?.list || []);
+        setFetchCompanyProjects(!fetchCompanyProjects);
         setLoading(false);
       } else {
         console.error("CaseId not available in data object");
@@ -370,7 +371,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
 
   useEffect(() => {
     setPage(0);
-    // fetchAddedCaseProjects();
+    fetchAddedCaseProjects();
     // fetchFilterProjectsList();
   }, [detailedCase?.caseId]);
 
