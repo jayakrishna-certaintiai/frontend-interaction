@@ -89,7 +89,12 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
   }, [search, data]);
 
   useEffect(() => {
-    getProjectsSortParams(sortParams);
+    
+    if (sortParams?.sortField === "Project ID") getProjectsSortParams({sortField: "projectCode", sortOrder: sortParams?.sortOrder});
+    else if (sortParams?.sortField === "Project Name") getProjectsSortParams({sortField: "projectName", sortOrder: sortParams?.sortOrder});
+    else if (sortParams?.sortField === "Role") getProjectsSortParams({sortField: "projectRole", sortOrder: sortParams?.sortOrder});
+    else if (sortParams?.sortField === "Employee Title") getProjectsSortParams({sortField: "employeeTitle", sortOrder: sortParams?.sortOrder});
+    else getProjectsSortParams({sortField: "", sortOrder: ""});
     callProjects();
   }, [sortParams])
 

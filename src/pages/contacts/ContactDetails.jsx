@@ -88,6 +88,7 @@ function ContactDetails() {
   const [wagesFilterState, setWagesFilterState] = useState([]);
 
   function callProjects() {
+    console.log(callFetchProjects);
     setCallFetchProjects(true);
   }
 
@@ -205,6 +206,9 @@ function ContactDetails() {
         projectsParams.projectNames = JSON.stringify(projectsFilterState?.projectNames);
         projectsParams.roles = JSON.stringify(projectsFilterState?.roles);
         projectsParams.employeeTitles = JSON.stringify(projectsFilterState?.employeeTitles);
+        projectsParams.contactId = contactId;
+
+        console.log("the project params :", projectsParams);
 
         projectsPayLoad = { ...projectsPayLoad, params: projectsParams };
 
@@ -218,10 +222,12 @@ function ContactDetails() {
       }
     } catch (error) {
       console.error(error);
+      setCallFetchProjects(false);
     }
   }
 
   useEffect(() => {
+    console.log("The call fetch projects:", callFetchProjects);
     if (callFetchProjects) {
       getProjects();
     }

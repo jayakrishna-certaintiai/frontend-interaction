@@ -158,9 +158,9 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
         } if (selectedProjectId.length) {
             params.projectIds = selectedProjectId;
         } if (selectedRole.length) {
-            params.role = selectedRole;
+            params.roles = selectedRole;
         } if (selectedEmployeeTitle?.length) {
-            params.employeeTitle = selectedEmployeeTitle;
+            params.employeeTitles = selectedEmployeeTitle;
         } 
         getFilterParams({ params });
     }, [selectedProjectNames, selectedProjectId, selectedRole, selectedEmployeeTitle]);

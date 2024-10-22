@@ -88,21 +88,22 @@ function CompanyContacts({
   useEffect(() => {
     switch(sortField) {
       case "Name":
-        setSortField("name");
+        getEmployeeSortState({sortField: "name", sortOrder: sortOrder});
         break;
       case "Employee Id":
-        setSortField("employeeId");
+        getEmployeeSortState({sortField: "employeeId", sortOrder: sortOrder});
         break;
       case "Employee Title":
-        setSortField("employeeTitle");
+        getEmployeeSortState({sortField: "employeeTitle", sortOrder: sortOrder});
         break;
       case "Employement Type":
-        setSortField("employementType");
+        getEmployeeSortState({sortField: "employementType", sortOrder: sortOrder});
         break;
       case "Email Address":
-        setSortField("email");
+        getEmployeeSortState({sortField: "email", sortOrder: sortOrder});
+      default:
+        getEmployeeSortState({sortField: "", sortOrder: ""});
     }
-    getEmployeeSortState({sortField: sortField, sortOrder: sortOrder});
     callFetchFunction();
   }, [sortField, sortOrder]);
 
@@ -156,6 +157,7 @@ function CompanyContacts({
   }, [search, data])
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
+    
     setSortField(sortField);
     setSortOrder(sortOrder);
   };
@@ -278,7 +280,6 @@ function CompanyContacts({
         >
           <Table aria-label="simple table" stickyHeader>
             <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
-           
             <CompanyDetailsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>
