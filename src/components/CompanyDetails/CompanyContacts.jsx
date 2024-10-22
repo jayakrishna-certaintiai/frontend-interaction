@@ -118,7 +118,10 @@ function CompanyContacts({
     setSelectedEmployeeId([]);
     setSelectedEmployeeTitle([]);
     setSelectedEmployementType([]);
-    callFetchFunction();
+    setTimeout(() => {
+      callFetchFunction();
+    }, 0)
+    
   };
 
   const applyFilters = () => {
