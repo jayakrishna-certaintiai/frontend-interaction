@@ -22,7 +22,7 @@ import { GoUpload } from "react-icons/go";
 import ModalForm from "../../Timesheets/ModalForm";
 import { TimesheetContext } from "../../../context/TimesheetContext";
 import UploadModalForm from "./UploadModalForm";
-import { Send, Update, UploadFile } from "@mui/icons-material";
+import { Edit, Send, Update, UploadFile } from "@mui/icons-material";
 
 
 const styles = {
@@ -762,18 +762,15 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
                             }}
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
-                            <Tooltip title="Upload Survey">
+                            {/* <Tooltip title="Upload Survey">
                                 <Button
                                     variant="contained"
                                     sx={styles.uploadButtonStyle1}
                                     onClick={handleSurveyUploadClick}
-                                // setSelectedEmail={selectedEmail}
                                 >
                                     <UploadFile />
-                                    {/* <GoUpload style={styles.iconStyle} />
-                                Upload */}
                                 </Button>
-                            </Tooltip>
+                            </Tooltip> */}
                             <Tooltip title="Update SPOC">
                                 <Button
                                     variant="contained"
@@ -781,7 +778,7 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
                                     onClick={handleSpocShow}
                                 // setSelectedEmail={selectedEmail}
                                 >
-                                    <Update sx={{ mr: 0.2, height: 16 }} />
+                                    <Edit sx={{ mr: 0.2, height: 16 }} />
                                     SPOC
                                 </Button>
                             </Tooltip>

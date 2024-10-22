@@ -19,7 +19,7 @@ import InteractionFilters from '../../FilterComponents/InteractionFilters';
 import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
 import ProjectinteractionFilter from '../../FilterComponents/ProjectInteractionFilter';
 import { ProjectContext } from '../../../context/ProjectContext';
-import { Send, Update } from '@mui/icons-material';
+import { Edit, Send, Update } from '@mui/icons-material';
 
 const columns = [
     "Interaction ID",
@@ -573,7 +573,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                                 sx={{ ...styles.uploadButtonStyle, }}
                                 onClick={handleOpen}
                             >
-                                <Update sx={{ mr: 0.2, height: 16 }} />
+                                <Edit sx={{ mr: 0.2, height: 16 }} />
                                 SPOC
                             </Button>
                         </Tooltip>
