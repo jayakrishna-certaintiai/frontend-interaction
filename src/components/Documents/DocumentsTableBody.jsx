@@ -36,13 +36,6 @@ const cellLinkStyle = {
   textDecoration: "underline",
   cursor: "pointer",
 };
-const scrollableTextStyle = {
-  display: "inline-block",
-  maxWidth: "230px",
-  whiteSpace: "nowrap",
-  textOverflow: "ellipsis",
-  overflowX: "hidden",
-};
 async function downloadDocument(documentName) {
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
@@ -97,7 +90,7 @@ function DocumentsTableBody({ data }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             {isDownload ? (
-              <TableCell className="document-table-cell" sx={{ ...cellLinkStyle, textAlign: "left" }}>
+              <TableCell sx={{ ...cellLinkStyle, textAlign: "left" }}>
                 {row?.documentName && (<Tooltip title={download ? "Downloaded!" : "Download"}><CloudDownloadOutlinedIcon
                   sx={{ cursor: 'pointer', marginRight: '8px', marginBottom: "-6px" }}
                   onClick={() => handleDocumentDownload(row?.blobName)}
