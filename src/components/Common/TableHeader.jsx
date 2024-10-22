@@ -87,18 +87,21 @@ function TableHeader({ tableData, tableData2, page }) {
     }
   };
 
-  const renderSortIcons = (column) => {
-    let upColor = activeColor;  // Default to active color initially
-    let downColor = activeColor;  // Default to active color initially
+  const renderSortIcons = (column, index) => {
+
+    {/* hide sort icon in timesheet download field */ }
+    // if (page === "timeSheet" && index === 0) {
+    //   return null;
+    // }
+    let upColor = activeColor;
+    let downColor = activeColor;
 
     // Check if the current column is being sorted
     if (sortField === column) {
       if (sortOrder === "asc") {
-        // Ascending sort: highlight upward arrow with #00A398, set downward arrow to inactive
         downColor = "#FD5707";
         upColor = inactiveColor;
       } else if (sortOrder === "dsc") {
-        // Descending sort: highlight downward arrow with #00A398, set upward arrow to inactive
         upColor = "#FD5707";
         downColor = inactiveColor;
       }
@@ -117,7 +120,7 @@ function TableHeader({ tableData, tableData2, page }) {
             opacity: 0.6,
             marginLeft: -5,
             fontSize: "17px",
-            transform: "rotate(180deg)", // Rotates the icon by 180 degrees
+            transform: "rotate(180deg)",
           }}
         />
       </>
@@ -139,11 +142,15 @@ function TableHeader({ tableData, tableData2, page }) {
             onClick={() => handleColumnClick(column)}
           >
             {column}
-
+            {/* hide sort icon in timesheet download field */}
+            {/* {page !== "timeSheet" || index !== 0 ? (
+              <IconButton size="small">
+                {renderSortIcons(column, index)}
+              </IconButton>
+            ) : null} */}
             <IconButton size="small">
-              {renderSortIcons(column)}
+              {renderSortIcons(column, index)}
             </IconButton>
-
           </TableCell>
         ))}
         {tableData2?.columns?.map((column, index) => (

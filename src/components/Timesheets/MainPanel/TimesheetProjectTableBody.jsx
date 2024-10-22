@@ -1,6 +1,7 @@
 import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
 import ProjectTableCell from "../../Common/ProjectTableCell";
+import DataProjectTableCell from "../../Common/DataProjectTableCell";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -52,8 +53,8 @@ const TimesheetProjectTableBody = ({ data }) => {
                 {data?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
 
-                        <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
-                        <ProjectTableCell id={row?.projectId} name={row?.projectName} />
+                        <DataProjectTableCell id={row?.projectId} name={row?.projectCode} />
+                        <DataProjectTableCell id={row?.projectId} name={row?.projectName} />
                         <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
                             {row?.spocName || ""}
                         </TableCell>

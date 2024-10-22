@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NavigationWithId from '../../Common/NavigationWithId';
 import FormatDatetime from '../../../utils/helper/FormatDatetime';
+import DataProjectTableCell from '../../Common/DataProjectTableCell';
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -39,9 +40,9 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         {usedfor == 'case' && <TableCell sx={cellStyle}>
                             <NavigationWithId route={`/projects/info?projectId=${row.projectId}&tabName=Interactions`}><OpenInNewIcon style={iconStyle} /></NavigationWithId>
                         </TableCell>}
-                        <ProjectTableCell id={row.projectId} name={row?.projectId} tabName={""} />
+                        <DataProjectTableCell id={row.projectId} name={row?.projectId} tabName={""} />
                         <ProjectTableCell id={row.projectId} name={row?.projectName || ""} />
-                        <ProjectTableCell id={row.projectId} name={row?.projectCode} tabName={""} />
+                        <DataProjectTableCell id={row.projectId} name={row?.projectCode} tabName={""} />
                         <TableCell sx={cellStyle}>
 
                             {row?.status
@@ -54,6 +55,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         </TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sentDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{FormatDatetime(row?.lastUpdated) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.spocEmail}</TableCell>
                         <TableCell sx={cellLinkStyle}>
                             {row?.externalLink && <a href={row?.externalLink} target='blank'>Link</a>}
