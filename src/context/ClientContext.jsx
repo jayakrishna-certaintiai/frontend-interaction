@@ -122,7 +122,7 @@ export const ClientProvider = ({ children }) => {
 
   const getClientData = async () => {
     const queryParams = new URLSearchParams();
-    if (clientFilterOptions?.companyId || clientFilters?.companyId?.length > 0)
+    if ( !Array.isArray(clientFilterOptions?.companyId) && clientFilterOptions?.companyId || clientFilters?.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(clientFilters?.companyId || clientFilters?.companyId));
     if (clientFilterOptions.sendInteractions != null) {
       queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
