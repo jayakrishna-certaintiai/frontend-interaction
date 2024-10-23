@@ -1,5 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, Drawer, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Button, Drawer, InputAdornment, InputBase, Table, TableContainer, Tooltip } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -11,6 +11,7 @@ import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SearchIcon from "@mui/icons-material/Search";
+import { Add } from "@mui/icons-material";
 import { HiFilter } from "react-icons/hi";
 import CompanyContactFilterModal from "../CompanyFilterComponents/CompanyContactFilterModal";
 
@@ -29,26 +30,16 @@ const styleConstants = {
     width: "20px",
     height: "20px",
   },
-  filterDownloadStyle: {
-    color: "white",
-    borderRadius: "50%",
-    backgroundColor: "#00A398",
-    fontSize: "28px",
-    padding: "5px",
-    marginRight: "16px",
-    cursor: "pointer",
-  },
-  tableContainerStyle: {
-    borderLeft: "1px solid #E4E4E4",
-  },
-  overlay: {
-  },
-  containerDimmed: {
+  addIconStyle: {
+    fontSize: "25px",
+    fontWeight: "bold",
+    strokeWidth: "10px",
+    color: "#FFFFFF",
   },
 }
 
 const tableData = {
-  columns: ["Employee Id", "Name", "Employee Title", "Employement Type", "Email Address"],
+  columns: ["Employee Id", "Employee Name", "Employee Title", "Employement Type", "Email Address"],
   rows: [
     {
       id: 1,
@@ -68,7 +59,7 @@ function CompanyContacts({
   callFetchFunction,
   getEmployeeFilterState,
   getEmployeeSortState,
-  
+
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [clientsData, setClientsData] = useState(null);
@@ -86,29 +77,29 @@ function CompanyContacts({
   const [filterParams, setFilterParams] = useState([]);
 
   useEffect(() => {
-    switch(sortField) {
+    switch (sortField) {
       case "Name":
-        getEmployeeSortState({sortField: "name", sortOrder: sortOrder});
+        getEmployeeSortState({ sortField: "name", sortOrder: sortOrder });
         break;
       case "Employee Id":
-        getEmployeeSortState({sortField: "employeeId", sortOrder: sortOrder});
+        getEmployeeSortState({ sortField: "employeeId", sortOrder: sortOrder });
         break;
       case "Employee Title":
-        getEmployeeSortState({sortField: "employeeTitle", sortOrder: sortOrder});
+        getEmployeeSortState({ sortField: "employeeTitle", sortOrder: sortOrder });
         break;
       case "Employement Type":
-        getEmployeeSortState({sortField: "employementType", sortOrder: sortOrder});
+        getEmployeeSortState({ sortField: "employementType", sortOrder: sortOrder });
         break;
       case "Email Address":
-        getEmployeeSortState({sortField: "email", sortOrder: sortOrder});
+        getEmployeeSortState({ sortField: "email", sortOrder: sortOrder });
       default:
-        getEmployeeSortState({sortField: "", sortOrder: ""});
+        getEmployeeSortState({ sortField: "", sortOrder: "" });
     }
     callFetchFunction();
   }, [sortField, sortOrder]);
 
   useEffect(() => {
-    
+
     getEmployeeFilterState(filterParams);
   }, [filterParams])
 
@@ -121,7 +112,7 @@ function CompanyContacts({
     setTimeout(() => {
       callFetchFunction();
     }, 0)
-    
+
   };
 
   const applyFilters = () => {
@@ -129,7 +120,7 @@ function CompanyContacts({
   }
 
   const getFilterParams = (params) => {
-   
+
     setFilterParams(params);
   }
 
@@ -160,7 +151,7 @@ function CompanyContacts({
   }, [search, data])
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
-    
+
     setSortField(sortField);
     setSortOrder(sortOrder);
   };
@@ -232,22 +223,28 @@ function CompanyContacts({
                 }
                 sx={styleConstants.inputStyle}
               />
-              <Button
-                sx={{
-                  textTransform: "capitalize",
-                  borderRadius: "20px",
-                  backgroundColor: "#00A398",
-                  color: "white",
-                  mr: 2,
-                  "&:hover": {
+              <Tooltip title="Create Contact">
+                <Button
+                  sx={{
+                    width: "0.5em",
+                    height: "2.5em",
+                    fontSize: "12px",
+                    minWidth: "unset",
+                    padding: "10px 20px !important",
+                    textTransform: "capitalize",
+                    borderRadius: "10px",
                     backgroundColor: "#00A398",
-                  },
-                }}
-                onClick={() => setModalOpen(!modalOpen)}
-              >
-                <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-                New Employee
-              </Button>
+                    color: "white",
+                    mr: 2,
+                    "&:hover": {
+                      backgroundColor: "#00A398",
+                    },
+                  }}
+                  onClick={() => setModalOpen(!modalOpen)}
+                >
+                  <Add style={styleConstants.addIconStyle} />
+                </Button>
+              </Tooltip>
             </>
           )}
           <ContactModal
@@ -265,19 +262,19 @@ function CompanyContacts({
         }}
         variant="persistent"
       >
-        { filterPanelOpen && <CompanyContactFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedContactNames={setSelectedContactNames} setSelectedEmployeeId={setSelectedEmployeeId} setSelectedEmployeeEmail={setSelectedEmployeeEmail} setSelectedEmployementType={setSelectedEmployementType} setSelectedEmployeeTitle={setSelectedEmployeeTitle} selectedContactNames={selectedContactNames} selectedEmployeeId={selectedEmployeeId} selectedEmployeeEmail={selectedEmployeeEmail} selectedEmployeeTitle={selectedEmployeeTitle} selectedEmployementType={selectedEmployementType} applyFilters={applyFilters} clearFilters={clearFilters} />}
+        {filterPanelOpen && <CompanyContactFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} companyId={comId} getFilterParams={getFilterParams} setSelectedContactNames={setSelectedContactNames} setSelectedEmployeeId={setSelectedEmployeeId} setSelectedEmployeeEmail={setSelectedEmployeeEmail} setSelectedEmployementType={setSelectedEmployementType} setSelectedEmployeeTitle={setSelectedEmployeeTitle} selectedContactNames={selectedContactNames} selectedEmployeeId={selectedEmployeeId} selectedEmployeeEmail={selectedEmployeeEmail} selectedEmployeeTitle={selectedEmployeeTitle} selectedEmployementType={selectedEmployementType} applyFilters={applyFilters} clearFilters={clearFilters} />}
       </Drawer>
       <Box>
         <TableContainer
           sx={{
-            width: drawerOpen ? "calc(100% - 280px)": "100%",
+            width: drawerOpen ? "calc(100% - 280px)" : "100%",
             overflowX: "auto",
             maxHeight: "50vh",
             flexGrow: 1,
             marginLeft: drawerOpen ? '280px' : '0',
             // px: 2,
-            borderTopLeftRadius: drawerOpen ? "20px": "0",
-            borderTopRightRadius: drawerOpen ? "20px": "0",
+            borderTopLeftRadius: drawerOpen ? "20px" : "0",
+            borderTopRightRadius: drawerOpen ? "20px" : "0",
             overflow: "hidden",
           }}
         >

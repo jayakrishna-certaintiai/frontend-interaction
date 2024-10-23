@@ -648,7 +648,7 @@ function ProjectsInfo() {
             />
           </Box>
         </Paper> */}
-        <Box sx={{ width: "110%", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ width: "100%", display: "flex", flexDirection: "column" }}>
           <Paper
             sx={{
               borderRadius: "20px",

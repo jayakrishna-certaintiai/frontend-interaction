@@ -15,7 +15,7 @@ import ProjectTimesheetFilter from "../FilterComponents/ProjectTimesheetFilter";
 const styleConstants = {
   inputStyle: {
     borderRadius: "20px",
-    width: "30%",
+    width: "40%",
     height: "40px",
     border: "1px solid #9F9F9F",
     mr: 2,

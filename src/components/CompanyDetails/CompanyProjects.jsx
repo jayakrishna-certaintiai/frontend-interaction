@@ -1,5 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, Drawer, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Button, Drawer, InputAdornment, InputBase, Table, TableContainer, Tooltip } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import MiniTableHeader from "../Common/MiniTableHeader";
@@ -8,6 +8,7 @@ import ProjectModal from "../Projects/ProjectModal";
 import CompanyProjectsTableBody from "./CompanyProjectsTableBody";
 import SearchIcon from "@mui/icons-material/Search";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
+import { Add } from "@mui/icons-material";
 import { HiFilter } from "react-icons/hi";
 import CompanyProjectFilterModal from "../CompanyFilterComponents/CompanyProjectFilterModal";
 
@@ -26,21 +27,11 @@ const styleConstants = {
     width: "20px",
     height: "20px",
   },
-  filterDownloadStyle: {
-    color: "white",
-    borderRadius: "50%",
-    backgroundColor: "#00A398",
-    fontSize: "28px",
-    padding: "5px",
-    marginRight: "16px",
-    cursor: "pointer",
-  },
-  tableContainerStyle: {
-    borderLeft: "1px solid #E4E4E4",
-  },
-  overlay: {
-  },
-  containerDimmed: {
+  addIconStyle: {
+    fontSize: "25px",
+    fontWeight: "bold",
+    strokeWidth: "10px",
+    color: "#FFFFFF",
   },
 }
 
@@ -202,23 +193,28 @@ function CompanyProjects({
             sx={styleConstants.inputStyle}
           />
           {useHasAccessToFeature("F013", "P000000007") && (
-
-            <Button
-              sx={{
-                textTransform: "capitalize",
-                borderRadius: "20px",
-                backgroundColor: "#00A398",
-                color: "white",
-                mr: 2,
-                "&:hover": {
+            <Tooltip title="Create Project">
+              <Button
+                sx={{
+                  width: "0.5em",
+                  height: "2.5em",
+                  fontSize: "12px",
+                  minWidth: "unset",
+                  padding: "10px 20px !important",
+                  textTransform: "capitalize",
+                  borderRadius: "10px",
                   backgroundColor: "#00A398",
-                },
-              }}
-              onClick={() => setModalOpen(!modalOpen)}
-            >
-              <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-              New Project
-            </Button>
+                  color: "white",
+                  mr: 2,
+                  "&:hover": {
+                    backgroundColor: "#00A398",
+                  },
+                }}
+                onClick={() => setModalOpen(!modalOpen)}
+              >
+                <Add style={styleConstants.addIconStyle} />
+              </Button>
+            </Tooltip>
           )}
           <ProjectModal
             open={modalOpen}

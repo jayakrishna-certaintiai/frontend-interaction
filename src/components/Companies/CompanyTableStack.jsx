@@ -24,6 +24,9 @@ const tableData = {
     "Auto Send Interaction",
     "Total Expense",
     "Total R&D Expense",
+    // "QRE FTE",
+    // "QRE Subcon",
+    // "Total QRE Expense",
     "Primary Contact",
     "Phone",
     "Email Address",
@@ -302,8 +305,8 @@ function CompanyTableStack({
     setFilterPanelOpen(false);
     setTimeout(() => {
       setDrawerOpen(false);
-      setFilterClicked(false);  // Reset the table movement after drawer closes
-    }, 0);  // Timeout to match the drawer's closing transition duration
+      setFilterClicked(false);
+    }, 0);
   };
 
   const handleFilterClose = () => {
@@ -367,7 +370,7 @@ function CompanyTableStack({
           changeItemsPerPage={handleChangeItemsPerPage}
         />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}

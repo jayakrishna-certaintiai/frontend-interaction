@@ -67,7 +67,6 @@ const ProjectsTableBody = ({ data }) => {
               {row?.spocEmail || ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-
               {row?.TotalExpense ? formatCurrency(row?.TotalExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
@@ -78,6 +77,15 @@ const ProjectsTableBody = ({ data }) => {
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
+            {/* <TableCell sx={currencyCellStyle}>
+              {row?.qreFteCost ? formatCurrency(row?.qreFteCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.qreSubconCost ? formatCurrency(row?.qreSubconCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.totalQreCost ? formatCurrency(row?.totalQreCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

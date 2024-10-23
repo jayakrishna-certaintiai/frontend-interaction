@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination, Drawer, Badge, Tooltip } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
 import CaseSurveyListing from "./CaseSurveyListing";
-import CaseAddSurveysModal from "../CaseAddSurveysModal";
 import { BaseURL } from "../../../constants/Baseurl";
 import axios from "axios";
 import MiniTableHeader from "../../Common/MiniTableHeader";
@@ -15,14 +14,10 @@ import SpocIncludeProjectsModal from "../SpocIncludeProjectsModal";
 import FormatDatetime, { formattedDate } from "../../../utils/helper/FormatDatetime";
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
-import CaseProjectFilters from "../../FilterComponents/CaseProjectFilter";
-import { ProjectContext } from "../../../context/ProjectContext";
 import CaseSurveyFilters from "../../FilterComponents/CaseSurveyFilters";
-import { GoUpload } from "react-icons/go";
-import ModalForm from "../../Timesheets/ModalForm";
 import { TimesheetContext } from "../../../context/TimesheetContext";
 import UploadModalForm from "./UploadModalForm";
-import { Edit, Send, Update, UploadFile } from "@mui/icons-material";
+import { Edit, Send, UploadFile } from "@mui/icons-material";
 
 
 const styles = {
@@ -150,9 +145,8 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
+const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const {
-
         caseFilterState,
         filterCaseSurveysList,
         currentState,
@@ -179,8 +173,6 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
     const [selectedSurveyType, setSelectedSurveyType] = useState("");
     const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
     const [modalOpen, setModalOpen] = useState(false);
-    const [timesheetData, setTimesheetData] = useState(null);
-    const { fetchTimesheets } = useContext(TimesheetContext);
 
     const getSurveySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
@@ -716,7 +708,6 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
                                         handleClose={handleFilterPanelClose}
                                         open={filterPanelOpen}
                                         page={page}
-                                        documentType={documentType}
                                         onApplyFilters={applyFiltersAndFetch}
                                         style={{ position: 'absolute', left: 0 }}
                                     />
@@ -862,7 +853,7 @@ const CaseSurvrysTab = ({ documentType = "", handleShowSurveyDetails, handleSele
             <UploadModalForm
                 open={modalOpen}
                 handleClose={handleModalClose}
-                handleSubmit={handleFormSubmit}
+                handleFormSubmit={handleFormSubmit}
                 type={"upload"}
                 caseId={detailedCase?.caseId}
             />

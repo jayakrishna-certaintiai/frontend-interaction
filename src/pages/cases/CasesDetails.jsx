@@ -3,7 +3,7 @@ import {
   Paper,
 } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import CaseInfoboxHeader from "../../components/Cases/CasesInfoboxHeader";
 import CaseInfoboxTable from "../../components/Cases/CasesInfoboxTable";
@@ -18,11 +18,10 @@ import CaseSurveysTab from "../../components/Cases/surveysTab/CaseSurveysTab";
 import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/TechnicalSummary";
 import Interaction from "../../components/Cases/IneractionTab/Interaction"
 import CaseProjectsTab from "../../components/Cases/ProjectsTab/CaseProjectsTab";
-import { use } from "marked";
 import { useLocation } from "react-router-dom";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
