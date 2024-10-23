@@ -328,19 +328,14 @@ function CompanyTableStack({
 
     return count;
   };
-
-
-
-
   return (
     <>
-      {/* Overlay for the filter modal */}
       {drawerOpen && <div style={styleConstants.overlay} />}
 
       <Box
         sx={{
-          opacity: drawerOpen ? 15 : 1,  // Dim the background when the drawer is open
-          transition: 'opacity 0.3s ease-in-out',  // Smooth transition
+          opacity: drawerOpen ? 15 : 1,
+          transition: 'opacity 0.3s ease-in-out', 
         }}
       >
         <TableIntro
@@ -405,8 +400,6 @@ function CompanyTableStack({
             sx={{
               width: '300px',
               flexShrink: 0,
-              // zIndex: 1200,  // Keep the filter drawer on top of other elements
-              // visibility: drawerOpen ? 'visible' : 'visible',
             }}
             variant="persistent"
           >
@@ -427,14 +420,12 @@ function CompanyTableStack({
           sx={{
             flexGrow: 1,
             marginLeft: drawerOpen ? '300px' : '0',
-            // maxHeight: "82vh",
-            // overflowY: "auto",
           }}
         >
           <TableContainer
             sx={{
-              maxHeight: "82vh",  // Set the desired height for scrollable area
-              overflowY: "auto",   // Enable vertical scrolling
+              maxHeight: "82vh",  
+              overflowY: "auto",   
               borderTopLeftRadius: "20px",
             }}>
             <Table sx={{ minWidth: 60 }} aria-label="simple table">
@@ -472,12 +463,7 @@ function CompanyTableStack({
           </TableContainer>
         </Box>
       </Box>
-      {/* <CustomPagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        changePage={handleChangePage}
-        changeItemsPerPage={handleChangeItemsPerPage}
-      /> */}
+     
     </>
   );
 }
