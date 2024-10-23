@@ -15,6 +15,7 @@ import AddNoteModal from "../Projects/AddNoteModal";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import NewInteractionModal from "./NewInteractionModal";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { Add } from "@mui/icons-material";
 // import NewInteractionModal from "../Activity/NewInteractionModal";
 
 const theme = createTheme({
@@ -79,16 +80,39 @@ const styles = {
     alignItems: "center",
     mt: -0,
     p: 1,
+    borderRadius: "20px"
   },
   buttonStyle: {
     textTransform: "capitalize",
-    borderRadius: "20px",
+    borderRadius: "10px",
+    height: "2.2em",
     backgroundColor: "#00A398",
     mr: 2,
     "&:hover": {
       backgroundColor: "#00A398",
     },
     whiteSpace: "nowrap",
+  },
+  buttonStyle2: {
+    width: "0.5em",
+    height: "2.5em",
+    fontSize: "12px",
+    minWidth: "unset",
+    // padding: "10px 20px !important",
+    textTransform: "capitalize",
+    borderRadius: "10px",
+    backgroundColor: "#00A398",
+    mr: 1.5,
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
+    whiteSpace: "nowrap",
+  },
+  addIconStyle: {
+    fontSize: "25px",
+    fontWeight: "bold",
+    strokeWidth: "10px",
+    color: "#FFFFFF",
   },
   goDownloadIcon: {
     color: "white",
@@ -338,13 +362,15 @@ function InfoboxHeader({
           )} */}
           {useHasAccessToFeature("F033", "P000000007") &&
             page === "companies" && (
-              <Button
-                variant="contained"
-                sx={styles.buttonStyle}
-                onClick={() => setModalOpen(!modalOpen)}
-              >
-                <AddIcon /> New Employee
-              </Button>
+              <Tooltip title="New Employee">
+                <Button
+                  variant="contained"
+                  sx={styles.buttonStyle2}
+                  onClick={() => setModalOpen(!modalOpen)}
+                >
+                  <Add style={styles.addIconStyle} />
+                </Button>
+              </Tooltip>
             )}
           {useHasAccessToFeature("F033", "P000000007") &&
             (page === "companies" || page === "projects") && (

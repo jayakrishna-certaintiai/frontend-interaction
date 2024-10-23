@@ -33,9 +33,9 @@ const tableData = {
     "Total Expense",
     "R&D Expense",
     "R&D Potential (%)",
-    "QRE FTE",
-    "QRE Subcon",
-    "Total QRE Expense",
+    // "QRE FTE",
+    // "QRE Subcon",
+    // "Total QRE Expense",
   ],
 };
 

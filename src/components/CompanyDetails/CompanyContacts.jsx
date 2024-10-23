@@ -1,5 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer, Tooltip } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -11,6 +11,7 @@ import CompanyDetailsTableBody from "./CompanyDetailsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SearchIcon from "@mui/icons-material/Search";
+import { Add } from "@mui/icons-material";
 
 const styleConstants = {
   inputStyle: {
@@ -27,10 +28,16 @@ const styleConstants = {
     width: "20px",
     height: "20px",
   },
+  addIconStyle: {
+    fontSize: "25px",
+    fontWeight: "bold",
+    strokeWidth: "10px",
+    color: "#FFFFFF",
+  },
 }
 
 const tableData = {
-  columns: ["Employee Id","Employee Name", "Employee Title", "Employement Type", "Email Address"],
+  columns: ["Employee Id", "Employee Name", "Employee Title", "Employement Type", "Email Address"],
   rows: [
     {
       id: 1,
@@ -160,22 +167,28 @@ function CompanyContacts({
                 }
                 sx={styleConstants.inputStyle}
               />
-              <Button
-                sx={{
-                  textTransform: "capitalize",
-                  borderRadius: "20px",
-                  backgroundColor: "#00A398",
-                  color: "white",
-                  mr: 2,
-                  "&:hover": {
+              <Tooltip title="Create Contact">
+                <Button
+                  sx={{
+                    width: "0.5em",
+                    height: "2.5em",
+                    fontSize: "12px",
+                    minWidth: "unset",
+                    padding: "10px 20px !important",
+                    textTransform: "capitalize",
+                    borderRadius: "10px",
                     backgroundColor: "#00A398",
-                  },
-                }}
-                onClick={() => setModalOpen(!modalOpen)}
-              >
-                <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-                New Employee
-              </Button>
+                    color: "white",
+                    mr: 2,
+                    "&:hover": {
+                      backgroundColor: "#00A398",
+                    },
+                  }}
+                  onClick={() => setModalOpen(!modalOpen)}
+                >
+                  <Add style={styleConstants.addIconStyle} />
+                </Button>
+              </Tooltip>
             </>
           )}
           <ContactModal
