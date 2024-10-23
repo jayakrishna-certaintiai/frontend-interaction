@@ -137,9 +137,9 @@ function CompanyProjects({
     if (sortField === "Project ID") setSortField("projectCode");
     if (sortField === "Fiscal Year") setSortField("fiscalYear");
     if (sortField === "SPOC Name") setSortField("spocName");
-    if (sortField === "Total Expense") setSortField("totalExpense");
-    if (sortField === "R&D Expense") setSortField("RnDExpense");
-    if (sortField === "R&D Potential (%)") setSortField("RnDPotential");
+    if (sortField === "Total Expense") setSortField("TotalExpense");
+    if (sortField === "R&D Expense") setSortField("rndExpense");
+    if (sortField === "R&D Potential (%)") setSortField("rndPotential");
     setSortOrder(sortOrder);
   };
 
