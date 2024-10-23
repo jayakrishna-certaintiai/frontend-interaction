@@ -354,7 +354,7 @@ function ProjectsInfoboxHeader({
                     <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
                         {/* {page === "companies" ? "Accounts" : page}{" "} */}
                         {/* <ChevronRightIcon sx={{ fontSize: "17px" }} /> */}
-                        <span style={styles.appleSpan}>{head1} - </span>
+                        <span style={styles.appleSpan}>{head1} <ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /> </span>
                         {projectId && (
                             <span style={{ ...styles.optionalIdentifierStyle }}>{projectId} - </span>
                         )}
