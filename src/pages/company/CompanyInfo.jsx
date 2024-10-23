@@ -580,7 +580,6 @@ function CompanyInfo() {
               mb: 3,
             }}
           >
-            {console.log("The filtered rows :",companyDetails)}
             <InfoboxHeader
               head={companyDetails?.companyCode}
               head1={data?.companyName}
