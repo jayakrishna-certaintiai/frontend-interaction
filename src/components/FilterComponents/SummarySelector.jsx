@@ -173,8 +173,6 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
     const [projectCodesList, setCaseProjectCodesList] = useState([]);
     const [showCaseProjectCodes, setShowCaseProjectCodes] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
-    const [projectsCountError, setProjectsCountError] = useState('');
-    const [positiveNumberError, setPositiveNumberError] = useState('');
     const [showSentDate, setShowSentDate] = useState(false);
     const [showResponseDate, setShowResponseDate] = useState(false);
     const [createdOnStartDate, setCreatedOnStartDate] = useState('');
@@ -190,12 +188,6 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
         { label: 'Project Code' },
         { label: 'Created On' },
     ];
-
-    const handleSearchInputChange = (event) => {
-        const value = event.target.value.toLowerCase();
-        setSearchTerm(value);
-    };
-
     useEffect(() => {
         if (open) {
             document.body.style.overflow = "hidden";
@@ -203,40 +195,7 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
             document.body.style.overflow = "auto";
         }
     }, [open]);
-    const handleFilterChange = ({ field, scale }) => (event, newValue) => {
-        const value = newValue ?? event.target.value;
 
-        if (value < 0) {
-            setPositiveNumberError("Only positive num.");
-        } else {
-            setPositiveNumberError("");
-        }
-        setCaseFilterState((prev) => {
-            if (scale === "min" || scale === "max") {
-                const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
-                updatedField[scale === "min" ? 0 : 1] = value;
-                const minValue = parseFloat(updatedField[0]);
-                const maxValue = parseFloat(updatedField[1]);
-
-                if (minValue && maxValue && minValue > maxValue) {
-                    setProjectsCountError("Max should be greater than Min");
-                } else {
-                    setProjectsCountError('');
-                }
-
-                return {
-                    ...prev,
-                    [field]: updatedField
-                };
-            } else {
-                return {
-                    ...prev,
-                    [field]: value
-                };
-            }
-        });
-
-    };
     const currentData = filteredRows?.slice(
         (currentPageProjects - 1) * itemsPerPage,
         currentPageProjects * itemsPerPage
@@ -352,8 +311,6 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
             createdOnStartDate: '',
             createdOnEndDate: '',
         });
-        setPositiveNumberError('');
-        setProjectsCountError('');
         onApplyFilters({});
         triggerCaseClearFilters();
         setIsCaseFilterApplied(false);

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@azure/msal-browser": "^3.26.1",
     "@date-io/moment": "^3.0.0",
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.5",
@@ -41,6 +42,7 @@
     "react-scripts": "5.0.1",
     "react-textarea-autosize": "^8.5.3",
     "recharts": "^2.12.7",
+    "rollup": "^4.24.0",
     "send": "^0.19.0",
     "serve-static": "^1.16.2",
     "web-vitals": "^2.1.4",

@@ -197,7 +197,11 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [showAccountingYear, setShowAccountingYear] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
+    const [projectsCountError2, setProjectsCountError2] = useState('');
+    const [projectsCountError3, setProjectsCountError3] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
+    const [positiveNumberError2, setPositiveNumberError2] = useState('');
+    const [positiveNumberError3, setPositiveNumberError3] = useState('');
     const { clientList } = useContext(FilterListContext);
     const [showTotalExpense, setShowTotalExpense] = useState(false);
     const [showRnDExpense, setShowRnDExpense] = useState(false);
@@ -227,23 +231,53 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const handleFilterChange = ({ field, scale }) => (event, newValue) => {
         const value = newValue ?? event.target.value;
 
-        if (value < 0) {
-            setPositiveNumberError("Only positive num.");
-        } else {
-            setPositiveNumberError("");
-        }
         setProjectFilterState((prev) => {
             if (scale === "min" || scale === "max") {
                 const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
                 updatedField[scale === "min" ? 0 : 1] = value;
 
+                // Validation for min and max
                 const minValue = parseFloat(updatedField[0]);
                 const maxValue = parseFloat(updatedField[1]);
 
-                if (minValue && maxValue && minValue > maxValue) {
-                    setProjectsCountError("Max should be greater than Min");
-                } else {
+                // Reset error states initially
+                if (field === "totalefforts") {
                     setProjectsCountError('');
+                    setPositiveNumberError('');
+                }
+                if (field === "rndExpense") {
+                    setProjectsCountError2('');
+                    setPositiveNumberError2('');
+                }
+                if (field === "rndPotential") {
+                    setProjectsCountError3('');
+                    setPositiveNumberError3('');
+                }
+
+                // Check for negative values first
+                if (value < 0) {
+                    if (field === "totalefforts") {
+                        setPositiveNumberError("Only positive num");
+                    }
+                    if (field === "rndExpense") {
+                        setPositiveNumberError2("Only positive num");
+                    }
+                    if (field === "rndPotential") {
+                        setPositiveNumberError3("Only positive num");
+                    }
+                } else {
+                    // Only check min/max validation if both values are non-negative
+                    if (minValue && maxValue && minValue > maxValue) {
+                        if (field === "totalefforts") {
+                            setProjectsCountError("Max should be greater than Min");
+                        }
+                        if (field === "rndExpense") {
+                            setProjectsCountError2("Max should be greater than Min");
+                        }
+                        if (field === "rndPotential") {
+                            setProjectsCountError3("Max should be greater than Min");
+                        }
+                    }
                 }
 
                 return {
@@ -257,16 +291,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                 };
             }
         });
-
     };
-    // const handleFilterChange = (field) => (event, newValue) => {
-    //   const value = newValue ?? event?.target?.value;
-    //   setProjectFilterState({
-    //     ...projectFilterState,
-    //     [field]: value,
-    //   });
-    // };
-
     const currentData = filteredRows?.slice(
         (currentPageProjects - 1) * itemsPerPage,
         currentPageProjects * itemsPerPage
@@ -415,7 +440,11 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
             rndPotential: [0, null],
         });
         setPositiveNumberError('');
+        setPositiveNumberError2('');
+        setPositiveNumberError3('');
         setProjectsCountError('');
+        setProjectsCountError2('');
+        setProjectsCountError3('');
         onApplyFilters({});
         triggerProjectClearFilters();
         setIsProjectFilterApplied(false);
@@ -456,24 +485,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                     <Typography sx={styles.title}>
                         Project Filter
                     </Typography>
-                    {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
-            <CancelIcon />
-          </IconButton> */}
                 </Box>
-                {/* <Box>
-                    <InputBase
-                        type="text"
-                        placeholder="Search Field Here..."
-                        startAdornment={
-                            <InputAdornment position="start">
-                                <SearchIcon />
-                            </InputAdornment>
-                        }
-                        value={searchTerm}
-                        onChange={handleSearchInputChange}
-                        sx={styles.inputStyle}
-                    />
-                </Box> */}
                 <Box sx={styles.accordion}>
                     <Accordion
                         sx={{
@@ -679,8 +691,8 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                             InputLabelProps={{
                                                                 style: { width: '100%', marginTop: "-10px" },
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError2}
+                                                            helperText={positiveNumberError2 || ""}
                                                             FormHelperTextProps={{
                                                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
@@ -699,9 +711,9 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError && (
+                                                    {projectsCountError2 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError2}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
@@ -719,8 +731,8 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                             InputProps={{
                                                                 sx: styles.textField,
                                                             }}
-                                                            error={!!positiveNumberError}
-                                                            helperText={positiveNumberError || ""}
+                                                            error={!!positiveNumberError3}
+                                                            helperText={positiveNumberError3 || ""}
                                                             FormHelperTextProps={{
                                                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                                                             }}
@@ -739,9 +751,9 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError && (
+                                                    {projectsCountError3 && (
                                                         <Typography color="error" variant="body2">
-                                                            {projectsCountError}
+                                                            {projectsCountError3}
                                                         </Typography>
                                                     )}
                                                 </Collapse>

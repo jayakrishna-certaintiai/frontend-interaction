@@ -188,7 +188,11 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const [projectsCountError, setProjectsCountError] = useState('');
+  const [projectsCountError2, setProjectsCountError2] = useState('');
+  const [projectsCountError3, setProjectsCountError3] = useState('');
   const [positiveNumberError, setPositiveNumberError] = useState('');
+  const [positiveNumberError2, setPositiveNumberError2] = useState('');
+  const [positiveNumberError3, setPositiveNumberError3] = useState('');
   const { clientList } = useContext(FilterListContext);
   const [showTotalExpense, setShowTotalExpense] = useState(false);
   const [showRnDExpense, setShowRnDExpense] = useState(false);
@@ -220,11 +224,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   const handleFilterChange = ({ field, scale }) => (event, newValue) => {
     const value = newValue ?? event.target.value;
 
-    if (value < 0) {
-      setPositiveNumberError("Only positive num.");
-    } else {
-      setPositiveNumberError("");
-    }
     setProjectFilterState((prev) => {
       if (scale === "min" || scale === "max") {
         const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
@@ -234,10 +233,44 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
         const minValue = parseFloat(updatedField[0]);
         const maxValue = parseFloat(updatedField[1]);
 
-        if (minValue && maxValue && minValue > maxValue) {
-          setProjectsCountError("Max should be greater than Min");
-        } else {
+        // Reset error states initially
+        if (field === "totalExpense") {
           setProjectsCountError('');
+          setPositiveNumberError('');
+        }
+        if (field === "rndExpense") {
+          setProjectsCountError2('');
+          setPositiveNumberError2('');
+        }
+        if (field === "rndPotential") {
+          setProjectsCountError3('');
+          setPositiveNumberError3('');
+        }
+
+        // Check for negative values first
+        if (value < 0) {
+          if (field === "totalExpense") {
+            setPositiveNumberError("Only positive num");
+          }
+          if (field === "rndExpense") {
+            setPositiveNumberError2("Only positive num");
+          }
+          if (field === "rndPotential") {
+            setPositiveNumberError3("Only positive num");
+          }
+        } else {
+          // Only check min/max validation if both values are non-negative
+          if (minValue && maxValue && minValue > maxValue) {
+            if (field === "totalExpense") {
+              setProjectsCountError("Max should be greater than Min");
+            }
+            if (field === "rndExpense") {
+              setProjectsCountError2("Max should be greater than Min");
+            }
+            if (field === "rndPotential") {
+              setProjectsCountError3("Max should be greater than Min");
+            }
+          }
         }
 
         return {
@@ -251,16 +284,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
         };
       }
     });
-
   };
-  // const handleFilterChange = (field) => (event, newValue) => {
-  //   const value = newValue ?? event?.target?.value;
-  //   setProjectFilterState({
-  //     ...projectFilterState,
-  //     [field]: value,
-  //   });
-  // };
-
   useEffect(() => {
     // Update companyId and company
     const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
@@ -282,15 +306,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       accYear,
     }));
   }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
-
-
-  // useEffect(() => {
-  //   setProjectFilterState({
-  //     ...projectFilterState,
-  //     accountingYear: accYear === "" ? [] : [accYear],
-  //     accYear: accYear,
-  //   });
-  // }, [accYear]);
 
   const fetchProjectsList = async () => {
     try {
@@ -403,7 +418,11 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       rndPotential: [0, null],
     });
     setPositiveNumberError('');
+    setPositiveNumberError2('');
+    setPositiveNumberError3('');
     setProjectsCountError('');
+    setProjectsCountError2('');
+    setProjectsCountError3('');
     onApplyFilters({});
     triggerProjectClearFilters();
     setIsProjectFilterApplied(false);
@@ -625,7 +644,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               error={!!positiveNumberError}
                               helperText={positiveNumberError || ""}
                               FormHelperTextProps={{
-                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
                               sx={{ padding: '0px' }}
                             />
@@ -667,8 +686,8 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               InputLabelProps={{
                                 style: { width: '100%', marginTop: "-10px" },
                               }}
-                              error={!!positiveNumberError}
-                              helperText={positiveNumberError || ""}
+                              error={!!positiveNumberError2}
+                              helperText={positiveNumberError2 || ""}
                               FormHelperTextProps={{
                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
@@ -687,9 +706,9 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               }}
                             />
                           </Box>
-                          {projectsCountError && (
+                          {projectsCountError2 && (
                             <Typography color="error" variant="body2">
-                              {projectsCountError}
+                              {projectsCountError2}
                             </Typography>
                           )}
                         </Collapse>
@@ -707,10 +726,10 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               InputProps={{
                                 sx: styles.textField,
                               }}
-                              error={!!positiveNumberError}
-                              helperText={positiveNumberError || ""}
+                              error={!!positiveNumberError3}
+                              helperText={positiveNumberError3 || ""}
                               FormHelperTextProps={{
-                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' }, // Align to the leftmost, no padding or margin
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
                               sx={{ padding: '0px' }}
                             />
@@ -727,9 +746,9 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               }}
                             />
                           </Box>
-                          {projectsCountError && (
+                          {projectsCountError3 && (
                             <Typography color="error" variant="body2">
-                              {projectsCountError}
+                              {projectsCountError3}
                             </Typography>
                           )}
                         </Collapse>

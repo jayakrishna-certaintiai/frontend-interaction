@@ -7,6 +7,7 @@ import { BaseURL } from "../../../constants/Baseurl";
 import toast, { Toaster } from "react-hot-toast";
 import { Authorization_header } from "../../../utils/helper/Constant";
 import FormatDatetime from "../../../utils/helper/FormatDatetime";
+import DataProjectTableCell from "../../Common/DataProjectTableCell";
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -165,7 +166,7 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                         }}>
                             {row?.surveyCode}
                         </TableCell>
-                        <ProjectTableCell
+                        <DataProjectTableCell
                             id={row?.projectId}
                             name={`${row?.projectId}`}
                         />
@@ -173,13 +174,14 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                             id={row?.projectId}
                             name={`${row?.projectName}`}
                         />
-                        <ProjectTableCell
+                        <DataProjectTableCell
                             id={row?.projectId}
                             name={`${row?.projectCode}`}
                         />
                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sendDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>
+                        <TableCell sx={cellStyle}>{FormatDatetime(row?.lastUpdated) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.age !== undefined && row?.age !== null && row?.age !== NaN && row?.age !== false ? row?.age : ""}</TableCell>
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.sentBy || ""}</TableCell>
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.sendTo || ""}</TableCell>
