@@ -17,6 +17,7 @@ import {
   TableRow,
   InputAdornment,
   Drawer, Badge,
+  Tooltip,
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -35,6 +36,7 @@ import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import CaseProjectFilters from "../../FilterComponents/CaseProjectFilter";
 import DataProjectTableCell from "../../Common/DataProjectTableCell";
+import { Add } from "@mui/icons-material";
 
 const styles = {
   flexBoxItem: {
@@ -87,10 +89,16 @@ const styles = {
     "&:hover": { backgroundColor: "#9F9F9F" },
   },
   uploadButtonStyle: {
-    borderRadius: "20px",
+    borderRadius: "10px",
     textTransform: "capitalize",
     backgroundColor: "#00A398",
     "&:hover": { backgroundColor: "#00A398" },
+    width: "0.5em",
+    height: "2.5em",
+    fontSize: "12px",
+    minWidth: "unset",
+    padding: "4px 20px !important",
+    marginRight: 3
   },
   modalStyle: {
     display: "flex",
@@ -137,6 +145,12 @@ const styles = {
     px: 2.5,
     textAlign: "left",
     py: 1,
+  },
+  addIconStyle: {
+    fontSize: "25px",
+    fontWeight: "bold",
+    strokeWidth: "10px",
+    color: "#FFFFFF",
   },
 };
 
@@ -567,6 +581,17 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
               )}
             </Drawer>
           </Box>
+          <Box sx={{ display: "flex", gap: "2rem" }}>
+            <Tooltip title="Add Projects">
+              <Button
+                variant="contained"
+                sx={styles.uploadButtonStyle}
+                onClick={() => handleModalClose()}
+              >
+                <Add style={styleConstants.addIconStyle} />
+              </Button>
+            </Tooltip>
+          </Box>
           <InputBase
             type="text"
             value={search}
@@ -581,18 +606,21 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
               ...styles.inputBase,
               width: "30%",
               alignItems: "right",
-              mr: -32,
+              mr: -0.5,
+              ml: -42,
+              height: "35px",
+              mb: 0.2
             }}
           />
-          <Box sx={{ display: "flex", gap: "2rem" }}>
+          {/* <Box sx={{ display: "flex", gap: "2rem" }}>
             <Button
               variant="contained"
               sx={styles.uploadButtonStyle}
               onClick={() => handleModalClose()}
             >
-              + Projects
+              <Add style={styleConstants.addIconStyle} />
             </Button>
-          </Box>
+          </Box> */}
         </Box>
         <Box
           sx={{

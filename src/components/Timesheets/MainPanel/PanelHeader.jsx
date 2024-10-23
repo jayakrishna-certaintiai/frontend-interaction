@@ -19,6 +19,8 @@ const styles = {
     height: "35px",
     border: "1px solid #9F9F9F",
     mr: 2,
+    mb: 2,
+    mt: -4
   },
   searchIcon: {
     color: "#9F9F9F",

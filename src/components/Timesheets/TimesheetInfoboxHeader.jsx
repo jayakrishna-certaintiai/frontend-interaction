@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { GoDownload, GoUpload } from "react-icons/go";
-import { Typography, Box, Button } from "@mui/material";
+import { Typography, Box, Button, Tooltip } from "@mui/material";
 // import ConstructionIcon from "@mui/icons-material/Construction";
 import ModalForm from "./ModalForm";
 import { BaseURL } from "../../constants/Baseurl";
@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { CaseContext } from "../../context/CaseContext";
 import { color } from "highcharts";
+import { FileUpload } from "@mui/icons-material";
 
 const styles = {
   flexBox: {
@@ -267,14 +268,15 @@ function TimesheetInfoboxHeader({
         <Box sx={styles.buttonGroup}>
 
           {uploadPermission && (
-            <>
+            <><Tooltip title="Reupload File">
               <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={openModal}
               >
-                <GoUpload style={{ fontSize: "20px" }} /> Reupload
+                <FileUpload style={{ fontSize: "20px" }} />
               </Button>
+            </Tooltip>
               <Button
                 variant="contained"
                 sx={styles.buttonStyle}
