@@ -88,8 +88,6 @@ function CompanyInfo() {
   const [projectFilterState, setProjectFilterState] = useState({});
   const [projectSortState, setProjectSortState] = useState({});
 
-
-  // const [shouldProjectFetch, setShouldProjectFetch] = useState(false);
   const {
     clientFilters,
     setIsClientFilterApplied,
@@ -227,7 +225,6 @@ function CompanyInfo() {
 
   const fetchCompanyContacts = async () => {
     const params = new URLSearchParams();
-
     if (employeeFilterState?.params?.companyIds) params.append("employeeIds", JSON.stringify(employeeFilterState?.params?.companyIds));
     if (employeeFilterState?.params?.emails) params.append("emails", JSON.stringify(employeeFilterState?.params?.emails));
     if (employeeFilterState?.params?.employementTypes) params.append("employementTypes", JSON.stringify(employeeFilterState?.params?.employementTypes));
@@ -262,14 +259,12 @@ function CompanyInfo() {
     }
   };
 
-
   const fetchCompanyProjects = async () => {
     const params = {};
     if (projectSortState && projectSortState?.sortField && projectSortState?.sortOrder) {
       params.sortField = projectSortState?.sortField;
       params.sortOrder = projectSortState?.sortOrder;
     };
-
     if (projectFilterState && projectFilterState?.params?.projectIds) params.projectCodes = JSON.stringify(projectFilterState?.params?.projectIds);
     if (projectFilterState && projectFilterState?.params?.projectNames) params.projectNames = JSON.stringify(projectFilterState?.params?.projectNames);
     if (projectFilterState && projectFilterState?.params?.spocNames) params.spocName = JSON.stringify(projectFilterState?.params?.spocNames);
@@ -658,7 +653,7 @@ function CompanyInfo() {
                     latestUpdateTime={latestProjectUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-                    // fetchCompanyProjects={fetchCompanyProjects}
+                    
                     callFetchFunction={callFetchProjectsFunction}
                     getProjectsFilterState={getProjectsFilterState}
                     getProjectsSortState={getProjectsSortState}
