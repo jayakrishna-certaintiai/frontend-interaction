@@ -613,7 +613,7 @@ function ProjectsTableStack({ onApplyFilters,
             pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
           }
           btnName={"New Project"}
-          btnName2={"Update SPOC"}
+          btnName2={"SPOC"}
           btnName3={"Upload"}
           page={"project"}
           data={projects}
