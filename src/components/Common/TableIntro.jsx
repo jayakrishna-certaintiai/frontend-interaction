@@ -1,7 +1,7 @@
 import AddIcon from "@mui/icons-material/Add";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
-import { Drawer } from "@mui/material";
+import { Drawer, Tooltip } from "@mui/material";
 import {
   Box,
   Button,
@@ -27,6 +27,8 @@ import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { Link } from "react-router-dom";
 import { CaseContext } from "../../context/CaseContext";
+import { Add, Edit, FileUpload } from "@mui/icons-material";
+import { color } from "highcharts";
 
 function TableIntro({
   heading,
@@ -138,6 +140,30 @@ function TableIntro({
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const styleConstants = {
+    companyStyle: {
+      fontSize: "13px",
+      color: "#9F9F9F",
+      ml: 2,
+      fontWeight: 500,
+      mb: -5,
+      mt: 2
+    },
+    projectStyle: {
+      fontSize: "13px",
+      color: "#9F9F9F",
+      ml: 2,
+      fontWeight: 500,
+      mb: -2,
+      mt: 1.5
+    },
+    clearFiltersStyle: {
+      color: "#FD5707",
+      fontSize: "13px",
+      marginLeft: "5px",
+      fontWeight: "500",
+      textDecoration: "underline",
+      cursor: "pointer",
+    },
     pinStyle: {
       borderRadius: "50%",
       border: "1px solid #00A398",
@@ -152,7 +178,7 @@ function TableIntro({
     inputStyle: {
       borderRadius: "20px",
       width: "30%",
-      height: "40px",
+      height: "30px",
       border: "1px solid #9F9F9F",
       mr: 2,
     },
@@ -185,18 +211,37 @@ function TableIntro({
       fontSize: "13px",
       color: "#9F9F9F",
       ml: 2,
+      mb: -5,
+      mt: 2
     },
     newCompanyButtonStyle: {
-      textTransform: "capitalize",
-      borderRadius: "20px",
+      borderRadius: "10px",
       backgroundColor: "#00A398",
       mr: 2,
       "&:hover": {
         backgroundColor: "#00A398",
       },
+      width: "-6em",
+      // height: "3em"
 
     },
-    iconStyle: { fontSize: "17px", marginRight: "3px" },
+    updateButtonStyle: {
+      borderRadius: "10px",
+      backgroundColor: "#00A398",
+      height: "2.2em",
+      mr: 2,
+      "&:hover": {
+        backgroundColor: "#00A398",
+      },
+      width: "-6em",
+    },
+    iconStyle: { fontSize: "20px", color: "#FFFFFF" },
+    addIconStyle: {
+      fontSize: "25px",
+      fontWeight: "bold",
+      strokeWidth: "10px",
+      color: "#FFFFFF",
+    },
   };
   const buttonStyle = (buttonName) => ({
     textTransform: "capitalize",
@@ -205,12 +250,13 @@ function TableIntro({
     fontWeight: "500",
     px: 1.5,
     mx: "1",
-    minHeight: "60px",
+    minHeight: "40px",
     minWidth: "140px",
     borderBottom: selectedTab === buttonName ? "3px solid #00A398" : "none",
     backgroundColor:
       selectedTab === buttonName ? "#00A3981A" : "transparent",
     borderRadius: "0px",
+    mb: 1,
     "&:hover": {
       backgroundColor: "#03A69B1A",
       borderBottom: "3px solid #00A398",
@@ -475,6 +521,23 @@ function TableIntro({
               items={items}
               handleMenuItemClick={handleMenuItemClick}
             />
+            {/* {searchPermission && (
+              <>
+                <InputBase
+                  type="text"
+                  placeholder="Search..."
+                  onChange={handleSearchInputChange}
+                  startAdornment={
+                    <InputAdornment position="start">
+                      <SearchIcon sx={styleConstants.searchIconStyle} />
+                    </InputAdornment>
+                  }
+                  sx={styleConstants.inputStyle}
+                />
+              </>
+            )
+            } */}
+
             <Box sx={{ display: "flex" }}>
               {page === "project" && projectNavs?.map(({ name, isAuth }) => {
                 if (isAuth) {
@@ -508,9 +571,12 @@ function TableIntro({
             <>
 
               {(page === "project") &&
-                (<> {selectedTab === "All Projects" && <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button>} {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 2, py: 0.8, my: -0.1 }} onClick={onUploadClick3}>{(page === "project") && (
-                  <GoUpload style={styleConstants.iconStyle} />
-                )}{" "}{btnName3}</Button>} </>)}
+                (<> {selectedTab === "All Projects" && <Tooltip
+                  title={page === "project" ? "Update SPOC" : "Perform action"}> <Button variant="contained" sx={styleConstants.updateButtonStyle} onClick={onUploadClick2}> <Edit sx={{ mr: 0.2, height: 16 }} />{btnName2}</Button> </Tooltip>}
+                  {selectedTab === "Uploaded Sheets" && <Tooltip
+                    title={page === "project" ? "Upload Project" : "Perform action"}><Button variation="contained" sx={{ ...styleConstants.updateButtonStyle, color: "white", px: 2, py: 0.8, my: -0.1 }} onClick={onUploadClick3}>{(page === "project") && (
+                      <GoUpload style={styleConstants.iconStyle} />
+                    )}{" "}</Button></Tooltip>} </>)}
 
               {/* {(page === "project") &&
                   (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)} */}
@@ -523,24 +589,42 @@ function TableIntro({
                 (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnNameX}</Button>} </>)}
-              <Button
-                variant="contained"
-                sx={styleConstants.newCompanyButtonStyle}
-                onClick={onUploadClick}
+              <Tooltip
+                title={
+                  page === "company" ? "Create Account" :
+                    page === "project" ? "Add Project" :
+                      page === "Employees" ? "Create Employee" :
+                        page === "case" ? "Create Case" :
+                          page === "timesheet" ? "Upload Timesheet" :
+                            page === "document" ? "Upload Document" :
+                              "Perform action"
+                }
               >
-                {(page === "company" ||
-                  page === "project" ||
-                  page === "Employees" ||
-                  page === "activity" ||
-                  page === "portfolio" ||
-                  page === "case") && (
-                    <AddIcon style={styleConstants.iconStyle} />
+                <Button
+                  sx={{
+                    ...styleConstants.newCompanyButtonStyle,
+                    width: "0.5em",
+                    height: "2.5em",
+                    fontSize: "12px",
+                    minWidth: "unset",
+                    padding: "4px 20px !important",
+                  }}
+                  onClick={onUploadClick}
+                >
+                  {(page === "company" ||
+                    page === "project" ||
+                    page === "Employees" ||
+                    page === "activity" ||
+                    page === "portfolio" ||
+                    page === "case") && (
+                      <Add style={styleConstants.addIconStyle} />
+                    )}{" "}
+                  {(page === "timesheet" || page === "document") && (
+                    <FileUpload style={styleConstants.iconStyle} />
                   )}{" "}
-                {(page === "timesheet" || page === "document") && (
-                  <GoUpload style={styleConstants.iconStyle} />
-                )}{" "}
-                {btnName}
-              </Button>
+                  {/* {btnName} */}
+                </Button>
+              </Tooltip>
             </>
           )}
           {searchPermission && (
@@ -556,19 +640,9 @@ function TableIntro({
                 }
                 sx={styleConstants.inputStyle}
               />
-              {/* {!(page === "alerts") && (
-                <HiFilter
-                  style={{
-                    ...styleConstants.filterDownloadStyle,
-                    marginRight: "16px",
-                  }}
-                  onClick={handleFilterClick}
-                />
-              )} */}
             </>
           )
           }
-
         </Box >
         {/* {filterPanelOpen && (
           <FilterPanel
@@ -580,35 +654,30 @@ function TableIntro({
           />
         )} */}
       </Box >
-      <Typography sx={styleConstants.subTitleStyle}>
-
+      {/* <Typography sx={styleConstants.subTitleStyle}> */}
+      <Typography
+        sx={page === "company" || page === "project" ? styleConstants.companyStyle : styleConstants.projectStyle}
+      >
         {/* {(selectedTab === "Uploaded Sheets" && page === "project")
           ? `${startItem} - ${totalSheetsNumber} of ${totalSheetsNumber} items; Updated ${latestUpdateTime}`
           : `${startItem} - ${endItem} of ${totalItems} items; Updated ${latestUpdateTime}`
         } */}
 
-        {page === "company" && `Sorted by: ${clientSortFields};`}
         {page === "Employees" && `Sorted by: ${contactSortFileds};`}
-        {page === "project" && `Sorted by: ${projectsSortFields};`}
-        {page === "timesheet" && `Sorted by : ${timeSheetSortFields};`}
-        {page === "document" && `Sorted by : ${documentSortFields};`}
-        {page === "case" && `Sorted by : ${caseSortFields};`}
-
-        {page === "company" && ` Filtered by: ${clientFilterFields}`}
+        {page === "timesheet" && `Sorted by: ${timeSheetSortFields};`}
+        {page === "document" && `Sorted by: ${documentSortFields};`}
+        {page === "case" && `Sorted by: ${caseSortFields};`}
         {page === "Employees" && ` Filtered by: ${contactFilterFields}`}
-        {page === "project" && ` Filtered by: ${projectsFilterFields}`}
         {page === "timesheet" && ` Filtered by: ${timeSheetFilterFields}`}
         {page === "document" && ` Filtered by: ${documentFilterFields}`}
         {page === "case" && ` Filtered by: ${caseFilterFields}`}
+        {page === "company" && `Sorted by: ${clientSortFields};`}
+        {page === "project" && `Sorted by: ${projectsSortFields};`}
+        {page === "company" && ` Filtered by: ${clientFilterFields}`}
+        {page === "project" && ` Filtered by: ${projectsFilterFields}`}
+
         <span
-          style={{
-            color: "#FD5707",
-            fontSize: "13px",
-            marginLeft: "5px",
-            fontWeight: "500",
-            textDecoration: "underline",
-            cursor: "pointer",
-          }}
+          style={styleConstants.clearFiltersStyle}
           onClick={clearFilters}
         >
           Clear Filters

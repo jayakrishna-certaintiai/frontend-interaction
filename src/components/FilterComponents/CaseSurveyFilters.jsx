@@ -214,17 +214,8 @@ function CaseSurveyFilters({ open, handleClose, onApplyFilters }) {
     const [dateError, setDateError] = useState("");
     const [responseDateError, setResponseDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
-
-    const addCompanyFormik = useFormik({
-        initialValues: {
-            sentStartDate: "",
-            sentEndDate: "",
-            responseReceivedStartDate: "",
-            responseReceivedEndDate: "",
-        },
-    });
-
     const [searchTerm, setSearchTerm] = useState('');
+
     const filterFields = [
         { label: 'Project Name' },
         { label: 'Status' },
@@ -664,8 +655,6 @@ function CaseSurveyFilters({ open, handleClose, onApplyFilters }) {
                                                             InputProps={{
                                                                 sx: styles.textField,
                                                             }}
-                                                        // error={!!dateError}
-                                                        // helperText={dateError}
                                                         />
                                                     </Box>
                                                 </Collapse>
@@ -696,8 +685,6 @@ function CaseSurveyFilters({ open, handleClose, onApplyFilters }) {
                                                             InputProps={{
                                                                 sx: styles.textField,
                                                             }}
-                                                        // error={!!responseDateError}
-                                                        // helperText={responseDateError}
                                                         />
                                                     </Box>
                                                 </Collapse>
@@ -714,11 +701,6 @@ function CaseSurveyFilters({ open, handleClose, onApplyFilters }) {
                         color={styles.clearButton.color}
                         onClick={clearFilters}
                     />
-                    {/* <ActionButton
-              label="Cancel"
-              color="#9F9F9F"
-              onClick={handleClose}
-            /> */}
                     <ActionButton
                         label="Apply"
                         color={styles.applyButton.color}

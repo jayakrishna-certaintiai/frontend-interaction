@@ -262,7 +262,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       if (company) {
         const queryParams = new URLSearchParams();
 
-        if (detailedCase?.caseId) queryParams.append("caseId", `"${detailedCase.caseId}"`);
+        if (detailedCase?.caseId) queryParams.append("caseId", `${detailedCase.caseId}`);
         if (filters.projectNames && filters.projectNames.length > 0) {
           queryParams.append("projectNames", JSON.stringify(filters.projectNames));
         }

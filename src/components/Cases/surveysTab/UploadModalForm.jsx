@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
-// import { Divider } from "@mui/material";
 import {
     Modal,
     Button,
@@ -10,7 +9,6 @@ import {
     Divider,
 } from "@mui/material";
 import { GoUpload } from "react-icons/go";
-
 const styles = {
     flexBoxItem: {
         display: "flex",
@@ -95,7 +93,7 @@ const styles = {
 const UploadModalForm = ({
     open,
     handleClose,
-    handleSubmit,
+    handleFormSubmit,
     type,
     data,
     caseId
@@ -107,9 +105,9 @@ const UploadModalForm = ({
     const onFormSubmit = (e) => {
         e.preventDefault();
         if (type === "upload" && files?.length && caseId) {
-            handleSubmit({ files, caseId });
+            handleFormSubmit({ files, caseId });
         } else if (type === "reupload" && files?.length) {
-            handleSubmit({
+            handleFormSubmit({
                 files,
                 caseId: data?.caseId,
             });
@@ -149,8 +147,13 @@ const UploadModalForm = ({
         }
     };
 
+    const handleModalClose = () => {
+        handleClearFiles();
+        handleClose();
+    };
+
     return (
-        <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+        <Modal open={open} onClose={handleModalClose} sx={styles.modalStyle}>
             <Paper sx={styles.paperStyle}>
                 <Typography variant="h6" sx={styles.titleStyle}>
                     Upload Survey
@@ -230,7 +233,7 @@ const UploadModalForm = ({
                     <Button
                         variant="contained"
                         sx={styles.buttonStyle}
-                        onClick={handleClose}
+                        onClick={handleModalClose}
                     >
                         Cancel
                     </Button>
