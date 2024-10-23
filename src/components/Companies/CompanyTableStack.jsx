@@ -24,6 +24,9 @@ const tableData = {
     "Auto Send Interaction",
     "Total Expense",
     "Total R&D Expense",
+    "QRE FTE",
+    "QRE Subcon",
+    "Total QRE Expense",
     "Primary Contact",
     "Phone",
     "Email Address",
@@ -302,8 +305,8 @@ function CompanyTableStack({
     setFilterPanelOpen(false);
     setTimeout(() => {
       setDrawerOpen(false);
-      setFilterClicked(false);  // Reset the table movement after drawer closes
-    }, 0);  // Timeout to match the drawer's closing transition duration
+      setFilterClicked(false);
+    }, 0);
   };
 
   const handleFilterClose = () => {
@@ -334,13 +337,12 @@ function CompanyTableStack({
 
   return (
     <>
-      {/* Overlay for the filter modal */}
       {drawerOpen && <div style={styleConstants.overlay} />}
 
       <Box
         sx={{
-          opacity: drawerOpen ? 15 : 1,  // Dim the background when the drawer is open
-          transition: 'opacity 0.3s ease-in-out',  // Smooth transition
+          opacity: drawerOpen ? 15 : 1,
+          transition: 'opacity 0.3s ease-in-out',
         }}
       >
         <TableIntro

@@ -183,7 +183,6 @@ function CompanyTableBody({ filledRows }) {
                 : ""}
             </TableCell> */}
             <TableCell sx={currencyCellStyle}>
-
               {row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             {/* <TableCell sx={currencyCellStyle}>
@@ -193,8 +192,16 @@ function CompanyTableBody({ filledRows }) {
                 : ""}
             </TableCell> */}
             <TableCell sx={currencyCellStyle}>
-
               {row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.qreFteCost ? formatCurrency(row?.qreFteCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.qreSubconCost ? formatCurrency(row?.qreSubconCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.totalQreCost ? formatCurrency(row?.totalQreCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>

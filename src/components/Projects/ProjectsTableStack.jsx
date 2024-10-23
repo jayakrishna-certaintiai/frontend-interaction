@@ -32,7 +32,10 @@ const tableData = {
     "SPOC Email",
     "Total Expense",
     "R&D Expense",
-    "R&D Potential (%)"
+    "R&D Potential (%)",
+    "QRE FTE",
+    "QRE Subcon",
+    "Total QRE Expense",
   ],
 };
 

@@ -1,53 +1,26 @@
 import {
     Box,
     Accordion,
-    AccordionSummary,
     AccordionDetails,
-    FormControl,
-    InputLabel,
-    MenuItem,
-    Select,
     Typography,
     Drawer,
-    IconButton,
     FormControlLabel,
     Checkbox,
     Collapse,
     TextField,
-    InputBase,
-    InputAdornment,
 } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import { BaseURL } from "../../constants/Baseurl";
 import { ProjectContext } from "../../context/ProjectContext";
-import AccYearSelector from "../FilterComponents/AccYearSelector";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import ActionButton from "../FilterComponents/ActionButton";
-import { ClientContext } from "../../context/ClientContext";
-import SliderInput from "../FilterComponents/SliderInput";
-import CancelIcon from "@mui/icons-material/Cancel";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SpocNameFilters from "../FilterComponents/SpocNameFilters";
 import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 import { CaseContext } from "../../context/CaseContext";
 import ProjectSelector from "./ProjectSelector";
-// import PortfolioSelector from "../FilterComponents/PortfolioSelector";
-
-const triangleStyle = {
-    display: 'inline-block',
-    width: 0,
-    height: 0,
-    marginTop: "5px",
-    marginRight: '10px',
-    borderLeft: '8px solid transparent',
-    borderRight: '8px solid transparent',
-    borderBottom: '12px solid black',
-    transition: 'transform 0.3s ease',
-};
 
 const styles = {
     drawerPaper: {
@@ -192,9 +165,6 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [spocEmail, setSpocEmail] = useState(projectFilterState.spocEmail);
     const [spocEmailList, setSpocEmailList] = useState([]);
     const [showSpocEmail, setShowSpocEmail] = useState(false);
-    const [accYear, setAccYear] = useState(projectFilterState.accYear);
-    const [accountingYearList, setAccountingYearList] = useState([]);
-    const [showAccountingYear, setShowAccountingYear] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [projectsCountError2, setProjectsCountError2] = useState('');
@@ -236,11 +206,9 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                 const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
                 updatedField[scale === "min" ? 0 : 1] = value;
 
-                // Validation for min and max
                 const minValue = parseFloat(updatedField[0]);
                 const maxValue = parseFloat(updatedField[1]);
 
-                // Reset error states initially
                 if (field === "totalefforts") {
                     setProjectsCountError('');
                     setPositiveNumberError('');
@@ -254,7 +222,6 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                     setPositiveNumberError3('');
                 }
 
-                // Check for negative values first
                 if (value < 0) {
                     if (field === "totalefforts") {
                         setPositiveNumberError("Only positive num");
@@ -266,7 +233,6 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                         setPositiveNumberError3("Only positive num");
                     }
                 } else {
-                    // Only check min/max validation if both values are non-negative
                     if (minValue && maxValue && minValue > maxValue) {
                         if (field === "totalefforts") {
                             setProjectsCountError("Max should be greater than Min");
@@ -307,7 +273,6 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
         const updatedProjectNamesId = projectNamesList?.find((proj) => proj?.caseprojectName === projectNames)?.projectNamesId;
         const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
         const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
-        const updatedAccountingYearId = accountingYearList?.find((proj) => proj?.name === accYear)?.accYearId;
 
         setProjectFilterState(prev => ({
             ...prev,
@@ -319,12 +284,10 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
             spocName,
             spocEmailId: [updatedSpocEmailId],
             spocEmail,
-            accYearId: [updatedAccountingYearId],
-            accYear,
             caseIds: [updateCaseId],
             caseId,
         }));
-    }, [company, caseId, clientList, projectNames, projectNamesList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
+    }, [company, caseId, clientList, projectNames, projectNamesList, spocName, spocEmail, spocNameList, spocEmailList]);
 
     const fetchProjectsList = async () => {
         try {
@@ -350,7 +313,6 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
         if (clearProjectFilterTrigger) {
             setCompany([]);
             setProjectNames([]);
-            setAccYear([]);
             setSpocName([]);
             setSpocEmail([]);
             setProjectFilterState({
@@ -421,7 +383,6 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
 
     const clearFilters = () => {
         setCompany([]);
-        setAccYear([]);
         setSpocName([]);
         setSpocEmail([]);
         setSearchTerm('');

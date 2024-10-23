@@ -1,5 +1,3 @@
-
-import { BorderRight, Height } from "@mui/icons-material";
 import {
     Box,
     Table,
@@ -9,9 +7,7 @@ import {
     TableHead,
     TableRow,
 } from "@mui/material";
-import React, { useState } from "react";
-// import { formattedDate } from "../../utils/helper/FormatDatetime";
-// import { CaseContext } from "../../context/CaseContext";
+import React from "react";
 
 const styles = {
     boxStyle: {
@@ -66,12 +62,6 @@ const styles = {
 };
 
 function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
-    // const { caseSurveyDetails } = React.useContext(CaseContext);
-    const [modalOpen, setModalOpen] = useState(false);
-
-    const handleModalClose = () => {
-        setModalOpen(false);
-    };
     const totalResponses = caseSurveyDetails?.totalResponsesReceived || 0;
     const totalSurveys = caseSurveyDetails?.totalSurveysSent || 100;
 

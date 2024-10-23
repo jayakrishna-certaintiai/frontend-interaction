@@ -2,13 +2,11 @@
 import SearchIcon from "@mui/icons-material/Search";
 import {
     Box,
-    Button,
     Checkbox,
     CircularProgress,
     InputAdornment,
     InputBase,
     InputLabel,
-    Modal,
     Paper,
     Table,
     TableBody,
@@ -17,15 +15,11 @@ import {
     TableHead,
     TablePagination,
     TableRow,
-    Tooltip,
-    Typography,
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
-import ContactTableCell from "../../Common/ContactTableCell";
 import { CaseContext } from "../../../context/CaseContext";
 import { Authorization_header } from "../../../utils/helper/Constant";
 
@@ -132,7 +126,7 @@ const styles = {
         py: 1,
     },
 };
-const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList, caseSurveysList, open, handleAllReminderSurveys }) => {
+const SurveysAddProjectModal = ({ getSelectedProjects, purpose, caseSurveysList, handleAllReminderSurveys }) => {
     const [search, setSearch] = useState("");
     const [filteredProject, setFilteredProject] = useState([]);
     const [companyProjects, setCompanyProjects] = useState(null);
@@ -310,7 +304,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, fetchSurveyList,
         }
     };
 
-    const handleChangePage = (event, newPage) => {
+    const handleChangePage = (newPage) => {
         setPage(newPage);
     };
 
