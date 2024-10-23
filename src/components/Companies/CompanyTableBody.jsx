@@ -194,7 +194,7 @@ function CompanyTableBody({ filledRows }) {
             <TableCell sx={currencyCellStyle}>
               {row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            {/* <TableCell sx={currencyCellStyle}>
               {row?.qreFteCost ? formatCurrency(row?.qreFteCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
@@ -202,7 +202,7 @@ function CompanyTableBody({ filledRows }) {
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.totalQreCost ? formatCurrency(row?.totalQreCost, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>

@@ -1,5 +1,5 @@
 
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer, Drawer, Badge } from "@mui/material";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer, Drawer, Badge, Tooltip } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -22,6 +22,7 @@ import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { ProjectContext } from "../../context/ProjectContext";
 import ProjectDocFilter from "../FilterComponents/ProjectDocFilter";
+import { FileUpload } from "@mui/icons-material";
 
 const tableData = {
   columns: [/*"Document Type",*/ "Document Name", "Category", "Status", "Uploaded On", "Uploaded By"],
@@ -39,10 +40,10 @@ const styleConstants = {
   inputStyle: {
     borderRadius: "20px",
     width: "30%",
-    height: "40px",
+    height: "33px",
     border: "1px solid #9F9F9F",
     mr: 5,
-    ml: 50
+    ml: 10
   },
   searchIconStyle: {
     color: "#9F9F9F",
@@ -239,7 +240,7 @@ function Documents({
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "10px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -290,6 +291,31 @@ function Documents({
                 )}
               </Drawer>
             </Box>
+            {useHasAccessToFeature("F021", "P000000002") && (
+              <Tooltip title="Upload File">
+                <Button
+                  sx={{
+                    textTransform: "capitalize",
+                    borderRadius: "10px",
+                    backgroundColor: "#00A398",
+                    color: "white",
+                    mr: -7,
+                    ml: 65,
+                    width: "0.5em",
+                    height: "2.5em",
+                    fontSize: "12px",
+                    minWidth: "unset",
+                    padding: "10px 20px !important",
+                    "&:hover": {
+                      backgroundColor: "#00A398",
+                    },
+                  }}
+                  onClick={handleUploadClick}
+                >
+                  <FileUpload style={{ fontSize: "20px", ml: 10 }} />
+                </Button>
+              </Tooltip>
+            )}
             <InputBase
               type="text"
               placeholder="Search..."
@@ -301,25 +327,31 @@ function Documents({
               }
               sx={styleConstants.inputStyle}
             />
-            {useHasAccessToFeature("F021", "P000000002") && (
+          </Box>
+          {/* {useHasAccessToFeature("F021", "P000000002") && (
+            <Tooltip title="Upload File">
               <Button
                 sx={{
                   textTransform: "capitalize",
-                  borderRadius: "20px",
+                  borderRadius: "10px",
                   backgroundColor: "#00A398",
                   color: "white",
                   mr: 2,
+                  width: "0.5em",
+                  height: "2.5em",
+                  fontSize: "12px",
+                  minWidth: "unset",
+                  padding: "10px 20px !important",
                   "&:hover": {
                     backgroundColor: "#00A398",
                   },
                 }}
                 onClick={handleUploadClick}
               >
-                <GoUpload style={{ fontSize: "17px", marginRight: "3px", width: "50px" }} />
-                Upload
+                <FileUpload style={{ fontSize: "20px", mr: -20 }} />
               </Button>
-            )}
-          </Box>
+            </Tooltip>
+          )} */}
           <DocumentsModal
             open={modalOpen}
             handleClose={handleModalClose}

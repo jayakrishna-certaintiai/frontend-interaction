@@ -77,7 +77,7 @@ const ProjectsTableBody = ({ data }) => {
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            {/* <TableCell sx={currencyCellStyle}>
               {row?.qreFteCost ? formatCurrency(row?.qreFteCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
@@ -85,7 +85,7 @@ const ProjectsTableBody = ({ data }) => {
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.totalQreCost ? formatCurrency(row?.totalQreCost, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

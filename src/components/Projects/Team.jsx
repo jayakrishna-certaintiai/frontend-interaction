@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer, TablePagination, Drawer, Badge } from "@mui/material";
+import { Box, Button, InputAdornment, InputBase, Table, TableContainer, TablePagination, Drawer, Badge, Tooltip } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
@@ -11,6 +11,7 @@ import { ProjectContext } from "../../context/ProjectContext";
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import Teamfilters from "../FilterComponents/Teamfilters";
+import { Add } from "@mui/icons-material";
 
 const styleConstants = {
   inputStyle: {
@@ -49,6 +50,12 @@ const styles = {
     border: "1px solid #E4E4E4",
     pl: 1,
     width: "200px",
+  },
+  addIconStyle: {
+    fontSize: "25px",
+    fontWeight: "bold",
+    strokeWidth: "10px",
+    color: "#FFFFFF",
   },
 }
 
@@ -263,6 +270,30 @@ function Team({
               )}
             </Drawer>
           </Box>
+          {useHasAccessToFeature("F017", "P000000007") && (
+            <Tooltip title="Add Team Member">
+              <Button
+                sx={{
+                  width: "0.5em",
+                  height: "2.5em",
+                  fontSize: "12px",
+                  minWidth: "unset",
+                  padding: "10px 20px !important",
+                  textTransform: "capitalize",
+                  borderRadius: "10px",
+                  backgroundColor: "#00A398",
+                  color: "white",
+                  mr: 2,
+                  "&:hover": {
+                    backgroundColor: "#00A398",
+                  },
+                }}
+                onClick={() => setModalOpen(!modalOpen)}
+              >
+                <Add style={styleConstants.addIconStyle} />
+              </Button>
+            </Tooltip>
+          )}
           <InputBase
             type="text"
             placeholder="Search..."
@@ -276,16 +307,23 @@ function Team({
             sx={{
               ...styles.inputBase,
               width: "30%",
+              height: "33px",
               alignItems: "right",
-              mr: -32,
+              mr: 1,
+              ml: "-27em"
             }}
           />
 
-          {useHasAccessToFeature("F017", "P000000007") && (
+          {/* {useHasAccessToFeature("F017", "P000000007") && (
             <Button
               sx={{
+                width: "0.5em",
+                height: "2.5em",
+                fontSize: "12px",
+                minWidth: "unset",
+                padding: "10px 20px !important",
                 textTransform: "capitalize",
-                borderRadius: "20px",
+                borderRadius: "10px",
                 backgroundColor: "#00A398",
                 color: "white",
                 mr: 2,
@@ -295,10 +333,9 @@ function Team({
               }}
               onClick={() => setModalOpen(!modalOpen)}
             >
-              <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-              New Team Member
+              <Add style={styleConstants.addIconStyle} />
             </Button>
-          )}
+          )} */}
           <TeamModal
             fetchTeamData={fetchTeamData}
             open={modalOpen}

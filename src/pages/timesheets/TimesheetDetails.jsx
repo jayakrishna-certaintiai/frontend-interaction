@@ -412,11 +412,6 @@ function TimesheetDetails() {
                 boxShadow: "0px 3px 6px #0000001F",
               }}
             >
-              <PanelHeader
-                data={data}
-                onSearchInput={handleSearchInput}
-                searchPermission={isSearchTask}
-              />
               <MainPanelHeader
                 arr={arr}
                 first={arr?.[0]?.name}
@@ -426,6 +421,11 @@ function TimesheetDetails() {
               {useHasAccessToFeature("F024", "P000000008") &&
                 selectedTab === "Projects" && (
                   <>
+                    <PanelHeader
+                      data={data}
+                      onSearchInput={handleSearchInput}
+                      searchPermission={isSearchTask}
+                    />
                     <TimesheetProject
                       timesheetId={data?.timesheetId}
                       search={searchInput}
@@ -437,6 +437,11 @@ function TimesheetDetails() {
               {useHasAccessToFeature("F024", "P000000008") &&
                 selectedTab === "Tasks" && (
                   <>
+                    <PanelHeader
+                      data={data}
+                      onSearchInput={handleSearchInput}
+                      searchPermission={isSearchTask}
+                    />
                     <TimesheetTask
                       data={data}
                       timesheetId={data?.timesheetId}

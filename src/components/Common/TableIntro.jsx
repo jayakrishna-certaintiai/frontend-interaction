@@ -607,7 +607,7 @@ function TableIntro({
                     height: "2.5em",
                     fontSize: "12px",
                     minWidth: "unset",
-                    padding: "4px 20px !important",
+                    padding: "10px 20px !important",
                   }}
                   onClick={onUploadClick}
                 >
