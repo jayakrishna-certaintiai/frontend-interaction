@@ -60,7 +60,6 @@ function TableHeader({ tableData, tableData2, page }) {
     if (page === "cases") getCaseSortParams({ sortField, sortOrder });
     if (page === "contacts") getEmployeeSortParams({ sortField, sortOrder });
     if (page === "project_details") {
-      // getProjectsSortParams({ sortField, sortOrder });
       const options = {};
       if (selectedTimeSheetId) {
         options.timesheetId = selectedTimeSheetId;

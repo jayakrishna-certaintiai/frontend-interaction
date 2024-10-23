@@ -163,7 +163,10 @@ function CompanyProjects({
     setSelectedRnDPotential({ min: "", max: "" });
     setSelectedSpocName([]);
     setSetelectedProjectId([]);
-    callFetchFunction();
+    setTimeout(() => {
+      callFetchFunction();
+    }, 0)
+    
   };
 
   return (
