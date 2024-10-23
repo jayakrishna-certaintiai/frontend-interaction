@@ -21,7 +21,6 @@ const headerRowStyle = {
 };
 
 export default function TableHeaderNonSort({tableData}) {
-    console.log(tableData);
     return (
         <TableHead>
             <TableRow sx={headerRowStyle}>
