@@ -166,7 +166,7 @@ function CompanyProjects({
     setTimeout(() => {
       callFetchFunction();
     }, 0)
-    
+
   };
 
   return (
@@ -243,17 +243,18 @@ function CompanyProjects({
             width: drawerOpen ? "calc(100% - 280px)" : "100%",
             overflowX: "auto",
             maxHeight: "50vh",
-            // maxWidth: "100vw - 280px",
             flexGrow: 1,
             marginLeft: drawerOpen ? '280px' : '0',
-            // px: 2,
             borderTopLeftRadius: drawerOpen ? "20px" : "0",
             borderTopRightRadius: drawerOpen ? "20px" : "0",
             overflow: "hidden",
+            maxHeight: '50vh', // Controls the scrollable area height
+            overflowY: 'auto', // Enables vertical scrolling
           }}
         >
           <Table stickyHeader aria-label="simple table">
             <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
+           
             <CompanyProjectsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>
