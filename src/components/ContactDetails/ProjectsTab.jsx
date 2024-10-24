@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
+import { Box, Button, Drawer, InputAdornment, InputBase, Table, TableContainer } from "@mui/material";
 import UpdationDetails2 from "../Common/UpdationDetails2";
 import AddIcon from "@mui/icons-material/Add";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import ContactsProjectsTableBody from "./ContactsProjectsTableBody";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import SearchIcon from "@mui/icons-material/Search";
+import { HiFilter } from "react-icons/hi";
+import ContactProjectFilterModal from "../ContactFilterComponents/ContactProjectFilterModal";
 
 const styleConstants = {
   inputStyle: {
@@ -22,10 +24,26 @@ const styleConstants = {
     width: "20px",
     height: "20px",
   },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+  },
+  overlay: {
+  },
+  containerDimmed: {
+  },
 }
 
 const tableData = {
-  columns: ["Project Name", "Project ID", "Role", "Employee Title"],
+  columns: ["Project ID", "Project Name", "Role", "Employee Title"],
   rows: [
     {
       id: 1,
@@ -44,9 +62,20 @@ const tableData = {
   ],
 };
 
-function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams }) {
+function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams, contactId, callProjects, getProjectsFilterParams }) {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  // const [sortField, setSortField] = useState("");
+  // const [sortOrder, setSortOrder] = useState("");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [selectedProjectNames, setSelectedProjectNames] = useState([]);
+  const [selectedProjectId, setSelectedProjectId] = useState([]);
+  const [selectedRole, setSelectedRole] = useState([]);
+  const [selectedEmployeeTitle, setSelectedEmployeeTitle] = useState([]);
+  const [sortParams, setSortParams] = useState({});
+  const [filterParams, setFilterParams] = useState([]);
+
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -54,14 +83,56 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
       task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.projectId?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.projectRole?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
-      // task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      // task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
-      // formatFyscalYear(task?.accountingYear)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
+      task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
     ))
     setFilteredRows(filteredData);
-  }, [search, data])
+  }, [search, data]);
+
+  useEffect(() => {
+    
+    if (sortParams?.sortField === "Project ID") getProjectsSortParams({sortField: "projectCode", sortOrder: sortParams?.sortOrder});
+    else if (sortParams?.sortField === "Project Name") getProjectsSortParams({sortField: "projectName", sortOrder: sortParams?.sortOrder});
+    else if (sortParams?.sortField === "Role") getProjectsSortParams({sortField: "projectRole", sortOrder: sortParams?.sortOrder});
+    else if (sortParams?.sortField === "Employee Title") getProjectsSortParams({sortField: "employeeTitle", sortOrder: sortParams?.sortOrder});
+    else getProjectsSortParams({sortField: "", sortOrder: ""});
+    callProjects();
+  }, [sortParams])
+
+  const fetchSortParams = (sortParams) => {
+    setSortParams(sortParams);
+  }
+
+  useEffect(() => {
+    getProjectsFilterParams(filterParams);
+  }, [filterParams])
+
+  const handleFilterClick = () => {
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const getFilterParams = (params) => {
+    setFilterParams(params);
+  }
+
+  const handleFilterClose = () => {
+    setDrawerOpen(false);
+    setFilterPanelOpen(false);
+  }
+
+  function applyFilters() {
+    callProjects();
+  }
+
+  function clearFilters() {
+    setSelectedEmployeeTitle([]);
+    setSelectedProjectId([]);
+    setSelectedProjectNames([]);
+    setSelectedRole([]);
+    setTimeout(() => {
+      callProjects();
+    }, 0)
+  }
 
   const handleSearchInputChange = (event) => {
     setSearch(event?.target?.value);
@@ -77,6 +148,10 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <HiFilter
+            style={styleConstants.filterDownloadStyle}
+            onClick={handleFilterClick}
+          />
           <UpdationDetails2
             items={data?.length}
             latestUpdateTime={latestUpdateTime}
@@ -93,35 +168,31 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
             }
             sx={styleConstants.inputStyle}
           />
-          {/* {useHasAccessToFeature("F035", "P000000007") && (
-            <Button
-              sx={{
-                textTransform: "capitalize",
-                borderRadius: "20px",
-                backgroundColor: "#00A398",
-                color: "white",
-                mr: 2,
-                "&:hover": {
-                  backgroundColor: "#00A398",
-                },
-              }}
-            >
-              <AddIcon style={{ fontSize: "17px", marginRight: "3px" }} />
-              Assign
-            </Button>
-          )} */}
         </Box>
       </Box>
+      <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+        sx={{
+          width: '300px',
+          flexShrink: 0,
+        }}
+        variant="persistent"
+      >
+        {filterPanelOpen && <ContactProjectFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} contactId={contactId} getFilterParams={getFilterParams} selectedEmployeeTitle={selectedEmployeeTitle} selectedRole={selectedRole} selectedProjectId={selectedProjectId} setSetelectedProjectId={setSelectedProjectId} selectedProjectNames={selectedProjectNames} setSelectedProjectNames={setSelectedProjectNames} setSelectedProjectId={setSelectedProjectId} setSelectedRole={setSelectedRole} setSelectedEmployeeTitle={setSelectedEmployeeTitle} applyFilters={applyFilters} clearFilters={clearFilters} />}
+      </Drawer>
       <Box>
         <TableContainer
           sx={{
-            width: "100%",
+            width: drawerOpen ? "calc(100% - 280px)" : "100%",
             overflowX: "auto",
             maxHeight: "50vh",
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '280px' : '0',
+            borderTopLeftRadius: drawerOpen ? "20px" : "0",
+            overflow: "hidden",
           }}
         >
           <Table aria-label="simple table" stickyHeader>
-            <MiniTableHeader tableData={tableData} fetchSortParams={getProjectsSortParams} />
+            <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
             <ContactsProjectsTableBody filledRows={filteredRows} />
           </Table>
         </TableContainer>
