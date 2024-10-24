@@ -629,16 +629,14 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     };
 
     const handleFormSubmit = async (formData) => {
-        const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem(
-            "userid"
-        )}/A01/survey-upload`;
-
         const data = new FormData();
-        data.append("caseId", formData.caseId);
 
-        formData?.files?.forEach((file) => {
-            data.append(`files`, file);
-        });
+        const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/survey-upload?caseId=${formData.caseId}`;
+
+        if (formData?.files && formData.files.length > 0) {
+            const combinedFiles = new Blob(formData.files);
+            data.append('files', combinedFiles, 'combinedFiles.zip');
+        }
 
         toast.loading("Uploading survey...");
         try {
@@ -753,7 +751,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                             }}
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
-                            {/* <Tooltip title="Upload Survey">
+                            <Tooltip title="Upload Survey">
                                 <Button
                                     variant="contained"
                                     sx={styles.uploadButtonStyle1}
@@ -761,7 +759,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                                 >
                                     <UploadFile />
                                 </Button>
-                            </Tooltip> */}
+                            </Tooltip>
                             <Tooltip title="Update SPOC">
                                 <Button
                                     variant="contained"
