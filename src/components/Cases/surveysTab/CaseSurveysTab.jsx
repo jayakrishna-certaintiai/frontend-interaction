@@ -631,7 +631,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     const handleFormSubmit = async (formData) => {
         const data = new FormData();
 
-        const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/survey-upload?caseId=${formData.caseId}`;
+        const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/upload-surveys?caseId=${formData.caseId}`;
 
         formData?.files?.forEach((file) => {
             data.append("files", file);
