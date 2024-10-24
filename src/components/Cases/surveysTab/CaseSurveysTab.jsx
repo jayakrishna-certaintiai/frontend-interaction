@@ -633,10 +633,9 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
 
         const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/survey-upload?caseId=${formData.caseId}`;
 
-        if (formData?.files && formData.files.length > 0) {
-            const combinedFiles = new Blob(formData.files);
-            data.append('files', combinedFiles, 'combinedFiles.zip');
-        }
+        formData?.files?.forEach((file) => {
+            data.append("files", file);
+        });
 
         toast.loading("Uploading survey...");
         try {
