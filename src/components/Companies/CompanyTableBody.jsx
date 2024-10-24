@@ -59,13 +59,8 @@ function CompanyTableBody({ filledRows }) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
-
-    // Format the amount
     let formattedAmount = formatter.format(amount);
-
-    // Remove only alphabetic characters from the formatted string
     formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
-
     return formattedAmount;
   }
 
