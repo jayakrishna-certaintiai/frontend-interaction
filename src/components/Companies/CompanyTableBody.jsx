@@ -59,13 +59,8 @@ function CompanyTableBody({ filledRows }) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
-
-    // Format the amount
     let formattedAmount = formatter.format(amount);
-
-    // Remove only alphabetic characters from the formatted string
     formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
-
     return formattedAmount;
   }
 
@@ -153,8 +148,8 @@ function CompanyTableBody({ filledRows }) {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <CompanyTableCell id={row?.companyId} name={row?.companyName} sCase={row} />
             <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} sCase={row} />
             <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
               <Link to={`/projects?companyId=${row.companyId}`}>
                 <span

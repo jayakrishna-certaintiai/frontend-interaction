@@ -103,7 +103,6 @@ function Companies() {
   useEffect(() => {
     fetchData();
     setCurrentState(
-      // (pinnedObject && pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Accounts")
       (pinnedObject) => {
         if (pinnedObject && pinnedObject?.CLNT && pinnedObject?.CLNT === "RV") {
           return "Recently Viewed";
@@ -130,8 +129,6 @@ function Companies() {
     MinimumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[0] : null,
     MaximumTotalRnDCost: clientFilters.totalRnDCost ? clientFilters.totalRnDCost[1] : null,
   };
-
-
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchClientData(filters);

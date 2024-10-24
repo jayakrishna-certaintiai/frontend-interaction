@@ -131,7 +131,7 @@ const CompanyTableCell = ({ id, name, sCase }) => {
   const [searchParams] = useSearchParams();
   const companyId = searchParams.get("companyId");
 
-  const handleClick = (e, id) => {
+  const handleClick = (e, id, sCase) => {
     e.stopPropagation();
     handleSelectedItem(sCase);
     fetchCompanyDetails(sCase.companyId);
