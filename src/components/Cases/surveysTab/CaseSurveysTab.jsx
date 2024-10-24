@@ -609,9 +609,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     };
 
     const handleFormSubmit = async (formData) => {
-        const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem(
-            "userid"
-        )}/A01/survey-upload`;
+        const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/upload-surveys`;
 
         const data = new FormData();
         data.append("caseId", formData.caseId);
@@ -733,7 +731,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                             }}
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
-                            {/* <Tooltip title="Upload Survey">
+                            <Tooltip title="Upload Survey">
                                 <Button
                                     variant="contained"
                                     sx={styles.uploadButtonStyle1}
@@ -741,7 +739,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                                 >
                                     <UploadFile />
                                 </Button>
-                            </Tooltip> */}
+                            </Tooltip>
                             <Tooltip title="Update SPOC">
                                 <Button
                                     variant="contained"
