@@ -60,12 +60,13 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>
-              {(currentPage - 1) * itemsPerPage + rowIndex + 1 || ""}
-            </TableCell> */}
-            <TableCell sx={{ ...cellStyle, textAlign: "left", color: "#FD5707" }}>
+            {/* <TableCell sx={{ ...cellStyle, textAlign: "left", color: "#FD5707" }}>
               {row?.employeeId || ""}
-            </TableCell>
+            </TableCell> */}
+            <ContactTableCell
+              id={row?.contactId}
+              name={row?.employeeId}
+            />
             <ContactTableCell
               id={row?.contactId}
               name={
@@ -74,7 +75,6 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
                   : ""
               }
             />
-            
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.employementType || ""}
             </TableCell>
