@@ -122,8 +122,8 @@ const tableData = {
         "Project ID",
         "Project Name",
         "Project Code",
+        "Response Type",
         "Status",
-        // "Response Status",
         "Sent Date",
         "Response Date",
         "Reminder Sent Date",
@@ -622,35 +622,29 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
 
     const handleFormSubmit = async (formData) => {
         const data = new FormData();
-
         const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/upload-surveys?caseId=${formData.caseId}`;
-
         formData?.files?.forEach((file) => {
             data.append("files", file);
         });
-
-        // toast.loading("Uploading survey...");
+        toast.loading("Uploading survey...");
         try {
             const tokens = localStorage.getItem('tokens');
             const token_obj = JSON.parse(tokens);
-
             const response = await axios.post(apiUrl, data, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                     'Authorization': `Bearer ${token_obj?.accessToken}`
                 },
             });
-
-            // setCaseSurveysList(response?.data?.data?.data);
-            // setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
+            toast.dismiss();
             toast.success(response?.data?.message || "The files have been uploaded successfully and are currently in the processing queue.");
+            handleModalClose();
         } catch (error) {
             console.error("er", error);
             toast.dismiss();
             toast.error(error?.response?.data?.message || "Failed to upload survey.");
         }
     };
-
     return (
         <>
 

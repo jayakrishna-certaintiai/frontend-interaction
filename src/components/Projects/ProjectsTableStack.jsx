@@ -19,7 +19,6 @@ import ProjectsAddModal from "./ProjectsAddModal";
 import SheetsListing from "../Common/SheetsListing";
 import { SheetsContext } from "../../context/SheetsContext";
 import { HiFilter } from "react-icons/hi";
-import AccountFilters from "../Companies/AccountFilters";
 import ProjectsFilters from "./ProjectsFilters";
 
 const tableData = {
@@ -28,17 +27,18 @@ const tableData = {
     "Project Name",
     "Account",
     "Fiscal Year",
+    "Survey Status",
     "SPOC Name",
     "SPOC Email",
     "Total Project Expense",
-    "R&D Expense",
     "R&D Potential (%)",
-    // "FTE Expense",
-    // "Subcon Expense",
-    // "QRE FTE  ",
-    // "QRE Subcon",
-    // "Total QRE Expense",
-    // "Survey Status",
+    "R&D Expense",
+    "FTE Expense",
+    "Subcon Expense",
+    "Total QRE (%)",
+    "QRE FTE",
+    "QRE Subcon",
+    "Total QRE Expense",
   ],
 };
 
@@ -67,7 +67,6 @@ const styles = {
     },
   },
 }
-const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -91,7 +90,6 @@ const styleConstants = {
 function ProjectsTableStack({ onApplyFilters,
   page,
   documentType = "",
-  data,
   latestUpdateTime,
   getSelectedTab,
   projectsSheets }) {
@@ -680,7 +678,6 @@ function ProjectsTableStack({ onApplyFilters,
             }}
             variant="persistent"
           >
-            {/* <AccountFilters /> */}
             {filterPanelOpen && (
               <ProjectsFilters
                 handleClose={handleFilterPanelClose}
@@ -693,13 +690,10 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </Drawer>
         </Box>
-        {/** Add the projects upload modal Open here **/}
         <Box
           sx={{
             flexGrow: 1,
             marginLeft: drawerOpen ? '300px' : '0',
-            // maxHeight: "82vh",
-            // overflowY: "auto",
           }}
         >
           {selectedTab === "All Projects" && <TableContainer

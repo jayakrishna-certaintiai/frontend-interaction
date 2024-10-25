@@ -110,7 +110,7 @@ const UploadModalForm = ({
             setTimeout(() => {
                 handleClearFiles();
                 handleClose();
-            }, 4000);
+            }, 3000);
         } else if (type === "reupload" && files?.length) {
             handleFormSubmit({
                 files,
@@ -119,7 +119,7 @@ const UploadModalForm = ({
             setTimeout(() => {
                 handleClearFiles();
                 handleClose();
-            }, 4000);
+            }, 3000);
         } else {
             setErrorMessage("Please upload a valid file.");
         }

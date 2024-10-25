@@ -86,6 +86,24 @@ export const ProjectProvider = ({ children }) => {
       case "R&D Potential (%)":
         sortField = "rndPotential";
         break;
+      case "FTE Expense":
+        sortField = "fteCost";
+        break;
+      case "Subcon Expense":
+        sortField = "subconCost";
+        break;
+      case "QRE FTE":
+        sortField = "fteQRE";
+        break;
+      case "QRE Subcon":
+        sortField = "subconQRE";
+        break;
+      case "Total QRE Expense":
+        sortField = "totalQRE";
+        break;
+      case "Total QRE (%)":
+        sortField = "qrePercentage";
+        break;
       default:
         sortField = null;
     }
