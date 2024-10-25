@@ -173,7 +173,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     const [purpose, setPurpose] = useState("");
     const [selectedSurveyType, setSelectedSurveyType] = useState("");
     const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
-    const [modalOpen, setModalOpen] = useState(false);
+    const [showUpdateSurveyModal, setShowUpdateSurveyModal] = useState(false);
 
     const getSurveySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
@@ -255,6 +255,11 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
 
     }, [showUpdateSpocModal])
 
+
+    useEffect(() => {
+
+    }, [showUpdateSurveyModal])
+
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
         if (Array.isArray(caseSurveysList)) {
@@ -279,10 +284,16 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         setShowUpdateSpocModal(true);
     };
 
+    const handleSurveyUploadClick = () => {
+        setShowUpdateSurveyModal(true);
+    };
+
     const handleSpocClose = () => {
         setShowUpdateSpocModal(false);
     }
-
+    const handleModalClose = () => {
+        setShowUpdateSurveyModal(false);
+    };
     const fetchAddedCaseProjects = async () => {
         setCaseProjects([]);
         try {
@@ -618,7 +629,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
             data.append("files", file);
         });
 
-        toast.loading("Uploading survey...");
+        // toast.loading("Uploading survey...");
         try {
             const tokens = localStorage.getItem('tokens');
             const token_obj = JSON.parse(tokens);
@@ -630,22 +641,14 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                 },
             });
 
-            setCaseSurveysList(response?.data?.data?.data);
-            setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
+            // setCaseSurveysList(response?.data?.data?.data);
+            // setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
             toast.success(response?.data?.message || "The files have been uploaded successfully and are currently in the processing queue.");
         } catch (error) {
             console.error("er", error);
             toast.dismiss();
             toast.error(error?.response?.data?.message || "Failed to upload survey.");
         }
-    };
-
-    const handleSurveyUploadClick = (val) => {
-        setModalOpen(true);
-    };
-
-    const handleModalClose = () => {
-        setModalOpen(false);
     };
 
     return (
@@ -840,7 +843,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                     <TablePagination
                         rowsPerPageOptions={[5, 10, 25]}
                         component="div"
-                        count={caseSurveysList.length}
+                        count={caseSurveysList?.length}
                         rowsPerPage={rowsPerPage}
                         page={page}
                         onPageChange={handleChangePage}
@@ -849,7 +852,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                 </Box>
             </Box>
             <UploadModalForm
-                open={modalOpen}
+                open={showUpdateSurveyModal}
                 handleClose={handleModalClose}
                 handleFormSubmit={handleFormSubmit}
                 type={"upload"}
