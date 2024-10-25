@@ -213,12 +213,11 @@ function CompanyContacts({
             style={styleConstants.filterDownloadStyle}
             onClick={handleFilterClick}
           />
-          <UpdationDetails2
+          {/* <UpdationDetails2
             items={data?.length}
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
-          />
-
+          /> */}
           {useHasAccessToFeature("F011", "P000000007") && (
             <>
               <InputBase
