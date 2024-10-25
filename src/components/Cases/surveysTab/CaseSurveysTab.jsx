@@ -123,6 +123,7 @@ const tableData = {
         "Project Name",
         "Project Code",
         "Status",
+        // "Response Status",
         "Sent Date",
         "Response Date",
         "Reminder Sent Date",

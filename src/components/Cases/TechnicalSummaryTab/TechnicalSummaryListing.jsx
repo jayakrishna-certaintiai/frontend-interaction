@@ -170,7 +170,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
 
     useEffect(() => {
         getSummaryListing();
-    }, [caseId, projectId]);
+    }, [caseId, projectId, technicalSummarySortParams]);
 
     const handleSearch = (value) => {
         setSearch(value);
@@ -300,7 +300,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     }),
                 };
             }
-            getSummaryListing(options);
+            // getSummaryListing(options);
         }
 
     }, [currentState, caseId, technicalSummarySortParams, caseFilterState]);
