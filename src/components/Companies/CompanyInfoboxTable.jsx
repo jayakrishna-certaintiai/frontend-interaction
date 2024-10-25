@@ -24,7 +24,7 @@ const styles = {
   tableStyle1: {
     minWidth: 650,
     p: 0,
-    mt: -3,
+    // mt: -3,
   },
   tableHeadCell: {
     border: "none",
@@ -93,15 +93,15 @@ function CompanyInfoboxTable({ info }) {
             </TableBody>
           </Table>
           <Table sx={{ ...styles.tableStyle1, paddingLeft: "10px" }} aria-label="simple table">
-            <TableHead>
+            {/* <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell2}>QRE FTE Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell2}>QRE Subcon Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell2}>QRE Total Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell2}>Industry</TableCell>
               </TableRow>
-            </TableHead>
-            <TableBody>
+            </TableHead> */}
+            {/* <TableBody>
               <TableRow sx={styles.tableRow}>
                 <TableCell sx={styles.tableCell1}>{info?.fteCost}</TableCell>
                 <TableCell sx={styles.tableCell}>
@@ -112,7 +112,7 @@ function CompanyInfoboxTable({ info }) {
                 </TableCell>
                 <TableCell sx={styles.tableCell}>{info?.industry}</TableCell>
               </TableRow>
-            </TableBody>
+            </TableBody> */}
           </Table>
         </TableContainer>
       </Box>

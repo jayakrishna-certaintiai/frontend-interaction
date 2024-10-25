@@ -17,8 +17,8 @@ import AccountFilters from "./AccountFilters";
 
 const tableData = {
   columns: [
-    "Account ID",
     "Account Name",
+    "Account ID",
     "Total Projects",
     "Billing Country",
     "Auto Send Interaction",
@@ -338,7 +338,7 @@ function CompanyTableStack({
       <Box
         sx={{
           opacity: drawerOpen ? 15 : 1,
-          transition: 'opacity 0.3s ease-in-out', 
+          transition: 'opacity 0.3s ease-in-out',
         }}
       >
         <TableIntro
@@ -427,8 +427,8 @@ function CompanyTableStack({
         >
           <TableContainer
             sx={{
-              maxHeight: "82vh",  
-              overflowY: "auto",   
+              maxHeight: "82vh",
+              overflowY: "auto",
               borderTopLeftRadius: "20px",
             }}>
             <Table sx={{ minWidth: 60 }} aria-label="simple table">
@@ -466,7 +466,7 @@ function CompanyTableStack({
           </TableContainer>
         </Box>
       </Box>
-     
+
     </>
   );
 }
