@@ -149,8 +149,9 @@ function CompanyTableBody({ filledRows }) {
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             {/* <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell> */}
-            <CompanyTableCell id={row?.companyId} name={row?.companyIdentifier} sCase={row} />
+            {/* <CompanyTableCell id={row?.companyId} name={row?.companyIdentifier} sCase={row} /> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} sCase={row} />
+            <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
               <Link to={`/projects?companyId=${row.companyId}`}>
                 <span
