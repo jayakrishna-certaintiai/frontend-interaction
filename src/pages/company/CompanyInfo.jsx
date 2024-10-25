@@ -1,5 +1,6 @@
 
 import { Box, Paper } from "@mui/material";
+import qs from 'qs';
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
@@ -67,6 +68,8 @@ function CompanyInfo() {
   const [details, setDetails] = useState(null);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
+  const [callFetchContacts, setCallFetchContacts] = useState(true);
+  const [callFetchProjects, setCallFetchProjects] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
     useState("Just now");
@@ -78,7 +81,13 @@ function CompanyInfo() {
     useState("Just now");
   const [latestUserUpdateTime, setLatestUserUpdateTime] = useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
+  const isReUpload = useHasAccessToFeature("F018", "P000000002");
   const [shouldRefetch, setShouldRefetch] = useState(false);
+  const [employeeFilterState, setEmployeeFilterState] = useState({});
+  const [employeeSortState, setEmployeeSortState] = useState({});
+  const [projectFilterState, setProjectFilterState] = useState({});
+  const [projectSortState, setProjectSortState] = useState({});
+
   const {
     clientFilters,
     setIsClientFilterApplied,
@@ -93,9 +102,46 @@ function CompanyInfo() {
   });
   const { fetchUserDetails } = useContext(FilterListContext);
 
+  useEffect(() => {
+    if (callFetchProjects) {
+      fetchCompanyProjects();
+    }
+  }, [callFetchProjects])
+
+  useEffect(() => {
+    if (callFetchContacts) {
+      fetchCompanyContacts();
+    }
+  }, [callFetchContacts])
+
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
+
+  const getEmployeeFilterState = (options) => {
+
+    setEmployeeFilterState(options);
+  }
+
+  const callFetchFunction = () => {
+    setCallFetchContacts(true);
+  }
+
+  const callFetchProjectsFunction = () => {
+    setCallFetchProjects(true);
+  }
+
+  const getEmployeeSortState = (options) => {
+    setEmployeeSortState(options);
+  }
+
+  const getProjectsFilterState = (options) => {
+    setProjectFilterState(options);
+  }
+
+  const getProjectsSortState = (options) => {
+    setProjectSortState(options);
+  }
 
   const handleSelectedItem = (selectedItemData) => {
     setData(selectedItemData);
@@ -124,7 +170,6 @@ function CompanyInfo() {
     MaximumProjects: clientFilters.NoOfProjects ? clientFilters.NoOfProjects[1] : undefined,
     BillingAddress: clientFilters.location,
   };
-
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
@@ -179,29 +224,75 @@ function CompanyInfo() {
   };
 
   const fetchCompanyContacts = async () => {
+    const params = new URLSearchParams();
+    if (employeeFilterState?.params?.companyIds) params.append("employeeIds", JSON.stringify(employeeFilterState?.params?.companyIds));
+    if (employeeFilterState?.params?.emails) params.append("emails", JSON.stringify(employeeFilterState?.params?.emails));
+    if (employeeFilterState?.params?.employementTypes) params.append("employementTypes", JSON.stringify(employeeFilterState?.params?.employementTypes));
+    if (employeeFilterState?.params?.employeeTitles) params.append("employeeTitles", JSON.stringify(employeeFilterState?.params?.employeeTitles));
+    if (employeeFilterState?.params?.employeeNames) params.append("employeeNames", JSON.stringify(employeeFilterState?.params?.employeeNames));
+
     try {
-      const response2 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/${companyId}/get-contacts-by-company`, Authorization_header()
-      );
-      setCompanyContacts(response2?.data?.data);
+
+      if (companyId) {
+        const idArr = [companyId];
+        params.companyIds = JSON.stringify(idArr);
+      }
+
+      if (employeeSortState && employeeSortState?.sortField && employeeSortState?.sortOrder) {
+        params.append('sortField', employeeSortState?.sortField);
+        params.append('sortOrder', employeeSortState?.sortOrder);
+      }
+
+      const urlWithParams = `${BaseURL}/api/v1/contacts/temp/temp/get-contacts?companyIds=[${JSON.stringify(companyId)}]&${params.toString()}`;
+
+      const payLoad = {
+        headers: Authorization_header()?.headers,
+      }
+
+      const response2 = await axios.get(urlWithParams, payLoad);
+
+      setCompanyContacts(response2?.data?.data?.list);
+      setCallFetchContacts(false);
     } catch (error) {
       console.error(error);
+      setCallFetchContacts(false);
     }
   };
 
   const fetchCompanyProjects = async () => {
+    const params = {};
+    if (projectSortState && projectSortState?.sortField && projectSortState?.sortOrder) {
+      params.sortField = projectSortState?.sortField;
+      params.sortOrder = projectSortState?.sortOrder;
+    };
+    if (projectFilterState && projectFilterState?.params?.projectIds) params.projectCodes = JSON.stringify(projectFilterState?.params?.projectIds);
+    if (projectFilterState && projectFilterState?.params?.projectNames) params.projectNames = JSON.stringify(projectFilterState?.params?.projectNames);
+    if (projectFilterState && projectFilterState?.params?.spocNames) params.spocName = JSON.stringify(projectFilterState?.params?.spocNames);
+    if (projectFilterState && projectFilterState?.params?.minTotalExpense) params.minTotalExpense = projectFilterState?.params?.minTotalExpense;
+    if (projectFilterState && projectFilterState?.params?.maxTotalExpense) params.maxTotalExpense = projectFilterState?.params?.maxTotalExpense;
+    if (projectFilterState && projectFilterState?.params?.minRnDExpense) params.minRnDExpense = projectFilterState?.params?.minRnDExpense;
+    if (projectFilterState && projectFilterState?.params?.maxRnDExpense) params.maxRnDExpense = projectFilterState?.params?.maxRnDExpense;
+    if (projectFilterState && projectFilterState?.params?.minRnDPotential) params.minRnDPotential = projectFilterState?.params?.minRnDPotential;
+    if (projectFilterState && projectFilterState?.params?.maxRnDPotential) params.maxRnDPotential = projectFilterState?.params?.maxRnDPotential;
+
+    const payLoad = {
+      params: params,
+      headers: Authorization_header()?.headers,
+    }
+
     try {
       const response3 = await axios.get(
         `${BaseURL}/api/v1/projects/${localStorage.getItem(
           "userid"
-        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, Authorization_header()
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, payLoad
       );
       setCompanyProjects(response3?.data?.data?.list);
+      setCallFetchProjects(false);
     } catch (error) {
       console.error(error);
+      setCallFetchProjects(false);
     }
+    setCallFetchProjects(false);
   };
   const fetchCompanyHighlights = async () => {
     try {
@@ -241,7 +332,6 @@ function CompanyInfo() {
       fetchCompanyDetails();
       fetchCompanyProjects();
       fetchCompanyHighlights();
-      // fetchDocuments();
       fetchDocuments({
         companyIds: [companyId],
         relationId: companyId,
@@ -254,8 +344,6 @@ function CompanyInfo() {
 
   useEffect(() => {
     if (companyId) {
- 
-
       // Check if companyId is not null or undefined
       fetchDocuments({
         companyIds: [companyId],
@@ -447,9 +535,9 @@ function CompanyInfo() {
   return (
     <>
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             display: "flex",
             width: "23%",
@@ -460,8 +548,8 @@ function CompanyInfo() {
             overflowY: "hidden",
             boxShadow: "0px 3px 6px #0000001F",
           }}
-        >
-          <SearchboxHeader
+        > */}
+        {/* <SearchboxHeader
             type={
               pinnedObject?.CLNT === "ALL" ? "All Accounts" : "Recently Viewed"
             }
@@ -475,16 +563,16 @@ function CompanyInfo() {
             onSelectedItem={handleSelectedHeaderItem}
             isPinnedState={pinStates[currentState]}
             onPinClicked={() => togglePinState(currentState)}
+          /> */}
+        {/* <Box sx={{ overflowY: "auto" }}>
+          <CompanySearchboxBody
+            data={filteredRows}
+            fieldMapping={fieldMapping}
+            onItemSelected={handleSelectedItem}
           />
-          <Box sx={{ overflowY: "auto" }}>
-            <CompanySearchboxBody
-              data={filteredRows}
-              fieldMapping={fieldMapping}
-              onItemSelected={handleSelectedItem}
-            />
-          </Box>
-        </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
+        </Box> */}
+        {/* </Paper> */}
+        <Box sx={{ width: "110%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -493,16 +581,20 @@ function CompanyInfo() {
             }}
           >
             <InfoboxHeader
-              head={data?.companyName}
-              data={data}
+              head={companyDetails?.companyCode}
+              head1={data?.companyName}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+              downloadPermission={isDownload}
+              uploadPermission={isReUpload}
               page={"companies"}
               comId={companyId}
               fetchCompanyContacts={fetchCompanyContacts}
-              downloadPermission={isDownload}
             />
-            <CompanyInfoboxTable info={data} />
+            <CompanyInfoboxTable info={companyDetails} />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px" }}>
+          <Box sx={{ display: "flex", gap: "10px", mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",
@@ -519,7 +611,6 @@ function CompanyInfo() {
               {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Highlights" && (
                   <>
-
                     <Graph
                       symbol={companyDetails?.primaryCurrency}
                       data={details?.overview}
@@ -549,7 +640,10 @@ function CompanyInfo() {
                     latestUpdateTime={latestContactUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-                    fetchCompanyContacts={fetchCompanyContacts}
+                    // fetchCompanyContacts={fetchCompanyContacts}
+                    getEmployeeFilterState={getEmployeeFilterState}
+                    getEmployeeSortState={getEmployeeSortState}
+                    callFetchFunction={callFetchFunction}
                   />
                 )}
               {useHasAccessToFeature("F008", "P000000003") &&
@@ -559,7 +653,10 @@ function CompanyInfo() {
                     latestUpdateTime={latestProjectUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-                    fetchCompanyProjects={fetchCompanyProjects}
+                    
+                    callFetchFunction={callFetchProjectsFunction}
+                    getProjectsFilterState={getProjectsFilterState}
+                    getProjectsSortState={getProjectsSortState}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&
@@ -572,6 +669,7 @@ function CompanyInfo() {
                     comName={data?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                    fetchDocuments={fetchDocuments}
                   />
                 )}
               {useHasAccessToFeature("F010", "P000000003") &&

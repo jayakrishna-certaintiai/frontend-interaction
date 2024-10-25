@@ -9,6 +9,8 @@ const styles = {
     alignItems: "right",
     display: "flex",
     p: 0.5,
+    mt: 1.5,
+    mb: -5,
     justifyContent: "end",
   },
   inputBase: {
@@ -17,6 +19,8 @@ const styles = {
     height: "35px",
     border: "1px solid #9F9F9F",
     mr: 2,
+    mb: 2,
+    mt: -4
   },
   searchIcon: {
     color: "#9F9F9F",

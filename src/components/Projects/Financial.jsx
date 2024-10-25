@@ -27,6 +27,7 @@ function Financial({
   date,
   symbol,
   info,
+  fetchData
 }) {
   const [formattedDays, setFormattedDays] = useState([]);
   const totalExpenseSum = totalExpense?.reduce((acc, expense) => acc + expense, 0) || "0";

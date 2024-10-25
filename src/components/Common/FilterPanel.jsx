@@ -620,7 +620,7 @@ function FilterPanel({
       triggerWorkbenchClearFilters();
       setIsWorkbenchFilterApplied(false);
     }
-    if (page === "contact") {
+    if (page === "Employees") {
       setContactFilterState({
         companyId: [],
         company: "",
@@ -711,7 +711,7 @@ function FilterPanel({
     if (page === "workbench") {
       onApplyFilters(workbenchOptions);
     }
-    if (page === "contact") {
+    if (page === "Employees") {
       onApplyFilters(contactOptions);
     }
     if (page === "activity") {
@@ -783,7 +783,7 @@ function FilterPanel({
           {page === "workbench" && <WorkbenchFilters />}
           {page === "timesheet" && <TimesheetFilters clientData={clientList} TimeSheetSort={TimeSheetSort} getTimeSheetSortParams={getTimeSheetSortParams} />}
           {page === "case" && <CaseFilter clientData={clientList} CaseSort={CaseSort} getCaseSortParams={getCaseSortParams} />}
-          {page === "contact" && <ContactFilters />}
+          {page === "Employees" && <ContactFilters />}
           {page === "activity" && <ActivityFilter />}
           {page === "user management" && <UserManagementFilters />}
         </Box>

@@ -1,8 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
-import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination } from "@mui/material";
+import { Box, Button, CircularProgress, InputBase, InputAdornment, InputLabel, Table, TableContainer, TablePagination, Drawer, Badge, Tooltip } from "@mui/material";
 import NewSurveysInteractionModal from "../../Common/NewSurveysInteractionModal";
 import CaseSurveyListing from "./CaseSurveyListing";
-import CaseAddSurveysModal from "../CaseAddSurveysModal";
 import { BaseURL } from "../../../constants/Baseurl";
 import axios from "axios";
 import MiniTableHeader from "../../Common/MiniTableHeader";
@@ -12,6 +11,13 @@ import SurveyInfoboxTable from "./SurveyInfoboxTable";
 import SearchIcon from "@mui/icons-material/Search";
 import { Authorization_header } from "../../../utils/helper/Constant";
 import SpocIncludeProjectsModal from "../SpocIncludeProjectsModal";
+import FormatDatetime, { formattedDate } from "../../../utils/helper/FormatDatetime";
+import { HiFilter } from "react-icons/hi";
+import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
+import CaseSurveyFilters from "../../FilterComponents/CaseSurveyFilters";
+import { TimesheetContext } from "../../../context/TimesheetContext";
+import UploadModalForm from "./UploadModalForm";
+import { Edit, Send, UploadFile } from "@mui/icons-material";
 
 
 const styles = {
@@ -34,6 +40,7 @@ const styles = {
         fontSize: "14px",
         fontWeight: 600,
         flexGrow: 1,
+        mr: "-250px"
     },
     buttonStyle: {
         mr: 1,
@@ -59,6 +66,22 @@ const styles = {
         textTransform: "capitalize",
         backgroundColor: "#00A398",
         "&:hover": { backgroundColor: "#00A398" },
+        width: "7.1em",
+        height: "2.3em"
+    },
+    uploadButtonStyle1: {
+        backgroundColor: "#00A398",
+        "&:hover": { backgroundColor: "#00A398" },
+        minWidth: 'auto',
+        padding: '0',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: "#00A398",
+        "&:hover": { backgroundColor: "#00A398" },
+        height: "2.2em",
+        width: "2.2em",
+        marginTop: "1px"
     },
     surveysMailModal: {
         position: 'absolute',
@@ -70,7 +93,27 @@ const styles = {
         border: '2px solid #000',
         boxShadow: 24,
         p: 4,
-    }
+    },
+    iconStyle: { fontSize: "17px", marginRight: "3px" },
+};
+
+const styleConstants = {
+    filterDownloadStyle: {
+        color: "white",
+        borderRadius: "50%",
+        backgroundColor: "#00A398",
+        fontSize: "28px",
+        padding: "5px",
+        marginRight: "16px",
+        cursor: "pointer",
+    },
+    tableContainerStyle: {
+        borderLeft: "1px solid #E4E4E4",
+    },
+    overlay: {
+    },
+    containerDimmed: {
+    },
 };
 
 const tableData = {
@@ -78,9 +121,12 @@ const tableData = {
         "Survey ID",
         "Project ID",
         "Project Name",
+        "Project Code",
         "Status",
+        // "Response Status",
         "Sent Date",
         "Response Date",
+        "Reminder Sent Date",
         "Age(Days)",
         "Sent By",
         "Sent To",
@@ -100,11 +146,15 @@ const tableData = {
     ],
 };
 
-const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
+const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
+    const {
+        caseFilterState,
+        filterCaseSurveysList,
+        currentState,
+    } = useContext(CaseContext);
     const [filteredSurvey, setFilteredSurvey] = React.useState([]);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [page, setPage] = React.useState(0);
-    const [open, setOpen] = React.useState(true);
     const [interactionOpen, setinteractionOpen] = React.useState(false);
     const [selectedEmail, setSelectedEmail] = React.useState("");
     const [openSurveyMailModal, setOpenSurveyMailModal] = React.useState(false);
@@ -122,6 +172,52 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
     const UpdatePurposeRef = useRef();
     const [purpose, setPurpose] = useState("");
     const [selectedSurveyType, setSelectedSurveyType] = useState("");
+    const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
+    const [modalOpen, setModalOpen] = useState(false);
+
+    const getSurveySortParams = ({ sortField, sortOrder }) => {
+        switch (sortField) {
+            case "Project Name":
+                sortField = "projectName";
+                break;
+            case "Project ID":
+                sortField = "projectId";
+                break;
+            case "Project Code":
+                sortField = "projectCode";
+                break;
+            case "Survey ID":
+                sortField = "surveyCode";
+                break;
+            case "Status":
+                sortField = "status";
+                break;
+            case "Sent Date":
+                sortField = "sentDate";
+                break;
+            case "Response Date":
+                sortField = "responseDate";
+                break;
+            case "Age(Days)":
+                sortField = "age";
+                break;
+            case "Sent By":
+                sortField = "sentBy";
+                break;
+            case "Sent To":
+                sortField = "sentTo";
+                break;
+            case "External Link":
+                sortField = "privateUrl";
+                break;
+            default:
+                sortField = null;
+        }
+        setSurveySortParams({ sortField: sortField, sortOrder: sortOrder });
+    };
+    const [filterClicked, setFilterClicked] = useState(false);
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const [filterPanelOpen, setFilterPanelOpen] = useState(false);
 
     const handleSelectedSurveyType = (value) => {
         setSelectedSurveyType(value);
@@ -138,6 +234,16 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
         }
     }, [caseSurveysList, rowsPerPage])
+
+    useEffect(() => {
+        if (Array.isArray(filterCaseSurveysList)) {
+
+            setFilteredSurvey(filterCaseSurveysList?.filter((_, index) => {
+                return (index >= ((0) * rowsPerPage)) && (index <= (1 * (rowsPerPage - 1)));
+            }));
+
+        }
+    }, [filterCaseSurveysList, rowsPerPage])
 
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
@@ -156,7 +262,13 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                 return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
             }));
         }
+        if (Array.isArray(filterCaseSurveysList)) {
+            setFilteredSurvey(filterCaseSurveysList?.filter((_, index) => {
+                return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
+            }));
+        }
     };
+
 
     const handleChangeRowsPerPage = (event) => {
         setRowsPerPage(parseInt(event.target.value, 10));
@@ -185,17 +297,63 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         }
     };
 
-    const fetchSurveyList = async () => {
+    const fetchSurveyList = async (filters = {}) => {
         setLoading(true);
-        try {
-            const response = await axios.get(
-                `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist`, Authorization_header()
-            );
+        const payload = { headers: Authorization_header().headers };
 
-            setCaseSurveysList(response?.data?.data.data);
+        try {
+            const queryParams = new URLSearchParams();
+            if (filters.surveyProjectNames && filters.surveyProjectNames.length > 0) {
+                queryParams.append("caseProjectNames", JSON.stringify(filters.surveyProjectNames));
+            }
+
+            if (filters.caseId && filters.caseId.length > 0) {
+                queryParams.append("caseId", JSON.stringify(filters.caseId));
+            }
+
+            if (filters.status && filters.status.length > 0) {
+                queryParams.append("status", JSON.stringify(filters.status));
+            }
+
+            if (filters.sentBy && filters.sentBy.length > 0) {
+                queryParams.append("sentBy", JSON.stringify(filters.sentBy));
+            }
+
+            if (filters.sentTo && filters.sentTo.length > 0) {
+                queryParams.append("sentTo", JSON.stringify(filters.sentTo));
+            }
+
+            if (filters.sentStartDate && filters.sentStartDate.length > 0) {
+                queryParams.append("sentStartDate", filters.sentStartDate);
+            }
+
+            if (filters.sentEndDate && filters.sentEndDate.length > 0) {
+                queryParams.append("sentEndDate", filters.sentEndDate);
+            }
+
+            if (filters.responseReceivedStartDate && filters.responseReceivedStartDate.length > 0) {
+                queryParams.append("responseReceivedStartDate", JSON.stringify(filters.responseReceivedStartDate));
+            }
+            if (surveySortParams?.sortField) {
+                queryParams.append("sortField", surveySortParams.sortField);
+            }
+
+            if (surveySortParams?.sortOrder) {
+                queryParams.append("sortOrder", surveySortParams.sortOrder);
+            }
+            const queryString = queryParams.toString();
+            const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase.caseId}/surveylist${queryString ? `?${queryString}` : ""}`;
+
+            const response = await axios.get(url, payload);
+            setCaseSurveysList(response?.data?.data?.data);
             setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
             const count = response?.data?.data?.counts;
-            setCaseSurveyDetails({ totalSurveysSent: count?.totalSurveysSent, totalSurveysNotSent: count?.totalSurveysNotSent, totalResponsesReceived: count?.totalResponsesReceived, totalRemindersSent: count?.totalRemindersSent });
+            setCaseSurveyDetails({
+                totalSurveysSent: count?.totalSurveysSent,
+                totalSurveysNotSent: count?.totalSurveysNotSent,
+                totalResponsesReceived: count?.totalResponsesReceived,
+                totalRemindersSent: count?.totalRemindersSent
+            });
             setLoading(false);
         } catch (error) {
             console.error(error);
@@ -206,12 +364,16 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
 
     useEffect(() => {
         fetchSurveyList();
-        fetchAddedCaseProjects();
+        // fetchAddedCaseProjects();
     }, [detailedCase?.caseId]);
 
     useEffect(() => {
         setSpocUpdateList([...unsentSurveyList, ...caseSurveysList]);
     }, [unsentSurveyList, caseSurveysList])
+
+    useEffect(() => {
+        setSpocUpdateList([...unsentSurveyList, ...filterCaseSurveysList]);
+    }, [unsentSurveyList, filterCaseSurveysList])
 
     useEffect(() => {
     }, [spocUpdateList])
@@ -268,25 +430,49 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         if (caseSurveysList && search) {
             const searchText = search?.trim();
             const filteredData = caseSurveysList?.filter((task) => {
+
                 const values = Object.values(task);
                 const bools = values?.filter((value) => {
-                    return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase()));
+                    return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
                 });
                 return bools.length;
             })
             setFilteredSurvey(filteredData);
-            // } else if (caseSurveysList && selectedSurveyType) {
-            //     const filteredData = caseSurveysList?.filter((task) => {
-            //         const values = Object.values(task);
-            //         const bools = values?.filter((value) => {
-            //             return (value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(selectedSurveyType?.toLocaleLowerCase()));
-            //         });
-            //         return bools.length;
-            //     })
-            //     setFilteredSurvey(filteredData);
+        }
+    }, [search])
+    useEffect(() => {
+        if (filterCaseSurveysList && search) {
+            const searchText = search?.trim();
+            const filteredData = filterCaseSurveysList?.filter((task) => {
+
+                const values = Object.values(task);
+                const bools = values?.filter((value) => {
+                    return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
+                });
+                return bools.length;
+            })
+            setFilteredSurvey(filteredData);
         }
     }, [search])
 
+    useEffect(() => {
+        if (caseSurveysList) {
+            if (selectedSurveyType === "") {
+                const filteredData = caseSurveysList?.map(task => task)
+                setFilteredSurvey(filteredData);
+            } else {
+                const filteredData = caseSurveysList?.filter((task) => {
+                    let values = [];
+                    values.push(task.status);
+                    const bools = values?.filter((value) => {
+                        return (value?.toLocaleString()?.trim()?.toString()?.toLowerCase() === (selectedSurveyType?.toLocaleLowerCase()));
+                    });
+                    return bools.length;
+                })
+                setFilteredSurvey(filteredData);
+            }
+        }
+    }, [selectedSurveyType])
     useEffect(() => {
         if (caseSurveysList) {
             if (selectedSurveyType === "") {
@@ -307,6 +493,161 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
         }
     }, [selectedSurveyType])
 
+    useEffect(() => {
+        const shouldFetchWithFiltersProjects =
+            caseFilterState.projectId?.length > 0 ||
+            caseFilterState.caseId?.length > 0 ||
+            caseFilterState.surveyProjectNames?.length > 0 ||
+            caseFilterState.status?.length > 0 ||
+            caseFilterState.sentBy?.length > 0 ||
+            caseFilterState.sentTo?.length > 0 ||
+            caseFilterState.accountingYear?.length > 0 ||
+            caseFilterState.totalefforts?.length > 0 ||
+            caseFilterState.rndExpense?.length > 0 ||
+            caseFilterState.rndPotential?.length > 0 ||
+            caseFilterState.sentStartDate?.length > 0 ||
+            caseFilterState.sentEndDate?.length > 0 ||
+            caseFilterState.responseReceivedStartDate?.length > 0 ||
+            caseFilterState.responseReceivedEndDate?.length > 0;
+        let options = {};
+
+        if (shouldFetchWithFiltersProjects) {
+            options = {
+                ...(caseFilterState.caseId?.length > 0 && {
+                    caseId: caseFilterState.caseId,
+                }),
+                ...(caseFilterState.projectId?.length > 0 && {
+                    projectId: caseFilterState.projectId,
+                }),
+                ...(caseFilterState.surveyProjectNames?.length > 0 && {
+                    surveyProjectNames: caseFilterState.surveyProjectNames,
+                }),
+                ...(caseFilterState.status?.length > 0 && {
+                    status: caseFilterState.status,
+                }),
+                ...(caseFilterState.sentBy?.length > 0 && {
+                    sentBy: caseFilterState.sentBy,
+                }),
+                ...(caseFilterState.sentTo?.length > 0 && {
+                    sentTo: caseFilterState.sentTo,
+                }),
+                ...(caseFilterState.responseReceivedStartDate?.length > 0 && {
+                    responseReceivedStartDate: caseFilterState.responseReceivedStartDate,
+                }),
+                ...(caseFilterState.responseReceivedEndDate?.length > 0 && {
+                    responseReceivedEndDate: caseFilterState.responseReceivedEndDate,
+                }),
+            };
+        }
+        fetchSurveyList(options);
+
+    }, [currentState, surveySortParams]);
+
+    const applyFiltersAndFetch = (filters) => {
+        if (areFiltersApplied(appliedFilters)) {
+            fetchSurveyList(filters);
+        } else {
+            fetchSurveyList(filters);
+        }
+    };
+
+    const appliedFilters = {
+        company: caseFilterState.company,
+    };
+
+
+    const handleFilterClick = () => {
+        setFilterClicked(!filterClicked);
+        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
+    };
+
+    const handleFilterPanelClose = () => {
+        setFilterPanelOpen(false);
+        setTimeout(() => {
+            setDrawerOpen(false);
+            setFilterClicked(false);
+        }, 0);
+    };
+
+    const handleFilterClose = () => {
+        setFilterPanelOpen(false);
+    };
+
+    const countActiveFilters = () => {
+        let count = 0;
+        if (Array.isArray(caseFilterState?.surveyProjectNames)) {
+            if (caseFilterState.surveyProjectNames.some(surveyProjectNames => surveyProjectNames?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.status)) {
+            if (caseFilterState.status.some(status => status?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.sentBy)) {
+            if (caseFilterState.sentBy.some(sentBy => sentBy?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.sentTo)) {
+            if (caseFilterState.sentTo.some(sentTo => sentTo?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.sentStartDate)) {
+            if (caseFilterState.sentStartDate.some(sentStartDate => sentStartDate?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        if (Array.isArray(caseFilterState?.responseReceivedStartDate)) {
+            if (caseFilterState.responseReceivedStartDate.some(responseReceivedStartDate => responseReceivedStartDate?.trim() !== "")) {
+                count += 1;
+            }
+        }
+        return count;
+    };
+
+    const handleFormSubmit = async (formData) => {
+        const data = new FormData();
+
+        const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/upload-surveys?caseId=${formData.caseId}`;
+
+        formData?.files?.forEach((file) => {
+            data.append("files", file);
+        });
+
+        toast.loading("Uploading survey...");
+        try {
+            const tokens = localStorage.getItem('tokens');
+            const token_obj = JSON.parse(tokens);
+
+            const response = await axios.post(apiUrl, data, {
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                    'Authorization': `Bearer ${token_obj?.accessToken}`
+                },
+            });
+
+            setCaseSurveysList(response?.data?.data?.data);
+            setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
+            toast.success(response?.data?.message || "The files have been uploaded successfully and are currently in the processing queue.");
+        } catch (error) {
+            console.error("er", error);
+            toast.dismiss();
+            toast.error(error?.response?.data?.message || "Failed to upload survey.");
+        }
+    };
+
+    const handleSurveyUploadClick = (val) => {
+        setModalOpen(true);
+    };
+
+    const handleModalClose = () => {
+        setModalOpen(false);
+    };
+
     return (
         <>
 
@@ -320,9 +661,57 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     }}
                 >
                     <Box sx={{ px: 2, display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
-                        <InputLabel sx={styles.label}>
-                            Case Surveys
-                        </InputLabel>
+                        <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+                            <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
+                                {!(page === "alerts") && (
+                                    <Badge
+                                        badgeContent={countActiveFilters()}
+                                        color="error"
+                                        overlap="circular"
+                                        sx={{
+                                            zIndex: 2,
+                                            marginRight: "0px",
+                                            '& .MuiBadge-badge': {
+                                                minWidth: '10px',
+                                                height: '16px',
+                                                fontSize: '10px',
+                                                paddingLeft: '5',
+                                                transform: 'translate(25%, -25%)',
+                                                backgroundColor: '#FD5707',
+                                            },
+                                        }}
+                                    >
+                                        <HiFilter
+                                            style={styleConstants.filterDownloadStyle}
+                                            onClick={handleFilterClick}
+                                        />
+                                    </Badge>
+                                )}
+                            </Box>
+                            <InputLabel sx={styles.label}>
+                                Case Surveys
+                            </InputLabel>
+                            <Drawer
+                                anchor="left"
+                                open={drawerOpen}
+                                onClose={handleFilterPanelClose}
+                                sx={{
+                                    width: '300px',
+                                    flexShrink: 0,
+                                }}
+                                variant="persistent"
+                            >
+                                {filterPanelOpen && (
+                                    <CaseSurveyFilters
+                                        handleClose={handleFilterPanelClose}
+                                        open={filterPanelOpen}
+                                        page={page}
+                                        onApplyFilters={applyFiltersAndFetch}
+                                        style={{ position: 'absolute', left: 0 }}
+                                    />
+                                )}
+                            </Drawer>
+                        </Box>
                         <InputBase
                             type="text"
                             value={search}
@@ -335,46 +724,85 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                             }
                             sx={{
                                 ...styles.inputBase,
-                                width: "35%",
-                                alignItems: "right"
+                                width: "25%",
+                                alignItems: "left",
+                                mr: 20,
+                                paddingRight: "60px"
                             }}
                         />
-                        <Box sx={{ display: "flex", justifyContent: "flex-end",gap: "1rem", width: "40%" }}>
-                            <Button
-                                variant="contained"
-                                sx={styles.uploadButtonStyle}
-                                onClick={handleSpocShow}
-                            // setSelectedEmail={selectedEmail}
-                            >
-                                Update SPOC
-                            </Button>
-                            <Button
-                                variant="contained"
-                                sx={styles.uploadButtonStyle}
-                                onClick={() => handleUploadClick("Survey")}
-                            // setSelectedEmail={selectedEmail}
-                            >
-                                Send Surveys
-                            </Button>
-                            <Button
-                                variant="contained"
-                                sx={styles.uploadButtonStyle}
-                                onClick={() => handleUploadClick("Reminder")}
-                            // setSelectedEmail={selectedEmail}
-                            >
-                                Send Reminder
-                            </Button>
+                        <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
+                            <Tooltip title="Upload Survey">
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle1}
+                                    onClick={handleSurveyUploadClick}
+                                >
+                                    <UploadFile />
+                                </Button>
+                            </Tooltip>
+                            <Tooltip title="Update SPOC">
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle}
+                                    onClick={handleSpocShow}
+                                // setSelectedEmail={selectedEmail}
+                                >
+                                    <Edit sx={{ mr: 0.2, height: 16 }} />
+                                    SPOC
+                                </Button>
+                            </Tooltip>
+                            <Tooltip title="Send Survey">
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle}
+                                    onClick={() => handleUploadClick("Survey")}
+                                // setSelectedEmail={selectedEmail}
+                                >
+                                    <Send sx={{ mr: 0.2, height: 16 }} />
+                                    Surveys
+                                </Button>
+                            </Tooltip>
+                            <Tooltip title="Send Reminder">
+                                <Button
+                                    variant="contained"
+                                    sx={styles.uploadButtonStyle}
+                                    onClick={() => handleUploadClick("Reminder")}
+                                // setSelectedEmail={selectedEmail}
+                                >
+                                    <Send sx={{ mr: 0.2, height: 16 }} />
+                                    Reminder
+                                </Button>
+                            </Tooltip>
                         </Box>
                     </Box>
 
-                    <Box>
+                    <Box
+                        sx={{
+                            flexGrow: 1,
+                            marginLeft: drawerOpen ? '300px' : '0',
+                            px: 2,
+                        }}
+                    >
                         <SurveyInfoboxTable caseSurveyDetails={caseSurveyDetails} handleSelectedSurveyType={handleSelectedSurveyType} />
                     </Box>
                 </Box>
-                <Box>
-                    <TableContainer sx={{ height: 300 }}>
+                <Box
+                    sx={{
+                        flexGrow: 1,
+                        marginLeft: drawerOpen ? '300px' : '0',
+                        px: 2,
+                    }}
+                >
+                    <TableContainer sx={{
+                        maxHeight: "82vh",
+                        overflowY: "auto",
+                        borderTopLeftRadius: "20px",
+                        height: 300,
+                        mt: -1.5,
+                        borderLeft: "1px solid #E4E4E4",
+                    }}>
                         <Table stickyHeader aria-label="simple table">
-                            <MiniTableHeader tableData={tableData} />
+                            <MiniTableHeader tableData={tableData} fetchSortParams={getSurveySortParams} />
 
                             <CaseSurveyListing
                                 filledRows={filteredSurvey}
@@ -420,6 +848,13 @@ const CaseSurvrysTab = ({ modifiedBy, latestUpdateTime, handleShowSurveyDetails,
                     />
                 </Box>
             </Box>
+            <UploadModalForm
+                open={modalOpen}
+                handleClose={handleModalClose}
+                handleFormSubmit={handleFormSubmit}
+                type={"upload"}
+                caseId={detailedCase?.caseId}
+            />
             <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleSpocClose} updatePurpose={UpdatePurposeRef.current} projects={spocUpdateList} postUpdate={fetchSurveyList} />
             <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} purpose={purpose} fetchSurveyList={fetchSurveyList} caseSurveysList={caseSurveysList} />
             {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}

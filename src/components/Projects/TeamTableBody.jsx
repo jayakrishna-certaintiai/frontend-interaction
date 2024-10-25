@@ -7,6 +7,7 @@ import FormatDatetime from "../../utils/helper/FormatDatetime";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   textAlign: "center",
   py: 1.5,
   fontSize: "12px",
@@ -41,10 +42,10 @@ function TeamTableBody({ filledRows, rowsPerPage, symbol }) {
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.contactFirstName && row?.contactFirstName + " " + row?.contactLastName}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.contactTitle || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={currencyCellStyle}>{`${symbol}${row?.hourlyRate?.toLocaleString('en-US') || ""} `}</TableCell>
             <TableCell sx={cellStyle}>{row?.totalHours?.toLocaleString('en-US') || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.rndHours?.toLocaleString('en-US') || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.totalExpense?.toLocaleString('en-US') || ""}</TableCell>
             <TableCell sx={currencyCellStyle}>{`${symbol}${row?.rndCost?.toLocaleString('en-US') || ""}`}</TableCell>
           </TableRow>
         ))}
