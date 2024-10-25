@@ -1,10 +1,7 @@
-import { Box, Paper, TableContainer, Table, CircularProgress, TablePagination } from "@mui/material";
+import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
-import SearchboxBody from "../../components/Common/SearchboxBody";
-import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import Details from "../../components/Projects/Details";
 import Financial from "../../components/Projects/Financial";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
@@ -17,7 +14,7 @@ import {
   getTimeDifference,
   updateTimeDiff,
 } from "../../utils/helper/UpdateTimeDifference";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Documents from "../../components/Projects/Documents";
 import { DocumentContext } from "../../context/DocumentContext";

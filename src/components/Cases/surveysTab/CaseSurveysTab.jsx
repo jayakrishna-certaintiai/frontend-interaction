@@ -123,6 +123,7 @@ const tableData = {
         "Project Name",
         "Project Code",
         "Status",
+        // "Response Status",
         "Sent Date",
         "Response Date",
         "Reminder Sent Date",
@@ -730,7 +731,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                             }}
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
-                            {/* <Tooltip title="Upload Survey">
+                            <Tooltip title="Upload Survey">
                                 <Button
                                     variant="contained"
                                     sx={styles.uploadButtonStyle1}
@@ -738,7 +739,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                                 >
                                     <UploadFile />
                                 </Button>
-                            </Tooltip> */}
+                            </Tooltip>
                             <Tooltip title="Update SPOC">
                                 <Button
                                     variant="contained"

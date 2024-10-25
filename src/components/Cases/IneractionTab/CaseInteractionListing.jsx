@@ -281,7 +281,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     };
     useEffect(() => {
         getAllInteractions();
-    }, [caseId, projectId]);
+    }, [caseId, projectId, interactionSortParams]);
 
     useEffect(() => {
         setRowsPerPage(5);
@@ -400,7 +400,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                     }),
                 };
             }
-            getAllInteractions(options);
+            // getAllInteractions(options);
         }
 
     }, [caseFilterState, interactionSortParams]);

@@ -329,7 +329,7 @@ export const CaseContextProvider = ({ children }) => {
 
     try {
       if (filters.caseId && filters.caseId.length > 0) {
-        queryParams.append("caseId", JSON.stringify(filters.caseId));
+        queryParams.append("caseId", (filters.caseId));
       }
 
       if (filters.projectNames && filters.projectNames.length > 0) {

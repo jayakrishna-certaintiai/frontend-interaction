@@ -78,13 +78,22 @@ const ProjectsTableBody = ({ data }) => {
                 : ""}
             </TableCell>
             {/* <TableCell sx={currencyCellStyle}>
-              {row?.qreFteCost ? formatCurrency(row?.qreFteCost, "en-US", row?.currency || "USD") : ""}
+              {row?.fteCost ? formatCurrency(row?.fteCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.qreSubconCost ? formatCurrency(row?.qreSubconCost, "en-US", row?.currency || "USD") : ""}
+              {row?.subconQRE ? formatCurrency(row?.subconQRE, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.totalQreCost ? formatCurrency(row?.totalQreCost, "en-US", row?.currency || "USD") : ""}
+              {row?.fteQRE ? formatCurrency(row?.fteQRE, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.subconQRE ? formatCurrency(row?.subconQRE, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.totalQRE ? formatCurrency(row?.totalQRE, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+              {row?.surveyStatus || ""}
             </TableCell> */}
           </TableRow>
         ))}

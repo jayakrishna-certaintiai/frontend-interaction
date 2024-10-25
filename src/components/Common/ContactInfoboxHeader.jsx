@@ -51,6 +51,11 @@ const styles = {
         fontSize: "17px",
         color: "#00A398",
     },
+    appleSpan2: {
+        fontSize: "20px",
+        color: "#FD5707",
+        padding: 10,
+    },
     appleIncTypography: {
         display: "flex",
         alignItems: "center",
@@ -353,16 +358,16 @@ function ContactInfoboxHeader({
             <Box sx={styles.flexBox}>
                 <Box sx={styles.paddingLeftBox}>
                     <Typography sx={styles.companyTypography}>
-                        {page === "companies" ? "Accounts" : page}{" "}
-                        <ChevronRightIcon sx={{ fontSize: "17px" }} />
-                       
-                        <span style={styles.appleSpan}>{head1}</span>
-                    </Typography>
-                    <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
-                        {projectId && (
-                            <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
-                        )}
-                        {head}
+                        {/* {page === "companies" ? "Accounts" : page}{" "} */}
+                        {/* <ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /> */}
+
+                        <span style={styles.appleSpan}>{head1} {" "} <ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /></span>
+                        <span style={styles.appleSpan2}>
+                            {projectId && (
+                                <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+                            )}
+                            {head}
+                        </span>
                     </Typography>
                 </Box>
                 <Box sx={styles.buttonGroup}>

@@ -41,9 +41,9 @@ function ContactInfoboxTable({ data }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Role</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Employee Title</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Account</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Phone</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Employee Type</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Email Address</TableCell>
               </TableRow>
             </TableHead>
@@ -63,7 +63,7 @@ function ContactInfoboxTable({ data }) {
                     textDecoration: "underline",
                   }}
                 >
-                  {data?.phone}
+                  {data?.employementType}
                 </TableCell>
                 <TableCell
                   sx={{

@@ -314,9 +314,9 @@ function InfoboxHeader({
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
-            {page === "companies" ? "Accounts" : page}{" "}
-            <ChevronRightIcon sx={{ fontSize: "17px" }} />
-            <span style={styles.appleSpan}>{head} {" "}-</span>
+            {/* {page === "companies" ? "Accounts" : page}{" "} */}
+            {/* <ChevronRightIcon sx={{ fontSize: "17px" }} /> */}
+            <span style={styles.appleSpan}>{head} {" "}<ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /></span>
 
             <span style={styles.appleSpan2}>
               {projectId && (
