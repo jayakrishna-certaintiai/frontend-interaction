@@ -36,6 +36,15 @@ const styleConstants = {
     strokeWidth: "10px",
     color: "#FFFFFF",
   },
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
 }
 
 const tableData = {
