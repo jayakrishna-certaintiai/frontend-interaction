@@ -17,7 +17,9 @@ import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import CaseSurveyFilters from "../../FilterComponents/CaseSurveyFilters";
 import { TimesheetContext } from "../../../context/TimesheetContext";
 import UploadModalForm from "./UploadModalForm";
-import { Edit, Send, UploadFile } from "@mui/icons-material";
+import { Edit, Info, Send, UploadFile } from "@mui/icons-material";
+import NavigationWithId from "../../Common/NavigationWithId";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 
 const styles = {
@@ -145,6 +147,8 @@ const tableData = {
         },
     ],
 };
+
+const iconStyle = { fontSize: "20px", color: "#9F9F9F" };
 
 const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const {
@@ -728,6 +732,9 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                             }}
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
+                            <NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
+                                <OpenInNewIcon sx={iconStyle} />
+                            </NavigationWithId>
                             <Tooltip title="Upload Survey">
                                 <Button
                                     variant="contained"
