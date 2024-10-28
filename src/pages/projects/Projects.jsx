@@ -118,6 +118,7 @@ function Projects() {
       const companyId = queryParams.get('companyId');
 
       const options = { companyId: [companyId] }
+      console.log("optiona :", options);
       if (companyId) {
         fetchProjects(options);
       } else {
