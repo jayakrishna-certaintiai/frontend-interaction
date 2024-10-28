@@ -360,9 +360,6 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
           maxTotalhours: timesheetFilterState.totalhours[1],
         }),
       };
-      fetchTimesheets(timesheetOptions);
-    } else {
-      fetchTimesheets();
     }
   }, [timesheetFilterState]);
 
