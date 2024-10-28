@@ -162,7 +162,7 @@ const styles = {
     },
 };
 
-function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearch }) {
+function AccountFilters({ handleClose, open, onApplyFilters }) {
     const { clientFilters, setClientFilters, clearClientFilterTrigger, setIsClientFilterApplied, fetchClientData,
         triggerClientClearFilters, } = useContext(ClientContext);
     const { clientList } = useContext(FilterListContext);
@@ -473,14 +473,20 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
             ...(primaryContacts.length > 0 && { primaryContacts }),
             ...(clientFilters.projectsCount && {
                 minProjectsCount: clientFilters.projectsCount[0],
+            }),
+            ...(clientFilters.projectsCount && {
                 maxProjectsCount: clientFilters.projectsCount[1],
             }),
             ...(clientFilters.totalProjectCost && {
                 minTotalExpense: clientFilters.totalProjectCost[0],
+            }),
+            ...(clientFilters.totalProjectCost && {
                 maxTotalExpense: clientFilters.totalProjectCost[1],
             }),
             ...(clientFilters.totalRnDCost && {
                 minTotalRnDExpense: clientFilters.totalRnDCost[0],
+            }),
+            ...(clientFilters.totalRnDCost && {
                 maxTotalRnDExpense: clientFilters.totalRnDCost[1],
             }),
         };
@@ -681,7 +687,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                             />
                                             {field.label === 'Account' && (
                                                 <Collapse in={showCompany}>
-                                                    <CompanySelector company={company} clientList={clientList} setCompany={setCompany}  />
+                                                    <CompanySelector company={company} clientList={clientList} setCompany={setCompany} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Billing Country' && (
@@ -691,7 +697,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                                         billingCountryList={billingCountryList}
                                                         setBillingCountry={setBillingCountry}
                                                     />
-                                                    
+
                                                 </Collapse>
                                             )}
                                             {field.label === 'Email Address' && (
@@ -719,7 +725,7 @@ function AccountFilters({ clientData, handleClose, open, onApplyFilters, onSearc
                                                         primaryContactsList={primaryContactsList}
                                                         setPrimaryContacts={setPrimaryContacts}
                                                     />
-                                                   
+
                                                 </Collapse>
                                             )}
                                             {field.label === 'No. Of Projects' && (

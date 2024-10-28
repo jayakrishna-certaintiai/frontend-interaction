@@ -325,7 +325,6 @@ function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId
             setSpocName([]);
             setSpocEmail([]);
             setProjectFilterState({
-                ...projectFilterState,
                 companyId: [],
                 accountingYear: [],
                 projectNames: [],
@@ -755,11 +754,6 @@ function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId
                         color={styles.clearButton.color}
                         onClick={clearFilters}
                     />
-                    {/* <ActionButton
-              label="Cancel"
-              color="#9F9F9F"
-              onClick={handleClose}
-            /> */}
                     <ActionButton
                         label="Apply"
                         color={styles.applyButton.color}

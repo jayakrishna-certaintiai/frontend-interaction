@@ -121,7 +121,7 @@ export const ClientProvider = ({ children }) => {
 
   const getClientData = async () => {
     const queryParams = new URLSearchParams();
-    if ( !Array.isArray(clientFilterOptions?.companyId) && clientFilterOptions?.companyId || clientFilters?.companyId?.length > 0)
+    if (!Array.isArray(clientFilterOptions?.companyId) && clientFilterOptions?.companyId || clientFilters?.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(clientFilters?.companyId || clientFilters?.companyId));
     if (clientFilterOptions.sendInteractions != null) {
       queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
@@ -192,17 +192,17 @@ export const ClientProvider = ({ children }) => {
     if (options.primaryContacts && Array?.isArray(options.primaryContacts) && options.primaryContacts.length > 0) {
       queryParams.append("primaryContacts", JSON.stringify(options.primaryContacts));
     }
-    if (options.minProjectsCount != null && options.minProjectsCount > 1)
+    if (options.minProjectsCount != null && options.minProjectsCount > 0)
       queryParams.append("minTotalProjects", options.minProjectsCount);
     if (options.maxProjectsCount != null)
       queryParams.append("maxTotalProjects", options.maxProjectsCount);
 
-    if (options.minTotalExpense != null && options.minTotalExpense > 1)
+    if (options.minTotalExpense != null && options.minTotalExpense > 0)
       queryParams.append("minTotalExpense", options.minTotalExpense);
     if (options.maxTotalExpense != null)
       queryParams.append("maxTotalExpense", options.maxTotalExpense);
 
-    if (options.minTotalRnDExpense != null && options.minTotalRnDExpense > 1)
+    if (options.minTotalRnDExpense != null && options.minTotalRnDExpense > 0)
       queryParams.append("minTotalRnDExpense", options.minTotalRnDExpense);
     if (options.maxTotalRnDExpense != null)
       queryParams.append("maxTotalRnDExpense", options.maxTotalRnDExpense);
@@ -271,6 +271,7 @@ export const ClientProvider = ({ children }) => {
     clientData,
     loading,
     error,
+    getClientData,
     fetchClientData,
     applySort,
     isClientFilterApplied,

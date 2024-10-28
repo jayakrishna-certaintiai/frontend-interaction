@@ -488,7 +488,6 @@ export const ProjectProvider = ({ children }) => {
     }
   };
   const fetchTimesheetProjects = async (options = {}) => {
-    setProjectFilterState(options);
     setLoading(true);
 
     const queryParams = new URLSearchParams();
