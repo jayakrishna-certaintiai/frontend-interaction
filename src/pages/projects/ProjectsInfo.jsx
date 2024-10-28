@@ -308,17 +308,11 @@ function ProjectsInfo() {
       if (filters?.status?.length > 0) {
         queryParams.append("status", JSON.stringify(filters.status));
       }
-      if (filters.startUploadedOn || projectFilterState.startUploadedOn) {
-        queryParams.append(
-          "startUploadedOn",
-          (filters.startUploadedOn || projectFilterState.startUploadedOn)
-        );
+      if (filters.startUploadedOn?.length > 0) {
+        queryParams.append("startUploadedOn", filters.startUploadedOn);
       }
-      if (filters.endUploadedOn || projectFilterState.endUploadedOn) {
-        queryParams.append(
-          "endUploadedOn",
-          (filters.endUploadedOn || projectFilterState.endUploadedOn)
-        );
+      if (filters.endUploadedOn?.length > 0) {
+        queryParams.append("endUploadedOn", filters.endUploadedOn);
       }
       if (filters.minTotalhours != null && filters.minTotalhours > 0) {
         queryParams.append("minTotalhours", filters.minTotalhours);

@@ -179,7 +179,6 @@ export const DocumentProvider = ({ children }) => {
 
     if (options.projectId && options.projectId.length > 0)
       queryParams.append("projectIds", JSON.stringify(options.projectId));
-
     if (options.documentType && options.documentType?.length > 0)
       queryParams.append(
         "documentType",

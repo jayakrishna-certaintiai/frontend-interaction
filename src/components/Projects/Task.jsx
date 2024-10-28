@@ -134,17 +134,11 @@ function Task({
             if (filters?.names?.length > 0) {
                 queryParams.append("names", JSON.stringify(filters.names));
             }
-            if (filters.startUploadedOn || projectFilterState.startUploadedOn) {
-                queryParams.append(
-                    "startTaskDate",
-                    (filters.startUploadedOn || projectFilterState.startUploadedOn)
-                );
+            if (filters.startUploadedOn?.length > 0) {
+                queryParams.append("startTaskDate", filters.startUploadedOn);
             }
-            if (filters.endUploadedOn || projectFilterState.endUploadedOn) {
-                queryParams.append(
-                    "endTaskDate",
-                    (filters.endUploadedOn || projectFilterState.endUploadedOn)
-                );
+            if (filters.endUploadedOn?.length > 0) {
+                queryParams.append("endTaskDate", filters.endUploadedOn);
             }
             if (filters.minHourlyRate != null && filters.minHourlyRate > 0) {
                 queryParams.append("minHourlyRate", filters.minHourlyRate);
