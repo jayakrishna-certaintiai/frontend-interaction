@@ -1,10 +1,7 @@
-import { Box, Paper, TableContainer, Table, CircularProgress, TablePagination } from "@mui/material";
+import { Box, Paper } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import MainPanelHeader from "../../components/Common/MainPanelHeader";
-import SearchboxBody from "../../components/Common/SearchboxBody";
-import SearchboxHeader from "../../components/Common/SearchboxHeader";
 import Details from "../../components/Projects/Details";
 import Financial from "../../components/Projects/Financial";
 import ProjectsInfoboxTable from "../../components/Projects/ProjectsInfoboxTable";
@@ -17,7 +14,7 @@ import {
   getTimeDifference,
   updateTimeDiff,
 } from "../../utils/helper/UpdateTimeDifference";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import Documents from "../../components/Projects/Documents";
 import { DocumentContext } from "../../context/DocumentContext";
@@ -29,6 +26,7 @@ import TechnicalSummary from "../../components/Cases/TechnicalSummaryTab/Technic
 import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
 import { Authorization_header } from "../../utils/helper/Constant";
+import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -108,6 +106,8 @@ function ProjectsInfo() {
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
   const [latestDetailUpdateTime, setDetailLatestUpdateTime] = useState("Just now");
   const [latestDocumentUpdateTime, setDocumentLatestUpdateTime] = useState("Just now");
+  const [teamsSortParams, setTeamsSortParams] = useState({ sortField: null, sortOrder: null });
+  const [timeSheetSortParams, setTimeSheetSortParams] = useState({ sortField: null, sortOrder: null });
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
@@ -126,6 +126,52 @@ function ProjectsInfo() {
     setProjectId(ProjectId);
     setSelectedTab(SelectedTab || "Financial");
   }, [localStorage?.getItem("keys")])
+
+  const getTeamSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Name":
+        sortField = "name";
+        break;
+      case "Project Role":
+        sortField = "projectRole";
+        break;
+      case "Hourly Rate":
+        sortField = "hourlyRate";
+        break;
+      case "Total Hours":
+        sortField = "totalHours";
+        break;
+      case "Total Expense":
+        sortField = "totalExpense";
+        break;
+      case "R&D Expense":
+        sortField = "rndCost";
+        break;
+      default:
+        sortField = null;
+    }
+    setTeamsSortParams({ sortField: sortField, sortOrder: sortOrder });
+  }
+
+  const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Timesheet":
+        sortField = "name";
+        break;
+      case "Status":
+        sortField = "status";
+        break;
+      case "Uploaded On":
+        sortField = "uploadedOn";
+        break;
+      case "Total Hours":
+        sortField = "totalhours";
+        break;
+      default:
+        sortField = null;
+    }
+    setTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
+  }
 
 
   const handleSelectedTab = (tab) => {
@@ -161,56 +207,170 @@ function ProjectsInfo() {
     setShouldRefetch(false);
   }, [projectId, shouldRefetch]);
 
-  const fetchData = async () => {
+  // Fetch Team Data Function
+  const fetchTeamData = async (filters = {}) => {
     try {
+      const teamPayload = { headers: Authorization_header().headers };
+      const queryParams = new URLSearchParams();
 
-
-      if (projectId && companyId) {
-        const results = await Promise.allSettled([
-          axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-team-members`, Authorization_header()
-          ),
-          axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-project-financials`, Authorization_header()
-          ),
-          axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/project-details`, Authorization_header()
-          ),
-          axios.get(
-            `${BaseURL}/api/v1/projects/${localStorage.getItem(
-              "userid"
-            )}/${companyId}/${projectId}/get-timesheets-by-project`, Authorization_header()
-          ),
-        ]);
-
-        const [response1, response2, response3, response4, response5] = results?.map(
-          (result) => (result?.status === "fulfilled" ? result?.value : null)
-        );
-        setTeamData(response1?.data?.data);
-        setFinancialData(response2?.data?.data);
-        const totalExpenseNumbers = response2?.data?.data?.TotalExpense?.map(expense => parseInt(expense, 10)) || [0];
-        setTotalExpense(totalExpenseNumbers);
-        const projectRnDExpenseNumbers = response2?.data?.data?.projectRnDExpense?.map(expense => parseInt(expense, 10)) || [0];
-        setRndExpense(projectRnDExpenseNumbers);
-        setDate(response2?.data?.data?.projectDate);
-        setDetails(response3?.data?.data);
-        setTimesheetData(response4?.data?.data);
-      } else {
-        console.error("projectId not available in data object");
+      // Add sorting parameters if present
+      if (teamsSortParams?.sortField) {
+        queryParams.append("sortField", teamsSortParams.sortField);
       }
+      if (teamsSortParams?.sortOrder) {
+        queryParams.append("sortOrder", teamsSortParams.sortOrder);
+      }
+
+      // Add filters if present
+      if (filters?.names?.length > 0) {
+        queryParams.append("names", JSON.stringify(filters.names));
+      }
+      if (filters?.projectRoles?.length > 0) {
+        queryParams.append("projectRoles", JSON.stringify(filters.projectRoles));
+      }
+      if (filters.minTotalExpense != null && filters.minTotalExpense > 0) {
+        queryParams.append("minTotalExpense", filters.minTotalExpense);
+      }
+      if (filters.maxTotalExpense != null && filters.maxTotalExpense) {
+        queryParams.append("maxTotalExpense", filters.maxTotalExpense);
+      }
+      if (filters.minRnDExpense != null && filters.minRnDExpense > 0) {
+        queryParams.append("minRnDExpense", filters.minRnDExpense);
+      }
+      if (filters.maxRnDExpense != null && filters.maxRnDExpense) {
+        queryParams.append("maxRnDExpense", filters.maxRnDExpense);
+      }
+      if (filters.minTotalHourlyrate != null) {
+        queryParams.append("minTotalHourlyrate", filters.minTotalHourlyrate);
+      }
+      if (filters.maxTotalHourlyrate != null) {
+        queryParams.append("maxTotalHourlyrate", filters.maxTotalHourlyrate);
+      }
+
+      const queryString = queryParams.toString();
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/${projectId}/get-team-members?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
+
+      const response = await axios.get(url, teamPayload);
+      setTeamData(response?.data?.data);
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching team data:", error);
+      return null;
     }
   };
+
+  // Fetch Financial Data Function
+  const fetchFinancialData = async () => {
+    try {
+      const headers = Authorization_header().headers;
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/${projectId}/get-project-financials`;
+
+      const response = await axios.get(url, { headers });
+      return response.data?.data;
+    } catch (error) {
+      console.error("Error fetching financial data:", error);
+      return null;
+    }
+  };
+
+  // Fetch Project Details Data Function
+  const fetchProjectDetails = async () => {
+    try {
+      const headers = Authorization_header().headers;
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+        "userid"
+      )}/${companyId}/${projectId}/project-details`;
+
+      const response = await axios.get(url, { headers });
+      return response.data?.data;
+    } catch (error) {
+      console.error("Error fetching project details:", error);
+      return null;
+    }
+  };
+
+  // Fetch Timesheet Data Function
+  const fetchTimesheetData = async (filters = {}) => {
+    try {
+      const timesheetPayload = { headers: Authorization_header().headers };
+
+      if (timeSheetSortParams?.sortField && timeSheetSortParams?.sortOrder) {
+        timesheetPayload.params = {
+          sortField: timeSheetSortParams.sortField,
+          sortOrder: timeSheetSortParams.sortOrder,
+        };
+      }
+
+      const queryParams = new URLSearchParams();
+      if (filters?.status?.length > 0) {
+        queryParams.append("status", JSON.stringify(filters.status));
+      }
+      if (filters.startUploadedOn?.length > 0) {
+        queryParams.append("startUploadedOn", filters.startUploadedOn);
+      }
+      if (filters.endUploadedOn?.length > 0) {
+        queryParams.append("endUploadedOn", filters.endUploadedOn);
+      }
+      if (filters.minTotalhours != null && filters.minTotalhours > 0) {
+        queryParams.append("minTotalhours", filters.minTotalhours);
+      }
+      if (filters.maxTotalhours != null && filters.maxTotalhours < 100000) {
+        queryParams.append("maxTotalhours", filters.maxTotalhours);
+      }
+
+      const queryString = queryParams.toString();
+
+      const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
+        "userid"
+        // )}/${companyId}/${projectId}/get-timesheets-by-project?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
+      )}/${companyId}/timesheet-logs?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
+
+      const response = await axios.get(url, timesheetPayload);
+      setTimesheetData(response?.data?.data?.list);
+    } catch (error) {
+      console.error("Error fetching timesheet data:", error);
+      return null;
+    }
+  };
+
+  const handleApiCalls = async (filters = {}) => {
+    if (projectId && companyId) {
+      switch (selectedTab) {
+        case "Team":
+          const teamData = await fetchTeamData(filters);
+          break;
+        case "Financial":
+          try {
+            const [financialData, projectDetails] = await Promise.all([
+              fetchFinancialData(projectId, companyId),
+              fetchProjectDetails(projectId, companyId),
+            ]);
+            setFinancialData(financialData);
+            setDetails(projectDetails);
+          } catch (error) {
+            console.error("Error fetching financial or project details:", error);
+          }
+          break;
+        case "Details":
+          const projectDetails = await fetchProjectDetails(projectId, companyId);
+          setDetails(projectDetails);
+          break;
+        case "Timesheets":
+          const timesheetData = await fetchTimesheetData(filters);
+          break;
+        default:
+          console.error("Invalid tab selected");
+          break;
+      }
+    }
+  };
+
   useEffect(() => {
-    fetchData();
-  }, [projectId, companyId]);
+    handleApiCalls();
+  }, [selectedTab, projectId, companyId, teamsSortParams, timeSheetSortParams]);
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -249,7 +409,7 @@ function ProjectsInfo() {
   const { updateAlertCriteria } = useContext(NotificationContext);
 
   useEffect(() => {
-    const pageName = "project";
+    const pageName = "projects";
     const relationId = projectId;
 
     updateAlertCriteria(pageName, relationId);
@@ -267,7 +427,8 @@ function ProjectsInfo() {
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
     } else {
-      toast.error("Please select at least one filter.");
+      // toast.error("Please select at least one filter.");
+      fetchProjects(filters);
     }
   };
 
@@ -279,26 +440,77 @@ function ProjectsInfo() {
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState?.companyId?.length > 0 ||
-      projectFilterState?.portfolioId?.length > 0 ||
-      projectFilterState?.accountingYear?.length > 0;
+      projectFilterState?.status?.length > 0 ||
+      projectFilterState?.minTotalhours?.length > 0 ||
+      projectFilterState?.maxTotalhours?.length > 0 ||
+      projectFilterState?.startUploadedOn?.length > 0 ||
+      projectFilterState?.endUploadedOn?.length > 0;
     if (shouldFetchWithFiltersProjects) {
-      let options = {
-        ...(projectFilterState?.companyId?.length > 0 && {
-          companyId: projectFilterState?.companyId,
+      let filters = {
+        ...(projectFilterState?.status?.length > 0 && {
+          status: projectFilterState?.status,
         }),
-        ...(projectFilterState?.portfolioId?.length > 0 && {
-          portfolioId: projectFilterState?.portfolioId,
+        ...(projectFilterState?.startUploadedOn?.length > 0 && {
+          startUploadedOn: projectFilterState?.startUploadedOn,
         }),
-        ...(projectFilterState?.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState?.accountingYear,
+        ...(projectFilterState?.endUploadedOn?.length > 0 && {
+          endUploadedOn: projectFilterState?.endUploadedOn,
+        }),
+        ...(projectFilterState?.minTotalhours?.length > 0 && {
+          minTotalhours: projectFilterState?.minTotalhours,
+        }),
+        ...(projectFilterState?.maxTotalhours?.length > 0 && {
+          maxTotalhours: projectFilterState?.maxTotalhours,
         }),
       };
-      fetchProjects(options);
+      fetchTimesheetData(filters);
     } else {
-      fetchProjects();
+      // fetchTimesheetData();
     }
-  }, [currentState]);
+  }, [currentState, timeSheetSortParams]);
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState?.names?.length > 0 ||
+      projectFilterState?.projectRoles?.length > 0 ||
+      projectFilterState?.minTotalExpense?.length > 0 ||
+      projectFilterState?.maxTotalExpense?.length > 0 ||
+      projectFilterState?.minRnDExpense?.length > 0 ||
+      projectFilterState?.maxRnDExpense?.length > 0 ||
+      projectFilterState?.minTotalHourlyrate?.length > 0 ||
+      projectFilterState?.maxTotalHourlyrate?.length > 0;
+    if (shouldFetchWithFiltersProjects) {
+      let filters = {
+        ...(projectFilterState?.names?.length > 0 && {
+          names: projectFilterState?.names,
+        }),
+        ...(projectFilterState?.projectRoles?.length > 0 && {
+          projectRoles: projectFilterState?.projectRoles,
+        }),
+        ...(projectFilterState?.minTotalExpense?.length > 0 && {
+          minTotalExpense: projectFilterState?.minTotalExpense,
+        }),
+        ...(projectFilterState?.maxTotalExpense?.length > 0 && {
+          maxTotalExpense: projectFilterState?.maxTotalExpense,
+        }),
+        ...(projectFilterState?.minRnDExpense?.length > 0 && {
+          minRnDExpense: projectFilterState?.minRnDExpense,
+        }),
+        ...(projectFilterState?.maxRnDExpense?.length > 0 && {
+          maxRnDExpense: projectFilterState?.maxRnDExpense,
+        }),
+        ...(projectFilterState?.minTotalHourlyrate?.length > 0 && {
+          minTotalHourlyrate: projectFilterState?.minTotalHourlyrate,
+        }),
+        ...(projectFilterState?.maxTotalHourlyrate?.length > 0 && {
+          maxTotalHourlyrate: projectFilterState?.maxTotalHourlyrate,
+        }),
+
+      };
+      fetchTeamData(filters);
+    } else {
+      // fetchTeamData();
+    }
+  }, [currentState, teamsSortParams]);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
@@ -388,9 +600,9 @@ function ProjectsInfo() {
     <>
 
       <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 3 }}
+        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1.5 }}
       >
-        <Paper
+        {/* <Paper
           sx={{
             display: "flex",
             // flex: 1,
@@ -411,7 +623,7 @@ function ProjectsInfo() {
             data={filteredRows}
             latestUpdateTime={latestUpdateTime?.difference}
             items={["All Projects", "Recently Viewed"]}
-            page="project"
+            page="projects"
             onApplyFilters={applyFiltersAndFetch}
             searchPermission={useHasAccessToFeature("F013", "P000000009")}
             onSelectedItem={handleSelectedHeaderItem}
@@ -426,8 +638,8 @@ function ProjectsInfo() {
               page={"project"}
             />
           </Box>
-        </Paper>
-        <Box sx={{ width: "77%", display: "flex", flexDirection: "column" }}>
+        </Paper> */}
+        <Box sx={{ width: "100%", display: "flex", flexDirection: "column" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -435,11 +647,15 @@ function ProjectsInfo() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <InfoboxHeader
+            <ProjectsInfoboxHeader
+              head1={selectedProject?.projectCode}
               head={selectedProject?.projectName}
               projectId={selectedProject?.projectId}
-              page={"projects"}
+              page={"project"}
               downloadPermission={isDownload}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
             />
             <ProjectsInfoboxTable
               info={details?.overview[0]}
@@ -447,7 +663,7 @@ function ProjectsInfo() {
               symbol={symbol}
             />
           </Paper>
-          <Box sx={{ display: "flex", gap: "20px" }}>
+          <Box sx={{ display: "flex", gap: "20px", mt: -1.5 }}>
             <Paper
               sx={{
                 borderRadius: "20px",
@@ -474,6 +690,7 @@ function ProjectsInfo() {
                     date={date}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
+                    fetchData={fetchProjectDetails}
                   />
                 )}
               {useHasAccessToFeature("F015", "P000000003") &&
@@ -482,27 +699,33 @@ function ProjectsInfo() {
                     data={details?.overview[0]}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
-                    fetchData={fetchData}
+                    fetchData={fetchProjectDetails}
                     milestones={details?.milestones}
                   />
                 )}
               {useHasAccessToFeature("F017", "P000000003") &&
                 selectedTab === "Team" && (
                   <Team
+                    projectId={projectId}
                     symbol={symbol}
-                    data={teamData}
+                    // data={teamData}
+                    teamData={teamData}
                     latestUpdateTime={latestTeamUpdateTime?.difference}
                     modifiedBy={latestTeamUpdateTime?.modifiedBy}
-                    fetchTeamMembers={fetchData}
+                    fetchTeamData={fetchTeamData}
                     details={details?.overview[0]}
+                    getTeamSortParams={getTeamSortParams}
                   />
                 )}
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Timesheets" && (
                   <Timesheet
-                    data={timesheetData}
+                    timesheetData={timesheetData}
+                    fetchTimesheetData={fetchTimesheetData}
+                    projectId={projectId}
                     latestUpdateTime={latestTimesheetUpdateTime?.difference}
                     modifiedBy={latestTimesheetUpdateTime?.modifiedBy}
+                    getTimeSheetSortParams={getTimeSheetSortParams}
                   />
                 )}
               {useHasAccessToFeature("F017", "P000000003") &&
@@ -510,16 +733,16 @@ function ProjectsInfo() {
                   <Task
                     details={details?.overview[0]}
                     symbol={symbol}
+                    projectId={projectId}
                   />
                 )}
               {useHasAccessToFeature("F018", "P000000003") &&
                 selectedTab === "Technical Summary" && (
-                  <TechnicalSummary usedfor={'project'} projectId={details?.overview[0]?.id} />
+                  <TechnicalSummary usedfor={'project'} projectId={projectId} />
                 )}
               {useHasAccessToFeature("F022", "P000000003") &&
                 selectedTab === "Interactions" && (
-                  <Interaction usedfor={'project'} projectId={details?.overview[0]?.id} />
-
+                  <Interaction usedfor={'project'} projectId={projectId} />
                 )}
 
               {useHasAccessToFeature("F021", "P000000003") &&
@@ -534,6 +757,7 @@ function ProjectsInfo() {
                     comName={selectedProject?.companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                    fetchDocuments={fetchDocuments}
                   />
                 )}
 

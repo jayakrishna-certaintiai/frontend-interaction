@@ -1,4 +1,4 @@
-import { TableBody, TableCell, TableRow } from "@mui/material";
+import { Box, TableBody, TableCell, TableRow } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import ProjectTableCell from "../Common/ProjectTableCell";
 
@@ -38,32 +38,28 @@ function CompanyProjectsTableBody({ filledRows }) {
   }, [rows])
 
   return (
-    <>
-      <TableBody>
-        {rows?.map((row, rowIndex) => (
-          <TableRow key={rowIndex}>
-            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
-            {/* <TableCell sx={cellStyle}>{row?.accountingYear || ""}</TableCell> */}
-            <TableCell sx={cellStyle}>
-              {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${row?.accountingYear.slice(-2)}` : ""}
-            </TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.spocName || ""}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.totalCosts ? `${symbol}${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts)}` : ""}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.rndExpense ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.rndExpense)}` : ""}
-            </TableCell>
-            <TableCell sx={cellStyle}>
-              {row?.rndPotential !== undefined ? `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row.rndPotential)}` : ""}
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </>
+
+    <TableBody>
+      {rows?.map((row, rowIndex) => (
+        <TableRow key={rowIndex} sx={{ overflowY: "auto" }}>
+          <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
+          <ProjectTableCell id={row?.projectId} name={row?.projectName} />
+          <TableCell sx={cellStyle}>
+            {row?.spocName || ""}
+          </TableCell>
+          <TableCell sx={currencyCellStyle}>
+            {row?.totalCosts ? `${symbol}${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts)}` : ""}
+          </TableCell>
+          <TableCell sx={currencyCellStyle}>
+            {row?.rndExpense ? `${symbol}${new Intl.NumberFormat('en-US').format(row?.rndExpense)}` : ""}
+          </TableCell>
+          <TableCell sx={cellStyle}>
+            {row?.rndPotential !== undefined & row?.rndPotential != null ? `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row.rndPotential)}` : ""}
+          </TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
+
   );
 }
 

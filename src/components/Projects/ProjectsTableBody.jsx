@@ -2,6 +2,7 @@ import { TableBody, TableCell, TableRow } from "@mui/material";
 import React from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
 import ProjectTableCell from "../Common/ProjectTableCell";
+import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -53,13 +54,12 @@ const ProjectsTableBody = ({ data }) => {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
 
-            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
+            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
-              {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${row?.accountingYear.slice(-2)}` : ""}
+              {row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}
             </TableCell>
-
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.spocName || ""}
             </TableCell>
@@ -67,7 +67,6 @@ const ProjectsTableBody = ({ data }) => {
               {row?.spocEmail || ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-
               {row?.TotalExpense ? formatCurrency(row?.TotalExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
@@ -78,6 +77,24 @@ const ProjectsTableBody = ({ data }) => {
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
+            {/* <TableCell sx={currencyCellStyle}>
+              {row?.fteCost ? formatCurrency(row?.fteCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.subconQRE ? formatCurrency(row?.subconQRE, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.fteQRE ? formatCurrency(row?.fteQRE, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.subconQRE ? formatCurrency(row?.subconQRE, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.totalQRE ? formatCurrency(row?.totalQRE, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+              {row?.surveyStatus || ""}
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

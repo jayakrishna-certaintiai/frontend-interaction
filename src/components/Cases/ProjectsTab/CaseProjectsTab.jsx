@@ -15,18 +15,28 @@ import {
   TableHead,
   TablePagination,
   TableRow,
-  InputAdornment
+  InputAdornment,
+  Drawer, Badge,
+  Tooltip,
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import { Toaster } from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../../constants/Baseurl";
 import ProjectTableCell from "../../Common/ProjectTableCell";
 import CaseAddProjectModal from "./CaseAddProjectModal";
 import { CaseContext } from "../../../context/CaseContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Authorization_header } from "../../../utils/helper/Constant";
+import { ProjectContext } from "../../../context/ProjectContext";
+import ProjectsFilters from "../../Projects/ProjectsFilters";
+import MiniTableHeader from "../../Common/MiniTableHeader";
 // import FlagProjectsModal from "../../Common/FlagProjectsModal";
+import { HiFilter } from "react-icons/hi";
+import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
+import CaseProjectFilters from "../../FilterComponents/CaseProjectFilter";
+import DataProjectTableCell from "../../Common/DataProjectTableCell";
+import { Add } from "@mui/icons-material";
 
 const styles = {
   flexBoxItem: {
@@ -79,10 +89,16 @@ const styles = {
     "&:hover": { backgroundColor: "#9F9F9F" },
   },
   uploadButtonStyle: {
-    borderRadius: "20px",
+    borderRadius: "10px",
     textTransform: "capitalize",
     backgroundColor: "#00A398",
     "&:hover": { backgroundColor: "#00A398" },
+    width: "0.5em",
+    height: "2.5em",
+    fontSize: "12px",
+    minWidth: "unset",
+    padding: "4px 20px !important",
+    marginRight: 3
   },
   modalStyle: {
     display: "flex",
@@ -130,22 +146,107 @@ const styles = {
     textAlign: "left",
     py: 1,
   },
+  addIconStyle: {
+    fontSize: "25px",
+    fontWeight: "bold",
+    strokeWidth: "10px",
+    color: "#FFFFFF",
+  },
 };
 
-const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
+const styleConstants = {
+  filterDownloadStyle: {
+    color: "white",
+    borderRadius: "50%",
+    backgroundColor: "#00A398",
+    fontSize: "28px",
+    padding: "5px",
+    marginRight: "16px",
+    cursor: "pointer",
+  },
+  tableContainerStyle: {
+    borderLeft: "1px solid #E4E4E4",
+  },
+};
+
+const tableData = {
+  columns: [
+    "Project ID",
+    "Project Name",
+    "Project Code",
+    "SPOC Name",
+    "SPOC Email",
+    `Total Expense`,
+    "R&D Expense",
+    "R&D Potential (%)"
+  ],
+  rows: [
+    {
+      id: 1,
+      projectId: "",
+      timesheet: "",
+      month: "",
+      rndHours: "",
+      hourlyRate: "",
+      rndExpense: "",
+    },
+  ],
+};
+
+const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" }) => {
   const [search, setSearch] = useState("");
   const [filteredProject, setFilteredProject] = useState([]);
-  const [caseProjects, setCaseProjects] = useState(null);
+  const [caseProject, setCaseProjects] = useState(null);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(true);
-  const { detailedCase, getCaseById } = useContext(CaseContext);
+  const { detailedCase, caseProjects } = useContext(CaseContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
   const [flagModalOpen, setFlagModalOpen] = useState(false);
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
+  const { projectFilterState, currentState, } = useContext(ProjectContext);
+
+  const fetchSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Project Name":
+        sortField = "projectName";
+        break;
+      case "Project ID":
+        sortField = "projectId";
+        break;
+      case "Project Code":
+        sortField = "projectCode";
+        break;
+      case "Fiscal Year":
+        sortField = "accountingYear";
+        break;
+      case "SPOC Name":
+        sortField = "spocName";
+        break;
+      case "SPOC Email":
+        sortField = "spocEmail";
+        break;
+      case "Total Expense":
+        sortField = "TotalExpense";
+        break;
+      case "R&D Expense":
+        sortField = "rndExpense";
+        break;
+      case "R&D Potential (%)":
+        sortField = "rndPotential";
+        break;
+      default:
+        sortField = null;
+    }
+    setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
+  }
 
   const handleFlagModalClose = () => {
     setFlagModalOpen(false);
@@ -165,20 +266,45 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
     setSelectedIndex(null);
   };
 
-  const fetchAddedCaseProjects = async () => {
-    detailedCase?.caseId && getCaseById(detailedCase?.caseId);
-    setAnchorEl(null);
-    setSelectedIndex(null);
+  const fetchAddedCaseProjects = async (filters = {}) => {
     setLoading(true);
     setCaseProjects([]);
+
+    const payload = { headers: Authorization_header().headers };
+
     try {
       if (company) {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/projects`, Authorization_header()
-        );
-        setCaseProjects(response?.data?.data);
-        setLoading(false);
+        const queryParams = new URLSearchParams();
+
+        if (detailedCase?.caseId) queryParams.append("caseId", `${detailedCase.caseId}`);
+        if (filters.projectNames && filters.projectNames.length > 0) {
+          queryParams.append("projectNames", JSON.stringify(filters.projectNames));
+        }
+        if (filters.spocName?.length) queryParams.append("caseSpocNames", JSON.stringify(filters.spocName));
+        if (filters.spocEmail?.length) queryParams.append("caseSpocEmails", JSON.stringify(filters.spocEmail));
+        if (filters.minTotalExpense != null && filters.minTotalExpense > 0)
+          queryParams.append("minTotalExpense", filters.minTotalExpense);
+        if (filters.maxTotalExpense != null && filters.maxTotalExpense < 2000000)
+          queryParams.append("maxTotalExpense", filters.maxTotalExpense);
+        if (filters.minRnDExpense != null && filters.minRnDExpense > 0)
+          queryParams.append("minRnDExpense", filters.minRnDExpense);
+        if (filters.maxRnDExpense != null && filters.maxRnDExpense < 2000000)
+          queryParams.append("maxRnDExpense", filters.maxRnDExpense);
+        if (filters.minRnDPotential != null && filters.minRnDPotential > 0)
+          queryParams.append("minRnDPotential", filters.minRnDPotential);
+        if (filters.maxRnDPotential != null && filters.maxRnDPotential < 100)
+          queryParams.append("maxRnDPotential", filters.maxRnDPotential);
+
+        if (projectSortParams?.sortField) queryParams.append("sortField", projectSortParams.sortField);
+        if (projectSortParams?.sortOrder) queryParams.append("sortOrder", projectSortParams.sortOrder);
+
+        const queryString = queryParams.toString();
+        const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`;
+
+        const response = await axios.get(url, payload);
+        setCaseProjects(response?.data?.data?.list || []);
         setFetchCompanyProjects(!fetchCompanyProjects);
+        setLoading(false);
       } else {
         console.error("CaseId not available in data object");
         setLoading(false);
@@ -190,7 +316,44 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
       setCaseProjects([]);
     }
   };
+  useEffect(() => {
+    const shouldFetchWithFiltersProjects =
+      projectFilterState.companyIds?.length > 0 ||
+      projectFilterState.projectNames?.length > 0 ||
+      projectFilterState.spocName?.length > 0 ||
+      projectFilterState.spocEmail?.length > 0 ||
+      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.totalefforts?.length > 0 ||
+      projectFilterState.rndExpense?.length > 0 ||
+      projectFilterState.rndPotential?.length > 0;
 
+    let options = {
+      ...(projectFilterState.companyId?.length > 0 && { client: projectFilterState.companyId }),
+      ...(projectFilterState.projectNames?.length > 0 && { projectNames: projectFilterState.projectNames }),
+      ...(projectFilterState.spocName?.length > 0 && { spocName: projectFilterState.spocName }),
+      ...(projectFilterState.spocEmail?.length > 0 && { spocEmail: projectFilterState.spocEmail }),
+      ...(projectFilterState.totalefforts && { minTotalExpense: projectFilterState.totalefforts[0] }),
+      ...(projectFilterState.totalefforts && { maxTotalExpense: projectFilterState.totalefforts[1] }),
+      ...(projectFilterState.rndExpense && { minRnDExpense: projectFilterState.rndExpense[0] }),
+      ...(projectFilterState.rndExpense && { maxRnDExpense: projectFilterState.rndExpense[1] }),
+      ...(projectFilterState.rndPotential && { minRnDPotential: projectFilterState.rndPotential[0] }),
+      ...(projectFilterState.rndPotential && { maxRnDPotential: projectFilterState.rndPotential[1] }),
+    };
+
+    fetchAddedCaseProjects(options);
+  }, [currentState, projectSortParams]);
+
+  const applyFiltersAndFetch = (filters) => {
+    if (areFiltersApplied(appliedFilters)) {
+      fetchAddedCaseProjects(filters);
+    } else {
+      // toast.error("Please select at least one filter.");
+      fetchAddedCaseProjects(filters);
+    }
+  };
+  const appliedFilters = {
+    company: projectFilterState.company,
+  };
   const handleRemoveProject = async (projectId) => {
     try {
       const response = await axios.put(
@@ -223,8 +386,69 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
   useEffect(() => {
     setPage(0);
     fetchAddedCaseProjects();
+    // fetchFilterProjectsList();
   }, [detailedCase?.caseId]);
 
+  const handleFilterClick = () => {
+    setFilterClicked(!filterClicked);
+    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
+  };
+
+  const handleFilterPanelClose = () => {
+    setFilterPanelOpen(false);
+    setTimeout(() => {
+      setDrawerOpen(false);
+      setFilterClicked(false);
+    }, 0);
+  };
+
+  const handleFilterClose = () => {
+    setFilterPanelOpen(false);
+  };
+
+  const countActiveFilters = () => {
+    let count = 0;
+    if (projectFilterState?.company?.length > 0) count += 1;
+
+    if (Array.isArray(projectFilterState?.projectNames)) {
+      if (projectFilterState.projectNames.some(projectNames => projectNames?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.spocName)) {
+      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.spocEmail)) {
+      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.totalefforts)) {
+      if (projectFilterState.totalefforts.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+
+    if (Array.isArray(projectFilterState?.rndPotential)) {
+      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        count += 1;
+      }
+    }
+
+    return count;
+  };
 
   useEffect(() => {
     if (caseProjects) {
@@ -246,6 +470,27 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
       setPage(0);
     }
   }, [caseProjects, search]);
+
+  useEffect(() => {
+    if (caseProject) {
+      const searchText = search?.trim();
+      const filteredData = caseProject?.filter(
+        (task) =>
+          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
+          task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
+      );
+      setFilteredProject(filteredData);
+      setPage(0);
+    }
+  }, [caseProject, search]);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -286,7 +531,67 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
             margin: "0.3rem 0.3rem",
           }}
         >
-          <InputLabel sx={styles.label}>Case Projects</InputLabel>
+          <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+            <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
+              {!(page === "alerts") && (
+                <Badge
+                  badgeContent={countActiveFilters()}
+                  color="error"
+                  overlap="circular"
+                  sx={{
+                    zIndex: 2,
+                    marginRight: "0px",
+                    '& .MuiBadge-badge': {
+                      minWidth: '10px',
+                      height: '16px',
+                      fontSize: '10px',
+                      paddingLeft: '5',
+                      transform: 'translate(25%, -25%)',
+                      backgroundColor: '#FD5707',
+                    },
+                  }}
+                >
+                  <HiFilter
+                    style={styleConstants.filterDownloadStyle}
+                    onClick={handleFilterClick}
+                  />
+                </Badge>
+              )}
+            </Box>
+            <InputLabel sx={styles.label}>Case Projects</InputLabel>
+            <Drawer
+              anchor="left"
+              open={drawerOpen}
+              onClose={handleFilterPanelClose}
+              sx={{
+                width: '300px',
+                flexShrink: 0,
+              }}
+              variant="persistent"
+            >
+              {filterPanelOpen && (
+                <CaseProjectFilters
+                  handleClose={handleFilterPanelClose}
+                  open={filterPanelOpen}
+                  page={page}
+                  documentType={documentType}
+                  onApplyFilters={applyFiltersAndFetch}
+                  style={{ position: 'absolute', left: 0 }}
+                />
+              )}
+            </Drawer>
+          </Box>
+          <Box sx={{ display: "flex", gap: "2rem" }}>
+            <Tooltip title="Add Projects">
+              <Button
+                variant="contained"
+                sx={styles.uploadButtonStyle}
+                onClick={() => handleModalClose()}
+              >
+                <Add style={styleConstants.addIconStyle} />
+              </Button>
+            </Tooltip>
+          </Box>
           <InputBase
             type="text"
             value={search}
@@ -300,40 +605,39 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
             sx={{
               ...styles.inputBase,
               width: "30%",
-              alignItems: "right"
+              alignItems: "right",
+              mr: -0.5,
+              ml: -42,
+              height: "35px",
+              mb: 0.2
             }}
           />
-          <Box sx={{ display: "flex", gap: "2rem" }}>
+          {/* <Box sx={{ display: "flex", gap: "2rem" }}>
             <Button
               variant="contained"
               sx={styles.uploadButtonStyle}
               onClick={() => handleModalClose()}
             >
-              + Projects
+              <Add style={styleConstants.addIconStyle} />
             </Button>
-            {/* <Button
-            variant="contained"
-            sx={styles.uploadButtonStyle}
-            onClick={() => handleModalClose()}
-          >
-            Flag Projects
-          </Button> */}
-          </Box>
+          </Box> */}
         </Box>
-        <Box sx={{ px: 2 }}>
-          <TableContainer sx={{ height: 300 }}>
+        <Box
+          sx={{
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '300px' : '0',
+            px: 2,
+          }}
+        >
+          <TableContainer sx={{
+            maxHeight: "82vh",
+            overflowY: "auto",
+            borderTopLeftRadius: "20px",
+            height: 300,
+          }}>
             <Table stickyHeader aria-label="simple table">
-              <TableHead>
+              {/* <TableHead>
                 <TableRow sx={styles?.headerRowStyle}>
-                  <TableCell
-                    sx={{
-                      ...styles?.cellStyle,
-                      textAlign: "left",
-                      backgroundColor: "#ECECEC",
-                    }}
-                  >
-                    Project Name
-                  </TableCell>
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
@@ -350,7 +654,16 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Project Manager
+                    Project Name
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      ...styles?.cellStyle,
+                      textAlign: "left",
+                      backgroundColor: "#ECECEC",
+                    }}
+                  >
+                    Project Code
                   </TableCell>
                   <TableCell
                     sx={{
@@ -370,7 +683,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                   >
                     SPOC Email
                   </TableCell>
-                  <TableCell
+                  {/* <TableCell
                     sx={{
                       ...styles?.cellStyle,
                       textAlign: "left",
@@ -378,7 +691,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                     }}
                   >
                     Total Efforts(Hrs)
-                  </TableCell>
+                  </TableCell> 
                   <TableCell
                     sx={{
                       ...styles?.cellStyle,
@@ -389,7 +702,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                     {`Total Cost (${currencySymbol} ${currency})`}
 
                   </TableCell>
-                  <TableCell
+                  {/* <TableCell
                     sx={{
                       ...styles?.cellStyle,
                       textAlign: "left",
@@ -397,6 +710,15 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                     }}
                   >
                     Total R&D Efforts(Hrs)
+                  </TableCell> 
+                  <TableCell
+                    sx={{
+                      ...styles?.cellStyle,
+                      textAlign: "left",
+                      backgroundColor: "#ECECEC",
+                    }}
+                  >
+                    {`R&D Cost (${currencySymbol} ${currency})`}
                   </TableCell>
                   <TableCell
                     sx={{
@@ -405,19 +727,11 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    {`Total R&D Cost (${currencySymbol} ${currency})`}
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      ...styles?.cellStyle,
-                      textAlign: "left",
-                      backgroundColor: "#ECECEC",
-                    }}
-                  >
-                    Action
+                    R&D Potential(%)
                   </TableCell>
                 </TableRow>
-              </TableHead>
+              </TableHead> */}
+              <MiniTableHeader tableData={tableData} fetchSortParams={fetchSortParams} />
               <TableBody>
                 {filteredProject
                   ?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
@@ -432,36 +746,40 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                           backgroundColor: row?.flag ? "#F4C4AE" : "",
                         }}
                       >
+                        <DataProjectTableCell
+                          id={row?.projectId}
+                          name={`${row?.projectId || ""}`}
+                        />
                         <ProjectTableCell
                           id={row?.projectId}
                           name={`${row?.projectName}`}
                         />
-                        <ProjectTableCell
+                        <DataProjectTableCell
                           id={row?.projectId}
                           name={`${row?.projectCode || ""}`}
                         />
-                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {(row?.projectManager || "")}
-                        </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.spocName || "")}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.spocEmail || "")}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
+                        {/* <TableCell sx={styles?.cellStyle}>
                           {row?.totalefforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalefforts) : ""}
-                        </TableCell>
+                        </TableCell> */}
                         <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts) : ""}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
+                        {/* <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDEfforts) : ""}
+                        </TableCell> */}
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.rndExpense ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndExpense) : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.totalRnDcosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDcosts) : ""}
+                          {row?.rndPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndPotential) : ""}
                         </TableCell>
-                        <TableCell sx={styles?.cellStyle}>
+                        {/* <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon
                             sx={{
                               color: "#9F9F9F",
@@ -495,13 +813,12 @@ const CaseProjectsTab = ({ company, currencySymbol, currency }) => {
                               Remove Project
                             </MenuItem>
                           </Menu>
-                        </TableCell>
+                        </TableCell> */}
                       </TableRow>
                     );
                   })}
               </TableBody>
             </Table>
-
             {loading && (
               <div
                 style={{

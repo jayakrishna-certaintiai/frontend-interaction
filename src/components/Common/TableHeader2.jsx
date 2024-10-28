@@ -55,21 +55,30 @@ function TableHeader2({ tableData, page }) {
     }
   };
 
-  const renderSortIcons = (column) => {
-    let upColor = activeColor;
-    let downColor = activeColor;
 
+  const renderSortIcons = (column) => {
+    let upColor = activeColor;  // Default to active color initially
+    let downColor = activeColor;  // Default to active color initially
+  
+    // Check if the current column is being sorted
     if (sortField === column) {
       if (sortOrder === "asc") {
-        upColor = inactiveColor; // Downward arrow is active
+        // Ascending sort: highlight upward arrow with #00A398, set downward arrow to inactive
+        downColor = "#FD5707";
+        upColor = inactiveColor;
       } else if (sortOrder === "dsc") {
-        downColor = inactiveColor; // Upward arrow is active
+        // Descending sort: highlight downward arrow with #00A398, set upward arrow to inactive
+        upColor = "#FD5707";
+        downColor = inactiveColor;
       }
     }
-
+  
     return (
       <>
-        <StraightIcon fontSize="small" style={{ color: upColor, opacity: 0.6, marginRight: -5, fontSize: "17px" }} />
+        <StraightIcon
+          fontSize="small"
+          style={{ color: upColor, opacity: 0.6, marginRight: -5, fontSize: "17px" }}
+        />
         <StraightIcon
           fontSize="small"
           style={{
@@ -77,7 +86,7 @@ function TableHeader2({ tableData, page }) {
             opacity: 0.6,
             marginLeft: -5,
             fontSize: "17px",
-            transform: "rotate(180deg)", // Rotates the icon by 180 degrees for downward
+            transform: "rotate(180deg)", // Rotates the icon by 180 degrees
           }}
         />
       </>

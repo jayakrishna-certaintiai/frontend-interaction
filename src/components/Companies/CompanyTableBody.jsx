@@ -49,6 +49,7 @@ function CompanyTableBody({ filledRows }) {
   const [currentToggleState, setCurrentToggleState] = useState(false);
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
+  const [companyProjects, setCompanyProjects] = useState(null);
 
   function formatCurrency(amount, locale, currency) {
     // Create a new Intl.NumberFormat instance
@@ -58,13 +59,8 @@ function CompanyTableBody({ filledRows }) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
-
-    // Format the amount
     let formattedAmount = formatter.format(amount);
-
-    // Remove only alphabetic characters from the formatted string
     formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
-
     return formattedAmount;
   }
 
@@ -72,6 +68,7 @@ function CompanyTableBody({ filledRows }) {
     const initialToggleStates = {};
     filledRows.forEach(row => {
       initialToggleStates[row?.companyId] = row?.autoSendInteractions === 1;
+
     });
     setToggleStates(initialToggleStates);
   }, [filledRows]);
@@ -118,16 +115,50 @@ function CompanyTableBody({ filledRows }) {
   const handleSnackbarClose = () => {
     setSnackbarOpen(false);
   };
+
+
+  const fetchCompanyProjects = async (sortParams = {}, companyId) => {
+
+    const params = {};
+
+    if (sortParams && sortParams.sortField && sortParams.sortOrder) {
+      params.sortField = sortParams.sortField;
+      params.sortOrder = sortParams.sortOrder;
+    }
+
+    const payLoad = {
+      params: params,
+      headers: Authorization_header()?.headers,
+    };
+
+    try {
+      const response3 = await axios.get(
+        `${BaseURL}/api/v1/projects/${localStorage.getItem(
+          "userid"
+        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, payLoad
+      );
+      setCompanyProjects(response3?.data?.data?.list);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <>
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <CompanyTableCell id={row?.companyId} name={row?.companyName} />
+            {/* <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell> */}
+            {/* <CompanyTableCell id={row?.companyId} name={row?.companyIdentifier} sCase={row} /> */}
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} sCase={row} />
             <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
             <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
-              <Link to="/projects">
-                <span style={{ color: "#00A398", textDecoration: "underline", cursor: "pointer" }}>{row?.projectsCount || ""}</span>
+              <Link to={`/projects?companyId=${row.companyId}`}>
+                <span
+                  style={{ color: "#00A398", textDecoration: "underline", cursor: "pointer" }}
+                >
+                  {row?.projectsCount || ""}
+                </span>
               </Link>
             </TableCell>
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
@@ -149,7 +180,6 @@ function CompanyTableBody({ filledRows }) {
                 : ""}
             </TableCell> */}
             <TableCell sx={currencyCellStyle}>
-
               {row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             {/* <TableCell sx={currencyCellStyle}>
@@ -159,9 +189,17 @@ function CompanyTableBody({ filledRows }) {
                 : ""}
             </TableCell> */}
             <TableCell sx={currencyCellStyle}>
-
               {row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
+            {/* <TableCell sx={currencyCellStyle}>
+              {row?.qreFteCost ? formatCurrency(row?.qreFteCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.qreSubconCost ? formatCurrency(row?.qreSubconCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.totalQreCost ? formatCurrency(row?.totalQreCost, "en-US", row?.currency || "USD") : ""}
+            </TableCell> */}
             <TableCell sx={cellStyle}>
               <Link to="/employees/info">{row?.primaryContact || ""}</Link>
             </TableCell>
