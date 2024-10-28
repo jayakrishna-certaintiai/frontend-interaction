@@ -125,8 +125,8 @@ export const ContactProvider = ({ children }) => {
     if (options.employeeTitles && options.employeeTitles.length > 0)
       queryParams.append("employeeTitles", JSON.stringify(options.employeeTitles));
 
-    if (options.phones && options.phones.length > 0)
-      queryParams.append("phones", JSON.stringify(options.phones));
+    if (options.employementTypes && options.employementTypes.length > 0)
+      queryParams.append("employementTypes", JSON.stringify(options.employementTypes));
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);

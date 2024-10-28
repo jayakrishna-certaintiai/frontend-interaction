@@ -23,6 +23,7 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { ProjectContext } from "../../context/ProjectContext";
 import ProjectDocFilter from "../FilterComponents/ProjectDocFilter";
 import { FileUpload } from "@mui/icons-material";
+import ComDocFilters from "../FilterComponents/ComDocFilters";
 
 const tableData = {
   columns: [/*"Document Type",*/ "Document Name", "Category", "Status", "Uploaded On", "Uploaded By"],
@@ -277,17 +278,33 @@ function Documents({
                 variant="persistent"
               >
                 {filterPanelOpen && (
-                  <ProjectDocFilter
-                    handleClose={handleFilterPanelClose}
-                    open={filterPanelOpen}
-                    page={page}
-                    fetchDocuments={fetchDocuments}
-                    onApplyFilters={applyFiltersAndFetch}
-                    appliedFilters={appliedFilters}
-                    style={{ position: 'absolute', left: 0 }}
-                    projectId={projId}
-                    companyId={comId}
-                  />
+                  <>
+                    {page === 'project' ? (
+                      <ProjectDocFilter
+                        handleClose={handleFilterPanelClose}
+                        open={filterPanelOpen}
+                        page={page}
+                        fetchDocuments={fetchDocuments}
+                        onApplyFilters={applyFiltersAndFetch}
+                        appliedFilters={appliedFilters}
+                        style={{ position: 'absolute', left: 0 }}
+                        projectId={projId}
+                        companyId={comId}
+                      />
+                    ) : (
+                      <ComDocFilters
+                        handleClose={handleFilterPanelClose}
+                        open={filterPanelOpen}
+                        page={page}
+                        fetchDocuments={fetchDocuments}
+                        onApplyFilters={applyFiltersAndFetch}
+                        appliedFilters={appliedFilters}
+                        style={{ position: 'absolute', left: 0 }}
+                        projectId={projId}
+                        companyId={comId}
+                      />
+                    )}
+                  </>
                 )}
               </Drawer>
             </Box>

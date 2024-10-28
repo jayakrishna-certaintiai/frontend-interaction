@@ -170,7 +170,7 @@ export const DocumentProvider = ({ children }) => {
     if (options.relatedTo === "clients" || options.relatedTo === "company" || options.relatedTo === "accounts") {
       queryParams.append("companyIds", JSON.stringify(options.companyIds));
     }
-    else if (options.relatedTo === "projects") {
+    if (options.relatedTo === "projects") {
       queryParams.append("projectIds", JSON.stringify([options.relationId]));
     }
     // Add other filters for non-client related queries
@@ -179,7 +179,6 @@ export const DocumentProvider = ({ children }) => {
 
     if (options.projectId && options.projectId.length > 0)
       queryParams.append("projectIds", JSON.stringify(options.projectId));
-
     if (options.documentType && options.documentType?.length > 0)
       queryParams.append(
         "documentType",

@@ -14,12 +14,8 @@ import React, { useContext, useEffect, useState } from "react";
 import { BaseURL } from "../../constants/Baseurl";
 import ActionButton from "../FilterComponents/ActionButton";
 import { Authorization_header } from "../../utils/helper/Constant";
-import StatusFilter from "./StatusFilter";
-import { useFormik } from "formik";
 import { ProjectContext } from "../../context/ProjectContext";
-import SentToFilters from "./SentToFilters";
 import TeamMemberSelector from "./TeamMemberSelector";
-import ProjectRolesSelector from "./ProjectRolesSelector";
 
 const triangleStyle = {
     display: 'inline-block',

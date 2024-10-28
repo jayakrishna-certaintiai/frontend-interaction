@@ -177,7 +177,8 @@ const DocumentsModal = ({
 
       handleSubmit(submissionData)
         .then(() => {
-          // resetForm();
+          resetForm();
+          handleClose();
         })
         .catch((error) => {
           console.error("Submission error", error);
@@ -190,13 +191,17 @@ const DocumentsModal = ({
   const resetForm = () => {
     setFiles([]);
     setFileNames([]);
-    // setCompany("");
-    // setCompanyId(null);
-    // setProject("");
-    // setProjectId(null);
+    setCompany("");
+    setCompanyId(null);
+    setProject("");
+    setProjectId(null);
     setDoc("");
     setIsProjectEnabled(false);
+    setClientError("");
+    setDocTypeError("");
+    setUploadError("");
   };
+
 
   const handleSelectClient = (name) => {
     setCompanyId(clients.filter(c => c.companyName === name).companyId);
@@ -225,6 +230,13 @@ const DocumentsModal = ({
     setFiles([]);
     setFileNames([]);
     document.getElementById("file-input").value = "";
+  };
+
+  const handleClearFiles = () => {
+    setFiles([]);
+    setFileNames([]);
+    setCompany([]);
+    setProject([]);
   };
 
   const handleFileDrop = (event) => {
@@ -293,9 +305,12 @@ const DocumentsModal = ({
   const isProjectSelectDisabled =
     !!projName || !!projId || !isProjectEnabled || type === "reupload";
 
-
+  const handleModalClose = () => {
+    resetForm();
+    handleClose();
+  };
   return (
-    <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+    <Modal open={open} onClose={handleModalClose} sx={styles.modalStyle}>
       <Paper sx={styles.paperStyle}>
         <Box
           sx={{
@@ -359,7 +374,7 @@ const DocumentsModal = ({
           <Button
             variant="contained"
             sx={styles.buttonStyle}
-            onClick={handleClose}
+            onClick={handleModalClose}
           >
             Cancel
           </Button>

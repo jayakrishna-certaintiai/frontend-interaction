@@ -311,7 +311,7 @@ function ProjectDocFilter({ open, handleClose, projectId, page, onApplyFilters, 
             ...(status?.length > 0 && { status }),
             ...(uploadedBy?.length > 0 && { uploadedBy }),
         };
-        filters.companyId = [companyId];
+        filters.projectId = [projectId];
         fetchDocuments(filters);
     };
 

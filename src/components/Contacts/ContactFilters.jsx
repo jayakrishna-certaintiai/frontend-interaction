@@ -24,6 +24,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import ActionButton from "../FilterComponents/ActionButton";
 import PhonesFilter from "../FilterComponents/PhonesFilters";
 import SearchIcon from "@mui/icons-material/Search";
+import EmpTypeSelect from "../FilterComponents/EmpTypeSelect";
 
 const triangleStyle = {
   display: 'inline-block',
@@ -165,9 +166,9 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
   const [showCompany, setShowCompany] = useState(false);
   const [employeeTitles, setEmployeeTitle] = useState(contactFilterState.employeeTitles || []);
   const [showEmployeetitles, setShowEmployeeTitles] = useState(false);
-  const [phones, setPhones] = useState(contactFilterState.phones || []);
-  const [phonesList, setPhonesList] = useState([]);
-  const [showPhones, setShowPhones] = useState(false);
+  const [employementTypes, setEmployementTypes] = useState(contactFilterState.employementTypes || []);
+  const [employementTypesList, setEmployementTypesList] = useState([]);
+  const [showEmployementTypes, setShowEmployementTypes] = useState(false);
   const [employeeRolesList, setemployeeRolesList] = useState([]);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
 
@@ -175,7 +176,7 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
   const filterFields = [
     { label: 'Account' },
     { label: 'Employee Title' },
-    { label: 'Employee Contact' },
+    { label: 'Employee Type' },
   ];
 
   const handleSearchInputChange = (event) => {
@@ -198,12 +199,12 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
       ...prev,
       companyId: Array.isArray(company) ? company.map(c => c.companyId) : undefined,
       employeeId: Array.isArray(employeeRolesList) ? employeeRolesList.find(emp => emp?.employeeTitleName === employeeTitles)?.employeeId : undefined,
-      employeeId: Array.isArray(phonesList) ? phonesList.find(emp => emp?.employeePhone === phones)?.employeeId : undefined,
+      employeeId: Array.isArray(employementTypesList) ? employementTypesList.find(emp => emp?.employementTypes === employementTypes)?.employeeId : undefined,
       company,
       employeeTitles,
-      phones,
+      employementTypes,
     }));
-  }, [company, employeeTitles, employeeRolesList, phones, phonesList, clientList, setContactFilterState]);
+  }, [company, employeeTitles, employeeRolesList, employementTypes, employementTypesList, clientList, setContactFilterState]);
   useEffect(() => {
 
   }, [contactFilterState])
@@ -226,7 +227,7 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
       const data = response?.data?.data || {};
       setCompany(data?.companyIds || []);
       setemployeeRolesList(data?.employeeTitles || []);
-      setPhonesList(data?.phones || []);
+      setEmployementTypesList(data?.employementTypes || []);
     } catch (error) {
       console.error(error);
     }
@@ -240,17 +241,17 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
     if (clearContactFilterCounter) {
       setCompany([]);
       setEmployeeTitle([]);
-      setPhones([]);
+      setEmployementTypes([]);
       setContactFilterState(prev => ({
         ...prev,
         companyId: [],
         company: [],
         employeeTitles: [],
-        phones: [],
+        employementTypes: [],
       }));
       setShowCompany(false);
       setShowEmployeeTitles(false);
-      setPhones(false);
+      setEmployementTypes(false);
     }
   }, [clearContactFilterCounter, setContactFilterState]);
 
@@ -259,7 +260,7 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
     const shouldFetchWithFiltersContact =
       contactFilterState.company?.length > 0 ||
       contactFilterState.employeeTitles?.length > 0 ||
-      contactFilterState.phones?.length > 0;
+      contactFilterState.employementTypes?.length > 0;
     if (shouldFetchWithFiltersContact) {
       contactOptions = {
         ...(contactFilterState.companyId?.length > 0 && {
@@ -268,8 +269,8 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
         ...(contactFilterState.titleName !== "" && {
           employeeTitles: [contactFilterState.titleName],
         }),
-        ...(contactFilterState.phones !== "" && {
-          phones: [contactFilterState.phones],
+        ...(contactFilterState.employementTypes !== "" && {
+          employementTypes: [contactFilterState.employementTypes],
         }),
       };
     }
@@ -278,25 +279,25 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
   const clearFilters = () => {
     setCompany([]);
     setEmployeeTitle([]);
-    setPhones([]);
+    setEmployementTypes([]);
     setSearchTerm('');
     setContactFilterState({
       ...contactFilterState,
       companyId: [],
       company: [],
       employeeTitles: [],
-      phones: [],
+      employementTypes: [],
     });
     onApplyFilters({});
     triggerContactClearFilters();
     setIsContactFilterApplied(false);
-    setShowPhones(false);
+    setShowEmployementTypes(false);
   };
   const applyFilters = () => {
     const filters = {
       ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
       ...(employeeTitles.length > 0 && { employeeTitles }),
-      ...(phones.length > 0 && { phones }),
+      ...(employementTypes.length > 0 && { employementTypes }),
     };
     fetchContactData(filters);
   };
@@ -357,8 +358,8 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
                                   ? showCompany
                                   : field.label === "Employee Title"
                                     ? showEmployeetitles
-                                    : field.label === "Employee Contact"
-                                      ? showPhones
+                                    : field.label === "Employee Type"
+                                      ? showEmployementTypes
                                       : false
                               }
                               onChange={(e) => {
@@ -376,12 +377,12 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
                                     setShowEmployeeTitles(false);
                                     setEmployeeTitle([]);
                                   }
-                                } else if (field.label === "Employee Contact") {
+                                } else if (field.label === "Employee Type") {
                                   if (e.target.checked) {
-                                    setShowPhones(true);
+                                    setShowEmployementTypes(true);
                                   } else {
-                                    setShowPhones(false);
-                                    setPhones([]);
+                                    setShowEmployementTypes(false);
+                                    setEmployementTypes([]);
                                   }
                                 }
                               }}
@@ -412,12 +413,12 @@ function ContactFilters({ handleClose, open, onApplyFilters, clientData }) {
                           />
                         </Collapse>
                       )}
-                      {field.label === 'Employee Contact' && (
-                        <Collapse in={showPhones}>
-                          <PhonesFilter
-                            phones={phones}
-                            phonesList={phonesList}
-                            setPhones={setPhones}
+                      {field.label === 'Employee Type' && (
+                        <Collapse in={showEmployementTypes}>
+                          <EmpTypeSelect
+                            employementTypes={employementTypes}
+                            employementTypesList={employementTypesList}
+                            setEmployementTypes={setEmployementTypes}
                           />
                         </Collapse>
                       )}
