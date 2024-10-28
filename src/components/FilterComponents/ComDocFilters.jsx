@@ -223,7 +223,7 @@ function ComDocFilters({ open, handleClose, projectId, page, onApplyFilters, fet
 
     const fetchFilterTeamList = async () => {
         try {
-            const url = `${BaseURL}/api/v1/documents/get-documents-filter-values?projectId=${projectId}`;
+            const url = `${BaseURL}/api/v1/documents/get-documents-filter-values?companyId=${companyId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
             setDocumentTypeList(data?.documentType || []);
