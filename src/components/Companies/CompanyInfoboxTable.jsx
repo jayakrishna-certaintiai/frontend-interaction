@@ -82,12 +82,12 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
                 <TableCell sx={styles.tableHeadCell}>No. of Projects</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total QRE (%)</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>Total QRE (%)</TableCell>
                 <TableCell sx={styles.tableHeadCell}>FTE Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Subcon Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell}>FTE QRE Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Subcon QRE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total QRE Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total QRE Expense</TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -102,7 +102,7 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableCell2}>
                   {info?.fiscalYear ? `FY ${+(info?.fiscalYear) - 1}-${info?.fiscalYear.slice(-2)}` : ""}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                {/* <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.qrePercentage?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
@@ -119,10 +119,10 @@ function CompanyInfoboxTable({ info }) {
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.totalQRE ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
+                </TableCell> */}
               </TableRow>
             </TableBody>
-            <TableHead>
+            {/* <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>R&D Credits</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project Status</TableCell>
@@ -134,7 +134,6 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableHeadCell}>Last Updated Date</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Data Gathering</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Pending Data</TableCell>
-                {/* <TableCell sx={styles.tableHeadCell}>Notes</TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -169,11 +168,8 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableCell}>
                   {info?.pendingData}
                 </TableCell>
-                {/* <TableCell sx={styles.tableCell}>
-                  {info?.notes}
-                </TableCell> */}
               </TableRow>
-            </TableBody>
+            </TableBody> */}
           </Table>
         </TableContainer>
       </Box>

@@ -206,7 +206,7 @@ function CompanyTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.email || ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+            {/* <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.surveyStatus ? toCamelCaseWithFirstLetterCapital(row.surveyStatus) : ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
@@ -258,7 +258,7 @@ function CompanyTableBody({ filledRows }) {
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.notes}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>
