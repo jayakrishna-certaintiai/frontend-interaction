@@ -30,6 +30,13 @@ const cellLinkStyle = {
 
 const ProjectsTableBody = ({ data }) => {
 
+  function toCamelCaseWithFirstLetterCapital(str) {
+    const camelCaseStr = str
+      .toLowerCase()
+      .replace(/[-_ ]+(\w)/g, (_, c) => c.toUpperCase());
+    return camelCaseStr.charAt(0).toUpperCase() + camelCaseStr.slice(1);
+  }
+
   function formatCurrency(amount, locale, currency) {
     // Create a new Intl.NumberFormat instance
     const formatter = new Intl.NumberFormat(locale, {
@@ -61,6 +68,9 @@ const ProjectsTableBody = ({ data }) => {
               {row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+              {row?.surveyStatus ? toCamelCaseWithFirstLetterCapital(row.surveyStatus) : ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.spocName || ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
@@ -70,31 +80,63 @@ const ProjectsTableBody = ({ data }) => {
               {row?.TotalExpense ? formatCurrency(row?.TotalExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.rndExpense !== null & row?.rndExpense !== undefined ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
               {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
+              {row?.qrePercentage !== null & row?.qrePercentage !== undefined
+                ? parseFloat(row?.qrePercentage).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                : ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
+              {row?.rndExpense !== null & row?.rndExpense !== undefined ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
               {row?.fteCost ? formatCurrency(row?.fteCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.subconQRE ? formatCurrency(row?.subconQRE, "en-US", row?.currency || "USD") : ""}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
+              {row?.subconCost ? formatCurrency(row?.subconCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
               {row?.fteQRE ? formatCurrency(row?.fteQRE, "en-US", row?.currency || "USD") : ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
               {row?.subconQRE ? formatCurrency(row?.subconQRE, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.totalQRE ? formatCurrency(row?.totalQRE, "en-US", row?.currency || "USD") : ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
-              {row?.surveyStatus || ""}
-            </TableCell> */}
+            <TableCell sx={currencyCellStyle}>
+              {row?.rndCredits ? formatCurrency(row?.totalQRE, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.projectStatus}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.dataGathering}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.pendingData}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.timesheetStatus}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.FTEExpenseStatus}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.subconExpenseStatus}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.lastUpdatedBy}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.lastUpdatedDate}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.notes}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

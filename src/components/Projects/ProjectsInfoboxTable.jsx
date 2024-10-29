@@ -72,21 +72,19 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>
-                  Total hours
-                </TableCell>
-                <TableCell sx={styles.tableHeadCell}>
-                  R&D Potential(%)
-                </TableCell>
-                <TableCell sx={styles.tableHeadCell}>
-                  Total Cost
-                </TableCell>
-                <TableCell sx={styles.tableHeadCell}>
-                  R&D Expense
-                </TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total hours</TableCell>
+                <TableCell sx={styles.tableHeadCell}>R&D Potential(%)</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
+                <TableCell sx={styles.tableHeadCell}>R&D Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total QRE (%)</TableCell>
+                <TableCell sx={styles.tableHeadCell}>FTE Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Subcon Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>FTE QRE Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Subcon QRE Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total QRE Expense</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -110,46 +108,78 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.accountingYear ? `FY ${+(info?.accountingYear) - 1}-${info?.accountingYear.slice(-2)}` : ""}
                 </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.qrePercentage?.toFixed(2).toLocaleString('en-US') || ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
+                  {info?.fteCost ? formatCurrency(info?.fteCost, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
+                  {info?.subconCost ? formatCurrency(info?.subconCost, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
+                  {info?.fteQRE ? formatCurrency(info?.fteQRE, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
+                  {info?.subconQRE ? formatCurrency(info?.subconQRE, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.totalQRE ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
               </TableRow>
             </TableBody>
-            {/* <TableHead>
+            <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>
-                  FTE Expense
-                </TableCell>
-                <TableCell sx={styles.tableHeadCell}>
-                  Subcon Expense
-                </TableCell>
-                <TableCell sx={styles.tableHeadCell}>
-                  FTE QRE Expense
-                </TableCell>
-                <TableCell sx={styles.tableHeadCell}>
-                  Subcon QRE Expense
-                </TableCell>
-                <TableCell sx={styles.tableHeadCell}>
-                  Total QRE Expense
-                </TableCell>
+                <TableCell sx={styles.tableHeadCell}>R&D Credits</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Project Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Timesheet Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>FTE Expense Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Subcon Expense Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Last Updated By</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Last Updated Date</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Data Gathering</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Pending Data</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Notes</TableCell>
               </TableRow>
-            </TableHead> */}
-            {/* <TableBody>
+            </TableHead>
+            <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398" }}>
-                  {info?.fteCost ? formatCurrency(info?.fteCost, 'en-US') : ""}
+                <TableCell sx={styles.tableCell}>
+                  {info?.rndCredits ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398" }}>
-                  {info?.subconQRE ? formatCurrency(info?.subconQRE, 'en-US') : ""}
+                <TableCell sx={styles.tableCell}>
+                  {info?.projectStatus}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.fteQRE ? formatCurrency(info?.fteQRE, 'en-US') : ""}
+                <TableCell sx={styles.tableCell}>
+                  {info?.surveyStatus}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.subconQRE ? formatCurrency(info?.subconQRE, 'en-US') : ""}
+                <TableCell sx={styles.tableCell}>
+                  {info?.timesheetStatus}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.totalQRE ? formatCurrency(info?.totalQRE, 'en-US') : ""}
+                <TableCell sx={styles.tableCell}>
+                  {info?.FTEExpenseStatus}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.subconExpenseStatus}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.lastUpdatedBy}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.lastUpdatedDate}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.dataGathering}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.pendingData}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.notes}
                 </TableCell>
               </TableRow>
-            </TableBody> */}
+            </TableBody>
           </Table>
         </TableContainer>
       </Box>

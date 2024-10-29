@@ -17,7 +17,10 @@ import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import CaseSurveyFilters from "../../FilterComponents/CaseSurveyFilters";
 import { TimesheetContext } from "../../../context/TimesheetContext";
 import UploadModalForm from "./UploadModalForm";
-import { Edit, Send, UploadFile } from "@mui/icons-material";
+import { Edit, Info, Send, UploadFile } from "@mui/icons-material";
+import NavigationWithId from "../../Common/NavigationWithId";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { color } from "highcharts";
 
 
 const styles = {
@@ -122,8 +125,8 @@ const tableData = {
         "Project ID",
         "Project Name",
         "Project Code",
+        "Response Type",
         "Status",
-        // "Response Status",
         "Sent Date",
         "Response Date",
         "Reminder Sent Date",
@@ -144,6 +147,13 @@ const tableData = {
             rndExpense: "",
         },
     ],
+};
+
+const iconStyle = {
+    fontSize: "30px",
+    // color: "#FD5707",
+    color: "#9F9F9F",
+    mb: -2.5
 };
 
 const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
@@ -173,7 +183,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     const [purpose, setPurpose] = useState("");
     const [selectedSurveyType, setSelectedSurveyType] = useState("");
     const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
-    const [modalOpen, setModalOpen] = useState(false);
+    const [showUpdateSurveyModal, setShowUpdateSurveyModal] = useState(false);
 
     const getSurveySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
@@ -255,6 +265,11 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
 
     }, [showUpdateSpocModal])
 
+
+    useEffect(() => {
+
+    }, [showUpdateSurveyModal])
+
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
         if (Array.isArray(caseSurveysList)) {
@@ -279,10 +294,16 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         setShowUpdateSpocModal(true);
     };
 
+    const handleSurveyUploadClick = () => {
+        setShowUpdateSurveyModal(true);
+    };
+
     const handleSpocClose = () => {
         setShowUpdateSpocModal(false);
     }
-
+    const handleModalClose = () => {
+        setShowUpdateSurveyModal(false);
+    };
     const fetchAddedCaseProjects = async () => {
         setCaseProjects([]);
         try {
@@ -611,43 +632,29 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
 
     const handleFormSubmit = async (formData) => {
         const data = new FormData();
-
         const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/upload-surveys?caseId=${formData.caseId}`;
-
         formData?.files?.forEach((file) => {
             data.append("files", file);
         });
-
         toast.loading("Uploading survey...");
         try {
             const tokens = localStorage.getItem('tokens');
             const token_obj = JSON.parse(tokens);
-
             const response = await axios.post(apiUrl, data, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                     'Authorization': `Bearer ${token_obj?.accessToken}`
                 },
             });
-
-            setCaseSurveysList(response?.data?.data?.data);
-            setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
+            toast.dismiss();
             toast.success(response?.data?.message || "The files have been uploaded successfully and are currently in the processing queue.");
+            handleModalClose();
         } catch (error) {
             console.error("er", error);
             toast.dismiss();
             toast.error(error?.response?.data?.message || "Failed to upload survey.");
         }
     };
-
-    const handleSurveyUploadClick = (val) => {
-        setModalOpen(true);
-    };
-
-    const handleModalClose = () => {
-        setModalOpen(false);
-    };
-
     return (
         <>
 
@@ -731,6 +738,11 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                             }}
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
+                            <NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
+                                <Tooltip title="Upload Survey List">
+                                    <OpenInNewIcon sx={iconStyle} />
+                                </Tooltip>
+                            </NavigationWithId>
                             <Tooltip title="Upload Survey">
                                 <Button
                                     variant="contained"
@@ -840,7 +852,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                     <TablePagination
                         rowsPerPageOptions={[5, 10, 25]}
                         component="div"
-                        count={caseSurveysList.length}
+                        count={caseSurveysList?.length}
                         rowsPerPage={rowsPerPage}
                         page={page}
                         onPageChange={handleChangePage}
@@ -849,7 +861,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                 </Box>
             </Box>
             <UploadModalForm
-                open={modalOpen}
+                open={showUpdateSurveyModal}
                 handleClose={handleModalClose}
                 handleFormSubmit={handleFormSubmit}
                 type={"upload"}

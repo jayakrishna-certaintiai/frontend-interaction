@@ -55,6 +55,7 @@ import StraightIcon from '@mui/icons-material/Straight';
 const headerCellStyle = {
   fontSize: "12px",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
   whiteSpace: "nowrap",
   px: 0.5,
   py: 1,
