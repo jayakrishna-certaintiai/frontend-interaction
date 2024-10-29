@@ -1,4 +1,5 @@
 import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
+import { useLocation } from 'react-router-dom';
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -103,6 +104,7 @@ function ProjectsTableStack({ onApplyFilters,
   latestUpdateTime,
   getSelectedTab,
   projectsSheets }) {
+  const location = useLocation();
   const {
     projects,
     fetchProjects,
@@ -144,6 +146,17 @@ function ProjectsTableStack({ onApplyFilters,
     "All Projects": false,
     "Recently Viewed": false,
   });
+
+  useEffect(() => {
+    const queryParams = new URLSearchParams(location.search);
+    const tabName = queryParams.get("tabName");
+
+    if (tabName === "Uploaded Sheets") {
+      setSelectedTab("Uploaded Sheets");
+    } else {
+      setSelectedTab("All Projects");
+    }
+  }, [location.search]);
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
 

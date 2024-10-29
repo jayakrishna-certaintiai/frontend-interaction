@@ -20,6 +20,7 @@ import UploadModalForm from "./UploadModalForm";
 import { Edit, Info, Send, UploadFile } from "@mui/icons-material";
 import NavigationWithId from "../../Common/NavigationWithId";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { color } from "highcharts";
 
 
 const styles = {
@@ -148,7 +149,12 @@ const tableData = {
     ],
 };
 
-const iconStyle = { fontSize: "20px", color: "#9F9F9F" };
+const iconStyle = {
+    fontSize: "30px",
+    // color: "#FD5707",
+    color: "#9F9F9F",
+    mb: -2.5
+};
 
 const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getReminderStatusId, company }) => {
     const {
@@ -733,7 +739,9 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
                             <NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
-                                <OpenInNewIcon sx={iconStyle} />
+                                <Tooltip title="Upload Survey List">
+                                    <OpenInNewIcon sx={iconStyle} />
+                                </Tooltip>
                             </NavigationWithId>
                             <Tooltip title="Upload Survey">
                                 <Button
