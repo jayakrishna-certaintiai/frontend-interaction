@@ -60,10 +60,10 @@ const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdate
           <TableCell sx={{ ...cellStyle, borderLeft: "1px solid #ddd" }}>
             {row.sequence}
           </TableCell>
-          <TableCell sx={cellStyle}>
+          <TableCell sx={{...cellStyle, textAlign: "left"}}>
             {row.columnName || ""}
           </TableCell>
-          <TableCell sx={{ ...cellStyle, px: "0" }}>
+          <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
             {editMode ? (
               <TextField
                 variant="outlined"

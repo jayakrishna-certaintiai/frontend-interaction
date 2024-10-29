@@ -10,6 +10,7 @@ export const FilterListProvider = ({ children }) => {
   const [timesheetList, setTimesheetList] = useState([]);
   const [clientList, setClientList] = useState([]);
   const [contactList, setContactList] = useState([]);
+  const [caseList, setCaseList] = useState([]);
   const [userDetails, setUserDetails] = useState([]);
   const [userRolesList, setUserRolesList] = useState([]);
   const [workbenchList, setWorkbenchList] = useState([]);
@@ -63,8 +64,8 @@ export const FilterListProvider = ({ children }) => {
           )}/1/get-contacts`, Authorization_header()
         );
         setContactList(response?.data?.data?.list);
-      
-     
+
+
       } catch (error) {
         if (error?.response?.data?.logout === true) {
           logout();
@@ -152,12 +153,40 @@ export const FilterListProvider = ({ children }) => {
       console.error(error);
     }
   };
+  const fetchAccountList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1company/${localStorage.getItem("userid")}/get-company-list`, Authorization_header()
+      );
+      setClientList(response?.data?.data?.list);
+    } catch (error) {
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
+      console.error(error);
+    }
+  };
+  const fetchCaseList = async () => {
+    try {
+      const response = await axios.get(
+        `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases`, Authorization_header()
+      );
+      setCaseList(response?.data?.data?.list);
+    } catch (error) {
+      if (error?.response?.data?.logout === true) {
+        logout();
+      }
+      console.error(error);
+    }
+  };
 
   const parentFunction = () => {
     fetchTimesheetList();
     fetchClientList();
     fetchContactList();
     fetchUserDetails();
+    fetchAccountList();
+    fetchCaseList();
     // fetchUserRolesList();
     // fetchWorkbenchList();
     fetchDocumentList();
@@ -172,10 +201,13 @@ export const FilterListProvider = ({ children }) => {
         fetchClientList,
         clientList,
         fetchContactList,
+        fetchAccountList,
         contactList,
+        caseList,
         fetchUserDetails,
         userDetails,
         userRolesList,
+        fetchCaseList,
         // fetchUserRolesList,
         setWorkbenchList,
         workbenchList,

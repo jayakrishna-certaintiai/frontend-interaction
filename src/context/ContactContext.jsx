@@ -36,15 +36,35 @@ export const ContactProvider = ({ children }) => {
   const { logout } = useAuthContext();
 
   useEffect(() => {
-    getContactData();
+    fetchContactData();
   }, [sortParams]);
 
   const triggerContactClearFilters = () => {
     setClearContactFilterCounter((prevCounter) => prevCounter + 1);
   };
 
-  const getEmployeeSortParams = ({ sortField, sortOrder }) => {
+  // columns: ["Name", "Employee ID", "Employement Type", "Employee Title", "Account"],
 
+  const getEmployeeSortParams = ({ sortField, sortOrder }) => {
+    switch (sortField) {
+      case "Name":
+        sortField = "name";
+        break;
+      case "Employee ID":
+        sortField = "employeeId";
+        break;
+      case "Employement Type":
+        sortField = "employementType";
+        break;
+      case "Employee Title":
+        sortField = "employeeTitle";
+        break;
+      case "Account":
+        sortField = "companyName";
+        break;
+      default:
+        sortField = null;
+    }
     setSortPrams({ sortField, sortOrder });
   }
 
@@ -62,6 +82,7 @@ export const ContactProvider = ({ children }) => {
     if (contactFilterOptions.phones && contactFilterOptions.phones.length > 0)
       queryParams.append("phones", JSON.stringify(contactFilterOptions.phones));
     currentState === "Recently Viewed" && queryParams.append("recentlyViewed", true);
+
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);
@@ -104,10 +125,12 @@ export const ContactProvider = ({ children }) => {
     if (options.employeeTitles && options.employeeTitles.length > 0)
       queryParams.append("employeeTitles", JSON.stringify(options.employeeTitles));
 
-    if (options.phones && options.phones.length > 0)
-      queryParams.append("phones", JSON.stringify(options.phones));
-    sortParams?.sortField && queryParams.append("sortField", sortParams?.sortField);
-    sortParams?.sortOrder && queryParams.append("sortOrder", sortParams?.sortOrder);
+    if (options.employementTypes && options.employementTypes.length > 0)
+      queryParams.append("employementTypes", JSON.stringify(options.employementTypes));
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams?.sortOrder);
+    }
 
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);

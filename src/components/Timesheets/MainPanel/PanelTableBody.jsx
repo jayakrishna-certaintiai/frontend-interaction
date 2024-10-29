@@ -45,13 +45,19 @@ function PanelTableBody({ filledRows }) {
                   : "white",
             }}
           >
-            <TableCell sx={cellStyle}>
-              {formattedDateOnly(row?.taskDate) || ""}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", }}>
+              {row?.projectId ? (
+                <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
+                  <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectCode}</span>
+                </Tooltip>
+              ) : (
+                ""
+              )}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", }}>
               {row?.projectId ? (
                 <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
-                  <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectId}</span>
+                  <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectName}</span>
                 </Tooltip>
               ) : (
                 ""
@@ -72,17 +78,13 @@ function PanelTableBody({ filledRows }) {
                 row?.taskDescription || ""
               )}
             </TableCell>
-            <ContactTableCell
-              id={row?.contactId}
-              name={
-                row?.firstName && row?.lastName
-                  ? row?.firstName + " " + row?.lastName
-                  : ""
-              }
-            />
             <TableCell sx={cellStyle}>
-              {row?.taskClassification || ""}
+              {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
+            <TableCell sx={cellStyle}>{row?.name}</TableCell>
+            {/* <TableCell sx={cellStyle}>
+              {row?.taskClassification || ""}
+            </TableCell> */}
             <TableCell sx={{ ...currencyCellStyle, color: "#FD5707" }}>
               {row?.taskHourlyRate && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.taskHourlyRate
@@ -100,7 +102,7 @@ function PanelTableBody({ filledRows }) {
               {row?.RnDExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
               {row?.RnDExpense ? parseFloat(row?.RnDExpense)?.toFixed(2) : ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
+            {/* <TableCell sx={cellStyle}>{row?.createdBy || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.createdTime) || ""}
             </TableCell>
@@ -108,7 +110,7 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {FormatDatetime(row?.modifiedTime) || ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398" }}>{row?.taskId || ""}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398" }}>{row?.taskId || ""}</TableCell> */}
           </TableRow>
         ))}
       </TableBody>

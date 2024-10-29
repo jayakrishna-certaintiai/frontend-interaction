@@ -4,7 +4,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { Box, Button, Tooltip, Typography } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useMemo, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { GoDownload } from "react-icons/go";
 import { BaseURL } from "../../constants/Baseurl";
@@ -12,9 +12,10 @@ import { PortfolioContext } from "../../context/PortfolioContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import ContactModal from "../Contacts/ContactModal";
 import AddNoteModal from "../Projects/AddNoteModal";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import NewInteractionModal from "./NewInteractionModal";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { Add } from "@mui/icons-material";
 // import NewInteractionModal from "../Activity/NewInteractionModal";
 
 const theme = createTheme({
@@ -47,8 +48,13 @@ const styles = {
     textTransform: "capitalize",
   },
   appleSpan: {
-    fontSize: "13px",
+    fontSize: "17px",
     color: "#00A398",
+  },
+  appleSpan2: {
+    fontSize: "20px",
+    color: "#FD5707",
+    padding: 10,
   },
   appleIncTypography: {
     display: "flex",
@@ -72,18 +78,41 @@ const styles = {
   buttonGroup: {
     display: "flex",
     alignItems: "center",
-    mt: -3,
+    mt: -0,
     p: 1,
+    borderRadius: "20px"
   },
   buttonStyle: {
     textTransform: "capitalize",
-    borderRadius: "20px",
+    borderRadius: "10px",
+    height: "2.2em",
     backgroundColor: "#00A398",
     mr: 2,
     "&:hover": {
       backgroundColor: "#00A398",
     },
     whiteSpace: "nowrap",
+  },
+  buttonStyle2: {
+    width: "0.5em",
+    height: "2.5em",
+    fontSize: "12px",
+    minWidth: "unset",
+    // padding: "10px 20px !important",
+    textTransform: "capitalize",
+    borderRadius: "10px",
+    backgroundColor: "#00A398",
+    mr: 1.5,
+    "&:hover": {
+      backgroundColor: "#00A398",
+    },
+    whiteSpace: "nowrap",
+  },
+  addIconStyle: {
+    fontSize: "25px",
+    fontWeight: "bold",
+    strokeWidth: "10px",
+    color: "#FFFFFF",
   },
   goDownloadIcon: {
     color: "white",
@@ -97,10 +126,30 @@ const styles = {
     color: "#FD5707",
     marginRight: "5px",
   },
+
+  itemBox: (isSelected) => ({
+    // display: "flex",
+    // flexDirection: "column",
+    // p: 1,
+    // backgroundColor: isSelected ? "rgba(0, 163, 152, 0.1)" : "white",
+    // borderBottom: "1px solid #E4E4E4",
+    // cursor: "pointer",
+  }),
+  companyTypography: {
+    fontWeight: 600,
+  },
+  detailBox: {
+    justifyContent: "space-between",
+    display: "flex",
+  },
+  detailText: {
+    fontSize: "13px",
+  },
 };
 
 function InfoboxHeader({
   head,
+  head1,
   page,
   projectId,
   comId,
@@ -108,6 +157,7 @@ function InfoboxHeader({
   relatedTo,
   relationName,
   relationId,
+  data, fieldMapping, onItemSelected
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
@@ -216,21 +266,64 @@ function InfoboxHeader({
     navigate(`/portfolios`);
   };
 
+  const [searchParams] = useSearchParams();
+  const companyId = searchParams.get("companyId");
+
+  // Calculate the initial index with useMemo
+  const initialIndex = useMemo(() => {
+    return data?.findIndex((item) => item?.companyId === companyId) ?? 0;
+  }, [data, companyId]);
+
+  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+
+  useEffect(() => {
+    setSelectedIndex(initialIndex);
+  }, [initialIndex]);
+
+  const handleSelect = (index) => {
+    setSelectedIndex(index);
+  };
+
+  useEffect(() => {
+    if (data && data?.length > 0 && selectedIndex >= 0 && onItemSelected) {
+      onItemSelected(data[selectedIndex]);
+    }
+  }, [selectedIndex, onItemSelected, data]);
+
   return (
     <>
+      {data?.map((item, index) => (
+        <Box
+          sx={styles.itemBox(selectedIndex === index)}
+          key={index}
+          onClick={() => handleSelect(index)}
+        >
+          {/* <Typography sx={styles.companyTypography}>
+            {item[fieldMapping.Field0] || ""}
+          </Typography>
+          <Box sx={styles.detailBox}>
+            <span style={styles.detailText}>
+              {item[fieldMapping.Field1] || ""}
+            </span>
+            <span style={styles.detailText}>
+              {item[fieldMapping.Field2] || ""}
+            </span>
+          </Box> */}
+        </Box>
+      ))}
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.companyTypography}>
-            {page === "companies" ? "Accounts" : page}{" "}
-            <ChevronRightIcon sx={{ fontSize: "17px" }} />
-            <span style={styles.appleSpan}>{head}</span>
-          </Typography>
-          <Typography sx={{ ...styles.appleIncTypography, color: "#00A398" }}>
-            {projectId && (
-              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
-            )}
-            {head}
-            {/* <ThemeProvider theme={theme}>
+            {/* {page === "companies" ? "Accounts" : page}{" "} */}
+            {/* <ChevronRightIcon sx={{ fontSize: "17px" }} /> */}
+            <span style={styles.appleSpan}>{head} {" "}<ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /></span>
+
+            <span style={styles.appleSpan2}>
+              {projectId && (
+                <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+              )}
+              {head1}
+              {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
                 <Tooltip
@@ -241,7 +334,25 @@ function InfoboxHeader({
                 </Tooltip>
               )}
             </ThemeProvider> */}
+            </span>
           </Typography>
+          {/* <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
+            {projectId && (
+              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+            )}
+            {head1}
+            <ThemeProvider theme={theme}>
+
+              {page === "companies" && (
+                <Tooltip
+                  title="Portfolio"
+                  onClick={() => RedirectToPortfolio(data)}
+                >
+                  <BusinessCenterIcon sx={styles.lanIcon} />
+                </Tooltip>
+              )}
+            </ThemeProvider>
+          </Typography> */}
         </Box>
         <Box sx={styles.buttonGroup}>
           {/* {page === "projects" && (
@@ -251,13 +362,15 @@ function InfoboxHeader({
           )} */}
           {useHasAccessToFeature("F033", "P000000007") &&
             page === "companies" && (
-              <Button
-                variant="contained"
-                sx={styles.buttonStyle}
-                onClick={() => setModalOpen(!modalOpen)}
-              >
-                <AddIcon /> New Employee
-              </Button>
+              <Tooltip title="New Employee">
+                <Button
+                  variant="contained"
+                  sx={styles.buttonStyle2}
+                  onClick={() => setModalOpen(!modalOpen)}
+                >
+                  <Add style={styles.addIconStyle} />
+                </Button>
+              </Tooltip>
             )}
           {useHasAccessToFeature("F033", "P000000007") &&
             (page === "companies" || page === "projects") && (

@@ -7,6 +7,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ProjectTableCell from '../../Common/ProjectTableCell';
 import { Link } from "react-router-dom";
 import FormatDatetime from '../../../utils/helper/FormatDatetime';
+import DataProjectTableCell from '../../Common/DataProjectTableCell';
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -42,15 +43,20 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                                 <OpenInNewIcon sx={iconStyle} />
                             </NavigationWithId>
                         </TableCell>}
-                        <ProjectTableCell
+                        <DataProjectTableCell
                             id={row?.projectId}
-                            name={`${row?.projectCode}`}
+                            name={`${row?.projectId}`}
                         />
                         <ProjectTableCell
                             id={row?.projectId}
                             name={`${row?.ProjectName}`}
                         />
+                        <DataProjectTableCell
+                            id={row?.projectId}
+                            name={`${row?.projectCode}`}
+                        />
                         <TableCell sx={cellStyle}>
+
                             {row?.Status
                                 ? row?.Status
                                     .toLowerCase()
@@ -58,7 +64,7 @@ const CaseSummaryListing = ({ rowData, handleShowSummaryListing, getTechnicalSum
                                     .trim()
                                 : ""}
                         </TableCell>
-                      
+
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.GeneratedOn) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.GeneratedBy}</TableCell>
                     </TableRow>

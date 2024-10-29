@@ -84,24 +84,6 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 <TableCell sx={styles.tableHeadCell}>
                   R&D Expense
                 </TableCell>
-                {/* {useHasAccessToFeature("F018", "P000000003") ? (
-                  <TableCell
-                    sx={{
-                      ...styles.tableHeadCell,
-                      color: "#FD5707",
-                      display: "flex",
-                      alignItems: "center",
-                      cursor: "pointer",
-                    }}
-                    onClick={() => handleClick("Timesheets")}
-                  >
-                    Uncertain Hours <ChevronRightIcon sx={styles.iconStyle} />
-                  </TableCell>
-                ) : (
-                  <TableCell sx={styles.tableHeadCell}>
-                    Uncertain Hours
-                  </TableCell>
-                )} */}
                 <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
@@ -130,6 +112,44 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 </TableCell>
               </TableRow>
             </TableBody>
+            {/* <TableHead>
+              <TableRow>
+                <TableCell sx={styles.tableHeadCell}>
+                  FTE Expense
+                </TableCell>
+                <TableCell sx={styles.tableHeadCell}>
+                  Subcon Expense
+                </TableCell>
+                <TableCell sx={styles.tableHeadCell}>
+                  FTE QRE Expense
+                </TableCell>
+                <TableCell sx={styles.tableHeadCell}>
+                  Subcon QRE Expense
+                </TableCell>
+                <TableCell sx={styles.tableHeadCell}>
+                  Total QRE Expense
+                </TableCell>
+              </TableRow>
+            </TableHead> */}
+            {/* <TableBody>
+              <TableRow sx={styles.tableRow}>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398" }}>
+                  {info?.fteCost ? formatCurrency(info?.fteCost, 'en-US') : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398" }}>
+                  {info?.subconQRE ? formatCurrency(info?.subconQRE, 'en-US') : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.fteQRE ? formatCurrency(info?.fteQRE, 'en-US') : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.subconQRE ? formatCurrency(info?.subconQRE, 'en-US') : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.totalQRE ? formatCurrency(info?.totalQRE, 'en-US') : ""}
+                </TableCell>
+              </TableRow>
+            </TableBody> */}
           </Table>
         </TableContainer>
       </Box>

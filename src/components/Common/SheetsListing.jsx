@@ -4,6 +4,7 @@ import TableHeader from './TableHeader'
 import TimesheetTableBody from '../Timesheets/TimesheetTableBody';
 import CommonTableBody from './CommonTableBody';
 import CustomPagination from './CustomPagination';
+import TableHeaderNonSort from './TableHeaderNonSort';
 
 const tableData = {
     columns: ["Sheet ID", "Sheet Name", "Account Name", "Uploaded By", "Uploaded On", "Status", "Acceptance"],
@@ -67,8 +68,7 @@ const SheetsListing = ({ page, projectsSheets, itemsPerPage }) => {
         <>
             <TableContainer>
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                    <TableHeader tableData={tableData} />
-
+                    <TableHeaderNonSort tableData={tableData} />
                     <CommonTableBody data={sheetsToShow} currentPage={currentPage} itemsPerPage={itemsPerPage} page={page} />
                 </Table>
             </TableContainer>

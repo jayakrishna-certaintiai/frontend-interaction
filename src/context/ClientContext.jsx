@@ -14,8 +14,11 @@ export const ClientProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
+  const [selectedCompany, setSelectedCompany] = useState(null);
   const [clientFilters, setClientFilters] = useState({
     billingCountry: [],
+    companyId: [],
+    company: [],
     emails: [],
     phones: [],
     projectsCount: [0, null],
@@ -31,6 +34,11 @@ export const ClientProvider = ({ children }) => {
   const { logout } = useAuthContext();
   const [clientFilterFields, setClientFilterFields] = useState("");
   const [clientSortFields, setClientSortFields] = useState("");
+  const [detailedCompany, setDetailedCompany] = useState(null);
+
+
+  // const companyId = selectedCompany?.companyId;
+
 
   useEffect(() => {
 
@@ -42,9 +50,39 @@ export const ClientProvider = ({ children }) => {
   };
 
   const getAccountsSortParams = ({ sortField, sortOrder }) => {
-
+    switch (sortField) {
+      case "Account Name":
+        sortField = "companyName";
+        break;
+      case "Account ID":
+        sortField = "companyIdentifier";
+        break;
+      case "Total Projects":
+        sortField = "totalProjects";
+        break;
+      case "Billing Country":
+        sortField = "billingCountry";
+        break;
+      case "Auto Send Interaction":
+        sortField = "autoSendInteractions";
+        break;
+      case "Total Expense":
+        sortField = "totalExpense";
+        break;
+      case "Total R&D Expense":
+        sortField = "totalRnDExpense";
+        break;
+      case "Primary Contact":
+        sortField = "primaryContact";
+        break;
+      case "Phone":
+        sortField = "phone";
+        break;
+      case "Email Address":
+        sortField = "email";
+        break;
+    }
     setSortPrams({
-
       sortOrder: sortOrder,
       sortField: sortField,
     });
@@ -83,6 +121,8 @@ export const ClientProvider = ({ children }) => {
 
   const getClientData = async () => {
     const queryParams = new URLSearchParams();
+    if (!Array.isArray(clientFilterOptions?.companyId) && clientFilterOptions?.companyId || clientFilters?.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(clientFilters?.companyId || clientFilters?.companyId));
     if (clientFilterOptions.sendInteractions != null) {
       queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
     }
@@ -135,6 +175,8 @@ export const ClientProvider = ({ children }) => {
     setClientFilterOptions(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
+    if (options.companyId && options.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
     if (options.sendInteractions != null) {
       queryParams.append("sendInteractions", options.sendInteractions);
     }
@@ -150,17 +192,17 @@ export const ClientProvider = ({ children }) => {
     if (options.primaryContacts && Array?.isArray(options.primaryContacts) && options.primaryContacts.length > 0) {
       queryParams.append("primaryContacts", JSON.stringify(options.primaryContacts));
     }
-    if (options.minProjectsCount != null && options.minProjectsCount > 1)
+    if (options.minProjectsCount != null && options.minProjectsCount > 0)
       queryParams.append("minTotalProjects", options.minProjectsCount);
     if (options.maxProjectsCount != null)
       queryParams.append("maxTotalProjects", options.maxProjectsCount);
 
-    if (options.minTotalExpense != null && options.minTotalExpense > 1)
+    if (options.minTotalExpense != null && options.minTotalExpense > 0)
       queryParams.append("minTotalExpense", options.minTotalExpense);
     if (options.maxTotalExpense != null)
       queryParams.append("maxTotalExpense", options.maxTotalExpense);
 
-    if (options.minTotalRnDExpense != null && options.minTotalRnDExpense > 1)
+    if (options.minTotalRnDExpense != null && options.minTotalRnDExpense > 0)
       queryParams.append("minTotalRnDExpense", options.minTotalRnDExpense);
     if (options.maxTotalRnDExpense != null)
       queryParams.append("maxTotalRnDExpense", options.maxTotalRnDExpense);
@@ -199,14 +241,42 @@ export const ClientProvider = ({ children }) => {
   };
 
 
+  const companyId = selectedCompany?.companyId;
+  const fetchCompanyDetails = async () => {
+    const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
+      "userid"
+    )}/${companyId}/get-company-details`;
+    const config = {
+      headers: { Authorization: `Bearer ${getAccessToken()}` },
+    };
+
+    try {
+      const response = await axios.get(url, config);
+      const singleCompany = response?.data?.data;
+      setDetailedCompany(singleCompany);
+    } catch (error) {
+      console.error("Error fetching company details: ", error);
+      throw error;
+    }
+  };
+
+  const handleSelectedItem = (selectedItemData) => {
+
+    setSelectedCompany(selectedItemData);
+  };
+
+
+
   const contextValue = {
     clientData,
     loading,
     error,
+    getClientData,
     fetchClientData,
     applySort,
     isClientFilterApplied,
     setIsClientFilterApplied,
+    fetchCompanyDetails,
     clearClientFilterTrigger,
     clientFilters,
     setClientFilters,
@@ -216,6 +286,9 @@ export const ClientProvider = ({ children }) => {
     getAccountsSortParams,
     clientFilterFields,
     clientSortFields,
+    handleSelectedItem,
+    selectedCompany,
+    detailedCompany
   };
 
   return (

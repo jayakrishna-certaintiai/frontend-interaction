@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -108,14 +108,14 @@ function Documents(page, onApplyFilters) {
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);  // Only manage the drawer's open/close state here
+    setDrawerOpen(!drawerOpen);
     if (!drawerOpen) {
-      setFilterPanelOpen(true);  // Ensure the filter panel is opened when the drawer is opened
+      setFilterPanelOpen(true);
     }
   };
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
-    setDrawerOpen(false);  // Always close the drawer when the filter panel is closed
+    setDrawerOpen(false);
   };
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
@@ -208,16 +208,21 @@ function Documents(page, onApplyFilters) {
   useEffect(() => {
     if (documents) {
       const filteredData = documents?.filter(
-        (task) =>
-          task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          formattedDate(task?.createdTime)
-            ?.toLowerCase()
-            ?.includes(search?.toLowerCase())
+        (task) => {
+          return task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rd_score?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            formattedDate(task?.createdTime)
+              ?.toLowerCase()
+              ?.includes(search?.toLowerCase())
+        }
       );
       setFilteredRows(filteredData);
       setCurrentPage(1);
@@ -269,6 +274,18 @@ function Documents(page, onApplyFilters) {
   const isUpload = useHasAccessToFeature("F029", "P000000002");
   const isSearch = useHasAccessToFeature("F029", "P000000009");
 
+  const countActiveFilters = () => {
+    let count = 0;
+
+    if (docFilterState?.company?.length > 0 && docFilterState.company[0] !== "ALL") count += 1;
+    if (docFilterState?.documentType?.length > 0) count += 1;
+    if (docFilterState?.status?.some(phone => phone !== "")) count += 1;
+    if (Array.isArray(docFilterState.uploadedBy) && docFilterState.uploadedBy.some(u => u !== "")) {
+      count += 1;
+    }
+    return count;
+  };
+
   return (
     <>
       <Box
@@ -315,18 +332,38 @@ function Documents(page, onApplyFilters) {
               docType={documentType}
               page="document"
             />
+            <CustomPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              changePage={handleChangePage}
+              changeItemsPerPage={handleChangeItemsPerPage}
+              minRows={20}
+            />
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "7px", marginTop: "-2px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
-                  <HiFilter
-                    style={{
-                      ...styleConstants.filterDownloadStyle,
-                      marginTop: "-80px",
+                  <Badge
+                    badgeContent={countActiveFilters()}
+                    color="error"
+                    overlap="circular"
+                    sx={{
                       zIndex: 2,
-                      marginRight: "-10px"
+                      marginRight: "0px",
+                      '& .MuiBadge-badge': {
+                        minWidth: '10px',
+                        height: '16px',
+                        fontSize: '10px',
+                        paddingLeft: '5',
+                        transform: 'translate(25%, -25%)',
+                        backgroundColor: '#FD5707',
+                      },
                     }}
-                    onClick={handleFilterClick}
-                  />
+                  >
+                    <HiFilter
+                      style={styleConstants.filterDownloadStyle}
+                      onClick={handleFilterClick}
+                    />
+                  </Badge>
                 )}
               </Box>
               <Drawer
@@ -368,13 +405,13 @@ function Documents(page, onApplyFilters) {
                   <DocumentsTableBody data={currentData} />
                 </Table>
               </TableContainer>
-              <CustomPagination
+              {/* <CustomPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 changePage={handleChangePage}
                 changeItemsPerPage={handleChangeItemsPerPage}
                 minRows={20}
-              />
+              /> */}
             </Box>
           </Paper>
         )}

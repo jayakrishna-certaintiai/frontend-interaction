@@ -18,6 +18,7 @@ import MapperContext from '../../context/MapperContext';
 import EditIcon from "@mui/icons-material/Edit";
 import MiniTableHeader from '../Common/MiniTableHeader';
 import ProjectsMapperTableBody from './ProjectsMapperTableBody';
+import MiniTableHeader2 from '../Common/MiniTableHeader2';
 
 const styles = {
   upperBox: {
@@ -213,7 +214,7 @@ const ProjectsMapper = ({ companyId, selectedTab }) => {
           <>
             <TableContainer sx={styles.tableContainer}>
               <Table>
-                <MiniTableHeader
+                <MiniTableHeader2
                   tableData={{
                     columns: ["Sr.No", "Attributes", "Sheet Columns", "Active"],
                     rows: [],

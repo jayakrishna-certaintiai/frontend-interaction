@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -24,15 +24,21 @@ import ProjectsFilters from "./ProjectsFilters";
 
 const tableData = {
   columns: [
-    "Project Name",
     "Project ID",
+    "Project Name",
     "Account",
     "Fiscal Year",
     "SPOC Name",
     "SPOC Email",
-    "Total Expense",
+    "Total Project Expense",
     "R&D Expense",
-    "R&D Potential (%)"
+    "R&D Potential (%)",
+    // "FTE Expense",
+    // "Subcon Expense",
+    // "QRE FTE  ",
+    // "QRE Subcon",
+    // "Total QRE Expense",
+    // "Survey Status",
   ],
 };
 
@@ -83,7 +89,6 @@ const styleConstants = {
 
 
 function ProjectsTableStack({ onApplyFilters,
-  appliedFilters,
   page,
   documentType = "",
   data,
@@ -134,9 +139,9 @@ function ProjectsTableStack({ onApplyFilters,
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
 
-  // const appliedFilters = {
-  //   company: projectFilterState.company,
-  // };
+  const appliedFilters = {
+    company: projectFilterState.company,
+  };
 
   const clearFilters = () => {
     if (page === "project") {
@@ -145,9 +150,8 @@ function ProjectsTableStack({ onApplyFilters,
         spocName: [],
         spockEmail: [],
         accountingYear: [],
-        accYear: "",
-        company: "",
-        project: "",
+        accYear: [],
+        company: [],
         totalExpense: [0, null],
         rndExpense: [0, null],
         rndPotential: [0, null],
@@ -161,7 +165,7 @@ function ProjectsTableStack({ onApplyFilters,
   let projectsOptions;
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyIds?.length > 0 ||
+      projectFilterState.company?.length > 0 ||
       projectFilterState.spocName?.length > 0 ||
       projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
@@ -172,7 +176,7 @@ function ProjectsTableStack({ onApplyFilters,
     if (shouldFetchWithFiltersProjects) {
       projectsOptions = {
         ...(projectFilterState.companyId?.length > 0 && {
-          companyId: projectFilterState.companyId,
+          companyIds: projectFilterState.companyId,
         }),
         ...(projectFilterState.spocName?.length > 0 && {
           spocName: projectFilterState.spocName,
@@ -249,17 +253,6 @@ function ProjectsTableStack({ onApplyFilters,
     }
   }
 
-  // const appliedFilters = {
-  //   Clients: projectFilterState.company,
-  //   Projects: projectFilterState.project,
-  //   AccountingYear: projectFilterState.accYear,
-  //   MinTotalExpense: projectFilterState.totalExpense[0],
-  //   MaxTotalExpense: projectFilterState.totalExpense[1],
-  //   MinRnDExpense: projectFilterState.rndExpense[0],
-  //   MaxRnDExpense: projectFilterState.rndExpense[1],
-  //   MinRnDPotential: projectFilterState.rndPotential[0],
-  //   MaxRnDPotential: projectFilterState.rndPotential[1],
-  // };
 
   const filterSpocProjects = () => {
 
@@ -283,7 +276,7 @@ function ProjectsTableStack({ onApplyFilters,
 
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
-      projectFilterState.companyId?.length > 0 ||
+      projectFilterState.companyIds?.length > 0 ||
       projectFilterState.spocName?.length > 0 ||
       projectFilterState.spocEmail?.length > 0 ||
       projectFilterState.accountingYear?.length > 0 ||
@@ -294,7 +287,7 @@ function ProjectsTableStack({ onApplyFilters,
     if (shouldFetchWithFiltersProjects) {
       let options = {
         ...(projectFilterState.companyId?.length > 0 && {
-          companyIds: projectFilterState.companyId,
+          client: projectFilterState.companyId,
         }),
         ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
@@ -334,7 +327,8 @@ function ProjectsTableStack({ onApplyFilters,
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
     } else {
-      toast.error("Please select at least one filter.");
+      // toast.error("Please select at least one filter.");
+      fetchProjects(filters);
     }
   };
 
@@ -349,7 +343,7 @@ function ProjectsTableStack({ onApplyFilters,
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
     // setMinRows(items)
-    setCurrentPageProjects(1); // Reset to first page when items per page changes
+    setCurrentPageProjects(1);
   };
 
   const currentData = filteredRows?.slice(
@@ -358,7 +352,7 @@ function ProjectsTableStack({ onApplyFilters,
   );
 
   while (currentData?.length < itemsPerPage) {
-    currentData?.push({}); // Push an empty object or a placeholder object
+    currentData?.push({});
   }
 
   const handleUploadClick = () => {
@@ -398,22 +392,25 @@ function ProjectsTableStack({ onApplyFilters,
   useEffect(() => {
     if (projects) {
       const filteredData = projects?.filter(
-        (task) =>
-          task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-          task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.rndpotential?.toString?.toLowerCase()?.includes(search?.toLocaleLowerCase()));
+        (task) => {
+          return task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rndpotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task?.accountingYear?.toString()?.includes(search?.toLowerCase());
+        })
 
       setFilteredRows(filteredData);
       setCurrentPageProjects(1);
@@ -543,22 +540,56 @@ function ProjectsTableStack({ onApplyFilters,
     setFilterPanelOpen(false);
     setTimeout(() => {
       setDrawerOpen(false);
-      setFilterClicked(false);  // Reset the table movement after drawer closes
-    }, 0);  // Timeout to match the drawer's closing transition duration
+      setFilterClicked(false);
+    }, 0);
   };
 
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
   };
 
+  const countActiveFilters = () => {
+    let count = 0;
+    if (projectFilterState?.company?.length > 0) count += 1;
+    if (projectFilterState?.accYear?.length > 0) count += 1;
+    if (Array.isArray(projectFilterState?.spocName)) {
+      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
+        count += 1;
+      }
+    }
+    if (Array.isArray(projectFilterState?.spocEmail)) {
+      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
+        count += 1;
+      }
+    }
+    if (Array.isArray(projectFilterState?.totalExpense)) {
+      if (projectFilterState.totalExpense.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+    if (Array.isArray(projectFilterState?.rndExpense)) {
+      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
+        count += 1;
+      }
+    }
+    if (Array.isArray(projectFilterState?.rndPotential)) {
+      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
+        count += 1;
+      }
+    }
+
+    return count;
+  };
+
+
+
   return (
     <>
       {drawerOpen && <div style={styleConstants.overlay} />}
-
       <Box
         sx={{
-          opacity: drawerOpen ? 15 : 1,  // Dim the background when the drawer is open
-          transition: 'opacity 0.3s ease-in-out',  // Smooth transition
+          opacity: drawerOpen ? 15 : 1,
+          transition: 'opacity 0.3s ease-in-out',
         }}
       >
         <Box>
@@ -569,7 +600,7 @@ function ProjectsTableStack({ onApplyFilters,
             pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
           }
           btnName={"New Project"}
-          btnName2={"Update SPOC"}
+          btnName2={"SPOC"}
           btnName3={"Upload"}
           page={"project"}
           data={projects}
@@ -605,18 +636,38 @@ function ProjectsTableStack({ onApplyFilters,
           handleClose={handleModalClose}
           fetchProjectData={fetchProjects}
         />
+        <CustomPagination
+          currentPage={currentPageProjects}
+          totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
+          changePage={handleChangePage}
+          changeItemsPerPage={handleChangeItemsPerPage}
+          minRows={20}
+        />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "7px", marginTop: "-20px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
-              <HiFilter
-                style={{
-                  ...styleConstants.filterDownloadStyle,
-                  marginTop: "-80px", // Adjust this value to give it more margin on top
+              <Badge
+                badgeContent={countActiveFilters()}
+                color="error"
+                overlap="circular"
+                sx={{
                   zIndex: 2,
-                  marginRight: "-10px"
+                  marginRight: "0px",
+                  '& .MuiBadge-badge': {
+                    minWidth: '10px',
+                    height: '16px',
+                    fontSize: '10px',
+                    paddingLeft: '5',
+                    transform: 'translate(25%, -25%)',
+                    backgroundColor: '#FD5707',
+                  },
                 }}
-                onClick={handleFilterClick}
-              />
+              >
+                <HiFilter
+                  style={styleConstants.filterDownloadStyle}
+                  onClick={handleFilterClick}
+                />
+              </Badge>
             )}
           </Box>
           <Drawer
@@ -678,7 +729,7 @@ function ProjectsTableStack({ onApplyFilters,
                 <CircularProgress sx={{ color: "#00A398" }} />
               </div>
             )}
- 
+
             {currentData?.length === 0 && (
               <div
                 style={{
@@ -695,13 +746,13 @@ function ProjectsTableStack({ onApplyFilters,
         </Box>
         {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
       </Box>
-      <CustomPagination
+      {/* <CustomPagination
         currentPage={currentPageProjects}
         totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
         changePage={handleChangePage}
         changeItemsPerPage={handleChangeItemsPerPage}
         minRows={20}
-      />
+      /> */}
       <Toaster />
     </>
   );

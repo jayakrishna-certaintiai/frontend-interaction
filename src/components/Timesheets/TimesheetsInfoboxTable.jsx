@@ -43,21 +43,25 @@ function TimesheetInfoboxTable({ info }) {
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>Month</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Account</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Month</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Uploaded On</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Uploaded By</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>
-                  {info?.month?.substring(0, 3) + " " + info?.year}
-                </TableCell>
                 <CompanyTableCell
                   id={info?.companyId}
                   name={info?.companyName}
                 />
+                <TableCell sx={styles.tableCell}>
+                  {info?.accountingYear ? `FY ${+(info?.accountingYear) - 1}-${info?.accountingYear.slice(-2)}` : ""}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.month?.substring(0, 3) + " " + info?.year}
+                </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {formattedDate(info?.uploadedOn)}
                 </TableCell>

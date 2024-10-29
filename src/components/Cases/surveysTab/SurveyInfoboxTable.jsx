@@ -1,4 +1,3 @@
-
 import {
     Box,
     Table,
@@ -8,24 +7,27 @@ import {
     TableHead,
     TableRow,
 } from "@mui/material";
-import React, { useState } from "react";
-// import { formattedDate } from "../../utils/helper/FormatDatetime";
-// import { CaseContext } from "../../context/CaseContext";
+import React from "react";
 
 const styles = {
     boxStyle: {
         p: 0.5,
         borderTop: "1px solid #E4E4E4",
+        borderTopLeftRadius: "10px",
+        ml: -1
+
     },
     tableStyle: {
         minWidth: 650,
+        borderTopLeftRadius: "20px",
+        borderLeft: "1px solid #E4E4E4",
     },
     tableHeadCell: {
         border: "none",
         paddingBottom: 0,
         fontWeight: 600,
         fontSize: "13px",
-        textAlign: "center"
+        textAlign: "center",
     },
     tableHeadCell2: {
         border: "none",
@@ -60,12 +62,6 @@ const styles = {
 };
 
 function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
-    // const { caseSurveyDetails } = React.useContext(CaseContext);
-    const [modalOpen, setModalOpen] = useState(false);
-
-    const handleModalClose = () => {
-        setModalOpen(false);
-    };
     const totalResponses = caseSurveyDetails?.totalResponsesReceived || 0;
     const totalSurveys = caseSurveyDetails?.totalSurveysSent || 100;
 
@@ -87,8 +83,8 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
                         <TableBody>
                             <TableRow sx={styles.tableRow}>
 
-                                <TableCell sx={{...styles.tableCell, cursor: "pointer"}} onClick={() => {
-                                    if (caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false && caseSurveyDetails?.totalSurveysSent ) {
+                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
+                                    if (caseSurveyDetails?.totalSurveysSent !== undefined && caseSurveyDetails?.totalSurveysSent !== null && caseSurveyDetails?.totalSurveysSent !== NaN && caseSurveyDetails?.totalSurveysSent !== false && caseSurveyDetails?.totalSurveysSent) {
                                         handleSelectedSurveyType("Sent")
                                     } else {
                                         handleSelectedSurveyType("");
@@ -99,8 +95,8 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
                                 <TableCell sx={{ ...styles.tableCell }}>
                                     {caseSurveyDetails?.totalSurveysNotSent !== undefined && caseSurveyDetails?.totalSurveysNotSent !== null && caseSurveyDetails?.totalSurveysNotSent !== NaN && caseSurveyDetails?.totalSurveysNotSent !== false ? caseSurveyDetails?.totalSurveysNotSent : ""}
                                 </TableCell>
-                                <TableCell sx={{...styles.tableCell, cursor: "pointer"}} onClick={() => {
-                                    if(caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false && caseSurveyDetails?.totalResponsesReceived) {
+                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
+                                    if (caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false && caseSurveyDetails?.totalResponsesReceived) {
                                         handleSelectedSurveyType("Response Received");
                                     } else {
                                         handleSelectedSurveyType("");
@@ -109,7 +105,7 @@ function SurveyInfoboxTable({ caseSurveyDetails, handleSelectedSurveyType }) {
 
                                     {caseSurveyDetails?.totalResponsesReceived !== undefined && caseSurveyDetails?.totalResponsesReceived !== null && caseSurveyDetails?.totalResponsesReceived !== NaN && caseSurveyDetails?.totalResponsesReceived !== false ? caseSurveyDetails?.totalResponsesReceived : ""}
                                 </TableCell>
-                                <TableCell sx={{...styles.tableCell, cursor: "pointer"}} onClick={() => {
+                                <TableCell sx={{ ...styles.tableCell, cursor: "pointer" }} onClick={() => {
                                     if (caseSurveyDetails?.totalRemindersSent !== undefined && caseSurveyDetails?.totalRemindersSent !== null && caseSurveyDetails?.totalRemindersSent !== NaN && caseSurveyDetails?.totalRemindersSent !== false && caseSurveyDetails?.totalRemindersSent) {
                                         handleSelectedSurveyType("Reminder Sent");
                                     } else {
