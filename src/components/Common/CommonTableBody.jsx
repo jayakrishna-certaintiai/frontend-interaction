@@ -34,9 +34,24 @@ const CommonTableBody = ({ data, currentPage, itemsPerPage }) => {
             ) : ""}
           </TableCell>
           <CompanyTableCell id={row?.companyId} name={row?.companyName || ""} />
+          <TableCell sx={{ ...styles.cellStyle, color: "#FD5707" }}>
+            {row?.sheetType
+              ? row?.sheetType
+                .toLowerCase()
+                .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                .trim()
+              : ""}
+          </TableCell>
           <TableCell sx={{ ...styles.cellStyle }}>{row?.uploadedBy || ""}</TableCell>
           <TableCell sx={{ ...styles.cellStyle }}>{FormatDatetime(row?.uploadedOn) || ""}</TableCell>
-          <TableCell sx={{ ...styles.cellStyle }}>{row?.status || ""}</TableCell>
+          <TableCell sx={{ ...styles.cellStyle }}>
+            {row?.status
+              ? row?.status
+                .toLowerCase()
+                .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                .trim()
+              : ""}
+          </TableCell>
           <TableCell sx={{ ...styles.cellStyle }}>{row && `${row.acceptedrecords || ""} ${row.acceptedrecords ? `of` : ""} ${row.totalrecords || ""}`}</TableCell>
         </TableRow>
       ))}
