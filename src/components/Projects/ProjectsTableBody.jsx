@@ -79,20 +79,20 @@ const ProjectsTableBody = ({ data }) => {
             <TableCell sx={currencyCellStyle}>
               {row?.TotalExpense ? formatCurrency(row?.TotalExpense, "en-US", row?.currency || "USD") : ""}
             </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
+              {row?.rndExpense !== null & row?.rndExpense !== undefined ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
+            </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
+            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
               {row?.qrePercentage !== null & row?.qrePercentage !== undefined
                 ? parseFloat(row?.qrePercentage).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
-              {row?.rndExpense !== null & row?.rndExpense !== undefined ? formatCurrency(row?.rndExpense, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
+            </TableCell> */}
+            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
               {row?.fteCost ? formatCurrency(row?.fteCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
@@ -136,7 +136,7 @@ const ProjectsTableBody = ({ data }) => {
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.notes}
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

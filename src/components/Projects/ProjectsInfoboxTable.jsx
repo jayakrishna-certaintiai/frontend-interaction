@@ -79,12 +79,12 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total QRE (%)</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>Total QRE (%)</TableCell>
                 <TableCell sx={styles.tableHeadCell}>FTE Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Subcon Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell}>FTE QRE Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Subcon QRE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total QRE Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total QRE Expense</TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -108,7 +108,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.accountingYear ? `FY ${+(info?.accountingYear) - 1}-${info?.accountingYear.slice(-2)}` : ""}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                {/* <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.qrePercentage?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
@@ -125,10 +125,10 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                 </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.totalQRE ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
+                </TableCell> */}
               </TableRow>
             </TableBody>
-            <TableHead>
+            {/* <TableHead>
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>R&D Credits</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project Status</TableCell>
@@ -179,7 +179,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol }) {
                   {info?.notes}
                 </TableCell>
               </TableRow>
-            </TableBody>
+            </TableBody> */}
           </Table>
         </TableContainer>
       </Box>
