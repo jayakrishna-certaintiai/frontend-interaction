@@ -318,9 +318,10 @@ function ProjectsTableStack({ onApplyFilters,
         }),
       };
       fetchProjects(options);
-    } else {
-      fetchProjects();
-    }
+    } 
+    // else {
+    //   // fetchProjects();
+    // }
   }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
