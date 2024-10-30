@@ -33,12 +33,33 @@ const tableData = {
     "Total Project Expense",
     "R&D Expense",
     "R&D Potential (%)",
-    // "FTE Expense",
-    // "Subcon Expense",
-    // "QRE FTE  ",
-    // "QRE Subcon",
-    // "Total QRE Expense",
-    // "Survey Status",
+    "Survey Status",
+    "Claims Status",
+    "Final Review Status",
+    "Financial Summary Status",
+    "FTE Expense Status",
+    "Subcon Expense Status",
+    "Last Updated By",
+    "Last Updated Time",
+    "Technical Interview Status",
+    "Technical Summary Status",
+    "Total Hours",
+    "Total QRE (%)",
+    "FTE Expense",
+    "Subcon Expense",
+    "FTE QRE Expense",
+    "Subcon QRE Expense",
+    "Total QRE Expense",
+    "R&D Credits",
+    "Project Status",
+    "Data Gethering",
+    "Pending Data",
+    "Timesheet Status",
+    "FTE Expense Status",
+    "SubCon Expense Status",
+    "Last Updated By",
+    "Last Updated Date",
+    "Notes",
   ],
 };
 
@@ -138,28 +159,8 @@ function ProjectsTableStack({ onApplyFilters,
   });
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
-
   const appliedFilters = {
     company: projectFilterState.company,
-  };
-
-  const clearFilters = () => {
-    if (page === "project") {
-      setProjectFilterState({
-        companyId: [],
-        spocName: [],
-        spockEmail: [],
-        accountingYear: [],
-        accYear: [],
-        company: [],
-        totalExpense: [0, null],
-        rndExpense: [0, null],
-        rndPotential: [0, null],
-      });
-      onApplyFilters({});
-      triggerProjectClearFilters();
-      setIsProjectFilterApplied(false);
-    }
   };
 
   let projectsOptions;
@@ -318,7 +319,7 @@ function ProjectsTableStack({ onApplyFilters,
         }),
       };
       fetchProjects(options);
-    } 
+    }
     // else {
     //   // fetchProjects();
     // }
@@ -715,6 +716,7 @@ function ProjectsTableStack({ onApplyFilters,
                 data={currentData}
                 currentPage={currentPageProjects}
                 itemsPerPage={itemsPerPage}
+                companyId={projectFilterState?.companyId}
               />
               }
             </Table>

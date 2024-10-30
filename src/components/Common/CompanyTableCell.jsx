@@ -134,7 +134,7 @@ const CompanyTableCell = ({ id, name, sCase }) => {
   const handleClick = (e, id, sCase) => {
     e.stopPropagation();
     handleSelectedItem(sCase);
-    fetchCompanyDetails(sCase.companyId);
+    fetchCompanyDetails(sCase?.companyId);
     (async () => {
       await postRecentlyViewed(id, "company");
       navigate(`/accounts/info?companyId=${encodeURIComponent(id)}`);

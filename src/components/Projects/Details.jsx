@@ -141,55 +141,52 @@ function Details({
   const handleEditClick = async () => {
     let newErrors = {};
 
+    // Validate required fields
     if (!editedValues.projectName.trim())
       newErrors.projectName = "Project Name is required";
     if (!editedValues.companyId.trim())
       newErrors.companyId = "Account is required";
 
+    // If there are errors, set them and return
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
-    } else {
-      if (editMode) {
-        toast.promise(
-          (async () => {
-            try {
-              const response = await axios.put(
-                `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${data?.companyId
-                }/${data?.projectId}/edit-project`,
-                editedValues
-              );
+    }
 
-              if (response.data.success) {
-                setErrors({});
-                fetchData();
-              }
-              return response;
-            } catch (error) {
-              console.error("Error updating data:", error);
-              throw error.response
-                ? error.response
-                : new Error("Network or server error");
-            } finally {
+    // If editMode is true, perform the edit operation
+    if (editMode) {
+      toast.promise(
+        (async () => {
+          const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${data?.companyId}/${data?.projectId}/edit-project`;
+          try {
+            const response = await axios.get(url, editedValues, Authorization_header());
+            if (response.data.success) {
               setErrors({});
-              setEditMode(false);
+              fetchData();
             }
-          })(),
-          {
-            loading: "Editing project details...",
-            success: (response) =>
-              response.data.message || "Project details edited successfully",
-            error: (response) =>
-              response.data.error.message ||
-              "Failed to editing project details.",
+            return response;
+          } catch (error) {
+            console.error("Error updating data:", error);
+            throw error.response
+              ? error.response.data
+              : new Error("Network or server error");
+          } finally {
+            setErrors({});
+            setEditMode(false);
           }
-        );
-      } else {
-        setEditMode(true);
-      }
+        })(),
+        {
+          loading: "Editing project details...",
+          success: (response) =>
+            response.data.message || "Project details edited successfully",
+          error: (response) =>
+            response.data.error?.message || "Failed to edit project details.",
+        }
+      );
+    } else {
+      setEditMode(true);
     }
   };
-
   const handleSaveMilestones = async (newMilestones) => {
     for (const milestone of newMilestones) {
       try {
