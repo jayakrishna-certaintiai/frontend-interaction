@@ -4,16 +4,11 @@ import {
   TableHead,
   TableRow,
   IconButton,
-  Tooltip,
 } from "@mui/material";
-import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { ClientContext } from "../../context/ClientContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { CaseContext } from "../../context/CaseContext";
-import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
-import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import StraightIcon from '@mui/icons-material/Straight';
 import { ContactContext } from "../../context/ContactContext";
 
@@ -39,9 +34,8 @@ const headerRowStyle = {
   borderLeft: "1px solid #E4E4E4",
 };
 
-// Define colors
-const activeColor = "#404040"; // Darker color for active arrow
-const inactiveColor = "#ccc"; // Lighter color for inactive arrow
+const activeColor = "#404040";
+const inactiveColor = "#ccc";
 
 function TableHeader({ tableData, tableData2, page }) {
   const [sortField, setSortField] = useState(null);

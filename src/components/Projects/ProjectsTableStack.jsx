@@ -1,4 +1,5 @@
 import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
+import { useLocation } from 'react-router-dom';
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -19,7 +20,6 @@ import ProjectsAddModal from "./ProjectsAddModal";
 import SheetsListing from "../Common/SheetsListing";
 import { SheetsContext } from "../../context/SheetsContext";
 import { HiFilter } from "react-icons/hi";
-import AccountFilters from "../Companies/AccountFilters";
 import ProjectsFilters from "./ProjectsFilters";
 
 const tableData = {
@@ -28,17 +28,28 @@ const tableData = {
     "Project Name",
     "Account",
     "Fiscal Year",
+    "Survey Status",
     "SPOC Name",
     "SPOC Email",
     "Total Project Expense",
     "R&D Expense",
     "R&D Potential (%)",
+    // "Total QRE (%)",
     // "FTE Expense",
     // "Subcon Expense",
-    // "QRE FTE  ",
-    // "QRE Subcon",
+    // "FTE QRE Expense",
+    // "Subcon QRE Expense",
     // "Total QRE Expense",
-    // "Survey Status",
+    // "R&D Credits",
+    // "Project Status",
+    // "Data Gethering",
+    // "Pending Data",
+    // "Timesheet Status",
+    // "FTE Expense Status",
+    // "SubCon Expense Status",
+    // "Last Updated By",
+    // "Last Updated Date",
+    // "Notes",
   ],
 };
 
@@ -67,7 +78,6 @@ const styles = {
     },
   },
 }
-const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -91,10 +101,10 @@ const styleConstants = {
 function ProjectsTableStack({ onApplyFilters,
   page,
   documentType = "",
-  data,
   latestUpdateTime,
   getSelectedTab,
   projectsSheets }) {
+  const location = useLocation();
   const {
     projects,
     fetchProjects,
@@ -136,6 +146,17 @@ function ProjectsTableStack({ onApplyFilters,
     "All Projects": false,
     "Recently Viewed": false,
   });
+
+  useEffect(() => {
+    const queryParams = new URLSearchParams(location.search);
+    const tabName = queryParams.get("tabName");
+
+    if (tabName === "Uploaded Sheets") {
+      setSelectedTab("Uploaded Sheets");
+    } else {
+      setSelectedTab("All Projects");
+    }
+  }, [location.search]);
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
 
@@ -680,7 +701,6 @@ function ProjectsTableStack({ onApplyFilters,
             }}
             variant="persistent"
           >
-            {/* <AccountFilters /> */}
             {filterPanelOpen && (
               <ProjectsFilters
                 handleClose={handleFilterPanelClose}
@@ -693,13 +713,10 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </Drawer>
         </Box>
-        {/** Add the projects upload modal Open here **/}
         <Box
           sx={{
             flexGrow: 1,
             marginLeft: drawerOpen ? '300px' : '0',
-            // maxHeight: "82vh",
-            // overflowY: "auto",
           }}
         >
           {selectedTab === "All Projects" && <TableContainer

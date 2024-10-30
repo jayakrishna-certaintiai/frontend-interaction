@@ -10,8 +10,9 @@ import { Authorization_header } from '../../utils/helper/Constant';
 
 const styles = {
     buttonStyle: {
-        mr: 1,
+        mr: 4,
         ml: 14,
+        mb: -3,
         borderRadius: "20px",
         textTransform: "capitalize",
         backgroundColor: "#9F9F9F",
@@ -27,6 +28,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
     const [surveySentOn, setSurveySentOn] = useState(null);
     const [surveyStatus, setSurveyStatus] = useState(null);
     const [surveyResponseDate, setSurveyResponseDate] = useState(null);
+    const [lastReminderDate, setLastReminderDate] = useState(null);
     const [questionAnswer, setQuestionAnswer] = useState([]);
     const [surveyCode, setSurveyCode] = useState(null);
     const [projectId, setProjectId] = useState(null);
@@ -51,6 +53,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 setSurveySentOn(surveyDetails?.sendOn);
                 setSurveyStatus(surveyDetails?.status);
                 setSurveyResponseDate(surveyDetails?.responseDate);
+                setLastReminderDate(surveyDetails?.lastReminderDate);
                 setSurveyCode(surveyDetails?.surveyCode);
                 setProjectId(surveyDetails?.projectId);
                 setProjectName(surveyDetails?.projectName);
@@ -88,6 +91,11 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
         }
     }
 
+    const formattedReminderDate = lastReminderDate?.replace(/Z$/, "");
+    const formattedResponseDate = surveyResponseDate?.replace(/Z$/, "");
+    const formattedSentDate = surveySentOn?.replace(/Z$/, "");
+
+
     return (
         loading ? (
             <TypographyDemo />
@@ -95,7 +103,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
             <>
                 <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
                     <Box sx={{ margin: "10px 0" }}>
-                        <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "2.5rem", marginBottom: "2.5rem" }} > <span onClick={handleShowSurveyDetails} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} > Surveys</span>{">"}{surveyCode}</Typography>
+                        <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1rem", marginBottom: "0.5rem" }} > <span onClick={handleShowSurveyDetails} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'} > Surveys</span>{">"}{surveyCode}</Typography>
                     </Box>
                     <Box>
                         {surveyStatus?.toLowerCase() !== "revoked" && <Button sx={{ ...styles.buttonStyle, backgroundColor: '#29B1A8' }} onClick={handleSendReminder}>Send Reminder</Button>}
@@ -103,12 +111,16 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 </Box>
                 <Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
-                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent to - <span style={{ color: "#29B1A8" }}> {surveySentTo} </span></Typography>
-                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Status - <span style={{ color: "#29B1A8" }}>{surveyStatus}</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Last Reminder Sent On - <span style={{ color: "#29B1A8" }}>{formattedReminderDate}</span></Typography>
                     </Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
-                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent on - <span style={{ color: "#29B1A8" }}>{surveySentOn}</span></Typography>
-                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Responded Date - <span style={{ color: "#29B1A8" }}>{surveyResponseDate}</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent to - <span style={{ color: "#29B1A8" }}> {surveySentTo} </span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Responded Date - <span style={{ color: "#29B1A8" }}>{formattedResponseDate}</span></Typography>
+                    </Box>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Status - <span style={{ color: "#29B1A8" }}>{surveyStatus}</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent on - <span style={{ color: "#29B1A8" }}>{formattedSentDate}</span></Typography>
                     </Box>
                 </Box>
                 <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
