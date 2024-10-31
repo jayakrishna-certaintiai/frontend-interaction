@@ -8,7 +8,6 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import { Padding } from "@mui/icons-material";
 
 const styles = {
   boxStyle: {
@@ -19,12 +18,10 @@ const styles = {
     minWidth: 650,
     p: 0,
     mt: -1,
-    // mb: -1
   },
   tableStyle1: {
     minWidth: 650,
     p: 0,
-    // mt: -3,
   },
   tableHeadCell: {
     border: "none",
@@ -33,6 +30,7 @@ const styles = {
     fontSize: "13px",
     textAlign: "left",
     padding: "12px 16px",
+    whiteSpace: "nowrap",
   },
   tableHeadCell2: {
     border: "none",
@@ -64,6 +62,15 @@ const styles = {
 };
 
 function CompanyInfoboxTable({ info }) {
+
+  const formatCurrency = (amount, locale = 'en-US', currencySymbol = 'USD') => {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currencySymbol,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  };
   return (
     <>
       <Box sx={styles.boxStyle}>
@@ -75,6 +82,12 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableHeadCell}>Primary Contact</TableCell>
                 <TableCell sx={styles.tableHeadCell}>No. of Projects</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>Total QRE (%)</TableCell>
+                <TableCell sx={styles.tableHeadCell}>FTE Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Subcon Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>FTE QRE Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Subcon QRE Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Total QRE Expense</TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -89,28 +102,72 @@ function CompanyInfoboxTable({ info }) {
                 <TableCell sx={styles.tableCell2}>
                   {info?.fiscalYear ? `FY ${+(info?.fiscalYear) - 1}-${info?.fiscalYear.slice(-2)}` : ""}
                 </TableCell>
+                {/* <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.qrePercentage?.toFixed(2).toLocaleString('en-US') || ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
+                  {info?.fteCost ? formatCurrency(info?.fteCost, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
+                  {info?.subconCost ? formatCurrency(info?.subconCost, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
+                  {info?.fteQRE ? formatCurrency(info?.fteQRE, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
+                  {info?.subconQRE ? formatCurrency(info?.subconQRE, "en-US", info?.currency || "USD") : ""}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.totalQRE ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
+                </TableCell> */}
               </TableRow>
             </TableBody>
-          </Table>
-          <Table sx={{ ...styles.tableStyle1, paddingLeft: "10px" }} aria-label="simple table">
             {/* <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell2}>QRE FTE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell2}>QRE Subcon Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell2}>QRE Total Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell2}>Industry</TableCell>
+                <TableCell sx={styles.tableHeadCell}>R&D Credits</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Project Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Timesheet Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>FTE Expense Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Subcon Expense Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Last Updated By</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Last Updated Date</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Data Gathering</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Pending Data</TableCell>
               </TableRow>
-            </TableHead> */}
-            {/* <TableBody>
+            </TableHead>
+            <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell1}>{info?.fteCost}</TableCell>
                 <TableCell sx={styles.tableCell}>
-                  {info?.subConCost}
+                  {info?.rndCredits ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell2}>
-                  {info?.totalProjectCost}
+                <TableCell sx={styles.tableCell}>
+                  {info?.projectStatus}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>{info?.industry}</TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.surveyStatus}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.timesheetStatus}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.FTEExpenseStatus}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.subconExpenseStatus}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.lastUpdatedBy}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.lastUpdatedDate}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.dataGathering}
+                </TableCell>
+                <TableCell sx={styles.tableCell}>
+                  {info?.pendingData}
+                </TableCell>
               </TableRow>
             </TableBody> */}
           </Table>

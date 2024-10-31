@@ -178,8 +178,8 @@ const CaseSurveyListing = ({ getReminderStatusId, fetchSurveyList, handleShowSur
                             id={row?.projectId}
                             name={`${row?.projectCode}`}
                         />
+                        <TableCell sx={cellStyle}>{row?.responseType || ""}</TableCell>
                         <TableCell sx={cellStyle}>{row?.status || ""}</TableCell>
-                        {/* <TableCell sx={cellStyle}>{row?.responseStatus || ""}</TableCell> */}
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sendDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.lastUpdated) || ""}</TableCell>
