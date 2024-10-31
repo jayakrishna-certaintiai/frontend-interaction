@@ -7,7 +7,7 @@ import CustomPagination from './CustomPagination';
 import TableHeaderNonSort from './TableHeaderNonSort';
 
 const tableData = {
-    columns: ["Sheet ID", "Sheet Name", "Account Name", "Uploaded By", "Uploaded On", "Status", "Acceptance"],
+    columns: ["Sheet ID", "Sheet Name", "Account Name", " Sheet Type", "Uploaded By", "Uploaded On", "Status", "Acceptance"],
     rows: [
         {
             sheetID: "SH_0001",

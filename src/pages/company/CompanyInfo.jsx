@@ -572,7 +572,7 @@ function CompanyInfo() {
           />
         </Box> */}
         {/* </Paper> */}
-        <Box sx={{ width: "110%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
+        <Box sx={{ width: "100%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
           <Paper
             sx={{
               borderRadius: "20px",
@@ -653,7 +653,7 @@ function CompanyInfo() {
                     latestUpdateTime={latestProjectUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-                    
+
                     callFetchFunction={callFetchProjectsFunction}
                     getProjectsFilterState={getProjectsFilterState}
                     getProjectsSortState={getProjectsSortState}

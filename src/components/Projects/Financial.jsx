@@ -83,10 +83,10 @@ function Financial({
             <InputBase
               type="text"
               sx={styles.inputBase}
-              // value={`${symbol} ${info?.TotalExpense?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || ""}`}
+              // value={`${symbol} ${info?.totalCosts?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || ""}`}
               value={
-                info?.TotalExpense !== undefined
-                  ? `${symbol} ${(+info.TotalExpense).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,")}`
+                info?.totalCosts !== undefined
+                  ? `${symbol} ${(+info.totalCosts).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,")}`
                   : `${symbol} 0.00`
               }
               disabled
@@ -98,8 +98,8 @@ function Financial({
               type="text"
               sx={styles.inputBase}
               value={
-                info?.rndExpense !== undefined
-                  ? `${symbol} ${(+info.rndExpense).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,")}`
+                info?.totalRnDCosts !== undefined
+                  ? `${symbol} ${(+info.totalRnDCosts).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, "$&,")}`
                   : `${symbol} 0.00`
               }
               disabled
