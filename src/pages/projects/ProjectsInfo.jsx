@@ -127,6 +127,9 @@ function ProjectsInfo() {
     setSelectedTab(SelectedTab || "Financial");
   }, [localStorage?.getItem("keys")])
 
+  console.log("details projectId", location);
+
+
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Name":

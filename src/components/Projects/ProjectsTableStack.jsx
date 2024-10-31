@@ -21,6 +21,7 @@ import { SheetsContext } from "../../context/SheetsContext";
 import { HiFilter } from "react-icons/hi";
 import AccountFilters from "../Companies/AccountFilters";
 import ProjectsFilters from "./ProjectsFilters";
+import { useLocation } from "react-router-dom";
 
 const tableData = {
   columns: [
@@ -30,36 +31,34 @@ const tableData = {
     "Fiscal Year",
     "SPOC Name",
     "SPOC Email",
-    "Total Project Expense",
-    "R&D Expense",
-    "R&D Potential (%)",
+    "Data Gathering",
+    "Pending Data",
+    "Project Status",
     "Survey Status",
-    "Claims Status",
-    "Final Review Status",
-    "Financial Summary Status",
-    "FTE Expense Status",
-    "Subcon Expense Status",
-    "Last Updated By",
-    "Last Updated Time",
+    "FTE Cost",
+    "Subcon Cost",
+    "Total Project Cost",
+    "Notes",
+    "R&D Potential",
+    "QRE FTE",
+    "QRE Subcon",
+    "Total QRE",
+    "R&D Credits",
+    "Timesheet Status",
+    "Employee Salary Status",
+    "Contractor Cost Status",
+    "Survey Last Follow Up Date",
+    "Survey Response Date",
     "Technical Interview Status",
     "Technical Summary Status",
-    "Total Hours",
-    "Total QRE (%)",
-    "FTE Expense",
-    "Subcon Expense",
-    "FTE QRE Expense",
-    "Subcon QRE Expense",
-    "Total QRE Expense",
-    "R&D Credits",
-    "Project Status",
-    "Data Gethering",
-    "Pending Data",
-    "Timesheet Status",
-    "FTE Expense Status",
-    "SubCon Expense Status",
-    "Last Updated By",
+    "Financial summary Status",
+    "Claims Form Status",
+    "Final Review Status",
+    // "Survey Response",
     "Last Updated Date",
-    "Notes",
+    "Last Updated By",
+    "Total Hours",
+
   ],
 };
 
@@ -118,14 +117,12 @@ function ProjectsTableStack({ onApplyFilters,
   projectsSheets }) {
   const {
     projects,
+    projectId,
     fetchProjects,
     projectFilterState,
     setCurrentState,
     currentState,
     loading,
-    setProjectFilterState,
-    triggerProjectClearFilters,
-    setIsProjectFilterApplied,
   } = useContext(ProjectContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -157,6 +154,8 @@ function ProjectsTableStack({ onApplyFilters,
     "All Projects": false,
     "Recently Viewed": false,
   });
+
+
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
   const appliedFilters = {
@@ -710,13 +709,14 @@ function ProjectsTableStack({ onApplyFilters,
               overflowY: "auto",
               borderTopLeftRadius: "20px",
             }}>
+
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHeader tableData={tableData} page="projects" />
               {!loading && <ProjectsTableBody
                 data={currentData}
                 currentPage={currentPageProjects}
                 itemsPerPage={itemsPerPage}
-                companyId={projectFilterState?.companyId}
+                projectId={projectId}
               />
               }
             </Table>

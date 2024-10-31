@@ -5,12 +5,14 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
+import { useLocation } from "react-router-dom";
 
 export const ProjectContext = createContext();
 
 export const ProjectProvider = ({ children }) => {
   const { pinnedObject } = usePinnedData();
   const [projects, setProjects] = useState([]);
+  const [projectId, setProjectId] = useState([]);
   const [projectFilterState, setProjectFilterState] = useState({
     caseId: [],
     companyId: [],
@@ -22,7 +24,12 @@ export const ProjectProvider = ({ children }) => {
     rndExpense: [0, null],
     rndPotential: [0, null],
     totalhours: [0, null],
+    projectId: [],
   });
+
+  console.log("ppproject", projects);
+  console.log("id", projectId);
+
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] = useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
@@ -30,6 +37,15 @@ export const ProjectProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
   );
+  // const [projectId, setProjectId] = useState("");
+
+  // const location = useLocation();
+  // const queryParams = new URLSearchParams(location.search);
+  // const ProjectId = queryParams.get('projectId');
+  // useEffect(() => {
+  //   setProjectId(ProjectId);
+  // }, [localStorage?.getItem("keys")]);
+
   const [timesheetProject, setTimesheetProject] = useState([]);
   const [loading, setLoading] = useState(false);
   const { logout } = useAuthContext();
@@ -40,6 +56,7 @@ export const ProjectProvider = ({ children }) => {
   const [projectSummaryData, setSummaryData] = useState([]);
   const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
+  console.log("llllll", projectsFilterOptions?.projectId);
   // const getProjectsSortParams = ({ sortField, sortOrder }) => {
   //   // switch(sortField) 
   //   // {
@@ -95,6 +112,7 @@ export const ProjectProvider = ({ children }) => {
 
   const triggerProjectClearFilters = () => {
     setProjectFilterState({
+      projectId: [],
       companyId: [],
       spocName: [],
       spocEmail: [],
@@ -151,6 +169,7 @@ export const ProjectProvider = ({ children }) => {
       toast.dismiss();
 
       setProjects(response?.data?.data?.list);
+      setProjectId(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
       setProjectsSortFields(response?.data?.data?.appliedSort);
       toast.success(response?.data?.message || "Succesfully fetched data");
@@ -252,6 +271,97 @@ export const ProjectProvider = ({ children }) => {
         JSON.stringify(options.spocName || projectFilterState.spocName)
       );
     }
+    console.log("ffffffffff", options?.spocEmail);
+    if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
+      queryParams.append(
+        "spocEmails",
+        JSON.stringify(options.spocEmail || projectFilterState.spocEmail)
+      );
+    }
+
+    if (options.minTotalExpense != null && options.minTotalExpense > 0) {
+      queryParams.append("minTotalExpense", options.minTotalExpense);
+    }
+
+    if (options.maxTotalExpense != null && options.maxTotalExpense) {
+      queryParams.append("maxTotalExpense", options.maxTotalExpense);
+    }
+
+    if (options.minRnDExpense != null && options.minRnDExpense > 0) {
+      queryParams.append("minRnDExpense", options.minRnDExpense);
+    }
+
+    if (options.maxRnDExpense != null && options.maxRnDExpense) {
+      queryParams.append("maxRnDExpense", options.maxRnDExpense);
+    }
+
+    if (options.minRnDPotential != null) {
+      queryParams.append("minRnDPotential", options.minRnDPotential);
+    }
+
+    if (options.maxRnDPotential != null) {
+      queryParams.append("maxRnDPotential", options.maxRnDPotential);
+    }
+    if (options?.sortField != null && options?.sortField) {
+      queryParams.append("sortField", options.sortField)
+    }
+    if (options?.sortOrder != null && options?.sortOrder) {
+      queryParams.append("sortOrder", options.sortOrder)
+    }
+    if (options?.timesheetId !== null && options?.timesheetId) {
+      queryParams.append("timesheetId", (options.timesheetId));
+    }
+    if (options?.projectId !== null && options?.projectId) {
+      queryParams.append("projectId", (options.projectId));
+    }
+
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams.sortOrder);
+    }
+
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+      "userid"
+    )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
+    setIsProjectFilterApplied(queryString);
+
+    try {
+      const response = await axios.get(url, Authorization_header());
+      setProjects(response?.data?.data?.list);
+      setProjectId(response?.data?.data?.list);
+      setProjectsFilterFields(response?.data?.data?.appliedFilter);
+      setProjectsSortFields(response?.data?.data?.appliedSort);
+      if (options?.timesheetId) {
+        setTimesheetProject(response?.data?.data?.list);
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      if (
+        error?.response?.data?.logout === true ||
+        error?.response?.data?.message === "session timed out"
+      ) {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+      console.error("Failed to fetch Projects:", error);
+    }
+  };
+
+  const fetchDropdown = async (options = {}) => {
+    setProjectFilterState(options);
+    setLoading(true);
+    const queryParams = new URLSearchParams();
+
+    if (options.companyId && options.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+    if (options.spocName || projectFilterState.spocName?.length > 0) {
+      queryParams.append(
+        "spocNames",
+        JSON.stringify(options.spocName || projectFilterState.spocName)
+      );
+    }
 
     if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
       queryParams.append(
@@ -297,11 +407,9 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams.sortOrder);
     }
-    
+
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-      "userid"
-    )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
+    const url = `${BaseURL}/api/v1/projects/get-project-field-options${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
 
     try {
@@ -583,6 +691,7 @@ export const ProjectProvider = ({ children }) => {
         queryParams.append("createdOnEndDate", (filters.createdOnEndDate));
       // if (filters.projectId && filters.projectId?.length > 0)
       //   queryParams.append("projectIdentifier", (filters.projectId));
+      console.log("yuuiio", filters?.projectId);
       const queryString = queryParams.toString();
       const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?projectIdentifier=${filters?.projectId}${queryString ? `&${queryString}` : ""}`, Authorization_header());
       setSummaryData(response?.data?.data || []);
@@ -592,6 +701,8 @@ export const ProjectProvider = ({ children }) => {
       console.error(error);
     }
   };
+
+
 
   useEffect(() => {
     getSummaryListing();
@@ -626,6 +737,7 @@ export const ProjectProvider = ({ children }) => {
     <ProjectContext.Provider
       value={{
         projects,
+        projectId,
         getProjects,
         projectSummaryData,
         getSummaryListing,
@@ -634,6 +746,7 @@ export const ProjectProvider = ({ children }) => {
         timesheetProject,
         getCaseProjects,
         fetchProjects,
+        fetchDropdown,
         fetchTimesheetProjects,
         fetchCaseProjects,
         getAccessToken,
