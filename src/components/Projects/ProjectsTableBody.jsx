@@ -1,20 +1,10 @@
-
-
-
 import {
-  TableBody,
-  TableCell,
-  TableRow,
-  TextField,
-  IconButton,
-  Menu,
-  MenuItem,
-  Dialog,
-  DialogActions,
+  TableBody, TableCell, TableRow, TextField, IconButton, Menu, MenuItem, Dialog,
+  DialogTitle,
   DialogContent,
   DialogContentText,
-  DialogTitle,
-  Button,
+  DialogActions,
+  Button
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
@@ -51,7 +41,7 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
+const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
   console.log("body", projectId);
 
   function formatCurrency(amount, locale, currency) {
@@ -71,19 +61,38 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
     return formattedAmount;
   };
   const [sDataGatheringAnchorEl, setSDataGatheringAnchorEl] = useState(null);
-  const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
-  const [confirmationAction, setConfirmationAction] = useState(null);
   const [surveyStatusAnchorEl, setSurveyStatusAnchorEl] = useState(null);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedValue, setSelectedValue] = useState('');
   const [surveyStatus, setSurveyStatus] = useState('');
   const [dataGathering, setDataGathering] = useState('');
+  const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
+  const [selectedMenuItem, setSelectedMenuItem] = useState(null);
+  const [selectedColumnName, setSelectedColumnName] = useState('');
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [editMode, setEditMode] = useState([]);
   const [options, setOptions] = useState([]);
-  const [anchorEl, setAnchorEl] = useState(null);
   const [menuAnchors, setMenuAnchors] = useState({});
   const [editedValues, setEditedValues] = useState({
     companyId: null,
+    projectName: null,
+    projectCode: null,
+    projectManagerId: null,
+    projectType: null,
+    projectPortfolio: null,
+    notes: null,
+    accountingYear: null,
+    startDate: null,
+    endDate: null,
+    plannedDuration: null,
+    actualStartDate: null,
+    actualEndDate: null,
+    actualDuration: null,
+    projectsIndustry: null,
+    natureofProject: null,
+    EmpBlendedRatePerHour: null,
+    successCriteria: null,
+    techStack: null,
+    projectStatus: null,
+    description: null,
     TotalExpense: null,
     s_data_gathering: null,
     surveyStatus: null,
@@ -92,6 +101,26 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
   useEffect(() => {
     setEditedValues({
       companyId: data?.companyId || null,
+      projectName: data?.projectName || null,
+      projectCode: data?.projectCode || null,
+      projectManagerId: data?.projectManagerId || null,
+      projectType: data?.projectType || null,
+      projectPortfolio: data?.projectPortfolio || null,
+      notes: data?.notes || null,
+      accountingYear: data?.accountingYear || null,
+      startDate: data?.startDate || null,
+      endDate: data?.endDate || null,
+      plannedDuration: data?.plannedDuration || null,
+      actualStartDate: data?.actualStartDate || null,
+      actualEndDate: data?.actualEndDate || null,
+      actualDuration: data?.actualDuration || null,
+      projectsIndustry: data?.projectsIndustry || null,
+      natureofProject: data?.natureofProject || null,
+      EmpBlendedRatePerHour: data?.EmpBlendedRatePerHour || null,
+      successCriteria: data?.successCriteria || null,
+      techStack: data?.techStack || null,
+      projectStatus: data?.projectStatus || null,
+      description: data?.description || null,
       TotalExpense: data?.TotalExpense || null,
       s_data_gathering: data?.s_data_gathering || null,
       surveyStatus: data?.surveyStatus || null,
@@ -117,20 +146,19 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
     }));
   };
 
-  const handleKeyDown = (e, rowIndex, columnName) => {
+  const handleKeyDown = async (e, rowIndex, columnName) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      setConfirmationAction(() => async () => {
-        // Similar to handleMenuItemSelect but for edited values
-        await handleMenuItemSelect(editedValues[columnName], columnName, projectId);
-        // Logic to exit edit mode...
-      });
-      setConfirmDialogOpen(true);
-    }
-  };
 
-  const handleMenuClose = (projectId) => {
-    setSDataGatheringAnchorEl(null);
+      // Get the current value being edited
+      const currentValue = editedValues[columnName];
+
+      // Call the API with the last entered value
+      await handleMenuItemSelect(currentValue, columnName, projectId);
+
+      // After the API call, exit edit mode for the current cell
+      setEditMode(prev => prev.filter(item => !(item.rowIndex === rowIndex && item.columnName === columnName)));
+    }
   };
 
   useEffect(() => {
@@ -236,7 +264,6 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
       }
     };
     fetchData();
-    // fetchProjects();
   }, []);
 
   const handleSDataGatheringClick = (event, projectId) => {
@@ -246,47 +273,51 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
     }));
   };
 
-  const handleSurveyStatusClick = (event) => {
-    setSurveyStatusAnchorEl(event.currentTarget);
+  const handleMenuItemClick = (value, columnName, projectId) => {
+    handleMenuClose(projectId);
+    setSelectedMenuItem(value);
+    setSelectedColumnName(columnName);
+    setSelectedProjectId(projectId);
+    setConfirmDialogOpen(true);
   };
 
-  // const handleMenuClose = (projectId) => {
-  //   setMenuAnchors((prev) => ({
-  //     ...prev,
-  //     [projectId]: null,
-  //   }));
-  // };
-  const handleMenuItemSelect = (value, columnName, projectId) => {
-    setConfirmDialogOpen(true);
-    setConfirmationAction(() => async () => {
-      try {
-        const queryParams = new URLSearchParams();
-        queryParams.append(columnName, value);
+  const handleMenuClose = (projectId) => {
+    setMenuAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+  };
 
-        const tokens = localStorage.getItem('tokens');
-        const token_obj = JSON.parse(tokens);
+  const handleConfirm = async () => {
+    await handleMenuItemSelect(selectedMenuItem, selectedColumnName, selectedProjectId);
+    setConfirmDialogOpen(false);
+    fetchProjects();
+  };
 
-        const queryString = queryParams.toString();
-        const response = await axios.put(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/edit-project${queryString ? `?${queryString}` : ""}`, {}, {
-          headers: { 'Authorization': `Bearer ${token_obj?.accessToken}` },
-        });
+  const handleMenuItemSelect = async (value, columnName, projectId) => {
+    try {
+      const queryParams = new URLSearchParams();
+      queryParams.append(columnName, value);
 
-        if (response?.data?.success) {
-          fetchData();
-          fetchProjects();
-        } else {
-          console.error("API call unsuccessful:", response?.data);
-        }
-      } catch (error) {
-        console.error('Error updating data:', error);
-      } finally {
-        setConfirmDialogOpen(false);
-        handleMenuClose(projectId);
-        setSDataGatheringAnchorEl(null);
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+
+      const queryString = queryParams.toString();
+      const response = await axios.put(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/edit-project${queryString ? `?${queryString}` : ""}`, {
+      }, {
+        headers: { 'Authorization': `Bearer ${token_obj?.accessToken}` },
+      });
+
+      if (response?.data?.success) {
+        // fetchProjects();
+      } else {
+        console.error("API call unsuccessful:", response?.data);
       }
-    });
-
-    setConfirmDialogOpen(true);
+    } catch (error) {
+      console.error('Error updating data:', error);
+    } finally {
+      handleMenuClose(projectId);
+    }
   };
 
   return (
@@ -309,26 +340,20 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_data_gathering || ""}
-              <IconButton onClick={(event) => setAnchorEl(event.currentTarget)}>
-                <ArrowDropDownIcon />
-              </IconButton>
+              {row.projectId && (
+                <IconButton onClick={(event) => handleSDataGatheringClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
               <Menu
-                anchorEl={anchorEl}
-                open={Boolean(anchorEl)}
-                onClose={handleMenuClose}
-                sx={{
-                  boxShadow: 'none',
-                  '& .MuiPaper-root': {
-                    boxShadow: "0px 3px 6px #0000001F",
-                  },
-                }}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-                transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                anchorEl={menuAnchors[row.projectId]}
+                open={Boolean(menuAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
               >
-                {options.map((option) => (
+                {options.map((option, index) => (
                   <MenuItem
                     key={option}
-                    onClick={() => handleMenuItemSelect(option, "s_data_gathering", row.projectId)}
+                    onClick={() => handleMenuItemClick(option, "s_data_gathering", row.projectId)}
                   >
                     {option}
                   </MenuItem>
@@ -344,41 +369,6 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
             <TableCell sx={currencyCellStyle}>
               {row?.surveyStatus}
             </TableCell>
-            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.surveyStatus || ""}
-              <IconButton onClick={handleSurveyStatusClick}>
-                <ArrowDropDownIcon />
-              </IconButton>
-              <Menu
-                anchorEl={surveyStatusAnchorEl}
-                open={Boolean(surveyStatusAnchorEl)}
-                onClose={handleMenuClose}
-                sx={{
-                  boxShadow: 'none',
-                  '& .MuiPaper-root': {
-                    boxShadow: "0px 3px 6px #0000001F",
-                  },
-                }}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-                transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-              >
-                {["Option A", "Option B", "Option C"].map((option, index, arr) => (
-                  <MenuItem key={option} onClick={() => handleMenuItemSelect(option, "surveyStatus")}
-                    sx={{
-                      borderBottom: index !== arr.length - 1 ? '1px solid #e0e0e0' : 'none',
-                      height: "2em",
-                      fontSize: "13px",
-                      padding: 1,
-                    }}
-                  >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
-            </TableCell> */}
-            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
-              {row?.s_fte_cost}
-            </TableCell> */}
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative" }}>
               {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") ? (
                 <TextField
@@ -504,17 +494,25 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
       </TableBody >
       <Dialog open={confirmDialogOpen} onClose={() => setConfirmDialogOpen(false)}>
         <DialogTitle>Confirm Action</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            Are you sure you want to proceed with this action?
+        <DialogContent sx={{ width: "36em", height: "3.5em" }}>
+          <DialogContentText sx={{ fontSize: "13px" }}>
+            Are you sure to update {" "}
+            <span style={{ color: "#FD5707" }}>{selectedColumnName}</span> as {" "}
+            <span style={{ color: "#00A398" }}>{selectedMenuItem}</span>?
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmDialogOpen(false)}>Cancel</Button>
-          <Button onClick={() => {
-            confirmationAction(); // Execute the action
-            setConfirmDialogOpen(false); // Close dialog
-          }}>Yes</Button>
+          <Button onClick={() => setConfirmDialogOpen(false)}
+            color="primary"
+            variant="contained"
+            sx={{ color: "white", backgroundColor: "#9F9F9F", "&:hover": { backgroundColor: "#9F9F9F" }, borderRadius: "20px", mr: 1.5, height: "2.5em", mb: 1, mt: -2 }}
+          >No</Button>
+          <Button onClick={handleConfirm}
+            color="primary"
+            variant="contained"
+            sx={{ color: "white", backgroundColor: "#00A398", "&:hover": { backgroundColor: "#00A398" }, borderRadius: "20px", mr: 2, height: "2.5em", mb: 1, mt: -2 }}
+            autoFocus
+          >Yes</Button>
         </DialogActions>
       </Dialog>
     </>
@@ -522,4 +520,3 @@ const ProjectsTableBody = ({ data, projectId, fetchData, fetchProjects }) => {
 }
 
 export default ProjectsTableBody;
-
