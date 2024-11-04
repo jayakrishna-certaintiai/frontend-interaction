@@ -147,7 +147,9 @@ export const ProjectProvider = ({ children }) => {
   }
 
   useEffect(() => {
-    getProjects();
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      getProjects();
+    }
   }, [sortParams])
 
   const ProjectSort = async ({ sortField, sortOrder }) => {
@@ -259,7 +261,7 @@ export const ProjectProvider = ({ children }) => {
     setProjectFilterState(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
-
+    console.log("options in projects context", options);
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
     if (options.spocName || projectFilterState.spocName?.length > 0) {
@@ -313,8 +315,7 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams.sortOrder);
     }
-
-
+    
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
       "userid"
