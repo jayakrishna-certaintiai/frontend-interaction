@@ -717,6 +717,7 @@ function ProjectsTableStack({ onApplyFilters,
                 currentPage={currentPageProjects}
                 itemsPerPage={itemsPerPage}
                 projectId={projectId}
+                fetchProjects={fetchProjects}
               />
               }
             </Table>
