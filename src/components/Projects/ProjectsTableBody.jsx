@@ -138,9 +138,18 @@ const ProjectsTableBody = ({ data, projectId, fetchData }) => {
   const handleKeyDown = async (e, rowIndex, columnName) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      await handleMenuItemSelect(rowIndex, columnName);
+
+      // Get the current value being edited
+      const currentValue = editedValues[columnName];
+
+      // Call the API with the last entered value
+      await handleMenuItemSelect(currentValue, columnName, projectId);
+
+      // After the API call, exit edit mode for the current cell
+      setEditMode(prev => prev.filter(item => !(item.rowIndex === rowIndex && item.columnName === columnName)));
     }
   };
+
   useEffect(() => {
     const fetchData = async () => {
       const response = {
@@ -279,10 +288,10 @@ const ProjectsTableBody = ({ data, projectId, fetchData }) => {
         headers: { 'Authorization': `Bearer ${token_obj?.accessToken}` },
       });
 
-      if (response.data.success) {
+      if (response?.data?.success) {
         fetchData();
       } else {
-        console.error("API call unsuccessful:", response.data);
+        console.error("API call unsuccessful:", response?.data);
       }
     } catch (error) {
       console.error('Error updating data:', error);
@@ -311,9 +320,11 @@ const ProjectsTableBody = ({ data, projectId, fetchData }) => {
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_data_gathering || ""}
-              <IconButton onClick={(event) => handleSDataGatheringClick(event, row.projectId)}>
-                <ArrowDropDownIcon />
-              </IconButton>
+              {row.projectId && ( // Conditionally render the IconButton
+                <IconButton onClick={(event) => handleSDataGatheringClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
               <Menu
                 anchorEl={menuAnchors[row.projectId]}
                 open={Boolean(menuAnchors[row.projectId])}
@@ -384,8 +395,27 @@ const ProjectsTableBody = ({ data, projectId, fetchData }) => {
                 ))}
               </Menu>
             </TableCell> */}
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
+            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
               {row?.s_fte_cost}
+            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative" }}>
+              {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") ? (
+                <TextField
+                  value={editedValues["s_fte_cost"] || ""}
+                  onChange={(event) => handleChange(event, "s_fte_cost")}
+                  onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_fte_cost")}
+                  variant="standard"
+                  autoFocus
+                  sx={{ flexGrow: 1 }}
+                />
+              ) : (
+                <span>{row?.s_fte_cost ? formatCurrency(row?.s_fte_cost, "en-US", row?.currency || "USD") : ""}</span>
+              )}
+              {!editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") && (
+                <IconButton onClick={() => handleEditClick(rowIndex, "s_fte_cost", row.s_fte_cost)} size="small">
+                  <EditIcon fontSize="small" />
+                </IconButton>
+              )}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
               {row?.s_subcon_cost}
@@ -488,93 +518,6 @@ const ProjectsTableBody = ({ data, projectId, fetchData }) => {
             <TableCell sx={currencyCellStyle}>
               {row?.s_total_hours}
             </TableCell>
-            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
-              {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "TotalExpense") ? (
-                <TextField
-                  value={editedValues["TotalExpense"] || ""}
-                  onChange={(event) => handleChange(event, "TotalExpense")}
-                  onKeyDown={(e) => handleKeyDown(e, rowIndex, "TotalExpense")}
-                  variant="standard"
-                  autoFocus
-                  sx={{ flexGrow: 1 }}
-                />
-              ) : (
-                <span>{row?.TotalExpense}</span>
-              )}
-              {row?.TotalExpense && !editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "TotalExpense") && (
-                <IconButton
-                  onClick={() => handleEditClick(rowIndex, "TotalExpense", row?.TotalExpense)}
-                  size="small"
-                  sx={{
-                    position: 'absolute',
-                    right: 25,
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                  }}
-                >
-                  <EditIcon fontSize="small" />
-                </IconButton>
-              )}
-            </TableCell> */}
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.surveyStatus
-                ? row.surveyStatus
-                  .toLowerCase()
-                  .split(' ')
-                  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                  .join(' ')
-                : ''}
-            </TableCell> */}
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.surveyStatus
-                ? row.surveyStatus
-                  .toLowerCase()
-                  .split(' ')
-                  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-                  .join(' ')
-                : ''}
-              {row?.surveyStatus && (
-                <>
-                  <IconButton onClick={handleClick}>
-                    <ArrowDropDownIcon />
-                  </IconButton>
-                  <Menu
-                    anchorEl={anchorEl}
-                    open={Boolean(anchorEl)}
-                    onClose={handleClose}
-                    sx={{
-                      boxShadow: 'none',
-                      '& .MuiPaper-root': {
-                        boxShadow: "0px 3px 6px #0000001F",
-                        ml: 6.5,
-                      },
-                    }}
-                    anchorOrigin={{
-                      vertical: 'bottom',
-                      horizontal: 'left',
-                    }}
-                    transformOrigin={{
-                      vertical: 'top',
-                      horizontal: 'right',
-                    }}
-                  >
-                    {['adfeweeerert', 'b', 'c'].map((option, index, arr) => (
-                      <MenuItem key={option} onClick={() => handleSelect(option)}
-                        sx={{
-                          borderBottom: index !== arr.length - 1 ? '1px solid #e0e0e0' : 'none',
-                          height: "2em",
-                          width: "6rem",
-                          fontSize: "13px",
-                          padding: 1
-                        }}
-                      >
-                        {option}
-                      </MenuItem>
-                    ))}
-                  </Menu>
-                </>
-              )}
-            </TableCell> */}
           </TableRow >
         ))}
       </TableBody >
