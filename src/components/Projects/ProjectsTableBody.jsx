@@ -42,8 +42,6 @@ const cellLinkStyle = {
 };
 
 const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
-  console.log("body", projectId);
-
   function formatCurrency(amount, locale, currency) {
     // Create a new Intl.NumberFormat instance
     const formatter = new Intl.NumberFormat(locale, {
@@ -149,14 +147,9 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
   const handleKeyDown = async (e, rowIndex, columnName) => {
     if (e.key === "Enter") {
       e.preventDefault();
-
-      // Get the current value being edited
       const currentValue = editedValues[columnName];
-
-      // Call the API with the last entered value
       await handleMenuItemSelect(currentValue, columnName, projectId);
-
-      // After the API call, exit edit mode for the current cell
+      fetchProjects();
       setEditMode(prev => prev.filter(item => !(item.rowIndex === rowIndex && item.columnName === columnName)));
     }
   };
@@ -296,6 +289,8 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
 
   const handleMenuItemSelect = async (value, columnName, projectId) => {
     try {
+      console.log("llllllllll0", projectId);
+
       const queryParams = new URLSearchParams();
       queryParams.append(columnName, value);
 
@@ -373,8 +368,8 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
               {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") ? (
                 <TextField
                   value={editedValues["s_fte_cost"] || ""}
-                  onChange={(event) => handleChange(event, "s_fte_cost")}
-                  onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_fte_cost")}
+                  onChange={(event) => handleChange(event, "s_fte_cost", row.projectId)}
+                  onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_fte_cost", row.projectId)}
                   variant="standard"
                   autoFocus
                   sx={{ flexGrow: 1 }}
@@ -383,7 +378,7 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
                 <span>{row?.s_fte_cost ? formatCurrency(row?.s_fte_cost, "en-US", row?.currency || "USD") : ""}</span>
               )}
               {!editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") && (
-                <IconButton onClick={() => handleEditClick(rowIndex, "s_fte_cost", row.s_fte_cost)} size="small">
+                <IconButton onClick={() => handleEditClick(rowIndex, "s_fte_cost", row.s_fte_cost, row.projectId)} size="small">
                   <EditIcon fontSize="small" />
                 </IconButton>
               )}

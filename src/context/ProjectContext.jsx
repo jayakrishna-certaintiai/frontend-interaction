@@ -27,8 +27,6 @@ export const ProjectProvider = ({ children }) => {
     projectId: [],
   });
 
-  console.log("ppproject", projects);
-  console.log("id", projectId);
 
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] = useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
@@ -56,7 +54,7 @@ export const ProjectProvider = ({ children }) => {
   const [projectSummaryData, setSummaryData] = useState([]);
   const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
-  console.log("llllll", projectsFilterOptions?.projectId);
+
   // const getProjectsSortParams = ({ sortField, sortOrder }) => {
   //   // switch(sortField) 
   //   // {
@@ -262,7 +260,7 @@ export const ProjectProvider = ({ children }) => {
     setProjectFilterState(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
-    console.log("options in projects context", options);
+
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
     if (options.spocName || projectFilterState.spocName?.length > 0) {
@@ -271,7 +269,7 @@ export const ProjectProvider = ({ children }) => {
         JSON.stringify(options.spocName || projectFilterState.spocName)
       );
     }
-    console.log("ffffffffff", options?.spocEmail);
+
     if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
       queryParams.append(
         "spocEmails",
@@ -691,7 +689,7 @@ export const ProjectProvider = ({ children }) => {
         queryParams.append("createdOnEndDate", (filters.createdOnEndDate));
       // if (filters.projectId && filters.projectId?.length > 0)
       //   queryParams.append("projectIdentifier", (filters.projectId));
-      console.log("yuuiio", filters?.projectId);
+
       const queryString = queryParams.toString();
       const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?projectIdentifier=${filters?.projectId}${queryString ? `&${queryString}` : ""}`, Authorization_header());
       setSummaryData(response?.data?.data || []);

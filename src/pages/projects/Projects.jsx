@@ -51,8 +51,6 @@ function Projects() {
   const [labelObj, setLabelObj] = useState(null);
   const { fetchProjectsSheets, projectsSheets } = useContext(SheetsContext);
   const [selectedTab, setSelectedTab] = useState("");
-  console.log("ppppppppppppppppppppp", projectId);
-
 
   const fetchProjectKPIData = async () => {
     try {
