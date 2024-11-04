@@ -144,13 +144,22 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
     }));
   };
 
-  const handleKeyDown = async (e, rowIndex, columnName) => {
+  const handleKeyDown = async (e, rowIndex, columnName, projectId) => {
     if (e.key === "Enter") {
       e.preventDefault();
       const currentValue = editedValues[columnName];
-      await handleMenuItemSelect(currentValue, columnName, projectId);
-      fetchProjects();
-      setEditMode(prev => prev.filter(item => !(item.rowIndex === rowIndex && item.columnName === columnName)));
+      if (columnName === "s_fte_cost") {
+        // Open confirmation dialog
+        setConfirmDialogOpen(true);
+        setSelectedMenuItem(currentValue); // Set the value to be confirmed
+        setSelectedColumnName(columnName); // Set the column name
+        setSelectedProjectId(projectId); // Set the project ID
+      } else {
+        // Call the menu item select function
+        await handleMenuItemSelect(currentValue, columnName, projectId);
+        fetchProjects();
+        setEditMode(prev => prev.filter(item => !(item.rowIndex === rowIndex && item.columnName === columnName)));
+      }
     }
   };
 
@@ -289,7 +298,6 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
 
   const handleMenuItemSelect = async (value, columnName, projectId) => {
     try {
-      console.log("llllllllll0", projectId);
 
       const queryParams = new URLSearchParams();
       queryParams.append(columnName, value);
