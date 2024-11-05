@@ -107,8 +107,8 @@ function DocumentTableBody({ filledRows, data }) {
                   title={row?.documentName}
                 >
                   <span>
-                    {row?.documentName?.length > 30
-                      ? `${row?.documentName.substring(0, 30)}...`
+                    {row?.documentName?.length > 100
+                      ? `${row?.documentName.substring(0, 100)}...`
                       : row?.documentName}
                   </span>
                   {/* <span
@@ -120,14 +120,24 @@ function DocumentTableBody({ filledRows, data }) {
               </TableCell>
             ) : (
               <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-                {row?.documentName.length > 30
-                  ? `${row?.documentName.substring(0, 30)}...`
+                {row?.documentName.length > 100
+                  ? `${row?.documentName.substring(0, 100)}...`
                   : row?.documentName}
                 {/* {row?.documentName || ""} */}
               </TableCell>
             )}
             <TableCell sx={{ ...cellStyle }}>{row?.documentType || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.aistatus || ""}</TableCell>
+            {/* <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>{row?.aistatus || ""}</TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
+              <Link>
+                {row?.aistatus
+                  ? row?.aistatus
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
             <TableCell sx={cellStyle}>
               {row?.createdTime ? formattedDate(row?.createdTime) : ""}
             </TableCell>
