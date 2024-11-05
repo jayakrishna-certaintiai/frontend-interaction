@@ -16,6 +16,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
 import { Authorization_header } from "../../utils/helper/Constant";
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { Link } from "react-router-dom";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -236,7 +237,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_data_gathering || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setDataGatherAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -258,7 +259,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_project_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setProjectStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -276,8 +277,15 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ))}
               </Menu>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.surveyStatus || ""}
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "right" }}>
+              <Link>
+                {row?.surveyStatus
+                  ? row?.surveyStatus
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") ? (
@@ -292,7 +300,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               )}
               {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") && (
                 <IconButton onClick={() => handleEditClick(rowIndex, "s_fte_cost", row.s_fte_cost, row.projectId)} size="small">
-                  <EditIcon fontSize="small" />
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
             </TableCell>
@@ -309,7 +317,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               )}
               {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_subcon_cost") && (
                 <IconButton onClick={() => handleEditClick(rowIndex, "s_subcon_cost", row.s_subcon_cost, row.projectId)} size="small">
-                  <EditIcon fontSize="small" />
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
             </TableCell>
@@ -326,7 +334,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               )}
               {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_project_cost") && (
                 <IconButton onClick={() => handleEditClick(rowIndex, "s_total_project_cost", row.s_total_project_cost, row.projectId)} size="small">
-                  <EditIcon fontSize="small" />
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
             </TableCell>
@@ -348,7 +356,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               )}
               {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_qre_cost") && (
                 <IconButton onClick={() => handleEditClick(rowIndex, "s_fte_qre_cost", row.s_fte_qre_cost, row.projectId)} size="small">
-                  <EditIcon fontSize="small" />
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
             </TableCell>
@@ -365,7 +373,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               )}
               {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_subcon_qre_cost") && (
                 <IconButton onClick={() => handleEditClick(rowIndex, "s_subcon_qre_cost", row.s_subcon_qre_cost, row.projectId)} size="small">
-                  <EditIcon fontSize="small" />
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
             </TableCell>
@@ -382,7 +390,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               )}
               {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_qre_cost") && (
                 <IconButton onClick={() => handleEditClick(rowIndex, "s_qre_cost", row.s_qre_cost, row.projectId)} size="small">
-                  <EditIcon fontSize="small" />
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
             </TableCell>
@@ -399,7 +407,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               )}
               {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_rd_credits") && (
                 <IconButton onClick={() => handleEditClick(rowIndex, "s_rd_credits", row.s_rd_credits, row.projectId)} size="small">
-                  <EditIcon fontSize="small" />
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
             </TableCell>
@@ -407,7 +415,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_timesheeet_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTimesheetStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -429,7 +437,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_fte_cost_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFTESalaryStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -451,7 +459,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_subcon_cost_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setSubconSalaryStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -475,7 +483,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_technical_interview_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTechInterviewStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -497,7 +505,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_technical_summary_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTechSummaryStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -519,7 +527,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_financial_summary_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFinancialSummaryStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -541,7 +549,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_claims_form_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setClaimsFormStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>
               )}
               <Menu
@@ -563,7 +571,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_final_review_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFinalReviewStatusAnchors)}>
-                  <ArrowDropDownIcon />
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
                 </IconButton>)}
               <Menu
                 anchorEl={finalReviewStatusAnchors[row.projectId]}
@@ -588,7 +596,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   sx={{ flexGrow: 1 }} />) : (<span>{row?.s_total_hours ? formatCurrency(row?.s_total_hours, "en-US", row?.currency || "USD") : ""}</span>)}
               {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_hours") && (
                 <IconButton onClick={() => handleEditClick(rowIndex, "s_total_hours", row.s_total_hours, row.projectId)} size="small">
-                  <EditIcon fontSize="small" />
+                  <EditIcon fontSize="small" sx={{ height: 15 }} />
                 </IconButton>)}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_pending_data}</TableCell>

@@ -92,14 +92,83 @@ export const ProjectProvider = ({ children }) => {
       case "SPOC Email":
         sortField = "spocEmail";
         break;
-      case "Total Expense":
-        sortField = "TotalExpense";
+      case "Data Gathering":
+        sortField = "s_data_gathering";
         break;
-      case "R&D Expense":
-        sortField = "rndExpense";
+      case "Project Status":
+        sortField = "s_project_status";
         break;
-      case "R&D Potential (%)":
-        sortField = "rndPotential";
+      case "Survey Status":
+        sortField = "surveyStatus";
+        break;
+      case "FTE Cost":
+        sortField = "s_fte_cost";
+        break;
+      case "Subcon Cost":
+        sortField = "s_subcon_cost";
+        break;
+      case "Total Project Cost":
+        sortField = "s_total_project_cost";
+        break;
+      case "R&D Potential":
+        sortField = "s_rd_potential";
+        break;
+      case "QRE FTE":
+        sortField = "s_fte_qre_cost";
+        break;
+      case "QRE Subcon":
+        sortField = "s_subcon_qre_cost";
+        break;
+      case "Total QRE":
+        sortField = "s_qre_cost";
+        break;
+      case "R&D Credits":
+        sortField = "s_rd_credits";
+        break;
+      case "Timesheet Status":
+        sortField = "s_timesheeet_status";
+        break;
+      case "Employee Salary Status":
+        sortField = "s_fte_cost_status";
+        break;
+      case "Contractor Cost Status":
+        sortField = "s_subcon_cost_status";
+        break;
+      case "Survey Last Follow Up Date":
+        sortField = "surveyLastFollowUpStatus";
+        break;
+      case "Survey Response Date":
+        sortField = "surveyResponseDate";
+        break;
+      case "Technical Interview Status":
+        sortField = "s_technical_interview_status";
+        break;
+      case "Technical Summary Status":
+        sortField = "s_technical_summary_status";
+        break;
+      case "Financial summary Status":
+        sortField = "s_financial_summary_status";
+        break;
+      case "Claims Form Status":
+        sortField = "s_claims_form_status";
+        break;
+      case "Final Review Status":
+        sortField = "s_final_review_status";
+        break;
+      case "Last Updated Date":
+        sortField = "s_last_updated_timestamp";
+        break;
+      case "Last Updated By":
+        sortField = "s_last_updated_by";
+        break;
+      case "Total Hours":
+        sortField = "s_total_hours";
+        break;
+      case "Pending Data":
+        sortField = "s_pending_data";
+        break;
+      case "Notes":
+        sortField = "s_notes";
         break;
       default:
         sortField = null;
