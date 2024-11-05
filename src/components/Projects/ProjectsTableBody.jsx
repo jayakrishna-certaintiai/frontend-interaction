@@ -41,56 +41,48 @@ const cellLinkStyle = {
   cursor: "pointer",
 };
 
-const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
+const ProjectsTableBody = ({ data, fetchProjects }) => {
   function formatCurrency(amount, locale, currency) {
-    // Create a new Intl.NumberFormat instance
     const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: currency,
       minimumFractionDigits: 2
     });
-
-    // Format the amount
     let formattedAmount = formatter.format(amount);
-
-    // Remove only alphabetic characters from the formatted string
     formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
 
     return formattedAmount;
   };
-  const [sDataGatheringAnchorEl, setSDataGatheringAnchorEl] = useState(null);
-  const [surveyStatusAnchorEl, setSurveyStatusAnchorEl] = useState(null);
-  const [surveyStatus, setSurveyStatus] = useState('');
-  const [dataGathering, setDataGathering] = useState('');
+
+  const [dataGatheringOptions, setDataGatheringOptions] = useState([]);
+  const [projectStatusOptions, setProjectStatusOptions] = useState([]);
+  const [timesheetStatusOptions, setTimesheetStatusOptions] = useState([]);
+  const [fteSalaryStatusOptions, setFTESalaryStatusOptions] = useState([]);
+  const [subconSalaryStatusOptions, setSubconSalaryStatusOptions] = useState([]);
+  const [technicalInterviewStatusOptions, setTechnicalInterviewStatusOptions] = useState([]);
+  const [technicalSummaryStatusOptions, setTechnicalSummaryStatusOptions] = useState([]);
+  const [financialSummaryStatusOptions, setFinancialSummaryStatusOptions] = useState([]);
+  const [claimsFormStatusOptions, setClaimsFormStatusOptions] = useState([]);
+  const [finalReviewStatusOptions, setFinalReviewStatusOptions] = useState([]);
+
   const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
   const [selectedMenuItem, setSelectedMenuItem] = useState(null);
   const [selectedColumnName, setSelectedColumnName] = useState('');
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [editMode, setEditMode] = useState([]);
   const [options, setOptions] = useState([]);
-  const [menuAnchors, setMenuAnchors] = useState({});
+  const [dataGatherAnchors, setDataGatherAnchors] = useState({});
+  const [projectStatusAnchors, setProjectStatusAnchors] = useState({});
+  const [timesheetStatusAnchors, setTimesheetStatusAnchors] = useState({});
+  const [fteSalaryStatusAnchors, setFTESalaryStatusAnchors] = useState({});
+  const [subconSalaryStatusAnchors, setSubconSalaryStatusAnchors] = useState({});
+  const [techinterviewStatusAnchors, setTechInterviewStatusAnchors] = useState({});
+  const [techSummaryStatusAnchors, setTechSummaryStatusAnchors] = useState({});
+  const [financialSummaryStatusAnchors, setFinancialSummaryStatusAnchors] = useState({});
+  const [ClaimsFormStatusAnchors, setClaimsFormStatusAnchors] = useState({});
+  const [finalReviewStatusAnchors, setFinalReviewStatusAnchors] = useState({});
   const [editedValues, setEditedValues] = useState({
     companyId: null,
-    projectName: null,
-    projectCode: null,
-    projectManagerId: null,
-    projectType: null,
-    projectPortfolio: null,
-    notes: null,
-    accountingYear: null,
-    startDate: null,
-    endDate: null,
-    plannedDuration: null,
-    actualStartDate: null,
-    actualEndDate: null,
-    actualDuration: null,
-    projectsIndustry: null,
-    natureofProject: null,
-    EmpBlendedRatePerHour: null,
-    successCriteria: null,
-    techStack: null,
-    projectStatus: null,
-    description: null,
     TotalExpense: null,
     s_data_gathering: null,
     surveyStatus: null,
@@ -99,26 +91,6 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
   useEffect(() => {
     setEditedValues({
       companyId: data?.companyId || null,
-      projectName: data?.projectName || null,
-      projectCode: data?.projectCode || null,
-      projectManagerId: data?.projectManagerId || null,
-      projectType: data?.projectType || null,
-      projectPortfolio: data?.projectPortfolio || null,
-      notes: data?.notes || null,
-      accountingYear: data?.accountingYear || null,
-      startDate: data?.startDate || null,
-      endDate: data?.endDate || null,
-      plannedDuration: data?.plannedDuration || null,
-      actualStartDate: data?.actualStartDate || null,
-      actualEndDate: data?.actualEndDate || null,
-      actualDuration: data?.actualDuration || null,
-      projectsIndustry: data?.projectsIndustry || null,
-      natureofProject: data?.natureofProject || null,
-      EmpBlendedRatePerHour: data?.EmpBlendedRatePerHour || null,
-      successCriteria: data?.successCriteria || null,
-      techStack: data?.techStack || null,
-      projectStatus: data?.projectStatus || null,
-      description: data?.description || null,
       TotalExpense: data?.TotalExpense || null,
       s_data_gathering: data?.s_data_gathering || null,
       surveyStatus: data?.surveyStatus || null,
@@ -126,15 +98,10 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
   }, [data]);
 
   const handleEditClick = (rowIndex, columnName, initialValue) => {
-    setEditMode((prev) => {
-      const existingEdit = prev.find(item => item.rowIndex === rowIndex && item.columnName === columnName);
-      if (existingEdit) {
-        return prev.filter(item => item !== existingEdit);
-      }
-      return [...prev, { rowIndex, columnName, initialValue }];
-    });
+    setEditMode([{ rowIndex, columnName, initialValue }]);
     setEditedValues(prev => ({ ...prev, [columnName]: initialValue }));
   };
+
 
   const handleChange = (event, columnName) => {
     const { value } = event.target;
@@ -151,9 +118,9 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
       if (columnName === "s_fte_cost") {
         // Open confirmation dialog
         setConfirmDialogOpen(true);
-        setSelectedMenuItem(currentValue); // Set the value to be confirmed
-        setSelectedColumnName(columnName); // Set the column name
-        setSelectedProjectId(projectId); // Set the project ID
+        setSelectedMenuItem(currentValue);
+        setSelectedColumnName(columnName);
+        setSelectedProjectId(projectId);
       } else {
         // Call the menu item select function
         await handleMenuItemSelect(currentValue, columnName, projectId);
@@ -253,28 +220,81 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
         }
       }
       if (response?.success) {
-        setOptions(response?.data?.s_claims_form_status);
-        setOptions(response?.data?.s_data_gathering);
-        setOptions(response?.data?.s_final_review_status);
-        setOptions(response?.data?.s_financial_summary_status);
-        setOptions(response?.data?.s_fte_cost_status);
-        setOptions(response?.data?.s_project_status);
-        setOptions(response?.data?.s_subcon_cost_status);
-        setOptions(response?.data?.s_technical_interview_status);
-        setOptions(response?.data?.s_technical_summary_status);
-        setOptions(response?.data?.s_timesheet_status);
+        setClaimsFormStatusOptions(response?.data?.s_claims_form_status);
+        setFinalReviewStatusOptions(response?.data?.s_final_review_status);
+        setFinancialSummaryStatusOptions(response?.data?.s_financial_summary_status);
+        setTechnicalSummaryStatusOptions(response?.data?.s_technical_summary_status);
+        setDataGatheringOptions(response?.data?.s_data_gathering);
+        setProjectStatusOptions(response?.data?.s_project_status);
+        setTimesheetStatusOptions(response?.data?.s_timesheet_status);
+        setFTESalaryStatusOptions(response?.data?.s_fte_cost_status);
+        setSubconSalaryStatusOptions(response?.data?.s_subcon_cost_status);
+        setTechnicalInterviewStatusOptions(response?.data?.s_technical_interview_status);
       }
     };
     fetchData();
   }, []);
 
   const handleSDataGatheringClick = (event, projectId) => {
-    setMenuAnchors((prev) => ({
+    setDataGatherAnchors((prev) => ({
       ...prev,
       [projectId]: event.currentTarget,
     }));
   };
-
+  const handleProjectStatusClick = (event, projectId) => {
+    setProjectStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
+  const handleTimesheetStatusClick = (event, projectId) => {
+    setTimesheetStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
+  const handleFTESalaryStatusClick = (event, projectId) => {
+    setFTESalaryStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
+  const handleSubconSalaryStatusClick = (event, projectId) => {
+    setSubconSalaryStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
+  const handleTechInterviewStatusClick = (event, projectId) => {
+    setTechInterviewStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
+  const handleTechSummaryStatusClick = (event, projectId) => {
+    setTechSummaryStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
+  const handleFinancialSummaryStatusClick = (event, projectId) => {
+    setFinancialSummaryStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
+  const handleClaimFormStatusClick = (event, projectId) => {
+    setClaimsFormStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
+  const handleFinalReviewStatusClick = (event, projectId) => {
+    setFinalReviewStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
   const handleMenuItemClick = (value, columnName, projectId) => {
     handleMenuClose(projectId);
     setSelectedMenuItem(value);
@@ -284,10 +304,47 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
   };
 
   const handleMenuClose = (projectId) => {
-    setMenuAnchors((prev) => ({
+    setDataGatherAnchors((prev) => ({
       ...prev,
       [projectId]: null,
     }));
+    setProjectStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+    setTimesheetStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+    setFTESalaryStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+    setSubconSalaryStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+    setTechInterviewStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+    setTechSummaryStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+    setFinancialSummaryStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+    setClaimsFormStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+    setFinalReviewStatusAnchors((prev) => ({
+      ...prev,
+      [projectId]: null,
+    }));
+
   };
 
   const handleConfirm = async () => {
@@ -312,7 +369,6 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
       });
 
       if (response?.data?.success) {
-        // fetchProjects();
       } else {
         console.error("API call unsuccessful:", response?.data);
       }
@@ -349,11 +405,11 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
                 </IconButton>
               )}
               <Menu
-                anchorEl={menuAnchors[row.projectId]}
-                open={Boolean(menuAnchors[row.projectId])}
+                anchorEl={dataGatherAnchors[row.projectId]}
+                open={Boolean(dataGatherAnchors[row.projectId])}
                 onClose={() => handleMenuClose(row.projectId)}
               >
-                {options.map((option, index) => (
+                {dataGatheringOptions.map((option, index) => (
                   <MenuItem
                     key={option}
                     onClick={() => handleMenuItemClick(option, "s_data_gathering", row.projectId)}
@@ -363,16 +419,32 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
                 ))}
               </Menu>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
-              {row?.s_pending_data}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_project_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleProjectStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={projectStatusAnchors[row.projectId]}
+                open={Boolean(projectStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {projectStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_project_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.s_project_status}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.surveyStatus || ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.surveyStatus}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative" }}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") ? (
                 <TextField
                   value={editedValues["s_fte_cost"] || ""}
@@ -396,9 +468,6 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
               {row?.s_total_project_cost}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
-              {row?.s_notes}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.s_rd_potential !== null & row?.s_rd_potential !== undefined
@@ -439,25 +508,83 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
                 </IconButton>
               )}
             </TableCell>
-            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
-              {row?.qrePercentage !== null & row?.qrePercentage !== undefined
-                ? parseFloat(row?.qrePercentage).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""}
-            </TableCell> */}
-            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
-              {row?.fteCost ? formatCurrency(row?.fteCost, "en-US", row?.currency || "USD") : ""}
-            </TableCell> */}
             <TableCell sx={currencyCellStyle}>
               {row?.s_rd_credits}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            {/* <TableCell sx={currencyCellStyle}>
               {row?.s_timesheeet_status}
+            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_timesheeet_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleTimesheetStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={timesheetStatusAnchors[row.projectId]}
+                open={Boolean(timesheetStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {timesheetStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_timesheeet_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.employeeSalaryStatus}
+            {/* <TableCell sx={currencyCellStyle}>
+              {row?.s_fte_cost_status}
+            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_fte_cost_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleFTESalaryStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={fteSalaryStatusAnchors[row.projectId]}
+                open={Boolean(fteSalaryStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {fteSalaryStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_fte_cost_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.contractorCostStatus}
+            {/* <TableCell sx={currencyCellStyle}>
+              {row?.s_subcon_cost_status}
+            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_subcon_cost_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleSubconSalaryStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={subconSalaryStatusAnchors[row.projectId]}
+                open={Boolean(subconSalaryStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {subconSalaryStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_subcon_cost_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.surveyLastFollowUpStatus}
@@ -465,24 +592,122 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
             <TableCell sx={currencyCellStyle}>
               {row?.surveyResponseDate}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            {/* <TableCell sx={currencyCellStyle}>
               {row?.s_technical_interview_status}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.s_technical_summary_status}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.s_final_review_status}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.claimsFormStatus}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.s_financial_summary_status}
+            </TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_technical_interview_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleTechInterviewStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={techinterviewStatusAnchors[row.projectId]}
+                open={Boolean(techinterviewStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {technicalInterviewStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_technical_interview_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
             </TableCell>
             {/* <TableCell sx={currencyCellStyle}>
-              {row?.surveyResponse}
+              {row?.s_technical_summary_status}
             </TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_technical_summary_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleTechSummaryStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={techSummaryStatusAnchors[row.projectId]}
+                open={Boolean(techSummaryStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {technicalSummaryStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_technical_summary_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_financial_summary_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleFinancialSummaryStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={financialSummaryStatusAnchors[row.projectId]}
+                open={Boolean(financialSummaryStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {financialSummaryStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_financial_summary_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_claims_form_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleClaimFormStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={ClaimsFormStatusAnchors[row.projectId]}
+                open={Boolean(ClaimsFormStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {claimsFormStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_claims_form_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_final_review_status || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleFinalReviewStatusClick(event, row.projectId)}>
+                  <ArrowDropDownIcon />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={finalReviewStatusAnchors[row.projectId]}
+                open={Boolean(finalReviewStatusAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {finalReviewStatusOptions.map((option, index) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_final_review_status", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.s_last_updated_timestamp}
             </TableCell>
@@ -492,15 +717,21 @@ const ProjectsTableBody = ({ data, projectId, fetchProjects }) => {
             <TableCell sx={currencyCellStyle}>
               {row?.s_total_hours}
             </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
+              {row?.s_pending_data}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>
+              {row?.s_notes}
+            </TableCell>
           </TableRow >
         ))}
       </TableBody >
       <Dialog open={confirmDialogOpen} onClose={() => setConfirmDialogOpen(false)}>
         <DialogTitle>Confirm Action</DialogTitle>
-        <DialogContent sx={{ width: "36em", height: "3.5em" }}>
+        <DialogContent sx={{ width: "30em", height: "3.5em" }}>
           <DialogContentText sx={{ fontSize: "13px" }}>
-            Are you sure to update {" "}
-            <span style={{ color: "#FD5707" }}>{selectedColumnName}</span> as {" "}
+            Are you sure to update as {" "}
+            {/* <span style={{ color: "#FD5707" }}>{selectedColumnName}</span> as {" "} */}
             <span style={{ color: "#00A398" }}>{selectedMenuItem}</span>?
           </DialogContentText>
         </DialogContent>

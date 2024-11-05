@@ -32,13 +32,11 @@ const tableData = {
     "SPOC Name",
     "SPOC Email",
     "Data Gathering",
-    "Pending Data",
     "Project Status",
     "Survey Status",
     "FTE Cost",
     "Subcon Cost",
     "Total Project Cost",
-    "Notes",
     "R&D Potential",
     "QRE FTE",
     "QRE Subcon",
@@ -58,6 +56,8 @@ const tableData = {
     "Last Updated Date",
     "Last Updated By",
     "Total Hours",
+    "Pending Data",
+    "Notes",
 
   ],
 };
