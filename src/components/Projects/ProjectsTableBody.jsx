@@ -136,87 +136,17 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
         success: true,
         "message": "Projects field options fetched successfully.",
         "data": {
-          "s_claims_form_status": [
-            "Not generated",
-            "Review in-progress",
-            "Review complete",
-            "Not Applicable",
-            "To be determined"
-          ],
-          "s_data_gathering": [
-            "Complete",
-            "Not Complete",
-            "Not Applicable"
-          ],
-          "s_final_review_status": [
-            "Not started",
-            "In-Progress",
-            "Complete",
-            "Not Applicable",
-            "To be determined"
-          ],
-          "s_financial_summary_status": [
-            "Not generated",
-            "Review in-progress",
-            "Review complete",
-            "Not Applicable",
-            "To be determined"
-          ],
-          "s_fte_cost_status": [
-            "Not received",
-            "Received",
-            "Review Complete",
-            "Not Applicable",
-            "To be Reviewed"
-          ],
-          "s_project_status": [
-            "Received",
-            "SPOC pending",
-            "Not qualified-Low Cost",
-            "Not qualified-Duplicate",
-            "Not qualified-Merged",
-            "Not qualified-Ineligible",
-            "Not qualified-Insufficient Data",
-            "Loaded to system",
-            "Survey - In Progress",
-            "Not qualified-Survey Response",
-            "Not qualified-Technical Deep Dive",
-            "Technical Deep Dive - In Progress",
-            "Documentation - In Progress",
-            "Review - In Progress",
-            "Complete",
-            "HVT-Re-Engage SPOC",
-            "LVT-Re-Engage SPOC Optional",
-            "Base Data Pending"
-          ],
-          "s_subcon_cost_status": [
-            "Not received",
-            "Received",
-            "Review Complete",
-            "Not Applicable",
-            "To be Reviewed"
-          ],
-          "s_technical_interview_status": [
-            "To be Scheduled",
-            "Scheduled",
-            "Completed",
-            "Not Applicable",
-            "To be determined"
-          ],
-          "s_technical_summary_status": [
-            "Not generated",
-            "Review in-progress",
-            "Review complete",
-            "Not Applicable",
-            "To be determined"
-          ],
-          "s_timesheet_status": [
-            "Not received",
-            "Received",
-            "Review complete",
-            "Not Applicable",
-            "To be Reviewed"
-          ]
+          "s_claims_form_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
+          "s_data_gathering": ["Complete", "Not Complete", "Not Applicable"],
+          "s_final_review_status": ["Not started", "In-Progress", "Complete", "Not Applicable", "To be determined"],
+          "s_financial_summary_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
+          "s_fte_cost_status": ["Not received", "Received", "Review Complete", "Not Applicable", "To be Reviewed"],
+          "s_project_status": ["Received", "SPOC pending", "Not qualified-Low Cost", "Not qualified-Duplicate", "Not qualified-Merged", "Not qualified-Ineligible", "Not qualified-Insufficient Data", "Loaded to system",
+            "Survey - In Progress", "Not qualified-Survey Response", "Not qualified-Technical Deep Dive", "Technical Deep Dive - In Progress", "Documentation - In Progress", "Review - In Progress", "Complete", "HVT-Re-Engage SPOC", "LVT-Re-Engage SPOC Optional", "Base Data Pending"],
+          "s_subcon_cost_status": ["Not received", "Received", "Review Complete", "Not Applicable", "To be Reviewed"],
+          "s_technical_interview_status": ["To be Scheduled", "Scheduled", "Completed", "Not Applicable", "To be determined"],
+          "s_technical_summary_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
+          "s_timesheet_status": ["Not received", "Received", "Review complete", "Not Applicable", "To be Reviewed"]
         }
       }
       if (response?.success) {
@@ -235,66 +165,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     fetchData();
   }, []);
 
-  const handleSDataGatheringClick = (event, projectId) => {
-    setDataGatherAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleProjectStatusClick = (event, projectId) => {
-    setProjectStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleTimesheetStatusClick = (event, projectId) => {
-    setTimesheetStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleFTESalaryStatusClick = (event, projectId) => {
-    setFTESalaryStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleSubconSalaryStatusClick = (event, projectId) => {
-    setSubconSalaryStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleTechInterviewStatusClick = (event, projectId) => {
-    setTechInterviewStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleTechSummaryStatusClick = (event, projectId) => {
-    setTechSummaryStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleFinancialSummaryStatusClick = (event, projectId) => {
-    setFinancialSummaryStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleClaimFormStatusClick = (event, projectId) => {
-    setClaimsFormStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
-  const handleFinalReviewStatusClick = (event, projectId) => {
-    setFinalReviewStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: event.currentTarget,
-    }));
-  };
   const handleMenuItemClick = (value, columnName, projectId) => {
     handleMenuClose(projectId);
     setSelectedMenuItem(value);
@@ -302,50 +172,35 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     setSelectedProjectId(projectId);
     setConfirmDialogOpen(true);
   };
+  const handleStatusClick = (event, projectId, setter) => {
+    setter((prev) => ({
+      ...prev,
+      [projectId]: event.currentTarget,
+    }));
+  };
 
   const handleMenuClose = (projectId) => {
-    setDataGatherAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setProjectStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setTimesheetStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setFTESalaryStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setSubconSalaryStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setTechInterviewStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setTechSummaryStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setFinancialSummaryStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setClaimsFormStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
-    setFinalReviewStatusAnchors((prev) => ({
-      ...prev,
-      [projectId]: null,
-    }));
+    const setters = [
+      setDataGatherAnchors,
+      setProjectStatusAnchors,
+      setTimesheetStatusAnchors,
+      setFTESalaryStatusAnchors,
+      setSubconSalaryStatusAnchors,
+      setTechInterviewStatusAnchors,
+      setTechSummaryStatusAnchors,
+      setFinancialSummaryStatusAnchors,
+      setClaimsFormStatusAnchors,
+      setFinalReviewStatusAnchors,
+    ];
 
+    setters.forEach((setter) => {
+      setter((prev) => ({
+        ...prev,
+        [projectId]: null,
+      }));
+    });
   };
+
 
   const handleConfirm = async () => {
     await handleMenuItemSelect(selectedMenuItem, selectedColumnName, selectedProjectId);
@@ -400,7 +255,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_data_gathering || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleSDataGatheringClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setDataGatherAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -422,7 +277,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_project_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleProjectStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setProjectStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -447,9 +302,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") ? (
                 <TextField
-                  value={editedValues["s_fte_cost"] || ""}
-                  onChange={(event) => handleChange(event, "s_fte_cost", row.projectId)}
-                  onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_fte_cost", row.projectId)}
+                  value={editedValues["s_fte_cost"] || ""} onChange={(event) => handleChange(event, "s_fte_cost", row.projectId)} onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_fte_cost", row.projectId)}
                   variant="standard"
                   autoFocus
                   sx={{ flexGrow: 1 }}
@@ -511,13 +364,10 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={currencyCellStyle}>
               {row?.s_rd_credits}
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.s_timesheeet_status}
-            </TableCell> */}
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_timesheeet_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleTimesheetStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTimesheetStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -536,13 +386,10 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ))}
               </Menu>
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.s_fte_cost_status}
-            </TableCell> */}
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_fte_cost_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleFTESalaryStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFTESalaryStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -561,13 +408,10 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ))}
               </Menu>
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.s_subcon_cost_status}
-            </TableCell> */}
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_subcon_cost_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleSubconSalaryStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setSubconSalaryStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -592,13 +436,10 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={currencyCellStyle}>
               {row?.surveyResponseDate}
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.s_technical_interview_status}
-            </TableCell> */}
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_technical_interview_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleTechInterviewStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTechInterviewStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -617,13 +458,10 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ))}
               </Menu>
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.s_technical_summary_status}
-            </TableCell> */}
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_technical_summary_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleTechSummaryStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTechSummaryStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -645,7 +483,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_financial_summary_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleFinancialSummaryStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFinancialSummaryStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -667,7 +505,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_claims_form_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleClaimFormStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setClaimsFormStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
@@ -689,7 +527,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_final_review_status || ""}
               {row.projectId && (
-                <IconButton onClick={(event) => handleFinalReviewStatusClick(event, row.projectId)}>
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFinalReviewStatusAnchors)}>
                   <ArrowDropDownIcon />
                 </IconButton>
               )}
