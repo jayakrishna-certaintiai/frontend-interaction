@@ -81,6 +81,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   const [ClaimsFormStatusAnchors, setClaimsFormStatusAnchors] = useState({});
   const [finalReviewStatusAnchors, setFinalReviewStatusAnchors] = useState({});
   const [editedValues, setEditedValues] = useState({});
+  const [changesToConfirm, setChangesToConfirm] = useState({});
 
   useEffect(() => {
     setEditedValues({});
@@ -221,40 +222,18 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     }
   };
 
+
   return (
     <>
       <TableBody>
         {data?.map((row, rowIndex) => (
           < TableRow key={rowIndex} >
-
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>{row?.spocName || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>{row?.spocEmail || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_data_gathering || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setDataGatherAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={dataGatherAnchors[row.projectId]}
-                open={Boolean(dataGatherAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {dataGatheringOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_data_gathering", row.projectId)}
-                  >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
-            </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_project_status || ""}
               {row.projectId && (
@@ -276,16 +255,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </MenuItem>
                 ))}
               </Menu>
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "right" }}>
-              <Link>
-                {row?.surveyStatus
-                  ? row?.surveyStatus
-                    .toLowerCase()
-                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
-                    .trim()
-                  : ""}
-              </Link>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_cost") ? (
@@ -338,9 +307,65 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 </IconButton>
               )}
             </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_hours") ? (
+                <TextField
+                  value={editedValues["s_fte_hours"] || ""} onChange={(event) => handleChange(event, "s_fte_hours", row.projectId)} onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_fte_hours", row.projectId)}
+                  variant="standard"
+                  autoFocus
+                  sx={{ flexGrow: 1 }}
+                />
+              ) : (
+                <span>{row?.s_fte_hours ? formatCurrency(row?.s_fte_hours, "en-US", row?.currency || "USD") : ""}</span>
+              )}
+              {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_hours") && (
+                <IconButton onClick={() => handleEditClick(rowIndex, "s_fte_hours", row.s_fte_hours, row.projectId)} size="small">
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
+                </IconButton>
+              )}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_subcon_hours") ? (
+                <TextField
+                  value={editedValues["s_subcon_hours"] || ""} onChange={(event) => handleChange(event, "s_subcon_hours", row.projectId)} onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_subcon_hours", row.projectId)}
+                  variant="standard"
+                  autoFocus
+                  sx={{ flexGrow: 1 }}
+                />
+              ) : (
+                <span>{row?.s_subcon_hours ? formatCurrency(row?.s_subcon_hours, "en-US", row?.currency || "USD") : ""}</span>
+              )}
+              {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_subcon_hours") && (
+                <IconButton onClick={() => handleEditClick(rowIndex, "s_subcon_hours", row.s_subcon_hours, row.projectId)} size="small">
+                  <EditIcon fontSize="small" sx={{ height: 15, color: "rgba(64, 64, 64, 0.4)" }} />
+                </IconButton>
+              )}
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_hours") ? (
+                <TextField
+                  value={editedValues["s_total_hours"] || ""} onChange={(event) => handleChange(event, "s_total_hours", row.projectId)} onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_total_hours", row.projectId)}
+                  variant="standard"
+                  autoFocus
+                  sx={{ flexGrow: 1 }} />) : (<span>{row?.s_total_hours ? formatCurrency(row?.s_total_hours, "en-US", row?.currency || "USD") : ""}</span>)}
+              {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_hours") && (
+                <IconButton onClick={() => handleEditClick(rowIndex, "s_total_hours", row.s_total_hours, row.projectId)} size="small">
+                  <EditIcon fontSize="small" sx={{ height: 15 }} />
+                </IconButton>)}
+            </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.s_rd_potential !== null & row?.s_rd_potential !== undefined
                 ? parseFloat(row?.s_rd_potential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.s_rd_adjustment !== null & row?.s_rd_adjustment !== undefined
+                ? parseFloat(row?.s_rd_adjustment).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                : ""}
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>
+              {row?.s_rd_final !== null & row?.s_rd_final !== undefined
+                ? parseFloat(row?.s_rd_final).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
@@ -412,6 +437,29 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               )}
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+              {row?.s_data_gathering || ""}
+              {row.projectId && (
+                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setDataGatherAnchors)}>
+                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                </IconButton>
+              )}
+              <Menu
+                anchorEl={dataGatherAnchors[row.projectId]}
+                open={Boolean(dataGatherAnchors[row.projectId])}
+                onClose={() => handleMenuClose(row.projectId)}
+              >
+                {dataGatheringOptions.map((option) => (
+                  <MenuItem
+                    key={option}
+                    onClick={() => handleMenuItemClick(option, "s_data_gathering", row.projectId)}
+                  >
+                    {option}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_pending_data}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_timesheeet_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTimesheetStatusAnchors)}>
@@ -477,8 +525,20 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ))}
               </Menu>
             </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "right" }}>
+              <Link>
+                {row?.surveyStatus
+                  ? row?.surveyStatus
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
+            <TableCell sx={currencyCellStyle}>{row?.surveySentDate}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.surveyLastFollowUpStatus}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.surveyResponseDate}</TableCell>
+            <TableCell sx={currencyCellStyle}>{row?.surveyResponse}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_technical_interview_status || ""}
               {row.projectId && (
@@ -585,26 +645,14 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 </MenuItem>))}
               </Menu>
             </TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_notes}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.s_last_updated_timestamp}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.s_last_updated_by}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {editMode?.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_hours") ? (
-                <TextField
-                  value={editedValues["s_total_hours"] || ""} onChange={(event) => handleChange(event, "s_total_hours", row.projectId)} onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_total_hours", row.projectId)}
-                  variant="standard"
-                  autoFocus
-                  sx={{ flexGrow: 1 }} />) : (<span>{row?.s_total_hours ? formatCurrency(row?.s_total_hours, "en-US", row?.currency || "USD") : ""}</span>)}
-              {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_hours") && (
-                <IconButton onClick={() => handleEditClick(rowIndex, "s_total_hours", row.s_total_hours, row.projectId)} size="small">
-                  <EditIcon fontSize="small" sx={{ height: 15 }} />
-                </IconButton>)}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_pending_data}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_notes}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.projectIdentifier}</TableCell>
           </TableRow >
         ))}
       </TableBody >
-      <Dialog open={confirmDialogOpen} onClose={() => setConfirmDialogOpen(false)}>
+      <Dialog open={confirmDialogOpen} onClose={() => setConfirmDialogOpen(false)} >
         <DialogTitle>Confirm Action</DialogTitle>
         <DialogContent sx={{ width: "30em", height: "3.5em" }}>
           <DialogContentText sx={{ fontSize: "13px" }}>
@@ -617,12 +665,12 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
           <Button onClick={() => setConfirmDialogOpen(false)}
             color="primary"
             variant="contained"
-            sx={{ color: "white", backgroundColor: "#9F9F9F", "&:hover": { backgroundColor: "#9F9F9F" }, borderRadius: "20px", mr: 1.5, height: "2.5em", mb: 1, mt: -2 }}>No</Button>
+            sx={{ color: "white", backgroundColor: "#9F9F9F", "&:hover": { backgroundColor: "#9F9F9F" }, borderRadius: "20px", mr: 1.5, height: "2.5em", mb: 1, mt: -2 }}>Cancel</Button>
           <Button onClick={handleConfirm}
             color="primary"
             variant="contained"
             sx={{ color: "white", backgroundColor: "#00A398", "&:hover": { backgroundColor: "#00A398" }, borderRadius: "20px", mr: 2, height: "2.5em", mb: 1, mt: -2 }}
-            autoFocus>Yes</Button>
+            autoFocus>Save</Button>
         </DialogActions>
       </Dialog>
     </>

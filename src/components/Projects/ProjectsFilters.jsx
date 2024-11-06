@@ -42,7 +42,7 @@ const styles = {
   drawerPaper: {
     "& .MuiDrawer-paper": {
       // borderRadius: "20px",
-      height: "72.5%",
+      height: "70.5%",
       display: "flex",
       flexDirection: "column",
       marginTop: "13rem",
@@ -51,15 +51,16 @@ const styles = {
       borderTopLeftRadius: "20px",
       borderTopRightRadius: "20px",
       borderLeft: "1px solid #E4E4E4",
+      overflow: "hidden", // Prevent the entire drawer from scrolling
     },
   },
   drawerContainer: {
-    // display: "flex",
-    // flexDirection: "column",
+    display: "flex",
+    flexDirection: "column",
     // flex: 10,
-    // marginTop: "-0%",
-    // width: "17rem",
-    // height: "17rem",
+    marginTop: "-0%",
+    flex: 1,
+    overflow: "hidden",
   },
   header: {
     display: "flex",
@@ -79,6 +80,8 @@ const styles = {
     fontSize: '16px',
     position: "sticky",
     backgroundColor: "#ececec",
+    top: 0,
+    zIndex: 1,
   },
   closeButton: {
     color: "#9F9F9F",
@@ -87,7 +90,7 @@ const styles = {
   },
   accordion: {
     flex: 1,
-    // overflow: 'auto',
+    overflow: 'auto',
     backgroundColor: 'transparent',
   },
   accordionSummary: {
@@ -101,15 +104,15 @@ const styles = {
   },
   accordionDetails: {
     overflowY: 'auto',
-    maxHeight: '300px',
-    padding: '15px',
+    // maxHeight: '300px',
+    // padding: '15px',
   },
   footer: {
     display: "flex",
     justifyContent: "flex-end",
-    padding: "16px",
+    padding: "8px",
     borderTop: "1px solid #E4E4E4",
-    marginTop: "10px",
+    marginTop: "5px",
     gap: 1,
   },
   textField: {
@@ -124,6 +127,7 @@ const styles = {
   },
   clearButton: {
     color: "#9F9F9F",
+    mt: -1
   },
   searchBox: {
     mt: 1,
@@ -563,7 +567,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
           <Accordion
             sx={{
               height: "100%",
-              // overflow: 'auto',
+              overflow: 'auto',
               backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
               '&:hover': { backgroundColor: '#FFFFFF' },
               boxShadow: 'none',
