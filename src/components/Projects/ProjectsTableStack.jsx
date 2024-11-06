@@ -43,7 +43,7 @@ const tableData = {
     "Total QRE",
     "R&D Credits",
     "Timesheet Status",
-    "Employee Salary Status",
+    "Employee Cost Status",
     "Contractor Cost Status",
     "Survey Last Follow Up Date",
     "Survey Response Date",
@@ -748,7 +748,22 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </TableContainer>}
         </Box>
-        {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
+        <Box
+          sx={{
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '300px' : '0',
+            // maxHeight: "82vh",
+            // overflowY: "auto",
+          }}
+        >
+          {selectedTab === "Uploaded Sheets" && <SheetsListing
+            sx={{
+              maxHeight: "82vh",
+              overflowY: "auto",
+              borderTopLeftRadius: "20px",
+            }}
+            page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
+        </Box>
       </Box>
       {/* <CustomPagination
         currentPage={currentPageProjects}
