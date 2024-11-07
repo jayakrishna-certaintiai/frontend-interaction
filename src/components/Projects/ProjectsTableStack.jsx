@@ -34,22 +34,6 @@ const tableData = {
     "Total Project Expense",
     "R&D Expense",
     "R&D Potential (%)",
-    // "Total QRE (%)",
-    // "FTE Expense",
-    // "Subcon Expense",
-    // "FTE QRE Expense",
-    // "Subcon QRE Expense",
-    // "Total QRE Expense",
-    // "R&D Credits",
-    // "Project Status",
-    // "Data Gethering",
-    // "Pending Data",
-    // "Timesheet Status",
-    // "FTE Expense Status",
-    // "SubCon Expense Status",
-    // "Last Updated By",
-    // "Last Updated Date",
-    // "Notes",
   ],
 };
 
@@ -158,7 +142,6 @@ function ProjectsTableStack({ onApplyFilters,
     }
   }, [location.search]);
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
-  // const [company, setCompany] = useState("");
 
   const appliedFilters = {
     company: projectFilterState.company,
@@ -358,12 +341,10 @@ function ProjectsTableStack({ onApplyFilters,
 
   const handleChangePage = (newPage) => {
     setCurrentPageProjects(newPage);
-
   };
 
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
-    // setMinRows(items)
     setCurrentPageProjects(1);
   };
 
@@ -407,7 +388,6 @@ function ProjectsTableStack({ onApplyFilters,
 
   const handleSearch = (input) => {
     setSearch(input);
-
   };
 
   useEffect(() => {
@@ -494,7 +474,6 @@ function ProjectsTableStack({ onApplyFilters,
 
     try {
       const response = await axios.request(config);
-
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -701,6 +680,7 @@ function ProjectsTableStack({ onApplyFilters,
             }}
             variant="persistent"
           >
+            {console.log("document type :", documentType)}
             {filterPanelOpen && (
               <ProjectsFilters
                 handleClose={handleFilterPanelClose}
@@ -729,8 +709,8 @@ function ProjectsTableStack({ onApplyFilters,
               <TableHeader tableData={tableData} page="projects" />
               {!loading && <ProjectsTableBody
                 data={currentData}
-                currentPage={currentPageProjects}
-                itemsPerPage={itemsPerPage}
+                // currentPage={currentPageProjects}
+                // itemsPerPage={itemsPerPage}
               />
               }
             </Table>
