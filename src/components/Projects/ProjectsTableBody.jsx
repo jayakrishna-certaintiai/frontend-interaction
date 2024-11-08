@@ -1,11 +1,5 @@
 import {
-  TableBody, TableCell, TableRow, TextField, IconButton, Menu, MenuItem, Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogContentText,
-  DialogActions,
-  Button,
-  Box,
+  TableBody, TableCell, TableRow, TextField, IconButton, Menu, MenuItem, Button, Box
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import CompanyTableCell from "../Common/CompanyTableCell";
@@ -13,9 +7,8 @@ import ProjectTableCell from "../Common/ProjectTableCell";
 import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 import EditIcon from "@mui/icons-material/Edit";
 import axios from "axios";
-import toast, { Toaster } from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
-import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import { token_obj } from "../../utils/helper/Constant";
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Link } from "react-router-dom";
 
@@ -25,8 +18,8 @@ const cellStyle = {
   borderTop: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  py: 0.25, // Reduced padding
-  lineHeight: "-8.2", // Smaller line height
+  py: 0.25,
+  lineHeight: "-8.2",
   paddingTop: "1px"
 };
 
@@ -36,8 +29,8 @@ const currencyCellStyle = {
   borderTop: "1px solid #ddd",
   textAlign: "right",
   fontSize: "13px",
-  py: 0.25, // Reduced padding
-  lineHeight: "-10.2", // Smaller line height
+  py: 0.25,
+  lineHeight: "-10.2",
   color: "#FD5707",
   paddingTop: "1px"
 }
@@ -87,18 +80,16 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   const [financialSummaryStatusAnchors, setFinancialSummaryStatusAnchors] = useState({});
   const [ClaimsFormStatusAnchors, setClaimsFormStatusAnchors] = useState({});
   const [finalReviewStatusAnchors, setFinalReviewStatusAnchors] = useState({});
-  const [changesToConfirm, setChangesToConfirm] = useState({});
   const [editFields, setEditFields] = useState({});
   const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
   const [editedValues, setEditedValues] = useState({});
   const [highlightedFields, setHighlightedFields] = useState({});
 
-
   useEffect(() => {
     setEditedValues({});
   }, [data]);
 
-  const handleEditClick = (rowIndex, columnName, initialValue, projectId) => {
+  const handleEditClick = (rowIndex, columnName, initialValue) => {
     setEditMode((prev) => [
       ...prev.filter(item => !(item.rowIndex === rowIndex && item.columnName === columnName)),
       { rowIndex, columnName, initialValue }
@@ -111,14 +102,12 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     setShowSaveCancelButtons(true);
   };
 
-
   const handleChange = (event, rowIndex, columnName, projectId) => {
     const currentValue = event.target.value;
     setEditedValues(prev => ({
       ...prev,
       [`${rowIndex}-${columnName}`]: currentValue
     }));
-
     setEditFields(prev => {
       const updatedEditFields = { ...prev };
       projectId = projectId.toString();
@@ -133,7 +122,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
       [`${rowIndex}-${columnName}`]: true
     }));
   };
-
 
   const handleKeyDown = async (e, rowIndex, columnName, projectId) => {
     const currentValue = e.target.value;
@@ -152,7 +140,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
       return updatedEditFields;
     });
   };
-
 
   useEffect(() => {
     const fetchData = async () => {
@@ -191,13 +178,13 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
 
   const handleMenuItemClick = (value, columnName, projectId) => {
     handleMenuClose(projectId);
-
-    // Set selected values
     setSelectedMenuItem(value);
     setSelectedColumnName(columnName);
     setSelectedProjectId(projectId);
-
-    // Update editFields with the selected menu item
+    setEditedValues(prev => ({
+      ...prev,
+      [`${projectId}-${columnName}`]: value
+    }));
     setEditFields(prev => ({
       ...prev,
       [projectId]: {
@@ -205,9 +192,13 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
         [columnName]: value
       }
     }));
-
+    setHighlightedFields(prev => ({
+      ...prev,
+      [`${projectId}-${columnName}`]: true
+    }));
     setShowSaveCancelButtons(true);
   };
+
   const handleStatusClick = (event, projectId, setter) => {
     setter((prev) => ({
       ...prev,
@@ -228,7 +219,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
       setClaimsFormStatusAnchors,
       setFinalReviewStatusAnchors,
     ];
-
     setters.forEach((setter) => {
       setter((prev) => ({
         ...prev,
@@ -237,24 +227,12 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     });
   };
 
-
-  const handleConfirm = async () => {
-    await handleSave(selectedMenuItem, selectedColumnName, selectedProjectId);
-    setConfirmDialogOpen(false);
-    fetchProjects();
-  };
-
   const handleSave = async () => {
-
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/0/edit-project`;
     const data = {
       editFields: editFields
     };
-
     try {
-      console.log("editFields:", editFields);
-      console.log("Payload data:", data);
-
       const response = await axios.post(apiUrl, JSON.stringify(data), {
         headers: {
           "Content-Type": "application/json",
@@ -293,36 +271,50 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>{row?.spocName || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>{row?.spocEmail || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_project_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setProjectStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={projectStatusAnchors[row.projectId]}
-                open={Boolean(projectStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {projectStatusOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_project_status", row.projectId)}
-                  >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
-            </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
-                backgroundColor: highlightedFields[`${rowIndex}-s_fte_cost`]
-                  ? "#FFF5CC"
-                  : "transparent",
+                backgroundColor: highlightedFields[`${row.projectId}-s_project_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_project_status`] || row?.s_project_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setProjectStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
+                  >
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={projectStatusAnchors[row.projectId]}
+                  open={Boolean(projectStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {projectStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_project_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
+            </TableCell>
+            <TableCell
+              sx={{
+                ...cellStyle, textAlign: "right", position: 'relative', backgroundColor: highlightedFields[`${rowIndex}-s_fte_cost`] ? "#ffead4" : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -363,7 +355,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_subcon_cost`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -405,7 +397,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_total_project_cost`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -447,7 +439,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_fte_hours`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -489,7 +481,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_subcon_hours`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -531,7 +523,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_total_hours`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -588,7 +580,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_fte_qre_cost`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -630,7 +622,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_subcon_qre_cost`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -672,7 +664,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_qre_cost`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -714,7 +706,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 textAlign: "right",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-s_`]
-                  ? "#FFF5CC"
+                  ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
@@ -750,27 +742,46 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_data_gathering || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setDataGatherAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={dataGatherAnchors[row.projectId]}
-                open={Boolean(dataGatherAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {dataGatheringOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_data_gathering", row.projectId)}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_data_gathering`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_data_gathering`] || row?.s_data_gathering || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setDataGatherAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
                   >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={dataGatherAnchors[row.projectId]}
+                  open={Boolean(dataGatherAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {dataGatheringOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_data_gathering", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_pending_data}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
@@ -982,7 +993,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             boxShadow: "0 -2px 10px rgba(0, 0, 0, 0.1)",
           }}
         >
-          {/* <Button variant="outlined" bgcolor="#9F9F9F" onClick={handleCancel}> */}
           <Button
             variant="contained"
             onClick={handleCancel}
@@ -999,27 +1009,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
           </Button>
         </Box>
       )}
-      <Dialog open={confirmDialogOpen} onClose={() => setConfirmDialogOpen(false)} >
-        <DialogTitle>Confirm Action</DialogTitle>
-        <DialogContent sx={{ width: "30em", height: "3.5em" }}>
-          <DialogContentText sx={{ fontSize: "13px" }}>
-            Are you sure to update as {" "}
-            {/* <span style={{ color: "#FD5707" }}>{selectedColumnName}</span> as {" "} */}
-            <span style={{ color: "#00A398" }}>{selectedMenuItem}</span>?
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setConfirmDialogOpen(false)}
-            color="primary"
-            variant="contained"
-            sx={{ color: "white", backgroundColor: "#9F9F9F", "&:hover": { backgroundColor: "#9F9F9F" }, borderRadius: "20px", mr: 1.5, height: "2.5em", mb: 1, mt: -2 }}>Cancel</Button>
-          <Button onClick={handleConfirm}
-            color="primary"
-            variant="contained"
-            sx={{ color: "white", backgroundColor: "#00A398", "&:hover": { backgroundColor: "#00A398" }, borderRadius: "20px", mr: 2, height: "2.5em", mb: 1, mt: -2 }}
-            autoFocus>Save</Button>
-        </DialogActions>
-      </Dialog>
     </>
   );
 }
