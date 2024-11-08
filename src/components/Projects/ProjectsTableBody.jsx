@@ -91,6 +91,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   const [editFields, setEditFields] = useState({});
   const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
   const [editedValues, setEditedValues] = useState({});
+  const [highlightedFields, setHighlightedFields] = useState({});
+
 
   useEffect(() => {
     setEditedValues({});
@@ -110,55 +112,45 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   };
 
 
-  const handleChange = (event, rowIndex, columnName) => {
+  const handleChange = (event, rowIndex, columnName, projectId) => {
+    const currentValue = event.target.value;
     setEditedValues(prev => ({
       ...prev,
-      [`${rowIndex}-${columnName}`]: event.target.value
+      [`${rowIndex}-${columnName}`]: currentValue
+    }));
+
+    setEditFields(prev => {
+      const updatedEditFields = { ...prev };
+      projectId = projectId.toString();
+      if (!updatedEditFields[projectId]) {
+        updatedEditFields[projectId] = {};
+      }
+      updatedEditFields[projectId][columnName] = currentValue;
+      return updatedEditFields;
+    });
+    setHighlightedFields(prev => ({
+      ...prev,
+      [`${rowIndex}-${columnName}`]: true
     }));
   };
 
+
   const handleKeyDown = async (e, rowIndex, columnName, projectId) => {
-    if (e.key === "Enter") {
+    const currentValue = e.target.value;
+    setEditedValues(prev => ({
+      ...prev,
+      [`${rowIndex}-${columnName}`]: currentValue
+    }));
 
-      console.log("before enter", editFields);
-
-
-      const currentValue = editedValues[`${rowIndex}-${columnName}`];
-
+    setEditFields(prev => {
+      const updatedEditFields = { ...prev };
       projectId = projectId.toString();
-      if (`"${projectId}"` in editFields) {
-        console.log("inside if");
-
-        editFields[`"${projectId}"`][columnName] = currentValue;
-      } else {
-        console.log("inside else");
-
-        editFields[`"${projectId}"`] = {};
-        editFields[`"${projectId}"`][columnName] = currentValue;
+      if (!updatedEditFields[projectId]) {
+        updatedEditFields[projectId] = {};
       }
-      console.log("after enter", editFields);
-      const newField = {
-        projectId: projectId,
-        [columnName]: currentValue,
-      };
-      setEditFields((prev) => {
-        return {
-          ...prev,
-          // ...newField,
-        };
-      });
-      e.preventDefault();
-      if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost", "s_rd_credits", "s_total_hours"].includes(columnName)) {
-        setSelectedMenuItem(currentValue);
-        setSelectedColumnName(columnName);
-        setSelectedProjectId(projectId);
-      } else {
-        await handleSave(projectId);
-        fetchProjects();
-        setEditMode(prev => prev.filter(item => !(item.rowIndex === rowIndex && item.columnName === columnName)));
-      }
-      setShowSaveCancelButtons(true);
-    }
+      updatedEditFields[projectId][columnName] = currentValue;
+      return updatedEditFields;
+    });
   };
 
 
@@ -199,10 +191,21 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
 
   const handleMenuItemClick = (value, columnName, projectId) => {
     handleMenuClose(projectId);
+
+    // Set selected values
     setSelectedMenuItem(value);
     setSelectedColumnName(columnName);
     setSelectedProjectId(projectId);
-    setConfirmDialogOpen(true);
+
+    // Update editFields with the selected menu item
+    setEditFields(prev => ({
+      ...prev,
+      [projectId]: {
+        ...(prev[projectId] || {}),
+        [columnName]: value
+      }
+    }));
+
     setShowSaveCancelButtons(true);
   };
   const handleStatusClick = (event, projectId, setter) => {
@@ -236,39 +239,13 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
 
 
   const handleConfirm = async () => {
-    await handleMenuItemSelect(selectedMenuItem, selectedColumnName, selectedProjectId);
+    await handleSave(selectedMenuItem, selectedColumnName, selectedProjectId);
     setConfirmDialogOpen(false);
     fetchProjects();
   };
 
-  const handleMenuItemSelect = async (value, columnName, projectId) => {
-    try {
-      console.log("pppp", value);
-
-      const queryParams = new URLSearchParams();
-      queryParams.append(columnName, value);
-
-      const tokens = localStorage.getItem('tokens');
-      const token_obj = JSON.parse(tokens);
-
-      const queryString = queryParams.toString();
-      const response = await axios.put(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/edit-project${queryString ? `?${queryString}` : ""}`, {
-      }, {
-        headers: { 'Authorization': `Bearer ${token_obj?.accessToken}` },
-      });
-
-      if (response?.data?.success) {
-      } else {
-        console.error("API call unsuccessful:", response?.data);
-      }
-    } catch (error) {
-      console.error('Error updating data:', error);
-    } finally {
-      handleMenuClose(projectId);
-    }
-  };
-
   const handleSave = async () => {
+
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/0/edit-project`;
     const data = {
       editFields: editFields
@@ -298,9 +275,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     }
   };
 
-
-
-
   const handleCancel = () => {
     fetchProjects();
     setEditFields([]);
@@ -311,19 +285,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   return (
     <>
       <TableBody>
-        {/* <Box sx={{ display: 'flex', gap: 2, ml: 30 }}>
-          {showSaveCancelButtons && (
-            <>
-              <Button variant="contained" color="primary"
-                onClick={handleSave}>
-                Save
-              </Button>
-              <Button variant="outlined" color="secondary" onClick={handleCancel}>
-                Cancel
-              </Button>
-            </>
-          )}
-        </Box> */}
         {data?.map((row, rowIndex) => (
           < TableRow key={rowIndex} >
             <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
@@ -332,7 +293,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>{row?.spocName || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>{row?.spocEmail || ""}</TableCell>
-            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
               {row?.s_project_status || ""}
               {row.projectId && (
                 <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setProjectStatusAnchors)}>
@@ -353,13 +314,15 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </MenuItem>
                 ))}
               </Menu>
-            </TableCell> */}
+            </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
-                cursor: "pointer",
+                backgroundColor: highlightedFields[`${rowIndex}-s_fte_cost`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -399,6 +362,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_subcon_cost`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -438,6 +404,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_total_project_cost`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -472,11 +441,14 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            {/* <TableCell
+            <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_fte_hours`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -516,6 +488,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_subcon_hours`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -549,12 +524,15 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </IconButton>
                 )}
               </div>
-            </TableCell> */}
+            </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_total_hours`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -594,7 +572,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ? parseFloat(row?.s_rd_potential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
+            <TableCell sx={currencyCellStyle}>
               {row?.s_rd_adjustment !== null & row?.s_rd_adjustment !== undefined
                 ? parseFloat(row?.s_rd_adjustment).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
@@ -603,12 +581,15 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               {row?.s_rd_final !== null & row?.s_rd_final !== undefined
                 ? parseFloat(row?.s_rd_final).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
-            </TableCell> */}
+            </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_fte_qre_cost`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -648,6 +629,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_subcon_qre_cost`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -687,6 +671,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_qre_cost`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
@@ -726,6 +713,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_`]
+                  ? "#FFF5CC"
+                  : "transparent",
                 '&:hover .edit-icon': {
                   opacity: 1,
                 }
