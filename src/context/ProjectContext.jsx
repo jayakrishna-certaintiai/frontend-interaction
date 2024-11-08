@@ -101,10 +101,10 @@ export const ProjectProvider = ({ children }) => {
       case "Survey Status":
         sortField = "surveyStatus";
         break;
-      case "FTE Cost":
+      case "Project Cost - FTE":
         sortField = "s_fte_cost";
         break;
-      case "Subcon Cost":
+      case "Project Cost - Sub-Con":
         sortField = "s_subcon_cost";
         break;
       case "Total Project Cost":

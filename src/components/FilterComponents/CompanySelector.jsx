@@ -59,8 +59,8 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
               <Chip
                 key={company.companyName}
                 label={company.companyName || 'Unknown'}
-                onDelete={handleDelete(company)}
-                deleteIcon={<AiOutlineClose />}
+                // onDelete={handleDelete(company)}
+                // deleteIcon={<AiOutlineClose />}
                 sx={{
                   margin: '1.5px',
                 }}

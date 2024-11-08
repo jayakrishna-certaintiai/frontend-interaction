@@ -178,7 +178,8 @@ function Projects() {
             width: "98.5%",
             mx: "auto",
             mt: 1,
-            borderRadius: "25px",
+            borderRadius: "10px",
+            borderBottomRadius: "20px",
             mb: 3,
             boxShadow: "0px 3px 6px #0000001F",
           }}

@@ -9,9 +9,10 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   borderLeft: "1px solid #ddd",
+  borderTop: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  py: 1.5,
+  py: 0.5,
   overflowX: "auto",
 };
 

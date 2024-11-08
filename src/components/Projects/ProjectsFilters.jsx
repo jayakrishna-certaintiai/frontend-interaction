@@ -48,8 +48,8 @@ const styles = {
       marginTop: "13rem",
       marginLeft: "20px",
       borderBottom: "1px solid #E4E4E4",
-      borderTopLeftRadius: "20px",
-      borderTopRightRadius: "20px",
+      borderTopLeftRadius: "10px",
+      borderTopRightRadius: "10px",
       borderLeft: "1px solid #E4E4E4",
       overflow: "hidden", // Prevent the entire drawer from scrolling
     },

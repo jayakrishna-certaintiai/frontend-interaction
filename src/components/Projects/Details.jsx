@@ -155,11 +155,23 @@ function Details({
 
     // If editMode is true, perform the edit operation
     if (editMode) {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
       toast.promise(
         (async () => {
           const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${data?.companyId}/${data?.projectId}/edit-project`;
+          const tokens = localStorage.getItem('tokens');
+          const token_obj = JSON.parse(tokens);
+
           try {
-            const response = await axios.get(url, editedValues, Authorization_header());
+            const response = await axios.get(url, {
+              headers: {
+                'Authorization': `Bearer ${token_obj?.accessToken}`,
+                // Add any other necessary headers here
+              },
+              params: editedValues, // Assuming editedValues are query params or data to be sent with the request
+            });
+
             if (response.data.success) {
               setErrors({});
               fetchData();
@@ -176,7 +188,7 @@ function Details({
           }
         })(),
         {
-          loading: "Editing project details...",
+          // loading: "Editing project details...",
           success: (response) =>
             response.data.message || "Project details edited successfully",
           error: (response) =>

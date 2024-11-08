@@ -22,7 +22,7 @@ const headerCellStyle = {
   borderRight: "1px solid #ddd",
   borderLeft: "1px solid #ddd",
   whiteSpace: "nowrap",
-  py: 1,
+  py: 0.8,
   textAlign: "left",
   position: "sticky",
   top: 0,
@@ -39,9 +39,8 @@ const headerRowStyle = {
   borderLeft: "1px solid #E4E4E4",
 };
 
-// Define colors
-const activeColor = "#404040"; // Darker color for active arrow
-const inactiveColor = "#ccc"; // Lighter color for inactive arrow
+const activeColor = "#404040";
+const inactiveColor = "#ccc";
 
 function TableHeader({ tableData, tableData2, page }) {
   const [sortField, setSortField] = useState(null);
