@@ -112,6 +112,7 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   borderLeft: "1px solid #ddd",
+  borderTop: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
   py: 1,
@@ -134,7 +135,7 @@ const CompanyTableCell = ({ id, name, sCase }) => {
   const handleClick = (e, id, sCase) => {
     e.stopPropagation();
     handleSelectedItem(sCase);
-    fetchCompanyDetails(sCase.companyId);
+    fetchCompanyDetails(sCase?.companyId);
     (async () => {
       await postRecentlyViewed(id, "company");
       navigate(`/accounts/info?companyId=${encodeURIComponent(id)}`);

@@ -1,5 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
-import { useLocation } from 'react-router-dom';
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -28,28 +27,41 @@ const tableData = {
     "Project Name",
     "Account",
     "Fiscal Year",
-    "Survey Status",
     "SPOC Name",
     "SPOC Email",
-    "Total Project Expense",
-    "R&D Expense",
-    "R&D Potential (%)",
-    // "Total QRE (%)",
-    // "FTE Expense",
-    // "Subcon Expense",
-    // "FTE QRE Expense",
-    // "Subcon QRE Expense",
-    // "Total QRE Expense",
-    // "R&D Credits",
-    // "Project Status",
-    // "Data Gethering",
-    // "Pending Data",
-    // "Timesheet Status",
-    // "FTE Expense Status",
-    // "SubCon Expense Status",
-    // "Last Updated By",
-    // "Last Updated Date",
-    // "Notes",
+    "Project Status",
+    "Project Cost - FTE",
+    "Project Cost - Sub-Con",
+    "Project Cost - Total",
+    "Project Hours - FTE",
+    "Project Hours - Sub-Con",
+    "Project Hours - Total",
+    "R&D Percent - Potential",
+    "R&D Percent - Adjustment",
+    "R&D Percent - Final",
+    "QRE - FTE",
+    "QRE - Sub-Con",
+    "QRE - Total",
+    "R&D Credits",
+    "Data Gathering",
+    "Pending Data",
+    "Timesheet Status",
+    "Cost Status - Employee",
+    "Cost Status - Sub-Con",
+    "Survey - Status",
+    "Survey - Sent Date",
+    "Survey - Reminder Sent Date",
+    "Survey - Response Date",
+    // "Survey - Reponse",
+    "Technical Interview Status",
+    "Technical Summary Status",
+    "Financial summary Status",
+    "Claims Form Status",
+    "Final Review Status",
+    "Notes",
+    "Last Updated Date",
+    "Last Updated By",
+    "Project Identifer",
   ],
 };
 
@@ -78,6 +90,7 @@ const styles = {
     },
   },
 }
+
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -97,24 +110,22 @@ const styleConstants = {
   },
 };
 
-
+let editFields = [];
 function ProjectsTableStack({ onApplyFilters,
   page,
   documentType = "",
+  data,
   latestUpdateTime,
   getSelectedTab,
   projectsSheets }) {
-  const location = useLocation();
   const {
     projects,
+    projectId,
     fetchProjects,
     projectFilterState,
     setCurrentState,
     currentState,
     loading,
-    setProjectFilterState,
-    triggerProjectClearFilters,
-    setIsProjectFilterApplied,
   } = useContext(ProjectContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -137,6 +148,13 @@ function ProjectsTableStack({ onApplyFilters,
   const [filterClicked, setFilterClicked] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [editFields, setEditFields] = useState([]);
+  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
+  const [editedValues, setEditedValues] = useState({});
+  const [selectedMenuItem, setSelectedMenuItem] = useState(null);
+  const [selectedColumnName, setSelectedColumnName] = useState('');
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [editMode, setEditMode] = useState([]);
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -147,40 +165,102 @@ function ProjectsTableStack({ onApplyFilters,
     "Recently Viewed": false,
   });
 
-  useEffect(() => {
-    const queryParams = new URLSearchParams(location.search);
-    const tabName = queryParams.get("tabName");
 
-    if (tabName === "Uploaded Sheets") {
-      setSelectedTab("Uploaded Sheets");
-    } else {
-      setSelectedTab("All Projects");
-    }
-  }, [location.search]);
+  // const handleKeyDown = async (e, rowIndex, columnName, projectId) => {
+  //   if (e.key === "Enter") {
+  //     const currentValue = editedValues[`${rowIndex}-${columnName}`];
+  //     setEditFields(prev => {
+  //       const updatedFields = [...prev];
+  //       const existingIndex = updatedFields.findIndex(field => field.projectId === projectId && field[columnName]);
+
+  //       if (existingIndex > -1) {
+  //         updatedFields[existingIndex][columnName] = currentValue;
+  //       } else {
+  //         updatedFields.push({
+  //           projectId: projectId,
+  //           [columnName]: currentValue
+  //         });
+  //       }
+
+  //       return updatedFields;
+  //     });
+
+  //     e.preventDefault();
+  //     if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost", "s_rd_credits", "s_total_hours"].includes(columnName)) {
+  //       setSelectedMenuItem(currentValue);
+  //       setSelectedColumnName(columnName);
+  //       setSelectedProjectId(projectId);
+  //     } else {
+  //       await handleSave(projectId);
+  //       fetchProjects();
+  //       setEditMode(prev => prev.filter(item => !(item.rowIndex === rowIndex && item.columnName === columnName)));
+  //     }
+  //     setShowSaveCancelButtons(true);
+  //   }
+  // };
+
+
+
+  // const handleSave = async () => {
+  //   try {
+  //     console.log("editFields", editFields);
+
+  //     const queryParams = new URLSearchParams();
+
+  //     // Collect unique project IDs
+  //     const uniqueProjectIds = [...new Set(editFields.map(field => field.projectId))];
+
+  //     editFields.forEach((field) => {
+  //       Object.entries(field).forEach(([key, value]) => {
+  //         if (key !== 'projectId') {
+  //           queryParams.append(key, value);
+  //         }
+  //       });
+  //     });
+
+  //     const tokens = localStorage.getItem('tokens');
+  //     const token_obj = JSON.parse(tokens);
+
+  //     // Loop through each unique projectId and make the request
+  //     for (const projectId of uniqueProjectIds) {
+  //       const queryString = queryParams.toString();
+  //       const response = await axios.put(
+  //         `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${projectId}/edit-project${queryString ? `?${queryString}` : ""}`,
+  //         {},
+  //         {
+  //           headers: { 'Authorization': `Bearer ${token_obj?.accessToken}` },
+  //         }
+  //       );
+
+  //       if (response?.data?.success) {
+  //         console.log(`Successfully saved for projectId ${projectId}:`, response.data);
+  //         fetchProjects();
+  //       } else {
+  //         console.error("API call unsuccessful:", response?.data);
+  //       }
+  //     }
+  //     setEditFields([]);
+  //     setShowSaveCancelButtons(false);
+  //   } catch (error) {
+  //     console.error("Error saving changes:", error);
+  //   }
+  // };
+
+  // const handleCancel = () => {
+  //   fetchProjects();
+  //   setEditFields([]);
+  //   setEditedValues({});
+  //   setShowSaveCancelButtons(false);
+  // };
+
+  // useEffect(() => {
+  //   // setShowSaveCancelButtons(editFields.length > 0);
+  // }, [editFields]);
+
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   // const [company, setCompany] = useState("");
-
   const appliedFilters = {
     company: projectFilterState.company,
-  };
-
-  const clearFilters = () => {
-    if (page === "project") {
-      setProjectFilterState({
-        companyId: [],
-        spocName: [],
-        spockEmail: [],
-        accountingYear: [],
-        accYear: [],
-        company: [],
-        totalExpense: [0, null],
-        rndExpense: [0, null],
-        rndPotential: [0, null],
-      });
-      onApplyFilters({});
-      triggerProjectClearFilters();
-      setIsProjectFilterApplied(false);
-    }
   };
 
   let projectsOptions;
@@ -339,7 +419,7 @@ function ProjectsTableStack({ onApplyFilters,
         }),
       };
       fetchProjects(options);
-    } 
+    }
     // else {
     //   // fetchProjects();
     // }
@@ -604,7 +684,6 @@ function ProjectsTableStack({ onApplyFilters,
   };
 
 
-
   return (
     <>
       {drawerOpen && <div style={styleConstants.overlay} />}
@@ -614,6 +693,16 @@ function ProjectsTableStack({ onApplyFilters,
           transition: 'opacity 0.3s ease-in-out',
         }}
       >
+        {/* {showSaveCancelButtons && (
+          <>
+            <Button variant="contained" color="primary" onClick={handleSave}>
+              Save
+            </Button>
+            <Button variant="outlined" color="secondary" onClick={handleCancel}>
+              Cancel
+            </Button>
+          </>
+        )} */}
         <Box>
           <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
         </Box >
@@ -702,6 +791,7 @@ function ProjectsTableStack({ onApplyFilters,
             }}
             variant="persistent"
           >
+            {/* <AccountFilters /> */}
             {filterPanelOpen && (
               <ProjectsFilters
                 handleClose={handleFilterPanelClose}
@@ -714,24 +804,32 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </Drawer>
         </Box>
+        {/** Add the projects upload modal Open here **/}
         <Box
           sx={{
             flexGrow: 1,
             marginLeft: drawerOpen ? '300px' : '0',
+            // maxHeight: "82vh",
+            // overflowY: "auto",
           }}
         >
           {selectedTab === "All Projects" && <TableContainer
             sx={{
-              maxHeight: "82vh",
+              maxHeight: "72vh",
               overflowY: "auto",
-              borderTopLeftRadius: "20px",
+              borderTopLeftRadius: "10px",
             }}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+
+            <Table sx={{ minWidth: 650, borderBottomLeftRadius: "20px", }} aria-label="simple table">
               <TableHeader tableData={tableData} page="projects" />
               {!loading && <ProjectsTableBody
                 data={currentData}
                 currentPage={currentPageProjects}
                 itemsPerPage={itemsPerPage}
+                projectId={projectId}
+                fetchProjects={fetchProjects}
+                editFields={editFields}
+              // onKeyDown={handleKeyDown}
               />
               }
             </Table>
@@ -762,7 +860,22 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </TableContainer>}
         </Box>
-        {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
+        <Box
+          sx={{
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '300px' : '0',
+            // maxHeight: "82vh",
+            // overflowY: "auto",
+          }}
+        >
+          {selectedTab === "Uploaded Sheets" && <SheetsListing
+            sx={{
+              maxHeight: "82vh",
+              overflowY: "auto",
+              borderTopLeftRadius: "20px",
+            }}
+            page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
+        </Box>
       </Box>
       {/* <CustomPagination
         currentPage={currentPageProjects}

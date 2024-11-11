@@ -5,12 +5,14 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
+import { useLocation } from "react-router-dom";
 
 export const ProjectContext = createContext();
 
 export const ProjectProvider = ({ children }) => {
   const { pinnedObject } = usePinnedData();
   const [projects, setProjects] = useState([]);
+  const [projectId, setProjectId] = useState([]);
   const [projectFilterState, setProjectFilterState] = useState({
     caseId: [],
     companyId: [],
@@ -22,7 +24,10 @@ export const ProjectProvider = ({ children }) => {
     rndExpense: [0, null],
     rndPotential: [0, null],
     totalhours: [0, null],
+    projectId: [],
   });
+
+
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] = useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
@@ -30,6 +35,15 @@ export const ProjectProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
   );
+  // const [projectId, setProjectId] = useState("");
+
+  // const location = useLocation();
+  // const queryParams = new URLSearchParams(location.search);
+  // const ProjectId = queryParams.get('projectId');
+  // useEffect(() => {
+  //   setProjectId(ProjectId);
+  // }, [localStorage?.getItem("keys")]);
+
   const [timesheetProject, setTimesheetProject] = useState([]);
   const [loading, setLoading] = useState(false);
   const { logout } = useAuthContext();
@@ -40,6 +54,7 @@ export const ProjectProvider = ({ children }) => {
   const [projectSummaryData, setSummaryData] = useState([]);
   const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
+
   // const getProjectsSortParams = ({ sortField, sortOrder }) => {
   //   // switch(sortField) 
   //   // {
@@ -69,7 +84,7 @@ export const ProjectProvider = ({ children }) => {
         sortField = "companyName";
         break;
       case "Fiscal Year":
-        sortField = "accountingYear";
+        sortField = "fiscalYear";
         break;
       case "SPOC Name":
         sortField = "spocName";
@@ -77,32 +92,107 @@ export const ProjectProvider = ({ children }) => {
       case "SPOC Email":
         sortField = "spocEmail";
         break;
-      case "Total Expense":
-        sortField = "TotalExpense";
+      case "Data Gathering":
+        sortField = "s_data_gathering";
         break;
-      case "R&D Expense":
-        sortField = "rndExpense";
+      case "Pending Data":
+        sortField = "s_pending_data";
         break;
-      case "R&D Potential (%)":
+      case "Project Status":
+        sortField = "s_project_status";
+        break;
+      case "Survey - Status":
+        sortField = "surveyStatus";
+        break;
+      case "Project Cost - FTE":
+        sortField = "s_fte_cost";
+        break;
+      case "Project Cost - Sub-Con":
+        sortField = "s_subcon_cost";
+        break;
+      case "Project Cost - Total":
+        sortField = "s_total_project_cost";
+        break;
+      case "R&D Percent - Potential":
         sortField = "rndPotential";
         break;
-      case "FTE Expense":
-        sortField = "fteCost";
+      case "R&D Percent - Adjustment":
+        sortField = "s_rnd_adjustment";
         break;
-      case "Subcon Expense":
-        sortField = "subconCost";
+      case "R&D Percent - Final":
+        sortField = "rndFinal";
         break;
-      case "QRE FTE":
-        sortField = "fteQRE";
+      case "QRE - FTE":
+        sortField = "s_fte_qre_cost";
         break;
-      case "QRE Subcon":
-        sortField = "subconQRE";
+      case "QRE - Sub-Con":
+        sortField = "s_subcon_qre_cost";
         break;
-      case "Total QRE Expense":
-        sortField = "totalQRE";
+      case "QRE - Final":
+        sortField = "s_qre_cost";
         break;
-      case "Total QRE (%)":
-        sortField = "qrePercentage";
+      case "R&D Credits":
+        sortField = "s_rd_credits";
+        break;
+      case "Timesheet Status":
+        sortField = "s_timesheet_status";
+        break;
+      case "Cost Status - Employee":
+        sortField = "s_fte_cost_status";
+        break;
+      case "Cost Status - Sub-Con":
+        sortField = "s_subcon_cost_status";
+        break;
+      case "Survey - Sent Date":
+        sortField = "surveySentDate";
+        break;
+      case "Survey - Reminder Sent Date":
+        sortField = "reminderSentDate";
+        break;
+      case "Survey - Response Date":
+        sortField = "surveyResponseDate";
+        break;
+      case "Survey - Response":
+        sortField = "surveyResponse";
+        break;
+      case "Technical Interview Status":
+        sortField = "s_technical_interview_status";
+        break;
+      case "Technical Summary Status":
+        sortField = "s_technical_summary_status";
+        break;
+      case "Financial summary Status":
+        sortField = "s_financial_summary_status";
+        break;
+      case "Claims Form Status":
+        sortField = "s_claims_form_status";
+        break;
+      case "Final Review Status":
+        sortField = "s_final_review_status";
+        break;
+      case "Last Updated Date":
+        sortField = "s_last_updated_timestamp";
+        break;
+      case "Last Updated By":
+        sortField = "s_last_updated_by";
+        break;
+      case "Project Hours - FTE":
+        sortField = "s_fte_hours";
+        break;
+      case "Project Hours - Sub-Con":
+        sortField = "s_subcon_hours";
+        break;
+      case "Project Hours - Total":
+        sortField = "s_total_hours";
+        break;
+      case "Pending Data":
+        sortField = "s_pending_data";
+        break;
+      case "Notes":
+        sortField = "s_notes";
+        break;
+      case "Project Identifer":
+        sortField = "projectIdentifier";
         break;
       default:
         sortField = null;
@@ -113,6 +203,7 @@ export const ProjectProvider = ({ children }) => {
 
   const triggerProjectClearFilters = () => {
     setProjectFilterState({
+      projectId: [],
       companyId: [],
       spocName: [],
       spocEmail: [],
@@ -169,6 +260,7 @@ export const ProjectProvider = ({ children }) => {
       toast.dismiss();
 
       setProjects(response?.data?.data?.list);
+      setProjectId(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
       setProjectsSortFields(response?.data?.data?.appliedSort);
       toast.success(response?.data?.message || "Succesfully fetched data");
@@ -236,7 +328,7 @@ export const ProjectProvider = ({ children }) => {
 
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
       "userid"
-    )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
+    )}/projects${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
       const response = await axios.get(url, Authorization_header());
@@ -261,7 +353,98 @@ export const ProjectProvider = ({ children }) => {
     setProjectFilterState(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
-    console.log("options in projects context", options);
+
+    if (options.companyId && options.companyId?.length > 0)
+      queryParams.append("companyIds", JSON.stringify(options.companyId));
+    if (options.spocName || projectFilterState.spocName?.length > 0) {
+      queryParams.append(
+        "spocNames",
+        JSON.stringify(options.spocName || projectFilterState.spocName)
+      );
+    }
+
+    if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
+      queryParams.append(
+        "spocEmails",
+        JSON.stringify(options.spocEmail || projectFilterState.spocEmail)
+      );
+    }
+
+    if (options.minTotalExpense != null && options.minTotalExpense > 0) {
+      queryParams.append("minTotalExpense", options.minTotalExpense);
+    }
+
+    if (options.maxTotalExpense != null && options.maxTotalExpense) {
+      queryParams.append("maxTotalExpense", options.maxTotalExpense);
+    }
+
+    if (options.minRnDExpense != null && options.minRnDExpense > 0) {
+      queryParams.append("minRnDExpense", options.minRnDExpense);
+    }
+
+    if (options.maxRnDExpense != null && options.maxRnDExpense) {
+      queryParams.append("maxRnDExpense", options.maxRnDExpense);
+    }
+
+    if (options.minRnDPotential != null) {
+      queryParams.append("minRnDPotential", options.minRnDPotential);
+    }
+
+    if (options.maxRnDPotential != null) {
+      queryParams.append("maxRnDPotential", options.maxRnDPotential);
+    }
+    if (options?.sortField != null && options?.sortField) {
+      queryParams.append("sortField", options.sortField)
+    }
+    if (options?.sortOrder != null && options?.sortOrder) {
+      queryParams.append("sortOrder", options.sortOrder)
+    }
+    if (options?.timesheetId !== null && options?.timesheetId) {
+      queryParams.append("timesheetId", (options.timesheetId));
+    }
+    if (options?.projectId !== null && options?.projectId) {
+      queryParams.append("projectId", (options.projectId));
+    }
+
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      queryParams.append("sortField", sortParams?.sortField);
+      queryParams.append("sortOrder", sortParams.sortOrder);
+    }
+
+    const queryString = queryParams.toString();
+    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+      "userid"
+    )}/projects${queryString ? `?${queryString}` : ""}`;
+    setIsProjectFilterApplied(queryString);
+
+    try {
+      const response = await axios.get(url, Authorization_header());
+      setProjects(response?.data?.data?.list);
+      setProjectId(response?.data?.data?.list);
+      setProjectsFilterFields(response?.data?.data?.appliedFilter);
+      setProjectsSortFields(response?.data?.data?.appliedSort);
+      if (options?.timesheetId) {
+        setTimesheetProject(response?.data?.data?.list);
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      if (
+        error?.response?.data?.logout === true ||
+        error?.response?.data?.message === "session timed out"
+      ) {
+        toast.error("Session expired, you need to login again");
+        logout();
+      }
+      console.error("Failed to fetch Projects:", error);
+    }
+  };
+
+  const fetchDropdown = async (options = {}) => {
+    setProjectFilterState(options);
+    setLoading(true);
+    const queryParams = new URLSearchParams();
+
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
     if (options.spocName || projectFilterState.spocName?.length > 0) {
@@ -315,11 +498,9 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams.sortOrder);
     }
-    
+
     const queryString = queryParams.toString();
-    const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-      "userid"
-    )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
+    const url = `${BaseURL}/api/v1/projects/get-project-field-options${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
 
     try {
@@ -601,6 +782,7 @@ export const ProjectProvider = ({ children }) => {
         queryParams.append("createdOnEndDate", (filters.createdOnEndDate));
       // if (filters.projectId && filters.projectId?.length > 0)
       //   queryParams.append("projectIdentifier", (filters.projectId));
+
       const queryString = queryParams.toString();
       const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary-list?projectIdentifier=${filters?.projectId}${queryString ? `&${queryString}` : ""}`, Authorization_header());
       setSummaryData(response?.data?.data || []);
@@ -610,6 +792,8 @@ export const ProjectProvider = ({ children }) => {
       console.error(error);
     }
   };
+
+
 
   useEffect(() => {
     getSummaryListing();
@@ -644,6 +828,7 @@ export const ProjectProvider = ({ children }) => {
     <ProjectContext.Provider
       value={{
         projects,
+        projectId,
         getProjects,
         projectSummaryData,
         getSummaryListing,
@@ -652,6 +837,7 @@ export const ProjectProvider = ({ children }) => {
         timesheetProject,
         getCaseProjects,
         fetchProjects,
+        fetchDropdown,
         fetchTimesheetProjects,
         fetchCaseProjects,
         getAccessToken,
