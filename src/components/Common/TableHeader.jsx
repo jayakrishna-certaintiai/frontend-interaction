@@ -4,16 +4,11 @@ import {
   TableHead,
   TableRow,
   IconButton,
-  Tooltip,
 } from "@mui/material";
-import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { ClientContext } from "../../context/ClientContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { CaseContext } from "../../context/CaseContext";
-import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
-import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import StraightIcon from '@mui/icons-material/Straight';
 import { ContactContext } from "../../context/ContactContext";
 

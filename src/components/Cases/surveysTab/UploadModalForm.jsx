@@ -100,28 +100,44 @@ const UploadModalForm = ({
 }) => {
     const [files, setFiles] = useState([]);
     const [fileNames, setFileNames] = useState([]);
+    const [errorMessage, setErrorMessage] = useState("");
     // const [caseId, setCaseId] = useState("");
 
     const onFormSubmit = (e) => {
         e.preventDefault();
         if (type === "upload" && files?.length && caseId) {
             handleFormSubmit({ files, caseId });
+            setTimeout(() => {
+                handleClearFiles();
+                handleClose();
+            }, 3000);
         } else if (type === "reupload" && files?.length) {
             handleFormSubmit({
                 files,
                 caseId: data?.caseId,
             });
+            setTimeout(() => {
+                handleClearFiles();
+                handleClose();
+            }, 3000);
         } else {
-
+            setErrorMessage("Please upload a valid file.");
         }
     };
-
     const handleFileChange = (event) => {
         const selectedFiles = Array.from(event.target.files);
-        if (selectedFiles.length > 0) {
-            setFiles([...files, ...selectedFiles]);
-            setFileNames([...fileNames, ...selectedFiles.map((file) => file.name)]);
+        const validFiles = selectedFiles.filter((file) =>
+            file.name.endsWith(".xlsx")
+        );
+
+        if (validFiles.length !== selectedFiles.length) {
+            setErrorMessage("Upload valid file please (only .xlsx allowed).");
+            return;
         }
+
+        setFiles([...files, ...validFiles]);
+        setFileNames([...fileNames, ...validFiles.map((file) => file.name)]);
+        setErrorMessage("");
     };
 
     const handleRemoveFile = (index, event) => {
@@ -136,24 +152,36 @@ const UploadModalForm = ({
     const handleClearFiles = () => {
         setFiles([]);
         setFileNames([]);
+        setErrorMessage([]);
     };
 
     const handleFileDrop = (event) => {
         event.preventDefault();
         const droppedFiles = Array.from(event.dataTransfer.files);
-        if (droppedFiles.length > 0) {
-            setFiles([...files, ...droppedFiles]);
-            setFileNames([...fileNames, ...droppedFiles.map((file) => file.name)]);
+        const validFiles = droppedFiles.filter((file) =>
+            file.name.endsWith(".xlsx")
+        );
+
+        if (validFiles.length !== droppedFiles.length) {
+            setErrorMessage("Upload valid file please (only .xlsx allowed).");
+            return;
         }
-    };
 
-    const handleModalClose = () => {
-        handleClearFiles();
-        handleClose();
+        setFiles([...files, ...validFiles]);
+        setFileNames([...fileNames, ...validFiles.map((file) => file.name)]);
+        setErrorMessage("");  // Clear error message on valid file
     };
-
     return (
-        <Modal open={open} onClose={handleModalClose} sx={styles.modalStyle}>
+        // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
+        <Modal
+            open={open}
+            onClose={() => {
+                handleClearFiles();
+                handleClose();
+            }}
+            sx={styles.modalStyle}
+            id="update-modal"
+        >
             <Paper sx={styles.paperStyle}>
                 <Typography variant="h6" sx={styles.titleStyle}>
                     Upload Survey
@@ -179,13 +207,6 @@ const UploadModalForm = ({
                         <Typography sx={{ color: "#9F9F9F" }}>
                             (Drag and drop your files)
                         </Typography>
-                        {/* <Typography sx={{ color: "#9F9F9F" }}>
-                            or{" "}
-                            <span style={{ color: "#00A398", textDecoration: "underline" }}>
-                                select files
-                            </span>{" "}
-                            from your computer
-                        </Typography> */}
                         {fileNames.length > 0 && (
                             <Box
                                 sx={{
@@ -223,6 +244,11 @@ const UploadModalForm = ({
                             </Box>
                         )}
                     </Box>
+                    {errorMessage && (
+                        <Typography color="error" sx={{ mt: 1 }}>
+                            {errorMessage}
+                        </Typography>
+                    )}
                     {fileNames.length > 0 && (
                         <Button color="error" onClick={handleClearFiles}>
                             Clear All
@@ -233,7 +259,10 @@ const UploadModalForm = ({
                     <Button
                         variant="contained"
                         sx={styles.buttonStyle}
-                        onClick={handleModalClose}
+                        onClick={() => {
+                            handleClose();
+                            handleClearFiles();
+                        }}
                     >
                         Cancel
                     </Button>

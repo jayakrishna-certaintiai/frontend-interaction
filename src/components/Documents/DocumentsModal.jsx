@@ -129,12 +129,15 @@ const DocumentsModal = ({
   company_ref.current = comName;
   project_ref.current = projName;
 
+
   const isValidFileType = (file) => {
     const lowerCaseFileName = file.name.toLowerCase();
     return [".xlsx", ".pdf", ".docx"].some((type) => lowerCaseFileName.endsWith(type));
   };
 
   const onFormSubmit = (e) => {
+    console.log("all", companyId, doc, files);
+
     e.preventDefault();
     setClientError("");
     setDocTypeError("");
@@ -191,8 +194,8 @@ const DocumentsModal = ({
   const resetForm = () => {
     setFiles([]);
     setFileNames([]);
-    setCompany("");
-    setCompanyId(null);
+    setCompany(comName || company); // Retain company name if initially provided
+    setCompanyId(comId || companyId); // Retain company ID if initially provided
     setProject("");
     setProjectId(null);
     setDoc("");
@@ -203,9 +206,25 @@ const DocumentsModal = ({
   };
 
 
+  useEffect(() => {
+    // Retrieve companyId from local storage on component mount
+    const storedCompanyId = localStorage.getItem("companyId");
+    if (storedCompanyId) {
+      const selectedClient = clients.find(client => client.companyId === storedCompanyId);
+      if (selectedClient) {
+        setCompanyId(selectedClient.companyId);
+        setCompany(selectedClient.companyName);
+      }
+    }
+  }, [clients]);
+
   const handleSelectClient = (name) => {
-    setCompanyId(clients.filter(c => c.companyName === name).companyId);
-    setCompany(name)
+    const selectedClient = clients.find(c => c.companyName === name);
+    if (selectedClient) {
+      localStorage.setItem("companyId", selectedClient.companyId);
+      setCompanyId(selectedClient.companyId);
+      setCompany(name);
+    }
   }
 
   const handleCheckboxChange = (event) => {
@@ -220,8 +239,8 @@ const DocumentsModal = ({
     if (hasInvalidFiles) {
       setUploadError("Only .xlsx, .pdf, and .docx files are allowed.");
     } else {
-      setFiles(validFiles);
-      setFileNames(validFiles.map((file) => file.name));
+      setFiles((prevFiles) => [...prevFiles, ...validFiles]); // Append files
+      setFileNames((prevNames) => [...prevNames, ...validFiles.map((file) => file.name)]);
       setUploadError(""); // Reset error message
     }
   };
@@ -230,6 +249,9 @@ const DocumentsModal = ({
     setFiles([]);
     setFileNames([]);
     document.getElementById("file-input").value = "";
+  };
+  const removeFile = (index) => {
+    setFileNames((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleClearFiles = () => {
@@ -248,9 +270,9 @@ const DocumentsModal = ({
     if (hasInvalidFiles) {
       setUploadError("Only .xlsx, .pdf, and .docx files are allowed.");
     } else {
-      setFiles(validFiles);
-      setFileNames(validFiles.map((file) => file.name));
-      setUploadError(""); // Reset error message
+      setFiles((prevFiles) => [...prevFiles, ...validFiles]);
+      setFileNames((prevNames) => [...prevNames, ...validFiles.map((file) => file.name)]);
+      setUploadError("");
     }
   };
 
@@ -264,7 +286,7 @@ const DocumentsModal = ({
   }, [company, project]);
 
   useEffect(() => {
-  }, [companyId])
+  }, [companyId]);
 
   const fetchProjects = async (id) => {
     try {
@@ -369,6 +391,7 @@ const DocumentsModal = ({
           handleFileDrop={handleFileDrop}
           handleClearFile={handleClearFile}
           uploadError={uploadError}
+          removeFile={removeFile}
         />
         <Box sx={styles.buttonBox}>
           <Button
