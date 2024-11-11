@@ -95,10 +95,13 @@ export const ProjectProvider = ({ children }) => {
       case "Data Gathering":
         sortField = "s_data_gathering";
         break;
+      case "Pending Data":
+        sortField = "s_pending_data";
+        break;
       case "Project Status":
         sortField = "s_project_status";
         break;
-      case "Survey Status":
+      case "Survey - Status":
         sortField = "surveyStatus";
         break;
       case "Project Cost - FTE":
@@ -107,19 +110,25 @@ export const ProjectProvider = ({ children }) => {
       case "Project Cost - Sub-Con":
         sortField = "s_subcon_cost";
         break;
-      case "Total Project Cost":
+      case "Project Cost - Total":
         sortField = "s_total_project_cost";
         break;
-      case "R&D Potential":
+      case "R&D Percent - Potential":
         sortField = "s_rd_potential";
         break;
-      case "QRE FTE":
+      case "R&D Percent - Adjustment":
+        sortField = "s_rnd_adjustment";
+        break;
+      case "R&D Percent - Final":
+        sortField = "s_rd_final";
+        break;
+      case "QRE - FTE":
         sortField = "s_fte_qre_cost";
         break;
-      case "QRE Subcon":
+      case "QRE - Sub-Con":
         sortField = "s_subcon_qre_cost";
         break;
-      case "Total QRE":
+      case "QRE - Final":
         sortField = "s_qre_cost";
         break;
       case "R&D Credits":
@@ -128,17 +137,23 @@ export const ProjectProvider = ({ children }) => {
       case "Timesheet Status":
         sortField = "s_timesheeet_status";
         break;
-      case "Employee Salary Status":
+      case "Cost Status - Employee":
         sortField = "s_fte_cost_status";
         break;
-      case "Contractor Cost Status":
+      case "Cost Status - Sub-Con":
         sortField = "s_subcon_cost_status";
         break;
-      case "Survey Last Follow Up Date":
+      case "Survey - Sent Date":
+        sortField = "surveySentDate";
+        break;
+      case "Survey - Last Follow up Date":
         sortField = "surveyLastFollowUpStatus";
         break;
-      case "Survey Response Date":
+      case "Survey - Response Date":
         sortField = "surveyResponseDate";
+        break;
+      case "Survey - Response":
+        sortField = "surveyResponse";
         break;
       case "Technical Interview Status":
         sortField = "s_technical_interview_status";
@@ -161,7 +176,13 @@ export const ProjectProvider = ({ children }) => {
       case "Last Updated By":
         sortField = "s_last_updated_by";
         break;
-      case "Total Hours":
+      case "Projet Hours - FTE":
+        sortField = "s_fte_hours";
+        break;
+      case "Projet Hours - Sub-Con":
+        sortField = "s_subcon_hours";
+        break;
+      case "Projet Hours - Total":
         sortField = "s_total_hours";
         break;
       case "Pending Data":
@@ -169,6 +190,9 @@ export const ProjectProvider = ({ children }) => {
         break;
       case "Notes":
         sortField = "s_notes";
+        break;
+      case "Project Identifer":
+        sortField = "projectIdentifier";
         break;
       default:
         sortField = null;
