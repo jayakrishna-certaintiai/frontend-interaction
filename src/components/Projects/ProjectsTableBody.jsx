@@ -564,10 +564,47 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ? parseFloat(row?.s_rd_potential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.s_rd_adjustment !== null & row?.s_rd_adjustment !== undefined
-                ? parseFloat(row?.s_rd_adjustment).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-s_rnd_adjustment`]
+                  ? "#ffead4"
+                  : "transparent",
+                '&:hover .edit-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_rnd_adjustment") ? (
+                  <TextField
+                    value={editedValues[`${rowIndex}-s_rnd_adjustment`] || ""}
+                    onChange={(event) => handleChange(event, rowIndex, "s_rnd_adjustment", row.projectId)}
+                    onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_rnd_adjustment", row.projectId)}
+                    variant="standard"
+                    autoFocus
+                    sx={{ flexGrow: 1 }}
+                  />
+                ) : (
+                  <span>{row?.s_rnd_adjustment ? formatCurrency(row?.s_rnd_adjustment, "en-US", row?.currency || "USD") : ""}</span>
+                )}
+                {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_rnd_adjustment") && (
+                  <IconButton
+                    onClick={() => handleEditClick(rowIndex, "s_rnd_adjustment", row.s_rnd_adjustment, row.projectId)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute",
+                      right: 0,
+                      ':hover': { opacity: 1 },
+                    }}
+                    className="edit-icon"
+                  >
+                    <EditIcon fontSize="small" />
+                  </IconButton>
+                )}
+              </div>
             </TableCell>
             <TableCell sx={currencyCellStyle}>
               {row?.s_rd_final !== null & row?.s_rd_final !== undefined
@@ -784,71 +821,128 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               </div>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_pending_data}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_timesheeet_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTimesheetStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={timesheetStatusAnchors[row.projectId]}
-                open={Boolean(timesheetStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {timesheetStatusOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_timesheeet_status", row.projectId)}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_timesheeet_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_timesheeet_status`] || row?.s_timesheeet_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setTimesheetStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
                   >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={timesheetStatusAnchors[row.projectId]}
+                  open={Boolean(timesheetStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {timesheetStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_timesheeet_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_fte_cost_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFTESalaryStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={fteSalaryStatusAnchors[row.projectId]}
-                open={Boolean(fteSalaryStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {fteSalaryStatusOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_fte_cost_status", row.projectId)}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_fte_cost_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_fte_cost_status`] || row?.s_fte_cost_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setFTESalaryStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
                   >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={fteSalaryStatusAnchors[row.projectId]}
+                  open={Boolean(fteSalaryStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {fteSalaryStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_fte_cost_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_subcon_cost_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setSubconSalaryStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={subconSalaryStatusAnchors[row.projectId]}
-                open={Boolean(subconSalaryStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {subconSalaryStatusOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_subcon_cost_status", row.projectId)}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_subcon_cost_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_subcon_cost_status`] || row?.s_subcon_cost_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setSubconSalaryStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
                   >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={subconSalaryStatusAnchors[row.projectId]}
+                  open={Boolean(subconSalaryStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {subconSalaryStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_subcon_cost_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "right" }}>
               <Link>
@@ -864,111 +958,210 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={currencyCellStyle}>{row?.surveyLastFollowUpStatus}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.surveyResponseDate}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.surveyResponse}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_technical_interview_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTechInterviewStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={techinterviewStatusAnchors[row.projectId]}
-                open={Boolean(techinterviewStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {technicalInterviewStatusOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_technical_interview_status", row.projectId)}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_technical_interview_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_technical_interview_status`] || row?.s_technical_interview_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setTechInterviewStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
                   >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={techinterviewStatusAnchors[row.projectId]}
+                  open={Boolean(techinterviewStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {technicalInterviewStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_technical_interview_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_technical_summary_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setTechSummaryStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={techSummaryStatusAnchors[row.projectId]}
-                open={Boolean(techSummaryStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {technicalSummaryStatusOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_technical_summary_status", row.projectId)}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_technical_summary_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_technical_summary_status`] || row?.s_technical_summary_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setTechSummaryStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
                   >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={techSummaryStatusAnchors[row.projectId]}
+                  open={Boolean(techSummaryStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {technicalSummaryStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_technical_summary_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_financial_summary_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFinancialSummaryStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={financialSummaryStatusAnchors[row.projectId]}
-                open={Boolean(financialSummaryStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {financialSummaryStatusOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_financial_summary_status", row.projectId)}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_financial_summary_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_financial_summary_status`] || row?.s_financial_summary_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setFinancialSummaryStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
                   >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={financialSummaryStatusAnchors[row.projectId]}
+                  open={Boolean(financialSummaryStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {financialSummaryStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_financial_summary_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_claims_form_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setClaimsFormStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>
-              )}
-              <Menu
-                anchorEl={ClaimsFormStatusAnchors[row.projectId]}
-                open={Boolean(ClaimsFormStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >
-                {claimsFormStatusOptions.map((option) => (
-                  <MenuItem
-                    key={option}
-                    onClick={() => handleMenuItemClick(option, "s_claims_form_status", row.projectId)}
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_claims_form_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_claims_form_status`] || row?.s_claims_form_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setClaimsFormStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
                   >
-                    {option}
-                  </MenuItem>
-                ))}
-              </Menu>
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={ClaimsFormStatusAnchors[row.projectId]}
+                  open={Boolean(ClaimsFormStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {claimsFormStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_claims_form_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "right" }}>
-              {row?.s_final_review_status || ""}
-              {row.projectId && (
-                <IconButton onClick={(event) => handleStatusClick(event, row.projectId, setFinalReviewStatusAnchors)}>
-                  <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
-                </IconButton>)}
-              <Menu
-                anchorEl={finalReviewStatusAnchors[row.projectId]}
-                open={Boolean(finalReviewStatusAnchors[row.projectId])}
-                onClose={() => handleMenuClose(row.projectId)}
-              >{finalReviewStatusOptions.map((option) => (
-                <MenuItem
-                  key={option}
-                  onClick={() => handleMenuItemClick(option, "s_final_review_status", row.projectId)}
-                >{option}
-                </MenuItem>))}
-              </Menu>
+            <TableCell
+              sx={{
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${row.projectId}-s_final_review_status`] ? "#ffead4" : "transparent",
+                '&:hover .dropdown-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editedValues[`${row.projectId}-s_final_review_status`] || row?.s_final_review_status || ""}
+                {row.projectId && (
+                  <IconButton
+                    onClick={(event) => handleStatusClick(event, row.projectId, setFinalReviewStatusAnchors)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute", right: 0,
+                    }}
+                    className="dropdown-icon"
+                  >
+                    <ArrowDropDownIcon sx={{ color: "rgba(64, 64, 64, 0.4)" }} />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={finalReviewStatusAnchors[row.projectId]}
+                  open={Boolean(finalReviewStatusAnchors[row.projectId])}
+                  onClose={() => handleMenuClose(row.projectId)}
+                >
+                  {finalReviewStatusOptions.map((option) => (
+                    <MenuItem
+                      key={option}
+                      onClick={() => handleMenuItemClick(option, "s_final_review_status", row.projectId)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </div>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_notes}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.s_last_updated_timestamp}</TableCell>
