@@ -131,6 +131,9 @@ export const ProjectProvider = ({ children }) => {
       case "QRE - Final":
         sortField = "s_qre_cost";
         break;
+      case "QRE - Total":
+        sortField = "s_qre_cost";
+        break;
       case "R&D Credits":
         sortField = "s_rd_credits";
         break;
