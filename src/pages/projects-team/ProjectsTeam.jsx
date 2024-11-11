@@ -1,11 +1,8 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { Paper } from "@mui/material";
 import ProjectsTeamTableStack from "../../components/ProjectsTeams/ProjectsTeamTableStack";
 import { ProjectTeamContext } from "../../context/ProjectTeammemberContext";
-
-
-
 
 const chartPaperStyle = {
     p: 1,
@@ -25,6 +22,11 @@ const chartPaperStyle = {
 
   function ProjectsTeam () {
     const loading = false;
+    const {getProjectsTeamMembers} = useContext(ProjectTeamContext); 
+
+    useEffect(() => {
+      getProjectsTeamMembers();
+  }, [])
     return (
         <>
         {useHasAccessToFeature("F018", "P000000003") && (

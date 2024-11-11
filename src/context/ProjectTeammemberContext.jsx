@@ -1,8 +1,9 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { useAuthContext } from "./AuthProvider";
 import axios from "axios";
 import { Authorization_header } from "../utils/helper/Constant";
+import { BaseURL } from "../constants/Baseurl";
 
 export const ProjectTeamContext = createContext();
 
@@ -40,17 +41,74 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     function getProjectTeamSortParams({sortField, sortOrder}) {
+        console.log(sortField)
+        switch(sortField) {
+            case "Employee ID":
+                sortField = "employeeId";
+                break;
+            case "Employee Name":
+                sortField = "employeeName";
+                break;
+            case "Employement Type":
+                sortField = "employementType";
+                break;
+            case "Designation":
+                sortField = "employeeTitle";
+                break;
+            case "Company Name":
+                sortField = "companyName";
+                break;
+            case "Project Code":
+                sortField = "projectCode";
+                break;
+            case "Project Name":
+                sortField = "projectName"
+                break;
+            case "Total Hours":
+                sortField = "totalHours";
+                break;
+            case "Hourly Rate":
+                sortField = "hourlyRate";
+                break;
+            case "Total Cost":
+                sortField = "totalCost";
+                break;
+            case "R&D Potential (%)":
+                sortField = "rndPotential";
+                break;
+            case "R&D Credits":
+                sortField = "rndCredits";
+                break;
+            case "QRE Cost":
+                sortField = "qreCost";
+                break;
+            default:
+                sortField = null;
+                break;
+        };
         setSortParams({sortField: sortField, sortOrder: sortOrder});
     }
+
+    useEffect(() => {
+        console.log(sortParams);
+        getProjectsTeamMembers();
+    }, [sortParams])
 
     const getProjectsTeamMembers = async () => {
         try {
             setLoading(true);
             const queryParams = new URLSearchParams();
+            if (sortParams?.sortField && sortParams?.sortOrder) {
+                queryParams.append("sortField", sortParams.sortField);
+                queryParams.append("sortOrder", sortParams.sortOrder);
+
+            }
             const queryString = queryParams.toString();
-            const url = `YOUR_API_ENDPOINT?${queryString}`;
+            console.log(queryString);
+            const url = `${BaseURL}/api/v1/contacts/get-team-members?${queryString && queryString}`;
             const response = await axios.get(url, Authorization_header());
-            setTeamMembers(response?.data?.data?.list);
+            console.log(response?.data);
+            setTeamMembers(response?.data);
         } catch (error) {
             console.error(error);
             if (error.response?.status === 401) {
