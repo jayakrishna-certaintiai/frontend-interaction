@@ -52,7 +52,7 @@ const ProjectsTeamTableBody = ({ data }) => {
                 <TableRow id={index}>
                     <ContactTableCell id={row?.contactId} name={row?.employeeId} />
                     <ContactTableCell id={row?.contactId} name={row?.firstName && row?.lastName ? row?.firstName + " " + row?.lastName : ""} />
-                    <TableCell sx={{ ...cellStyle, textAlign: "left" }}> {row?.employementType || ""} </TableCell>
+                    <TableCell sx={{ ...cellStyle, textAlign: "left" }} id={row?.contactId} > {row?.employementType || ""} </TableCell>
                     <CompanyTableCell id={row?.companyId} name={row?.companyName} />
                     <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
                     <ProjectTableCell id={row?.projectId} name={row?.projectName} />

@@ -192,16 +192,17 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
                         task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
                         task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-                        task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-                        task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-                        task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task.employeeId?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+                        task.employementType?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+                        task?.contactId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.rndpotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-                        task?.accountingYear?.toString()?.includes(search?.toLowerCase());
+                        task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.rndHours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.rndExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+                        task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
+                        task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
                 })
 
             setFilteredRows(filteredData);
@@ -291,6 +292,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                             </Badge>
                         )}
                     </Box>
+                    
                     <Drawer
                         anchor="left"
                         open={drawerOpen}
