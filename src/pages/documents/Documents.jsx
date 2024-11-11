@@ -83,7 +83,7 @@ const styleConstants = {
     // transition: 'opacity 0s ease-in-out',  // Smooth transition
   },
 };
-const documentType = ["SOW", "Technical Documents"];
+const documentType = ["SOW", "Technical Documents", "Project Status Reports", "JIRA Dumps", "Minutes of Meetings (MOMs)"];
 
 function Documents(page, onApplyFilters) {
   const [currentPage, setCurrentPage] = useState(1);
