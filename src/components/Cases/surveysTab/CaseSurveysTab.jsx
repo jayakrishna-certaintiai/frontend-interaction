@@ -274,12 +274,12 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         setPage(newPage);
         if (Array.isArray(caseSurveysList)) {
             setFilteredSurvey(caseSurveysList?.filter((_, index) => {
-                return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
+                return (index >= ((newPage) * rowsPerPage)) && (index < ((newPage + 1) * rowsPerPage));
             }));
         }
         if (Array.isArray(filterCaseSurveysList)) {
             setFilteredSurvey(filterCaseSurveysList?.filter((_, index) => {
-                return (index >= ((newPage) * rowsPerPage)) && (index <= ((newPage + 1) * rowsPerPage));
+                return (index >= ((newPage) * rowsPerPage)) && (index < ((newPage + 1) * rowsPerPage));
             }));
         }
     };
