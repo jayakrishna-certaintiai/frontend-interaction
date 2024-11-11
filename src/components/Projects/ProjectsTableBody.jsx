@@ -260,6 +260,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     setShowSaveCancelButtons(false);
   };
 
+  // const formattedResponseDate = s_last_updated_timestamp?.replace(/Z$/, "");
+
   return (
     <>
       <TableBody>
@@ -269,8 +271,82 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>{row?.spocName || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>{row?.spocEmail || ""}</TableCell>
+            {/* <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>{row?.spocName || ""}</TableCell> */}
+            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>{row?.spocEmail || ""}</TableCell> */}
+            <TableCell
+              sx={{
+                ...cellStyle, textAlign: "right", position: 'relative', backgroundColor: highlightedFields[`${rowIndex}-spocName`] ? "#ffead4" : "transparent",
+                '&:hover .edit-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "spocName") ? (
+                  <TextField
+                    value={editedValues[`${rowIndex}-spocName`] || ""}
+                    onChange={(event) => handleChange(event, rowIndex, "spocName", row.projectId)}
+                    onKeyDown={(e) => handleKeyDown(e, rowIndex, "spocName", row.projectId)}
+                    variant="standard"
+                    autoFocus
+                    sx={{ flexGrow: 1 }}
+                  />
+                ) : (
+                  <span>{row?.spocName || ""}</span>
+                )}
+                {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "spocName") && (
+                  <IconButton
+                    onClick={() => handleEditClick(rowIndex, "spocName", row.spocName, row.projectId)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute",
+                      right: 0,
+                      ':hover': { opacity: 1 },
+                    }}
+                    className="edit-icon"
+                  >
+                    <EditIcon fontSize="small" />
+                  </IconButton>
+                )}
+              </div>
+            </TableCell>
+            <TableCell
+              sx={{
+                ...cellStyle, textAlign: "right", position: 'relative', backgroundColor: highlightedFields[`${rowIndex}-spocEmail`] ? "#ffead4" : "transparent",
+                '&:hover .edit-icon': {
+                  opacity: 1,
+                }
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "spocEmail") ? (
+                  <TextField
+                    value={editedValues[`${rowIndex}-spocEmail`] || ""}
+                    onChange={(event) => handleChange(event, rowIndex, "spocEmail", row.projectId)}
+                    onKeyDown={(e) => handleKeyDown(e, rowIndex, "spocEmail", row.projectId)}
+                    variant="standard"
+                    autoFocus
+                    sx={{ flexGrow: 1 }}
+                  />
+                ) : (
+                  <span>{row?.spocEmail || ""}</span>
+                )}
+                {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "spocEmail") && (
+                  <IconButton
+                    onClick={() => handleEditClick(rowIndex, "spocEmail", row.spocEmail, row.projectId)}
+                    size="small"
+                    sx={{
+                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute",
+                      right: 0,
+                      ':hover': { opacity: 1 },
+                    }}
+                    className="edit-icon"
+                  >
+                    <EditIcon fontSize="small" />
+                  </IconButton>
+                )}
+              </div>
+            </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
@@ -996,9 +1072,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   : ""}
               </Link>
             </TableCell>
-            <TableCell sx={currencyCellStyle}>{row?.surveySentDate}</TableCell>
-            <TableCell sx={currencyCellStyle}>{row?.reminderSentDate}</TableCell>
-            <TableCell sx={currencyCellStyle}>{row?.surveyResponseDate}</TableCell>
+            <TableCell sx={currencyCellStyle}>{row?.surveySentDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
+            <TableCell sx={currencyCellStyle}>{row?.reminderSentDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
+            <TableCell sx={currencyCellStyle}>{row?.surveyResponseDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
             {/* <TableCell sx={currencyCellStyle}>{row?.surveyResponse}</TableCell> */}
             <TableCell
               sx={{
@@ -1248,7 +1324,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell sx={currencyCellStyle}>{row?.s_last_updated_timestamp}</TableCell>
+            <TableCell sx={currencyCellStyle}>{row?.s_last_updated_timestamp?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
+            {/* <TableCell sx={currencyCellStyle}>{formattedResponseDate}</TableCell> */}
             <TableCell sx={currencyCellStyle}>{row?.s_last_updated_by}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.projectIdentifier}</TableCell>
           </TableRow >
