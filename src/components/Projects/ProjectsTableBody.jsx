@@ -560,8 +560,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               </div>
             </TableCell>
             <TableCell sx={{ ...currencyCellStyle, textAlign: "center" }}>
-              {row?.s_rd_potential !== null & row?.s_rd_potential !== undefined
-                ? parseFloat(row?.s_rd_potential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              {row?.rndPotential !== null & row?.rndPotential !== undefined
+                ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
             <TableCell
@@ -607,8 +607,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               </div>
             </TableCell>
             <TableCell sx={currencyCellStyle}>
-              {row?.s_rd_final !== null & row?.s_rd_final !== undefined
-                ? parseFloat(row?.s_rd_final).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              {row?.rndFinal !== null & row?.rndFinal !== undefined
+                ? parseFloat(row?.rndFinal).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
             </TableCell>
             <TableCell
@@ -826,14 +826,14 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
-                backgroundColor: highlightedFields[`${row.projectId}-s_timesheeet_status`] ? "#ffead4" : "transparent",
+                backgroundColor: highlightedFields[`${row.projectId}-s_timesheet_status`] ? "#ffead4" : "transparent",
                 '&:hover .dropdown-icon': {
                   opacity: 1,
                 }
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center' }}>
-                {editedValues[`${row.projectId}-s_timesheeet_status`] || row?.s_timesheeet_status || ""}
+                {editedValues[`${row.projectId}-s_timesheet_status`] || row?.s_timesheet_status || ""}
                 {row.projectId && (
                   <IconButton
                     onClick={(event) => handleStatusClick(event, row.projectId, setTimesheetStatusAnchors)}
@@ -854,7 +854,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   {timesheetStatusOptions.map((option) => (
                     <MenuItem
                       key={option}
-                      onClick={() => handleMenuItemClick(option, "s_timesheeet_status", row.projectId)}
+                      onClick={() => handleMenuItemClick(option, "s_timesheet_status", row.projectId)}
                     >
                       {option}
                     </MenuItem>
@@ -955,9 +955,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               </Link>
             </TableCell>
             <TableCell sx={currencyCellStyle}>{row?.surveySentDate}</TableCell>
-            <TableCell sx={currencyCellStyle}>{row?.surveyLastFollowUpStatus}</TableCell>
+            <TableCell sx={currencyCellStyle}>{row?.reminderSentDate}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.surveyResponseDate}</TableCell>
-            <TableCell sx={currencyCellStyle}>{row?.surveyResponse}</TableCell>
+            {/* <TableCell sx={currencyCellStyle}>{row?.surveyResponse}</TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
