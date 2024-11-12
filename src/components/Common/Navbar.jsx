@@ -211,9 +211,9 @@ const Navbar = () => {
                     onClick={() => setSelectedButton(name)}
                   >
                     {name}
-                    {["Accounts", "Projects", "Employees", "Portfolios", "Workflows", "project-tasks", "Reports", "Timesheets", "Documents", "Cases", "Workbench", "Activity", "Users", "Projects Team"].includes(name) && (
-                      <KeyboardArrowDownIcon sx={iconStyle} />
-                    )}
+                    {/* {["Accounts", "Projects", "Employees", "Portfolios", "Workflows", "project-tasks", "Reports", "Timesheets", "Documents", "Cases", "Workbench", "Activity", "Users", "Projects Team"].includes(name) && (
+                      // <KeyboardArrowDownIcon sx={iconStyle} />
+                    )} */}
                   </Button>
                 );
               }
