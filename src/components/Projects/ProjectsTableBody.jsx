@@ -608,7 +608,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     helperText={errorMessages[`${rowIndex}-s_fte_hours`] || ""}
                   />
                 ) : (
-                  <span>{row?.s_fte_hours ? formatCurrency(row?.s_fte_hours, "en-US", row?.currency || "USD") : ""}</span>
+                  <span>{row?.s_fte_hours || ""}</span>
                 )}
                 {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_fte_hours") && (
                   <IconButton
@@ -652,7 +652,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     helperText={errorMessages[`${rowIndex}-s_subcon_hours`] || ""}
                   />
                 ) : (
-                  <span>{row?.s_subcon_hours ? formatCurrency(row?.s_subcon_hours, "en-US", row?.currency || "USD") : ""}</span>
+                  <span>{row?.s_subcon_hours || ""}</span>
                 )}
                 {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_subcon_hours") && (
                   <IconButton
@@ -696,7 +696,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     helperText={errorMessages[`${rowIndex}-s_total_hours`] || ""}
                   />
                 ) : (
-                  <span>{row?.s_total_hours ? formatCurrency(row?.s_total_hours, "en-US", row?.currency || "USD") : ""}</span>
+                  <span>{row?.s_total_hours || ""}</span>
                 )}
                 {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_hours") && (
                   <IconButton
@@ -985,7 +985,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 </Menu>
               </div>
             </TableCell>
-            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_pending_data}</TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
