@@ -454,7 +454,7 @@ function TableIntro({
   return (
     <>
 
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 5 }}>
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: page !== "projectTeam"? 5 : 0 }}>
         {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
           {!(page === "alerts") && (
             <HiFilter
@@ -678,12 +678,12 @@ function TableIntro({
         {page === "company" && ` Filtered by: ${clientFilterFields}`}
         {page === "project" && ` Filtered by: ${projectsFilterFields}`}
       
-        <span
+        { page !== "projectTeam" && <span
           style={styleConstants.clearFiltersStyle}
           onClick={clearFilters}
         >
           Clear Filters
-        </span>
+        </span>}
         {/* {page === "document" &&
           areFiltersApplied(appliedFilters) &&
           isDocFilterApplied && (
