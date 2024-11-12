@@ -84,6 +84,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
   const [editedValues, setEditedValues] = useState({});
   const [highlightedFields, setHighlightedFields] = useState({});
+  const [errorMessages, setErrorMessages] = useState({});
 
   useEffect(() => {
     setEditedValues({});
@@ -104,6 +105,18 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
 
   const handleChange = (event, rowIndex, columnName, projectId) => {
     const currentValue = event.target.value;
+    if (isNaN(currentValue)) {
+      setErrorMessages(prev => ({
+        ...prev,
+        [`${rowIndex}-${columnName}`]: "Enter only number"
+      }));
+      return;
+    } else {
+      setErrorMessages(prev => ({
+        ...prev,
+        [`${rowIndex}-${columnName}`]: ""
+      }));
+    }
     setEditedValues(prev => ({
       ...prev,
       [`${rowIndex}-${columnName}`]: currentValue
@@ -121,6 +134,39 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
       ...prev,
       [`${rowIndex}-${columnName}`]: true
     }));
+  };
+
+  const handleTextChange = (event, rowIndex, columnName) => {
+    const { value } = event.target;
+    // const alphabetRegex = /^[A-Za-z\s]*$/;
+    const regex = /^[^0-9]*$/;
+    //   if (!alphabetRegex.test(value)) {
+    //     setErrorMessages({ rowIndex, columnName, message: "Only text allowed" });
+    //   } else {
+    //     setErrorMessages(null);
+    //     setEditedValues(prevValues => ({
+    //       ...prevValues,
+    //       [`${rowIndex}-${columnName}`]: value
+    //     }));
+    //   }
+    // };
+    if (columnName === "spocEmail" || columnName === "s_notes" || columnName === "s_pending_data") {
+      setErrorMessages(null);
+      setEditedValues((prevValues) => ({
+        ...prevValues,
+        [`${rowIndex}-${columnName}`]: value,
+      }));
+      return;
+    }
+    if (!regex.test(value)) {
+      setErrorMessages({ rowIndex, columnName, message: "Only text allow" });
+    } else {
+      setErrorMessages(null);
+      setEditedValues((prevValues) => ({
+        ...prevValues,
+        [`${rowIndex}-${columnName}`]: value
+      }));
+    }
   };
 
   const handleKeyDown = async (e, rowIndex, columnName, projectId) => {
@@ -271,26 +317,32 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <ProjectTableCell id={row?.projectId} name={row?.projectName} />
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={{ ...cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell>
-            {/* <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>{row?.spocName || ""}</TableCell> */}
-            {/* <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>{row?.spocEmail || ""}</TableCell> */}
             <TableCell
               sx={{
-                ...cellStyle, textAlign: "right", position: 'relative', backgroundColor: highlightedFields[`${rowIndex}-spocName`] ? "#ffead4" : "transparent",
-                '&:hover .edit-icon': {
-                  opacity: 1,
-                }
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-spocName`] ? "#ffead4" : "transparent",
+                '&:hover .edit-icon': { opacity: 1 },
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', position: 'relative' }}>
                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "spocName") ? (
-                  <TextField
-                    value={editedValues[`${rowIndex}-spocName`] || ""}
-                    onChange={(event) => handleChange(event, rowIndex, "spocName", row.projectId)}
-                    onKeyDown={(e) => handleKeyDown(e, rowIndex, "spocName", row.projectId)}
-                    variant="standard"
-                    autoFocus
-                    sx={{ flexGrow: 1 }}
-                  />
+                  <>
+                    <TextField
+                      value={editedValues[`${rowIndex}-spocName`] || ""}
+                      onChange={(event) => handleTextChange(event, rowIndex, "spocName", row.projectId)}
+                      onKeyDown={(e) => handleKeyDown(e, rowIndex, "spocName", row.projectId)}
+                      variant="standard"
+                      autoFocus
+                      sx={{ flexGrow: 1 }}
+                    />
+                    {errorMessages && errorMessages.rowIndex === rowIndex && errorMessages.columnName === "spocName" && (
+                      <div style={{ color: "red", fontSize: "0.8rem", position: "absolute", bottom: "-20px" }}>
+                        {errorMessages.message}
+                      </div>
+                    )}
+                  </>
                 ) : (
                   <span>{row?.spocName || ""}</span>
                 )}
@@ -299,7 +351,11 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     onClick={() => handleEditClick(rowIndex, "spocName", row.spocName, row.projectId)}
                     size="small"
                     sx={{
-                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute",
+                      height: 15,
+                      color: "rgba(64, 64, 64, 0.4)",
+                      opacity: 0,
+                      transition: "opacity 0.2s",
+                      position: "absolute",
                       right: 0,
                       ':hover': { opacity: 1 },
                     }}
@@ -312,22 +368,25 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             </TableCell>
             <TableCell
               sx={{
-                ...cellStyle, textAlign: "right", position: 'relative', backgroundColor: highlightedFields[`${rowIndex}-spocEmail`] ? "#ffead4" : "transparent",
-                '&:hover .edit-icon': {
-                  opacity: 1,
-                }
+                ...cellStyle,
+                textAlign: "right",
+                position: 'relative',
+                backgroundColor: highlightedFields[`${rowIndex}-spocEmail`] ? "#ffead4" : "transparent",
+                '&:hover .edit-icon': { opacity: 1 },
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', position: 'relative' }}>
                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "spocEmail") ? (
-                  <TextField
-                    value={editedValues[`${rowIndex}-spocEmail`] || ""}
-                    onChange={(event) => handleChange(event, rowIndex, "spocEmail", row.projectId)}
-                    onKeyDown={(e) => handleKeyDown(e, rowIndex, "spocEmail", row.projectId)}
-                    variant="standard"
-                    autoFocus
-                    sx={{ flexGrow: 1 }}
-                  />
+                  <>
+                    <TextField
+                      value={editedValues[`${rowIndex}-spocEmail`] || ""}
+                      onChange={(event) => handleTextChange(event, rowIndex, "spocEmail", row.projectId)}
+                      onKeyDown={(e) => handleKeyDown(e, rowIndex, "spocEmail", row.projectId)}
+                      variant="standard"
+                      autoFocus
+                      sx={{ flexGrow: 1 }}
+                    />
+                  </>
                 ) : (
                   <span>{row?.spocEmail || ""}</span>
                 )}
@@ -336,7 +395,11 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     onClick={() => handleEditClick(rowIndex, "spocEmail", row.spocEmail, row.projectId)}
                     size="small"
                     sx={{
-                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute",
+                      height: 15,
+                      color: "rgba(64, 64, 64, 0.4)",
+                      opacity: 0,
+                      transition: "opacity 0.2s",
+                      position: "absolute",
                       right: 0,
                       ':hover': { opacity: 1 },
                     }}
@@ -405,6 +468,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_fte_cost`]}
+                    helperText={errorMessages[`${rowIndex}-s_fte_cost`] || ""}
                   />
                 ) : (
                   <span>{row?.s_fte_cost ? formatCurrency(row?.s_fte_cost, "en-US", row?.currency || "USD") : ""}</span>
@@ -447,6 +512,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_subcon_cost`]}
+                    helperText={errorMessages[`${rowIndex}-s_subcon_cost`] || ""}
                   />
                 ) : (
                   <span>{row?.s_subcon_cost ? formatCurrency(row?.s_subcon_cost, "en-US", row?.currency || "USD") : ""}</span>
@@ -489,6 +556,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_total_project_cost`]}
+                    helperText={errorMessages[`${rowIndex}-s_total_project_cost`] || ""}
                   />
                 ) : (
                   <span>{row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}</span>
@@ -531,6 +600,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_fte_hours`]}
+                    helperText={errorMessages[`${rowIndex}-s_fte_hours`] || ""}
                   />
                 ) : (
                   <span>{row?.s_fte_hours ? formatCurrency(row?.s_fte_hours, "en-US", row?.currency || "USD") : ""}</span>
@@ -573,6 +644,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_subcon_hours`]}
+                    helperText={errorMessages[`${rowIndex}-s_subcon_hours`] || ""}
                   />
                 ) : (
                   <span>{row?.s_subcon_hours ? formatCurrency(row?.s_subcon_hours, "en-US", row?.currency || "USD") : ""}</span>
@@ -615,6 +688,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_total_hours`]}
+                    helperText={errorMessages[`${rowIndex}-s_total_hours`] || ""}
                   />
                 ) : (
                   <span>{row?.s_total_hours ? formatCurrency(row?.s_total_hours, "en-US", row?.currency || "USD") : ""}</span>
@@ -635,7 +710,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell sx={{ ...currencyCellStyle, textAlign: "center" }}>
+            <TableCell sx={{ ...currencyCellStyle, textAlign: "left" }}>
               {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
@@ -662,6 +737,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_rnd_adjustment`]}
+                    helperText={errorMessages[`${rowIndex}-s_rnd_adjustment`] || ""}
                   />
                 ) : (
                   <span>{row?.s_rnd_adjustment || ""}</span>
@@ -682,7 +759,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell sx={currencyCellStyle}>
+            <TableCell sx={{ ...currencyCellStyle, textAlign: "left" }}>
               {row?.rndFinal !== null & row?.rndFinal !== undefined
                 ? parseFloat(row?.rndFinal).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                 : ""}
@@ -709,6 +786,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_fte_qre_cost`]}
+                    helperText={errorMessages[`${rowIndex}-s_fte_qre_cost`] || ""}
                   />
                 ) : (
                   <span>{row?.s_fte_qre_cost ? formatCurrency(row?.s_fte_qre_cost, "en-US", row?.currency || "USD") : ""}</span>
@@ -751,6 +830,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_subcon_qre_cost`]}
+                    helperText={errorMessages[`${rowIndex}-s_subcon_qre_cost`] || ""}
                   />
                 ) : (
                   <span>{row?.s_subcon_qre_cost ? formatCurrency(row?.s_subcon_qre_cost, "en-US", row?.currency || "USD") : ""}</span>
@@ -793,6 +874,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_qre_cost`]}
+                    helperText={errorMessages[`${rowIndex}-s_qre_cost`] || ""}
                   />
                 ) : (
                   <span>{row?.s_qre_cost ? formatCurrency(row?.s_qre_cost, "en-US", row?.currency || "USD") : ""}</span>
@@ -835,6 +918,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                     variant="standard"
                     autoFocus
                     sx={{ flexGrow: 1 }}
+                    error={!!errorMessages[`${rowIndex}-s_rd_credits`]}
+                    helperText={errorMessages[`${rowIndex}-s_rd_credits`] || ""}
                   />
                 ) : (
                   <span>{row?.s_rd_credits ? formatCurrency(row?.s_rd_credits, "en-US", row?.currency || "USD") : ""}</span>
@@ -914,7 +999,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_pending_data") ? (
                   <TextField
                     value={editedValues[`${rowIndex}-s_pending_data`] || ""}
-                    onChange={(event) => handleChange(event, rowIndex, "s_pending_data", row.projectId)}
+                    onChange={(event) => handleTextChange(event, rowIndex, "s_pending_data", row.projectId)}
                     onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_pending_data", row.projectId)}
                     variant="standard"
                     autoFocus
@@ -1062,7 +1147,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 </Menu>
               </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "right" }}>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               <Link>
                 {row?.surveyStatus
                   ? row?.surveyStatus
@@ -1299,7 +1384,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_notes") ? (
                   <TextField
                     value={editedValues[`${rowIndex}-s_notes`] || ""}
-                    onChange={(event) => handleChange(event, rowIndex, "s_notes", row.projectId)}
+                    onChange={(event) => handleTextChange(event, rowIndex, "s_notes", row.projectId)}
                     onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_notes", row.projectId)}
                     variant="standard"
                     autoFocus

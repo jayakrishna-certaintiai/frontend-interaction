@@ -113,13 +113,13 @@ export const ProjectProvider = ({ children }) => {
       case "Project Cost - Total":
         sortField = "s_total_project_cost";
         break;
-      case "R&D Percent - Potential":
+      case "R&D (%) - Potential":
         sortField = "rndPotential";
         break;
-      case "R&D Percent - Adjustment":
+      case "R&D (%) - Adjustment":
         sortField = "s_rnd_adjustment";
         break;
-      case "R&D Percent - Final":
+      case "R&D (%) - Final":
         sortField = "rndFinal";
         break;
       case "QRE - FTE":
