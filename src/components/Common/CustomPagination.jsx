@@ -41,14 +41,14 @@ const styles = {
     width: "20px"
   },
   currentPageBox: {
-    padding: 0.5,
+    padding: 0.2,
     border: "1px solid #E4E4E4",
     borderRadius: "20px",
     width: "40px",
     textAlign: "center",
     fontSize: "13px",
     marginRight: 1,
-    height: "23px"
+    height: "23px",
   },
 };
 

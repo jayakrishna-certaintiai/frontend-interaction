@@ -31,17 +31,6 @@ import PrimaryContactsFilter from "../FilterComponents/PrimaryContactsFilter";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import { FilterListContext } from "../../context/FiltersListContext";
 
-const triangleStyle = {
-    display: 'inline-block',
-    width: 0,
-    height: 0,
-    marginTop: "5px",
-    marginRight: '10px',
-    borderLeft: '8px solid transparent',
-    borderRight: '8px solid transparent',
-    borderBottom: '12px solid black',
-    transition: 'transform 0.3s ease',
-};
 
 const styles = {
     drawerPaper: {

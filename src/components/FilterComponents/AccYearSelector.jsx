@@ -2,7 +2,7 @@ import React from "react";
 import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
 
 function AccYearSelector({
-  accountingYear,
+  fiscalYear,
   setAccountingYear,
   disabled,
   error,
@@ -45,11 +45,12 @@ function AccYearSelector({
           "2039",
           "2040",
         ]}
-        value={accountingYear}
+        multiple
+        value={fiscalYear}
         onChange={(event, newValue) => {
-          setAccountingYear(newValue ?? "");
+          setAccountingYear(newValue ?? []);
         }}
-        inputValue={accountingYear}
+        inputValue={fiscalYear}
         onInputChange={(event, newInputValue) => {
           setAccountingYear(newInputValue ?? "");
         }}
