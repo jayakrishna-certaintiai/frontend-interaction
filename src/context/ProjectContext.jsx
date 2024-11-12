@@ -366,10 +366,9 @@ export const ProjectProvider = ({ children }) => {
       );
     }
     if (options.fiscalYear || projectFilterState.fiscalYear?.length > 0) {
-      const fiscalYears = [options.fiscalYear];
       queryParams.append(
-        "fiscalYears",
-        JSON.stringify(fiscalYears || projectFilterState.fiscalYear)
+        "fiscalYear",
+        JSON.stringify(options.fiscalYear || projectFilterState.fiscalYear)
       );
     }
 
