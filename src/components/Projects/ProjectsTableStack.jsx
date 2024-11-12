@@ -167,7 +167,7 @@ function ProjectsTableStack({ onApplyFilters,
 
 
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
-  // const [company, setCompany] = useState("");
+
   const appliedFilters = {
     company: projectFilterState.company,
   };
@@ -348,12 +348,10 @@ function ProjectsTableStack({ onApplyFilters,
 
   const handleChangePage = (newPage) => {
     setCurrentPageProjects(newPage);
-
   };
 
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
-    // setMinRows(items)
     setCurrentPageProjects(1);
   };
 
@@ -397,7 +395,6 @@ function ProjectsTableStack({ onApplyFilters,
 
   const handleSearch = (input) => {
     setSearch(input);
-
   };
 
   useEffect(() => {
@@ -514,7 +511,6 @@ function ProjectsTableStack({ onApplyFilters,
 
     try {
       const response = await axios.request(config);
-
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -730,7 +726,6 @@ function ProjectsTableStack({ onApplyFilters,
             }}
             variant="persistent"
           >
-            {/* <AccountFilters /> */}
             {filterPanelOpen && (
               <ProjectsFilters
                 handleClose={handleFilterPanelClose}
@@ -768,7 +763,6 @@ function ProjectsTableStack({ onApplyFilters,
                 projectId={projectId}
                 fetchProjects={fetchProjects}
                 editFields={editFields}
-              // onKeyDown={handleKeyDown}
               />
               }
             </Table>

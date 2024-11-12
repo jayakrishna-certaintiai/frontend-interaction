@@ -322,20 +322,21 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     }, [interactionFilterData, search, rowsPerPage, currentPageNumber, interactionFilterData]);
 
     //for project filter interaction data
-    useEffect(() => {
-        const filtered = projectInteractionData.filter((data) =>
-            data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.status?.toLowerCase().includes(search.toLowerCase()) ||
-            FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
-        );
-        const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-        setFilteredData(newData);
-    }, [projectInteractionData, search, rowsPerPage, currentPageNumber, projectInteractionData]);
+    // useEffect(() => {
+    //     const filtered = projectInteractionData.filter((data) =>
+    //         data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+    //         FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+    //         FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
+    //     );
+    //     const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+    //     setFilteredData(newData);
+    //     console.log(newData);
+    // }, [projectInteractionData, search, rowsPerPage, currentPageNumber, projectInteractionData]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);

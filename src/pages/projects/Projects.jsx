@@ -38,9 +38,7 @@ const layoutBoxStyle = {
 
 function Projects() {
   const location = useLocation();
-  const { projects, fetchProjects, fetchDropdown, projectFilterState,
-    setCurrentState, projectId,
-    loading } = useContext(ProjectContext);
+  const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied, currentState, setCurrentState, loading, projectId, fetchDropdown,} = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
   const [projectTtc, setProjectTtc] = useState(null);
   const [projectUnc, setProjectUnc] = useState(null);
