@@ -24,7 +24,6 @@ export const ProjectTeamProvider = ({ children }) => {
         employementType: [],
         hourlyRate: [0, null]
     });
-
     const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
     const [isFilterApplied, setIsFilterApplied] = useState(false);
     const [sortParams, setSortParams] = useState({ sortField: null, sortOrder: null });
@@ -32,6 +31,7 @@ export const ProjectTeamProvider = ({ children }) => {
         pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Project Team Members"
     );
     const [loading, setLoading] = useState(false);
+    const [appliedSortParams, setAppliedSortParams] = useState("");
     const { logout } = useAuthContext();
 
     function getAccessToken() {
@@ -40,14 +40,14 @@ export const ProjectTeamProvider = ({ children }) => {
         return token_obj?.accessToken || "";
     }
 
-    function getProjectTeamSortParams({sortField, sortOrder}) {
+    function getProjectTeamSortParams({ sortField, sortOrder }) {
         console.log(sortField)
-        switch(sortField) {
+        switch (sortField) {
             case "Employee ID":
                 sortField = "employeeId";
                 break;
             case "Employee Name":
-                sortField = "employeeName";
+                sortField = "firstName";
                 break;
             case "Employement Type":
                 sortField = "employementType";
@@ -86,7 +86,7 @@ export const ProjectTeamProvider = ({ children }) => {
                 sortField = null;
                 break;
         };
-        setSortParams({sortField: sortField, sortOrder: sortOrder});
+        setSortParams({ sortField: sortField, sortOrder: sortOrder });
     }
 
     useEffect(() => {
@@ -101,7 +101,6 @@ export const ProjectTeamProvider = ({ children }) => {
             if (sortParams?.sortField && sortParams?.sortOrder) {
                 queryParams.append("sortField", sortParams.sortField);
                 queryParams.append("sortOrder", sortParams.sortOrder);
-
             }
             const queryString = queryParams.toString();
             console.log(queryString);
