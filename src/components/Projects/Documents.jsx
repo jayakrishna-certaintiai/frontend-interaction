@@ -67,7 +67,7 @@ const styleConstants = {
   },
 }
 
-const documentType = ["SOW", "Technical Documents"];
+const documentType = ["SOW", "Technical Documents", "Project Status Reports", "JIRA Dumps", "Minutes of Meetings (MOMs)"];
 
 function Documents({
   data,

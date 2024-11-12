@@ -1,5 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
-import { useLocation } from 'react-router-dom';
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -28,12 +27,41 @@ const tableData = {
     "Project Name",
     "Account",
     "Fiscal Year",
-    "Survey Status",
     "SPOC Name",
     "SPOC Email",
-    "Total Project Expense",
-    "R&D Expense",
-    "R&D Potential (%)",
+    "Project Status",
+    "Project Cost - FTE",
+    "Project Cost - Sub-Con",
+    "Project Cost - Total",
+    "Project Hours - FTE",
+    "Project Hours - Sub-Con",
+    "Project Hours - Total",
+    "R&D (%) - Potential",
+    "R&D (%) - Adjustment",
+    "R&D (%) - Final",
+    "QRE - FTE",
+    "QRE - Sub-Con",
+    "QRE - Total",
+    "R&D Credits",
+    "Data Gathering",
+    "Pending Data",
+    "Timesheet Status",
+    "Cost Status - Employee",
+    "Cost Status - Sub-Con",
+    "Survey - Status",
+    "Survey - Sent Date",
+    "Survey - Reminder Sent Date",
+    "Survey - Response Date",
+    // "Survey - Reponse",
+    "Technical Interview Status",
+    "Technical Summary Status",
+    "Financial summary Status",
+    "Claims Form Status",
+    "Final Review Status",
+    "Notes",
+    "Last Updated Date",
+    "Last Updated By",
+    "Project Identifer",
   ],
 };
 
@@ -62,6 +90,7 @@ const styles = {
     },
   },
 }
+
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -81,24 +110,22 @@ const styleConstants = {
   },
 };
 
-
+let editFields = [];
 function ProjectsTableStack({ onApplyFilters,
   page,
   documentType = "",
+  data,
   latestUpdateTime,
   getSelectedTab,
   projectsSheets }) {
-  const location = useLocation();
   const {
     projects,
+    projectId,
     fetchProjects,
     projectFilterState,
     setCurrentState,
     currentState,
     loading,
-    setProjectFilterState,
-    triggerProjectClearFilters,
-    setIsProjectFilterApplied,
   } = useContext(ProjectContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -121,6 +148,13 @@ function ProjectsTableStack({ onApplyFilters,
   const [filterClicked, setFilterClicked] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [editFields, setEditFields] = useState([]);
+  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
+  const [editedValues, setEditedValues] = useState({});
+  const [selectedMenuItem, setSelectedMenuItem] = useState(null);
+  const [selectedColumnName, setSelectedColumnName] = useState('');
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [editMode, setEditMode] = useState([]);
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -131,39 +165,11 @@ function ProjectsTableStack({ onApplyFilters,
     "Recently Viewed": false,
   });
 
-  useEffect(() => {
-    const queryParams = new URLSearchParams(location.search);
-    const tabName = queryParams.get("tabName");
 
-    if (tabName === "Uploaded Sheets") {
-      setSelectedTab("Uploaded Sheets");
-    } else {
-      setSelectedTab("All Projects");
-    }
-  }, [location.search]);
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
 
   const appliedFilters = {
     company: projectFilterState.company,
-  };
-
-  const clearFilters = () => {
-    if (page === "project") {
-      setProjectFilterState({
-        companyId: [],
-        spocName: [],
-        spockEmail: [],
-        accountingYear: [],
-        accYear: [],
-        company: [],
-        totalExpense: [0, null],
-        rndExpense: [0, null],
-        rndPotential: [0, null],
-      });
-      onApplyFilters({});
-      triggerProjectClearFilters();
-      setIsProjectFilterApplied(false);
-    }
   };
 
   let projectsOptions;
@@ -322,9 +328,10 @@ function ProjectsTableStack({ onApplyFilters,
         }),
       };
       fetchProjects(options);
-    } else {
-      fetchProjects();
     }
+    // else {
+    //   // fetchProjects();
+    // }
   }, [currentState]);
 
   const applyFiltersAndFetch = (filters) => {
@@ -403,14 +410,44 @@ function ProjectsTableStack({ onApplyFilters,
             task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.rndpotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task?.accountingYear?.toString()?.includes(search?.toLowerCase());
+            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_project_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyStatus?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_fte_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_total_project_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_rnd_adjustment?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rndFinal?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_fte_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_subcon_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task?.s_rd_credits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_timesheet_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_fte_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.surveySentDate?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.reminderSentDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyResponseDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyResponse?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_technical_interview_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_technical_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_financial_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_claims_form_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task?.s_final_review_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_last_updated_timestamp?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_last_updated_by?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_fte_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.s_total_hours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_notes?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectIdentifier?.toString()?.includes(search?.toLowerCase());
         })
 
       setFilteredRows(filteredData);
@@ -582,7 +619,6 @@ function ProjectsTableStack({ onApplyFilters,
   };
 
 
-
   return (
     <>
       {drawerOpen && <div style={styleConstants.overlay} />}
@@ -592,6 +628,16 @@ function ProjectsTableStack({ onApplyFilters,
           transition: 'opacity 0.3s ease-in-out',
         }}
       >
+        {/* {showSaveCancelButtons && (
+          <>
+            <Button variant="contained" color="primary" onClick={handleSave}>
+              Save
+            </Button>
+            <Button variant="outlined" color="secondary" onClick={handleCancel}>
+              Cancel
+            </Button>
+          </>
+        )} */}
         <Box>
           <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
         </Box >
@@ -680,7 +726,6 @@ function ProjectsTableStack({ onApplyFilters,
             }}
             variant="persistent"
           >
-            {console.log("document type :", documentType)}
             {filterPanelOpen && (
               <ProjectsFilters
                 handleClose={handleFilterPanelClose}
@@ -693,24 +738,31 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </Drawer>
         </Box>
+        {/** Add the projects upload modal Open here **/}
         <Box
           sx={{
             flexGrow: 1,
             marginLeft: drawerOpen ? '300px' : '0',
+            // maxHeight: "82vh",
+            // overflowY: "auto",
           }}
         >
           {selectedTab === "All Projects" && <TableContainer
             sx={{
-              maxHeight: "82vh",
+              maxHeight: "72vh",
               overflowY: "auto",
-              borderTopLeftRadius: "20px",
+              borderTopLeftRadius: "10px",
             }}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+
+            <Table sx={{ minWidth: 650, borderBottomLeftRadius: "20px", }} aria-label="simple table">
               <TableHeader tableData={tableData} page="projects" />
               {!loading && <ProjectsTableBody
                 data={currentData}
-                // currentPage={currentPageProjects}
-                // itemsPerPage={itemsPerPage}
+                currentPage={currentPageProjects}
+                itemsPerPage={itemsPerPage}
+                projectId={projectId}
+                fetchProjects={fetchProjects}
+                editFields={editFields}
               />
               }
             </Table>
@@ -741,7 +793,22 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </TableContainer>}
         </Box>
-        {selectedTab === "Uploaded Sheets" && <SheetsListing page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
+        <Box
+          sx={{
+            flexGrow: 1,
+            marginLeft: drawerOpen ? '300px' : '0',
+            // maxHeight: "82vh",
+            // overflowY: "auto",
+          }}
+        >
+          {selectedTab === "Uploaded Sheets" && <SheetsListing
+            sx={{
+              maxHeight: "82vh",
+              overflowY: "auto",
+              borderTopLeftRadius: "20px",
+            }}
+            page={"projects"} projectsSheets={projectsSheets} itemsPerPage={itemsPerPage} />}
+        </Box>
       </Box>
       {/* <CustomPagination
         currentPage={currentPageProjects}

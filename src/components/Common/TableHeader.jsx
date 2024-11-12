@@ -18,7 +18,7 @@ const headerCellStyle = {
   borderRight: "1px solid #ddd",
   borderLeft: "1px solid #ddd",
   whiteSpace: "nowrap",
-  py: 1,
+  py: 0.8,
   textAlign: "left",
   position: "sticky",
   top: 0,

@@ -38,7 +38,7 @@ const layoutBoxStyle = {
 
 function Projects() {
   const location = useLocation();
-  const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied, currentState, setCurrentState, loading } = useContext(ProjectContext);
+  const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied, currentState, setCurrentState, loading, projectId, fetchDropdown,} = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
   const [projectTtc, setProjectTtc] = useState(null);
   const [projectUnc, setProjectUnc] = useState(null);
@@ -99,6 +99,7 @@ function Projects() {
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
+      // fetchDropdown();
     } else {
       toast.error("Please select at least one filter.");
     }
@@ -118,8 +119,11 @@ function Projects() {
       const options = { companyId: [companyId] }
       if (companyId) {
         fetchProjects(options);
+        fetchDropdown(options);
       } else {
         fetchProjects();
+        fetchDropdown();
+        fetchProjectsSheets();
       }
     }
 
@@ -133,6 +137,10 @@ function Projects() {
     const timeDifference = getTimeDifference(projects, "modifiedTime");
     setLatestUpdateTime(timeDifference);
   }, [projects, Authorization_header]);
+  useEffect(() => {
+    const timeDifference = getTimeDifference(projectId, "modifiedTime");
+    setLatestUpdateTime(timeDifference);
+  }, [projectId, Authorization_header]);
 
   useEffect(() => {
     setLabelObj(
@@ -168,7 +176,8 @@ function Projects() {
             width: "98.5%",
             mx: "auto",
             mt: 1,
-            borderRadius: "25px",
+            borderRadius: "10px",
+            borderBottomRadius: "20px",
             mb: 3,
             boxShadow: "0px 3px 6px #0000001F",
           }}
@@ -180,6 +189,7 @@ function Projects() {
             projectsSheets={projectsSheets}
             onApplyFilters={applyFiltersAndFetch}
             appliedFilters={appliedFilters}
+            projectId={projectId}
           />
         </Paper>
       )}
