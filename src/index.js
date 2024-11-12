@@ -21,6 +21,7 @@ import { SheetsProvider } from "./context/SheetsContext";
 import { MapperProvider } from "./context/MapperContext";
 import { WagesProvider } from "./context/WagesContext";
 import { EmployeesProvider } from "./context/EmployeeContext";
+import { ProjectTeamProvider } from "./context/ProjectTeammemberContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
@@ -34,25 +35,27 @@ root.render(
                 <TimesheetProvider>
                   <PortfolioProvider>
                     <ProjectProvider>
-                      <SheetsProvider>
-                        <EmployeesProvider>
-                        <WorkbenchProvider>
-                          <CaseContextProvider>
-                            <ActivityProvider>
-                              <DocumentProvider>
-                                <NotificationProvider>
-                                    <MapperProvider>
-                                      <WagesProvider>
-                                        <App />
-                                      </WagesProvider>
-                                  </MapperProvider>
-                                </NotificationProvider>
-                              </DocumentProvider>
-                            </ActivityProvider>
-                          </CaseContextProvider>
-                          </WorkbenchProvider>
+                      <ProjectTeamProvider>
+                        <SheetsProvider>
+                          <EmployeesProvider>
+                            <WorkbenchProvider>
+                              <CaseContextProvider>
+                                <ActivityProvider>
+                                  <DocumentProvider>
+                                    <NotificationProvider>
+                                      <MapperProvider>
+                                        <WagesProvider>
+                                          <App />
+                                        </WagesProvider>
+                                      </MapperProvider>
+                                    </NotificationProvider>
+                                  </DocumentProvider>
+                                </ActivityProvider>
+                              </CaseContextProvider>
+                            </WorkbenchProvider>
                           </EmployeesProvider>
-                      </SheetsProvider>
+                        </SheetsProvider>
+                      </ProjectTeamProvider>
                     </ProjectProvider>
                   </PortfolioProvider>
                 </TimesheetProvider>

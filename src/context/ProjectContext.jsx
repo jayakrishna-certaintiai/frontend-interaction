@@ -221,18 +221,18 @@ export const ProjectProvider = ({ children }) => {
     });
     setClearProjectFilterTrigger((prev) => !prev);
   };
-  useEffect(() => {
-    if (clearProjectFilterTrigger) {
-      // fetchProjects();
-    }
-  }, [clearProjectFilterTrigger]);
+  // useEffect(() => {
+  //   if (clearProjectFilterTrigger) {
+  //     // fetchProjects();
+  //   }
+  // }, [clearProjectFilterTrigger]);
 
 
-  useEffect(() => {
-    if (clearProjectFilterTrigger) {
-      // fetchTimesheetProjects();
-    }
-  }, [clearProjectFilterTrigger]);
+  // useEffect(() => {
+  //   if (clearProjectFilterTrigger) {
+  //     // fetchTimesheetProjects();
+  //   }
+  // }, [clearProjectFilterTrigger]);
 
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
@@ -516,7 +516,6 @@ export const ProjectProvider = ({ children }) => {
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/get-project-field-options${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
-
     try {
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
