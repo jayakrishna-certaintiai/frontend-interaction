@@ -10,6 +10,12 @@ import FileUploadBox from "./ModalComponents/FileUploadBox ";
 import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
+  fileListContainer: {
+    maxHeight: "150px",
+    overflowY: "auto",
+    width: "100%",
+    padding: "0 16px",
+  },
   flexBoxItem: {
     display: "flex",
     justifyContent: "space-between",
@@ -129,12 +135,15 @@ const DocumentsModal = ({
   company_ref.current = comName;
   project_ref.current = projName;
 
+
   const isValidFileType = (file) => {
     const lowerCaseFileName = file.name.toLowerCase();
     return [".xlsx", ".pdf", ".docx"].some((type) => lowerCaseFileName.endsWith(type));
   };
 
   const onFormSubmit = (e) => {
+    console.log("all", companyId, doc, files);
+
     e.preventDefault();
     setClientError("");
     setDocTypeError("");
@@ -191,8 +200,8 @@ const DocumentsModal = ({
   const resetForm = () => {
     setFiles([]);
     setFileNames([]);
-    setCompany("");
-    setCompanyId(null);
+    setCompany(comName || company);
+    setCompanyId(comId || companyId);
     setProject("");
     setProjectId(null);
     setDoc("");
@@ -203,9 +212,24 @@ const DocumentsModal = ({
   };
 
 
+  useEffect(() => {
+    const storedCompanyId = localStorage.getItem("companyId");
+    if (storedCompanyId) {
+      const selectedClient = clients.find(client => client.companyId === storedCompanyId);
+      if (selectedClient) {
+        setCompanyId(selectedClient.companyId);
+        setCompany(selectedClient.companyName);
+      }
+    }
+  }, [clients]);
+
   const handleSelectClient = (name) => {
-    setCompanyId(clients.filter(c => c.companyName === name).companyId);
-    setCompany(name)
+    const selectedClient = clients.find(c => c.companyName === name);
+    if (selectedClient) {
+      localStorage.setItem("companyId", selectedClient.companyId);
+      setCompanyId(selectedClient.companyId);
+      setCompany(name);
+    }
   }
 
   const handleCheckboxChange = (event) => {
@@ -220,9 +244,9 @@ const DocumentsModal = ({
     if (hasInvalidFiles) {
       setUploadError("Only .xlsx, .pdf, and .docx files are allowed.");
     } else {
-      setFiles(validFiles);
-      setFileNames(validFiles.map((file) => file.name));
-      setUploadError(""); // Reset error message
+      setFiles((prevFiles) => [...prevFiles, ...validFiles]);
+      setFileNames((prevNames) => [...prevNames, ...validFiles.map((file) => file.name)]);
+      setUploadError("");
     }
   };
 
@@ -230,6 +254,9 @@ const DocumentsModal = ({
     setFiles([]);
     setFileNames([]);
     document.getElementById("file-input").value = "";
+  };
+  const removeFile = (index) => {
+    setFileNames((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleClearFiles = () => {
@@ -248,9 +275,9 @@ const DocumentsModal = ({
     if (hasInvalidFiles) {
       setUploadError("Only .xlsx, .pdf, and .docx files are allowed.");
     } else {
-      setFiles(validFiles);
-      setFileNames(validFiles.map((file) => file.name));
-      setUploadError(""); // Reset error message
+      setFiles((prevFiles) => [...prevFiles, ...validFiles]);
+      setFileNames((prevNames) => [...prevNames, ...validFiles.map((file) => file.name)]);
+      setUploadError("");
     }
   };
 
@@ -264,7 +291,7 @@ const DocumentsModal = ({
   }, [company, project]);
 
   useEffect(() => {
-  }, [companyId])
+  }, [companyId]);
 
   const fetchProjects = async (id) => {
     try {
@@ -289,7 +316,6 @@ const DocumentsModal = ({
   }, [comName, projName]);
 
   useEffect(() => {
-    // If comId is provided, use it to fetch projects directly
     if (comId && comId != undefined) {
       fetchProjects(comId);
     } else if (companyId && companyId != undefined) {
@@ -299,7 +325,6 @@ const DocumentsModal = ({
     }
   }, [comId, companyId, company_ref]);
 
-  // Disable ClientSelect if comName (or comId) is provided or type is "reupload"
   const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
 
   const isProjectSelectDisabled =
@@ -369,6 +394,7 @@ const DocumentsModal = ({
           handleFileDrop={handleFileDrop}
           handleClearFile={handleClearFile}
           uploadError={uploadError}
+          removeFile={removeFile}
         />
         <Box sx={styles.buttonBox}>
           <Button

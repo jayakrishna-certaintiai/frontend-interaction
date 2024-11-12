@@ -67,8 +67,13 @@ const FileUploadBox = ({
           <Box
             sx={{
               display: "flex",
+              border: "1px solid #E4E4E4",
               flexDirection: "column",
               alignItems: "center",
+              mt: 2,
+              maxHeight: "134px",
+              overflowY: "auto",
+              width: "45em"
             }}
           >
             {fileNames?.map((name, index) => (

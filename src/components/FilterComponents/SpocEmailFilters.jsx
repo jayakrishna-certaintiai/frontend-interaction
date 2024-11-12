@@ -81,6 +81,15 @@ function SpocEmailFilters({ spocEmail = [], spocEmailList, setSpocEmail }) {
                         border: 'none',
                     },
                 }}
+                MenuProps={{
+                    PaperProps: {
+                        style: {
+                            maxHeight: 200,
+                            overflowY: 'auto',
+                            marginTop: "-10px",
+                        },
+                    },
+                }}
             >
                 {spocEmailList?.map((email) => (
                     <MenuItem key={email} value={email}>
