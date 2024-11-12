@@ -35,7 +35,7 @@ function SpocNameFilters({ spocName = [], spocNameList, setSpocName }) {
             }}
             fullWidth
         >
-          
+
             <Select
                 multiple
                 value={spocName || []}
@@ -80,6 +80,15 @@ function SpocNameFilters({ spocName = [], spocNameList, setSpocName }) {
                     },
                     '& .MuiOutlinedInput-notchedOutline': {
                         border: 'none',
+                    },
+                }}
+                MenuProps={{
+                    PaperProps: {
+                        style: {
+                            maxHeight: 200,
+                            overflowY: 'auto',
+                            marginTop: "-10px",
+                        },
                     },
                 }}
             >

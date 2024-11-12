@@ -113,13 +113,13 @@ export const ProjectProvider = ({ children }) => {
       case "Project Cost - Total":
         sortField = "s_total_project_cost";
         break;
-      case "R&D Percent - Potential":
+      case "R&D (%) - Potential":
         sortField = "rndPotential";
         break;
-      case "R&D Percent - Adjustment":
+      case "R&D (%) - Adjustment":
         sortField = "s_rnd_adjustment";
         break;
-      case "R&D Percent - Final":
+      case "R&D (%) - Final":
         sortField = "rndFinal";
         break;
       case "QRE - FTE":
@@ -314,9 +314,9 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("maxRnDExpense", projectsFilterOptions.maxRnDExpense);
     }
 
-    if (projectsFilterOptions.minRnDPotential != null && projectsFilterOptions.minRnDPotential > 0) {
-      queryParams.append("minRnDPotential", projectsFilterOptions.minRnDPotential);
-    }
+    // if (projectsFilterOptions.minRnDPotential != null && projectsFilterOptions.minRnDPotential > 0) {
+    //   queryParams.append("minRnDPotential", projectsFilterOptions.minRnDPotential);
+    // }
 
     if (projectsFilterOptions.maxRnDPotential != null && projectsFilterOptions.maxRnDPotential < 100) {
       queryParams.append("maxRnDPotential", projectsFilterOptions.maxRnDPotential);
@@ -365,6 +365,13 @@ export const ProjectProvider = ({ children }) => {
         JSON.stringify(options.spocName || projectFilterState.spocName)
       );
     }
+    if (options.fiscalYear || projectFilterState.fiscalYear?.length > 0) {
+      const fiscalYears = [options.fiscalYear];
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(fiscalYears || projectFilterState.fiscalYear)
+      );
+    }
 
     if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
       queryParams.append(
@@ -389,13 +396,17 @@ export const ProjectProvider = ({ children }) => {
       queryParams.append("maxRnDExpense", options.maxRnDExpense);
     }
 
-    if (options.minRnDPotential != null) {
-      queryParams.append("minRnDPotential", options.minRnDPotential);
+    let rndPotentials = [];
+    if (options.minRnDPotential != null && options.minRnDPotential !== 0) {
+      rndPotentials.unshift(Number(options.minRnDPotential));
+    }
+    if (options.maxRnDPotential != null) {
+      rndPotentials.push(Number(options.maxRnDPotential));
+    }
+    if (rndPotentials?.length > 0 && rndPotentials?.length != null) {
+      queryParams.append("rndPotentials", JSON.stringify(rndPotentials));
     }
 
-    if (options.maxRnDPotential != null) {
-      queryParams.append("maxRnDPotential", options.maxRnDPotential);
-    }
     if (options?.sortField != null && options?.sortField) {
       queryParams.append("sortField", options.sortField)
     }
