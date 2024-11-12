@@ -136,38 +136,42 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     }));
   };
 
-  const handleTextChange = (event, rowIndex, columnName) => {
-    const { value } = event.target;
-    // const alphabetRegex = /^[A-Za-z\s]*$/;
-    const regex = /^[^0-9]*$/;
-    //   if (!alphabetRegex.test(value)) {
-    //     setErrorMessages({ rowIndex, columnName, message: "Only text allowed" });
-    //   } else {
-    //     setErrorMessages(null);
-    //     setEditedValues(prevValues => ({
-    //       ...prevValues,
-    //       [`${rowIndex}-${columnName}`]: value
-    //     }));
-    //   }
-    // };
-    if (columnName === "spocEmail" || columnName === "s_notes" || columnName === "s_pending_data") {
-      setErrorMessages(null);
-      setEditedValues((prevValues) => ({
-        ...prevValues,
-        [`${rowIndex}-${columnName}`]: value,
+  const handleTextChange = (event, rowIndex, columnName, projectId) => {
+    const currentValue = event.target.value;
+    if (/\d/.test(currentValue)) {
+      setErrorMessages(prev => ({
+        ...prev,
+        [`${rowIndex}-${columnName}`]: "Only text allow."
       }));
       return;
-    }
-    if (!regex.test(value)) {
-      setErrorMessages({ rowIndex, columnName, message: "Only text allow" });
     } else {
-      setErrorMessages(null);
-      setEditedValues((prevValues) => ({
-        ...prevValues,
-        [`${rowIndex}-${columnName}`]: value
+      setErrorMessages(prev => ({
+        ...prev,
+        [`${rowIndex}-${columnName}`]: ""
       }));
     }
+
+    setEditedValues(prev => ({
+      ...prev,
+      [`${rowIndex}-${columnName}`]: currentValue
+    }));
+
+    setEditFields(prev => {
+      const updatedEditFields = { ...prev };
+      projectId = projectId.toString();
+      if (!updatedEditFields[projectId]) {
+        updatedEditFields[projectId] = {};
+      }
+      updatedEditFields[projectId][columnName] = currentValue;
+      return updatedEditFields;
+    });
+
+    setHighlightedFields(prev => ({
+      ...prev,
+      [`${rowIndex}-${columnName}`]: true
+    }));
   };
+
 
   const handleKeyDown = async (e, rowIndex, columnName, projectId) => {
     const currentValue = e.target.value;
@@ -274,6 +278,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   };
 
   const handleSave = async () => {
+    console.log("pppp", editFields);
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/0/edit-project`;
     const data = {
       editFields: editFields
@@ -336,12 +341,9 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                       variant="standard"
                       autoFocus
                       sx={{ flexGrow: 1 }}
+                      error={!!errorMessages[`${rowIndex}-spocName`]}
+                      helperText={errorMessages[`${rowIndex}-spocName`] || ""}
                     />
-                    {errorMessages && errorMessages.rowIndex === rowIndex && errorMessages.columnName === "spocName" && (
-                      <div style={{ color: "red", fontSize: "0.8rem", position: "absolute", bottom: "-20px" }}>
-                        {errorMessages.message}
-                      </div>
-                    )}
                   </>
                 ) : (
                   <span>{row?.spocName || ""}</span>
@@ -385,6 +387,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                       variant="standard"
                       autoFocus
                       sx={{ flexGrow: 1 }}
+                      error={!!errorMessages[`${rowIndex}-spocEmail`]}
+                      helperText={errorMessages[`${rowIndex}-spocEmail`] || ""}
                     />
                   </>
                 ) : (

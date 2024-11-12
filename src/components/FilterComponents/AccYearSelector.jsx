@@ -1,62 +1,103 @@
-import React from "react";
-import FilterCustomAutocomplete from "../Common/FilterCustomAutocomplete";
+import React, { useState } from 'react';
+import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
 
-function AccYearSelector({
-  fiscalYear,
-  setAccountingYear,
-  disabled,
-  error,
-}) {
+function AccYearSelector({ fiscalYear = [], accountingYearLis, setAccountingYear }) {
+  const initialHeight = 30;
+  const [selectHeight, setSelectHeight] = useState(initialHeight);
+
+  const updateHeight = (selectedEmails) => {
+    setSelectHeight(selectedEmails.length > 0 ? Math.min(80, initialHeight + selectedEmails.length * 20) : initialHeight);
+  };
+
+  const handleEmailChange = (event) => {
+    const selectedEmails = event.target.value || [];
+    setAccountingYear(selectedEmails);
+    updateHeight(selectedEmails);
+  };
+
+  const handleDelete = (emailToRemove) => () => {
+    setAccountingYear((prev) => {
+      const updated = prev.filter((name) => name !== emailToRemove);
+      updateHeight(updated);
+      return updated;
+    });
+  };
+
   return (
-    <>
-      <FilterCustomAutocomplete
-        label=""
-        placeholder="Select Fiscal Year"
-        options={[
-          "2010",
-          "2011",
-          "2012",
-          "2013",
-          "2014",
-          "2015",
-          "2016",
-          "2017",
-          "2018",
-          "2019",
-          "2020",
-          "2021",
-          "2022",
-          "2023",
-          "2024",
-          "2025",
-          "2026",
-          "2027",
-          "2028",
-          "2029",
-          "2030",
-          "2031",
-          "2032",
-          "2033",
-          "2034",
-          "2035",
-          "2036",
-          "2037",
-          "2038",
-          "2039",
-          "2040",
-        ]}
+    <FormControl
+      sx={{
+        borderRadius: '20px',
+        overflow: 'hidden',
+        border: '1px solid #E4E4E4',
+        height: `${selectHeight}px`,
+        position: 'relative',
+      }}
+      fullWidth
+    >
+
+      <Select
         multiple
-        value={fiscalYear}
-        onChange={(event, newValue) => {
-          setAccountingYear(newValue ?? []);
+        value={fiscalYear || []}
+        onChange={handleEmailChange}
+        renderValue={(selected) => {
+          if (!Array?.isArray(selected)) {
+            selected = [];
+          }
+          return (
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 0,
+                maxHeight: 80,
+                overflowY: 'auto',
+                padding: '0',
+              }}
+            >
+              {selected.map((name) => (
+                <Chip
+                  key={name}
+                  label={name}
+                  // onDelete={handleDelete(name)}
+                  // deleteIcon={<CancelIcon />}
+                  sx={{
+                    margin: '1.5px',
+                  }}
+                />
+              ))}
+            </Box>
+          );
         }}
-        inputValue={fiscalYear}
-        onInputChange={(event, newInputValue) => {
-          setAccountingYear(newInputValue ?? "");
+        sx={{
+          '& .MuiSelect-select': {
+            padding: '8px',
+            borderRadius: '20px',
+            border: 'none',
+            '&:focus': {
+              border: 'none',
+            },
+          },
+          '& .MuiOutlinedInput-notchedOutline': {
+            border: 'none',
+          },
         }}
-      // heading={"Fiscal Year"}
-      />
-    </>
+        MenuProps={{
+          PaperProps: {
+            style: {
+              maxHeight: 200,
+              overflowY: 'auto',
+              marginTop: "-10px",
+            },
+          },
+        }}
+      >
+        {accountingYearLis?.map((name) => (
+          <MenuItem key={name} value={name}>
+            {name}
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 }
 

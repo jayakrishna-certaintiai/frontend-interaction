@@ -320,6 +320,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       setDataGatheringList(data?.dataGathering || []);
       setProjectStatusList(data?.projectStatus || []);
       setSurveyStatusList(data?.surveyStatus || []);
+      setAccountingYearList(data?.fiscalYears || []);
     } catch (error) {
       console.error(error);
     }
@@ -374,7 +375,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       projectFilterState.dataGathering?.length > 0 ||
       projectFilterState.projectStatus?.length > 0 ||
       projectFilterState.surveyStatus?.length > 0 ||
-      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.fiscalYears?.length > 0 ||
       projectFilterState.totalExpense?.length > 0 ||
       projectFilterState.rndExpense?.length > 0 ||
       projectFilterState.rndPotential?.length > 0;
@@ -398,8 +399,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
         ...(projectFilterState.surveyStatus?.length > 0 && {
           surveyStatus: projectFilterState.surveyStatus,
         }),
-        ...(projectFilterState.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState.accountingYear,
+        ...(projectFilterState.fiscalYears?.length > 0 && {
+          fiscalYears: projectFilterState.fiscalYears,
         }),
         ...(projectFilterState.totalExpense && {
           minTotalExpense: projectFilterState.totalExpense[0],
@@ -670,7 +671,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                       )}
                       {field.label === 'Fiscal year' && (
                         <Collapse in={showAccountingYear}>
-                          <AccYearSelector fiscalYear={fiscalYear} setAccountingYear={setAccYear} />
+                          <AccYearSelector fiscalYear={fiscalYear} setAccountingYear={setAccYear} accountingYearLis={accountingYearList} />
                         </Collapse>
                       )}
                       {field.label === 'SPOC Name' && (
