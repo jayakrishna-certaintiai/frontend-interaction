@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
-import { AiOutlineClose } from 'react-icons/ai';
 
 function CompanySelector({ company = [], clientList = [], setCompany }) {
   const initialHeight = 30;
@@ -9,10 +8,11 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
   const companyArray = Array.isArray(company) ? company : [];
 
   const updateHeight = (selectedCompanies) => {
-    const newHeight = selectedCompanies.length > 0
-      ? Math.min(80, initialHeight + selectedCompanies.length * 20)
-      : initialHeight;
-    setSelectHeight(newHeight);
+    setSelectHeight(selectedCompanies.length > 0 ? Math.min(80, initialHeight + selectedCompanies.length * 20) : initialHeight);
+    //   : initialHeight
+    //   ? Math.min(80, initialHeight + selectedCompanies.length * 20)
+    //   : initialHeight;
+    // setSelectHeight(newHeight);
   };
 
   const handleCompanyChange = (event) => {
@@ -59,10 +59,14 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
               <Chip
                 key={company.companyName}
                 label={company.companyName || 'Unknown'}
-                onDelete={handleDelete(company)}
-                deleteIcon={<AiOutlineClose />}
+                // onDelete={handleDelete(company)}
+                // deleteIcon={<AiOutlineClose />}
                 sx={{
                   margin: '1.5px',
+                  width: '200px',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
                 }}
               />
             ))}
@@ -84,15 +88,17 @@ function CompanySelector({ company = [], clientList = [], setCompany }) {
         MenuProps={{
           PaperProps: {
             style: {
-              maxHeight: 300,
+              maxHeight: 250,
               overflowY: 'auto',
+              overflowX: 'auto',
               marginTop: "-10px",
+              maxWidth: 230,
             },
           },
         }}
       >
         {clientList.map((company) => (
-          <MenuItem key={company.companyName} value={company} sx={{ fontSize: "0.875rem", width: "20px", paddingLeft: 1 }}>
+          <MenuItem key={company.companyName} value={company} sx={{ fontSize: "0.9rem", paddingLeft: 1 }} >
             {company.companyName}
           </MenuItem>
         ))}

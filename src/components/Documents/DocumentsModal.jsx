@@ -10,6 +10,12 @@ import FileUploadBox from "./ModalComponents/FileUploadBox ";
 import { Authorization_header } from "../../utils/helper/Constant";
 
 const styles = {
+  fileListContainer: {
+    maxHeight: "150px",
+    overflowY: "auto",
+    width: "100%",
+    padding: "0 16px",
+  },
   flexBoxItem: {
     display: "flex",
     justifyContent: "space-between",
@@ -194,8 +200,8 @@ const DocumentsModal = ({
   const resetForm = () => {
     setFiles([]);
     setFileNames([]);
-    setCompany(comName || company); // Retain company name if initially provided
-    setCompanyId(comId || companyId); // Retain company ID if initially provided
+    setCompany(comName || company);
+    setCompanyId(comId || companyId);
     setProject("");
     setProjectId(null);
     setDoc("");
@@ -207,7 +213,6 @@ const DocumentsModal = ({
 
 
   useEffect(() => {
-    // Retrieve companyId from local storage on component mount
     const storedCompanyId = localStorage.getItem("companyId");
     if (storedCompanyId) {
       const selectedClient = clients.find(client => client.companyId === storedCompanyId);
@@ -239,9 +244,9 @@ const DocumentsModal = ({
     if (hasInvalidFiles) {
       setUploadError("Only .xlsx, .pdf, and .docx files are allowed.");
     } else {
-      setFiles((prevFiles) => [...prevFiles, ...validFiles]); // Append files
+      setFiles((prevFiles) => [...prevFiles, ...validFiles]);
       setFileNames((prevNames) => [...prevNames, ...validFiles.map((file) => file.name)]);
-      setUploadError(""); // Reset error message
+      setUploadError("");
     }
   };
 
@@ -311,7 +316,6 @@ const DocumentsModal = ({
   }, [comName, projName]);
 
   useEffect(() => {
-    // If comId is provided, use it to fetch projects directly
     if (comId && comId != undefined) {
       fetchProjects(comId);
     } else if (companyId && companyId != undefined) {
@@ -321,7 +325,6 @@ const DocumentsModal = ({
     }
   }, [comId, companyId, company_ref]);
 
-  // Disable ClientSelect if comName (or comId) is provided or type is "reupload"
   const isClientSelectDisabled = !!comName || !!comId || type === "reupload";
 
   const isProjectSelectDisabled =
