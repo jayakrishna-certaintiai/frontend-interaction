@@ -72,7 +72,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
     useEffect(() => {
         getProjectsTeamMembers();
     }, [])
-
+  
     const updatePinState = async (newState) => {
         const newPinnedObject = {
             ...pinnedObject,
@@ -209,6 +209,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
                         task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
                         task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
+
                 })
 
             setFilteredRows(filteredData);
@@ -271,6 +272,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     minRows={20}
                     sx={{ mt: "-20px" }}
                 />
+
                 {/* <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
                     <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                         {!(page === "alerts") && (
@@ -309,9 +311,19 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         }}
                         variant="persistent"
                     >
-                        
+              {filterPanelOpen && (
+              <ProjectsFilters
+                handleClose={handleFilterPanelClose}
+                open={filterPanelOpen}
+                page={page}
+                onApplyFilters={onApplyFilters}
+                style={{ position: 'absolute', left: 0 }}
+              />
+            )} 
                     </Drawer>
-                </Box> */}
+                </Box>
+                */}
+
             </Box>
             <Box
                 sx={{
