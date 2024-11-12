@@ -127,18 +127,18 @@ export const ProjectProvider = ({ children }) => {
     });
     setClearProjectFilterTrigger((prev) => !prev);
   };
-  useEffect(() => {
-    if (clearProjectFilterTrigger) {
-      // fetchProjects();
-    }
-  }, [clearProjectFilterTrigger]);
+  // useEffect(() => {
+  //   if (clearProjectFilterTrigger) {
+  //     // fetchProjects();
+  //   }
+  // }, [clearProjectFilterTrigger]);
 
 
-  useEffect(() => {
-    if (clearProjectFilterTrigger) {
-      // fetchTimesheetProjects();
-    }
-  }, [clearProjectFilterTrigger]);
+  // useEffect(() => {
+  //   if (clearProjectFilterTrigger) {
+  //     // fetchTimesheetProjects();
+  //   }
+  // }, [clearProjectFilterTrigger]);
 
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
@@ -320,7 +320,6 @@ export const ProjectProvider = ({ children }) => {
       "userid"
     )}/a0ds/get-projects${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
-
     try {
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);

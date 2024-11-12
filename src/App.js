@@ -27,6 +27,7 @@ import CaseDetails from "./pages/cases/CasesDetails";
 import Survey from "./pages/survey/Survey";
 import Interaction from "./pages/interaction/Interaction";
 import AuthCallback from "./components/Common/AuthCallback";
+import ProjectsTeam from "./pages/projects-team/ProjectsTeam";
 
 function App() {
   const { authState, setAuthState } = useAuthContext();
@@ -89,6 +90,11 @@ function App() {
     {
       path: "cases",
       element: <Cases />,
+      isAuth: useHasAccessToFeature("F018", "P000000003"),
+    },
+    {
+      path: "projects-team",
+      element: <ProjectsTeam />,
       isAuth: useHasAccessToFeature("F018", "P000000003"),
     },
     {

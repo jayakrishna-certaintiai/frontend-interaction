@@ -38,6 +38,7 @@ const tableData = {
         "Employee ID",
         "Employee Name",
         "Employement Type",
+        "Designation",
         "Company Name",
         "Project Code",
         "Project Name",
@@ -45,8 +46,8 @@ const tableData = {
         "Hourly Rate",
         "Total Cost",
         "R&D Potential (%)",
-        "R&D Hours",
-        "R&D Cost",
+        "R&D Credits",
+        "QRE Cost",
     ],
 };
 
@@ -68,6 +69,10 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
 
     const { teamMembers, getProjectsTeamMembers, currentState, setCurrentState, loading } = useContext(ProjectTeamContext)
 
+    useEffect(() => {
+        getProjectsTeamMembers();
+    }, [])
+  
     const updatePinState = async (newState) => {
         const newPinnedObject = {
             ...pinnedObject,
@@ -194,15 +199,17 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
                         task.employeeId?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
                         task.employementType?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-                        task?.contactId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.teamMemberId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.rndHours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.rndExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        // task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.totalCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.totalHours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.rndCredits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
                         task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
                         task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
+                        task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
+
                 })
 
             setFilteredRows(filteredData);
@@ -265,7 +272,8 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     minRows={20}
                     sx={{ mt: "-20px" }}
                 />
-                <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+
+                {/* <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
                     <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                         {!(page === "alerts") && (
                             <Badge
@@ -303,7 +311,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         }}
                         variant="persistent"
                     >
-                        {/* {filterPanelOpen && (
+              {filterPanelOpen && (
               <ProjectsFilters
                 handleClose={handleFilterPanelClose}
                 open={filterPanelOpen}
@@ -311,9 +319,11 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                 onApplyFilters={onApplyFilters}
                 style={{ position: 'absolute', left: 0 }}
               />
-            )} */}
+            )} 
                     </Drawer>
                 </Box>
+                */}
+
             </Box>
             <Box
                 sx={{
