@@ -413,14 +413,44 @@ function ProjectsTableStack({ onApplyFilters,
             task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.rndpotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task?.accountingYear?.toString()?.includes(search?.toLowerCase());
+            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_project_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyStatus?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_fte_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_total_project_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_rnd_adjustment?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rndFinal?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_fte_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_subcon_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task?.s_rd_credits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_timesheet_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_fte_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.surveySentDate?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.reminderSentDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyResponseDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyResponse?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_technical_interview_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_technical_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_financial_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_claims_form_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task?.s_final_review_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_last_updated_timestamp?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_last_updated_by?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_fte_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.s_total_hours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_notes?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectIdentifier?.toString()?.includes(search?.toLowerCase());
         })
 
       setFilteredRows(filteredData);
