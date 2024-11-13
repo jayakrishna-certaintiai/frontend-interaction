@@ -66,7 +66,6 @@ const styleConstants = {
 
 const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", handleShowSummaryListing, getTechnicalSummaryId, usedfor, caseId, projectId }) => {
     const {
-
         caseFilterState,
         currentState,
         setCaseFilterState,
@@ -157,7 +156,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
 
         const payload = { headers: Authorization_header().headers };
         setLoader(true);
-
         try {
             const response = await axios.get(url, payload);
             setSummaryData(response?.data?.data || []);
@@ -189,7 +187,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
             data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
         );
-        const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+        const newData = filtered.slice(currentPageNumber * rowsPerPage, (currentPageNumber * rowsPerPage) + rowsPerPage);
         setFilteredData(newData);
     }, [summaryDatas, search, rowsPerPage, currentPageNumber]);
 
@@ -207,25 +205,26 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
         );
         const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-        setFilteredData(newData);
+        
     }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
 
-    useEffect(() => {
-        const filtered = projectSummaryData.filter((data) =>
-            data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.summaryStatus?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
-            data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.GeneratedBy?.toLowerCase().includes(search.toLowerCase()) ||
-            FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
-            data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
-        );
-        const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-        setFilteredData(newData);
-    }, [projectSummaryData, search, rowsPerPage, currentPageNumber]);
+    // useEffect(() => {
+    //     const filtered = projectSummaryData.filter((data) =>
+    //         data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.summaryStatus?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
+    //         data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.GeneratedBy?.toLowerCase().includes(search.toLowerCase()) ||
+    //         FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
+    //         data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
+    //     );
+    //     const newData = filtered.slice(currentPageNumber * rowsPerPage, (currentPageNumber * rowsPerPage) + rowsPerPage);
+    //     setFilteredData(newData);
+    //     // console.log(newData);
+    // }, [projectSummaryData, search, rowsPerPage, currentPageNumber]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
