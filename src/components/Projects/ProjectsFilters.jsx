@@ -1,23 +1,4 @@
-import {
-  Box,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-  Typography,
-  Drawer,
-  IconButton,
-  FormControlLabel,
-  Checkbox,
-  Collapse,
-  TextField,
-  InputBase,
-  InputAdornment,
-} from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { Box, Accordion, AccordionDetails, Typography, Drawer, FormControlLabel, Checkbox, Collapse, TextField, InputBase, InputAdornment, } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -26,48 +7,34 @@ import { ProjectContext } from "../../context/ProjectContext";
 import AccYearSelector from "../FilterComponents/AccYearSelector";
 import CompanySelector from "../FilterComponents/CompanySelector";
 import ActionButton from "../FilterComponents/ActionButton";
-import { ClientContext } from "../../context/ClientContext";
-import SliderInput from "../FilterComponents/SliderInput";
-import CancelIcon from "@mui/icons-material/Cancel";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SpocNameFilters from "../FilterComponents/SpocNameFilters";
 import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
-// import PortfolioSelector from "../FilterComponents/PortfolioSelector";
-
-const triangleStyle = {
-  display: 'inline-block',
-  width: 0,
-  height: 0,
-  marginTop: "5px",
-  marginRight: '10px',
-  borderLeft: '8px solid transparent',
-  borderRight: '8px solid transparent',
-  borderBottom: '12px solid black',
-  transition: 'transform 0.3s ease',
-};
-
+import DataGatheringSelect from "../FilterComponents/DataGatheringSelect";
+import ProjectStatusSelect from "../FilterComponents/ProjectStatusSelect";
+import SurveyStatusSelect from "../FilterComponents/SurveyStatusSelect";
 const styles = {
   drawerPaper: {
     "& .MuiDrawer-paper": {
-      // borderRadius: "20px",
-      height: "72.5%",
+      height: "70.5%",
       display: "flex",
       flexDirection: "column",
-      marginTop: "13.9rem",
+      marginTop: "13rem",
       marginLeft: "20px",
       borderBottom: "1px solid #E4E4E4",
-      borderTopLeftRadius: "20px",
-      borderTopRightRadius: "20px",
+      borderTopLeftRadius: "10px",
+      borderTopRightRadius: "10px",
       borderLeft: "1px solid #E4E4E4",
+      overflow: "hidden",
     },
   },
   drawerContainer: {
     display: "flex",
     flexDirection: "column",
-    flex: 10,
     marginTop: "-0%",
-    width: "17rem"
+    flex: 1,
+    overflow: "hidden",
   },
   header: {
     display: "flex",
@@ -87,6 +54,8 @@ const styles = {
     fontSize: '16px',
     position: "sticky",
     backgroundColor: "#ececec",
+    top: 0,
+    zIndex: 1,
   },
   closeButton: {
     color: "#9F9F9F",
@@ -108,14 +77,16 @@ const styles = {
     marginTop: "-20px"
   },
   accordionDetails: {
-    overflowX: 'hidden',
+    overflowY: 'auto',
+    // maxHeight: '300px',
+    // padding: '15px',
   },
   footer: {
     display: "flex",
     justifyContent: "flex-end",
-    padding: "16px",
+    padding: "8px",
     borderTop: "1px solid #E4E4E4",
-    marginTop: "1px",
+    marginTop: "5px",
     gap: 1,
   },
   textField: {
@@ -130,6 +101,7 @@ const styles = {
   },
   clearButton: {
     color: "#9F9F9F",
+    mt: -1
   },
   searchBox: {
     mt: 1,
@@ -162,28 +134,38 @@ const styles = {
     ml: 1.5,
   },
 };
-
-function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, getProjectSortParams, projectSort }) {
-  const {
-    projectFilterState,
-    setProjectFilterState,
-    clearProjectFilterTrigger,
-    setIsProjectFilterApplied,
-    triggerProjectClearFilters,
-    fetchProjects
-  } = useContext(ProjectContext);
+function ProjectsFilters({ open, handleClose, onApplyFilters }) {
+  const { projectFilterState, setProjectFilterState, clearProjectFilterTrigger, setIsProjectFilterApplied, triggerProjectClearFilters, fetchProjects } = useContext(ProjectContext);
   const [company, setCompany] = useState(projectFilterState.company);
   const [showCompany, setShowCompany] = useState(false);
-  const [project, setProject] = useState(projectFilterState.project);
-  const [projectList, setProjectList] = useState([]);
-  const [showProject, setShowProject] = useState(false);
   const [spocName, setSpocName] = useState(projectFilterState.spocName);
   const [spocNameList, setSpocNameList] = useState([]);
   const [showSpocName, setShowSpocName] = useState(false);
   const [spocEmail, setSpocEmail] = useState(projectFilterState.spocEmail);
   const [spocEmailList, setSpocEmailList] = useState([]);
   const [showSpocEmail, setShowSpocEmail] = useState(false);
-  const [accYear, setAccYear] = useState(projectFilterState.accYear);
+  const [timesheetStatus, setTimesheetStatus] = useState(projectFilterState.s_timesheet_status);
+  const [timesheetStatusList, setTimesheetStatusList] = useState([]);
+  const [showTimesheetStatus, setShowTimesheetStatus] = useState(false);
+  const [fteCostStatus, setFteCostStatus] = useState(projectFilterState.s_fte_cost_status);
+  const [fteCostStatusList, setFteCostStatusList] = useState([]);
+  const [showFteCostStatus, setShowteCostStatus] = useState(false);
+  const [subconCostStatus, setSubconCostStatus] = useState(projectFilterState.s_subcon_cost_status);
+  const [subconCostStatusList, setSubconCostStatusList] = useState([]);
+  const [showSubconCostStatus, setShowSubconCostStatus] = useState(false);
+  const [technicalInterviewStatus, setTechnicalInterviewStatus] = useState(projectFilterState.s_technical_interview_status);
+  const [technicalInterviewStatusList, setTechnicalInterviewStatusList] = useState([]);
+  const [showTechnicalInterviewStatus, setShowTechnicalInterviewStatus] = useState(false);
+  const [dataGathering, setDataGathering] = useState(projectFilterState.s_subcon_cost_status);
+  const [dataGatheringList, setDataGatheringList] = useState([]);
+  const [showDataGathering, setShowDataGathering] = useState(false);
+  const [projectStatus, setProjectStatus] = useState(projectFilterState.s_project_status);
+  const [projectStatusList, setProjectStatusList] = useState([]);
+  const [showProjectStatus, setShowProjectStatus] = useState(false);
+  const [surveyStatus, setSurveyStatus] = useState(projectFilterState.surveyStatus);
+  const [surveyStatusList, setSurveyStatusList] = useState([]);
+  const [showSurveyStatus, setShowSurveyStatus] = useState(false);
+  const [fiscalYear, setAccYear] = useState(projectFilterState.fiscalYear);
   const [accountingYearList, setAccountingYearList] = useState([]);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
@@ -197,23 +179,40 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   const [showTotalExpense, setShowTotalExpense] = useState(false);
   const [showRnDExpense, setShowRnDExpense] = useState(false);
   const [showRnDPotential, setShowRnDPotential] = useState(false);
-
   const [searchTerm, setSearchTerm] = useState('');
   const filterFields = [
     { label: 'Account' },
     { label: 'Fiscal year' },
     { label: 'SPOC Name' },
     { label: 'SPOC Email' },
-    { label: 'Total Expense' },
-    { label: 'R&D Expense' },
-    { label: 'R&D Potential' },
+    // { label: 'Data Gathering' },
+    // { label: 'Project Status' },
+    // { label: 'Survey Status' },
+    // { label: 'Timesheet Status' },
+    // { label: 'Cost Status - Employee' },
+    // { label: 'Cost Status - Sub-Con' },
+    // { label: 'Technical Interview Status' },
+    // { label: 'Technical Summary Status' },
+    // { label: 'Financial Summary Status' },
+    // { label: 'Claims Form Status' },
+    // { label: 'Final Review Status' },
+    // { label: 'Last Updated By' },
+    // { label: 'Total Expense' },
+    // { label: 'R&D Expense' },
+    { label: 'R&D (%) - Potential' },
+    // { label: 'FTE Cost' },
+    // { label: 'Subcon Cost' },
+    // { label: 'Total Project Cost' },
+    // { label: 'QRE FTE' },
+    // { label: 'QRE Subcon' },
+    // { label: 'Total QRE' },
+    // { label: 'R&D Credits' },
+    // { label: 'Total Hours' },
   ];
-
   const handleSearchInputChange = (event) => {
     const value = event.target.value.toLowerCase();
     setSearchTerm(value);
   };
-
   useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden";
@@ -228,12 +227,8 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       if (scale === "min" || scale === "max") {
         const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
         updatedField[scale === "min" ? 0 : 1] = value;
-
-        // Validation for min and max
         const minValue = parseFloat(updatedField[0]);
         const maxValue = parseFloat(updatedField[1]);
-
-        // Reset error states initially
         if (field === "totalExpense") {
           setProjectsCountError('');
           setPositiveNumberError('');
@@ -246,8 +241,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
           setProjectsCountError3('');
           setPositiveNumberError3('');
         }
-
-        // Check for negative values first
         if (value < 0) {
           if (field === "totalExpense") {
             setPositiveNumberError("Only positive num");
@@ -259,7 +252,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
             setPositiveNumberError3("Only positive num");
           }
         } else {
-          // Only check min/max validation if both values are non-negative
           if (minValue && maxValue && minValue > maxValue) {
             if (field === "totalExpense") {
               setProjectsCountError("Max should be greater than Min");
@@ -272,7 +264,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
             }
           }
         }
-
         return {
           ...prev,
           [field]: updatedField
@@ -286,13 +277,18 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     });
   };
   useEffect(() => {
-    // Update companyId and company
     const updatedCompanyId = Array.isArray(company) ? company.map(c => c.companyId) : undefined;
-
-    // Update spocNameId and spocEmailId
     const updatedSpocNameId = spocNameList?.find((proj) => proj?.name === spocName)?.spocNameId;
     const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === spocEmail)?.spocEmailId;
-    const updatedAccountingYearId = accountingYearList?.find((proj) => proj?.name === accYear)?.accYearId;
+    const updatedAccountingYearId = accountingYearList?.find((proj) => proj?.name === fiscalYear)?.accYearId;
+    const updateDataGatheringId = dataGatheringList?.find((proj) => proj?.name === dataGathering)?.dataGatheringId;
+    const updateProjectStatusId = projectStatusList?.find((proj) => proj?.name === projectStatus)?.projectStatusId;
+    const updateSurveyStatusId = surveyStatusList?.find((proj) => proj?.name === surveyStatus)?.surveyStatusId;
+    // const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === timesheetStatus)?.timesheetStatusId;
+    // const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === fteCostStatus)?.fteCostStatusId;
+    // const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === subconCostStatus)?.subconCostStatusId;
+    // const updatedSpocEmailId = spocEmailList?.find((proj) => proj?.name === technicalInterviewStatus)?.technicalInterviewStatusId;
+
 
     setProjectFilterState(prev => ({
       ...prev,
@@ -303,9 +299,15 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       spocEmailId: [updatedSpocEmailId],
       spocEmail,
       accYearId: [updatedAccountingYearId],
-      accYear,
+      fiscalYear,
+      dataGatheringId: [updateDataGatheringId],
+      dataGathering,
+      projectStatusId: [updateProjectStatusId],
+      projectStatus,
+      surveyStatusId: [updateSurveyStatusId],
+      surveyStatus,
     }));
-  }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, accYear]);
+  }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, fiscalYear, dataGathering, dataGatheringList, projectStatus, projectStatusList, surveyStatus, surveyStatusList]);
 
   const fetchProjectsList = async () => {
     try {
@@ -315,6 +317,10 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       setCompany(data?.companyIds || []);
       setSpocNameList(data?.spocNames || []);
       setSpocEmailList(data?.spocEmails || []);
+      setDataGatheringList(data?.dataGathering || []);
+      setProjectStatusList(data?.projectStatus || []);
+      setSurveyStatusList(data?.surveyStatus || []);
+      setAccountingYearList(data?.fiscalYears || []);
     } catch (error) {
       console.error(error);
     }
@@ -327,28 +333,36 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   useEffect(() => {
     if (clearProjectFilterTrigger) {
       setCompany([]);
-      setProject([]);
       setAccYear([]);
       setSpocName([]);
       setSpocEmail([]);
+      setDataGathering([]);
+      setProjectStatus([]);
+      setSurveyStatus([]);
       setProjectFilterState({
         companyId: [],
         accountingYear: [],
-        accYear: [],
+        fiscalYear: [],
         company: [],
         project: [],
         spocName: [],
         spocEmail: [],
+        dataGathering: [],
+        projectStatus: [],
+        surveyStatus: [],
         totalExpense: [0, null],
         rndExpense: [0, null],
-        rndPotential: [0, null],
+        rndPotential: [null, null],
       });
       setShowCompany(false);
       setShowSpocName(false);
       setShowSpocEmail(false);
       setShowTotalExpense(false);
       setShowRnDExpense(false);
-      setShowRnDPotential(false)
+      setShowRnDPotential(false);
+      setShowDataGathering(false);
+      setShowProjectStatus(false);
+      setShowSurveyStatus(false);
     }
   }, [clearProjectFilterTrigger]);
 
@@ -358,7 +372,10 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       projectFilterState.company?.length > 0 ||
       projectFilterState.spocName?.length > 0 ||
       projectFilterState.spocEmail?.length > 0 ||
-      projectFilterState.accountingYear?.length > 0 ||
+      projectFilterState.dataGathering?.length > 0 ||
+      projectFilterState.projectStatus?.length > 0 ||
+      projectFilterState.surveyStatus?.length > 0 ||
+      projectFilterState.fiscalYears?.length > 0 ||
       projectFilterState.totalExpense?.length > 0 ||
       projectFilterState.rndExpense?.length > 0 ||
       projectFilterState.rndPotential?.length > 0;
@@ -373,8 +390,17 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
         ...(projectFilterState.spocEmail?.length > 0 && {
           spocEmail: projectFilterState.spocEmail,
         }),
-        ...(projectFilterState.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState.accountingYear,
+        ...(projectFilterState.dataGathering?.length > 0 && {
+          dataGathering: projectFilterState.dataGathering,
+        }),
+        ...(projectFilterState.projectStatus?.length > 0 && {
+          projectStatus: projectFilterState.projectStatus,
+        }),
+        ...(projectFilterState.surveyStatus?.length > 0 && {
+          surveyStatus: projectFilterState.surveyStatus,
+        }),
+        ...(projectFilterState.fiscalYears?.length > 0 && {
+          fiscalYears: projectFilterState.fiscalYears,
         }),
         ...(projectFilterState.totalExpense && {
           minTotalExpense: projectFilterState.totalExpense[0],
@@ -403,16 +429,22 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
     setAccYear([]);
     setSpocName([]);
     setSpocEmail([]);
+    setDataGathering([]);
+    setProjectStatus([]);
+    setSurveyStatus([]);
     setSearchTerm('');
     setProjectFilterState({
       companyId: [],
       portfolioId: [],
       accountingYear: [],
-      accYear: [],
+      fiscalYear: [],
       company: [],
       project: [],
       spocName: [],
       spocEmail: [],
+      dataGathering: [],
+      projectStatus: [],
+      surveyStatus: [],
       totalExpense: [0, null],
       rndExpense: [0, null],
       rndPotential: [0, null],
@@ -432,9 +464,12 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
   const applyFilters = () => {
     const filters = {
       ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
-      ...(accYear?.length > 0 && { accYear }),
+      ...(fiscalYear?.length > 0 && { fiscalYear }),
       ...(spocName?.length > 0 && { spocName }),
       ...(spocEmail?.length > 0 && { spocEmail }),
+      ...(dataGathering?.length > 0 && { dataGathering }),
+      ...(projectStatus?.length > 0 && { projectStatus }),
+      ...(surveyStatus?.length > 0 && { surveyStatus }),
       ...(projectFilterState.totalExpense && {
         minTotalExpense: projectFilterState.totalExpense[0],
         maxTotalExpense: projectFilterState.totalExpense[1],
@@ -461,16 +496,21 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
       sx={styles.drawerPaper}
     >
       <Box sx={styles.drawerContainer}>
-        <Box sx={styles.header}>
+        <Box sx={{
+          ...styles.header,
+          position: 'sticky',
+          top: 0,
+          zIndex: 10,
+        }}>
           <Typography sx={styles.title}>
-            {/* {page === "company" ? "Account" : page} */}
             Project Filter
           </Typography>
-          {/* <IconButton onClick={handleClose} sx={styles.closeButton}>
-            <CancelIcon />
-          </IconButton> */}
         </Box>
-        <Box>
+        <Box sx={{
+          position: 'sticky',
+          top: "10px",
+          zIndex: 9,
+        }}>
           <InputBase
             type="text"
             placeholder="Search Field Here..."
@@ -515,13 +555,19 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                                       ? showSpocName
                                       : field.label === "SPOC Email"
                                         ? showSpocEmail
-                                        : field.label === "Total Expense"
-                                          ? showTotalExpense
-                                          : field.label === "R&D Expense"
-                                            ? showRnDExpense
-                                            : field.label === "R&D Potential"
-                                              ? showRnDPotential
-                                              : false
+                                        : field.label === "Data Gathering"
+                                          ? showDataGathering
+                                          : field.label === "Project Status"
+                                            ? showProjectStatus
+                                            : field.label === "Survey Status"
+                                              ? showSurveyStatus
+                                              : field.label === "Total Expense"
+                                                ? showTotalExpense
+                                                : field.label === "R&D Expense"
+                                                  ? showRnDExpense
+                                                  : field.label === "R&D (%) - Potential"
+                                                    ? showRnDPotential
+                                                    : false
                               }
                               onChange={(e) => {
                                 if (field.label === "Account") {
@@ -552,6 +598,27 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                                     setShowSpocEmail(false);
                                     setSpocEmail([]);
                                   }
+                                } else if (field.label === "Data Gathering") {
+                                  if (e.target.checked) {
+                                    setShowDataGathering(true);
+                                  } else {
+                                    setShowDataGathering(false);
+                                    setDataGathering([]);
+                                  }
+                                } else if (field.label === "Project Status") {
+                                  if (e.target.checked) {
+                                    setShowProjectStatus(true);
+                                  } else {
+                                    setShowProjectStatus(false);
+                                    setProjectStatus([]);
+                                  }
+                                } else if (field.label === "Survey Status") {
+                                  if (e.target.checked) {
+                                    setShowSurveyStatus(true);
+                                  } else {
+                                    setShowSurveyStatus(false);
+                                    setSurveyStatus([]);
+                                  }
                                 } else if (field.label === "Total Expense") {
                                   if (e.target.checked) {
                                     setShowTotalExpense(true);
@@ -572,7 +639,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                                       rndExpense: [0, null],
                                     }));
                                   }
-                                } else if (field.label === "R&D Potential") {
+                                } else if (field.label === "R&D (%) - Potential") {
                                   if (e.target.checked) {
                                     setShowRnDPotential(true);
                                   } else {
@@ -604,7 +671,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                       )}
                       {field.label === 'Fiscal year' && (
                         <Collapse in={showAccountingYear}>
-                          <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+                          <AccYearSelector fiscalYear={fiscalYear} setAccountingYear={setAccYear} accountingYearLis={accountingYearList} />
                         </Collapse>
                       )}
                       {field.label === 'SPOC Name' && (
@@ -613,6 +680,25 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                             spocName={spocName}
                             spocNameList={spocNameList}
                             setSpocName={setSpocName}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Data Gathering' && (
+                        <Collapse in={showDataGathering}>
+                          <DataGatheringSelect dataGathering={dataGathering} dataGatheringList={dataGatheringList} setDataGathering={setDataGathering} />
+                        </Collapse>
+                      )}
+                      {field.label === 'Project Status' && (
+                        <Collapse in={showProjectStatus}>
+                          <ProjectStatusSelect projectStatus={projectStatus} projectStatusList={projectStatusList} setProjectStatus={setProjectStatus} />
+                        </Collapse>
+                      )}
+                      {field.label === 'Survey Status' && (
+                        <Collapse in={showSurveyStatus}>
+                          <SurveyStatusSelect
+                            surveyStatus={surveyStatus}
+                            surveyStatusList={surveyStatusList}
+                            setSurveyStatus={setSurveyStatus}
                           />
                         </Collapse>
                       )}
@@ -661,7 +747,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                               }}
                             />
                           </Box>
-
                           {projectsCountError && (
                             <Typography color="error" variant="body2">
                               {projectsCountError}
@@ -713,7 +798,7 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
                           )}
                         </Collapse>
                       )}
-                      {field.label === 'R&D Potential' && (
+                      {field.label === 'R&D (%) - Potential' && (
                         <Collapse in={showRnDPotential}>
                           <Box display="flex" gap={3}>
                             <TextField
@@ -765,11 +850,6 @@ function ProjectsFilters({ open, handleClose, clientData, page, onApplyFilters, 
             color={styles.clearButton.color}
             onClick={clearFilters}
           />
-          {/* <ActionButton
-              label="Cancel"
-              color="#9F9F9F"
-              onClick={handleClose}
-            /> */}
           <ActionButton
             label="Apply"
             color={styles.applyButton.color}
