@@ -390,7 +390,7 @@ export const CaseContextProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    fetchFilterProjectsList();
+    // fetchFilterProjectsList();
   }, [detailedCase?.caseId, projectSortParams]);
 
 
