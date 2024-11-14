@@ -191,6 +191,9 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
   const [showTotalExpense, setShowTotalExpense] = useState(false);
   const [showRnDExpense, setShowRnDExpense] = useState(false);
   const [showRnDPotential, setShowRnDPotential] = useState(false);
+  const [showFteCost, setShowFteCost] = useState(false);
+  const [showSubconCost, setShowSubconCost] = useState(false);
+  const [showTotalProjectCost, setShowTotalProjectCost] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const filterFields = [
     { label: 'Account' },
@@ -243,9 +246,9 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       document.body.style.overflow = "auto";
     }
   }, [open]);
+
   const handleFilterChange = ({ field, scale }) => (event, newValue) => {
     const value = newValue ?? event.target.value;
-
     setProjectFilterState((prev) => {
       if (scale === "min" || scale === "max") {
         const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
@@ -507,8 +510,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
   };
 
   const applyFilters = () => {
-    console.log("apply", timesheetStatus);
-
     const filters = {
       ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
       ...(fiscalYear?.length > 0 && { fiscalYear }),
@@ -526,17 +527,21 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       ...(claimsFormstatus?.length > 0 && { claimsFormstatus }),
       ...(finalReviewStatus?.length > 0 && { finalReviewStatus }),
       ...(lastUpdateBy?.length > 0 && { lastUpdateBy }),
-      ...(projectFilterState.totalExpense && {
-        mins_fte_cost: projectFilterState.s_fte_cost[0],
-        maxs_fte_cost: projectFilterState.s_fte_cost[1],
+      ...(projectFilterState.rndPotential && {
+        minRnDPotential: projectFilterState.rndPotential[0],
+        maxRnDPotential: projectFilterState.rndPotential[1],
+      }),
+      ...(projectFilterState.s_fte_cost && {
+        minFteCost: projectFilterState.s_fte_cost[0],
+        maxFteCost: projectFilterState.s_fte_cost[1],
       }),
       ...(projectFilterState.s_subcon_cost && {
-        mins_subcon_cost: projectFilterState.s_subcon_cost[0],
-        maxs_subcon_cost: projectFilterState.s_subcon_cost[1],
+        minSubconCost: projectFilterState.s_subcon_cost[0],
+        maxSubconCost: projectFilterState.s_subcon_cost[1],
       }),
       ...(projectFilterState.s_total_project_cost && {
-        mins_total_project_cost: projectFilterState.s_total_project_cost[0],
-        maxs_total_project_cost: projectFilterState.s_total_project_cost[1],
+        minTotalProjectCost: projectFilterState.s_total_project_cost[0],
+        maxTotalProjectCost: projectFilterState.s_total_project_cost[1],
       }),
     };
 
@@ -636,11 +641,11 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                                                               : field.label === "Last Updated By"
                                                                 ? showLastUpdateBy
                                                                 : field.label === "FTE Cost"
-                                                                  ? showTotalExpense
+                                                                  ? showFteCost
                                                                   : field.label === "Subcon Cost"
-                                                                    ? showRnDExpense
+                                                                    ? showSubconCost
                                                                     : field.label === "Total Project Cost"
-                                                                      ? showRnDExpense
+                                                                      ? showTotalProjectCost
                                                                       : field.label === "R&D (%) - Potential"
                                                                         ? showRnDPotential
                                                                         : false
@@ -770,33 +775,33 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                                 }
                                 else if (field.label === "FTE Cost") {
                                   if (e.target.checked) {
-                                    setShowTotalExpense(true);
+                                    setShowFteCost(true);
                                   } else {
-                                    setShowTotalExpense(false);
+                                    setShowFteCost(false);
                                     setProjectFilterState(prev => ({
                                       ...prev,
-                                      totalExpense: [0, null],
+                                      s_fte_cost: [0, null],
                                     }));
                                   }
                                 } else if (field.label === "Subcon Cost") {
                                   if (e.target.checked) {
-                                    setShowRnDExpense(true);
+                                    setShowSubconCost(true);
                                   } else {
-                                    setShowRnDExpense(false);
+                                    setShowSubconCost(false);
                                     setProjectFilterState(prev => ({
                                       ...prev,
-                                      rndExpense: [0, null],
+                                      s_subcon_cost: [0, null],
                                     }));
                                   }
                                 }
                                 else if (field.label === "Total Project Cost") {
                                   if (e.target.checked) {
-                                    setShowRnDExpense(true);
+                                    setShowTotalProjectCost(true);
                                   } else {
-                                    setShowRnDExpense(false);
+                                    setShowTotalProjectCost(false);
                                     setProjectFilterState(prev => ({
                                       ...prev,
-                                      rndExpense: [0, null],
+                                      s_total_project_cost: [0, null],
                                     }));
                                   }
                                 } else if (field.label === "R&D (%) - Potential") {
@@ -956,13 +961,13 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                         </Collapse>
                       )}
                       {field.label === 'FTE Cost' && (
-                        <Collapse in={showTotalExpense}>
+                        <Collapse in={showFteCost}>
                           <Box display="flex" gap={3}>
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[0] : ''}
-                              onChange={handleFilterChange({ field: "totalExpense", scale: "min" })}
+                              value={Array.isArray(projectFilterState?.s_fte_cost) ? projectFilterState.s_fte_cost[0] : ''}
+                              onChange={handleFilterChange({ field: "s_fte_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
                               InputProps={{
@@ -981,8 +986,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[1] : ''}
-                              onChange={handleFilterChange({ field: "totalExpense", scale: "max" })}
+                              value={Array.isArray(projectFilterState?.s_fte_cost) ? projectFilterState.s_fte_cost[1] : ''}
+                              onChange={handleFilterChange({ field: "s_fte_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
                               sx={{ marginRight: "10px" }}
@@ -1000,13 +1005,13 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                         </Collapse>
                       )}
                       {field.label === 'Subcon Cost' && (
-                        <Collapse in={showRnDExpense}>
+                        <Collapse in={showSubconCost}>
                           <Box display="flex" gap={3}>
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[0] : ''}
-                              onChange={handleFilterChange({ field: "rndExpense", scale: "min" })}
+                              value={Array.isArray(projectFilterState?.s_subcon_cost) ? projectFilterState.s_subcon_cost[0] : ''}
+                              onChange={handleFilterChange({ field: "s_subcon_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
                               InputProps={{
@@ -1025,8 +1030,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[1] : ''}
-                              onChange={handleFilterChange({ field: "rndExpense", scale: "max" })}
+                              value={Array.isArray(projectFilterState?.s_subcon_cost) ? projectFilterState.s_subcon_cost[1] : ''}
+                              onChange={handleFilterChange({ field: "s_subcon_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
                               sx={{ marginRight: "10px" }}
@@ -1043,13 +1048,13 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                         </Collapse>
                       )}
                       {field.label === 'Total Project Cost' && (
-                        <Collapse in={showRnDExpense}>
+                        <Collapse in={showTotalProjectCost}>
                           <Box display="flex" gap={3}>
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[0] : ''}
-                              onChange={handleFilterChange({ field: "rndExpense", scale: "min" })}
+                              value={Array.isArray(projectFilterState?.s_total_project_cost) ? projectFilterState.s_total_project_cost[0] : ''}
+                              onChange={handleFilterChange({ field: "s_total_project_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
                               InputProps={{
@@ -1068,8 +1073,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[1] : ''}
-                              onChange={handleFilterChange({ field: "rndExpense", scale: "max" })}
+                              value={Array.isArray(projectFilterState?.s_total_project_cost) ? projectFilterState.s_total_project_cost[1] : ''}
+                              onChange={handleFilterChange({ field: "s_total_project_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
                               sx={{ marginRight: "10px" }}
