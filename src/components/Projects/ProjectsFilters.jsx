@@ -450,7 +450,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       setShowLastUpdateBy(false);
     }
   }, [clearProjectFilterTrigger]);
-
   const clearFilters = () => {
     setCompany([]);
     setAccYear([]);
