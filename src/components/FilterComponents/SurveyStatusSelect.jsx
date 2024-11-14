@@ -2,23 +2,23 @@ import React, { useState } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
 import CancelIcon from '@mui/icons-material/Cancel';
 
-function SurveyStatusSelect({ surveyStatus = [], surveyStatusList, setSurveyStatus }) {
+function SurveyStatusSelect({ status = [], statusList, setStatus }) {
     const initialHeight = 30;
     const [selectHeight, setSelectHeight] = useState(initialHeight);
 
-    const updateHeight = (selectedEmails) => {
-        setSelectHeight(selectedEmails.length > 0 ? Math.min(80, initialHeight + selectedEmails.length * 20) : initialHeight);
+    const updateHeight = (selectedItems) => {
+        setSelectHeight(selectedItems.length > 0 ? Math.min(80, initialHeight + selectedItems.length * 20) : initialHeight);
     };
 
-    const handleEmailChange = (event) => {
-        const selectedEmails = event.target.value || [];
-        setSurveyStatus(selectedEmails);
-        updateHeight(selectedEmails);
+    const handleChange = (event) => {
+        const selectedItems = event.target.value || [];
+        setStatus(selectedItems);
+        updateHeight(selectedItems);
     };
 
-    const handleDelete = (emailToRemove) => () => {
-        setSurveyStatus((prev) => {
-            const updated = prev.filter((name) => name !== emailToRemove);
+    const handleDelete = (itemToRemove) => () => {
+        setStatus((prev) => {
+            const updated = prev.filter((name) => name !== itemToRemove);
             updateHeight(updated);
             return updated;
         });
@@ -35,13 +35,12 @@ function SurveyStatusSelect({ surveyStatus = [], surveyStatusList, setSurveyStat
             }}
             fullWidth
         >
-
             <Select
                 multiple
-                value={surveyStatus || []}
-                onChange={handleEmailChange}
+                value={status || []}
+                onChange={handleChange}
                 renderValue={(selected) => {
-                    if (!Array?.isArray(selected)) {
+                    if (!Array.isArray(selected)) {
                         selected = [];
                     }
                     return (
@@ -83,7 +82,7 @@ function SurveyStatusSelect({ surveyStatus = [], surveyStatusList, setSurveyStat
                     },
                 }}
             >
-                {surveyStatusList?.map((name) => (
+                {statusList?.map((name) => (
                     <MenuItem key={name} value={name}>
                         {name}
                     </MenuItem>
