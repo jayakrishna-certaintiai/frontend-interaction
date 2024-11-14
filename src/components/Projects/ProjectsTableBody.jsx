@@ -346,7 +346,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 '&:hover .edit-icon': { opacity: 1 },
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', position: 'relative' }}>
+              <div style={{ display: 'flex', alignItems: 'left', position: 'relative' }}>
                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "spocName") ? (
                   <>
                     <TextField
@@ -386,13 +386,13 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell
               sx={{
                 ...cellStyle,
-                textAlign: "right",
+                textAlign: "left",
                 position: 'relative',
                 backgroundColor: highlightedFields[`${rowIndex}-spocEmail`] ? "#ffead4" : "transparent",
                 '&:hover .edit-icon': { opacity: 1 },
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', position: 'relative' }}>
+              <div style={{ display: 'flex', alignItems: 'left', position: 'relative' }}>
                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "spocEmail") ? (
                   <>
                     <TextField
