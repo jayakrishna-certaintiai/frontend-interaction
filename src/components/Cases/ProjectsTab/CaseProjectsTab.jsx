@@ -776,8 +776,13 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.rndExpense ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndExpense) : ""}
                         </TableCell>
+                        {/* <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.rndPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndPotential) : ""}
+                        </TableCell> */}
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.rndPotential || ""}
+                          {row?.rndPotential !== null & row?.rndPotential !== undefined
+                            ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                            : ""}
                         </TableCell>
                         {/* <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon
