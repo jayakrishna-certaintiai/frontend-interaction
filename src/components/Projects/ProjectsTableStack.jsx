@@ -581,40 +581,29 @@ function ProjectsTableStack({ onApplyFilters,
     }, 0);
   };
 
-  const handleFilterClose = () => {
-    setFilterPanelOpen(false);
-  };
-
+  //hight count the applied filters
   const countActiveFilters = () => {
     let count = 0;
     if (projectFilterState?.company?.length > 0) count += 1;
     if (projectFilterState?.accYear?.length > 0) count += 1;
     if (Array.isArray(projectFilterState?.spocName)) {
-      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
-        count += 1;
-      }
+      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) { count += 1; }
     }
     if (Array.isArray(projectFilterState?.spocEmail)) {
-      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
-        count += 1;
-      }
+      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) { count += 1; }
     }
-    if (Array.isArray(projectFilterState?.totalExpense)) {
-      if (projectFilterState.totalExpense.some(expense => expense > 0)) {
-        count += 1;
-      }
+    if (Array.isArray(projectFilterState?.s_fte_cost)) {
+      if (projectFilterState.s_fte_cost.some(expense => expense > 0)) { count += 1; }
     }
-    if (Array.isArray(projectFilterState?.rndExpense)) {
-      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-        count += 1;
-      }
+    if (Array.isArray(projectFilterState?.s_subcon_cost)) {
+      if (projectFilterState.s_subcon_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(projectFilterState?.s_total_project_cost)) {
+      if (projectFilterState.s_total_project_cost.some(expense => expense > 0)) { count += 1; }
     }
     if (Array.isArray(projectFilterState?.rndPotential)) {
-      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
-        count += 1;
-      }
+      if (projectFilterState.rndPotential.some(potential => potential > 0)) { count += 1; }
     }
-
     return count;
   };
 
@@ -628,16 +617,6 @@ function ProjectsTableStack({ onApplyFilters,
           transition: 'opacity 0.3s ease-in-out',
         }}
       >
-        {/* {showSaveCancelButtons && (
-          <>
-            <Button variant="contained" color="primary" onClick={handleSave}>
-              Save
-            </Button>
-            <Button variant="outlined" color="secondary" onClick={handleCancel}>
-              Cancel
-            </Button>
-          </>
-        )} */}
         <Box>
           <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
         </Box >
@@ -750,7 +729,7 @@ function ProjectsTableStack({ onApplyFilters,
           {selectedTab === "All Projects" && <TableContainer
             sx={{
               maxHeight: "72vh",
-              overflowY: "auto",
+              // overflowY: "auto",
               borderTopLeftRadius: "10px",
             }}>
 

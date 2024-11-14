@@ -16,7 +16,7 @@ import AllStatusSelect from "../FilterComponents/AllStatusSelect";
 const styles = {
   drawerPaper: {
     "& .MuiDrawer-paper": {
-      height: "70.5%",
+      height: "67.5%",
       display: "flex",
       flexDirection: "column",
       marginTop: "13rem",
@@ -181,19 +181,46 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
   const [accountingYearList, setAccountingYearList] = useState([]);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
-  const [projectsCountError, setProjectsCountError] = useState('');
+  const [rndPotentialCountError, setRndPotentialCountError] = useState('');
   const [projectsCountError2, setProjectsCountError2] = useState('');
   const [projectsCountError3, setProjectsCountError3] = useState('');
+  const [projectsCountError4, setProjectsCountError4] = useState('');
+  const [qreFteCountError, setQreFteCountError] = useState('');
+  const [qreSubconCountError, setQreSubconCountError] = useState('');
+  const [qreTotalCountError, setQreTotalCountError] = useState('');
+  const [fteHoursCountError, setFteHoursCountError] = useState('');
+  const [subconHoursCountError, setSubconHoursCountError] = useState('');
+  const [totalHoursCountError, setTotalHoursCountError] = useState('');
+  const [rndAdjustmentCountError, setRndAdjustmentCountError] = useState('');
+  const [rndFinalCountError, setRndFinalCountError] = useState('');
+  const [rndCreditsCountError, setrndCreditsCountError] = useState('');
   const [positiveNumberError, setPositiveNumberError] = useState('');
   const [positiveNumberError2, setPositiveNumberError2] = useState('');
   const [positiveNumberError3, setPositiveNumberError3] = useState('');
+  const [positiveNumberError4, setPositiveNumberError4] = useState('');
+  const [qreFteNumberError, setQreFteNumberError] = useState('');
+  const [qreSubconNumberError, setQreSubconNumberError] = useState('');
+  const [qreTotalNumberError, setQreTotalNumberError] = useState('');
+  const [fteHoursNumberError, setFteHoursNumberError] = useState('');
+  const [subconHoursNumberError, setSubconHoursNumberError] = useState('');
+  const [totalHoursNumberError, setTotalHoursNumberError] = useState('');
+  const [rndAdjustmentNumberError, setRndAdjustmentNumberError] = useState('');
+  const [rndFinalNumberError, setRndFinalNumberError] = useState('');
+  const [rndCreditsNumberError, setRndCreditsNumberError] = useState('');
   const { clientList } = useContext(FilterListContext);
-  const [showTotalExpense, setShowTotalExpense] = useState(false);
-  const [showRnDExpense, setShowRnDExpense] = useState(false);
   const [showRnDPotential, setShowRnDPotential] = useState(false);
   const [showFteCost, setShowFteCost] = useState(false);
   const [showSubconCost, setShowSubconCost] = useState(false);
   const [showTotalProjectCost, setShowTotalProjectCost] = useState(false);
+  const [showQreFte, setShowQreFte] = useState(false);
+  const [showQreSubcon, setShowQreSubcon] = useState(false);
+  const [showQreTotal, setShowQreTotal] = useState(false);
+  const [showFteHours, setShowFteHours] = useState(false);
+  const [showSubconHours, setShowSubconHours] = useState(false);
+  const [showTotalHours, setShowTotalHours] = useState(false);
+  const [showRndAdjustment, setShowRndAdjustment] = useState(false);
+  const [showRndFinal, setShowRndFinal] = useState(false);
+  const [showRndCredits, setShowRndCredits] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const filterFields = [
     { label: 'Account' },
@@ -212,27 +239,19 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
     { label: 'Claims Form Status' },
     { label: 'Final Review Status' },
     { label: 'Last Updated By' },
-
-    // { label: 'FTE Cost' },
-    // { label: 'Subcon Cost' },
-    // { label: 'Total Project Cost' },
-
-    // { label: 'QRE FTE' },
-    // { label: 'QRE Subcon' },
-    // { label: 'Total QRE' },
-
-    // { label: 'Project Hours - FTE' },
-    // {label: 'Project Hours - Sub-Con' },
-    // { label: 'Project Hours - Total' },
-
+    { label: 'FTE Cost' },
+    { label: 'Subcon Cost' },
+    { label: 'Total Project Cost' },
+    { label: 'QRE FTE' },
+    { label: 'QRE Subcon' },
+    { label: 'Total QRE' },
+    { label: 'Project Hours - FTE' },
+    { label: 'Project Hours - Sub-Con' },
+    { label: 'Project Hours - Total' },
     { label: 'R&D (%) - Potential' },
-    // { label: 'R&D (%) - Adjustment' },
-    // { label: 'R&D (%) - Final' },
-
-    // { label: 'Total Expense' },
-    // { label: 'R&D Expense' },
-
-    // { label: 'R&D Credits' },
+    { label: 'R&D (%) - Adjustment' },
+    { label: 'R&D (%) - Final' },
+    { label: 'R&D Credits' },
     // { label: 'Project Identifiers' },
   ];
   const handleSearchInputChange = (event) => {
@@ -255,40 +274,50 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
         updatedField[scale === "min" ? 0 : 1] = value;
         const minValue = parseFloat(updatedField[0]);
         const maxValue = parseFloat(updatedField[1]);
-        if (field === "rndPotential" || field === "s_fte_cost" || field === "s_subcon_cost" || field === "s_total_project_cost") {
-          setProjectsCountError('');
+        if (field === "rndPotential") {
+          setRndPotentialCountError('');
           setPositiveNumberError('');
         }
-        // if (field === "rndExpense") {
-        //   setProjectsCountError2('');
-        //   setPositiveNumberError2('');
-        // }
-        // if (field === "rndPotential") {
-        //   setProjectsCountError3('');
-        //   setPositiveNumberError3('');
-        // }
+        if (field === "s_fte_cost") {
+          setProjectsCountError2('');
+          setPositiveNumberError2('');
+        }
+        if (field === "s_subcon_cost") {
+          setProjectsCountError3('');
+          setPositiveNumberError3('');
+        }
+        if (field === "s_total_project_cost") {
+          setProjectsCountError4('');
+          setPositiveNumberError4('');
+        }
         if (value < 0) {
-          if (field === "rndPotential" || field === "s_fte_cost" || field === "s_subcon_cost" || field === "s_total_project_cost") {
+          if (field === "rndPotential") {
             setPositiveNumberError("Only positive num");
           }
-          // if (field === "rndExpense") {
-          //   setPositiveNumberError2("Only positive num");
-          // }
-          // if (field === "rndPotential") {
-          //   setPositiveNumberError3("Only positive num");
-          // }
+          if (field === "s_fte_cost") {
+            setPositiveNumberError2("Only positive num");
+          }
+          if (field === "s_subcon_cost") {
+            setPositiveNumberError3("Only positive num");
+          }
+          if (field === "s_total_project_cost") {
+            setPositiveNumberError4("Only positive num");
+          }
         }
         else {
           if (minValue && maxValue && minValue > maxValue) {
-            if (field === "rndPotential" || field === "s_fte_cost" || field === "s_subcon_cost" || field === "s_total_project_cost") {
-              setProjectsCountError("Max should be greater than Min");
+            if (field === "rndPotential") {
+              setRndPotentialCountError("Max should be greater than Min");
             }
-            // if (field === "rndExpense") {
-            //   setProjectsCountError2("Max should be greater than Min");
-            // }
-            // if (field === "rndPotential") {
-            //   setProjectsCountError3("Max should be greater than Min");
-            // }
+            if (field === "s_fte_cost") {
+              setProjectsCountError2("Max should be greater than Min");
+            }
+            if (field === "s_subcon_cost") {
+              setProjectsCountError3("Max should be greater than Min");
+            }
+            if (field === "s_total_project_cost") {
+              setProjectsCountError4("Max should be greater than Min");
+            }
           }
         }
         return {
@@ -431,14 +460,33 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
         s_fte_cost: [0, null],
         s_subcon_cost: [0, null],
         s_total_project_cost: [0, null],
+        s_fte_qre_cost: [0, null],
+        s_subcon_qre_cost: [0, null],
+        s_qre_cost: [0, null],
+        s_fte_hours: [0, null],
+        s_subcon_hours: [0, null],
+        s_total_hours: [0, null],
         rndPotential: [0, null],
+        s_rnd_adjustment: [0, null],
+        rndFinal: [0, null],
+        s_rd_credits: [0, null],
       });
       setShowCompany(false);
       setShowSpocName(false);
       setShowSpocEmail(false);
-      setShowTotalExpense(false);
-      setShowRnDExpense(false);
       setShowRnDPotential(false);
+      setShowFteCost(false);
+      setShowSubconCost(false);
+      setShowTotalProjectCost(false);
+      setShowQreFte(false);
+      setShowQreSubcon(false);
+      setShowQreTotal(false);
+      setShowFteHours(false);
+      setShowSubconHours(false);
+      setShowTotalHours(false);
+      setShowRndAdjustment(false);
+      setShowRndFinal(false);
+      setShowRndCredits(false);
       setShowDataGathering(false);
       setShowProjectStatus(false);
       setShowSurveyStatus(false);
@@ -473,6 +521,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
     setClaimsFormstatus([]);
     setSearchTerm('');
     setProjectFilterState({
+      ...projectFilterState,
       companyId: [],
       portfolioId: [],
       accountingYear: [],
@@ -496,12 +545,21 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       s_fte_cost: [0, null],
       s_subcon_cost: [0, null],
       s_total_project_cost: [0, null],
+      s_fte_qre_cost: [0, null],
+      s_subcon_qre_cost: [0, null],
+      s_qre_cost: [0, null],
+      s_fte_hours: [0, null],
+      s_subcon_hours: [0, null],
+      s_total_hours: [0, null],
       rndPotential: [0, null],
+      s_rnd_adjustment: [0, null],
+      rndFinal: [0, null],
+      s_rd_credits: [0, null],
     });
     setPositiveNumberError('');
     setPositiveNumberError2('');
     setPositiveNumberError3('');
-    setProjectsCountError('');
+    setRndPotentialCountError('');
     setProjectsCountError2('');
     setProjectsCountError3('');
     onApplyFilters({});
@@ -543,6 +601,47 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       ...(projectFilterState.s_total_project_cost && {
         minTotalProjectCost: projectFilterState.s_total_project_cost[0],
         maxTotalProjectCost: projectFilterState.s_total_project_cost[1],
+      }),
+      ...(projectFilterState.s_fte_qre_cost && {
+        minQreFte: projectFilterState.s_fte_qre_cost[0],
+        maxQreFte: projectFilterState.s_fte_qre_cost[1],
+      }),
+      ...(projectFilterState.s_subcon_qre_cost && {
+        minQreSubcon: projectFilterState.s_subcon_qre_cost[0],
+        maxQreSubcon: projectFilterState.s_subcon_qre_cost[1],
+      }),
+      ...(projectFilterState.s_qre_cost && {
+        minQreTotal: projectFilterState.s_qre_cost[0],
+        maxQreTotal: projectFilterState.s_qre_cost[1],
+      }),
+      ...(projectFilterState.s_fte_hours && {
+        minFteHours: projectFilterState.s_fte_hours[0],
+        maxFteHours: projectFilterState.s_fte_hours[1],
+      }),
+      ...(projectFilterState.s_subcon_hours && {
+        minSubconHours: projectFilterState.s_subcon_hours[0],
+        maxSubconHours: projectFilterState.s_subcon_hours[1],
+      }),
+      ...(projectFilterState.s_total_hours && {
+        minTotalHours: projectFilterState.s_total_hours[0],
+        maxTotalHours: projectFilterState.s_total_hours[1],
+      }),
+
+      ...(projectFilterState.s_qre_cost && {
+        minQreTotal: projectFilterState.s_qre_cost[0],
+        maxQreTotal: projectFilterState.s_qre_cost[1],
+      }),
+      ...(projectFilterState.s_rnd_adjustment && {
+        minRndAdjustment: projectFilterState.s_rnd_adjustment[0],
+        maxRndAdjustment: projectFilterState.s_rnd_adjustment[1],
+      }),
+      ...(projectFilterState.rndFinal && {
+        minRndFinal: projectFilterState.rndFinal[0],
+        maxRndFinal: projectFilterState.rndFinal[1],
+      }),
+      ...(projectFilterState.s_rd_credits && {
+        minRndCredits: projectFilterState.s_rd_credits[0],
+        maxRndCredits: projectFilterState.s_rd_credits[1],
       }),
     };
 
@@ -647,9 +746,27 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                                                                     ? showSubconCost
                                                                     : field.label === "Total Project Cost"
                                                                       ? showTotalProjectCost
-                                                                      : field.label === "R&D (%) - Potential"
-                                                                        ? showRnDPotential
-                                                                        : false
+                                                                      : field.label === "QRE FTE"
+                                                                        ? showQreFte
+                                                                        : field.label === "QRE Subcon"
+                                                                          ? showQreSubcon
+                                                                          : field.label === "Total QRE"
+                                                                            ? showQreTotal
+                                                                            : field.label === "Project Hours - FTE"
+                                                                              ? showFteHours
+                                                                              : field.label === "Project Hours - Sub-Con"
+                                                                                ? showSubconHours
+                                                                                : field.label === "Project Hours - Total"
+                                                                                  ? showTotalHours
+                                                                                  : field.label === "R&D (%) - Potential"
+                                                                                    ? showRnDPotential
+                                                                                    : field.label === "R&D (%) - Adjustment"
+                                                                                      ? showRndAdjustment
+                                                                                      : field.label === "R&D (%) - Final"
+                                                                                        ? showRndFinal
+                                                                                        : field.label === "R&D Credits"
+                                                                                          ? showRndCredits
+                                                                                          : false
                               }
                               onChange={(e) => {
                                 if (field.label === "Account") {
@@ -805,6 +922,75 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                                       s_total_project_cost: [0, null],
                                     }));
                                   }
+                                }
+                                else if (field.label === "QRE FTE") {
+                                  if (e.target.checked) {
+                                    setShowQreFte(true);
+                                  } else {
+                                    setShowQreFte(false);
+                                    setProjectFilterState(prev => {
+                                      console.log('Clearing filter:', prev.s_fte_qre_cost);
+                                      return {
+                                        ...prev,
+                                        s_fte_qre_cost: [0, null],
+                                      };
+                                    });
+                                  }
+                                }
+                                else if (field.label === "QRE Subcon") {
+                                  if (e.target.checked) {
+                                    setShowQreSubcon(true);
+                                  } else {
+                                    setShowQreSubcon(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      s_subcon_qre_cost: [0, null],
+                                    }));
+                                  }
+                                }
+                                else if (field.label === "Total QRE") {
+                                  if (e.target.checked) {
+                                    setShowQreTotal(true);
+                                  } else {
+                                    setShowQreTotal(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      s_qre_cost: [0, null],
+                                    }));
+                                  }
+                                }
+                                else if (field.label === "Project Hours - FTE") {
+                                  if (e.target.checked) {
+                                    setShowFteHours(true);
+                                  } else {
+                                    setShowFteHours(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      s_fte_hours: [0, null],
+                                    }));
+                                  }
+                                }
+                                else if (field.label === "Project Hours - Sub-Con") {
+                                  if (e.target.checked) {
+                                    setShowSubconHours(true);
+                                  } else {
+                                    setShowSubconHours(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      s_subcon_hours: [0, null],
+                                    }));
+                                  }
+                                }
+                                else if (field.label === "Project Hours - Total") {
+                                  if (e.target.checked) {
+                                    setShowTotalHours(true);
+                                  } else {
+                                    setShowTotalHours(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      s_total_hours: [0, null],
+                                    }));
+                                  }
                                 } else if (field.label === "R&D (%) - Potential") {
                                   if (e.target.checked) {
                                     setShowRnDPotential(true);
@@ -813,6 +999,41 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                                     setProjectFilterState(prev => ({
                                       ...prev,
                                       rndPotential: [0, null],
+                                    }));
+                                  }
+                                }
+
+
+                                else if (field.label === "R&D (%) - Adjustment") {
+                                  if (e.target.checked) {
+                                    setShowRndAdjustment(true);
+                                  } else {
+                                    setShowRndAdjustment(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      s_rnd_adjustment: [0, null],
+                                    }));
+                                  }
+                                }
+                                else if (field.label === "R&D (%) - Final") {
+                                  if (e.target.checked) {
+                                    setShowRndFinal(true);
+                                  } else {
+                                    setShowRndFinal(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      rndFinal: [0, null],
+                                    }));
+                                  }
+                                }
+                                else if (field.label === "R&D Credits") {
+                                  if (e.target.checked) {
+                                    setShowRndCredits(true);
+                                  } else {
+                                    setShowRndCredits(false);
+                                    setProjectFilterState(prev => ({
+                                      ...prev,
+                                      s_rd_credits: [0, null],
                                     }));
                                   }
                                 }
@@ -977,8 +1198,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                               InputLabelProps={{
                                 style: { width: '100%', marginTop: "-10px" },
                               }}
-                              error={!!positiveNumberError}
-                              helperText={positiveNumberError || ""}
+                              error={!!positiveNumberError2}
+                              helperText={positiveNumberError2 || ""}
                               FormHelperTextProps={{
                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
@@ -995,11 +1216,12 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                               InputProps={{
                                 sx: styles.textField,
                               }}
+                              error={!!positiveNumberError2}
                             />
                           </Box>
-                          {projectsCountError && (
+                          {projectsCountError2 && (
                             <Typography color="error" variant="body2">
-                              {projectsCountError}
+                              {projectsCountError2}
                             </Typography>
                           )}
                           {/* </Box> */}
@@ -1021,8 +1243,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                               InputLabelProps={{
                                 style: { width: '100%', marginTop: "-10px" },
                               }}
-                              error={!!positiveNumberError}
-                              helperText={positiveNumberError || ""}
+                              error={!!positiveNumberError3}
+                              helperText={positiveNumberError3 || ""}
                               FormHelperTextProps={{
                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
@@ -1039,11 +1261,12 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                               InputProps={{
                                 sx: styles.textField,
                               }}
+                              error={!!positiveNumberError3}
                             />
                           </Box>
-                          {projectsCountError && (
+                          {projectsCountError3 && (
                             <Typography color="error" variant="body2">
-                              {projectsCountError}
+                              {projectsCountError3}
                             </Typography>
                           )}
                         </Collapse>
@@ -1064,8 +1287,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                               InputLabelProps={{
                                 style: { width: '100%', marginTop: "-10px" },
                               }}
-                              error={!!positiveNumberError}
-                              helperText={positiveNumberError || ""}
+                              error={!!positiveNumberError4}
+                              helperText={positiveNumberError4 || ""}
                               FormHelperTextProps={{
                                 sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
                               }}
@@ -1082,13 +1305,286 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                               InputProps={{
                                 sx: styles.textField,
                               }}
+                              error={!!positiveNumberError4}
                             />
                           </Box>
-                          {projectsCountError && (
+                          {projectsCountError4 && (
                             <Typography color="error" variant="body2">
-                              {projectsCountError}
+                              {projectsCountError4}
                             </Typography>
                           )}
+                        </Collapse>
+                      )}
+                      {field.label === 'QRE FTE' && (
+                        <Collapse in={showQreFte}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_fte_qre_cost) ? projectFilterState.s_fte_qre_cost[0] : ''}
+                              onChange={handleFilterChange({ field: "s_fte_qre_cost", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!qreFteNumberError}
+                              helperText={qreFteNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_fte_qre_cost) ? projectFilterState.s_fte_qre_cost[1] : ''}
+                              onChange={handleFilterChange({ field: "s_fte_qre_cost", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!qreFteNumberError}
+                            />
+                          </Box>
+                          {qreFteCountError && (
+                            <Typography color="error" variant="body2">
+                              {qreFteCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+                      {field.label === 'QRE Subcon' && (
+                        <Collapse in={showQreSubcon}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_subcon_qre_cost) ? projectFilterState.s_subcon_qre_cost[0] : ''}
+                              onChange={handleFilterChange({ field: "s_subcon_qre_cost", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!qreSubconNumberError}
+                              helperText={qreSubconNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_subcon_qre_cost) ? projectFilterState.s_subcon_qre_cost[1] : ''}
+                              onChange={handleFilterChange({ field: "s_subcon_qre_cost", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!qreSubconNumberError}
+                            />
+                          </Box>
+                          {qreSubconCountError && (
+                            <Typography color="error" variant="body2">
+                              {qreSubconCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+                      {field.label === 'Total QRE' && (
+                        <Collapse in={showQreTotal}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_qre_cost) ? projectFilterState.s_qre_cost[0] : ''}
+                              onChange={handleFilterChange({ field: "s_qre_cost", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!qreTotalNumberError}
+                              helperText={qreTotalNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_qre_cost) ? projectFilterState.s_qre_cost[1] : ''}
+                              onChange={handleFilterChange({ field: "s_qre_cost", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!qreTotalNumberError}
+                            />
+                          </Box>
+                          {qreTotalCountError && (
+                            <Typography color="error" variant="body2">
+                              {qreTotalCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+
+
+                      {field.label === 'Project Hours - FTE' && (
+                        <Collapse in={showFteHours}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_fte_hours) ? projectFilterState.s_fte_hours[0] : ''}
+                              onChange={handleFilterChange({ field: "s_fte_hours", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!fteHoursNumberError}
+                              helperText={fteHoursNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_fte_hours) ? projectFilterState.s_fte_hours[1] : ''}
+                              onChange={handleFilterChange({ field: "s_fte_hours", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!fteHoursNumberError}
+                            />
+                          </Box>
+                          {fteHoursCountError && (
+                            <Typography color="error" variant="body2">
+                              {fteHoursCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+                      {field.label === 'Project Hours - Sub-Con' && (
+                        <Collapse in={showSubconHours}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_subcon_hours) ? projectFilterState.s_subcon_hours[0] : ''}
+                              onChange={handleFilterChange({ field: "s_subcon_hours", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!subconHoursNumberError}
+                              helperText={subconHoursNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_subcon_hours) ? projectFilterState.s_subcon_hours[1] : ''}
+                              onChange={handleFilterChange({ field: "s_subcon_hours", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!subconHoursNumberError}
+                            />
+                          </Box>
+                          {subconHoursCountError && (
+                            <Typography color="error" variant="body2">
+                              {subconHoursCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+                      {field.label === 'Project Hours - Total' && (
+                        <Collapse in={showTotalHours}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_total_hours) ? projectFilterState.s_total_hours[0] : ''}
+                              onChange={handleFilterChange({ field: "s_total_hours", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!totalHoursNumberError}
+                              helperText={totalHoursNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_total_hours) ? projectFilterState.s_total_hours[1] : ''}
+                              onChange={handleFilterChange({ field: "s_total_hours", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!totalHoursNumberError}
+                            />
+                          </Box>
+                          {totalHoursCountError && (
+                            <Typography color="error" variant="body2">
+                              {totalHoursCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
                         </Collapse>
                       )}
                       {field.label === 'R&D (%) - Potential' && (
@@ -1124,11 +1620,147 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
                               }}
                             />
                           </Box>
-                          {projectsCountError && (
+                          {rndPotentialCountError && (
                             <Typography color="error" variant="body2">
-                              {projectsCountError}
+                              {rndPotentialCountError}
                             </Typography>
                           )}
+                        </Collapse>
+                      )}
+
+                      {field.label === 'R&D (%) - Adjustment' && (
+                        <Collapse in={showRndAdjustment}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_rnd_adjustment) ? projectFilterState.s_rnd_adjustment[0] : ''}
+                              onChange={handleFilterChange({ field: "s_rnd_adjustment", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!rndAdjustmentNumberError}
+                              helperText={rndAdjustmentNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_rnd_adjustment) ? projectFilterState.s_rnd_adjustment[1] : ''}
+                              onChange={handleFilterChange({ field: "s_rnd_adjustment", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!rndAdjustmentNumberError}
+                            />
+                          </Box>
+                          {rndAdjustmentCountError && (
+                            <Typography color="error" variant="body2">
+                              {rndAdjustmentCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+                      {field.label === 'R&D (%) - Final' && (
+                        <Collapse in={showRndFinal}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.rndFinal) ? projectFilterState.rndFinal[0] : ''}
+                              onChange={handleFilterChange({ field: "rndFinal", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!rndFinalNumberError}
+                              helperText={rndFinalNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.rndFinal) ? projectFilterState.rndFinal[1] : ''}
+                              onChange={handleFilterChange({ field: "rndFinal", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!rndFinalNumberError}
+                            />
+                          </Box>
+                          {rndFinalCountError && (
+                            <Typography color="error" variant="body2">
+                              {rndFinalCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                        </Collapse>
+                      )}
+                      {field.label === 'R&D Credits' && (
+                        <Collapse in={showRndCredits}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              name="min"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_rd_credits) ? projectFilterState.s_rd_credits[0] : ''}
+                              onChange={handleFilterChange({ field: "s_rd_credits", scale: "min" })}
+                              placeholder="Min Value"
+                              fullWidth
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              InputLabelProps={{
+                                style: { width: '100%', marginTop: "-10px" },
+                              }}
+                              error={!!rndCreditsNumberError}
+                              helperText={rndCreditsNumberError || ""}
+                              FormHelperTextProps={{
+                                sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
+                              }}
+                              sx={{ padding: '0px' }}
+                            />
+                            <TextField
+                              name="max"
+                              type="number"
+                              value={Array.isArray(projectFilterState?.s_rd_credits) ? projectFilterState.s_rd_credits[1] : ''}
+                              onChange={handleFilterChange({ field: "s_rd_credits", scale: "max" })}
+                              fullWidth
+                              placeholder="Max Value"
+                              sx={{ marginRight: "10px" }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                              error={!!rndCreditsNumberError}
+                            />
+                          </Box>
+                          {rndCreditsCountError && (
+                            <Typography color="error" variant="body2">
+                              {rndCreditsCountError}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
                         </Collapse>
                       )}
                     </Box>
