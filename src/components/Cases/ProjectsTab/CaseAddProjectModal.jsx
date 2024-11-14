@@ -494,8 +494,13 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                             <TableCell sx={styles?.currencyCellStyle}>
                                                 {row?.rndExpense ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.rndExpense) : ""}
                                             </TableCell>
+                                            {/* <TableCell sx={styles?.currencyCellStyle}>
+                                                {row?.rndPotential || ""}
+                                            </TableCell> */}
                                             <TableCell sx={styles?.currencyCellStyle}>
-                                                {row?.rndPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US').format(row?.rndPotential) : ""}
+                                                {row?.rndPotential !== null & row?.rndPotential !== undefined
+                                                    ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                                                    : ""}
                                             </TableCell>
                                         </TableRow>
                                     );

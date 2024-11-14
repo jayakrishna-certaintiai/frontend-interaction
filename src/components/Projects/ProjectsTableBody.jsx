@@ -65,7 +65,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   const [financialSummaryStatusOptions, setFinancialSummaryStatusOptions] = useState([]);
   const [claimsFormStatusOptions, setClaimsFormStatusOptions] = useState([]);
   const [finalReviewStatusOptions, setFinalReviewStatusOptions] = useState([]);
-  const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
   const [selectedMenuItem, setSelectedMenuItem] = useState(null);
   const [selectedColumnName, setSelectedColumnName] = useState('');
   const [selectedProjectId, setSelectedProjectId] = useState(null);
@@ -103,9 +102,10 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     setShowSaveCancelButtons(true);
   };
 
-  const handleChange = (event, rowIndex, columnName, projectId) => {
+  const handleChange = (event, rowIndex, columnName, projectId, rndPotential = "no value") => {
     const currentValue = event.target.value;
-    if (isNaN(currentValue)) {
+    const numberRegex = /^-?\d*\.?\d*$/;
+    if (!numberRegex.test(currentValue)) {
       setErrorMessages(prev => ({
         ...prev,
         [`${rowIndex}-${columnName}`]: "Enter only number"
@@ -134,6 +134,23 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
       ...prev,
       [`${rowIndex}-${columnName}`]: true
     }));
+    if (rndPotential !== "no value") {
+      let rndAdjustment = parseFloat(currentValue);
+
+      if (rndAdjustment + rndPotential < 0) {
+        setErrorMessages(prev => ({
+          ...prev,
+          [`${rowIndex}-${columnName}`]: "R&D Final is Negitive"
+        }));
+        return;
+      } else if (rndAdjustment + rndPotential > 100) {
+        setErrorMessages(prev => ({
+          ...prev,
+          [`${rowIndex}-${columnName}`]: "R&D Final is exceeding 100"
+        }));
+        return;
+      }
+    }
   };
 
   const handleTextChange = (event, rowIndex, columnName, projectId) => {
@@ -310,8 +327,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     setEditedValues({});
     setShowSaveCancelButtons(false);
   };
-
-  // const formattedResponseDate = s_last_updated_timestamp?.replace(/Z$/, "");
 
   return (
     <>
@@ -538,7 +553,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}</TableCell>
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
@@ -581,7 +597,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </IconButton>
                 )}
               </div>
-            </TableCell>
+            </TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
@@ -670,7 +686,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_total_hours}</TableCell>
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
@@ -713,7 +730,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </IconButton>
                 )}
               </div>
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={{ ...currencyCellStyle, textAlign: "left" }}>
               {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -736,7 +753,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_rnd_adjustment") ? (
                   <TextField
                     value={editedValues[`${rowIndex}-s_rnd_adjustment`] || ""}
-                    onChange={(event) => handleChange(event, rowIndex, "s_rnd_adjustment", row.projectId)}
+                    onChange={(event) => handleChange(event, rowIndex, "s_rnd_adjustment", row.projectId, row?.rndPotential)}
                     onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_rnd_adjustment", row.projectId)}
                     variant="standard"
                     autoFocus
@@ -856,7 +873,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_qre_cost ? formatCurrency(row?.s_qre_cost, "en-US", row?.currency || "USD") : ""}</TableCell>
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
@@ -899,13 +917,13 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </IconButton>
                 )}
               </div>
-            </TableCell>
+            </TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
                 position: 'relative',
-                backgroundColor: highlightedFields[`${rowIndex}-s_`]
+                backgroundColor: highlightedFields[`${rowIndex}-s_rd_credits`]
                   ? "#ffead4"
                   : "transparent",
                 '&:hover .edit-icon': {
