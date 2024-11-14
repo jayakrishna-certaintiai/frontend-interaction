@@ -38,7 +38,7 @@ const layoutBoxStyle = {
 
 function Projects() {
   const location = useLocation();
-  const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied, currentState, setCurrentState, loading, projectId, fetchDropdown,} = useContext(ProjectContext);
+  const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied, currentState, setCurrentState, loading, projectId, fetchDropdown, } = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
   const [projectTtc, setProjectTtc] = useState(null);
   const [projectUnc, setProjectUnc] = useState(null);
@@ -94,6 +94,12 @@ function Projects() {
     MaxRnDExpense: projectFilterState.rndExpense ? projectFilterState.rndExpense[1] : null,
     MinRnDPotential: projectFilterState.rndPotential ? projectFilterState.rndPotential[0] : null,
     MaxRnDPotential: projectFilterState.rndPotential ? projectFilterState.rndPotential[1] : null,
+    MinFteCost: projectFilterState.s_fte_cost ? projectFilterState.s_fte_cost[0] : null,
+    MaxFteCost: projectFilterState.s_fte_cost ? projectFilterState.s_fte_cost[1] : null,
+    MinSubconCost: projectFilterState.s_subcon_cost ? projectFilterState.s_subcon_cost[0] : null,
+    MaxSubconCost: projectFilterState.s_subcon_cost ? projectFilterState.s_subcon_cost[1] : null,
+    MinTotalProjectCost: projectFilterState.s_total_project_cost ? projectFilterState.s_total_project_cost[0] : null,
+    MaxTotalProjectCost: projectFilterState.s_total_project_cost ? projectFilterState.s_total_project_cost[1] : null,
   };
 
   const applyFiltersAndFetch = (filters) => {
