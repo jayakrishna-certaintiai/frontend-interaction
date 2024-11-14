@@ -859,7 +859,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_qre_cost}</TableCell>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_qre_cost ? formatCurrency(row?.s_qre_cost, "en-US", row?.currency || "USD") : ""}</TableCell>
             {/* <TableCell
               sx={{
                 ...cellStyle,
