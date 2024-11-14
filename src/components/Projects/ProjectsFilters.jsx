@@ -213,9 +213,9 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
     { label: 'Final Review Status' },
     { label: 'Last Updated By' },
 
-    { label: 'FTE Cost' },
-    { label: 'Subcon Cost' },
-    { label: 'Total Project Cost' },
+    // { label: 'FTE Cost' },
+    // { label: 'Subcon Cost' },
+    // { label: 'Total Project Cost' },
 
     // { label: 'QRE FTE' },
     // { label: 'QRE Subcon' },
