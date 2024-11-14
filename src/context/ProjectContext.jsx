@@ -371,14 +371,84 @@ export const ProjectProvider = ({ children }) => {
         JSON.stringify(options.fiscalYear || projectFilterState.fiscalYear)
       );
     }
-
     if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
       queryParams.append(
         "spocEmails",
         JSON.stringify(options.spocEmail || projectFilterState.spocEmail)
       );
     }
-
+    if (options.dataGathering || projectFilterState.dataGathering?.length > 0) {
+      queryParams.append(
+        "dataGatherings",
+        JSON.stringify(options.dataGathering || projectFilterState.dataGathering)
+      );
+    }
+    if (options.projectStatus || projectFilterState.projectStatus?.length > 0) {
+      queryParams.append(
+        "projectStatuses",
+        JSON.stringify(options.projectStatus || projectFilterState.projectStatus)
+      );
+    }
+    if (options.surveyStatus || projectFilterState.surveyStatus?.length > 0) {
+      queryParams.append(
+        "surveyStatuses",
+        JSON.stringify(options.surveyStatus || projectFilterState.surveyStatus)
+      );
+    }
+    if (options.timesheetStatus || projectFilterState.timesheetStatus?.length > 0) {
+      queryParams.append(
+        "timesheetStatuses",
+        JSON.stringify(options.timesheetStatus || projectFilterState.timesheetStatus)
+      );
+    }
+    if (options.fteCostStatus || projectFilterState.fteCostStatus?.length > 0) {
+      queryParams.append(
+        "fteCostStatuses",
+        JSON.stringify(options.fteCostStatus || projectFilterState.fteCostStatus)
+      );
+    }
+    if (options.subconCostStatus || projectFilterState.subconCostStatus?.length > 0) {
+      queryParams.append(
+        "subconCostStatuses",
+        JSON.stringify(options.subconCostStatus || projectFilterState.subconCostStatus)
+      );
+    }
+    if (options.technicalInterviewStatus || projectFilterState.technicalInterviewStatus?.length > 0) {
+      queryParams.append(
+        "technicalInterviewStatuses",
+        JSON.stringify(options.technicalInterviewStatus || projectFilterState.technicalInterviewStatus)
+      );
+    }
+    if (options.technicalSummaryStatus || projectFilterState.technicalSummaryStatus?.length > 0) {
+      queryParams.append(
+        "technicalSummaryStatuses",
+        JSON.stringify(options.technicalSummaryStatus || projectFilterState.technicalSummaryStatus)
+      );
+    }
+    if (options.financialSummaryStatus || projectFilterState.financialSummaryStatus?.length > 0) {
+      queryParams.append(
+        "financialSummaryStatuses",
+        JSON.stringify(options.financialSummaryStatus || projectFilterState.financialSummaryStatus)
+      );
+    }
+    if (options.claimsFormstatus || projectFilterState.claimsFormstatus?.length > 0) {
+      queryParams.append(
+        "claimsFormStatuses",
+        JSON.stringify(options.claimsFormstatus || projectFilterState.claimsFormstatus)
+      );
+    }
+    if (options.finalReviewStatus || projectFilterState.finalReviewStatus?.length > 0) {
+      queryParams.append(
+        "finalReviewStatuses",
+        JSON.stringify(options.finalReviewStatus || projectFilterState.finalReviewStatus)
+      );
+    }
+    if (options.lastUpdateBy || projectFilterState.lastUpdateBy?.length > 0) {
+      queryParams.append(
+        "lastUpdatedBys",
+        JSON.stringify(options.lastUpdateBy || projectFilterState.lastUpdateBy)
+      );
+    }
     if (options.minTotalExpense != null && options.minTotalExpense > 0) {
       queryParams.append("minTotalExpense", options.minTotalExpense);
     }

@@ -105,7 +105,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
 
   const handleChange = (event, rowIndex, columnName, projectId) => {
     const currentValue = event.target.value;
-    if (isNaN(currentValue)) {
+    const numberRegex = /^-?\d*\.?\d*$/;
+    if (!numberRegex.test(currentValue)) {
       setErrorMessages(prev => ({
         ...prev,
         [`${rowIndex}-${columnName}`]: "Enter only number"
@@ -538,7 +539,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_total_project_cost}</TableCell>
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
@@ -581,7 +583,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </IconButton>
                 )}
               </div>
-            </TableCell>
+            </TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
@@ -670,7 +672,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_total_hours}</TableCell>
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
@@ -713,7 +716,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </IconButton>
                 )}
               </div>
-            </TableCell>
+            </TableCell> */}
             <TableCell sx={{ ...currencyCellStyle, textAlign: "left" }}>
               {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -856,7 +859,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                 )}
               </div>
             </TableCell>
-            <TableCell
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_qre_cost}</TableCell>
+            {/* <TableCell
               sx={{
                 ...cellStyle,
                 textAlign: "right",
@@ -899,7 +903,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
                   </IconButton>
                 )}
               </div>
-            </TableCell>
+            </TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
