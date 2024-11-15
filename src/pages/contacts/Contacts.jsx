@@ -387,10 +387,8 @@ function Contacts(page, documentType = "", onApplyFilters) {
     }
   }, [Authorization_header, selectedTab]);
 
-
-
   const handleUploadEmployee = async (values) => {
-    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/employees-upload`;
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/upload-employee-sheet`;
     const data = {
       companyId: values.companyId,
       employees: values.file,
