@@ -221,7 +221,19 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
   const [showRndAdjustment, setShowRndAdjustment] = useState(false);
   const [showRndFinal, setShowRndFinal] = useState(false);
   const [showRndCredits, setShowRndCredits] = useState(false);
+  const [showSurveySentDate, setShowSurveySentDate] = useState(false);
+  const [showSurveyReminderDate, setShowSurveyReminderDate] = useState(false);
+  const [showSurveyResponseDate, setShowSurveyResponseDate] = useState(false);
+  const [showLastUpdatedDate, setShowLastUpdatedDate] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [surveySentStartDate, setSurveySentStartDate] = useState("");
+  const [surveySentEndDate, setSurveySentEndDate] = useState("");
+  const [surveyReminderStartDate, setSurveyReminderStartDate] = useState("");
+  const [surveyReminderEndDate, setSurveyReminderEndDate] = useState("");
+  const [surveyResponseStartDate, setSurveyResponseStartDate] = useState("");
+  const [surveyResponseEndDate, setSurveyResponseEndDate] = useState("");
+  const [lastUpdatedStartDate, setLastUpdatedStartDate] = useState("");
+  const [lastUpdatedEndDate, setLastUpdatedEndDate] = useState("");
   const [activeFilterCount, setActiveFilterCount] = useState(0);
   const filterFields = [
     { label: 'Account' },
@@ -254,6 +266,10 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     { label: 'R&D (%) - Final' },
     { label: 'R&D Credits' },
     // { label: 'Project Identifiers' },
+    { label: "Survey-Sent Date" },
+    { label: "Survey-Reminder Sent Date" },
+    { label: "Survey-Response Date" },
+    { label: "Last Updated Date" },
   ];
   const handleSearchInputChange = (event) => {
     const value = event.target.value.toLowerCase();
@@ -385,10 +401,19 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       finalReviewStatus,
       lastUpdateById: [updatedLastUpdatedById],
       lastUpdateBy,
+      surveySentStartDate,
+      surveySentEndDate,
+      surveyReminderStartDate,
+      surveyReminderEndDate,
+      surveyResponseStartDate,
+      surveyResponseEndDate,
+      lastUpdatedStartDate,
+      lastUpdatedEndDate,
     }));
   }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, fiscalYear, dataGathering, dataGatheringList, projectStatus, projectStatusList, surveyStatus, surveyStatusList,
     timesheetStatus, timesheetStatusList, fteCostStatus, fteCostStatusList, subconCostStatus, subconCostStatusList, technicalInterviewStatus, technicalInterviewStatusList, technicalSummaryStatus,
     technicalSummaryStatusList, financialSummaryStatus, financialSummaryStatusList, claimsFormstatus, claimsFormstatusList, finalReviewStatus, finalReviewStatusList, lastUpdateBy, lastUpdateByList,
+    surveySentStartDate, surveySentEndDate, surveyReminderStartDate, surveyReminderEndDate, surveyResponseStartDate, surveyReminderEndDate, lastUpdatedStartDate, lastUpdatedEndDate,
   ]);
 
   const fetchProjectsList = async () => {
@@ -416,31 +441,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       console.error(error);
     }
   };
-
-  // useEffect(() => {
-  //   const savedFilters = localStorage.getItem("projectFilters");
-  //   if (savedFilters) {
-  //     const parsedFilters = JSON.parse(savedFilters);
-  //     setCompany(data?.companyIds || []);
-  //     setAccountingYearList(data?.fiscalYears || []);
-  //     setSpocNameList(data?.spocNames || []);
-  //     setSpocEmailList(data?.spocEmails || []);
-  //     setDataGatheringList(data?.s_data_gathering || []);
-  //     setProjectStatusList(data?.s_project_status || []);
-  //     setSurveyStatusList(data?.surveyStatuses || []);
-  //     setTimesheetStatusList(data?.s_timesheet_status || []);
-  //     setFteCostStatusList(data?.s_fte_cost_status || []);
-  //     setSubconCostStatusList(data?.s_subcon_cost_status || []);
-  //     setTechnicalInterviewStatusList(data?.s_technical_interview_status || []);
-  //     setTechnicalSummaryStatusList(data?.s_technical_summary_status);
-  //     setFinancialSummaryStatusList(data?.s_financial_summary_status);
-  //     setClaimsFormstatusList(data?.s_claims_form_status);
-  //     setFinalReviewStatusList(data?.s_final_review_status);
-  //     setLastUpdateByList(data?.lastUpdatedBys);
-  //     fetchProjects(parsedFilters); 
-  //   }
-  // }, []);
-
 
   useEffect(() => {
     fetchProjectsList();
@@ -525,6 +525,10 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       setShowClaimsFormstatus(false);
       setShowFinalReviewStatus(false);
       setShowLastUpdateBy(false);
+      setShowSurveySentDate(false);
+      setShowSurveyReminderDate(false);
+      setShowSurveyResponseDate(false);
+      setShowLastUpdatedDate(false);
     }
   }, [clearProjectFilterTrigger]);
 
@@ -547,6 +551,14 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     setLastUpdateBy([]);
     setClaimsFormstatus([]);
     setSearchTerm('');
+    setSurveySentStartDate('');
+    setSurveySentEndDate('');
+    setSurveyReminderStartDate('');
+    setSurveyReminderEndDate('');
+    setSurveyResponseStartDate('');
+    setSurveyResponseEndDate('');
+    setLastUpdatedStartDate('');
+    setLastUpdatedEndDate('');
     setProjectFilterState({
       ...projectFilterState,
       companyId: [],
@@ -582,6 +594,14 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       s_rnd_adjustment: [0, null],
       rndFinal: [0, null],
       s_rd_credits: [0, null],
+      surveySentStartDate: '',
+      surveySentEndDate: '',
+      surveyReminderStartDate: '',
+      surveyReminderEndDate: '',
+      surveyResponseStartDate: '',
+      surveyResponseEndDate: '',
+      lastUpdatedStartDate: '',
+      lastUpdatedEndDate: '',
     });
     setActiveFilterCount(0);
     fetchProjects({});
@@ -615,6 +635,14 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       ...(claimsFormstatus?.length > 0 && { claimsFormstatus }),
       ...(finalReviewStatus?.length > 0 && { finalReviewStatus }),
       ...(lastUpdateBy?.length > 0 && { lastUpdateBy }),
+      ...(surveySentStartDate && { surveySentStartDate }),
+      ...(surveyReminderEndDate && { surveyReminderEndDate }),
+      ...(surveyReminderStartDate && { surveyReminderStartDate }),
+      ...(surveySentEndDate && { surveySentEndDate }),
+      ...(surveyResponseStartDate && { surveyResponseStartDate }),
+      ...(surveyResponseEndDate && { surveyResponseEndDate }),
+      ...(surveySentStartDate && { lastUpdatedStartDate }),
+      ...(lastUpdatedEndDate && { lastUpdatedEndDate }),
       ...(projectFilterState.rndPotential && {
         minRnDPotential: projectFilterState.rndPotential[0],
         maxRnDPotential: projectFilterState.rndPotential[1],
@@ -671,6 +699,35 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
 
     // localStorage.setItem("projectFilters", JSON.stringify(filters));
     fetchProjects(filters);
+  };
+
+  const handleDateChange = (type, field) => (event) => {
+    const value = event.target.value;
+    if (field === "Survey-Sent Date") {
+      if (type === "startDate") {
+        setSurveySentStartDate(value);
+      } else {
+        setSurveySentEndDate(value);
+      }
+    } else if (field === "Survey-Reminder Sent Date") {
+      if (type === "startDate") {
+        setSurveyReminderStartDate(value);
+      } else {
+        setSurveyReminderEndDate(value);
+      }
+    } else if (field === "Survey-Response Date") {
+      if (type === "startDate") {
+        setSurveyResponseStartDate(value);
+      } else {
+        setSurveyResponseEndDate(value);
+      }
+    } else if (field === "Last Updated Date") {
+      if (type === "startDate") {
+        setLastUpdatedStartDate(value);
+      } else {
+        setLastUpdatedEndDate(value);
+      }
+    }
   };
 
   const updateFilters = (newFilters) => {
@@ -799,7 +856,15 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                                                                         ? showRndFinal
                                                                                         : field.label === "R&D Credits"
                                                                                           ? showRndCredits
-                                                                                          : false
+                                                                                          : field.label === "Survey-Sent Date"
+                                                                                            ? showSurveySentDate
+                                                                                            : field.label === "Survey-Reminder Sent Date"
+                                                                                              ? showSurveyReminderDate
+                                                                                              : field.label === "Survey-Response Date"
+                                                                                                ? showSurveyResponseDate
+                                                                                                : field.label === "Last Updated Date"
+                                                                                                  ? showLastUpdatedDate
+                                                                                                  : false
                               }
                               onChange={(e) => {
                                 if (field.label === "Account") {
@@ -1068,6 +1133,34 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                       ...prev,
                                       s_rd_credits: [0, null],
                                     }));
+                                  }
+                                }
+                                else if (field.label === "Survey-Sent Date") {
+                                  setShowSurveySentDate(e.target.checked);
+                                  if (!e.target.checked) {
+                                    setSurveySentStartDate("");
+                                    setSurveySentEndDate("");
+                                  }
+                                }
+                                else if (field.label === "Survey-Reminder Sent Date") {
+                                  setShowSurveyReminderDate(e.target.checked);
+                                  if (!e.target.checked) {
+                                    setSurveyReminderStartDate("");
+                                    setSurveyReminderEndDate("");
+                                  }
+                                }
+                                else if (field.label === "Survey-Response Date") {
+                                  setShowSurveyResponseDate(e.target.checked);
+                                  if (!e.target.checked) {
+                                    setSurveyResponseStartDate("");
+                                    setSurveyResponseEndDate("");
+                                  }
+                                }
+                                else if (field.label === "Last Updated Date") {
+                                  setShowLastUpdatedDate(e.target.checked);
+                                  if (!e.target.checked) {
+                                    setLastUpdatedStartDate("");
+                                    setLastUpdatedEndDate("");
                                   }
                                 }
                               }}
@@ -1794,6 +1887,120 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             </Typography>
                           )}
                           {/* </Box> */}
+                        </Collapse>
+                      )}
+
+                      {/*date*/}
+                      {field.label === 'Survey-Sent Date' && (
+                        <Collapse in={showSurveySentDate}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              type="date"
+                              label="Start Date"
+                              value={surveySentStartDate || ""}
+                              onChange={handleDateChange('startDate', 'Survey-Sent Date')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                            <TextField
+                              type="date"
+                              label="End Date"
+                              value={surveySentEndDate || ""}
+                              onChange={handleDateChange('endDate', 'Survey-Sent Date')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                          </Box>
+                        </Collapse>
+                      )}
+                      {field.label === 'Survey-Reminder Sent Date' && (
+                        <Collapse in={showSurveyReminderDate}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              type="date"
+                              label="Start Date"
+                              value={surveyReminderStartDate || ""}
+                              onChange={handleDateChange('startDate', 'Survey-Reminder Sent Date')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                            <TextField
+                              type="date"
+                              label="End Date"
+                              value={surveyReminderEndDate || ""}
+                              onChange={handleDateChange('endDate', 'Survey-Reminder Sent Date')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                          </Box>
+                        </Collapse>
+                      )}
+                      {field.label === 'Survey-Response Date' && (
+                        <Collapse in={showSurveyResponseDate}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              type="date"
+                              label="Start Date"
+                              value={surveyResponseStartDate || ""}
+                              onChange={handleDateChange('startDate', 'Survey-Response Date')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                            <TextField
+                              type="date"
+                              label="End Date"
+                              value={surveyResponseEndDate || ""}
+                              onChange={handleDateChange('endDate', 'Survey-Response Date')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                          </Box>
+                        </Collapse>
+                      )}
+                      {field.label === 'Last Updated Date' && (
+                        <Collapse in={showLastUpdatedDate}>
+                          <Box display="flex" gap={3}>
+                            <TextField
+                              type="date"
+                              label="Start Date"
+                              value={lastUpdatedStartDate || ""}
+                              onChange={handleDateChange('startDate', 'Last Updated Date')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                            <TextField
+                              type="date"
+                              label="End Date"
+                              value={lastUpdatedEndDate || ""}
+                              onChange={handleDateChange('endDate', 'Last Updated Date')}
+                              fullWidth
+                              InputLabelProps={{ shrink: true }}
+                              InputProps={{
+                                sx: styles.textField,
+                              }}
+                            />
+                          </Box>
                         </Collapse>
                       )}
                     </Box>

@@ -187,8 +187,6 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
   // const [uploadedOn, setUploadedOn] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
-  const [showStartDate, setShowStartDate] = useState(false);
-  const [showEndDate, setShowEndDate] = useState(false);
   const [showUploadedOn, setShowUploadedOn] = useState(false);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [showTotalHours, setShowTotalHours] = useState(false);

@@ -485,6 +485,28 @@ export const ProjectProvider = ({ children }) => {
     if (options.maxRndCredits != null) { s_rd_credits.push(Number(options.maxRndCredits)); }
     if (s_rd_credits?.length > 0 && s_rd_credits?.length != null) { queryParams.append("rndCredits", JSON.stringify(s_rd_credits)); }
 
+    //date filters
+
+    const surveySentDates = [];
+    if (options.surveySentStartDate || projectFilterState.surveySentStartDate) { surveySentDates.push(options.surveySentStartDate || projectFilterState.surveySentStartDate); }
+    if (options.surveySentEndDate || projectFilterState.surveySentEndDate) { surveySentDates.push(options.surveySentEndDate || projectFilterState.surveySentEndDate); }
+    if (surveySentDates.length > 0 && surveySentDates?.length != null) { queryParams.append("surveySentDates", JSON.stringify(surveySentDates)); }
+
+    const reminderSentDates = [];
+    if (options.surveyReminderStartDate || projectFilterState.surveyReminderStartDate) { reminderSentDates.push(options.surveyReminderStartDate || projectFilterState.surveyReminderStartDate); }
+    if (options.surveyReminderEndDate || projectFilterState.surveyReminderEndDate) { reminderSentDates.push(options.surveyReminderEndDate || projectFilterState.surveyReminderEndDate); }
+    if (reminderSentDates.length > 0 && reminderSentDates?.length != null) { queryParams.append("reminderSentDates", JSON.stringify(reminderSentDates)); }
+
+    const surveyResponseDates = [];
+    if (options.surveyResponseStartDate || projectFilterState.surveyResponseStartDate) { surveyResponseDates.push(options.surveyResponseStartDate || projectFilterState.surveyResponseStartDate); }
+    if (options.surveyResponseEndDate || projectFilterState.surveyResponseEndDate) { surveyResponseDates.push(options.surveyResponseEndDate || projectFilterState.surveyResponseEndDate); }
+    if (surveyResponseDates.length > 0 && surveyResponseDates?.length != null) { queryParams.append("surveyResponseDates", JSON.stringify(surveyResponseDates)); }
+
+    const lastUpdatedDates = [];
+    if (options.lastUpdatedStartDate || projectFilterState.lastUpdatedStartDate) { lastUpdatedDates.push(options.lastUpdatedStartDate || projectFilterState.lastUpdatedStartDate); }
+    if (options.lastUpdatedEndDate || projectFilterState.lastUpdatedEndDate) { lastUpdatedDates.push(options.lastUpdatedEndDate || projectFilterState.lastUpdatedEndDate); }
+    if (lastUpdatedDates.length > 0 && lastUpdatedDates?.length != null) { queryParams.append("lastUpdatedTimestamps", JSON.stringify(lastUpdatedDates)); }
+
     //sort
     if (options?.sortField != null && options?.sortField) {
       queryParams.append("sortField", options.sortField)
