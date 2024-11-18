@@ -126,6 +126,7 @@ function ProjectsTableStack({ onApplyFilters,
     setCurrentState,
     currentState,
     loading,
+    setProjectFilterState,
   } = useContext(ProjectContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -140,7 +141,6 @@ function ProjectsTableStack({ onApplyFilters,
   const [updateData, setUpdateData] = useState([]);
   const [showSendUpdates, setShowSendupdates] = useState(false);
   const [spocProjects, setSpocProjects] = useState([]);
-  const [selectedProjectIds, setSelectedProjectIds] = useState([]);
   const { fetchProjectsSheets } = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
@@ -149,12 +149,7 @@ function ProjectsTableStack({ onApplyFilters,
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [editFields, setEditFields] = useState([]);
-  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
-  const [editedValues, setEditedValues] = useState({});
-  const [selectedMenuItem, setSelectedMenuItem] = useState(null);
-  const [selectedColumnName, setSelectedColumnName] = useState('');
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
-  const [editMode, setEditMode] = useState([]);
+  const [activeFilterCount, setActiveFilterCount] = useState(0);
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -580,31 +575,42 @@ function ProjectsTableStack({ onApplyFilters,
       setFilterClicked(false);
     }, 0);
   };
-
-  //hight count the applied filters
   const countActiveFilters = () => {
     let count = 0;
+    const storedFilters = JSON.parse(localStorage.getItem("projectFilters")) || projectFilterState;
+
+    // if (storedFilters?.company?.length > 0) count += 1;
+    // if (storedFilters?.accYear?.length > 0) count += 1;
+
     if (projectFilterState?.company?.length > 0) count += 1;
     if (projectFilterState?.accYear?.length > 0) count += 1;
-    if (Array.isArray(projectFilterState?.spocName)) {
-      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) { count += 1; }
+
+    if (Array.isArray(storedFilters?.spocName)) {
+      if (storedFilters.spocName.some(spocName => spocName?.trim() !== "")) { count += 1; }
     }
-    if (Array.isArray(projectFilterState?.spocEmail)) {
-      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) { count += 1; }
+    if (Array.isArray(storedFilters?.spocEmail)) {
+      if (storedFilters.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) { count += 1; }
     }
-    if (Array.isArray(projectFilterState?.s_fte_cost)) {
-      if (projectFilterState.s_fte_cost.some(expense => expense > 0)) { count += 1; }
+    if (Array.isArray(storedFilters?.s_fte_cost)) {
+      if (storedFilters.s_fte_cost.some(expense => expense > 0)) { count += 1; }
     }
-    if (Array.isArray(projectFilterState?.s_subcon_cost)) {
-      if (projectFilterState.s_subcon_cost.some(expense => expense > 0)) { count += 1; }
+    if (Array.isArray(storedFilters?.s_subcon_cost)) {
+      if (storedFilters.s_subcon_cost.some(expense => expense > 0)) { count += 1; }
     }
-    if (Array.isArray(projectFilterState?.s_total_project_cost)) {
-      if (projectFilterState.s_total_project_cost.some(expense => expense > 0)) { count += 1; }
+    if (Array.isArray(storedFilters?.s_total_project_cost)) {
+      if (storedFilters.s_total_project_cost.some(expense => expense > 0)) { count += 1; }
     }
-    if (Array.isArray(projectFilterState?.rndPotential)) {
-      if (projectFilterState.rndPotential.some(potential => potential > 0)) { count += 1; }
+    if (Array.isArray(storedFilters?.rndPotential)) {
+      if (storedFilters.rndPotential.some(potential => potential > 0)) { count += 1; }
     }
     return count;
+  };
+  const updateFilters = (newFilters) => {
+    setProjectFilterState(newFilters);
+    const count = countActiveFilters(newFilters);
+    setActiveFilterCount(count);
+
+    localStorage.setItem("projectFilters", JSON.stringify(newFilters));
   };
 
 
@@ -649,6 +655,7 @@ function ProjectsTableStack({ onApplyFilters,
           handleSelectedTab={handleSelectedTab}
           selectedTab={selectedTab}
           totalSheetsNumber={projectsSheets?.length}
+          countActiveFilters={countActiveFilters}
         />
         <ProjectsAddModal
           open={showAddProjectsModal}
@@ -712,6 +719,7 @@ function ProjectsTableStack({ onApplyFilters,
                 page={page}
                 documentType={documentType}
                 onApplyFilters={onApplyFilters}
+                countActiveFilters={countActiveFilters}
                 style={{ position: 'absolute', left: 0 }}
               />
             )}

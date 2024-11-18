@@ -131,7 +131,7 @@ const styles = {
     ml: 1.5,
   },
 };
-function ProjectsFilters({ open, handleClose, onApplyFilters }) {
+function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters }) {
   const { projectFilterState, setProjectFilterState, clearProjectFilterTrigger, setIsProjectFilterApplied, triggerProjectClearFilters, fetchProjects } = useContext(ProjectContext);
   const [company, setCompany] = useState(projectFilterState.company);
   const [showCompany, setShowCompany] = useState(false);
@@ -222,6 +222,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
   const [showRndFinal, setShowRndFinal] = useState(false);
   const [showRndCredits, setShowRndCredits] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [activeFilterCount, setActiveFilterCount] = useState(0);
   const filterFields = [
     { label: 'Account' },
     { label: 'Fiscal year' },
@@ -416,6 +417,31 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
     }
   };
 
+  // useEffect(() => {
+  //   const savedFilters = localStorage.getItem("projectFilters");
+  //   if (savedFilters) {
+  //     const parsedFilters = JSON.parse(savedFilters);
+  //     setCompany(data?.companyIds || []);
+  //     setAccountingYearList(data?.fiscalYears || []);
+  //     setSpocNameList(data?.spocNames || []);
+  //     setSpocEmailList(data?.spocEmails || []);
+  //     setDataGatheringList(data?.s_data_gathering || []);
+  //     setProjectStatusList(data?.s_project_status || []);
+  //     setSurveyStatusList(data?.surveyStatuses || []);
+  //     setTimesheetStatusList(data?.s_timesheet_status || []);
+  //     setFteCostStatusList(data?.s_fte_cost_status || []);
+  //     setSubconCostStatusList(data?.s_subcon_cost_status || []);
+  //     setTechnicalInterviewStatusList(data?.s_technical_interview_status || []);
+  //     setTechnicalSummaryStatusList(data?.s_technical_summary_status);
+  //     setFinancialSummaryStatusList(data?.s_financial_summary_status);
+  //     setClaimsFormstatusList(data?.s_claims_form_status);
+  //     setFinalReviewStatusList(data?.s_final_review_status);
+  //     setLastUpdateByList(data?.lastUpdatedBys);
+  //     fetchProjects(parsedFilters); 
+  //   }
+  // }, []);
+
+
   useEffect(() => {
     fetchProjectsList();
   }, [projectFilterState.companyIds]);
@@ -503,6 +529,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
   }, [clearProjectFilterTrigger]);
 
   const clearFilters = () => {
+    localStorage.removeItem("projectFilters");
     setCompany([]);
     setAccYear([]);
     setSpocName([]);
@@ -523,7 +550,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
     setProjectFilterState({
       ...projectFilterState,
       companyId: [],
-      portfolioId: [],
       accountingYear: [],
       fiscalYear: [],
       company: [],
@@ -556,6 +582,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       rndFinal: [0, null],
       s_rd_credits: [0, null],
     });
+    setActiveFilterCount(0);
+    fetchProjects({});
     setPositiveNumberError('');
     setPositiveNumberError2('');
     setPositiveNumberError3('');
@@ -626,7 +654,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
         minTotalHours: projectFilterState.s_total_hours[0],
         maxTotalHours: projectFilterState.s_total_hours[1],
       }),
-
       ...(projectFilterState.s_qre_cost && {
         minQreTotal: projectFilterState.s_qre_cost[0],
         maxQreTotal: projectFilterState.s_qre_cost[1],
@@ -645,7 +672,16 @@ function ProjectsFilters({ open, handleClose, onApplyFilters }) {
       }),
     };
 
+    localStorage.setItem("projectFilters", JSON.stringify(filters));
     fetchProjects(filters);
+  };
+
+  const updateFilters = (newFilters) => {
+    setProjectFilterState(newFilters);
+    const count = countActiveFilters(newFilters);
+    setActiveFilterCount(count);
+
+    localStorage.setItem("projectFilters", JSON.stringify(newFilters));
   };
 
   return (
