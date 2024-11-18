@@ -75,8 +75,15 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
     const [filteredRows, setFilteredRows] = useState([]);
     const [taskSortParams, setTaskSortParams] = useState({ sortField: null, sortOrder: null });
     const [filterClicked, setFilterClicked] = useState(false);
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+    useEffect(() => {
+        document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+        return () => {
+          document.body.style.overflow = "";
+        };
+      }, [filterPanelOpen]);
 
 
     const getTaskSortParams = ({ sortField, sortOrder }) => {
@@ -282,14 +289,14 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
     }, [timesheetData, searchInput]);
     const handleFilterClick = () => {
         setFilterClicked(!filterClicked);
-        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
         setFilterPanelOpen(!filterPanelOpen);
     };
 
     const handleFilterPanelClose = () => {
         setFilterPanelOpen(false);
         setTimeout(() => {
-            setDrawerOpen(false);
+            setFilterPanelOpen(false);
             setFilterClicked(false);
         }, 0);
     };
@@ -382,7 +389,7 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
                 </Box>
                 <Drawer
                     anchor="left"
-                    open={drawerOpen}
+                    open={filterPanelOpen}
                     onClose={handleFilterPanelClose}
                     sx={{
                         width: '300px',
@@ -409,7 +416,7 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
             <Box
                 sx={{
                     flexGrow: 1,
-                    marginLeft: drawerOpen ? '300px' : '0',
+                    marginLeft: filterPanelOpen ? '300px' : '0',
                     // maxHeight: "82vh",
                     overflowY: "auto",
                 }}

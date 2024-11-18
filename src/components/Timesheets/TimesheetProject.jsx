@@ -58,8 +58,15 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
     const [filteredRows, setFilteredRows] = useState([]);
     const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
     const [filterClicked, setFilterClicked] = useState(false);
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+    useEffect(() => {
+        document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+        return () => {
+          document.body.style.overflow = "";
+        };
+      }, [filterPanelOpen]);
 
     useEffect(() => {
         if (timesheetId) {
@@ -281,14 +288,14 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
 
     const handleFilterClick = () => {
         setFilterClicked(!filterClicked);
-        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
         setFilterPanelOpen(!filterPanelOpen);
     };
 
     const handleFilterPanelClose = () => {
         setFilterPanelOpen(false);
         setTimeout(() => {
-            setDrawerOpen(false);
+            setFilterPanelOpen(false);
             setFilterClicked(false);
         }, 0);
     };
@@ -377,7 +384,7 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
                 </Box>
                 <Drawer
                     anchor="left"
-                    open={drawerOpen}
+                    open={filterPanelOpen}
                     onClose={handleFilterPanelClose}
                     sx={{
                         width: '300px',
@@ -402,7 +409,7 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
             <Box
                 sx={{
                     flexGrow: 1,
-                    marginLeft: drawerOpen ? '300px' : '0',
+                    marginLeft: filterPanelOpen ? '300px' : '0',
                     // maxHeight: "82vh",
                     overflowY: "auto",
                 }}

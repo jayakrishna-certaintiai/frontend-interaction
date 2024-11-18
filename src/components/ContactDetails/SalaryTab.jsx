@@ -76,7 +76,7 @@ const styleConstants = {
 const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbol, getWagesSortParams, getWagesFilterParams, callWages, contactId }) => {
     const [search, setSearch] = useState("");
     const [filteredRows, setFilteredRows] = useState([]);
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [annualSalary, setAnnualSalary] = useState({ min: "", max: "" });
     const [hourlyRate, setHourlyRate] = useState({ min: "", max: "" });
@@ -84,6 +84,13 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
     const [endDate, setEndDate] = useState({ min: null, max: null });
     const [filterParams, setFilterParams] = useState([]);
     const [sortParams, setSortParams] = useState({});
+
+    useEffect(() => {
+        document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+        return () => {
+          document.body.style.overflow = "";
+        };
+      }, [filterPanelOpen]);
 
     const fetchSortParams = (sortParams) => {
         setSortParams(sortParams);
@@ -125,7 +132,7 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
     }
 
     const handleFilterClick = () => {
-        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
         setFilterPanelOpen(!filterPanelOpen);
     };
 
@@ -145,7 +152,7 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
     }
 
     const handleFilterClose = () => {
-        setDrawerOpen(false);
+        setFilterPanelOpen(false);
         setFilterPanelOpen(false);
     }
 
@@ -196,7 +203,7 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
                     />
                 </Box>
             </Box>
-            <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+            <Drawer anchor="left" open={filterPanelOpen} onClose={handleFilterClose}
                 sx={{
                     width: '300px',
                     flexShrink: 0,
@@ -208,11 +215,11 @@ const SalaryTab = ({ data, modifiedBy, latestUpdateTime, currency, currencySymbo
             <Box>
                 <TableContainer
                     sx={{
-                        width: drawerOpen ? "calc(100% - 280px)" : "100%",
+                        width: filterPanelOpen ? "calc(100% - 280px)" : "100%",
                         maxHeight: "50vh",
                         overflowX: "auto",
-                        marginLeft: drawerOpen ? '280px' : '0',
-                        borderTopLeftRadius: drawerOpen ? "20px" : "0",
+                        marginLeft: filterPanelOpen ? '280px' : '0',
+                        borderTopLeftRadius: filterPanelOpen ? "20px" : "0",
                         overflow: "hidden",
                     }}
                 >

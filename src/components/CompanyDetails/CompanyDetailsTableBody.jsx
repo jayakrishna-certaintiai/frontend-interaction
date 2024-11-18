@@ -53,8 +53,8 @@ function CompanyDetailsTableBody({ filledRows = [] }) {
               }
               nameLength={25}
             />
-            <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.employementType || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign: "left"}}>{row?.employeeTitle || ""}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign: "left"}}>{row?.employementType || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
               {row?.email || ""}
             </TableCell>

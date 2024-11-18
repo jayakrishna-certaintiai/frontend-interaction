@@ -95,7 +95,7 @@ function Timesheets(page, documentType = "") {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
 
@@ -103,15 +103,23 @@ function Timesheets(page, documentType = "") {
     "All Timesheets": false,
     "Recently Viewed": false,
   });
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
+  
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);
-    if (!drawerOpen) {
+    setFilterPanelOpen(!filterPanelOpen);
+    if (!filterPanelOpen) {
       setFilterPanelOpen(true);
     }
   };
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
-    setDrawerOpen(false);
+    setFilterPanelOpen(false);
   };
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
@@ -454,7 +462,7 @@ function Timesheets(page, documentType = "") {
               </Box>
               <Drawer
                 anchor="left"
-                open={drawerOpen}
+                open={filterPanelOpen}
                 onClose={handleFilterPanelClose}
                 sx={{
                   width: '300px',
@@ -477,7 +485,7 @@ function Timesheets(page, documentType = "") {
             <Box
               sx={{
                 flexGrow: 1,
-                marginLeft: drawerOpen ? '300px' : '0',
+                marginLeft: filterPanelOpen ? '300px' : '0',
               }}
             >
               <TableContainer

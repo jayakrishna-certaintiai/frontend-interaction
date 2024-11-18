@@ -581,10 +581,12 @@ function TableIntro({
               {/* {(page === "project") &&
                   (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)} */}
 
-              {/* {(page === "Employees") &&
-                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
-                  <GoUpload style={styleConstants.iconStyle} />
-                )}{" "}{btnNameX}</Button> </>)} */}
+              {(page === "Employees") &&
+                (<>
+                <Tooltip title="Upload Employees/Wages"> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 1, py: 1, my: -0.1  }} onClick={onUploadClickX}>{(page === "Employees") && (
+                  // <GoUpload style={styleConstants.iconStyle} />
+                  <FileUpload style={styleConstants.iconStyle} />
+                )}</Button></Tooltip> </>)}
               {(page === "Employees") &&
                 (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
                   <GoUpload style={styleConstants.iconStyle} />

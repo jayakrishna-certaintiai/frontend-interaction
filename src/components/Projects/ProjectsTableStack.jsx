@@ -146,7 +146,7 @@ function ProjectsTableStack({ onApplyFilters,
   const [spockEmail, setSpockEmail] = useState("");
   const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
   const [filterClicked, setFilterClicked] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [editFields, setEditFields] = useState([]);
   const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
@@ -218,6 +218,13 @@ function ProjectsTableStack({ onApplyFilters,
       };
     }
   }, [projectFilterState]);
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   useEffect(() => {
     if (projectsSheets && projectsSheets.length > 0) {
@@ -569,14 +576,14 @@ function ProjectsTableStack({ onApplyFilters,
 
   const handleFilterClick = () => {
     setFilterClicked(!filterClicked);
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   };
 
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
     setTimeout(() => {
-      setDrawerOpen(false);
+      setFilterPanelOpen(false);
       setFilterClicked(false);
     }, 0);
   };
@@ -621,10 +628,10 @@ function ProjectsTableStack({ onApplyFilters,
 
   return (
     <>
-      {drawerOpen && <div style={styleConstants.overlay} />}
+      {filterPanelOpen && <div style={styleConstants.overlay} />}
       <Box
         sx={{
-          opacity: drawerOpen ? 15 : 1,
+          opacity: filterPanelOpen ? 15 : 1,
           transition: 'opacity 0.3s ease-in-out',
         }}
       >
@@ -718,7 +725,7 @@ function ProjectsTableStack({ onApplyFilters,
           </Box>
           <Drawer
             anchor="left"
-            open={drawerOpen}
+            open={filterPanelOpen}
             onClose={handleFilterPanelClose}
             sx={{
               width: '300px',
@@ -742,7 +749,7 @@ function ProjectsTableStack({ onApplyFilters,
         <Box
           sx={{
             flexGrow: 1,
-            marginLeft: drawerOpen ? '300px' : '0',
+            marginLeft: filterPanelOpen ? '300px' : '0',
             // maxHeight: "82vh",
             // overflowY: "auto",
           }}
@@ -796,7 +803,7 @@ function ProjectsTableStack({ onApplyFilters,
         <Box
           sx={{
             flexGrow: 1,
-            marginLeft: drawerOpen ? '300px' : '0',
+            marginLeft: filterPanelOpen ? '300px' : '0',
             // maxHeight: "82vh",
             // overflowY: "auto",
           }}

@@ -74,7 +74,7 @@ const filterIcon = {
 const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, contactId, callRnd, getRndFilterParams }) => {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [selectedProjectNames, setSelectedProjectNames] = useState([]);
   const [selectedProjectId, setSelectedProjectId] = useState([]);
@@ -83,6 +83,13 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
   const [selectedTotalHours, setSelectedTotalHours] = useState({ min: "", max: "" });
   const [filterParams, setFilterParams] = useState([]);
   const [sortParams, setSortParams] = useState({});
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   const fetchSortParams = (sortParams) => {
     setSortParams(sortParams);
@@ -147,7 +154,7 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
   }
 
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   };
 
@@ -156,7 +163,7 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
   }
 
   const handleFilterClose = () => {
-    setDrawerOpen(false);
+    setFilterPanelOpen(false);
     setFilterPanelOpen(false);
   }
 
@@ -193,7 +200,7 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
           />
         </Box>
       </Box>
-      <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+      <Drawer anchor="left" open={filterPanelOpen} onClose={handleFilterClose}
         sx={{
           width: '300px',
           flexShrink: 0,
@@ -205,14 +212,14 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
       <Box>
         <TableContainer
           sx={{
-            width: drawerOpen ? "calc(100% - 280px)" : "100%",
+            width: filterPanelOpen ? "calc(100% - 280px)" : "100%",
             maxHeight: "50vh",
             overflowX: "auto",
             flexGrow: 1,
-            marginLeft: drawerOpen ? '280px' : '0',
-            // px: drawerOpen ? 2 : 0,
-            borderTopLeftRadius: drawerOpen ? "20px" : "0",
-            // borderTopRightRadius: drawerOpen ? "20px" : "0",
+            marginLeft: filterPanelOpen ? '280px' : '0',
+            // px: filterPanelOpen ? 2 : 0,
+            borderTopLeftRadius: filterPanelOpen ? "20px" : "0",
+            // borderTopRightRadius: filterPanelOpen ? "20px" : "0",
             overflow: "hidden",
           }}
         >

@@ -82,8 +82,16 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     const [loader, setLoader] = useState(false);
     const [technicalSummarySortParams, setTechnicalSummarySortParams] = useState({ sortField: null, sortOrder: null });
     const [filterClicked, setFilterClicked] = useState(false);
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+    useEffect(() => {
+        document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [filterPanelOpen]);
+
     const getTechnicalSummarySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
             case "Technical Summary ID":
@@ -205,7 +213,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
         );
         const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-        
+
     }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
 
     // useEffect(() => {
@@ -351,14 +359,14 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
 
     const handleFilterClick = () => {
         setFilterClicked(!filterClicked);
-        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
         setFilterPanelOpen(!filterPanelOpen);
     };
 
     const handleFilterPanelClose = () => {
         setFilterPanelOpen(false);
         setTimeout(() => {
-            setDrawerOpen(false);
+            setFilterPanelOpen(false);
             setFilterClicked(false);
         }, 0);
     };
@@ -442,7 +450,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     <InputLabel sx={styles.label}>Technical Summary</InputLabel>
                     <Drawer
                         anchor="left"
-                        open={drawerOpen}
+                        open={filterPanelOpen}
                         onClose={handleFilterPanelClose}
                         sx={{
                             width: '300px',
@@ -484,7 +492,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             <Box
                 sx={{
                     flexGrow: 1,
-                    marginLeft: drawerOpen ? '300px' : '0',
+                    marginLeft: filterPanelOpen ? '300px' : '0',
                     px: 2,
                 }}
             >

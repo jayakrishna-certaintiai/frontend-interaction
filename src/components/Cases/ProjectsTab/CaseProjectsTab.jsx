@@ -208,10 +208,18 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   const [fetchCompanyProjects, setFetchCompanyProjects] = useState(false);
   const [flagModalOpen, setFlagModalOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
   const { projectFilterState, currentState, } = useContext(ProjectContext);
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
+
 
   const fetchSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
@@ -391,14 +399,14 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
 
   const handleFilterClick = () => {
     setFilterClicked(!filterClicked);
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   };
 
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
     setTimeout(() => {
-      setDrawerOpen(false);
+      setFilterPanelOpen(false);
       setFilterClicked(false);
     }, 0);
   };
@@ -561,7 +569,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
             <InputLabel sx={styles.label}>Case Projects</InputLabel>
             <Drawer
               anchor="left"
-              open={drawerOpen}
+              open={filterPanelOpen}
               onClose={handleFilterPanelClose}
               sx={{
                 width: '300px',
@@ -625,7 +633,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         <Box
           sx={{
             flexGrow: 1,
-            marginLeft: drawerOpen ? '300px' : '0',
+            marginLeft: filterPanelOpen ? '300px' : '0',
             px: 2,
           }}
         >
