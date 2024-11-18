@@ -122,20 +122,15 @@ function Projects() {
       const companyId = queryParams.get('companyId');
 
       let options = {};
-
-      // Check if filters are stored
       const savedFilters = localStorage.getItem("projectFilters");
       if (savedFilters) {
         options = JSON.parse(savedFilters);
       } else if (companyId) {
         options = { companyId: [companyId] };
       }
-
-      // Fetch with appropriate filters
       fetchProjects(options);
       fetchDropdown(options);
 
-      // For Uploaded Sheets, if needed
       if (!savedFilters) {
         fetchProjectsSheets();
       }

@@ -52,7 +52,7 @@ const tableData = {
     "Survey - Sent Date",
     "Survey - Reminder Sent Date",
     "Survey - Response Date",
-    // "Survey - Reponse",
+    "Interaction - Status",
     "Technical Interview Status",
     "Technical Summary Status",
     "Financial summary Status",
