@@ -178,8 +178,8 @@ export const ProjectProvider = ({ children }) => {
       case "Survey - Response Date":
         sortField = "surveyResponseDate";
         break;
-      case "Survey - Response":
-        sortField = "surveyResponse";
+      case "Interaction - Status":
+        sortField = "s_interaction_status";
         break;
       case "Technical Interview Status":
         sortField = "s_technical_interview_status";

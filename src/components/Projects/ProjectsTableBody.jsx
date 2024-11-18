@@ -554,50 +554,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               </div>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}</TableCell>
-            {/* <TableCell
-              sx={{
-                ...cellStyle,
-                textAlign: "right",
-                position: 'relative',
-                backgroundColor: highlightedFields[`${rowIndex}-s_total_project_cost`]
-                  ? "#ffead4"
-                  : "transparent",
-                '&:hover .edit-icon': {
-                  opacity: 1,
-                }
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center' }}>
-                {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_project_cost") ? (
-                  <TextField
-                    value={editedValues[`${rowIndex}-s_total_project_cost`] || ""}
-                    onChange={(event) => handleChange(event, rowIndex, "s_total_project_cost", row.projectId)}
-                    onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_total_project_cost", row.projectId)}
-                    variant="standard"
-                    autoFocus
-                    sx={{ flexGrow: 1 }}
-                    error={!!errorMessages[`${rowIndex}-s_total_project_cost`]}
-                    helperText={errorMessages[`${rowIndex}-s_total_project_cost`] || ""}
-                  />
-                ) : (
-                  <span>{row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}</span>
-                )}
-                {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_project_cost") && (
-                  <IconButton
-                    onClick={() => handleEditClick(rowIndex, "s_total_project_cost", row.s_total_project_cost, row.projectId)}
-                    size="small"
-                    sx={{
-                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute",
-                      right: 0,
-                      ':hover': { opacity: 1 },
-                    }}
-                    className="edit-icon"
-                  >
-                    <EditIcon fontSize="small" />
-                  </IconButton>
-                )}
-              </div>
-            </TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
@@ -687,50 +643,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               </div>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_total_hours}</TableCell>
-            {/* <TableCell
-              sx={{
-                ...cellStyle,
-                textAlign: "right",
-                position: 'relative',
-                backgroundColor: highlightedFields[`${rowIndex}-s_total_hours`]
-                  ? "#ffead4"
-                  : "transparent",
-                '&:hover .edit-icon': {
-                  opacity: 1,
-                }
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center' }}>
-                {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_hours") ? (
-                  <TextField
-                    value={editedValues[`${rowIndex}-s_total_hours`] || ""}
-                    onChange={(event) => handleChange(event, rowIndex, "s_total_hours", row.projectId)}
-                    onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_total_hours", row.projectId)}
-                    variant="standard"
-                    autoFocus
-                    sx={{ flexGrow: 1 }}
-                    error={!!errorMessages[`${rowIndex}-s_total_hours`]}
-                    helperText={errorMessages[`${rowIndex}-s_total_hours`] || ""}
-                  />
-                ) : (
-                  <span>{row?.s_total_hours || ""}</span>
-                )}
-                {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_total_hours") && (
-                  <IconButton
-                    onClick={() => handleEditClick(rowIndex, "s_total_hours", row.s_total_hours, row.projectId)}
-                    size="small"
-                    sx={{
-                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute",
-                      right: 0,
-                      ':hover': { opacity: 1 },
-                    }}
-                    className="edit-icon"
-                  >
-                    <EditIcon fontSize="small" />
-                  </IconButton>
-                )}
-              </div>
-            </TableCell> */}
             <TableCell sx={{ ...currencyCellStyle, textAlign: "left" }}>
               {row?.rndPotential !== null & row?.rndPotential !== undefined
                 ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -874,50 +786,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
               </div>
             </TableCell>
             <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_qre_cost ? formatCurrency(row?.s_qre_cost, "en-US", row?.currency || "USD") : ""}</TableCell>
-            {/* <TableCell
-              sx={{
-                ...cellStyle,
-                textAlign: "right",
-                position: 'relative',
-                backgroundColor: highlightedFields[`${rowIndex}-s_qre_cost`]
-                  ? "#ffead4"
-                  : "transparent",
-                '&:hover .edit-icon': {
-                  opacity: 1,
-                }
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center' }}>
-                {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_qre_cost") ? (
-                  <TextField
-                    value={editedValues[`${rowIndex}-s_qre_cost`] || ""}
-                    onChange={(event) => handleChange(event, rowIndex, "s_qre_cost", row.projectId)}
-                    onKeyDown={(e) => handleKeyDown(e, rowIndex, "s_qre_cost", row.projectId)}
-                    variant="standard"
-                    autoFocus
-                    sx={{ flexGrow: 1 }}
-                    error={!!errorMessages[`${rowIndex}-s_qre_cost`]}
-                    helperText={errorMessages[`${rowIndex}-s_qre_cost`] || ""}
-                  />
-                ) : (
-                  <span>{row?.s_qre_cost ? formatCurrency(row?.s_qre_cost, "en-US", row?.currency || "USD") : ""}</span>
-                )}
-                {row.projectId && !editMode.some(item => item.rowIndex === rowIndex && item.columnName === "s_qre_cost") && (
-                  <IconButton
-                    onClick={() => handleEditClick(rowIndex, "s_qre_cost", row.s_qre_cost, row.projectId)}
-                    size="small"
-                    sx={{
-                      height: 15, color: "rgba(64, 64, 64, 0.4)", opacity: 0, transition: "opacity 0.2s", position: "absolute",
-                      right: 0,
-                      ':hover': { opacity: 1 },
-                    }}
-                    className="edit-icon"
-                  >
-                    <EditIcon fontSize="small" />
-                  </IconButton>
-                )}
-              </div>
-            </TableCell> */}
             <TableCell
               sx={{
                 ...cellStyle,
@@ -1181,7 +1049,16 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
             <TableCell sx={currencyCellStyle}>{row?.surveySentDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.reminderSentDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
             <TableCell sx={currencyCellStyle}>{row?.surveyResponseDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
-            {/* <TableCell sx={currencyCellStyle}>{row?.surveyResponse}</TableCell> */}
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
+              <Link>
+                {row?.s_interaction_status
+                  ? row?.s_interaction_status
+                    .toLowerCase()
+                    .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                    .trim()
+                  : ""}
+              </Link>
+            </TableCell>
             <TableCell
               sx={{
                 ...cellStyle,
