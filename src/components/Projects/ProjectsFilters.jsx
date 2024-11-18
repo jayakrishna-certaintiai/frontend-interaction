@@ -550,6 +550,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     setProjectFilterState({
       ...projectFilterState,
       companyId: [],
+      portfolioId: [],
       accountingYear: [],
       fiscalYear: [],
       company: [],
@@ -654,10 +655,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
         minTotalHours: projectFilterState.s_total_hours[0],
         maxTotalHours: projectFilterState.s_total_hours[1],
       }),
-      ...(projectFilterState.s_qre_cost && {
-        minQreTotal: projectFilterState.s_qre_cost[0],
-        maxQreTotal: projectFilterState.s_qre_cost[1],
-      }),
       ...(projectFilterState.s_rnd_adjustment && {
         minRndAdjustment: projectFilterState.s_rnd_adjustment[0],
         maxRndAdjustment: projectFilterState.s_rnd_adjustment[1],
@@ -672,7 +669,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       }),
     };
 
-    localStorage.setItem("projectFilters", JSON.stringify(filters));
+    // localStorage.setItem("projectFilters", JSON.stringify(filters));
     fetchProjects(filters);
   };
 

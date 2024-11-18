@@ -28,10 +28,8 @@ import TableHeaderDropdown from "./TableHeaderDropdown";
 import { Link } from "react-router-dom";
 import { CaseContext } from "../../context/CaseContext";
 import { Add, Edit, FileUpload } from "@mui/icons-material";
-import { color } from "highcharts";
 
 function TableIntro({
-  countActiveFilters,
   heading,
   btnName,
   page,
@@ -139,7 +137,7 @@ function TableIntro({
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [filterClicked, setFilterClicked] = useState(false); // New state for filter click
+  const [filterClicked, setFilterClicked] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeFilterCount, setActiveFilterCount] = useState(0);
 

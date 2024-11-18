@@ -583,13 +583,56 @@ function ProjectsTableStack({ onApplyFilters,
     // if (storedFilters?.accYear?.length > 0) count += 1;
 
     if (projectFilterState?.company?.length > 0) count += 1;
-    if (projectFilterState?.accYear?.length > 0) count += 1;
+    if (projectFilterState?.fiscalYear?.length > 0) count += 1;
 
     if (Array.isArray(storedFilters?.spocName)) {
       if (storedFilters.spocName.some(spocName => spocName?.trim() !== "")) { count += 1; }
     }
     if (Array.isArray(storedFilters?.spocEmail)) {
       if (storedFilters.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.dataGathering)) {
+      if (storedFilters.dataGathering.some(dataGathering => dataGathering?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.projectStatus)) {
+      if (storedFilters.projectStatus.some(projectStatus => projectStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.surveyStatus)) {
+      if (storedFilters.surveyStatus.some(surveyStatus => surveyStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.timesheetStatus)) {
+      if (storedFilters.timesheetStatus.some(timesheetStatus => timesheetStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.fteCostStatus)) {
+      if (storedFilters.fteCostStatus.some(fteCostStatus => fteCostStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.subconCostStatus)) {
+      if (storedFilters.subconCostStatus.some(subconCostStatus => subconCostStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.technicalInterviewStatus)) {
+      if (storedFilters.technicalInterviewStatus.some(technicalInterviewStatus => technicalInterviewStatus?.trim() !== "")) { count += 1; }
+    }
+
+
+    if (Array.isArray(storedFilters?.technicalSummaryStatus)) {
+      if (storedFilters.technicalSummaryStatus.some(technicalSummaryStatus => technicalSummaryStatus?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.financialSummaryStatus)) {
+      if (storedFilters.financialSummaryStatus.some(financialSummaryStatus => financialSummaryStatus?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.claimsFormstatus)) {
+      if (storedFilters.claimsFormstatus.some(claimsFormstatus => claimsFormstatus?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.finalReviewStatus)) {
+      if (storedFilters.finalReviewStatus.some(finalReviewStatus => finalReviewStatus?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.lastUpdateBy)) {
+      if (storedFilters.lastUpdateBy.some(lastUpdateBy => lastUpdateBy?.trim() !== "")) { count += 1; }
     }
     if (Array.isArray(storedFilters?.s_fte_cost)) {
       if (storedFilters.s_fte_cost.some(expense => expense > 0)) { count += 1; }
@@ -600,11 +643,39 @@ function ProjectsTableStack({ onApplyFilters,
     if (Array.isArray(storedFilters?.s_total_project_cost)) {
       if (storedFilters.s_total_project_cost.some(expense => expense > 0)) { count += 1; }
     }
+    if (Array.isArray(storedFilters?.s_fte_qre_cost)) {
+      if (storedFilters.s_fte_qre_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_subcon_qre_cost)) {
+      if (storedFilters.s_subcon_qre_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_qre_cost)) {
+      if (storedFilters.s_qre_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_fte_hours)) {
+      if (storedFilters.s_fte_hours.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_subcon_hours)) {
+      if (storedFilters.s_subcon_hours.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_total_hours)) {
+      if (storedFilters.s_total_hours.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_rnd_adjustment)) {
+      if (storedFilters.s_rnd_adjustment.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.rndFinal)) {
+      if (storedFilters.rndFinal.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_rd_credits)) {
+      if (storedFilters.s_rd_credits.some(expense => expense > 0)) { count += 1; }
+    }
     if (Array.isArray(storedFilters?.rndPotential)) {
       if (storedFilters.rndPotential.some(potential => potential > 0)) { count += 1; }
     }
     return count;
   };
+
   const updateFilters = (newFilters) => {
     setProjectFilterState(newFilters);
     const count = countActiveFilters(newFilters);

@@ -16,21 +16,38 @@ export const ProjectProvider = ({ children }) => {
   const [projectFilterState, setProjectFilterState] = useState({
     caseId: [],
     companyId: [],
+    portfolioId: [],
     accountingYear: [],
-    accYear: [],
+    fiscalYear: [],
     company: [],
-    project: "",
-    totalExpense: [0, null],
-    rndExpense: [0, null],
-    rndPotential: [0, null],
-    totalhours: [0, null],
+    project: [],
+    spocName: [],
+    spocEmail: [],
+    dataGathering: [],
+    projectStatus: [],
+    surveyStatus: [],
+    timesheetStatus: [],
+    fteCostStatus: [],
+    subconCostStatus: [],
+    technicalInterviewStatus: [],
+    technicalSummaryStatus: [],
+    financialSummaryStatus: [],
+    claimsFormstatus: [],
+    finalReviewStatus: [],
+    lastUpdateBy: [],
     s_fte_cost: [0, null],
     s_subcon_cost: [0, null],
     s_total_project_cost: [0, null],
     s_fte_qre_cost: [0, null],
     s_subcon_qre_cost: [0, null],
     s_qre_cost: [0, null],
-    projectId: [],
+    s_fte_hours: [0, null],
+    s_subcon_hours: [0, null],
+    s_total_hours: [0, null],
+    rndPotential: [0, null],
+    s_rnd_adjustment: [0, null],
+    rndFinal: [0, null],
+    s_rd_credits: [0, null],
   });
 
 
@@ -212,21 +229,39 @@ export const ProjectProvider = ({ children }) => {
 
   const triggerProjectClearFilters = () => {
     setProjectFilterState({
-      projectId: [],
       companyId: [],
+      portfolioId: [],
+      accountingYear: [],
+      fiscalYear: [],
+      company: [],
+      project: [],
       spocName: [],
       spocEmail: [],
-      projectNames: [],
-      projectCodes: [],
-      company: "",
-      project: "",
+      dataGathering: [],
+      projectStatus: [],
+      surveyStatus: [],
+      timesheetStatus: [],
+      fteCostStatus: [],
+      subconCostStatus: [],
+      technicalInterviewStatus: [],
+      technicalSummaryStatus: [],
+      financialSummaryStatus: [],
+      claimsFormstatus: [],
+      finalReviewStatus: [],
+      lastUpdateBy: [],
       s_fte_cost: [0, null],
       s_subcon_cost: [0, null],
       s_total_project_cost: [0, null],
       s_fte_qre_cost: [0, null],
       s_subcon_qre_cost: [0, null],
       s_qre_cost: [0, null],
+      s_fte_hours: [0, null],
+      s_subcon_hours: [0, null],
+      s_total_hours: [0, null],
       rndPotential: [0, null],
+      s_rnd_adjustment: [0, null],
+      rndFinal: [0, null],
+      s_rd_credits: [0, null],
     });
     setClearProjectFilterTrigger((prev) => !prev);
   };
@@ -369,7 +404,7 @@ export const ProjectProvider = ({ children }) => {
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
     if (options.spocName || projectFilterState.spocName?.length > 0) { queryParams.append("spocNames", JSON.stringify(options.spocName || projectFilterState.spocName)); }
-    if (options.fiscalYear || projectFilterState.fiscalYear?.length > 0) { queryParams.append("fiscalYear", JSON.stringify(options.fiscalYear || projectFilterState.fiscalYear)); }
+    if (options.fiscalYear || projectFilterState.fiscalYear?.length > 0) { queryParams.append("fiscalYears", JSON.stringify(options.fiscalYear || projectFilterState.fiscalYear)); }
     if (options.spocEmail || projectFilterState.spocEmail?.length > 0) { queryParams.append("spocEmails", JSON.stringify(options.spocEmail || projectFilterState.spocEmail)); }
     if (options.dataGathering || projectFilterState.dataGathering?.length > 0) { queryParams.append("dataGatherings", JSON.stringify(options.dataGathering || projectFilterState.dataGathering)); }
     if (options.projectStatus || projectFilterState.projectStatus?.length > 0) { queryParams.append("projectStatuses", JSON.stringify(options.projectStatus || projectFilterState.projectStatus)); }
