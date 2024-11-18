@@ -16,18 +16,38 @@ export const ProjectProvider = ({ children }) => {
   const [projectFilterState, setProjectFilterState] = useState({
     caseId: [],
     companyId: [],
+    portfolioId: [],
     accountingYear: [],
-    accYear: [],
+    fiscalYear: [],
     company: [],
-    project: "",
-    totalExpense: [0, null],
-    rndExpense: [0, null],
-    rndPotential: [0, null],
-    totalhours: [0, null],
+    project: [],
+    spocName: [],
+    spocEmail: [],
+    dataGathering: [],
+    projectStatus: [],
+    surveyStatus: [],
+    timesheetStatus: [],
+    fteCostStatus: [],
+    subconCostStatus: [],
+    technicalInterviewStatus: [],
+    technicalSummaryStatus: [],
+    financialSummaryStatus: [],
+    claimsFormstatus: [],
+    finalReviewStatus: [],
+    lastUpdateBy: [],
     s_fte_cost: [0, null],
     s_subcon_cost: [0, null],
     s_total_project_cost: [0, null],
-    projectId: [],
+    s_fte_qre_cost: [0, null],
+    s_subcon_qre_cost: [0, null],
+    s_qre_cost: [0, null],
+    s_fte_hours: [0, null],
+    s_subcon_hours: [0, null],
+    s_total_hours: [0, null],
+    rndPotential: [0, null],
+    s_rnd_adjustment: [0, null],
+    rndFinal: [0, null],
+    s_rd_credits: [0, null],
   });
 
 
@@ -209,18 +229,39 @@ export const ProjectProvider = ({ children }) => {
 
   const triggerProjectClearFilters = () => {
     setProjectFilterState({
-      projectId: [],
       companyId: [],
+      portfolioId: [],
+      accountingYear: [],
+      fiscalYear: [],
+      company: [],
+      project: [],
       spocName: [],
       spocEmail: [],
-      projectNames: [],
-      projectCodes: [],
-      company: "",
-      project: "",
-      totalExpense: [0, null],
-      rndExpense: [0, null],
+      dataGathering: [],
+      projectStatus: [],
+      surveyStatus: [],
+      timesheetStatus: [],
+      fteCostStatus: [],
+      subconCostStatus: [],
+      technicalInterviewStatus: [],
+      technicalSummaryStatus: [],
+      financialSummaryStatus: [],
+      claimsFormstatus: [],
+      finalReviewStatus: [],
+      lastUpdateBy: [],
+      s_fte_cost: [0, null],
+      s_subcon_cost: [0, null],
+      s_total_project_cost: [0, null],
+      s_fte_qre_cost: [0, null],
+      s_subcon_qre_cost: [0, null],
+      s_qre_cost: [0, null],
+      s_fte_hours: [0, null],
+      s_subcon_hours: [0, null],
+      s_total_hours: [0, null],
       rndPotential: [0, null],
-      totalhours: [0, null],
+      s_rnd_adjustment: [0, null],
+      rndFinal: [0, null],
+      s_rd_credits: [0, null],
     });
     setClearProjectFilterTrigger((prev) => !prev);
   };
@@ -359,11 +400,11 @@ export const ProjectProvider = ({ children }) => {
     // setProjectFilterState(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
-
+    //for dropdown filter fields
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
     if (options.spocName || projectFilterState.spocName?.length > 0) { queryParams.append("spocNames", JSON.stringify(options.spocName || projectFilterState.spocName)); }
-    if (options.fiscalYear || projectFilterState.fiscalYear?.length > 0) { queryParams.append("fiscalYear", JSON.stringify(options.fiscalYear || projectFilterState.fiscalYear)); }
+    if (options.fiscalYear || projectFilterState.fiscalYear?.length > 0) { queryParams.append("fiscalYears", JSON.stringify(options.fiscalYear || projectFilterState.fiscalYear)); }
     if (options.spocEmail || projectFilterState.spocEmail?.length > 0) { queryParams.append("spocEmails", JSON.stringify(options.spocEmail || projectFilterState.spocEmail)); }
     if (options.dataGathering || projectFilterState.dataGathering?.length > 0) { queryParams.append("dataGatherings", JSON.stringify(options.dataGathering || projectFilterState.dataGathering)); }
     if (options.projectStatus || projectFilterState.projectStatus?.length > 0) { queryParams.append("projectStatuses", JSON.stringify(options.projectStatus || projectFilterState.projectStatus)); }
@@ -377,10 +418,6 @@ export const ProjectProvider = ({ children }) => {
     if (options.claimsFormstatus || projectFilterState.claimsFormstatus?.length > 0) { queryParams.append("claimsFormStatuses", JSON.stringify(options.claimsFormstatus || projectFilterState.claimsFormstatus)); }
     if (options.finalReviewStatus || projectFilterState.finalReviewStatus?.length > 0) { queryParams.append("finalReviewStatuses", JSON.stringify(options.finalReviewStatus || projectFilterState.finalReviewStatus)); }
     if (options.lastUpdateBy || projectFilterState.lastUpdateBy?.length > 0) { queryParams.append("lastUpdatedBys", JSON.stringify(options.lastUpdateBy || projectFilterState.lastUpdateBy)); }
-    // if (options.minTotalExpense != null && options.minTotalExpense > 0) {queryParams.append("minTotalExpense", options.minTotalExpense);}
-    // if (options.maxTotalExpense != null && options.maxTotalExpense) { queryParams.append("maxTotalExpense", options.maxTotalExpense); }
-    // if (options.minRnDExpense != null && options.minRnDExpense > 0) { queryParams.append("minRnDExpense", options.minRnDExpense); }
-    // if (options.maxRnDExpense != null && options.maxRnDExpense) { queryParams.append("maxRnDExpense", options.maxRnDExpense); }
 
     //numeric value filter filed
     let rndPotential = [];
@@ -402,6 +439,73 @@ export const ProjectProvider = ({ children }) => {
     if (options.minTotalProjectCost != null && options.minTotalProjectCost !== 0) { s_total_project_cost.unshift(Number(options.minTotalProjectCost)); }
     if (options.maxTotalProjectCost != null) { s_total_project_cost.push(Number(options.maxTotalProjectCost)); }
     if (s_total_project_cost?.length > 0 && s_total_project_cost?.length != null) { queryParams.append("totalProjectCosts", JSON.stringify(s_total_project_cost)); }
+
+    let s_fte_qre_cost = [];
+    if (options.minQreFte != null && options.minQreFte !== 0) { s_fte_qre_cost.unshift(Number(options.minQreFte)); }
+    if (options.maxQreFte != null) { s_fte_qre_cost.push(Number(options.maxQreFte)); }
+    if (s_fte_qre_cost?.length > 0 && s_fte_qre_cost?.length != null) { queryParams.append("fteQreCosts", JSON.stringify(s_fte_qre_cost)); }
+
+    let s_subcon_qre_cost = [];
+    if (options.minQreSubcon != null && options.minQreSubcon !== 0) { s_subcon_qre_cost.unshift(Number(options.minQreSubcon)); }
+    if (options.maxQreSubcon != null) { s_subcon_qre_cost.push(Number(options.maxQreSubcon)); }
+    if (s_subcon_qre_cost?.length > 0 && s_subcon_qre_cost?.length != null) { queryParams.append("subconQreCosts", JSON.stringify(s_subcon_qre_cost)); }
+
+    let s_qre_cost = [];
+    if (options.minQreTotal != null && options.minQreTotal !== 0) { s_qre_cost.unshift(Number(options.minQreTotal)); }
+    if (options.maxQreTotal != null) { s_qre_cost.push(Number(options.maxQreTotal)); }
+    if (s_qre_cost?.length > 0 && s_qre_cost?.length != null) { queryParams.append("qreCosts", JSON.stringify(s_qre_cost)); }
+
+    let s_fte_hours = [];
+    if (options.minFteHours != null && options.minFteHours !== 0) { s_fte_hours.unshift(Number(options.minFteHours)); }
+    if (options.maxFteHours != null) { s_fte_hours.push(Number(options.maxFteHours)); }
+    if (s_fte_hours?.length > 0 && s_fte_hours?.length != null) { queryParams.append("FTEhours", JSON.stringify(s_fte_hours)); }
+
+    let s_subcon_hours = [];
+    if (options.minSubconHours != null && options.minSubconHours !== 0) { s_subcon_hours.unshift(Number(options.minSubconHours)); }
+    if (options.maxSubconHours != null) { s_subcon_hours.push(Number(options.maxSubconHours)); }
+    if (s_subcon_hours?.length > 0 && s_subcon_hours?.length != null) { queryParams.append("SubconHours", JSON.stringify(s_subcon_hours)); }
+    ///
+    let s_total_hours = [];
+    if (options.minTotalHours != null && options.minTotalHours !== 0) { s_total_hours.unshift(Number(options.minTotalHours)); }
+    if (options.maxTotalHours != null) { s_total_hours.push(Number(options.maxTotalHours)); }
+    if (s_total_hours?.length > 0 && s_total_hours?.length != null) { queryParams.append("TotalHours", JSON.stringify(s_total_hours)); }
+
+    let s_rnd_adjustment = [];
+    if (options.minRndAdjustment != null && options.minRndAdjustment !== 0) { s_rnd_adjustment.unshift(Number(options.minRndAdjustment)); }
+    if (options.maxRndAdjustment != null) { s_rnd_adjustment.push(Number(options.maxRndAdjustment)); }
+    if (s_rnd_adjustment?.length > 0 && s_rnd_adjustment?.length != null) { queryParams.append("rndAdjustments", JSON.stringify(s_rnd_adjustment)); }
+
+    let rndFinal = [];
+    if (options.minRndFinal != null && options.minRndFinal !== 0) { rndFinal.unshift(Number(options.minRndFinal)); }
+    if (options.maxRndFinal != null) { rndFinal.push(Number(options.maxRndFinal)); }
+    if (rndFinal?.length > 0 && rndFinal?.length != null) { queryParams.append("rndFinals", JSON.stringify(rndFinal)); }
+
+    let s_rd_credits = [];
+    if (options.minRndCredits != null && options.minRndCredits !== 0) { s_rd_credits.unshift(Number(options.minRndCredits)); }
+    if (options.maxRndCredits != null) { s_rd_credits.push(Number(options.maxRndCredits)); }
+    if (s_rd_credits?.length > 0 && s_rd_credits?.length != null) { queryParams.append("rndCredits", JSON.stringify(s_rd_credits)); }
+
+    //date filters
+
+    const surveySentDates = [];
+    if (options.surveySentStartDate || projectFilterState.surveySentStartDate) { surveySentDates.push(options.surveySentStartDate || projectFilterState.surveySentStartDate); }
+    if (options.surveySentEndDate || projectFilterState.surveySentEndDate) { surveySentDates.push(options.surveySentEndDate || projectFilterState.surveySentEndDate); }
+    if (surveySentDates.length > 0 && surveySentDates?.length != null) { queryParams.append("surveySentDates", JSON.stringify(surveySentDates)); }
+
+    const reminderSentDates = [];
+    if (options.surveyReminderStartDate || projectFilterState.surveyReminderStartDate) { reminderSentDates.push(options.surveyReminderStartDate || projectFilterState.surveyReminderStartDate); }
+    if (options.surveyReminderEndDate || projectFilterState.surveyReminderEndDate) { reminderSentDates.push(options.surveyReminderEndDate || projectFilterState.surveyReminderEndDate); }
+    if (reminderSentDates.length > 0 && reminderSentDates?.length != null) { queryParams.append("reminderSentDates", JSON.stringify(reminderSentDates)); }
+
+    const surveyResponseDates = [];
+    if (options.surveyResponseStartDate || projectFilterState.surveyResponseStartDate) { surveyResponseDates.push(options.surveyResponseStartDate || projectFilterState.surveyResponseStartDate); }
+    if (options.surveyResponseEndDate || projectFilterState.surveyResponseEndDate) { surveyResponseDates.push(options.surveyResponseEndDate || projectFilterState.surveyResponseEndDate); }
+    if (surveyResponseDates.length > 0 && surveyResponseDates?.length != null) { queryParams.append("surveyResponseDates", JSON.stringify(surveyResponseDates)); }
+
+    const lastUpdatedDates = [];
+    if (options.lastUpdatedStartDate || projectFilterState.lastUpdatedStartDate) { lastUpdatedDates.push(options.lastUpdatedStartDate || projectFilterState.lastUpdatedStartDate); }
+    if (options.lastUpdatedEndDate || projectFilterState.lastUpdatedEndDate) { lastUpdatedDates.push(options.lastUpdatedEndDate || projectFilterState.lastUpdatedEndDate); }
+    if (lastUpdatedDates.length > 0 && lastUpdatedDates?.length != null) { queryParams.append("lastUpdatedTimestamps", JSON.stringify(lastUpdatedDates)); }
 
     //sort
     if (options?.sortField != null && options?.sortField) {
