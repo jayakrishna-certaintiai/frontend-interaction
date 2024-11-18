@@ -5,6 +5,8 @@ import ProjectTableCell from "../Common/ProjectTableCell";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  borderTop: "1px solid #ddd",
   textAlign: "center",
   py: 0.5,
   fontSize: "12px",
@@ -12,6 +14,8 @@ const cellStyle = {
 const currencyCellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  borderTop: "1px solid #ddd",
   textAlign: "right",
   py: 0.5,
   fontSize: "12px",
@@ -44,7 +48,7 @@ function CompanyProjectsTableBody({ filledRows }) {
         <TableRow key={rowIndex} sx={{ overflowY: "auto" }}>
           <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
           <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-          <TableCell sx={cellStyle}>
+          <TableCell sx={{...cellStyle, textAlign: "left"}}>
             {row?.spocName || ""}
           </TableCell>
           <TableCell sx={currencyCellStyle}>

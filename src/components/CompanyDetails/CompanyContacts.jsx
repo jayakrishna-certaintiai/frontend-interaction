@@ -76,7 +76,7 @@ function CompanyContacts({
   const [filteredRows, setFilteredRows] = useState("");
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [selectedContactNames, setSelectedContactNames] = useState([]);
   const [selectedEmployeeId, setSelectedEmployeeId] = useState([]);
@@ -84,6 +84,13 @@ function CompanyContacts({
   const [selectedEmployeeTitle, setSelectedEmployeeTitle] = useState([]);
   const [selectedEmployementType, setSelectedEmployementType] = useState([]);
   const [filterParams, setFilterParams] = useState([]);
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   useEffect(() => {
     switch (sortField) {
@@ -138,12 +145,12 @@ function CompanyContacts({
   }
 
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   }
 
   const handleFilterClose = () => {
-    setDrawerOpen(false);
+    setFilterPanelOpen(false);
     setFilterPanelOpen(false);
   }
 
@@ -263,7 +270,7 @@ function CompanyContacts({
           />
         </Box>
       </Box>
-      <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+      <Drawer anchor="left" open={filterPanelOpen} onClose={handleFilterClose}
         sx={{
           width: '300px',
           flexShrink: 0,
@@ -275,14 +282,14 @@ function CompanyContacts({
       <Box>
         <TableContainer
           sx={{
-            width: drawerOpen ? "calc(100% - 280px)" : "100%",
+            width: filterPanelOpen ? "calc(100% - 280px)" : "100%",
             overflowX: "auto",
             maxHeight: "50vh",
             flexGrow: 1,
-            marginLeft: drawerOpen ? '280px' : '0',
+            marginLeft: filterPanelOpen ? '280px' : '0',
             // px: 2,
-            borderTopLeftRadius: drawerOpen ? "20px" : "0",
-            borderTopRightRadius: drawerOpen ? "20px" : "0",
+            borderTopLeftRadius: filterPanelOpen ? "20px" : "0",
+            borderTopRightRadius: filterPanelOpen ? "20px" : "0",
             overflow: "hidden",
           }}
         >

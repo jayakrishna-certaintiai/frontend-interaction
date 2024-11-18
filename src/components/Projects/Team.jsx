@@ -99,11 +99,17 @@ function Team({
   const [search, setSearch] = useState("");
   const [filteredRow, setFilteredRows] = useState([]);
   const [filterClicked, setFilterClicked] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   // const [projectSortParams, setProjectSortParams] = useState({ sortField: null, sortOrder: null });
   const { projectFilterState } = useContext(ProjectContext);
 
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   //update data after filter applied
   useEffect(() => {
@@ -157,14 +163,14 @@ function Team({
   };
   const handleFilterClick = () => {
     setFilterClicked(!filterClicked);
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   };
 
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
     setTimeout(() => {
-      setDrawerOpen(false);
+      setFilterPanelOpen(false);
       setFilterClicked(false);
     }, 0);
   };
@@ -247,7 +253,7 @@ function Team({
             </Box>
             <Drawer
               anchor="left"
-              open={drawerOpen}
+              open={filterPanelOpen}
               onClose={handleFilterPanelClose}
               sx={{
                 width: '300px',
@@ -347,7 +353,7 @@ function Team({
       <Box
         sx={{
           flexGrow: 1,
-          marginLeft: drawerOpen ? '300px' : '0',
+          marginLeft: filterPanelOpen ? '300px' : '0',
           px: 2,
         }}
       >

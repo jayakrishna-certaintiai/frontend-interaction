@@ -104,7 +104,6 @@ function CompanyTableStack({
   const [filteredRows, setFilteredRows] = useState([]);
   const { clientFilters, setClientFilters, triggerClientClearFilters, setIsClientFilterApplied } = useContext(ClientContext);
   const [filterClicked, setFilterClicked] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const { clientList } = useContext(FilterListContext);
   const { pinnedObject } = usePinnedData();
@@ -128,6 +127,13 @@ function CompanyTableStack({
       setIsClientFilterApplied(false);
     }
   };
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   let clientOptions;
   useEffect(() => {
@@ -311,14 +317,14 @@ function CompanyTableStack({
 
   const handleFilterClick = () => {
     setFilterClicked(!filterClicked);
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   };
 
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
     setTimeout(() => {
-      setDrawerOpen(false);
+      setFilterPanelOpen(false);
       setFilterClicked(false);
     }, 0);
   };
@@ -347,11 +353,11 @@ function CompanyTableStack({
   };
   return (
     <>
-      {drawerOpen && <div style={styleConstants.overlay} />}
+      {filterPanelOpen && <div style={styleConstants.overlay} />}
 
       <Box
         sx={{
-          opacity: drawerOpen ? 15 : 1,
+          opacity: filterPanelOpen ? 15 : 1,
           transition: 'opacity 0.3s ease-in-out',
         }}
       >
@@ -412,7 +418,7 @@ function CompanyTableStack({
           </Box>
           <Drawer
             anchor="left"
-            open={drawerOpen}
+            open={filterPanelOpen}
             onClose={handleFilterPanelClose}
             sx={{
               width: '300px',
@@ -436,7 +442,7 @@ function CompanyTableStack({
         <Box
           sx={{
             flexGrow: 1,
-            marginLeft: drawerOpen ? '300px' : '0',
+            marginLeft: filterPanelOpen ? '300px' : '0',
           }}
         >
           <TableContainer

@@ -66,7 +66,7 @@ function Cases(page, documentType = "", onApplyFilters) {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [pinStates, setPinStates] = useState({
@@ -74,21 +74,28 @@ function Cases(page, documentType = "", onApplyFilters) {
     "Recently Viewed": false,
   });
 
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
+
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);
-    if (!drawerOpen) {
+    setFilterPanelOpen(!filterPanelOpen);
+    if (!filterPanelOpen) {
       setFilterPanelOpen(true);
     }
   };
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
-    setDrawerOpen(false);
-  };
-  const handleFilterClose = () => {
     setFilterPanelOpen(false);
   };
+  // const handleFilterClose = () => {
+  //   setFilterPanelOpen(false);
+  // };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -325,7 +332,7 @@ function Cases(page, documentType = "", onApplyFilters) {
               </Box>
               <Drawer
                 anchor="left"
-                open={drawerOpen}
+                open={filterPanelOpen}
                 onClose={handleFilterPanelClose}
                 sx={{
                   width: '300px',
@@ -348,7 +355,7 @@ function Cases(page, documentType = "", onApplyFilters) {
             <Box
               sx={{
                 flexGrow: 1,
-                marginLeft: drawerOpen ? '300px' : '0',
+                marginLeft: filterPanelOpen ? '300px' : '0',
               }}
             >
               <TableContainer sx={{

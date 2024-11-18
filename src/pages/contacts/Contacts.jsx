@@ -90,7 +90,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
 
@@ -124,6 +124,13 @@ function Contacts(page, documentType = "", onApplyFilters) {
     employeeTitles: contactFilterState.employeeTitles,
     phones: contactFilterState.phones,
   };
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   useEffect(() => {
     setCurrentState(
@@ -450,15 +457,15 @@ function Contacts(page, documentType = "", onApplyFilters) {
   };
 
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);  // Only manage the drawer's open/close state here
-    if (!drawerOpen) {
+    setFilterPanelOpen(!filterPanelOpen);  // Only manage the drawer's open/close state here
+    if (!filterPanelOpen) {
       setFilterPanelOpen(true);  // Ensure the filter panel is opened when the drawer is opened
     }
   };
 
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
-    setDrawerOpen(false);  // Always close the drawer when the filter panel is closed
+    setFilterPanelOpen(false);  // Always close the drawer when the filter panel is closed
   };
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
@@ -580,7 +587,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
               </Box>
               <Drawer
                 anchor="left"
-                open={drawerOpen}
+                open={filterPanelOpen}
                 onClose={handleFilterPanelClose}
                 sx={{
                   width: '300px',
@@ -604,7 +611,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
             <Box
               sx={{
                 flexGrow: 1,
-                marginLeft: drawerOpen ? '300px' : '0',
+                marginLeft: filterPanelOpen ? '300px' : '0',
               }}
             >
               {selectedTab === "All Employees" && (
