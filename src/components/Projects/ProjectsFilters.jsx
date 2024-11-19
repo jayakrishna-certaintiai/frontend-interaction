@@ -177,6 +177,9 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
   const [surveyStatus, setSurveyStatus] = useState(projectFilterState.surveyStatus);
   const [surveyStatusList, setSurveyStatusList] = useState([]);
   const [showSurveyStatus, setShowSurveyStatus] = useState(false);
+  const [interactionStatus, setInteractionStatus] = useState(projectFilterState.s_interaction_status);
+  const [interactionStatusList, setInteractionStatusList] = useState([]);
+  const [showInteractionStatus, setShowInteractionStatus] = useState(false);
   const [fiscalYear, setAccYear] = useState(projectFilterState.fiscalYear);
   const [accountingYearList, setAccountingYearList] = useState([]);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
@@ -243,6 +246,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     { label: 'Data Gathering' },
     { label: 'Project Status' },
     { label: 'Survey Status' },
+    { label: 'Interaction Status' },
     { label: 'Timesheet Status' },
     { label: 'Cost Status - Employee' },
     { label: 'Cost Status - Sub-Con' },
@@ -463,6 +467,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     const updateDataGatheringId = dataGatheringList?.find((proj) => proj?.name === dataGathering)?.dataGatheringId;
     const updateProjectStatusId = projectStatusList?.find((proj) => proj?.name === projectStatus)?.projectStatusId;
     const updateSurveyStatusId = surveyStatusList?.find((proj) => proj?.name === surveyStatus)?.surveyStatusId;
+    const updateInteractionStatusId = interactionStatusList?.find((proj) => proj?.name === interactionStatus)?.interactionStatusId;
     const updatedTimesheetStatusId = timesheetStatusList?.find((proj) => proj?.name === timesheetStatus)?.timesheetStatusId;
     const updatedfteCostStatusId = fteCostStatusList?.find((proj) => proj?.name === fteCostStatus)?.fteCostStatusId;
     const updatedSubconCostStatusId = subconCostStatusList?.find((proj) => proj?.name === subconCostStatus)?.subconCostStatusId;
@@ -489,6 +494,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       projectStatus,
       surveyStatusId: [updateSurveyStatusId],
       surveyStatus,
+      interactionStatusId: [updateInteractionStatusId],
+      interactionStatus,
       timesheetStatusId: [updatedTimesheetStatusId],
       timesheetStatus,
       fteCostStatusId: [updatedfteCostStatusId],
@@ -519,7 +526,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
   }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, fiscalYear, dataGathering, dataGatheringList, projectStatus, projectStatusList, surveyStatus, surveyStatusList,
     timesheetStatus, timesheetStatusList, fteCostStatus, fteCostStatusList, subconCostStatus, subconCostStatusList, technicalInterviewStatus, technicalInterviewStatusList, technicalSummaryStatus,
     technicalSummaryStatusList, financialSummaryStatus, financialSummaryStatusList, claimsFormstatus, claimsFormstatusList, finalReviewStatus, finalReviewStatusList, lastUpdateBy, lastUpdateByList,
-    surveySentStartDate, surveySentEndDate, surveyReminderStartDate, surveyReminderEndDate, surveyResponseStartDate, surveyReminderEndDate, lastUpdatedStartDate, lastUpdatedEndDate,
+    surveySentStartDate, surveySentEndDate, surveyReminderStartDate, surveyReminderEndDate, surveyResponseStartDate, surveyReminderEndDate, lastUpdatedStartDate, lastUpdatedEndDate, interactionStatus, interactionStatusList,
   ]);
 
   const fetchProjectsList = async () => {
@@ -534,6 +541,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       setDataGatheringList(data?.s_data_gathering || []);
       setProjectStatusList(data?.s_project_status || []);
       setSurveyStatusList(data?.surveyStatuses || []);
+      setInteractionStatusList(data?.s_interaction_status || []);
       setTimesheetStatusList(data?.s_timesheet_status || []);
       setFteCostStatusList(data?.s_fte_cost_status || []);
       setSubconCostStatusList(data?.s_subcon_cost_status || []);
@@ -561,6 +569,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       setDataGathering([]);
       setProjectStatus([]);
       setSurveyStatus([]);
+      setInteractionStatus([]);
       setTimesheetStatus([]);
       setFteCostStatus([]);
       setSubconCostStatus([]);
@@ -580,6 +589,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
         dataGathering: [],
         projectStatus: [],
         surveyStatus: [],
+        interactionStatus: [],
         timesheetStatus: [],
         fteCostStatus: [],
         subconCostStatus: [],
@@ -622,6 +632,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       setShowDataGathering(false);
       setShowProjectStatus(false);
       setShowSurveyStatus(false);
+      setShowInteractionStatus(false);
       setShowTimesheetStatus(false);
       setShowFteCostStatus(false);
       setShowSubconCostStatus(false);
@@ -647,6 +658,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     setDataGathering([]);
     setProjectStatus([]);
     setSurveyStatus([]);
+    setInteractionStatus([]);
     setTimesheetStatus([]);
     setFteCostStatus([]);
     setSubconCostStatus([]);
@@ -678,6 +690,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       dataGathering: [],
       projectStatus: [],
       surveyStatus: [],
+      interactionStatus: [],
       timesheetStatus: [],
       fteCostStatus: [],
       subconCostStatus: [],
@@ -738,6 +751,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     setShowSurveyReminderDate(false);
     setShowSurveyResponseDate(false);
     setShowLastUpdatedDate(false);
+    setShowInteractionStatus(false);
   };
 
   const applyFilters = () => {
@@ -749,6 +763,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       ...(dataGathering?.length > 0 && { dataGathering }),
       ...(projectStatus?.length > 0 && { projectStatus }),
       ...(surveyStatus?.length > 0 && { surveyStatus }),
+      ...(interactionStatus?.length > 0 && { interactionStatus }),
       ...(timesheetStatus?.length > 0 && { timesheetStatus }),
       ...(fteCostStatus?.length > 0 && { fteCostStatus }),
       ...(subconCostStatus?.length > 0 && { subconCostStatus }),
@@ -822,6 +837,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
 
     // localStorage.setItem("projectFilters", JSON.stringify(filters));
     fetchProjects(filters);
+    console.log("ffffff", filters);
   };
 
   const handleDateChange = (type, field) => (event) => {
@@ -852,14 +868,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       }
     }
   };
-
-  // const updateFilters = (newFilters) => {
-  //   setProjectFilterState(newFilters);
-  //   const count = countActiveFilters(newFilters);
-  //   setActiveFilterCount(count);
-
-  //   localStorage.setItem("projectFilters", JSON.stringify(newFilters));
-  // };
 
   return (
     <Drawer
@@ -935,59 +943,61 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                             ? showProjectStatus
                                             : field.label === "Survey Status"
                                               ? showSurveyStatus
-                                              : field.label === "Timesheet Status"
-                                                ? showTimesheetStatus
-                                                : field.label === "Cost Status - Employee"
-                                                  ? showFteCostStatus
-                                                  : field.label === "Cost Status - Sub-Con"
-                                                    ? showSubconCostStatus
-                                                    : field.label === "Technical Interview Status"
-                                                      ? showTechnicalInterviewStatus
-                                                      : field.label === "Technical Summary Status"
-                                                        ? showTechnicalSummaryStatus
-                                                        : field.label === "Financial Summary Status"
-                                                          ? showFinancialSummaryStatus
-                                                          : field.label === "Claims Form Status"
-                                                            ? showClaimsFormstatus
-                                                            : field.label === "Final Review Status"
-                                                              ? showFinalReviewStatus
-                                                              : field.label === "Last Updated By"
-                                                                ? showLastUpdateBy
-                                                                : field.label === "FTE Cost"
-                                                                  ? showFteCost
-                                                                  : field.label === "Subcon Cost"
-                                                                    ? showSubconCost
-                                                                    : field.label === "Total Project Cost"
-                                                                      ? showTotalProjectCost
-                                                                      : field.label === "QRE FTE"
-                                                                        ? showQreFte
-                                                                        : field.label === "QRE Subcon"
-                                                                          ? showQreSubcon
-                                                                          : field.label === "Total QRE"
-                                                                            ? showQreTotal
-                                                                            : field.label === "Project Hours - FTE"
-                                                                              ? showFteHours
-                                                                              : field.label === "Project Hours - Sub-Con"
-                                                                                ? showSubconHours
-                                                                                : field.label === "Project Hours - Total"
-                                                                                  ? showTotalHours
-                                                                                  : field.label === "R&D (%) - Potential"
-                                                                                    ? showRnDPotential
-                                                                                    : field.label === "R&D (%) - Adjustment"
-                                                                                      ? showRndAdjustment
-                                                                                      : field.label === "R&D (%) - Final"
-                                                                                        ? showRndFinal
-                                                                                        : field.label === "R&D Credits"
-                                                                                          ? showRndCredits
-                                                                                          : field.label === "Survey-Sent Date"
-                                                                                            ? showSurveySentDate
-                                                                                            : field.label === "Survey-Reminder Sent Date"
-                                                                                              ? showSurveyReminderDate
-                                                                                              : field.label === "Survey-Response Date"
-                                                                                                ? showSurveyResponseDate
-                                                                                                : field.label === "Last Updated Date"
-                                                                                                  ? showLastUpdatedDate
-                                                                                                  : false
+                                              : field.label === "Interaction Status"
+                                                ? showInteractionStatus
+                                                : field.label === "Timesheet Status"
+                                                  ? showTimesheetStatus
+                                                  : field.label === "Cost Status - Employee"
+                                                    ? showFteCostStatus
+                                                    : field.label === "Cost Status - Sub-Con"
+                                                      ? showSubconCostStatus
+                                                      : field.label === "Technical Interview Status"
+                                                        ? showTechnicalInterviewStatus
+                                                        : field.label === "Technical Summary Status"
+                                                          ? showTechnicalSummaryStatus
+                                                          : field.label === "Financial Summary Status"
+                                                            ? showFinancialSummaryStatus
+                                                            : field.label === "Claims Form Status"
+                                                              ? showClaimsFormstatus
+                                                              : field.label === "Final Review Status"
+                                                                ? showFinalReviewStatus
+                                                                : field.label === "Last Updated By"
+                                                                  ? showLastUpdateBy
+                                                                  : field.label === "FTE Cost"
+                                                                    ? showFteCost
+                                                                    : field.label === "Subcon Cost"
+                                                                      ? showSubconCost
+                                                                      : field.label === "Total Project Cost"
+                                                                        ? showTotalProjectCost
+                                                                        : field.label === "QRE FTE"
+                                                                          ? showQreFte
+                                                                          : field.label === "QRE Subcon"
+                                                                            ? showQreSubcon
+                                                                            : field.label === "Total QRE"
+                                                                              ? showQreTotal
+                                                                              : field.label === "Project Hours - FTE"
+                                                                                ? showFteHours
+                                                                                : field.label === "Project Hours - Sub-Con"
+                                                                                  ? showSubconHours
+                                                                                  : field.label === "Project Hours - Total"
+                                                                                    ? showTotalHours
+                                                                                    : field.label === "R&D (%) - Potential"
+                                                                                      ? showRnDPotential
+                                                                                      : field.label === "R&D (%) - Adjustment"
+                                                                                        ? showRndAdjustment
+                                                                                        : field.label === "R&D (%) - Final"
+                                                                                          ? showRndFinal
+                                                                                          : field.label === "R&D Credits"
+                                                                                            ? showRndCredits
+                                                                                            : field.label === "Survey-Sent Date"
+                                                                                              ? showSurveySentDate
+                                                                                              : field.label === "Survey-Reminder Sent Date"
+                                                                                                ? showSurveyReminderDate
+                                                                                                : field.label === "Survey-Response Date"
+                                                                                                  ? showSurveyResponseDate
+                                                                                                  : field.label === "Last Updated Date"
+                                                                                                    ? showLastUpdatedDate
+                                                                                                    : false
                               }
                               onChange={(e) => {
                                 if (field.label === "Account") {
@@ -1038,6 +1048,14 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                   } else {
                                     setShowSurveyStatus(false);
                                     setSurveyStatus([]);
+                                  }
+                                }
+                                else if (field.label === "Interaction Status") {
+                                  if (e.target.checked) {
+                                    setShowInteractionStatus(true);
+                                  } else {
+                                    setShowInteractionStatus(false);
+                                    setInteractionStatus([]);
                                   }
                                 }
                                 else if (field.label === "Timesheet Status") {
@@ -1347,6 +1365,15 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             status={surveyStatus}
                             statusList={surveyStatusList}
                             setStatus={setSurveyStatus}
+                          />
+                        </Collapse>
+                      )}
+                      {field.label === 'Interaction Status' && (
+                        <Collapse in={showInteractionStatus}>
+                          <AllStatusSelect
+                            status={interactionStatus}
+                            statusList={interactionStatusList}
+                            setStatus={setInteractionStatus}
                           />
                         </Collapse>
                       )}

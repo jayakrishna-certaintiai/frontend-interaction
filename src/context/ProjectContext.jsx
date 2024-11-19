@@ -5,6 +5,7 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
+import { intersection } from "lodash";
 
 export const ProjectContext = createContext();
 
@@ -25,6 +26,7 @@ export const ProjectProvider = ({ children }) => {
     dataGathering: [],
     projectStatus: [],
     surveyStatus: [],
+    intersectionStatus: [],
     timesheetStatus: [],
     fteCostStatus: [],
     subconCostStatus: [],
@@ -123,6 +125,9 @@ export const ProjectProvider = ({ children }) => {
         break;
       case "Survey - Status":
         sortField = "surveyStatus";
+        break;
+      case "interaction - Status":
+        sortField = "s_interaction_status";
         break;
       case "Project Cost - FTE":
         sortField = "s_fte_cost";
@@ -237,6 +242,7 @@ export const ProjectProvider = ({ children }) => {
       dataGathering: [],
       projectStatus: [],
       surveyStatus: [],
+      intersectionStatus: [],
       timesheetStatus: [],
       fteCostStatus: [],
       subconCostStatus: [],
@@ -407,6 +413,7 @@ export const ProjectProvider = ({ children }) => {
     if (options.dataGathering || projectFilterState.dataGathering?.length > 0) { queryParams.append("dataGatherings", JSON.stringify(options.dataGathering || projectFilterState.dataGathering)); }
     if (options.projectStatus || projectFilterState.projectStatus?.length > 0) { queryParams.append("projectStatuses", JSON.stringify(options.projectStatus || projectFilterState.projectStatus)); }
     if (options.surveyStatus || projectFilterState.surveyStatus?.length > 0) { queryParams.append("surveyStatuses", JSON.stringify(options.surveyStatus || projectFilterState.surveyStatus)); }
+    if (options.interactionStatus || projectFilterState.interactionStatus?.length > 0) { queryParams.append("interactionStatuses", JSON.stringify(options.interactionStatus || projectFilterState.interactionStatus)); }
     if (options.timesheetStatus || projectFilterState.timesheetStatus?.length > 0) { queryParams.append("timesheetStatuses", JSON.stringify(options.timesheetStatus || projectFilterState.timesheetStatus)); }
     if (options.fteCostStatus || projectFilterState.fteCostStatus?.length > 0) { queryParams.append("fteCostStatuses", JSON.stringify(options.fteCostStatus || projectFilterState.fteCostStatus)); }
     if (options.subconCostStatus || projectFilterState.subconCostStatus?.length > 0) { queryParams.append("subconCostStatuses", JSON.stringify(options.subconCostStatus || projectFilterState.subconCostStatus)); }
