@@ -117,23 +117,26 @@ function Projects() {
   useEffect(() => {
     if (selectedTab === "Uploaded Sheets") {
       fetchProjectsSheets();
-
     } else if (selectedTab === "All Projects") {
       const queryParams = new URLSearchParams(location.search);
       const companyId = queryParams.get('companyId');
 
-      const options = { companyId: [companyId] }
-      if (companyId) {
-        fetchProjects(options);
-        fetchDropdown(options);
-      } else {
-        fetchProjects();
-        fetchDropdown();
+      let options = {};
+      const savedFilters = localStorage.getItem("projectFilters");
+      if (savedFilters) {
+        options = JSON.parse(savedFilters);
+      } else if (companyId) {
+        options = { companyId: [companyId] };
+      }
+      fetchProjects(options);
+      fetchDropdown(options);
+
+      if (!savedFilters) {
         fetchProjectsSheets();
       }
     }
+  }, [Authorization_header, selectedTab]);
 
-  }, [Authorization_header, selectedTab])
 
   useEffect(() => {
     fetchProjectKPIData();

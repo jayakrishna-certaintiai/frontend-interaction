@@ -1,4 +1,5 @@
-import { Accordion, Drawer, InputAdornment, InputBase } from "@mui/material";
+import { CheckBox } from "@mui/icons-material";
+import { Accordion, Drawer, FormControlLabel, InputAdornment, InputBase } from "@mui/material";
 import { useEffect, useState } from "react";
 
 const styles = {
@@ -117,13 +118,31 @@ const styles = {
     },
 };
 
-const filterFields = [{ label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Cost" }, { label: "Rnd Potential" }, { label: "Rnd Hours" }, { label: "Rnd Cost" }];
+const filterFields = [{ label: "Team Member Ids" }, { label: "Employee Ids" }, { label: "Company" }, { label: "Employee" }, { label: "Employeement Type" }, { label: "Employee Titles" }, { label: "Project Ids" }, { label: "Project Codes" }, { label: "Projects" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Cost" }, { label: "Rnd Potential" }, { label: "Rnd Hours" }, { label: "Rnd Cost" }];
 
 function TeamFilter({ open, handleClose, onApplyFilters }) {
-    // const [company, setCompany] = useState(projectFilterState.company);
+    const [teamMemberIds, setTeamMemberIds] = useState([]);
+    const [showTeamMemberIds, setShowTeamMemberIds] = useState(false);
+    const [employeeIds, setEmployeeIds] = useState([]);
+    const [showEmployeeIds, setShowEmployeeIds] = useState(false);
+    // const [companyList, setCompanyList] = useState([]);
     // const [showCompany, setShowCompany] = useState(false);
-    // const [projectList, setProjectList] = useState([]);
-    // const [showProject, setShowProject] = useState(false);
+    const [companyIds, setCompanyIds] = useState([]);
+    const [showCompanyIds, setShowCompanyIds] = useState(false);
+    const [names, setNames] = useState([]);
+    const [showNames, setShowNames] = useState(false);
+    const [employementTypes, setEmployementTypes] = useState([]);
+    const [showEmployementTypes, setShowEmployementTypes] = useState(false);
+    const [employeeTitles, setEmployeeTitles] = useState([]);
+    const [showEmployeeTitles, setShowEmployeeTitle] = useState(false);
+    const [companyNames, setCompanyNames] = useState([]);
+    const [showCompanyNames, setShowCompanyNames] = useState(false);
+    const [projectIds, setProjectIds] = useState([]);
+    const [showProjectIds, setShowProjectIds] = useState(false);
+    const [projectCodes, setProjectCodes] = useState([]);
+    const [showProjectCodes, setShowProjectCodes] = useState(false);
+    const [projectNames, setProjectNames] = useState([]);
+    const [showProjectNames, setShowProjectNames] = useState(false);
     const [hourlyRate, setHourlyRate] = useState({ min: null, max: null });
     const [showHourlyRate, setShowHourlyRate] = useState(false);
     const [totalHours, setTotalHours] = useState({ min: null, max: null });
@@ -148,9 +167,9 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
             const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
-            setCompany(data?.companyIds || []);
-            setSpocNameList(data?.spocNames || []);
-            setSpocEmailList(data?.spocEmails || []);
+            // setCompany(data?.companyIds || []);
+            // setSpocNameList(data?.spocNames || []);
+            // setSpocEmailList(data?.spocEmails || []);
         } catch (error) {
             console.error(error);
         }
@@ -182,7 +201,7 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
         if (open) {
             document.body.style.overflow = "hidden";
         } else {
-            document.body.style.overflow = "auto";
+            document.body.style.overflow = "";
         }
     }, [open]);
 
@@ -221,23 +240,155 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
                     />
                 </Box>
                 <Box sx={styles.accordion}>
-                <Accordion
-            sx={{
-              height: "100%",
-              overflow: 'auto',
-              backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
-              '&:hover': { backgroundColor: '#FFFFFF' },
-              boxShadow: 'none',
-              borderRadius: "20px",
-            }}
-            expanded={isAccordionOpen}
-          >
-            <AccordionDetails sx={styles.accordionDetails}>
-                <Box>
-                    
-                </Box>
-            </AccordionDetails>
-          </Accordion>
+                    <Accordion
+                        sx={{
+                            height: "100%",
+                            overflow: 'auto',
+                            backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
+                            '&:hover': { backgroundColor: '#FFFFFF' },
+                            boxShadow: 'none',
+                            borderRadius: "20px",
+                        }}
+                        expanded={isAccordionOpen}
+                    >
+                        <AccordionDetails sx={styles.accordionDetails}>
+                            <Box>
+                                {filterFields.filter(field => field.label.toLowerCase().includes(searchTerm))
+                                    .map((field, index) => (
+                                        <Box key={index}>
+                                            <FormControlLabel
+                                                control={
+                                                    <>
+                                                        <CheckBox
+                                                            checked={
+                                                                field.label === "Team Member Ids" ? showTeamMemberIds :
+                                                                    field.label === "Employee Ids" ? showEmployeeIds :
+                                                                        field.label === "Company" ? showCompanyNames :
+                                                                            field.label === "Employee" ? showNames :
+                                                                                field.label === "Employeement Type" ? showEmployementTypes :
+                                                                                    field.label === "Employee Titles" ? showEmployeeTitles :
+                                                                                        field.label === "Project Ids" ? showProjectIds :
+                                                                                            field.label === "Project Codes" ? showProjectCodes :
+                                                                                                field.label === "Projects" ? showProjectNames :
+                                                                                                    field.label === "Hourly Rate" ? showHourlyRate :
+                                                                                                        field.label === "Total Hours" ? showTotalHours :
+                                                                                                            field.label === "Total Cost" ? showTotalCost :
+                                                                                                                field.label === "Rnd Potential" ? showRnd :
+                                                                                                                    field.label === "Rnd Hours" ? showRndHours :
+                                                                                                                        field.label === "Rnd Cost" ? showRndCost :
+                                                                                                                            false
+                                                            }
+                                                            onChange={e => {
+                                                                if (field.label === "Team Member Ids") {
+                                                                    if (e.target.checked) setShowTeamMemberIds(true);
+                                                                    else {
+                                                                        setShowTeamMemberIds(false);
+                                                                        setTeamMemberIds([]);
+                                                                    }
+                                                                } else if (field.label === "Employee Ids") {
+                                                                    if (e.target.checked) setShowEmployeeIds(true);
+                                                                    else {
+                                                                        setShowEmployeeIds(false);
+                                                                        setEmployeeIds([]);
+                                                                    }
+                                                                } else if (field.label === "Company") {
+                                                                    if (e.target.checked) setShowCompanyNames(true);
+                                                                    else {
+                                                                        setShowCompanyNames(false);
+                                                                        setCompanyNames([]);
+                                                                    }
+                                                                } else if (field.label === "Employee") {
+                                                                    if (e.target.checked) setShowNames(true);
+                                                                    else {
+                                                                        setShowNames(false);
+                                                                        setNames([]);
+                                                                    }
+                                                                } else if (field.label === "Employeement Type") {
+                                                                    if (e.target.checked) setShowEmployementTypes(true);
+                                                                    else {
+                                                                        setShowEmployementTypes(false);
+                                                                        setEmployementTypes([]);
+                                                                    }
+                                                                } else if (field.label === "Employee Titles") {
+                                                                    if (e.target.checked) setShowEmployeeTitle(true);
+                                                                    else {
+                                                                        setShowEmployeeTitle(false);
+                                                                        setEmployeeTitles([]);
+                                                                    }
+                                                                } else if (field.label === "Project Ids") {
+                                                                    if (e.target.checked) setShowProjectIds(true);
+                                                                    else {
+                                                                        setShowProjectIds(false);
+                                                                        setProjectIds([]);
+                                                                    }
+                                                                } else if (field.label === "Project Codes") {
+                                                                    if (e.target.checked) setShowProjectCodes(true);
+                                                                    else {
+                                                                        setShowProjectCodes(false);
+                                                                        setProjectCodes([]);
+                                                                    }
+                                                                } else if (field.label === "Projects") {
+                                                                    if (e.target.checked) setShowProjectNames(true);
+                                                                    else {
+                                                                        setShowProjectNames(false);
+                                                                        setProjectNames([]);
+                                                                    }
+                                                                } else if (field.label === "Hourly Rate") {
+                                                                    if (e.target.checked) setShowHourlyRate(true);
+                                                                    else {
+                                                                        setShowHourlyRate(false);
+                                                                        setHourlyRate({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Total Hours") {
+                                                                    if (e.target.checked) setShowTotalHours(true);
+                                                                    else {
+                                                                        setShowHourlyRate(false);
+                                                                        setHourlyRate({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Total Cost") {
+                                                                    if (e.target.checked) setShowTotalCost(true);
+                                                                    else {
+                                                                        setShowTotalCost(false);
+                                                                        setTotalCost({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Rnd Potential") {
+                                                                    if (e.target.checked) setShowRnd(true);
+                                                                    else {
+                                                                        setShowRnd(false);
+                                                                        setRndPotential({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Rnd Hours") {
+                                                                    if (e.target.checked) setShowRndHours(true);
+                                                                    else {
+                                                                        setShowRndHours(false);
+                                                                        setRndHours({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Rnd Cost") {
+                                                                    if (e.target.checked) setShowRndCost(true);
+                                                                    else {
+                                                                        setShowRndCost(false);
+                                                                        setRndCost({ min: null, max: null });
+                                                                    }
+                                                                }
+                                                            }}
+                                                            sx={{
+                                                                "&.Mui-checked": {
+                                                                    color: "#00A398",
+                                                                },
+                                                                "& .MuiSvgIcon-root": {
+                                                                    fontSize: 20,
+                                                                },
+                                                            }}
+                                                        />
+                                                    </>
+                                                }
+                                                label={field.label}
+                                            />
+                                        </Box>
+                                    ))}
+                            </Box>
+                        </AccordionDetails>
+                    </Accordion>
                 </Box>
             </Box>
         </Drawer>

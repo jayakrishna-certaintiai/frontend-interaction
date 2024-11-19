@@ -41,7 +41,7 @@ function MiniTimesheetTableBody({ filledRows, rowsPerPage }) {
             </TableCell> */}
             <TableCell
               sx={{
-                ...cellStyle,
+                ...cellStyle, textAlign: "left",
                 color:
                   row?.status === "Pending" ? "#FD5707" : "#404040",
               }}

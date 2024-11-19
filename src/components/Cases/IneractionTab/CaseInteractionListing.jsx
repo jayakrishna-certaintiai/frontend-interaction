@@ -98,7 +98,6 @@ const styleConstants = {
 
 const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
     const {
-
         caseFilterState,
         setCaseFilterState,
         triggerCaseClearFilters,
@@ -118,12 +117,19 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     const [interactionPurpose, setInteractionPurpose] = useState(null);
     const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
     const [filterClicked, setFilterClicked] = useState(false);
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [page, setPage] = React.useState(0);
     const [interactionSortParams, setInteractionSortParams] = useState({ sortField: null, sortOrder: null });
     const UpdatePurposeRef = useRef();
     UpdatePurposeRef.current = "Interactions"
+
+    useEffect(() => {
+        document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [filterPanelOpen]);
 
     function capitalizeFirstLetter(str) {
         if (!str) return str;
@@ -447,14 +453,14 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
     const handleFilterClick = () => {
         setFilterClicked(!filterClicked);
-        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
         setFilterPanelOpen(!filterPanelOpen);
     };
 
     const handleFilterPanelClose = () => {
         setFilterPanelOpen(false);
         setTimeout(() => {
-            setDrawerOpen(false);
+            setFilterPanelOpen(false);
             setFilterClicked(false);
         }, 0);
     };
@@ -532,7 +538,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                     <InputLabel sx={styles.label}>Project Interaction</InputLabel>
                     <Drawer
                         anchor="left"
-                        open={drawerOpen}
+                        open={filterPanelOpen}
                         onClose={handleFilterPanelClose}
                         sx={{
                             width: '300px',
@@ -602,7 +608,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                 <Box
                     sx={{
                         flexGrow: 1,
-                        marginLeft: drawerOpen ? '300px' : '0',
+                        marginLeft: filterPanelOpen ? '300px' : '0',
                         px: 2,
                     }}
                 >

@@ -6,8 +6,8 @@ import ProjectTableCell from "../Common/ProjectTableCell";
 const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
-  textAlign: "center",
-  py: 0.5,
+  textAlign: "left",
+  py: 1,
   fontSize: "12px",
 };
 

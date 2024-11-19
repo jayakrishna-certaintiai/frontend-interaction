@@ -54,7 +54,7 @@ function PanelTableBody({ filledRows }) {
                 ""
               )}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", }}>
+            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
               {row?.projectId ? (
                 <Tooltip title={row?.projectId?.length > 15 ? row?.projectId : ''}>
                   <span>{row?.projectId?.length > 15 ? `${row?.projectId?.substring(0, 15)}...` : row?.projectName}</span>
@@ -81,7 +81,7 @@ function PanelTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {formattedDateOnly(row?.taskDate) || ""}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.name}</TableCell>
+            <TableCell sx={{...cellStyle, textAlign: "left"}}>{row?.name}</TableCell>
             {/* <TableCell sx={cellStyle}>
               {row?.taskClassification || ""}
             </TableCell> */}

@@ -202,47 +202,51 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
 
     useEffect(() => {
         if (open) {
-            document.body.style.overflow = "hidden";
+            document.body.style.overflow = "hidden"; 
         } else {
-            document.body.style.overflow = "auto";
+            document.body.style.overflow = ""; 
         }
+        return () => {
+            document.body.style.overflow = "";
+        };
     }, [open]);
-    const handleFilterChange = ({ field, scale }) => (event, newValue) => {
-        const value = newValue ?? event.target.value;
 
-        if (value < 0) {
-            setPositiveNumberError("Only positive num.");
-        } else {
-            setPositiveNumberError("");
-        }
-        setCaseFilterState((prev) => {
-            if (scale === "min" || scale === "max") {
-                const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
-                updatedField[scale === "min" ? 0 : 1] = value;
+    // const handleFilterChange = ({ field, scale }) => (event, newValue) => {
+    //     const value = newValue ?? event.target.value;
 
-                // Validation for min and max
-                const minValue = parseFloat(updatedField[0]);
-                const maxValue = parseFloat(updatedField[1]);
+    //     if (value < 0) {
+    //         setPositiveNumberError("Only positive num.");
+    //     } else {
+    //         setPositiveNumberError("");
+    //     }
+    //     setCaseFilterState((prev) => {
+    //         if (scale === "min" || scale === "max") {
+    //             const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
+    //             updatedField[scale === "min" ? 0 : 1] = value;
 
-                if (minValue && maxValue && minValue > maxValue) {
-                    setProjectsCountError("Max should be greater than Min");
-                } else {
-                    setProjectsCountError('');
-                }
+    //             // Validation for min and max
+    //             const minValue = parseFloat(updatedField[0]);
+    //             const maxValue = parseFloat(updatedField[1]);
 
-                return {
-                    ...prev,
-                    [field]: updatedField
-                };
-            } else {
-                return {
-                    ...prev,
-                    [field]: value
-                };
-            }
-        });
+    //             if (minValue && maxValue && minValue > maxValue) {
+    //                 setProjectsCountError("Max should be greater than Min");
+    //             } else {
+    //                 setProjectsCountError('');
+    //             }
 
-    };
+    //             return {
+    //                 ...prev,
+    //                 [field]: updatedField
+    //             };
+    //         } else {
+    //             return {
+    //                 ...prev,
+    //                 [field]: value
+    //             };
+    //         }
+    //     });
+
+    // };
     useEffect(() => {
         setCaseFilterState({
             ...caseFilterState,
@@ -357,17 +361,6 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
 
         getAllCases(filters);
     };
-    //  <CompanySelector
-    //             clients={clientData}
-    //             company={company}
-    //             setCompany={setCompany}
-    //         />
-    //         <CountrySelect
-    //             countryName={countryName}
-    //             billingCountryList={billingCountryList}
-    //             setCountryName={setCountryName}
-    //         />
-
     return (
         <Drawer
             anchor="left"
@@ -507,11 +500,6 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
                         color={styles.clearButton.color}
                         onClick={clearFilters}
                     />
-                    {/* <ActionButton
-              label="Cancel"
-              color="#9F9F9F"
-              onClick={handleClose}
-            /> */}
                     <ActionButton
                         label="Apply"
                         color={styles.applyButton.color}
