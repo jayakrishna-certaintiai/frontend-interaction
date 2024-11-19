@@ -2067,6 +2067,11 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                               }}
                             />
                           </Box>
+                          {surveySentStartDate && surveySentEndDate && new Date(surveySentEndDate) < new Date(surveySentStartDate) && (
+                            <Box color="error.main" mt={1} ml={-1}>
+                              End date cannot be earlier than start date.
+                            </Box>
+                          )}
                         </Collapse>
                       )}
                       {field.label === 'Survey-Reminder Sent Date' && (
@@ -2095,6 +2100,11 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                               }}
                             />
                           </Box>
+                          {surveyReminderStartDate && surveyReminderEndDate && new Date(surveyReminderEndDate) < new Date(surveyReminderStartDate) && (
+                            <Box color="error.main" mt={1} ml={-1}>
+                              End date cannot be earlier than start date.
+                            </Box>
+                          )}
                         </Collapse>
                       )}
                       {field.label === 'Survey-Response Date' && (
@@ -2123,6 +2133,11 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                               }}
                             />
                           </Box>
+                          {surveyResponseStartDate && surveyResponseEndDate && new Date(surveyResponseEndDate) < new Date(surveyResponseStartDate) && (
+                            <Box color="error.main" mt={1} ml={-1}>
+                              End date cannot be earlier than start date.
+                            </Box>
+                          )}
                         </Collapse>
                       )}
                       {field.label === 'Last Updated Date' && (
@@ -2151,6 +2166,11 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                               }}
                             />
                           </Box>
+                          {lastUpdatedStartDate && lastUpdatedEndDate && new Date(lastUpdatedEndDate) < new Date(lastUpdatedStartDate) && (
+                            <Box color="error.main" mt={1} ml={-1}>
+                              End date cannot be earlier than start date.
+                            </Box>
+                          )}
                         </Collapse>
                       )}
                     </Box>
