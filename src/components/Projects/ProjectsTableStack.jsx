@@ -442,6 +442,7 @@ function ProjectsTableStack({ onApplyFilters,
             task?.s_total_hours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.s_notes?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_interaction_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.projectIdentifier?.toString()?.includes(search?.toLowerCase());
         })
 
