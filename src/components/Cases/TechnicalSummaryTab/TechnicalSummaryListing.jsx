@@ -231,7 +231,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     //     );
     //     const newData = filtered.slice(currentPageNumber * rowsPerPage, (currentPageNumber * rowsPerPage) + rowsPerPage);
     //     setFilteredData(newData);
-    //     // console.log(newData);
     // }, [projectSummaryData, search, rowsPerPage, currentPageNumber]);
 
     const handlePageChange = (event, value) => {

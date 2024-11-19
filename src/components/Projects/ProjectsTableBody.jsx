@@ -295,7 +295,6 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   };
 
   const handleSave = async () => {
-    console.log("pppp", editFields);
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/0/edit-project`;
     const data = {
       editFields: editFields

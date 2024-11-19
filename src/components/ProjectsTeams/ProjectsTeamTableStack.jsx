@@ -12,6 +12,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { HiFilter } from "react-icons/hi";
 import { AddTeamModal } from "./AddTeamModal";
+import TeamFilter from "./TeamFilterModal";
 
 const styleConstants = {
     filterDownloadStyle: {
@@ -71,8 +72,12 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
 
     useEffect(() => {
         getProjectsTeamMembers();
-    }, [])
-  
+    }, []);
+
+    const onApplyFilters = (filters) => {
+
+    };
+
     const updatePinState = async (newState) => {
         const newPinnedObject = {
             ...pinnedObject,
@@ -109,7 +114,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
         setModalOpen(true);
     };
 
-    
+
 
     const handleModalClose = () => {
         setModalOpen(false);
@@ -207,8 +212,8 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task?.rndCredits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
                         task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-                        task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-                        task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
+                    task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
+                    task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
 
                 })
 
@@ -273,7 +278,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     sx={{ mt: "-20px" }}
                 />
 
-                {/* <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+                <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
                     <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
                         {!(page === "alerts") && (
                             <Badge
@@ -300,7 +305,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                             </Badge>
                         )}
                     </Box>
-                    
+
                     <Drawer
                         anchor="left"
                         open={drawerOpen}
@@ -311,18 +316,23 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         }}
                         variant="persistent"
                     >
-              {filterPanelOpen && (
-              <ProjectsFilters
-                handleClose={handleFilterPanelClose}
-                open={filterPanelOpen}
-                page={page}
-                onApplyFilters={onApplyFilters}
-                style={{ position: 'absolute', left: 0 }}
-              />
-            )} 
+                        {filterPanelOpen && (
+                            <TeamFilter
+                                open={filterPanelOpen}
+                                handleClose={handleFilterPanelClose}
+                                onApplyFilters={onApplyFilters}
+                            />
+                            //   <ProjectsFilters
+                            //     handleClose={handleFilterPanelClose}
+                            //     open={filterPanelOpen}
+                            //     page={page}
+                            //     onApplyFilters={onApplyFilters}
+                            //     style={{ position: 'absolute', left: 0 }}
+                            //   />
+                        )}
                     </Drawer>
                 </Box>
-                */}
+
 
             </Box>
             <Box

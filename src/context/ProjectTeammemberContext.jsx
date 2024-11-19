@@ -40,7 +40,6 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     function getProjectTeamSortParams({ sortField, sortOrder }) {
-        console.log(sortField)
         switch (sortField) {
             case "Employee ID":
                 sortField = "employeeId";
@@ -89,7 +88,6 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     useEffect(() => {
-        console.log(sortParams);
         getProjectsTeamMembers();
     }, [sortParams])
 
@@ -102,11 +100,8 @@ export const ProjectTeamProvider = ({ children }) => {
                 queryParams.append("sortOrder", sortParams.sortOrder);
             }
             const queryString = queryParams.toString();
-            console.log(queryString);
             const url = `${BaseURL}/api/v1/contacts/get-team-members?${queryString && queryString}`;
             const response = await axios.get(url, Authorization_header());
-            console.log(response?.data);
-            console.log(response?.data?.list);
             setTeamMembers(response?.data?.list);
         } catch (error) {
             console.error(error);

@@ -341,7 +341,6 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     //     );
     //     const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
     //     setFilteredData(newData);
-    //     console.log(newData);
     // }, [projectInteractionData, search, rowsPerPage, currentPageNumber, projectInteractionData]);
 
     const handlePageChange = (event, value) => {
