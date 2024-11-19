@@ -24,8 +24,7 @@ export const ProjectTeamProvider = ({ children }) => {
         employementType: [],
         hourlyRate: [0, null]
     });
-    const [clearFilterTrigger, setClearFilterTrigger] = useState(false);
-    const [isFilterApplied, setIsFilterApplied] = useState(false);
+   
     const [sortParams, setSortParams] = useState({ sortField: null, sortOrder: null });
     const [currentState, setCurrentState] = useState(
         pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Project Team Members"
@@ -107,7 +106,8 @@ export const ProjectTeamProvider = ({ children }) => {
             const url = `${BaseURL}/api/v1/contacts/get-team-members?${queryString && queryString}`;
             const response = await axios.get(url, Authorization_header());
             console.log(response?.data);
-            setTeamMembers(response?.data);
+            console.log(response?.data?.list);
+            setTeamMembers(response?.data?.list);
         } catch (error) {
             console.error(error);
             if (error.response?.status === 401) {
