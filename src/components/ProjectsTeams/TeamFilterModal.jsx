@@ -384,6 +384,7 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                 }
                                                 label={field.label}
                                             />
+                                            {field.label}
                                         </Box>
                                     ))}
                             </Box>
