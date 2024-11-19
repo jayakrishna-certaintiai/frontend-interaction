@@ -21,7 +21,7 @@ const styles = {
       flexDirection: "column",
       marginTop: "13rem",
       marginLeft: "20px",
-      borderBottom: "1px solid #E4E4E4",
+      // borderBottom: "1px solid #E4E4E4",
       borderTopLeftRadius: "10px",
       borderTopRightRadius: "10px",
       borderLeft: "1px solid #E4E4E4",
@@ -177,6 +177,9 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
   const [surveyStatus, setSurveyStatus] = useState(projectFilterState.surveyStatus);
   const [surveyStatusList, setSurveyStatusList] = useState([]);
   const [showSurveyStatus, setShowSurveyStatus] = useState(false);
+  const [interactionStatus, setInteractionStatus] = useState(projectFilterState.s_interaction_status);
+  const [interactionStatusList, setInteractionStatusList] = useState([]);
+  const [showInteractionStatus, setShowInteractionStatus] = useState(false);
   const [fiscalYear, setAccYear] = useState(projectFilterState.fiscalYear);
   const [accountingYearList, setAccountingYearList] = useState([]);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
@@ -243,6 +246,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     { label: 'Data Gathering' },
     { label: 'Project Status' },
     { label: 'Survey Status' },
+    { label: 'Interaction Status' },
     { label: 'Timesheet Status' },
     { label: 'Cost Status - Employee' },
     { label: 'Cost Status - Sub-Con' },
@@ -289,12 +293,10 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       if (scale === "min" || scale === "max") {
         const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
         updatedField[scale === "min" ? 0 : 1] = value;
+
         const minValue = parseFloat(updatedField[0]);
         const maxValue = parseFloat(updatedField[1]);
-        if (field === "rndPotential") {
-          setRndPotentialCountError('');
-          setPositiveNumberError('');
-        }
+        //cost
         if (field === "s_fte_cost") {
           setProjectsCountError2('');
           setPositiveNumberError2('');
@@ -307,10 +309,52 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
           setProjectsCountError4('');
           setPositiveNumberError4('');
         }
+        //qre
+        if (field === "s_fte_qre_cost") {
+          setQreFteCountError('');
+          setQreFteNumberError('');
+        }
+        if (field === "s_subcon_qre_cost") {
+          setQreSubconCountError('');
+          setQreSubconNumberError('');
+        }
+        if (field === "s_qre_cost") {
+          setQreTotalCountError('');
+          setQreTotalNumberError('');
+        }
+
+        //hours
+        if (field === "s_fte_hours") {
+          setFteHoursCountError('');
+          setFteHoursNumberError('');
+        }
+        if (field === "s_subcon_hours") {
+          setSubconHoursCountError('');
+          setSubconHoursNumberError('');
+        }
+        if (field === "s_total_hours") {
+          setTotalHoursCountError('');
+          setTotalHoursNumberError('');
+        }
+        //rnd
+        if (field === "rndPotential") {
+          setRndPotentialCountError('');
+          setPositiveNumberError('');
+        }
+        if (field === "s_rnd_adjustment") {
+          setRndAdjustmentCountError('');
+          // setRndAdjustmentNumberError('');
+        }
+        if (field === "rndFinal") {
+          setRndFinalCountError('');
+          setRndFinalNumberError('');
+        }
+        if (field === "s_rd_credits") {
+          setrndCreditsCountError('');
+          setRndCreditsNumberError('');
+        }
+
         if (value < 0) {
-          if (field === "rndPotential") {
-            setPositiveNumberError("Only positive num");
-          }
           if (field === "s_fte_cost") {
             setPositiveNumberError2("Only positive num");
           }
@@ -320,12 +364,45 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
           if (field === "s_total_project_cost") {
             setPositiveNumberError4("Only positive num");
           }
+          //qre
+          if (field === "s_fte_qre_cost") {
+            setQreFteNumberError("Only positive num");
+          }
+          if (field === "s_subcon_qre_cost") {
+            setQreSubconNumberError("Only positive num");
+          }
+          if (field === "s_qre_cost") {
+            setQreTotalNumberError("Only positive num");
+          }
+
+          //hours
+          if (field === "s_fte_hours") {
+            setFteHoursNumberError("Only positive num");
+          }
+
+          if (field === "s_subcon_hours") {
+            setSubconHoursNumberError("Only positive num");
+          }
+          if (field === "s_total_hours") {
+            setTotalHoursNumberError("Only positive num");
+          }
+
+          //rnd
+          if (field === "rndPotential") {
+            setPositiveNumberError("Only positive num");
+          }
+          // if (field === "s_rnd_adjustment") {
+          //   setRndAdjustmentNumberError("Only positive num");
+          // }
+          if (field === "rndFinal") {
+            setRndFinalNumberError("Only positive num");
+          }
+          if (field === "s_rd_credits") {
+            setRndCreditsNumberError("Only positive num");
+          }
         }
         else {
           if (minValue && maxValue && minValue > maxValue) {
-            if (field === "rndPotential") {
-              setRndPotentialCountError("Max should be greater than Min");
-            }
             if (field === "s_fte_cost") {
               setProjectsCountError2("Max should be greater than Min");
             }
@@ -334,6 +411,39 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
             }
             if (field === "s_total_project_cost") {
               setProjectsCountError4("Max should be greater than Min");
+            }
+            //qre
+            if (field === "s_fte_qre_cost") {
+              setQreFteCountError("Max should be greater than Min");
+            }
+            if (field === "s_subcon_qre_cost") {
+              setQreSubconCountError("Max should be greater than Min");
+            }
+            if (field === "s_qre_cost") {
+              setQreTotalCountError("Max should be greater than Min");
+            }
+            //hours
+            if (field === "s_fte_hours") {
+              setFteHoursCountError("Max should be greater than Min");
+            }
+            if (field === "s_subcon_hours") {
+              setSubconHoursCountError("Max should be greater than Min");
+            }
+            if (field === "s_total_hours") {
+              setTotalHoursCountError("Max should be greater than Min");
+            }
+            //rnd
+            if (field === "rndPotential") {
+              setRndPotentialCountError("Max should be greater than Min");
+            }
+            if (field === "s_rnd_adjustment") {
+              setRndAdjustmentCountError("Max should be greater than Min");
+            }
+            if (field === "rndFinal") {
+              setRndFinalCountError("Max should be greater than Min");
+            }
+            if (field === "s_rd_credits") {
+              setrndCreditsCountError("Max should be greater than Min");
             }
           }
         }
@@ -357,6 +467,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     const updateDataGatheringId = dataGatheringList?.find((proj) => proj?.name === dataGathering)?.dataGatheringId;
     const updateProjectStatusId = projectStatusList?.find((proj) => proj?.name === projectStatus)?.projectStatusId;
     const updateSurveyStatusId = surveyStatusList?.find((proj) => proj?.name === surveyStatus)?.surveyStatusId;
+    const updateInteractionStatusId = interactionStatusList?.find((proj) => proj?.name === interactionStatus)?.interactionStatusId;
     const updatedTimesheetStatusId = timesheetStatusList?.find((proj) => proj?.name === timesheetStatus)?.timesheetStatusId;
     const updatedfteCostStatusId = fteCostStatusList?.find((proj) => proj?.name === fteCostStatus)?.fteCostStatusId;
     const updatedSubconCostStatusId = subconCostStatusList?.find((proj) => proj?.name === subconCostStatus)?.subconCostStatusId;
@@ -383,6 +494,8 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       projectStatus,
       surveyStatusId: [updateSurveyStatusId],
       surveyStatus,
+      interactionStatusId: [updateInteractionStatusId],
+      interactionStatus,
       timesheetStatusId: [updatedTimesheetStatusId],
       timesheetStatus,
       fteCostStatusId: [updatedfteCostStatusId],
@@ -397,7 +510,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       financialSummaryStatus,
       claimsFormstatusId: [updatedClaimsFormStatusId],
       claimsFormstatus,
-      finalReviewStatusId: [updatedFinSumStatusId],
+      finalReviewStatusId: [updatedFinalReviewStatusId],
       finalReviewStatus,
       lastUpdateById: [updatedLastUpdatedById],
       lastUpdateBy,
@@ -413,7 +526,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
   }, [company, clientList, spocName, spocEmail, spocNameList, spocEmailList, fiscalYear, dataGathering, dataGatheringList, projectStatus, projectStatusList, surveyStatus, surveyStatusList,
     timesheetStatus, timesheetStatusList, fteCostStatus, fteCostStatusList, subconCostStatus, subconCostStatusList, technicalInterviewStatus, technicalInterviewStatusList, technicalSummaryStatus,
     technicalSummaryStatusList, financialSummaryStatus, financialSummaryStatusList, claimsFormstatus, claimsFormstatusList, finalReviewStatus, finalReviewStatusList, lastUpdateBy, lastUpdateByList,
-    surveySentStartDate, surveySentEndDate, surveyReminderStartDate, surveyReminderEndDate, surveyResponseStartDate, surveyReminderEndDate, lastUpdatedStartDate, lastUpdatedEndDate,
+    surveySentStartDate, surveySentEndDate, surveyReminderStartDate, surveyReminderEndDate, surveyResponseStartDate, surveyReminderEndDate, lastUpdatedStartDate, lastUpdatedEndDate, interactionStatus, interactionStatusList,
   ]);
 
   const fetchProjectsList = async () => {
@@ -428,6 +541,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       setDataGatheringList(data?.s_data_gathering || []);
       setProjectStatusList(data?.s_project_status || []);
       setSurveyStatusList(data?.surveyStatuses || []);
+      setInteractionStatusList(data?.s_interaction_status || []);
       setTimesheetStatusList(data?.s_timesheet_status || []);
       setFteCostStatusList(data?.s_fte_cost_status || []);
       setSubconCostStatusList(data?.s_subcon_cost_status || []);
@@ -455,6 +569,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       setDataGathering([]);
       setProjectStatus([]);
       setSurveyStatus([]);
+      setInteractionStatus([]);
       setTimesheetStatus([]);
       setFteCostStatus([]);
       setSubconCostStatus([]);
@@ -474,6 +589,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
         dataGathering: [],
         projectStatus: [],
         surveyStatus: [],
+        interactionStatus: [],
         timesheetStatus: [],
         fteCostStatus: [],
         subconCostStatus: [],
@@ -516,6 +632,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       setShowDataGathering(false);
       setShowProjectStatus(false);
       setShowSurveyStatus(false);
+      setShowInteractionStatus(false);
       setShowTimesheetStatus(false);
       setShowFteCostStatus(false);
       setShowSubconCostStatus(false);
@@ -540,6 +657,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     setDataGathering([]);
     setProjectStatus([]);
     setSurveyStatus([]);
+    setInteractionStatus([]);
     setTimesheetStatus([]);
     setFteCostStatus([]);
     setSubconCostStatus([]);
@@ -571,6 +689,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       dataGathering: [],
       projectStatus: [],
       surveyStatus: [],
+      interactionStatus: [],
       timesheetStatus: [],
       fteCostStatus: [],
       subconCostStatus: [],
@@ -614,6 +733,24 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     triggerProjectClearFilters();
     setIsProjectFilterApplied(false);
     setShowAccountingYear(false);
+    setShowFteCost(false);
+    setShowSubconCost(false);
+    setShowTotalProjectCost(false);
+    setShowQreFte(false);
+    setShowQreSubcon(false);
+    setShowQreTotal(false);
+    setShowFteHours(false);
+    setShowSubconHours(false);
+    setShowTotalHours(false);
+    setShowRndAdjustment(false);
+    setShowRndFinal(false);
+    setShowRndCredits(false);
+    setShowRnDPotential(false);
+    setShowSurveySentDate(false);
+    setShowSurveyReminderDate(false);
+    setShowSurveyResponseDate(false);
+    setShowLastUpdatedDate(false);
+    setShowInteractionStatus(false);
   };
 
   const applyFilters = () => {
@@ -625,6 +762,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       ...(dataGathering?.length > 0 && { dataGathering }),
       ...(projectStatus?.length > 0 && { projectStatus }),
       ...(surveyStatus?.length > 0 && { surveyStatus }),
+      ...(interactionStatus?.length > 0 && { interactionStatus }),
       ...(timesheetStatus?.length > 0 && { timesheetStatus }),
       ...(fteCostStatus?.length > 0 && { fteCostStatus }),
       ...(subconCostStatus?.length > 0 && { subconCostStatus }),
@@ -698,6 +836,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
 
     // localStorage.setItem("projectFilters", JSON.stringify(filters));
     fetchProjects(filters);
+    console.log("ffffff", filters);
   };
 
   const handleDateChange = (type, field) => (event) => {
@@ -727,14 +866,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
         setLastUpdatedEndDate(value);
       }
     }
-  };
-
-  const updateFilters = (newFilters) => {
-    setProjectFilterState(newFilters);
-    const count = countActiveFilters(newFilters);
-    setActiveFilterCount(count);
-
-    localStorage.setItem("projectFilters", JSON.stringify(newFilters));
   };
 
   return (
@@ -811,59 +942,61 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                             ? showProjectStatus
                                             : field.label === "Survey Status"
                                               ? showSurveyStatus
-                                              : field.label === "Timesheet Status"
-                                                ? showTimesheetStatus
-                                                : field.label === "Cost Status - Employee"
-                                                  ? showFteCostStatus
-                                                  : field.label === "Cost Status - Sub-Con"
-                                                    ? showSubconCostStatus
-                                                    : field.label === "Technical Interview Status"
-                                                      ? showTechnicalInterviewStatus
-                                                      : field.label === "Technical Summary Status"
-                                                        ? showTechnicalSummaryStatus
-                                                        : field.label === "Financial Summary Status"
-                                                          ? showFinancialSummaryStatus
-                                                          : field.label === "Claims Form Status"
-                                                            ? showClaimsFormstatus
-                                                            : field.label === "Final Review Status"
-                                                              ? showFinalReviewStatus
-                                                              : field.label === "Last Updated By"
-                                                                ? showLastUpdateBy
-                                                                : field.label === "FTE Cost"
-                                                                  ? showFteCost
-                                                                  : field.label === "Subcon Cost"
-                                                                    ? showSubconCost
-                                                                    : field.label === "Total Project Cost"
-                                                                      ? showTotalProjectCost
-                                                                      : field.label === "QRE FTE"
-                                                                        ? showQreFte
-                                                                        : field.label === "QRE Subcon"
-                                                                          ? showQreSubcon
-                                                                          : field.label === "Total QRE"
-                                                                            ? showQreTotal
-                                                                            : field.label === "Project Hours - FTE"
-                                                                              ? showFteHours
-                                                                              : field.label === "Project Hours - Sub-Con"
-                                                                                ? showSubconHours
-                                                                                : field.label === "Project Hours - Total"
-                                                                                  ? showTotalHours
-                                                                                  : field.label === "R&D (%) - Potential"
-                                                                                    ? showRnDPotential
-                                                                                    : field.label === "R&D (%) - Adjustment"
-                                                                                      ? showRndAdjustment
-                                                                                      : field.label === "R&D (%) - Final"
-                                                                                        ? showRndFinal
-                                                                                        : field.label === "R&D Credits"
-                                                                                          ? showRndCredits
-                                                                                          : field.label === "Survey-Sent Date"
-                                                                                            ? showSurveySentDate
-                                                                                            : field.label === "Survey-Reminder Sent Date"
-                                                                                              ? showSurveyReminderDate
-                                                                                              : field.label === "Survey-Response Date"
-                                                                                                ? showSurveyResponseDate
-                                                                                                : field.label === "Last Updated Date"
-                                                                                                  ? showLastUpdatedDate
-                                                                                                  : false
+                                              : field.label === "Interaction Status"
+                                                ? showInteractionStatus
+                                                : field.label === "Timesheet Status"
+                                                  ? showTimesheetStatus
+                                                  : field.label === "Cost Status - Employee"
+                                                    ? showFteCostStatus
+                                                    : field.label === "Cost Status - Sub-Con"
+                                                      ? showSubconCostStatus
+                                                      : field.label === "Technical Interview Status"
+                                                        ? showTechnicalInterviewStatus
+                                                        : field.label === "Technical Summary Status"
+                                                          ? showTechnicalSummaryStatus
+                                                          : field.label === "Financial Summary Status"
+                                                            ? showFinancialSummaryStatus
+                                                            : field.label === "Claims Form Status"
+                                                              ? showClaimsFormstatus
+                                                              : field.label === "Final Review Status"
+                                                                ? showFinalReviewStatus
+                                                                : field.label === "Last Updated By"
+                                                                  ? showLastUpdateBy
+                                                                  : field.label === "FTE Cost"
+                                                                    ? showFteCost
+                                                                    : field.label === "Subcon Cost"
+                                                                      ? showSubconCost
+                                                                      : field.label === "Total Project Cost"
+                                                                        ? showTotalProjectCost
+                                                                        : field.label === "QRE FTE"
+                                                                          ? showQreFte
+                                                                          : field.label === "QRE Subcon"
+                                                                            ? showQreSubcon
+                                                                            : field.label === "Total QRE"
+                                                                              ? showQreTotal
+                                                                              : field.label === "Project Hours - FTE"
+                                                                                ? showFteHours
+                                                                                : field.label === "Project Hours - Sub-Con"
+                                                                                  ? showSubconHours
+                                                                                  : field.label === "Project Hours - Total"
+                                                                                    ? showTotalHours
+                                                                                    : field.label === "R&D (%) - Potential"
+                                                                                      ? showRnDPotential
+                                                                                      : field.label === "R&D (%) - Adjustment"
+                                                                                        ? showRndAdjustment
+                                                                                        : field.label === "R&D (%) - Final"
+                                                                                          ? showRndFinal
+                                                                                          : field.label === "R&D Credits"
+                                                                                            ? showRndCredits
+                                                                                            : field.label === "Survey-Sent Date"
+                                                                                              ? showSurveySentDate
+                                                                                              : field.label === "Survey-Reminder Sent Date"
+                                                                                                ? showSurveyReminderDate
+                                                                                                : field.label === "Survey-Response Date"
+                                                                                                  ? showSurveyResponseDate
+                                                                                                  : field.label === "Last Updated Date"
+                                                                                                    ? showLastUpdatedDate
+                                                                                                    : false
                               }
                               onChange={(e) => {
                                 if (field.label === "Account") {
@@ -914,6 +1047,14 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                   } else {
                                     setShowSurveyStatus(false);
                                     setSurveyStatus([]);
+                                  }
+                                }
+                                else if (field.label === "Interaction Status") {
+                                  if (e.target.checked) {
+                                    setShowInteractionStatus(true);
+                                  } else {
+                                    setShowInteractionStatus(false);
+                                    setInteractionStatus([]);
                                   }
                                 }
                                 else if (field.label === "Timesheet Status") {
@@ -1226,6 +1367,15 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                           />
                         </Collapse>
                       )}
+                      {field.label === 'Interaction Status' && (
+                        <Collapse in={showInteractionStatus}>
+                          <AllStatusSelect
+                            status={interactionStatus}
+                            statusList={interactionStatusList}
+                            setStatus={setInteractionStatus}
+                          />
+                        </Collapse>
+                      )}
                       {field.label === 'Timesheet Status' && (
                         <Collapse in={showTimesheetStatus}>
                           <AllStatusSelect
@@ -1313,7 +1463,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_cost) ? projectFilterState.s_fte_cost[0] : ''}
+                              value={projectFilterState.s_fte_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1333,7 +1483,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_cost) ? projectFilterState.s_fte_cost[1] : ''}
+                              value={projectFilterState.s_fte_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1358,7 +1508,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_cost) ? projectFilterState.s_subcon_cost[0] : ''}
+                              value={projectFilterState.s_subcon_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1378,7 +1528,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_cost) ? projectFilterState.s_subcon_cost[1] : ''}
+                              value={projectFilterState.s_subcon_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1402,7 +1552,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_total_project_cost) ? projectFilterState.s_total_project_cost[0] : ''}
+                              value={projectFilterState.s_total_project_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_total_project_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1422,7 +1572,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_total_project_cost) ? projectFilterState.s_total_project_cost[1] : ''}
+                              value={projectFilterState.s_total_project_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_total_project_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1446,7 +1596,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_qre_cost) ? projectFilterState.s_fte_qre_cost[0] : ''}
+                              value={projectFilterState.s_fte_qre_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_qre_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1466,7 +1616,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_qre_cost) ? projectFilterState.s_fte_qre_cost[1] : ''}
+                              value={projectFilterState.s_fte_qre_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_qre_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1491,7 +1641,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_qre_cost) ? projectFilterState.s_subcon_qre_cost[0] : ''}
+                              value={projectFilterState.s_subcon_qre_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_qre_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1511,7 +1661,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_qre_cost) ? projectFilterState.s_subcon_qre_cost[1] : ''}
+                              value={projectFilterState.s_subcon_qre_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_qre_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1536,7 +1686,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_qre_cost) ? projectFilterState.s_qre_cost[0] : ''}
+                              value={projectFilterState.s_qre_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_qre_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1556,7 +1706,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_qre_cost) ? projectFilterState.s_qre_cost[1] : ''}
+                              value={projectFilterState.s_qre_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_qre_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1583,7 +1733,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_hours) ? projectFilterState.s_fte_hours[0] : ''}
+                              value={projectFilterState.s_fte_hours?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_hours", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1603,7 +1753,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_hours) ? projectFilterState.s_fte_hours[1] : ''}
+                              value={projectFilterState.s_fte_hours?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_hours", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1628,7 +1778,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_hours) ? projectFilterState.s_subcon_hours[0] : ''}
+                              value={projectFilterState.s_subcon_hours?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_hours", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1648,7 +1798,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_hours) ? projectFilterState.s_subcon_hours[1] : ''}
+                              value={projectFilterState.s_subcon_hours?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_hours", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1673,7 +1823,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_total_hours) ? projectFilterState.s_total_hours[0] : ''}
+                              value={projectFilterState.s_total_hours?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_total_hours", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1693,7 +1843,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_total_hours) ? projectFilterState.s_total_hours[1] : ''}
+                              value={projectFilterState.s_total_hours?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_total_hours", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1718,7 +1868,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[0] : ''}
+                              value={projectFilterState.rndPotential?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "rndPotential", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1735,7 +1885,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[1] : ''}
+                              value={projectFilterState.rndPotential?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "rndPotential", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1759,7 +1909,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_rnd_adjustment) ? projectFilterState.s_rnd_adjustment[0] : ''}
+                              value={projectFilterState.s_rnd_adjustment?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_rnd_adjustment", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1779,7 +1929,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_rnd_adjustment) ? projectFilterState.s_rnd_adjustment[1] : ''}
+                              value={projectFilterState.s_rnd_adjustment?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_rnd_adjustment", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1804,7 +1954,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndFinal) ? projectFilterState.rndFinal[0] : ''}
+                              value={projectFilterState.rndFinal?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "rndFinal", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1824,7 +1974,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndFinal) ? projectFilterState.rndFinal[1] : ''}
+                              value={projectFilterState.rndFinal?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "rndFinal", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1849,7 +1999,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_rd_credits) ? projectFilterState.s_rd_credits[0] : ''}
+                              value={projectFilterState.s_rd_credits?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_rd_credits", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1869,7 +2019,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_rd_credits) ? projectFilterState.s_rd_credits[1] : ''}
+                              value={projectFilterState.s_rd_credits?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_rd_credits", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -2026,4 +2176,3 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
 }
 
 export default ProjectsFilters;
-
